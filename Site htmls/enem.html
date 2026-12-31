@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ENEM e vestibulares | TRIângulo</title>
+<link rel="icon" href="TRIangulo%20favicon.svg" type="image/svg+xml"><link rel="icon" href="TRIangulo%20favicon.png" type="image/png" sizes="512x512"><link rel="apple-touch-icon" href="TRIangulo%20favicon.png"><meta name="theme-color" content="#1B3783"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<meta name="description" content="Materiais de aula de Matemática e Raciocínio Lógico em um só lugar.">
+<style>
+:root{--bg:#f4f7fc;--card:#fff;--tx:#4A4B4D;--mut:#6a6c72;--ac:#1B3783;--ac2:#e5ebf8;--bd:#d8dfee;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0f1f;--card:#121a30;--tx:#eef1fb;--mut:#a3adc9;--ac:#54aee6;--ac2:#14284d;--bd:#26335a}}
+:root[data-theme="dark"]{--bg:#0a0f1f;--card:#121a30;--tx:#eef1fb;--mut:#a3adc9;--ac:#54aee6;--ac2:#14284d;--bd:#26335a}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:940px;margin:0 auto;padding:0 20px 60px}
+header{text-align:center;padding:36px 0 8px}
+header img{height:140px;width:auto;max-width:100%}
+.tag{display:inline-block;background:var(--ac2);color:var(--ac);padding:4px 12px;border-radius:99px;font-size:13px;font-weight:600;margin-top:8px}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:14px 0 10px}
+header p{color:var(--mut);max-width:620px;margin:0 auto}
+nav{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:22px 0 0}
+nav a{background:var(--ac);color:#fff;text-decoration:none;font-weight:600;padding:9px 18px;border-radius:99px}
+#busca{width:100%;margin:20px 0 0;padding:12px 16px;border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx);font:inherit}
+section.disc{margin-top:44px}
+.sup{color:var(--ac);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+h2{margin:4px 0 6px;font-size:28px;color:var(--ac)}
+.desc{color:var(--mut);margin:0 0 16px}
+details{background:var(--card);border:1px solid var(--bd);border-radius:14px;margin-bottom:10px;overflow:hidden}
+summary{cursor:pointer;padding:14px 18px;font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--ac);font-size:22px;line-height:1}
+details[open]>summary::after{content:"−"}
+details[open]>summary{border-bottom:1px solid var(--bd)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));padding:16px}
+a.item{display:block;background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:14px;color:inherit;text-decoration:none;transition:transform .15s,border-color .15s}
+a.item:hover{transform:translateY(-2px);border-color:var(--ac)}
+.ic{font-size:22px}
+.it{font-weight:700;margin:4px 0 2px}
+.id{color:var(--mut);font-size:14px;margin:0 0 8px}
+.cta{color:var(--ac);font-weight:600;font-size:14px}
+.vazio{display:none;text-align:center;color:var(--mut);margin-top:40px}
+footer{margin-top:56px;text-align:center;color:var(--mut);font-size:14px}
+
+[hidden]{display:none!important}
+a.linha{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:10px 14px;padding:11px 16px;border:1px solid var(--bd);border-radius:14px;background:var(--bg);color:inherit;text-decoration:none;font-weight:600}
+a.linha .tit{display:flex;flex-direction:column;gap:2px}
+a.linha:hover{border-color:var(--ac)}
+a.linha .seta{color:var(--ac);font-size:20px}
+#app{margin-top:28px}
+.disc{margin-bottom:14px;border-radius:16px}
+.disc>summary{padding:18px 22px;gap:14px}
+.disc>summary h2{margin:0;font-size:24px;line-height:1.2;color:var(--ac)}
+.disc>summary .sdesc{color:var(--mut);font-weight:400;font-size:15px;margin-top:2px}
+.disc>.corpo{padding:6px 0 10px}
+summary .tit{display:flex;flex-direction:column;gap:2px}
+.qtd{font-weight:500;color:var(--mut);font-size:13px}
+.corpo>details{margin:10px 14px;background:var(--bg)}
+.corpo>details>summary{padding:11px 16px;font-weight:600}
+.corpo>details .grid{padding:14px}
+.tipo{padding:14px 16px 4px}
+.tipo h4{margin:0 0 6px;font-size:15px;color:var(--ac)}
+.dia{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:9px 0;border-top:1px solid var(--bd)}
+.dlabel{min-width:64px;font-weight:700}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+a.chip{display:inline-block;padding:6px 13px;border-radius:99px;border:1px solid var(--ac);color:var(--ac);text-decoration:none;font-size:14px;font-weight:600;background:var(--card)}
+a.chip.gab{background:var(--ac2);border-color:var(--bd)}
+a.chip:hover{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+
+:root{--lar:#FCA333;--azc:#0083C0;--on:#fff}
+:root[data-theme="dark"]{--on:#0a0f1f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--on:#0a0f1f}}
+body{font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1{color:var(--ac)}
+nav a{color:var(--on)}
+.tag{background:var(--lar);color:#1B3783}
+.logo{height:auto;width:auto;max-width:100%}
+header img.logo{height:190px}
+.logo-escuro{display:none}
+:root[data-ef="dark"] .logo-claro{display:none}
+:root[data-ef="dark"] .logo-escuro{display:inline}
+a.linha:hover,a.item:hover,.tema:hover{border-color:var(--lar)}
+
+:root{color-scheme:light dark}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark}
+.tema{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));z-index:60;width:44px;height:44px;border-radius:50%;
+border:1px solid var(--bd);background:var(--card);color:var(--ac);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;
+box-shadow:0 2px 10px rgba(0,0,0,.14);transition:transform .15s,border-color .15s}
+.tema:hover{border-color:var(--ac);transform:scale(1.06)}
+.tema:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.tema svg{width:22px;height:22px;display:block}
+.tema .sol{display:none}
+:root[data-ef="dark"] .tema .sol{display:block}
+:root[data-ef="dark"] .tema .lua{display:none}
+@media print{.tema{display:none}}
+
+:root{--navy:#1B3783;--hb:64px}
+:root[data-ef="dark"]{--navy:#7FA2F5}
+html{scroll-padding-top:calc(var(--hb) + 14px)}
+.barra{position:sticky;top:0;z-index:70;background:color-mix(in srgb,var(--card) 94%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px);
+border-bottom:1px solid var(--bd);padding-top:env(safe-area-inset-top,0px)}
+.barra-in{max-width:1320px;margin:0 auto;padding:8px 20px;display:flex;align-items:center;gap:16px}
+.marca{display:flex;align-items:center;gap:10px;flex:none;text-decoration:none;color:var(--tx);border-radius:10px}
+.marca:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
+.marca svg{height:38px;width:auto;display:block}
+.wm{font-weight:800;font-size:27px;letter-spacing:-.01em;line-height:1;color:var(--tx)}
+.wm b{font-weight:800;color:var(--navy)}
+.barra .menu{display:flex;gap:8px;flex:1;justify-content:center;margin:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:2px 0}
+.barra .menu::-webkit-scrollbar{display:none}
+.barra .menu a{white-space:nowrap;font-size:14px;font-weight:600;padding:8px 16px;border-radius:99px;background:var(--ac);color:var(--on);text-decoration:none;border:1px solid transparent}
+.barra .menu a:hover{border-color:var(--lar)}
+.barra .menu a[aria-current="page"]{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--lar)}
+.barra .menu a:focus-visible{outline:3px solid var(--lar);outline-offset:2px}
+.busca-box{flex:0 1 250px;min-width:0}
+.busca-box #busca{margin:0;padding:9px 14px;font-size:14px;border-radius:12px}
+.acoes{display:flex;align-items:center;gap:8px;flex:none;margin-left:auto}
+.barra .menu+.acoes{margin-left:0}
+.barra .tema{position:static;width:40px;height:40px;box-shadow:none}
+.lupa{display:none!important}
+@media (max-width:1100px){
+  .barra-in{flex-wrap:wrap;row-gap:6px;padding:6px 14px}
+  .marca svg{height:32px}.wm{font-size:23px}
+  .barra .menu{order:3;flex:1 0 100%;justify-content:flex-start}
+  .acoes{margin-left:auto}
+  .lupa{display:flex!important}
+  .busca-box{order:4;flex:1 0 100%;display:none}
+  .barra.busca-aberta .busca-box{display:block}
+}
+@media print{.barra{display:none}}
+.secao{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:6px 0 10px;margin-bottom:14px}header .tag[hidden]+*{margin-top:0}/* JUSTIFY-V5 */
+main p:not(:has(img)),main li,.questao p:not(:has(img)),.resol p,.resol li,.sobre p,.sobre li{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto}
+header p,.topo p{text-align:justify;max-width:640px}
+.barra p,table p,table li,.chip,.nota-centro,.irmaos,footer p,.dhab p,.cad p,.en-formula,.resumo p{text-align:inherit;hyphens:manual}
+.en-formula{text-align:center}
+
+main.larga{max-width:1180px}
+.en-texto>header{text-align:left;padding:0 0 4px}.en-texto>header h1{margin:0 0 8px}.en-texto>header p{margin:0;max-width:none}
+.en-grade{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:30px;align-items:start;margin-top:30px}
+.en-texto{display:flex;flex-direction:column;gap:18px;min-width:0}
+.en-bloco{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:20px 24px}
+.en-bloco h2{margin:0 0 10px;font-size:22px;color:var(--ac)}
+.en-bloco h3{margin:18px 0 6px;font-size:17px;color:var(--tx)}
+.en-bloco p,.en-bloco li{line-height:1.65}
+.en-bloco p{margin:0 0 12px}
+.en-bloco ul,.en-bloco ol{margin:0 0 12px;padding-left:22px}
+.en-bloco li{margin-bottom:6px}
+.en-bloco .nota{color:var(--mut);font-size:14px}
+.en-formula{margin:14px 0;padding:12px 16px;border-radius:12px;background:var(--ac2);text-align:center;font-size:19px;overflow-x:auto;color:var(--tx)}
+.en-formula i{font-family:"Cambria Math",Cambria,"Times New Roman",serif}
+.en-param{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:12px 0}
+.en-param div{border:1px solid var(--bd);border-radius:12px;padding:10px 14px;background:var(--bg)}
+.en-param b{display:block;color:var(--ac);font-size:16px;margin-bottom:2px}
+.en-tab{overflow-x:auto;margin:10px 0 14px}
+.en-tab table{width:100%;border-collapse:collapse;font-size:13.5px}
+.en-tab table.cortes th:first-child{width:21%}
+.en-tab th,.en-tab td{padding:8px 8px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}
+.en-tab td.l{white-space:normal;min-width:190px}
+.en-faixas{display:grid;gap:8px;grid-template-columns:repeat(5,minmax(0,1fr));margin:10px 0}
+.en-faixas div{border-radius:12px;padding:9px 10px;border:1px solid var(--bd);border-left:6px solid var(--c);background:var(--bg)}
+.en-faixas b{display:block;font-size:15px}.en-faixas span{display:block;font-size:12.5px;line-height:1.35;color:var(--mut);margin-top:2px}
+.en-faixas .f0{--c:#e5594f}.en-faixas .f1{--c:#f08a3c}.en-faixas .f2{--c:#e6b422}.en-faixas .f3{--c:#6cbf4a}.en-faixas .f4{--c:#1f9d63}
+.en-anos{position:sticky;top:calc(var(--hb,64px) + 16px);display:flex;flex-direction:column;background:var(--card);border:1px solid var(--bd);border-radius:16px;overflow:hidden}
+.en-anos h2{margin:0;padding:14px 16px 4px;font-size:18px;color:var(--ac)}
+.en-anos>p{margin:0;padding:0 16px 10px;font-size:13.5px;color:var(--mut)}
+.en-anos ul{list-style:none;margin:0;padding:6px 14px 16px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.en-anos li[hidden]{display:none}
+.en-anos a{display:block;text-align:center;padding:9px 8px;border-radius:99px;background:var(--ac);color:var(--on,#fff);font-weight:600;font-size:15px;text-decoration:none}
+.en-anos a:hover,.en-anos a:focus-visible{outline:3px solid var(--lar);outline-offset:1px}
+.en-vazio{padding:4px 16px 14px;color:var(--mut);font-size:14px}
+@media (max-width:640px){.en-faixas{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}.en-tab table.cortes{min-width:560px}}
+@media (max-width:900px){
+  .en-grade{grid-template-columns:1fr}
+  .en-anos{position:static;max-height:none;order:-1}
+  .en-anos ul{grid-template-columns:repeat(3,1fr)}
+  .en-bloco{padding:16px 16px}
+}
+</style>
+<script>(function(){var r=document.documentElement,t=null;try{t=localStorage.getItem("eureka-tema")}catch(e){}if(t==="light"||t==="dark")r.setAttribute("data-theme",t);r.setAttribute("data-ef",t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))})()</script>
+</head>
+<body>
+<div class="barra" id="barra" role="banner"><div class="barra-in"><a class="marca" href="index.html" aria-label="TRIângulo: página inicial"><svg viewBox="0 0 240 208" aria-hidden="true" focusable="false"><g transform="translate(0 0)"><path fill="#0083C0" d="M120 0L190.12 121.44L162.48 169.32L122.01 169.32L116.47 159.72L137.7 159.72L159.79 121.44L120 52.52L107.52 74.13L77.2 74.13Z"/><path style="fill:var(--navy)" d="M0 207.85L70.12 86.4L125.39 86.4L145.63 121.44L140.08 131.04L129.47 112.66L85.28 112.66L45.48 181.59L70.44 181.59L85.6 207.85Z"/><path fill="#FCA333" d="M240 207.85L99.77 207.85L72.13 159.97L92.36 124.93L103.45 124.93L92.83 143.31L114.93 181.59L194.52 181.59L182.04 159.97L197.2 133.71Z"/></g></svg><span class="wm"><b>TRI</b>ângulo</span></a><nav class="menu" aria-label="Seções do site"><a href="matematica.html">Matemática</a><a href="raciocinio-logico.html">Raciocínio Lógico</a><a href="listas.html">Listas por assunto</a><a href="enem.html" aria-current="page">ENEM e vestibulares</a></nav><div class="busca-box"><input id="busca" type="search" placeholder="Buscar (ex.: funções, 2023 gabarito, probabilidade)…" aria-label="Buscar"></div><div class="acoes"><button type="button" class="tema lupa" id="lupa" aria-label="Abrir a busca" aria-expanded="false" aria-controls="busca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button><button type="button" class="tema" id="tema" aria-label="Mudar para o modo escuro" title="Alternar entre modo claro e escuro" aria-pressed="false"><svg class="lua" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div></div></div>
+
+<main class="larga">
+<div class="en-grade">
+<div class="en-texto" id="texto">
+<header>
+  <h1>ENEM e vestibulares</h1>
+  <p>Provas e gabaritos oficiais de 2009 a 2026, as questões completas e a dificuldade de cada uma, calculada a partir dos microdados do INEP. Escolha o ano na lista de provas por ano.</p>
+</header>
+
+<section class="en-bloco" id="no-ano">
+  <h2>O que tem na página de cada ano</h2>
+  <ul>
+    <li><strong>Provas e gabaritos:</strong> os PDFs oficiais, separados por aplicação (Regular, PPL, Digital, Belém…), tipo e dia.</li>
+    <li><strong>Questão por questão (2009 a 2025):</strong> número, % de acerto, faixa de dificuldade, habilidade e conteúdo. Ao clicar em uma questão, abre o enunciado completo, com alternativas selecionáveis, botão para confirmar a resposta, gabarito, análise por caderno e, no futuro, a resolução comentada. As setas ← e → do teclado passam para a questão anterior e a próxima.</li>
+    <li><strong>Todas as provas:</strong> a média de acerto e o número de presentes de cada prova e aplicação (regulares, adaptadas, reaplicação/PPL, Digital), e o resultado de cada questão nessas versões em &ldquo;Mais dados da análise&rdquo;.</li>
+    <li><strong>Filtros:</strong> por dia, área, faixa de dificuldade e conteúdo, em grade ou em tabela ordenável.</li>
+    <li><strong>2026:</strong> por enquanto só há provas e gabaritos, porque os microdados dessa edição ainda não foram divulgados.</li>
+  </ul>
+</section>
+
+<section class="en-bloco" id="tri">
+  <h2>O que é a TRI</h2>
+  <p>A <strong>Teoria de Resposta ao Item (TRI)</strong> é o conjunto de modelos estatísticos que o INEP usa para calcular a nota das quatro provas objetivas do ENEM. Em vez de somar os acertos, ela estima a <strong>proficiência</strong> do participante a partir de <em>quais</em> itens ele acertou e errou. Por isso, duas pessoas com o mesmo número de acertos podem ter notas diferentes.</p>
+  <p>O modelo usado no ENEM é o logístico de três parâmetros. Cada item (questão) é descrito por três números, estimados em pré-testes:</p>
+  <div class="en-param">
+    <div><b>a · discriminação</b>Quão bem o item separa quem domina a habilidade de quem não domina.</div>
+    <div><b>b · dificuldade</b>Nível de proficiência em que a chance de acerto é intermediária. Quanto maior o <em>b</em>, mais difícil o item.</div>
+    <div><b>c · acerto casual</b>Probabilidade de acertar sem dominar a habilidade, o famoso &ldquo;chute&rdquo;.</div>
+  </div>
+  <p>A probabilidade de um participante com proficiência <i>θ</i> acertar o item é:</p>
+  <div class="en-formula" role="math" aria-label="P de theta é igual a c mais, entre parênteses, 1 menos c, vezes 1 sobre 1 mais e elevado a menos a vezes, entre parênteses, theta menos b"><i>P</i>(<i>θ</i>) = <i>c</i> + (1 − <i>c</i>) ÷ (1 + <i>e</i><sup>−<i>a</i>(<i>θ</i> − <i>b</i>)</sup>)</div>
+  <p>As notas do ENEM ficam em uma escala definida em 2009 (média 500 e desvio-padrão 100 para o grupo de referência daquele ano), mantida nas edições seguintes. É isso que permite comparar o desempenho de anos diferentes.</p>
+  <h3>O que isso muda para quem estuda</h3>
+  <ul>
+    <li>O <strong>padrão de respostas</strong> importa: acertar questões difíceis e errar as fáceis é menos coerente com o modelo do que o contrário, e tende a render menos do que o mesmo número de acertos bem distribuído.</li>
+    <li>Questões fáceis, que a maioria acerta, pesam contra quem erra. Vale não perder as questões que o seu nível já domina.</li>
+    <li>O INEP <strong>não divulga a nota de cada questão</strong>, só os parâmetros <em>a</em>, <em>b</em> e <em>c</em> dos itens. Aqui usamos a % de acerto real para classificar a dificuldade e mostramos o <em>b</em> como informação extra.</li>
+  </ul>
+</section>
+
+<section class="en-bloco" id="microdados">
+  <h2>O que são os microdados</h2>
+  <p>Depois de cada edição, o INEP divulga os dados individuais e anônimos de todos os participantes: as alternativas marcadas em cada questão, o gabarito, a cor do caderno e os parâmetros de cada item. Com eles dá para medir, de forma objetiva, <strong>quantos candidatos acertaram cada questão</strong> e, a partir daí, a dificuldade real dela.</p>
+  <h3>Como lemos</h3>
+  <p>Para cada questão, dividimos o número de participantes que marcaram a alternativa correta pelo número de presentes na prova daquela área: é a <strong>% de acerto</strong>. A mesma questão tem número diferente em cada cor de caderno, então agrupamos pelo código do item (<em>CO_ITEM</em>) e somamos todas as cores. A numeração exibida é a do <strong>caderno Azul</strong>, a mesma da prova Regular em PDF.</p>
+  <h3>Regras que valem em todos os anos</h3>
+  <ul>
+    <li><strong>Fonte:</strong> microdados do ENEM (INEP), edições de 2009 a 2025.</li>
+    <li><strong>Provas incluídas:</strong> o % de acerto e a faixa de cada questão usam as provas regulares, em todas as cores de caderno. As demais provas dos microdados (versões adaptadas, como Libras, ledor, braile e ampliadas; reaplicação e PPL; ENEM Digital e outras aplicações) entram à parte: na tabela &ldquo;Todas as provas e aplicações&rdquo; de cada ano e no detalhe de cada questão, com o número de participantes. Como várias têm poucos participantes, o % delas oscila muito.</li>
+    <li><strong>Participantes:</strong> só os presentes na prova da área. Faltosos e eliminados não entram.</li>
+    <li><strong>Língua estrangeira:</strong> as cinco questões de inglês e espanhol são contadas à parte, cada uma só com quem escolheu aquela língua. Em 2009 a prova não tinha essas questões.</li>
+    <li><strong>Questões anuladas:</strong> ficam sem % de acerto e sem faixa de dificuldade.</li>
+    <li><strong>Itens fora da nota:</strong> às vezes o INEP retira um item do cálculo da nota (TRI) por critérios estatísticos. Como ele tem gabarito oficial, aqui entra normalmente, e a página do ano avisa quais foram.</li>
+    <li><strong>Habilidade:</strong> a etiqueta <span class="tag" style="margin:0">H28</span>, por exemplo, indica a habilidade da Matriz de Referência do ENEM cobrada na questão (H1 a H30 em cada área). Em 2009 o INEP não informou a habilidade das questões de Ciências Humanas e de Ciências da Natureza.</li>
+  </ul>
+  <h3>Como as provas são organizadas</h3>
+  <div class="en-tab"><table>
+    <thead><tr><th scope="col">Edições</th><th scope="col">1º dia</th><th scope="col">2º dia</th><th scope="col">Língua estrangeira</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">2009</th><td class="l">Natureza (1–45) e Humanas (46–90)</td><td class="l">Linguagens (91–135) e Matemática (136–180)</td><td class="l">não havia</td></tr>
+      <tr><th scope="row">2010 a 2016</th><td class="l">Humanas (1–45) e Natureza (46–90)</td><td class="l">Linguagens (91–135) e Matemática (136–180)</td><td class="l">questões 91 a 95</td></tr>
+      <tr><th scope="row">2017 a 2025</th><td class="l">Linguagens (1–45) e Humanas (46–90)</td><td class="l">Natureza (91–135) e Matemática (136–180)</td><td class="l">questões 1 a 5</td></tr>
+    </tbody></table></div>
+  <p class="nota">Numeração do caderno Azul. A redação também é aplicada no 1º dia, mas não faz parte da análise.</p>
+</section>
+
+<section class="en-bloco" id="dificuldade">
+  <h2>Como calculamos a dificuldade</h2>
+  <p>As cinco faixas são <strong>quintis</strong>: reunimos as questões de todas as edições de 2009 a 2025, separadas por área, e dividimos em cinco grupos do mesmo tamanho, do quinto de questões com menor % de acerto (&ldquo;muito difícil&rdquo;) ao de maior (&ldquo;muito fácil&rdquo;).</p>
+  <div class="en-faixas">
+    <div class="f0"><b>Muito difícil</b><span>20% das questões com menor acerto</span></div>
+    <div class="f1"><b>Difícil</b><span>do 20º ao 40º percentil</span></div>
+    <div class="f2"><b>Médio</b><span>do 40º ao 60º percentil</span></div>
+    <div class="f3"><b>Fácil</b><span>do 60º ao 80º percentil</span></div>
+    <div class="f4"><b>Muito fácil</b><span>20% das questões com maior acerto</span></div>
+  </div>
+  <div class="en-tab"><table class="cortes">
+    <thead><tr><th scope="col">Área</th><th scope="col">Muito difícil</th><th scope="col">Difícil</th><th scope="col">Médio</th><th scope="col">Fácil</th><th scope="col">Muito fácil</th></tr></thead>
+    <tbody><tr><th scope="row">Linguagens</th><td>abaixo de 27,3%</td><td>27,3% a 36,6%</td><td>36,6% a 46,5%</td><td>46,5% a 59,0%</td><td>59,0% ou mais</td></tr><tr><th scope="row">Ciências Humanas</th><td>abaixo de 26,3%</td><td>26,3% a 34,1%</td><td>34,1% a 43,1%</td><td>43,1% a 52,4%</td><td>52,4% ou mais</td></tr><tr><th scope="row">Ciências da Natureza</th><td>abaixo de 18,5%</td><td>18,5% a 23,8%</td><td>23,8% a 29,1%</td><td>29,1% a 39,1%</td><td>39,1% ou mais</td></tr><tr><th scope="row">Matemática</th><td>abaixo de 19,0%</td><td>19,0% a 23,8%</td><td>23,8% a 28,9%</td><td>28,9% a 36,7%</td><td>36,7% ou mais</td></tr></tbody></table></div>
+  <ul>
+    <li>Os cortes são <strong>os mesmos em todos os anos</strong>, então uma questão &ldquo;difícil&rdquo; em 2009 e em 2023 tem o mesmo significado.</li>
+    <li>Cada área tem a sua régua: a Matemática, por exemplo, é comparada com as outras questões de Matemática.</li>
+    <li>A % de acerto aparece com uma casa decimal e a faixa é definida por esse valor.</li>
+  </ul>
+  <h3>Outras duas medidas, no detalhe de cada questão</h3>
+  <ul>
+    <li><strong>Acerto descontado o chute:</strong> com 5 alternativas, (% de acerto − 20) ÷ 0,8. Não muda a ordem das questões, só deixa claro quanto do acerto vem de conhecimento.</li>
+    <li><strong>Parâmetro <em>b</em> da TRI:</strong> a dificuldade do item na escala da TRI daquela edição. Compare apenas itens da mesma edição.</li>
+  </ul>
+  <p class="nota">A % de acerto reflete o público que fez a prova naquele ano, e não a dificuldade &ldquo;em si&rdquo; da questão. Use a faixa como referência para comparar questões entre si, não como medida absoluta.</p>
+</section>
+
+</div>
+<aside class="en-anos" aria-labelledby="t-anos">
+  <h2 id="t-anos">Provas por ano</h2>
+  <p>Clique no ano para abrir a página dele.</p>
+  <ul id="lista-anos">
+<li><a href="2026.html">ENEM 2026</a></li>
+<li><a href="2025.html">ENEM 2025</a></li>
+<li><a href="2024.html">ENEM 2024</a></li>
+<li><a href="2023.html">ENEM 2023</a></li>
+<li><a href="2022.html">ENEM 2022</a></li>
+<li><a href="2021.html">ENEM 2021</a></li>
+<li><a href="2020.html">ENEM 2020</a></li>
+<li><a href="2019.html">ENEM 2019</a></li>
+<li><a href="2018.html">ENEM 2018</a></li>
+<li><a href="2017.html">ENEM 2017</a></li>
+<li><a href="2016.html">ENEM 2016</a></li>
+<li><a href="2015.html">ENEM 2015</a></li>
+<li><a href="2014.html">ENEM 2014</a></li>
+<li><a href="2013.html">ENEM 2013</a></li>
+<li><a href="2012.html">ENEM 2012</a></li>
+<li><a href="2011.html">ENEM 2011</a></li>
+<li><a href="2010.html">ENEM 2010</a></li>
+<li><a href="2009.html">ENEM 2009</a></li>
+  </ul>
+  <p class="en-vazio" id="anos-vazio" hidden>Nenhum ano encontrado.</p>
+</aside>
+</div>
+<footer id="rodape"></footer>
+</main>
+
+<script>
+(function(){
+  var i=document.getElementById("busca"),ul=document.getElementById("lista-anos"),v=document.getElementById("anos-vazio");
+  var norm=function(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")};
+  var itens=[].slice.call(ul.children).map(function(li){return [li,norm(li.textContent)]});
+  if(i)i.addEventListener("input",function(){
+    var ps=norm(i.value).split(/\s+/).filter(Boolean),n=0;
+    itens.forEach(function(x){var ok=ps.every(function(p){return x[1].indexOf(p)>=0});x[0].hidden=!ok;if(ok)n++});
+    v.hidden=n>0;
+  });
+})();
+</script>
+<script>
+(function(){
+  var K="eureka-tema",r=document.documentElement,b=document.getElementById("tema"),mq=matchMedia("(prefers-color-scheme: dark)");
+  if(!b)return;
+  var efetivo=function(){var t=r.getAttribute("data-theme");return t||(mq.matches?"dark":"light")};
+  var pinta=function(){var e=efetivo();r.setAttribute("data-ef",e);b.setAttribute("aria-pressed",String(e==="dark"));
+    b.setAttribute("aria-label",e==="dark"?"Mudar para o modo claro":"Mudar para o modo escuro")};
+  b.addEventListener("click",function(){var n=efetivo()==="dark"?"light":"dark";r.setAttribute("data-theme",n);try{localStorage.setItem(K,n)}catch(e){}pinta()});
+  (mq.addEventListener?mq.addEventListener("change",pinta):mq.addListener(pinta));
+  pinta();
+})();
+</script>
+<script>
+(function(){
+  var b=document.getElementById("barra"),r=document.documentElement,l=document.getElementById("lupa"),i=document.getElementById("busca");
+  if(!b)return;
+  var mede=function(){r.style.setProperty("--hb",b.offsetHeight+"px")};
+  mede();addEventListener("resize",mede);
+  if(window.ResizeObserver)new ResizeObserver(mede).observe(b);
+  if(l&&i)l.addEventListener("click",function(){var a=b.classList.toggle("busca-aberta");l.setAttribute("aria-expanded",String(a));if(a)i.focus()});
+})();
+</script>
+</body>
+</html>
