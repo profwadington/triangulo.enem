@@ -1,0 +1,505 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Tronco de Pirâmide - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Bernoulli/00/2026] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q179/00/2026]}}\label{qs1}
+Para a festa junina de uma determinada escola, foi solicitado aos alunos que produzissem os balões de enfeite para a comemoração. Esse balão é formado por dois troncos de pirâmide nos quais as bases são hexágonos regulares de lados 8 cm e 24 cm. Além disso, as demais arestas desses troncos medem 17 cm cada. O modelo apresentado a seguir indica o formato de um desses balões:
+
+\begin{center}
+  \includegraphics[width=6.5cm]{figuras/Bernoulli-00-2026-q179-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.\allowbreak{}artesanatopassoapassoja.\allowbreak{}com.\allowbreak{}br\textgreater{}.\allowbreak{} Acesso em: 10 ago. 2023.\end{flushright}
+
+Sabe-se que os alunos devem revestir a área lateral dos troncos que compõem o balão com tecido.
+
+Para isso, é necessário cobrir uma área de, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 240 cm$^2$.
+  \item 480 cm$^2$.
+  \item 720 cm$^2$.
+  \item 1\,440 cm$^2$.
+  \item 2\,880 cm$^2$.
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [Evolucional/04/2025] - Questão 164 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q164/04/2025]}}\label{qs2}
+Um aluno planeja produzir uma lixeira, feita a partir do plástico de garrafas PET reutilizadas, em formato de um tronco de pirâmide com o topo vazado, composto de uma base quadrada e quatro faces laterais no formato de trapézios. Cada face lateral tem uma base maior de 50 cm, dois lados não paralelos de 30 cm e uma base menor de 14 cm, conforme a imagem abaixo.
+
+\begin{center}
+  \includegraphics[width=4.5cm]{figuras/Evolucional-04-2025-q164-enunciado.png}
+\end{center}
+
+Para confeccionar a lixeira, serão usadas chapas de plástico feitas a partir de garrafas PET, de forma que não haja desperdício de material. Cada garrafa gera uma placa de 40 cm$^2$, e a chapa é fina o suficiente para que sua espessura seja desprezível.
+
+Qual é a menor quantidade de garrafas PET que esse aluno deverá usar para confeccionar a lixeira?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 140
+  \item 145
+  \item 159
+  \item 164
+  \item 175
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+% ===== Questão 3 - [Evolucional/08/2025] - Questão 175 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q175/08/2025]}}\label{qs3}
+A tremonha é um recipiente que armazena temporariamente e facilita o transporte e depósito de materiais sólidos. Em uma construção civil, uma tremonha totalmente carregada de areia foi utilizada para transportar o material e despejá-lo a uma vazão constante onde seria utilizado. A tremonha é formada por uma parte superior e uma parte inferior com formatos de blocos retangulares de bases quadradas, e uma parte central com formato de tronco de pirâmide, conforme a figura a seguir:
+
+\begin{center}
+  \includegraphics[width=5cm]{figuras/Evolucional-08-2025-q175-enunciado.png}
+\end{center}
+
+Qual é o gráfico que melhor representa a altura da areia em função do volume despejado?
+
+\begin{center}
+\begin{tabular}{ccc}
+\textbf{A)} \includegraphics[height=2cm]{figuras/Evolucional-08-2025-q175-alternativaA.png} & \textbf{B)} \includegraphics[height=2cm]{figuras/Evolucional-08-2025-q175-alternativaB.png} & \textbf{C)} \includegraphics[height=2cm]{figuras/Evolucional-08-2025-q175-alternativaC.png} \\[1.2em]
+\textbf{D)} \includegraphics[height=2cm]{figuras/Evolucional-08-2025-q175-alternativaD.png} & \textbf{E)} \includegraphics[height=2cm]{figuras/Evolucional-08-2025-q175-alternativaE.png} & 
+\end{tabular}
+\end{center}
+\label{qe3}
+\end{blocoquestao}
+% ===== Questão 4 - [Somos/03/2025] - Questão 169 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q169/03/2025]}}\label{qs4}
+Patrícia pretende presentear uma amiga com uma vela decorativa. Ela foi a uma loja que tem fabricação própria desse tipo de velas e encontrou 3 modelos que lhe agradaram, todos em forma de tronco de pirâmide regular.
+
+A figura mostra os modelos de velas e suas dimensões.
+
+\begin{center}
+  \includegraphics[width=12.9cm]{figuras/Somos-03-2025-q169-enunciado.png}
+\end{center}
+
+O preço das velas é proporcional à quantidade de parafina utilizada.
+
+Dessa forma, desejando pagar o menor preço, Patrícia deve escolher a(s) vela(s)
+
+\begin{enumerate}[label=\Alph*)]
+  \item I, pois tem o maior volume.
+  \item II, pois tem o menor volume.
+  \item III, pois a soma das dimensões é a menor.
+  \item I ou II, pois a soma das dimensões é a maior.
+  \item I ou III, pois têm a mesma altura.
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+
+% ===== Questão 5 - [Somos/04/2025] - Questão 157 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q157/04/2025]}}\label{qs5}
+Chichén Itzá é um dos principais sítios arqueológicos da Península de Yucatán, no México. Foi e é uma cidade sagrada e centro de peregrinação maia fundada pelos Itzá, os chamados feiticeiros da água, no século V DC [...] o centro do poder mudou-se para a Península de Yucatán, onde os maias construíram novas cidades, muitas com características arquitetônicas semelhantes às do México central. O mais importante deles foi Chichén Itzá, cujas construções e esculturas lembram a cidade de Tula, no centro do México, a 1\,500 km de distância.
+
+\begin{flushright}\footnotesize Disponível em: www.chichenitza.com. Acesso em: 21 nov. 2023.\end{flushright}
+
+Uma dessas construções pode ser observada na imagem.
+
+\begin{center}
+  \includegraphics[width=9.5cm]{figuras/Somos-04-2025-q157-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https://pixabay.com/pt/photos/m\%C3\%A9xico- chichen-itza-pir\%C3\%A2mide-3774303/. Acesso em: 21 nov. 2023.\end{flushright}
+
+A construção mostrada na imagem se assemelha ao sólido geométrico chamado de
+
+\begin{enumerate}[label=\Alph*)]
+  \item pirâmide quadrangular.
+  \item prisma reto.
+  \item prisma oblíquo.
+  \item tronco de cone.
+  \item tronco de pirâmide.
+\end{enumerate}
+\label{qe5}
+\end{blocoquestao}
+
+% ===== Questão 6 - [Somos/03/2024] - Questão 138 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q138/03/2024]}}\label{qs6}
+Construções de toda parte do mundo e de vários períodos da história têm como arcabouço a utilização de poliedros como modelo para sua estrutura. Um dos monumentos mais notáveis é o templo de Kukulcán, uma das Sete Maravilhas do Mundo construído pela civilização maia entre os séculos VI e XII. Considere que o templo seja formado por um tronco de pirâmide regular cujas medidas aproximadas são: as áreas das bases medem 3\,600 m$^{2}$ e 900 m$^{2}$; a altura H, representada na figura a seguir,
+
+\begin{center}
+  \includegraphics[width=9.9cm]{figuras/Somos-03-2024-q138-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: www.br.freepik.com/fotos-gratis. Acesso em: 24 jan. 2024 (adaptado).\end{flushright}
+
+A partir dos valores aproximados, a área lateral do tronco de pirâmide associado, em metro quadrado, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3\,600.
+  \item 4\,500.
+  \item 5\,400.
+  \item 9\,000.
+  \item 9\,900.
+\end{enumerate}
+\label{qe6}
+\end{blocoquestao}
+
+% ===== Questão 7 - [Somos/04/2024] - Questão 176 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q176/04/2024]}}\label{qs7}
+Os vasos vitrificados são artefatos característicos muito conhecidos da arte vietnamita e possuem uma cor intensa, o que os destaca como objetos de decoração em qualquer ambiente. Eles são fabricados com uma argila rica em mica, um mineral bastante elástico e que constitui o grande diferencial das peças, capaz de suportar temperaturas altíssimas e transformar-se em uma cerâmica resistente com acabamento vitrificado. Esse tipo de vaso é apresentado na Figura 1 e sua estrutura está esquematizada na Figura 2.
+
+\begin{center}
+  \includegraphics[width=7.6cm]{figuras/Somos-04-2024-q176-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Vaso Berlim. Disponível em: www.shutterstock.com. Acesso em: 25 set. 2023 (adaptado).\end{flushright}
+
+A forma geométrica dos vasos vitrificados se assemelha ao formato de um
+
+\begin{enumerate}[label=\Alph*)]
+  \item pentaedro regular.
+  \item pirâmide retangular.
+  \item prisma de base retangular.
+  \item tronco de pirâmide triangular.
+  \item tronco de pirâmide retangular.
+\end{enumerate}
+\label{qe7}
+\end{blocoquestao}
+
+% ===== Questão 8 - [SAS/01/2024] - Questão 151 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q151/01/2024]}}\label{qs8}
+Atualmente, há uma variedade de formatos de fôrmas de gelo além da tradicional forma cúbica. É possível encontrar fôrmas de gelo com a aparência de coração, estrela, frutas, entre outros.
+
+A figura a seguir apresenta uma peça de gelo com o formato de tronco reto de pirâmide hexagonal.
+
+\begin{center}
+  \includegraphics[width=6.7cm]{figuras/SAS-01-2024-q151-enunciado.png}
+\end{center}
+
+As quantidades de cada tipo de polígono que compõe o sólido que dá forma a essa peça de gelo são
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1 hexágono e 6 triângulos isósceles.
+  \item 2 hexágonos e 6 retângulos.
+  \item 2 pentágonos e 5 trapézios isósceles.
+  \item 2 hexágonos e 6 trapézios isósceles.
+  \item 2 hexágonos e 6 trapézios retângulos.
+\end{enumerate}
+\label{qe8}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 9 - [Poliedro/05/2023] - Questão 162 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q162/05/2023]}}\label{qs9}
+Na mesa de centro de uma sala de espera, há um recipiente em forma de tronco de pirâmide com base pentagonal, cuja base inferior, que fica em contato com a mesa, tem área maior do que a base superior, a qual é aberta. Esse recipiente armazena um líquido que evapora lentamente, perfumando o ambiente.
+
+Qual é a melhor representação para a planificação do recipiente?
+
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\textbf{A)}\ \includegraphics[width=2.3cm]{figuras/Poliedro-05-2023-q162-alternativaA.png} &
+\textbf{B)}\ \includegraphics[width=2.3cm]{figuras/Poliedro-05-2023-q162-alternativaB.png} &
+\textbf{C)}\ \includegraphics[width=2.3cm]{figuras/Poliedro-05-2023-q162-alternativaC.png} &
+\textbf{D)}\ \includegraphics[width=2.3cm]{figuras/Poliedro-05-2023-q162-alternativaD.png} &
+\textbf{E)}\ \includegraphics[width=2.3cm]{figuras/Poliedro-05-2023-q162-alternativaE.png} \\
+\end{tabular}
+\end{center}
+\label{qe9}
+\end{blocoquestao}
+
+% ===== Questão 10 - [Bernoulli/07/2022] - Questão 169 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q169/07/2022]}}\label{qs10}
+Antes da implantação das urnas eletrônicas no sistema eleitoral brasileiro, um modelo simples de urna no formato de tronco de pirâmide regular de bases paralelas era utilizado, sendo ainda usado em muitos países e em votações não eleitorais no Brasil. A imagem a seguir mostra o modelo que era usado no Brasil.
+
+\begin{center}
+  \includegraphics[width=5.1cm]{figuras/Bernoulli-07-2022-q169-enunciado.png}
+\end{center}
+
+Para a fabricação do mesmo modelo de urna mostrado na imagem, uma fábrica utiliza seis placas de MDF (Medium Density Fiberboard).
+
+De acordo com o exposto, os formatos das placas usadas pela fábrica para a confecção de uma dessas urnas são
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1 quadrado e 5 trapézios isósceles.
+  \item 1 trapézio isósceles e 5 retângulos.
+  \item 3 quadrados e 3 trapézios isósceles.
+  \item 2 quadrados e 4 trapézios isósceles.
+  \item 2 quadrados e 4 trapézios retângulos.
+\end{enumerate}
+\label{qe10}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 11 - [Poliedro/02/2022] - Questão 165 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q165/02/2022]}}\label{qs11}
+Observe a planificação da embalagem utilizada por uma confeiteira para comercializar bolos, representada na figura. Considere que as faces trapezoidais são congruentes entre si e que as faces hexagonais são polígonos regulares.
+
+\begin{center}
+  \includegraphics[width=10.0cm]{figuras/Poliedro-02-2022-q165-enunciado.png}
+\end{center}
+
+Após ser montada, a embalagem adquire a forma de um poliedro convexo denominado
+
+\begin{enumerate}[label=\Alph*)]
+  \item prisma.
+  \item pirâmide.
+  \item octaedro regular.
+  \item tronco de prisma.
+  \item tronco de pirâmide.
+\end{enumerate}
+\label{qe11}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 12 - [SAS/05/2022] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q168/05/2022]}}\label{qs12}
+Uma empresa de construção civil fabrica bases de concreto no formato de tronco de pirâmide, destinadas à sustentação de monumentos. O desenho arquitetônico de uma dessas bases é construído a partir da seção de uma pirâmide de base quadrangular. A figura 1 mostra o desenho dessa pirâmide e as indicações das medidas da altura e da aresta da base dela, e a figura 2 mostra a indicação da altura do corte e a base de concreto obtida após a seção.
+
+\begin{center}
+  \includegraphics[width=10.7cm]{figuras/SAS-05-2022-q168-enunciado.png}
+\end{center}
+
+Sabe-se que o volume de concreto utilizado na construção de cada base corresponde a 92\% do volume dela.
+
+O volume de concreto, em m$^{3}$, que deverá ser empregado na construção da base indicada na figura 2 é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}15.
+  \item 1{,}25.
+  \item 8{,}05.
+  \item 8{,}75.
+  \item 9{,}20.
+\end{enumerate}
+\label{qe12}
+\end{blocoquestao}
+
+% ===== Questão 13 - [Somos/02/2021] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q155/02/2021]}}\label{qs13}
+Um marceneiro possui uma peça de madeira maciça, em formato de pirâmide, com base quadrada, de 80 cm de lado na base e altura de 1{,}40 m. Ele decidiu que dessa peça fará um banquinho em formato de tronco de pirâmide, de tal modo que o assento desse banco (parte superior) tenha lado medindo 60 cm. O esboço do projeto pode ser verificado na imagem a seguir.
+
+\begin{center}
+  \includegraphics[width=9.5cm]{figuras/Somos-02-2021-q155-enunciado.png}
+\end{center}
+
+Para que o objetivo desse marceneiro seja atingido, a que distância (h) da base dessa peça, em metros, deverá ser o corte?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}20
+  \item 0{,}35
+  \item 0{,}47
+  \item 0{,}60
+  \item 1{,}05
+\end{enumerate}
+\label{qe13}
+\end{blocoquestao}
+% ===== Questão 14 - [SAS/01/2019] - Questão 141 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q141/01/2019]}}\label{qs14}
+Um restaurante deseja encomendar tigelas para servir sopas, a especialidade do lugar. O dono do estabelecimento pediu à empresa responsável pela fabricação que esses recipientes tivessem um formato que concedesse charme ao prato. A empresa ofereceu um esboço do formato da tigela, que possuirá forma de tronco de pirâmide reta com bases quadradas medindo 9 cm e 16 cm de lado, como na imagem a seguir.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/SAS-01-2019-q141-enunciado.png}
+\end{center}
+
+Desprezando-se a espessura da tigela e considerando que ela foi projetada para uma capacidade de 1,470 mL, conclui-se que a altura dessa tigela mede, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 8{,}61 cm.
+  \item 9{,}16 cm.
+  \item 12{,}6 cm.
+  \item 17{,}2 cm.
+  \item 26{,}1 cm.
+\end{enumerate}
+\label{qe14}
+\end{blocoquestao}
+% ===== Questão 15 - [SAS/02/2019] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q137/02/2019]}}\label{qs15}
+Ao preparar a exposição de uma escultura, um museu encomendou uma base de apoio maciça com formato de um tronco de pirâmide, com dimensões indicadas na imagem.
+
+\begin{center}
+  \includegraphics[width=0.45\linewidth]{figuras/SAS-02-2019-q137-enunciado.png}
+\end{center}
+
+A quantidade de material necessária para a confecção dessa base é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 52 m³.
+  \item 60 m³.
+  \item 76 m³.
+  \item 112 m³.
+  \item 156 m³.
+\end{enumerate}
+\label{qe15}
+\end{blocoquestao}
+% ===== Questão 16 - [SAS/02/2019] - Questão 158 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q158/02/2019]}}\label{qs16}
+A imagem a seguir representa uma barra de ouro em um formato muito utilizado.
+
+\begin{center}
+  \includegraphics[width=0.4\linewidth]{figuras/SAS-02-2019-q158-enunciado.png}
+\end{center}
+
+O modelo geométrico utilizado como molde dessa barra de ouro é um sólido do tipo
+
+\begin{enumerate}[label=\Alph*)]
+  \item prisma reto com base retangular.
+  \item prisma reto com base trapezoidal.
+  \item prisma oblíquo com base retangular.
+  \item tronco de pirâmide reta com base retangular.
+  \item tronco de pirâmide reta com base trapezoidal.
+\end{enumerate}
+\label{qe16}
+\end{blocoquestao}
+% ===== Questão 17 - [SAS/03/2018] - Questão 175 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q175/03/2018]}}\label{qs17}
+A imagem mostra um haltere em cujas extremidades existem pesos maciços idênticos. Cada peso tem a forma de um poliedro convexo composto por um prisma hexagonal regular reto. Em cada base desse prisma, encontra-se, perfeitamente justaposto, um tronco de pirâmide hexagonal regular reto de bases paralelas.
+
+\begin{center}
+  \includegraphics[width=0.35\linewidth]{figuras/SAS-03-2018-q175-enunciado.png}
+\end{center}
+
+Os pesos nas extremidades do haltere têm sua massa distribuída uniformemente, e o material de que são feitos tem densidade de 7{,}5 g/cm³. Os poliedros que dão forma aos pesos possuem as medidas a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\multirow{2}{*}{\textbf{Prisma}} & Área da base & 160 cm² \\ \cline{2-3}
+ & Altura & 9 cm \\ \hline
+\multirow{2}{*}{\textbf{Tronco de pirâmide}} & Área da base menor & 40 cm² \\ \cline{2-3}
+ & Altura & 3 cm \\ \hline
+\end{tabular}
+\end{center}
+
+Desconsiderando a massa da haste central que conecta as extremidades, a massa total do haltere é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 30{,}0 kg.
+  \item 25{,}8 kg.
+  \item 25{,}2 kg.
+  \item 15{,}0 kg.
+  \item 12{,}9 kg.
+\end{enumerate}
+\label{qe17}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Tronco de Pirâmide}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & E & 2 & A & 3 & A & 4 & B & 5 & E \\ \cline{1-10}
+6 & C & 7 & E & 8 & D & 9 & E & 10 & D \\ \cline{1-10}
+11 & E & 12 & C & 13 & B & 14 & B & 15 & C \\ \cline{1-10}
+16 & D & 17 & A \\ \cline{1-4}
+\end{longtable}
+
+
+\end{document}

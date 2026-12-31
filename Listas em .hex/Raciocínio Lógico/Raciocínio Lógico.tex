@@ -1,0 +1,2753 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{noto}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Raciocínio Lógico - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Bernoulli/02/2025] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q142/02/2025]}}\label{qs1}
+Uma pessoa acabou de se mudar e planeja colocar uma mesa em sua sala de jantar. Para auxiliar no melhor aproveitamento do espaço disponível foi contratado um designer de interiores. O morador apresentou cinco ideias para o posicionamento dessa mesa, sendo que as linhas tracejadas representam as portas desse local, como apresentado no esquema a seguir:
+
+\begin{center}
+  \includegraphics[width=8.8cm]{figuras/Bernoulli-02-2025-q142-enunciado.png}
+\end{center}
+
+Após analisar as propostas, o designer apresentou algumas condições para o posicionamento da mesa de jantar, de acordo com o formato e a quantidade de lugares, a fim de aproveitar melhor o espaço da sala:
+
+\begin{itemize}
+  \item Se a mesa é quadrada e tem exatamente 4 lugares, ela deverá ser posicionada em frente à porta 1;
+  \item Se a mesa é redonda ou tem 6 lugares ao todo, então ela não deve estar encostada na parede;
+  \item Se a mesa é quadrada, ela deve estar posicionada de frente para a janela.
+\end{itemize}
+
+Sabendo que o morador comprou uma mesa quadrada com 6 lugares e seguindo as determinações do designer, a mesa deverá ser posicionada na região
+
+\begin{enumerate}[label=\Alph*)]
+  \item A.
+  \item B.
+  \item C.
+  \item D.
+  \item E.
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [Bernoulli/02/2025] - Questão 157 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q157/02/2025]}}\label{qs2}
+No jogo de lógica Fantasma Blitz, cinco peças de madeira ficam na mesa à espera de serem apanhadas: um fantasma branco, uma garrafa verde, um rato cinza, um livro azul e uma poltrona vermelha. Cada carta do baralho mostra imagens de dois desses objetos, com um ou ambos os objetos coloridos de forma errada. Se, na carta retirada, um dos objetos está colorido corretamente, então os jogadores precisam pegar o objeto da cor correta. Se ambos os objetos são coloridos incorretamente, então os jogadores devem pegar o único objeto e cor não representados naquela carta.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.comparajogos.com.br\textgreater{}. Acesso em: 14 nov. 2024. [Fragmento adaptado]\end{flushright}
+
+Em certa rodada desse jogo, não havia peças pintadas corretamente na carta virada para cima. Nela estavam representados o rato, que estava com a cor da garrafa na peça de madeira, e o fantasma, que estava com a cor da poltrona na peça de madeira.
+
+De acordo com as informações apresentadas, o objeto a ser apanhado nessa rodada é o da cor
+
+\begin{enumerate}[label=\Alph*)]
+  \item azul.
+  \item cinza.
+  \item verde.
+  \item branca.
+  \item vermelha.
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+
+% ===== Questão 3 - [Bernoulli/03/2025] - Questão 178 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q178/03/2025]}}\label{qs3}
+Em um determinado jogo de adivinhação, os participantes tentam descobrir o valor de um número natural premiado com base em algumas dicas fornecidas durante a competição. Em certo momento, as seguintes pistas sobre o número premiado foram dadas aos participantes:
+
+\begin{itemize}
+  \item Se o número premiado for múltiplo de 3, então ele será maior que 10.
+  \item Se o número premiado for maior que 10, então ele será um número ímpar.
+\end{itemize}
+
+Sabendo que ambas as dicas são verdadeiras, cinco participantes escreveram palpites a respeito de qual seria o número premiado, conforme mostrado na tabela a seguir, sendo que um desses é justamente o número correto.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Jogador} & \textbf{I} & \textbf{II} & \textbf{III} & \textbf{IV} & \textbf{V} \\ \hline
+Palpite & 36 & 42 & 9 & 24 & 27 \\ \hline
+\end{tabular}
+\end{center}
+
+De acordo com os palpites, o jogador que acertou o número premiado foi o
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+
+% ===== Questão 4 - [Bernoulli/05/2025] - Questão 156 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q156/05/2025]}}\label{qs4}
+O gerente de um supermercado, a fim de agilizar o atendimento aos clientes, destinará os caixas 1, 2 e 3 exclusivamente às modalidades de pagamento PIX, Cartão (crédito ou débito) e Dinheiro em espécie, não necessariamente nessa ordem. Cada um desses terminais poderá receber apenas uma das modalidades de pagamento, ao passo que os demais terminais da loja funcionarão sem exclusividade. A princípio, os operadores de caixa André, Breno e Caio atenderão nos terminais exclusivos e poderão escolher, conforme suas preferências, qual modalidade de pagamento desejam receber. Sobre essas escolhas, sabe-se que:
+
+\begin{itemize}
+  \item André não quer ficar no caixa 1.
+  \item Breno não gosta de lidar com dinheiro em espécie.
+  \item Caio não gosta de cartões nem de PIX.
+  \item O operador que ficará no caixa 3 não atenderá Cartão nem PIX.
+  \item Caso um cliente chegue no caixa 1 para pagar com PIX, ele deverá ir a outro caixa.
+\end{itemize}
+
+De acordo com essas informações, tem-se que o operador e a modalidade do caixa 2 são, respectivamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item André e PIX.
+  \item Breno e PIX.
+  \item Caio e Dinheiro.
+  \item André e Cartão.
+  \item Breno e Cartão.
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+
+% ===== Questão 5 - [Evolucional/02/2025] - Questão 157 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q157/02/2025]}}\label{qs5}
+Campo Minado é um jogo de lógica formado por uma grade de quadrados e em alguns desses quadrados há minas. O objetivo do jogo é revelar todos os quadrados que não contêm minas, evitando aqueles que as escondem. Ao ter certeza de que um quadrado tem uma mina, o jogador deve identificá-lo com uma bandeira, para não revelá-lo posteriormente. Caso um quadrado com uma mina seja revelado, o jogador perde a partida imediatamente; caso contrário, será exibido um número que indica a quantidade de minas totais presentes entre os oito quadrados adjacentes.
+
+Uma pessoa está jogando Campo Minado em uma grade de 10 por 10 quadrados, que contém 20 minas. Após algumas jogadas, ela chegou na situação ilustrada a seguir, na qual todas as minas identificadas estão corretas:
+
+\begin{center}
+  \includegraphics[width=6cm]{figuras/Evolucional-02-2025-q157-enunciado.png}
+\end{center}
+
+Qual dos quadrados indicados pelo ponto de interrogação com certeza esconde uma mina?
+
+\begin{enumerate}[label=\Alph*)]
+  \item B3, pois está adjacente a um 3 que tem apenas uma mina descoberta.
+  \item D7, pois está adjacente a um 2 com apenas uma mina descoberta.
+  \item F6, pois está adjacente a um 3 com nenhuma mina descoberta.
+  \item H5, pois está adjacente a um 1 que já tem uma mina descoberta.
+  \item J3, pois está adjacente a um 4 que tem apenas uma mina descoberta.
+\end{enumerate}
+\label{qe5}
+\end{blocoquestao}
+% ===== Questão 6 - [Somos/01/2025] - Questão 152 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q152/01/2025]}}\label{qs6}
+Para estimular os alunos a entrar e participar das aulas on-line, a professora organizou uma competição entre eles, de modo que os 3 primeiros que respondessem às atividades durante uma semana, de segunda a sexta-feira, ganhariam pontos da seguinte forma: ao final dos cinco dias, os três primeiros colocados ganhariam um ponto, cada um.
+
+Para isso, a professora iria contabilizar quantas vezes cada aluno ficou entre os 1$^{o}$, 2$^{o}$ e 3$^{o}$ lugares. Ela montou uma tabela considerando todos os dias de uma semana e o nome dos alunos na ordem em que eles foram respondendo:
+
+\begin{center}
+{\small\setlength{\tabcolsep}{3pt}\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+\hline
+\textbf{Lugar} & \textbf{Segunda-feira} & \textbf{Terça-feira} & \textbf{Quarta-feira} & \textbf{Quinta-feira} & \textbf{Sexta-feira} \\ \hline
+1o & João Paulo & João Paulo & Ana Maria & Ana Maria & Bernardo \\ \hline
+2o & Victor & Gabrielle & Victor & João Paulo & Gabrielle \\ \hline
+3o & Gabrielle & Victor & Gabrielle & Bernardo & Victor \\ \hline
+4o & Ana Maria & Bernardo & Bernardo & Victor & João Paulo \\ \hline
+5o & Bernardo & Ana Maria & João Paulo & Gabrielle & Ana Maria \\ \hline
+\end{tabularx}}
+\end{center}
+
+Os três alunos que ganharam pontos foram
+
+\begin{enumerate}[label=\Alph*)]
+  \item Ana Maria, Bernardo e João Paulo.
+  \item Ana Maria, Gabrielle e João Paulo.
+  \item Ana Maria, João Paulo e Victor.
+  \item Gabrielle, João Paulo e Bernardo.
+  \item Gabrielle, João Paulo e Victor.
+\end{enumerate}
+\label{qe6}
+\end{blocoquestao}
+
+% ===== Questão 7 - [Bernoulli/01/2024] - Questão 157 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q157/01/2024]}}\label{qs7}
+Bernardo, Caio, Jean, Lucas e Pedro são amigos casados com cinco mulheres de diferentes nacionalidades: Anne, Catherine, Louise, Marie e Sophie. As mulheres têm as seguintes nacionalidades, conforme seus países de origem: argelina (Argélia – África), belga (Bélgica – Europa), canadense (Canadá – América), francesa (França – Europa) e gabonesa (Gabão – África), não necessariamente nessa ordem. Os cinco casais se encontraram para jogar boliche e, em um momento desse encontro, Pedro e Sophie foram para a pista de boliche para jogar. Nesse momento, Catherine, que é gabonesa, foi ao banheiro com a esposa de Jean, Marie, que é argelina. Além disso, o marido de Louise, que não é francesa, conversava com a esposa de Pedro, que não é europeia, fora da pista de boliche. Sabe-se que a esposa de Lucas não nasceu na Europa e que a esposa de Bernardo nesse mesmo momento estava na pista de boliche ou no banheiro.
+
+De acordo com as informações dadas, a esposa de Caio é
+
+\begin{enumerate}[label=\Alph*)]
+  \item argelina.
+  \item belga.
+  \item canadense.
+  \item francesa.
+  \item gabonesa.
+\end{enumerate}
+\label{qe7}
+\end{blocoquestao}
+
+% ===== Questão 8 - [Bernoulli/02/2024] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q137/02/2024]}}\label{qs8}
+No jogo Detetive, um grupo de pessoas forma um círculo e cada jogador sorteia um papel. Em um dos papéis, está escrito “assassino” e, em outro, “detetive”. Nos demais, está escrito “vítima”. A função do assassino é matar todas as vítimas dando uma piscada para elas, sendo uma piscada por pessoa, de forma que o detetive não perceba. Quando o assassino pisca para uma vítima, ela deve dizer: “Morri”. A função do detetive é descobrir quem é o assassino. Se descobrir quem ele é, deve dizer: “Preso em nome da lei”. A brincadeira acaba quando todas as vítimas morrem ou quando o assassino é preso. Aí, é feito um novo sorteio.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://mapadobrincar.folha.com.br\textgreater{}. Acesso em: 11 dez. 2023 (Adaptação).\end{flushright}
+
+Em uma rodada do jogo Detetive, Otávio, que é o detetive da rodada, recebeu a seguinte informação de uma pessoa externa ao jogo: “O assassino vai piscar agora para o Paulo ou para a Mariana”.
+
+Sabendo que estão no jogo Otávio, Marcos, Paulo e Mariana, e que essa informação externa é verdadeira, Otávio pode concluir que: se Marcos
+
+\begin{enumerate}[label=\Alph*)]
+  \item piscar agora para Paulo e Mariana, Marcos não é o assassino.
+  \item piscar agora para Paulo ou Mariana, Marcos não é o assassino.
+  \item não piscar agora para Paulo ou Mariana, Marcos é o assassino.
+  \item não piscar agora para Paulo nem Mariana, Marcos é o assassino.
+  \item não piscar agora para Paulo nem Mariana, Marcos não é o assassino.
+\end{enumerate}
+\label{qe8}
+\end{blocoquestao}
+
+% ===== Questão 9 - [Bernoulli/03/2024] - Questão 175 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q175/03/2024]}}\label{qs9}
+Em um determinado jogo, os personagens têm atributos básicos que podem ser potencializados com os chamados bônus de atributos. Cada jogada se inicia com o jogador da vez lançando um dado comum com as faces numeradas de 1 a 6. Caso o resultado seja par, ele faz a ação proposta pela primeira carta do monte. Caso o resultado seja ímpar, passa a valer a negativa do que diz o conteúdo dessa carta. Em sua vez, certo jogador obteve o número 5 no dado e retirou a seguinte carta do monte:
+
+“Se utilizar o bônus de atributo, então não venda sua armadura.”
+
+A ação que deve ser considerada pelo jogador é a de
+
+\begin{enumerate}[label=\Alph*)]
+  \item não utilizar o bônus de atributo ou não vender a armadura.
+  \item não utilizar o bônus de atributo ou vender a armadura.
+  \item utilizar o bônus de atributo e não vender a armadura.
+  \item utilizar o bônus de atributo ou vender a armadura.
+  \item utilizar o bônus de atributo e vender a armadura.
+\end{enumerate}
+\label{qe9}
+\end{blocoquestao}
+
+% ===== Questão 10 - [Bernoulli/04/2024] - Questão 164 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q164/04/2024]}}\label{qs10}
+Em uma atividade de Literatura, os alunos foram convidados a reescrever contos infantis clássicos mudando algum dos elementos da história a fim de instigar a criatividade. Em um dos roteiros elaborados pelos estudantes, foi proposta uma releitura do conto “João e Maria” envolvendo seis personagens: João, Maria, o lenhador, a dona de casa, o gato e a bruxa. Sabe-se que João e Maria são irmãos e filhos do lenhador e da dona de casa. Na versão dos estudantes, todos os personagens moram em uma das duas casas: a de doces ou a do vilarejo. João mora na casa de doces, o gato não se separa da bruxa, a dona de casa não mora sozinha, Maria mora com apenas um dos pais, a dona de casa mora na casa do vilarejo e o lenhador mora na mesma casa que o gato.
+
+Ao todo, a quantidade de personagens, entre os descritos, que moram na casa do vilarejo é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 2.
+  \item 3.
+  \item 4.
+  \item 5.
+\end{enumerate}
+\label{qe10}
+\end{blocoquestao}
+
+% ===== Questão 11 - [Bernoulli/05/2024] - Questão 143 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q143/05/2024]}}\label{qs11}
+Um professor realizou uma pesquisa a respeito das preferências de lazer e dos hábitos de sono dos alunos de sua turma. Depois disso, ele selecionou as preferências de lazer e os hábitos de sono de três estudantes (Fred, Hugo e Conrado) e criou um desafio para que os outros alunos tentassem resolver. Ele informou aos alunos que um dos estudantes selecionados gosta de jogar futebol, o outro gosta de tocar violão e o outro gosta de jogar videogame, não necessariamente nessa ordem, e que um deles tem o hábito de dormir 7 horas por noite, um outro, 9 horas, e um terceiro, 10 horas, regularmente. Adicionalmente, ele deu as seguintes dicas:
+
+“Quem gosta de tocar violão dorme menos que 9 horas por noite.
+
+Hugo gosta de jogar futebol, mas não dorme 10 horas por noite.
+
+Conrado não toca violão.”
+
+Sendo assim, com relação às preferências de lazer e hábitos de sono dos três estudantes em questão, tem-se que o nome de quem dorme mais horas por noite e a sua respectiva preferência de lazer são:
+
+\begin{enumerate}[label=\Alph*)]
+  \item Fred, violão.
+  \item Hugo, futebol.
+  \item Conrado, futebol.
+  \item Fred, videogame.
+  \item Conrado, videogame.
+\end{enumerate}
+\label{qe11}
+\end{blocoquestao}
+
+% ===== Questão 12 - [SAS/05/2024] - Questão 180 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q180/05/2024]}}\label{qs12}
+Quatro amigos irão ao cinema juntos. Para isso, eles pretendem contratar um serviço de táxi por aplicativo, que os buscará em suas casas e os levará até o \textit{shopping}. Pensando em reduzir os custos, será solicitado apenas um veículo, de modo que o motorista passará na casa de cada um.
+
+Sendo A, B, C e D os locais onde cada pessoa mora, o quadro a seguir apresenta a distância, em quilômetro, entre as casas das quatro pessoas.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{} & \textbf{A} & \textbf{B} & \textbf{C} & \textbf{D} \\ \hline
+\textbf{A} & - & 10 & 9 & 7 \\ \hline
+\textbf{B} & 10 & - & 5 & 11 \\ \hline
+\textbf{C} & 9 & 5 & - & 3 \\ \hline
+\textbf{D} & 7 & 11 & 3 & - \\ \hline
+\end{tabular}
+\end{center}
+
+Sabe-se que a pessoa que mora no local B deve ser a última a embarcar, pois é a que mora mais perto do \textit{shopping}.
+
+Qual é a ordem de embarque que o solicitante da corrida deve inserir no aplicativo para que a distância percorrida seja a menor possível?
+
+\begin{enumerate}[label=\Alph*)]
+  \item A $\to$ C $\to$ D $\to$ B
+  \item A $\to$ D $\to$ C $\to$ B
+  \item C $\to$ A $\to$ D $\to$ B
+  \item C $\to$ D $\to$ A $\to$ B
+  \item D $\to$ A $\to$ C $\to$ B
+\end{enumerate}
+\label{qe12}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 13 - [Bernoulli/01/2023] - Questão 170 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q170/01/2023]}}\label{qs13}
+O jogo “Semáforo” foi criado pelo matemático inglês Alan Parr, em 1998, sendo disputado em um tabuleiro com 12 casas. Nesse jogo, há 24 peças disponíveis, sendo 8 verdes no formato circular, 8 amarelas no formato triangular e 8 vermelhas no formato quadrado. De acordo com as regras do jogo, as peças verdes podem ocupar qualquer casa vazia, as peças amarelas só podem substituir as verdes e as vermelhas só podem substituir as amarelas, porém, as vermelhas não são substituídas, permanecendo na mesma posição até o fim da partida. Vence aquele que alinhar três peças de mesma cor.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://ludosofia.com.br\textgreater{}. Acesso em: 4 nov. 2022 (Adaptação).\end{flushright}
+
+A imagem a seguir mostra meados de uma partida do jogo “Semáforo”.
+
+\begin{center}
+  \includegraphics[width=5.8cm]{figuras/Bernoulli-01-2023-q170-enunciado.png}
+\end{center}
+
+Após a jogada apresentada na imagem, de acordo com as regras do jogo, a quantidade de casas nas quais poderia ser inserida uma peça amarela é exatamente igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 2.
+  \item 3.
+  \item 6.
+  \item 9.
+\end{enumerate}
+\label{qe13}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 14 - [Bernoulli/02/2023] - Questão 167 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q167/02/2023]}}\label{qs14}
+Em um jogo de plataforma para videogames, o jogador guia seu personagem para desviar de obstáculos que vão de encontro a ele. Para desviar dos obstáculos, o jogador pode saltar uma vez ou utilizar um salto duplo, sendo que, após o salto duplo, os dois próximos saltos devem ser simples, para que ele possa utilizar novamente o salto duplo.
+
+Em uma partida, o jogador planejou a seguinte sequência de saltos, em que o X representa os saltos que ele ainda não determinou.
+
+\begin{itemize}
+  \item 1º: Duplo
+  \item 2º: X
+  \item 3º: X
+  \item 4º: X
+  \item 5º: Simples
+  \item 6º: Duplo
+\end{itemize}
+
+De acordo com as informações e a regra do jogo, na sequência dada,
+
+\begin{enumerate}[label=\Alph*)]
+  \item o quarto salto pode ser duplo.
+  \item o terceiro salto pode ser duplo.
+  \item ocorrerão três saltos duplos no total.
+  \item ocorrerão três saltos simples no total.
+  \item ocorrerão quatro saltos simples no total.
+\end{enumerate}
+\label{qe14}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 15 - [Bernoulli/02/2023] - Questão 169 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q169/02/2023]}}\label{qs15}
+Durante uma partida de um jogo de tabuleiro, em sua jogada, um dos participantes se deparou com a seguinte situação:
+
+\begin{center}
+  \includegraphics[width=14.7cm]{figuras/Bernoulli-02-2023-q169-enunciado.png}
+\end{center}
+
+Na origem da jogada, ele se encontra na casa representada pelo x na imagem, e, para jogar, irá utilizar um dado cúbico, honesto, numerado de 1 a 6.
+
+Sabendo-se que o número retirado foi ímpar, esse jogador, necessariamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item retornou à casa de origem.
+  \item alcançou a linha de chegada.
+  \item não retornou à casa de origem.
+  \item avançou em direção à linha de chegada.
+  \item regrediu no tabuleiro em relação à casa de origem.
+\end{enumerate}
+\label{qe15}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 16 - [Bernoulli/02/2023] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q179/02/2023]}}\label{qs16}
+Ao levar o filho para escolher seu presente de aniversário, seus pais decidiram pelo seguinte:
+
+Enquanto o pai realizava as compras de supermercado em uma determinada loja, a mãe levaria o filho para a loja de jogos.
+
+Nesta loja, o filho optou por dois jogos, um de corrida e um de futebol. Sua mãe lhe disse que iria aguardar o retorno do pai, para avaliar financeiramente se, após as compras de supermercado, seria possível comprar os jogos, com as seguintes condições:
+
+“Se seu pai chegar e a compra ficar abaixo do esperado, podemos comprar os dois jogos,
+
+caso contrário você pode escolher apenas um deles.”
+
+Após esperar algum tempo, decidiram mesmo sem o retorno do pai.
+
+Dessa forma, a criança, necessariamente, saiu da loja com
+
+\begin{enumerate}[label=\Alph*)]
+  \item nenhum dos jogos.
+  \item o jogo de futebol.
+  \item o jogo de corrida.
+  \item algum dos jogos.
+  \item ambos os jogos.
+\end{enumerate}
+\label{qe16}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 17 - [Bernoulli/03/2023] - Questão 138 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q138/03/2023]}}\label{qs17}
+Existe uma grande variedade de regras de Bingo, com diferentes padrões de sorteio, marcação e possibilidades de vitória. As mais utilizadas são:
+
+\begin{itemize}
+  \item Cada jogador pode usar de 1 a 4 cartelas de 25 números aleatórios de 1 a 75;
+  \item A cada rodada, um número é sorteado e o jogador verifica se ele está na sua cartela;
+  \item O jogador completa sua cartela marcando os números sorteados;
+  \item O objetivo é completar linhas, colunas ou diagonais.
+\end{itemize}
+
+Nas cartelas há 5 colunas, B, I, N, G e O, sendo que na coluna B há números de 1 a 15, na coluna I há números de 16 a 30, na coluna N há números de 31 a 45, na coluna G há números de 46 a 60, e na coluna O há números de 61 a 75.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.jogatina.com\textgreater{}. Acesso em: 14 maio 2021 (Adaptação).\end{flushright}
+
+Em um jogo de Bingo beneficente que segue as regras apresentadas no texto, cada jogador possui apenas uma cartela. Após o sorteio dos cinco primeiros números, o jogador A gritou “Bingo” indicando que havia completado uma coluna de sua cartela.
+
+Os jogadores B e C fizeram uma conferência dos números da mesma coluna correspondente à coluna ganhadora do jogador A. O jogador B verificou que os números da sua coluna correspondente eram iguais aos números da coluna vencedora subtraídos de uma unidade. Já o jogador C verificou que na sua coluna correspondente havia três dos cinco números que foram sorteados.
+
+As cartelas dos jogadores A, B e C podem ser vistas a seguir.
+
+Jogador A Jogador B Jogador C
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{B} & \textbf{I} & \textbf{N} & \textbf{G} & \textbf{O} \\ \hline
+14 & 30 & 44 & 47 & 73 \\ \hline
+4 & 17 & 36 & 59 & 65 \\ \hline
+9 & 22 & 41 & 53 & 70 \\ \hline
+12 & 29 & 33 & 48 & 61 \\ \hline
+13 & 19 & 39 & 60 & 66 \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{B} & \textbf{I} & \textbf{N} & \textbf{G} & \textbf{O} \\ \hline
+15 & 29 & 45 & 46 & 61 \\ \hline
+10 & 16 & 31 & 58 & 63 \\ \hline
+13 & 21 & 42 & 52 & 75 \\ \hline
+2 & 28 & 32 & 47 & 74 \\ \hline
+7 & 18 & 34 & 59 & 65 \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{B} & \textbf{I} & \textbf{N} & \textbf{G} & \textbf{O} \\ \hline
+1 & 29 & 35 & 60 & 62 \\ \hline
+8 & 17 & 38 & 48 & 67 \\ \hline
+3 & 25 & 36 & 51 & 71 \\ \hline
+15 & 26 & 40 & 59 & 64 \\ \hline
+11 & 21 & 42 & 49 & 72 \\ \hline
+\end{tabular}
+\end{center}
+
+De acordo com o exposto, a coluna que o jogador A conseguiu completar foi a
+
+\begin{enumerate}[label=\Alph*)]
+  \item B.
+  \item I.
+  \item N.
+  \item G.
+  \item O.
+\end{enumerate}
+\label{qe17}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 18 - [Bernoulli/03/2023] - Questão 144 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q144/03/2023]}}\label{qs18}
+Um professor resolveu criar um jogo baseado no formato do clássico “Pedra, papel e tesoura” para mostrar os tipos de materiais recicláveis para os alunos. Dessa maneira, no início do jogo, cada aluno recebe quatro cartas diferentes, uma carta para cada rodada, em que cada carta representa um tipo de material reciclável: metal, vidro, plástico e papel.
+
+Sabe-se que devem ser obedecidas algumas regras: caso os materiais sejam iguais, haverá empate; nos outros casos, haverá vencedor. Cada jogador ganha 1 ponto por rodada vencida e não pontua em caso de empate. Os resultados possíveis para cada disputa estão apresentados no quadro a seguir:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Material} & \textbf{Metal} & \textbf{Vidro} & \textbf{Plástico} & \textbf{Papel} \\ \hline
+Metal & Empate & Metal & Metal & Papel \\ \hline
+Vidro & Metal & Empate & Vidro & Papel \\ \hline
+Plástico & Metal & Vidro & Empate & Plástico \\ \hline
+Papel & Papel & Papel & Plástico & Empate \\ \hline
+\end{tabular}
+\end{center}
+
+Diego e Alan estão disputando esse jogo. Na primeira rodada, os dois jogaram metal. Na segunda rodada, Diego jogou plástico e Alan jogou papel. Diego pretende jogar vidro e papel, nessa ordem, nas duas rodadas seguintes. Considere que não ocorreu outro empate nas duas últimas rodadas.
+
+Dessa maneira, o placar final do jogo foi:
+
+\begin{enumerate}[label=\Alph*)]
+  \item Diego 1 $\times$ 1 Alan.
+  \item Diego 2 $\times$ 1 Alan.
+  \item Diego 2 $\times$ 2 Alan.
+  \item Diego 3 $\times$ 0 Alan.
+  \item Diego 4 $\times$ 0 Alan.
+\end{enumerate}
+\label{qe18}
+\end{blocoquestao}
+
+% ===== Questão 19 - [Bernoulli/03/2023] - Questão 153 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q153/03/2023]}}\label{qs19}
+Dois jovens decidem criar um jogo para passar o tempo. Um deles deve pensar em um número entre 0 e 100, que deve ser adivinhado pelo outro jogador. O jogador que deve adivinhar o número anuncia, a cada rodada, um número inteiro entre 0 e 100, e o outro jogador deve responder de forma correta se o número anunciado é maior, menor ou igual ao número pensado. Ganha o jogo aquele que anunciar menos números até chegar ao número correto. O jogador que deve adivinhar o número decide implementar uma estratégia minimizadora do teto da quantidade de palpites possíveis até se chegar à resposta correta. Sob essa estratégia, o jogador que deve adivinhar o número o fará em uma quantidade máxima de palpites igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5.
+  \item 6.
+  \item 7.
+  \item 8.
+  \item 9.
+\end{enumerate}
+\label{qe19}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 20 - [Bernoulli/03/2023] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q155/03/2023]}}\label{qs20}
+Para selecionar alunos para uma bolsa de estudos de Iniciação Científica, o Departamento de Exatas de determinada escola técnica classifica os alunos conforme a soma entre a média, a mediana e a moda das notas que eles obtiveram no último bimestre. É selecionado o aluno que obtiver a maior soma.
+
+A tabela a seguir mostra as notas de 5 alunos que se aplicaram à vaga.
+
+\begin{center}
+{\small\setlength{\tabcolsep}{3pt}\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+\hline
+\textbf{Aluno} & \textbf{Notas} &  &  &  &  &  &  \\ \hline
+ & Matemática & Linguagens & Natureza & Humanidades & Itinerário & Eletiva 1 & Eletiva 2 \\ \hline
+Aluno 1 & 10 & 5 & 5 & 2 & 5 & 5 & 10 \\ \hline
+Aluno 2 & 0 & 1 & 2 & 8 & 8 & 8 & 8 \\ \hline
+Aluno 3 & 9 & 8 & 6 & 7 & 7 & 6 & 6 \\ \hline
+Aluno 4 & 8 & 0 & 2 & 8 & 7 & 9 & 8 \\ \hline
+Aluno 5 & 9 & 9 & 9 & 0 & 2 & 3 & 3 \\ \hline
+\end{tabularx}}
+\end{center}
+
+O aluno selecionado para a bolsa de estudos será o
+
+\begin{enumerate}[label=\Alph*)]
+  \item aluno 1.
+  \item aluno 2.
+  \item aluno 3.
+  \item aluno 4.
+  \item aluno 5.
+\end{enumerate}
+\label{qe20}
+\end{blocoquestao}
+
+% ===== Questão 21 - [Somos/01/2023] - Questão 167 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q167/01/2023]}}\label{qs21}
+Maria planeja uma viagem partindo da cidade A até a cidade C e da cidade C de volta à cidade A, com a possibilidade de passar ou não por uma cidade B, intermediária entre A e C, tanto no caminho de ida como no de volta. Para calcular o custo total relacionado ao deslocamento, Maria precisa contabilizar os gastos com combustível e pedágios. O automóvel que será utilizado por ela em toda a viagem faz 14 km com 1 L (litro) de combustível, cujo preço médio é R\$ 5{,}80/L nos postos de todas as cidades visitadas. Na viagem, os percursos poderão variar entre uma cidade e outra, porém serão exatamente os mesmos dentro das cidades.
+
+Para facilitar os cálculos do custo total da viagem, Maria coletou os dados pertinentes a distâncias e pedágios entre as cidades e colocou-os em tabelas:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Distância a ser percorrida entre as cidades (km)} &  & \textbf{Origem} &  &  \\ \hline
+ &  & A & B & C \\ \hline
+Destino & A & – & 35{,}0 & 119{,}0 \\ \hline
+ & B & 42{,}0 & – & 56{,}0 \\ \hline
+ & C & 126{,}0 & 49{,}0 & – \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Preço dos pedágios entre as cidades (R\$)} &  & \textbf{Origem} &  &  \\ \hline
+ &  & A & B & C \\ \hline
+Destino & A & – & 21{,}30 & 30{,}50 \\ \hline
+ & B & 18{,}25 & – & 25{,}80 \\ \hline
+ & C & 28{,}15 & 23{,}45 & – \\ \hline
+\end{tabular}
+\end{center}
+
+Como consequência de diferenças nas quilometragens das vias intermunicipais de sentidos opostos, as distâncias a serem percorridas e os preços dos pedágios na ida e na volta entre duas determinadas cidades são distintos. O menor custo possível com o qual Maria terá de arcar para fazer a viagem é
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 165{,}15.
+  \item R\$ 164{,}20.
+  \item R\$ 160{,}15.
+  \item R\$ 159{,}20.
+  \item R\$ 154{,}50.
+\end{enumerate}
+\label{qe21}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 22 - [Somos/03/2023] - Questão 153 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q153/03/2023]}}\label{qs22}
+Um mochileiro pretende visitar dois continentes na sua próxima viagem, entre Europa, África, Oceania ou Ásia. Ele vai sair do Brasil e retornar para o mesmo país, e já está pesquisando o preço médio da passagem entre os continentes.
+
+\begin{itemize}
+  \item Saindo do Brasil: R\$ 2\,000 para a Europa, R\$ 3\,000 para a África, R\$ 4\,500 para a Oceania e 3\,500 para a Ásia.
+  \item Saindo da Europa: R\$ 500 para a África, R\$ 3\,000 para a Oceania e R\$ 1\,000 para a Ásia.
+  \item Saindo da África: R\$ 4\,000 para a Oceania e R\$ 2\,500 para a Ásia.
+  \item Saindo da Oceania: R\$ 1\,500 para a Ásia.
+\end{itemize}
+
+Considere que o preço da passagem de ida é o mesmo preço da passagem de volta.
+
+O roteiro mais barato custará, em reais,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3\,000.
+  \item 4\,000.
+  \item 5\,000.
+  \item 5\,500.
+  \item 6\,500.
+\end{enumerate}
+\label{qe22}
+\end{blocoquestao}
+
+% ===== Questão 23 - [SAS/02/2023] - Questão 167 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q167/02/2023]}}\label{qs23}
+Na colônia de férias de uma escola, foi proposta uma gincana com diversas atividades. Para a sua realização, os alunos foram divididos em cinco equipes (A, B, C, D e E), que competiam entre si. A tabela a seguir traz as pontuações obtidas por cada equipe em cada semana da colônia.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Equipe} & \textbf{Pontuações por semana} &  &  &  \\ \hline
+ & 1a & 2a & 3a & 4a \\ \hline
+A & 40 & 39 & 45 & 31 \\ \hline
+B & 35 & 38 & 40 & 34 \\ \hline
+C & 37 & 35 & 39 & 36 \\ \hline
+D & 20 & 30 & 32 & 39 \\ \hline
+E & 33 & 38 & 34 & 40 \\ \hline
+\end{tabular}
+\end{center}
+
+A cada semana, havia uma equipe vencedora (aquela que obteve mais pontos). Além dos prêmios entregues aos vencedores, foi criada também uma placa de premiação simbólica, a qual passou a ser entregue, a partir da segunda semana, à equipe que tivesse a pontuação mais próxima da média das pontuações registradas na semana imediatamente anterior.
+
+Dessa forma, quais equipes receberam essa placa de premiação simbólica nas semanas 2, 3 e 4, respectivamente?
+
+\begin{enumerate}[label=\Alph*)]
+  \item A, A e A.
+  \item A, A e E.
+  \item C, C e C.
+  \item C, E e D.
+  \item E, C e C.
+\end{enumerate}
+\label{qe23}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 24 - [SAS/05/2023] - Questão 152 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q152/05/2023]}}\label{qs24}
+O Campeonato Brasileiro de Futebol, também conhecido como Brasileirão, é a principal competição futebolística nacional. O Brasileirão ocorre anualmente, com um formato que prevê 38 jogos por clube e pontua as equipes com três pontos por vitória, um por empate e nenhum por derrota. A classificação é feita pelo total de pontos, depois pelo saldo de gols e, em seguida, pelos gols marcados.
+
+O quadro a seguir apresenta os registros estatísticos dos cinco clubes mais bem colocados na série A do Campeonato Brasileiro de Futebol de 2022.
+
+\begin{center}
+  \includegraphics[width=17.0cm]{figuras/SAS-05-2023-q152-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https://www.cbf.com.br. Acesso em: 5 jun. 2023.\end{flushright}
+
+O saldo de gols de um time equivale à diferença entre os gols marcados e os gols sofridos por ele.
+
+Se a classificação dos cinco melhores clubes do Brasileirão fosse feita, nessa ordem, pelo saldo de gols, pelo total de pontos e pelos gols marcados, a posição final dos times, do primeiro ao quinto colocado, seria
+
+\begin{enumerate}[label=\Alph*)]
+  \item Palmeiras, Fluminense, Flamengo, Internacional e Corinthians.
+  \item Internacional, Palmeiras, Corinthians, Flamengo e Fluminense.
+  \item Palmeiras, Internacional, Fluminense, Flamengo e Corinthians.
+  \item Flamengo, Fluminense, Corinthians, Internacional e Palmeiras.
+  \item Palmeiras, Internacional, Fluminense, Corinthians e Flamengo.
+\end{enumerate}
+\label{qe24}
+\end{blocoquestao}
+
+% ===== Questão 25 - [Bernoulli/01/2022] - Questão 176 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q176/01/2022]}}\label{qs25}
+Marcos e Rafaela estão disputando uma partida em um jogo de tabuleiro no qual, para movimentar os personagens, devem somar os resultados obtidos nas faces superiores de dois dados iguais. Na sua vez, após lançar os dados, Rafaela observou a soma obtida e os números envolvidos ao longo da partida, e fez a seguinte afirmação: “Se a soma de dois números inteiros é ímpar, então algum dos números é par”. Marcos, por sua vez, também fez uma afirmação que é logicamente equivalente e contrapositiva à feita por Rafaela.
+
+Desse modo, uma possível frase de Marcos foi:
+
+\begin{enumerate}[label=\Alph*)]
+  \item “A soma de dois números inteiros é par ou nenhum dos números é par”.
+  \item “A soma de dois números inteiros é ímpar ou algum dos números é ímpar”.
+  \item “Se nenhum dos números é par, então a soma de dois números inteiros é par”.
+  \item “Se a soma de dois números inteiros é par, então algum dos números é ímpar”.
+  \item “Se nenhum dos números é par, então a soma de dois números inteiros é ímpar”.
+\end{enumerate}
+\label{qe25}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 26 - [Bernoulli/01/2022] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q177/01/2022]}}\label{qs26}
+Uma pessoa estava montando um quebra-cabeça e, em determinado momento, o jogo estava como mostra a imagem a seguir, faltando o preenchimento das posições 2, 7, 8 e 9.
+
+\begin{center}
+  \includegraphics[width=5.4cm]{figuras/Bernoulli-01-2022-q177-enunciado1.png}
+\end{center}
+
+Ao analisar as peças que ainda restavam para completar o quebra-cabeça, a pessoa percebeu que havia uma peça a mais. As cinco peças restantes são vistas no quadro a seguir:
+
+\begin{center}
+  \includegraphics[width=17.0cm]{figuras/Bernoulli-01-2022-q177-enunciado2.png}
+\end{center}
+
+Para completar o quebra-cabeça que havia iniciado, sem trocar nenhuma das peças já colocadas de posição e sem rotacionar as peças restantes, qual das peças essa pessoa irá descartar?
+
+% Alternativas em figura (A a E)
+\begin{center}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=2.6cm]{figuras/Bernoulli-01-2022-q177-alternativaA.png}} \hfill
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=3.0cm]{figuras/Bernoulli-01-2022-q177-alternativaB.png}} \hfill
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=3.1cm]{figuras/Bernoulli-01-2022-q177-alternativaC.png}} \hfill
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=3.0cm]{figuras/Bernoulli-01-2022-q177-alternativaD.png}} \hfill
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=2.5cm]{figuras/Bernoulli-01-2022-q177-alternativaE.png}}
+\end{center}
+\label{qe26}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 27 - [Bernoulli/02/2022] - Questão 157 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q157/02/2022]}}\label{qs27}
+Em algumas localidades do Brasil, o semáforo possui um painel que indica o tempo restante para a abertura do sinal. Essa contagem, em certos modelos, é realizada de forma regressiva, de um em um segundo, a partir dos 60 segundos. Na imagem a seguir, tem-se o exemplo de uma situação em que restam 22 segundos para o sinal abrir.
+
+\begin{center}
+  \includegraphics[width=8.8cm]{figuras/Bernoulli-02-2022-q157-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.cetsp.com.br\textgreater{}. Acesso em: 3 nov. 2021.\end{flushright}
+
+Sabe-se que, em determinada localidade, devido a uma falha na programação, o algarismo 3 não é exibido no painel do semáforo.
+
+Dessa maneira, a quantidade de segundos, em um minuto, na qual o número exibido estará incorreto ou inexistente é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10.
+  \item 15.
+  \item 16.
+  \item 18.
+  \item 19.
+\end{enumerate}
+\label{qe27}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 28 - [Bernoulli/02/2022] - Questão 160 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q160/02/2022]}}\label{qs28}
+A expressão “xeque-mate”, utilizada no jogo de xadrez, tem origem em termos árabes e persas e significa “o rei está morto”, visto que aquele jogador que conseguir capturar o rei adversário vence a partida.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://etimologia.com.br\textgreater{}. Acesso em: 9 nov. 2021 (Adaptação).\end{flushright}
+
+Ao observar uma partida de xadrez, um dos espectadores fez a seguinte afirmação sobre um dos jogadores: “Nenhum movimento desse jogador levará ao xeque-mate e ele perde”. Outros cinco espectadores não concordaram com essa afirmação e fizeram afirmações, com o intuito de negar a afirmação inicial, conforme apresentado a seguir:
+
+\begin{center}
+{\small\setlength{\tabcolsep}{3pt}\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+\hline
+\textbf{Espectador} & \textbf{Afirmação} \\ \hline
+I & “Um movimento desse jogador não levará ao xeque-mate e ele não perde”. \\ \hline
+II & “Ao menos um movimento desse jogador levará ao xeque-mate ou ele não perde”. \\ \hline
+III & “Pelo menos um movimento desse jogador levará ao xeque-mate e ele não perde”. \\ \hline
+IV & “Algum movimento desse jogador não levará ao xeque-mate ou ele não perde”. \\ \hline
+V & “Todo movimento desse jogador levará ao xeque-mate e ele não perde”. \\ \hline
+\end{tabularx}}
+\end{center}
+
+Dessa maneira, do ponto de vista lógico, aquele que negou corretamente a afirmação inicial foi o espectador
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe28}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 29 - [Bernoulli/02/2022] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q177/02/2022]}}\label{qs29}
+No jogo “Dado mentiroso”, cada jogador inicialmente possui um copo e cinco dados. Simultaneamente, todos os jogadores rolam seus dados e verificam o seu próprio resultado sem revelá-lo aos demais. Após isso, cada jogador deve dar um palpite a respeito da quantidade de faces com determinado valor, considerando os dados de todos os jogadores, por exemplo, um jogador aposta: “Há 7 faces com o número 2”. Caso o jogador que realizou o palpite esteja correto, todos os demais jogadores perdem um dado. No entanto, se ele estiver errado, é ele quem perde um dado. O objetivo desse jogo é ser o único jogador da mesa com um ou mais dados.
+
+\begin{center}
+  \includegraphics[width=4.9cm]{figuras/Bernoulli-02-2022-q177-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.ludopedia.com.br\textgreater{}. Acesso em: 6 nov. 2021 (Adaptação).\end{flushright}
+
+Seis jogadores estão disputando uma partida de “Dado mentiroso”, segundo as regras apresentadas, e, até o momento, houve 8 palpites desses jogadores, sendo 3 certos e 5 errados. Sabe-se que os palpites errados foram dados por jogadores diferentes.
+
+Dessa maneira, a quantidade de dados na mesa, após esses palpites, será necessariamente igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5.
+  \item 7.
+  \item 10.
+  \item 15.
+  \item 20.
+\end{enumerate}
+\label{qe29}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 30 - [Bernoulli/03/2022] - Questão 141 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q141/03/2022]}}\label{qs30}
+Mancala é um jogo de origem africana para duas pessoas que tem como objetivo a distribuição de peças em casas. No início do jogo, 48 peças idênticas são distribuídas igualmente em 12 casas, sendo que as 6 casas em uma mesma linha pertencem a cada um dos jogadores e são chamadas de campo, campo A e campo B. Nas extremidades esquerda e direita do jogo, há dois espaços maiores chamados de cala, nos quais não se depositam peças antes do início do jogo, sendo a cala A pertencente ao campo A e a cala B pertencente ao campo B. Na figura a seguir, apresenta-se a disposição inicial do jogo.
+
+\begin{center}
+  \includegraphics[width=10.4cm]{figuras/Bernoulli-03-2022-q141-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://ludoevico.wordpress.com\textgreater{}. Acesso em: 25 maio 2020 (Adaptação).\end{flushright}
+
+Na sua vez, cada jogador escolhe uma das casas do seu campo, pega todas as peças dessa casa e as distribui uma a uma, no sentido anti-horário, nas casas seguintes, podendo incluir as casas do adversário. Caso a última peça caia na sua cala, a pessoa joga outra vez, repetindo o procedimento. Porém, não é permitido colocar peças na cala do adversário, depositar mais de uma peça em cada casa nem começar uma jogada no campo inimigo.
+
+Em uma determinada partida, após duas jogadas do jogador do campo A, é a vez do jogador do campo B. O tabuleiro se encontra da seguinte maneira antes de o jogador do campo B iniciar sua jogada (as peças que faltam nas casas estão nas calas):
+
+\begin{center}
+{\small\begin{tabular}{|c|c|c|c|c|c|}\hline \multicolumn{6}{|c|}{Campo B} \\ \hline 4 & 4 & 5 & 5 & 5 & 5 \\ \hline 4 & 4 & 0 & 5 & 5 & 0 \\ \hline \multicolumn{6}{|c|}{Campo A} \\ \hline\end{tabular}}
+\end{center}
+
+Sabendo que o jogador do campo B também fez duas jogadas seguidas, uma das possíveis configurações do tabuleiro, após essas jogadas, é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item {\small\begin{tabular}{|c|c|c|c|c|c|}\hline \multicolumn{6}{|c|}{Campo B} \\ \hline 5 & 5 & 6 & 6 & 0 & 5 \\ \hline 4 & 4 & 0 & 5 & 5 & 0 \\ \hline \multicolumn{6}{|c|}{Campo A} \\ \hline\end{tabular}}
+  \item {\small\begin{tabular}{|c|c|c|c|c|c|}\hline \multicolumn{6}{|c|}{Campo B} \\ \hline 4 & 4 & 5 & 0 & 6 & 6 \\ \hline 4 & 4 & 0 & 6 & 6 & 1 \\ \hline \multicolumn{6}{|c|}{Campo A} \\ \hline\end{tabular}}
+  \item {\small\begin{tabular}{|c|c|c|c|c|c|}\hline \multicolumn{6}{|c|}{Campo B} \\ \hline 5 & 5 & 6 & 6 & 0 & 5 \\ \hline 0 & 5 & 1 & 6 & 6 & 0 \\ \hline \multicolumn{6}{|c|}{Campo A} \\ \hline\end{tabular}}
+  \item {\small\begin{tabular}{|c|c|c|c|c|c|}\hline \multicolumn{6}{|c|}{Campo B} \\ \hline 6 & 0 & 6 & 6 & 0 & 5 \\ \hline 5 & 5 & 1 & 5 & 5 & 0 \\ \hline \multicolumn{6}{|c|}{Campo A} \\ \hline\end{tabular}}
+  \item {\small\begin{tabular}{|c|c|c|c|c|c|}\hline \multicolumn{6}{|c|}{Campo B} \\ \hline 0 & 4 & 5 & 5 & 5 & 5 \\ \hline 5 & 5 & 1 & 6 & 5 & 0 \\ \hline \multicolumn{6}{|c|}{Campo A} \\ \hline\end{tabular}}
+\end{enumerate}
+\label{qe30}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 31 - [Bernoulli/03/2022] - Questão 146 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q146/03/2022]}}\label{qs31}
+Bia, Patrícia e Rita cursaram Medicina, Direito e Química, não necessariamente nessa ordem. Uma delas realizou seu curso na UFMG, a outra na USP e a outra na UFRJ. Bia fez seu curso na UFMG. Rita cursou Química. Patrícia não realizou seu curso na UFRJ e não fez Medicina. Assim, os cursos e as respectivas instituições onde Bia, Patrícia e Rita estudaram, são, nessa ordem,
+
+\begin{enumerate}[label=\Alph*)]
+  \item Medicina na UFMG, Química na USP, Direito na UFRJ.
+  \item Química na UFMG, Direito na USP, Medicina na UFRJ.
+  \item Medicina na UFMG, Direito na USP, Química na UFRJ.
+  \item Direito na UFMG, Medicina na UFRJ, Química na USP.
+  \item Medicina na UFMG, Direito na UFRJ, Química na USP.
+\end{enumerate}
+\label{qe31}
+\end{blocoquestao}
+
+% ===== Questão 32 - [Bernoulli/03/2022] - Questão 165 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q165/03/2022]}}\label{qs32}
+Uma mulher comprou um armário para guardar seus calçados. Nesse armário, há sete prateleiras, sendo que em cada uma cabem 3 pares de tênis, ou 4 pares de sapatilhas, ou 2 pares de tênis e 1 par de sapatilhas, ou 2 pares de sapatilhas e 1 par de tênis. Das sete prateleiras, a mulher separou duas para guardar apenas tênis, e as outras poderiam ter qualquer das combinações de pares que caibam nelas.
+
+Sabendo que a mulher possui 15 pares de sapatilhas e 10 pares de tênis, a quantidade máxima de pares de calçados que ela conseguirá colocar no armário é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 25.
+  \item 24.
+  \item 21.
+  \item 18.
+  \item 12.
+\end{enumerate}
+\label{qe32}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 33 - [Bernoulli/03/2022] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q179/03/2022]}}\label{qs33}
+No tabuleiro do jogo Batalha Naval, há 10 linhas (indicadas por letras) e 10 colunas (indicadas por números), podendo as embarcações serem posicionadas na horizontal ou na vertical, sendo que a embarcação pode ocupar mais de um quadrado de uma linha ou coluna. Cada jogador possui 5 tipos de embarcações de tamanhos e quantidades diferentes.
+
+Dois jogadores, X e Y, estão disputando uma partida de Batalha Naval e o jogador X posicionou cada uma de suas embarcações em uma linha diferente, todas na horizontal, sendo o quadrado inicial de cada uma delas apresentado no quadro seguir:
+
+\begin{center}
+{\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|p{2.3cm}|c|c|c|c|c|c|c|c|c|c|}
+\hline
+\textbf{Nome da embarcação} & \textbf{Porta-aviões} & \multicolumn{2}{c|}{\textbf{Cruzador}} & \multicolumn{2}{c|}{\textbf{Contratorpedeiro}} & \multicolumn{2}{c|}{\textbf{Fragata}} & \multicolumn{3}{c|}{\textbf{Submarino}} \\ \hline
+\textbf{Quantidade} & 1 & \multicolumn{2}{c|}{2} & \multicolumn{2}{c|}{2} & \multicolumn{2}{c|}{2} & \multicolumn{3}{c|}{3} \\ \hline
+\textbf{Tamanho (em quadrados)} & 6 & \multicolumn{2}{c|}{5} & \multicolumn{2}{c|}{4} & \multicolumn{2}{c|}{3} & \multicolumn{3}{c|}{2} \\ \hline
+\textbf{Quadrado inicial da embarcação} & C1 & A2 & F3 & E4 & I5 & B6 & J7 & D8 & H9 & G10 \\ \hline
+\end{tabular}}
+\end{center}
+
+Sabe-se que o jogador Y deu os seguintes tiros contra as embarcações do jogador X: A7, B8, C4, E7 e F6.
+
+Dessa maneira, a quantidade de tiros dados pelo jogador Y que acertou uma parte de alguma embarcação do jogador X foi igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0.
+  \item 2.
+  \item 3.
+  \item 4.
+  \item 5.
+\end{enumerate}
+\label{qe33}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 34 - [Bernoulli/04/2022] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q136/04/2022]}}\label{qs34}
+Em um cruzamento de uma avenida muito movimentada, há quatro semáforos e duas faixas de pedestres, uma no semáforo I e outra no semáforo II, como indicado na figura a seguir:
+
+\begin{center}
+  \includegraphics[width=9.8cm]{figuras/Bernoulli-04-2022-q136-enunciado.png}
+\end{center}
+
+O semáforo I fica verde durante 60 s. Ao final desse tempo, o semáforo II e o semáforo III ficam verde no mesmo instante. O semáforo II fica verde por 45 s e, quando fica vermelho, o sinal de pedestres desse semáforo fica verde durante 15 s.
+
+Quando o sinal de pedestres do semáforo II fica vermelho, o semáforo IV fica verde por 30 s.
+
+O ciclo desses quatro semáforos se encerra assim que o semáforo III e o semáforo IV ficam vermelhos simultaneamente. Pelas informações, o semáforo III fica verde durante
+
+\begin{enumerate}[label=\Alph*)]
+  \item 15 s.
+  \item 30 s.
+  \item 45 s.
+  \item 60 s.
+  \item 90 s.
+\end{enumerate}
+\label{qe34}
+\end{blocoquestao}
+
+% ===== Questão 35 - [Bernoulli/04/2022] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q148/04/2022]}}\label{qs35}
+Miguel, Gabriel e Rafael, não necessariamente nessa ordem, são estudantes de Matemática, Engenharia e Medicina. Pensando nas idades dos três, sabe-se que o estudante de Medicina é o melhor amigo de Gabriel e, além disso, é o mais novo entre os três e que o estudante de Engenharia é mais novo que Rafael.
+
+Sendo 1, 2 e 3 a ordem respectiva do mais novo ao mais velho entre os jovens, o curso e o número atribuído à idade de Miguel é
+
+\begin{enumerate}[label=\Alph*)]
+  \item Medicina e 3.
+  \item Medicina e 1.
+  \item Matemática e 3.
+  \item Matemática e 1.
+  \item Engenharia e 2
+\end{enumerate}
+\label{qe35}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 36 - [Bernoulli/05/2022] - Questão 166 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q166/05/2022]}}\label{qs36}
+Em um jogo de tabuleiro, os movimentos de cada jogador são calculados em função do lançamento de um dado de seis faces, numerado de 1 a 6, cuja soma de faces opostas é sempre igual a 7.
+
+Para o cálculo da quantidade de espaços a serem percorridos em uma jogada, após o lançamento do dado, é realizado o seguinte procedimento: a face que caiu voltada para cima e a oposta a ela são descartadas; das outras quatro faces restantes, é descartada a de menor valor; finalmente, a soma das três faces que restaram é a quantidade que será percorrida pelo jogador no tabuleiro.
+
+Após algumas jogadas, os jogadores perceberam que só poderiam andar certas quantidades de casas no tabuleiro. Nessas condições, a quantidade de deslocamentos possíveis em uma jogada no tabuleiro desse jogo é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item um.
+  \item dois.
+  \item três.
+  \item quatro.
+  \item seis.
+\end{enumerate}
+\label{qe36}
+\end{blocoquestao}
+
+% ===== Questão 37 - [Bernoulli/06/2022] - Questão 143 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q143/06/2022]}}\label{qs37}
+Cinco amigos, André, Bruna, Caio, Daniela e Eduardo, quando ainda eram crianças, apostaram em qual ordem eles iriam se casar, quando se tornassem adultos, e escreveram suas apostas em um pedaço de papel. Colocaram os cinco palpites dentro de uma caixinha e a enterraram no quintal da casa dos pais de André. Anos depois, após os cinco terem se casado eles se lembraram da brincadeira e decidiram desenterrar a caixinha. Eles decidiram que aquele amigo que tivesse acertado qual deles seria o(a) terceiro(a) amigo(a) a se casar ganharia um prêmio.
+
+Sabendo-se que
+
+\begin{itemize}
+  \item André se casou antes de Bruna e Caio;
+  \item Bruna se casou antes de Daniela;
+  \item Eduardo se casou antes de André;
+  \item Daniela não foi a última dos amigos a se casar.
+\end{itemize}
+
+Após a conferência dos palpites foi constatado que apenas um deles acertou. Ganhou o prêmio, o amigo que apostou que o terceiro deles a se casar seria
+
+\begin{enumerate}[label=\Alph*)]
+  \item André.
+  \item Bruna.
+  \item Caio.
+  \item Daniela.
+  \item Eduardo.
+\end{enumerate}
+\label{qe37}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 38 - [Bernoulli/06/2022] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q155/06/2022]}}\label{qs38}
+As datas aproximadas das estações do ano no Brasil, localizado no Hemisfério Sul, são:
+
+\begin{itemize}
+  \item Outono: de 20 de março a 21 de junho.
+  \item Inverno: de 21 de junho a 23 de setembro.
+  \item Primavera: de 23 de setembro a 22 de dezembro.
+  \item Verão: de 21 de dezembro a 20 de março.
+\end{itemize}
+
+No Hemisfério Norte, estão localizados os Estados Unidos da América e a Europa, por exemplo. Lá, as estações do ano ocorrem em épocas diferentes:
+
+\begin{itemize}
+  \item Primavera: de 20 de março a 21 de junho.
+  \item Verão: de 21 de junho a 23 de setembro.
+  \item Outono: de 22 ou 23 de setembro a 22 de dezembro.
+  \item Inverno: de 22 de dezembro a 20 de março. Embora localizada no Hemisfério Norte, na China são cinco as estações do ano: primavera, verão, estio (períodos quentes), outono e inverno (períodos frios), em que:
+  \item Primavera: início dia 21 de março.
+  \item Verão: início dia 21 de junho.
+  \item Outono: início dia 23 de setembro.
+\end{itemize}
+
+Na Índia, o ano é dividido em três estações: quente, frio e chuvoso. O verão na Índia dura mais ou menos de março até final de junho. As monções são carregadas de ventos frios e fortes que preparam o lugar para o inverno de julho a outubro, aproximadamente. O inverno dura mais ou menos de novembro até fevereiro.
+
+As regiões polares possuem apenas duas estações no ano. No polo norte, o inverno é de janeiro a junho, e o verão, de julho a dezembro. Já no polo sul é o inverso, o verão é de janeiro a junho, e o inverno é de julho a dezembro.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.todamateria.com.br\textgreater{}. Acesso em: 8 jun. 2020 (Adaptação).\end{flushright}
+
+De acordo com o texto, os locais que possuem intercessão de dias da estação verão com a Europa são
+
+\begin{enumerate}[label=\Alph*)]
+  \item Brasil, Estados Unidos da América, Índia e polo sul.
+  \item Brasil, Estados Unidos da América, Índia e polo norte.
+  \item Estados Unidos da América, China, Índia e polo sul.
+  \item Estados Unidos da América, China, Índia e polo norte.
+  \item Estados Unidos da América, China, Índia, polo norte e polo sul.
+\end{enumerate}
+\label{qe38}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 39 - [Bernoulli/07/2022] - Questão 178 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q178/07/2022]}}\label{qs39}
+No contexto industrial, existe um documento chamado \textit{checklist}, no qual é anotado o estado de uma determinada máquina. Depois, esse documento é enviado para a equipe de manutenção para, se necessário, serem realizados consertos nas máquinas. Em um galpão, um funcionário foi designado para verificar as condições de seis máquinas (numeradas de 1 a 6), registrando as informações de acordo com o seguinte código: V para as máquinas que estão ligadas e em perfeito funcionamento, A para as máquinas que estão ligadas e operando abaixo do ideal e X para aquelas que se encontram desligadas por problemas técnicos e necessitam de manutenção imediata. O \textit{checklist} feito pelo funcionário, após as observações, é apresentado a seguir:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}\hline 1 & 2 & 3 & 4 & 5 & 6 \\ \hline V & A & V & X & X & A \\ \hline\end{tabular}
+\end{center}
+
+Junto com o \textit{checklist}, esse funcionário apresentou um relatório afirmando que nenhuma máquina capaz de funcionar estava desligada. Ao analisar o galpão após receber esse \textit{checklist}, o supervisor da equipe de manutenção verificou que tal afirmação estava incorreta e preencheu outro \textit{checklist}.
+
+Sabendo que não houve alteração no estado das seis máquinas analisadas pelo funcionário que fez o primeiro \textit{checklist}, o novo \textit{checklist} preenchido pelo supervisor de manutenção foi:
+
+\begin{enumerate}[label=\Alph*)]
+  \item \begin{tabular}{|c|c|c|c|c|c|}\hline 1 & 2 & 3 & 4 & 5 & 6 \\ \hline X & A & V & V & X & V \\ \hline\end{tabular}
+  \item \begin{tabular}{|c|c|c|c|c|c|}\hline 1 & 2 & 3 & 4 & 5 & 6 \\ \hline V & V & V & X & X & V \\ \hline\end{tabular}
+  \item \begin{tabular}{|c|c|c|c|c|c|}\hline 1 & 2 & 3 & 4 & 5 & 6 \\ \hline V & V & V & V & V & V \\ \hline\end{tabular}
+  \item \begin{tabular}{|c|c|c|c|c|c|}\hline 1 & 2 & 3 & 4 & 5 & 6 \\ \hline X & A & X & V & V & A \\ \hline\end{tabular}
+  \item \begin{tabular}{|c|c|c|c|c|c|}\hline 1 & 2 & 3 & 4 & 5 & 6 \\ \hline V & A & V & V & X & A \\ \hline\end{tabular}
+\end{enumerate}
+\label{qe39}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 40 - [Bernoulli/Extra/2022] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q150/Extra/2022]}}\label{qs40}
+No jogo de tabuleiro Real de Ur, a jogabilidade é determinada lançando um conjunto de dados em forma de tetraedro de quatro faces, como mostra a imagem. Dois dos quatro vértices de cada dado são pintados de preto e os outros dois são pintados de cinza. Quando eles são lançados, se um dos vértices pintado de preto ficar para cima, o jogador anda uma casa; caso o vértice cinza fique para cima, o jogador não anda nenhuma casa.
+
+\begin{center}
+  \includegraphics[width=4.6cm]{figuras/Bernoulli-Extra-2022-q150-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.gamegesis.com\textgreater{}. Acesso em: 18 abr. 2022 (Adaptação).\end{flushright}
+
+O proprietário de uma hamburgueria temática de jogos resolveu usar dados no formato dos dados do jogo Real de Ur em uma promoção para determinar a quantidade de hambúrgueres que cada mesa poderia ganhar, sendo que o vértice pintado de preto de um dado voltado para cima significa um hambúrguer e vértice cinza para cima não ganha nenhum hambúrguer. Para participar, a mesa deveria consumir no mínimo R\$ 100{,}00 para receber um dado e, a cada R\$ 30{,}00 adicionais, receberia mais um dado para jogar. Em uma determinada mesa, foram consumidos R\$ 220{,}00.
+
+Dessa maneira, a quantidade máxima de hambúrgueres que essa mesa pode ganhar com a promoção informada é igual a:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3
+  \item 4
+  \item 5
+  \item 6
+  \item 7
+\end{enumerate}
+\label{qe40}
+\end{blocoquestao}
+
+% ===== Questão 41 - [Bernoulli/Extra/2022] - Questão 152 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q152/Extra/2022]}}\label{qs41}
+Para manter uma rotina de exercícios físicos, uma pessoa planejou se exercitar caminhando nos dias pares de cada mês, descansando nos dias ímpares e nos domingos. Assim, para se exercitar, ela não caminhava no primeiro dia do mês, caminhava no segundo dia do mês, não caminhava no terceiro dia do mês, caminhava no quarto dia do mês, e seguia esse processo só o interrompendo se o dia da sua caminhada fosse domingo.
+
+Sabendo que o último mês se iniciou em um sábado e teve trinta dias, quantos dias essa pessoa se exercitou caminhando nesse mês?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 18
+  \item 15
+  \item 12
+  \item 10
+  \item 8
+\end{enumerate}
+\label{qe41}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 42 - [Poliedro/01/2022] - Questão 162 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q162/01/2022]}}\label{qs42}
+A fim de arrecadar fundos para caridade, a igreja de uma cidade organizou uma quermesse cuja principal atração consiste em uma bebida típica vendida em dois tipos de copo: infantil e adulto. Para servir esses copos, são utilizados dois baldes da bebida: um pequeno e outro grande. Com o balde pequeno, é possível encher exatamente 20 copos infantis ou 12 copos adultos. Com o balde grande, é possível encher exatamente 27 copos adultos.
+
+Considere que, após findar o estoque da bebida na festa, a organização da quermesse rapidamente providenciou um novo estoque, composto de 3 baldes pequenos e 2 baldes grandes. Logo após o recebimento desses baldes, 2 copos infantis e 7 copos adultos foram vendidos.
+
+Após essas vendas, o número de copos infantis que ainda pode ser vendido é, no máximo, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 136.
+  \item 137.
+  \item 150.
+  \item 161.
+  \item 162.
+\end{enumerate}
+\label{qe42}
+\end{blocoquestao}
+
+% ===== Questão 43 - [Poliedro/04/2022] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q142/04/2022]}}\label{qs43}
+Em determinado concurso público, o candidato recebe uma prova com 40 questões de múltipla escolha, cada uma com quatro alternativas. Porém, durante a realização da prova, ele pode optar por não responder a qualquer uma das 40 questões, pois uma questão não respondida difere de uma questão incorreta na composição da nota final do candidato (de 0 a 10), de acordo com os critérios de correção apresentados a seguir.
+
+\begin{enumerate}[label=\Roman*.]
+  \item \textbf{Três questões não respondidas são consideradas como uma questão incorreta.} Se o número de questões não respondidas ultrapassar algum múltiplo de 3 em uma ou duas unidades, deve-se desconsiderar essa(s) questão(ões) não respondida(s) excedente(s), sem prejuízo para a nota do candidato.
+  \item \textbf{Duas questões incorretas anulam uma questão correta.} Se, após a aplicação do critério I, o número total de questões incorretas for ímpar, deve-se desconsiderar uma delas na contagem de pares de questões incorretas para a anulação de questões corretas.
+  \item \textbf{Após a aplicação dos critérios I e II, cada questão correta restante soma 0{,}25 ponto na nota final do candidato.}
+\end{enumerate}
+
+A tabela a seguir apresenta o modo como os candidatos X, Y e Z desse concurso responderam às perguntas da prova.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\multirow{2}{*}{\textbf{Candidato}} & \multicolumn{2}{c|}{\textbf{Questões respondidas}} & \textbf{Questões} \\ \cline{2-3}
+ & \textbf{Corretas} & \textbf{Incorretas} & \textbf{não respondidas} \\ \hline
+X & 24 & 10 & 6 \\ \hline
+Y & 23 & 7 & 10 \\ \hline
+Z & 21 & 2 & 17 \\ \hline
+\end{tabular}
+\end{center}
+
+A relação entre as notas finais $N_X$, $N_Y$ e $N_Z$ dos três candidatos deve ser expressa por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $N_Z<N_Y<N_X$
+  \item $N_Y=N_X<N_Z$
+  \item $N_Z=N_X<N_Y$
+  \item $N_X<N_Z=N_Y$
+  \item $N_Z=N_Y=N_X$
+\end{enumerate}
+\label{qe43}
+\end{blocoquestao}
+% ===== Questão 44 - [Bernoulli/01/2021] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q136/01/2021]}}\label{qs44}
+\begin{center}\textbf{Carros brasileiros terão placas do Mercosul a partir de setembro}\end{center}
+
+Antes com três letras e quatro números, a placa inverterá essa ordem e possuirá quatro letras e três números, dispostos agora de forma aleatória (com o último caractere sendo sempre numérico para não interferir nos rodízios municipais).
+
+\begin{center}
+  \includegraphics[width=4.5cm]{figuras/Bernoulli-01-2021-q136-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize RODRIGUEZ, H. Disponível em: https://quatrorodas.abril.com.br. Acesso em: 31 out. 2018. [Fragmento]\end{flushright}
+
+Karine mora na cidade de São Paulo, que possui rodízio para circulação de veículos em determinados horários, dias e locais. O final de sua placa é ímpar. Com a mudança, a nova placa de seu carro possuirá apenas vogais distintas organizadas em ordem alfabética. Quanto aos números, serão semelhantes ao exemplo usado na reportagem, em que o primeiro número é igual à soma dos dois últimos, que são iguais.
+
+Sabendo que a ordem aleatória dos caracteres da placa de Karine será igual à disposição de letras e números da imagem, sua nova placa será
+
+\begin{enumerate}[label=\Alph*)]
+  \item UOE6I33.
+  \item IOU8E44.
+  \item EIU6A33.
+  \item EIO2U11.
+  \item AEI4O22.
+\end{enumerate}
+\label{qe44}
+\end{blocoquestao}
+% ===== Questão 45 - [Bernoulli/02/2021] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q137/02/2021]}}\label{qs45}
+Antônio, Bernardo e César são amigos e jogam futebol no mesmo time. Um deles veste o tamanho P do uniforme, um veste o tamanho M e o outro veste o tamanho G. No início do ano, houve a troca do uniforme nesse time e a filha de César ficou responsável por pegar o uniforme do pai e dos amigos dele, porém não havia sobrenome nas etiquetas dos uniformes, havendo mais de um jogador com os nomes dos amigos. Assim, ela fez as seguintes afirmações para o responsável pela entrega dos uniformes:
+\begin{itemize}
+\item Antônio veste tamanho M;
+\item César não veste tamanho M;
+\item Bernardo não veste tamanho G;
+\item Bernardo e César não vestem tamanho P.
+\end{itemize}
+
+Sabendo que a filha de César errou o tamanho do uniforme de Antônio e acertou os tamanhos dos uniformes de seu pai e de Bernardo, então
+
+\begin{enumerate}[label=\Alph*)]
+  \item César veste tamanho P.
+  \item César veste tamanho M.
+  \item Antônio veste tamanho G.
+  \item Bernardo veste tamanho M.
+  \item Bernardo veste tamanho G.
+\end{enumerate}
+\label{qe45}
+\end{blocoquestao}
+% ===== Questão 46 - [Bernoulli/02/2021] - Questão 140 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q140/02/2021]}}\label{qs46}
+A supervisora de Marisa pediu que a funcionária comunicasse a um colega de trabalho, Reginaldo, que ele precisará trabalhar no final de semana. Após conversar com Reginaldo, Marisa voltou à sala da supervisora e contou que ele havia dito que trabalhará no final de semana e não chegará atrasado. No momento em que Marisa dizia essas palavras, Reginaldo passou na porta da sala e se manifestou negando a afirmação de Marisa.
+
+Considerando a resposta de Reginaldo, Marisa deveria ter falado à supervisora que ele
+
+\begin{enumerate}[label=\Alph*)]
+  \item trabalhará no final de semana, mas chegará atrasado.
+  \item não trabalhará no final de semana ou chegará atrasado.
+  \item trabalhará no final de semana, pois não chegará atrasado.
+  \item não trabalhará no final de semana, visto que chegará atrasado.
+  \item não trabalhará no final de semana, por isso não chegará atrasado.
+\end{enumerate}
+\label{qe46}
+\end{blocoquestao}
+% ===== Questão 47 - [Bernoulli/02/2021] - Questão 144 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q144/02/2021]}}\label{qs47}
+Uma empresa responsável por cinco usinas termelétricas, A, B, C, D e E, solicitou um relatório comparativo das produções energéticas dessas usinas para distribuir os investimentos de acordo com essas produções. Com base no relatório recebido, um dos funcionários fez as seguintes afirmações corretas sobre as produções energéticas das usinas:
+\begin{itemize}
+\item A produção energética da usina E é menor do que a da usina B.
+\item A quantidade de energia produzida pela usina B é inferior à produzida pela usina A.
+\item A usina C é a que tem a menor produção energética.
+\item A usina D produz uma quantidade de energia inferior à produção da usina E.
+\end{itemize}
+
+De acordo com o que foi exposto, a usina que produz a maior quantidade de energia é a
+
+\begin{enumerate}[label=\Alph*)]
+  \item usina A.
+  \item usina B.
+  \item usina C.
+  \item usina D.
+  \item usina E.
+\end{enumerate}
+\label{qe47}
+\end{blocoquestao}
+% ===== Questão 48 - [Bernoulli/02/2021] - Questão 151 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q151/02/2021]}}\label{qs48}
+Quatro jovens estão reunidos, entre os quais há um químico, um físico e dois matemáticos. Gustavo ou Bruno é químico. Pedro não é matemático. Se Vinícius é matemático, então Gustavo é químico. Vinícius não é físico.
+
+Entre os jovens, os matemáticos são
+
+\begin{enumerate}[label=\Alph*)]
+  \item Bruno e Pedro.
+  \item Pedro e Vinícius.
+  \item Bruno e Vinícius.
+  \item Bruno e Gustavo.
+  \item Gustavo e Vinícius.
+\end{enumerate}
+\label{qe48}
+\end{blocoquestao}
+% ===== Questão 49 - [Bernoulli/02/2021] - Questão 160 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q160/02/2021]}}\label{qs49}
+No concurso de Carnaval de uma cidade, cinco escolas de samba disputaram os cinco primeiros lugares: Animados, Bagunceiros, Contagiantes, Despachados e Empolgados.
+
+Na classificação final dessas escolas de samba, observou-se corretamente que:
+\begin{itemize}
+\item A escola de samba Animados ficou à frente da escola de samba Contagiantes na classificação;
+\item A escola de samba Contagiantes ficou à frente da escola de samba Empolgados;
+\item A escola de samba Bagunceiros não ficou entre as três últimas colocadas na classificação final;
+\item A escola de samba Despachados ficou em uma classificação melhor do que a escola de samba Animados.
+\end{itemize}
+
+Assim, as duas escolas de samba mais bem classificadas foram
+
+\begin{enumerate}[label=\Alph*)]
+  \item Animados e Bagunceiros.
+  \item Animados e Contagiantes.
+  \item Bagunceiros e Empolgados.
+  \item Bagunceiros e Despachados.
+  \item Contagiantes e Despachados.
+\end{enumerate}
+\label{qe49}
+\end{blocoquestao}
+% ===== Questão 50 - [Bernoulli/03/2021] - Questão 158 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q158/03/2021]}}\label{qs50}
+A federação de futebol de um determinado estado brasileiro está definindo a localidade da final da próxima competição das categorias de base. O critério utilizado para a seleção da cidade foi o de que: ``Se essa cidade estiver a 300 ou mais quilômetros da capital, então o estádio deverá ter mais de 8,000 lugares de capacidade''. Na etapa seguinte do processo seletivo, os critérios a respeito da distância à capital e capacidade do estádio foram mantidos, porém a frase presente no regulamento foi alterada para fins de publicidade.
+
+Sabe-se que foi transcrita a primeira parte da frase do novo regulamento: ``Se o estádio não tiver mais de 8,000 lugares de capacidade, então essa cidade...''.
+
+Dessa maneira, o complemento da frase após a alteração, de tal maneira que o sentido original seja preservado, está mais bem expresso por
+
+\begin{enumerate}[label=\Alph*)]
+  \item ``...deve estar a 300 quilômetros da capital.
+  \item ``...deve estar a 800 quilômetros da capital.
+  \item ``...deve estar a 8,000 quilômetros da capital.
+  \item ``...deve estar a menos de 300 quilômetros da capital.
+  \item ``...deve estar a menos de 8,000 quilômetros da capital.
+\end{enumerate}
+\label{qe50}
+\end{blocoquestao}
+% ===== Questão 51 - [Bernoulli/03/2021] - Questão 169 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q169/03/2021]}}\label{qs51}
+No jogo de tabuleiro chinês Dou Shou Qi (Combate na Selva), o objetivo principal é chegar até a toca do adversário. Para isso, cada jogador possui 8 peças em formato de animais, sendo cada time de uma cor, geralmente peças brancas e pretas. Cada um desses animais possui uma pontuação específica, que indica a sua força, variando de 1 a 8, conforme o quadro a seguir:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|}
+\hline
+\textbf{Animal} & Rato & Gato & Lobo & Cão & Onça & Tigre & Leão & Elefante \\ \hline
+\textbf{Força} & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https://ludosofia.com.br. Acesso em: 15 nov. 2020 (Adaptação).\end{flushright}
+
+Sabe-se que o animal mais forte captura o mais fraco ou de igual pontuação, assim o elefante captura todos os demais. Porém, há uma exceção nessa regra: o rato pode capturar o elefante.
+
+A quantidade mínima de peças que podem ser capturadas por um determinado animal nesse jogo é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0.
+  \item 1.
+  \item 2.
+  \item 3.
+  \item 4.
+\end{enumerate}
+\label{qe51}
+\end{blocoquestao}
+% ===== Questão 52 - [Bernoulli/04/2021] - Questão 147 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q147/04/2021]}}\label{qs52}
+Um grupo de seis empresários vai participar de uma conferência internacional. Todos eles estavam no mesmo aeroporto e iam embarcar no mesmo voo com antecedência de uma semana do início da conferência. Com relação a esse embarque, sabe-se que Felipe, irmão de Lucas, estava com a documentação e bagagens corretas e embarcou no voo programado. A documentação de Maria estava correta, mas sua bagagem foi levada para a inspeção, o que a fez perder o embarque no voo. Fernanda, esposa de Francisco, fez a viagem ao lado do marido. Lucas sentou-se ao lado de Felipe no voo. O passaporte de Francisco estava vencido, por isso só pôde embarcar após regularizar sua documentação, uma semana depois. Marcos viajou no mesmo voo de Lucas.
+
+Os nomes dos empresários que viajaram no voo correto, conforme o programado, são
+
+\begin{enumerate}[label=\Alph*)]
+  \item Francisco, Fernanda e Felipe.
+  \item Francisco, Fernanda e Maria.
+  \item Felipe, Lucas e Francisco.
+  \item Felipe, Fernanda e Lucas.
+  \item Felipe, Lucas e Marcos.
+\end{enumerate}
+\label{qe52}
+\end{blocoquestao}
+% ===== Questão 53 - [Bernoulli/04/2021] - Questão 158 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q158/04/2021]}}\label{qs53}
+Um homem formulou três planos para o próximo ano baseados em respostas e decisões que saberia no início do ano seguinte. O primeiro plano foi que, se passasse no vestibular de Arquitetura, então permaneceria em Minas Gerais. O segundo plano foi que, se conseguisse comprar um carro, então ele venderia sua bicicleta. O terceiro plano foi que, se adotasse um cachorro, então ele pagaria um profissional para dar banho no animal.
+
+Passado um ano, o homem estava voltando para sua casa após pedalar com sua antiga bicicleta pela orla da praia de Copacabana, no Rio de Janeiro, que fica a alguns minutos de onde mora, quando viu uma placa na vitrine de um \textit{pet shop} informando o valor de banho de um cachorro e a desconsiderou, já que era um assunto que não fazia parte da sua vida.
+
+Considerando que o homem seguiu os planos que traçou há um ano, então ele
+
+\begin{enumerate}[label=\Alph*)]
+  \item passou no vestibular de Arquitetura, comprou um carro e adotou um cachorro.
+  \item não passou no vestibular de Arquitetura, comprou um carro e não adotou um cachorro.
+  \item não passou no vestibular de Arquitetura, não comprou um carro e adotou um cachorro.
+  \item passou no vestibular de Arquitetura, não comprou um carro e não adotou um cachorro.
+  \item não passou no vestibular de Arquitetura, não comprou um carro e não adotou um cachorro.
+\end{enumerate}
+\label{qe53}
+\end{blocoquestao}
+% ===== Questão 54 - [Bernoulli/07/2021] - Questão 167 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q167/07/2021]}}\label{qs54}
+No jogo de cartas ``Detetive'', há três tipos de personagens: assassino, detetive e vítima. Para vencer o jogo, o assassino deve piscar para todas as vítimas, eliminando-as. O detetive, por sua vez, deve descobrir quem é o assassino antes que ele possa vencer o jogo. Caso o assassino pisque para o detetive, perderá o jogo.
+
+Camila, Daniele e Marcos chegaram à parte final desse jogo, sendo que há exatamente um assassino, um detetive e uma vítima nesse grupo. Sabe-se que Daniele é o assassino e se ela piscar para Camila, Daniele não vence o jogo.
+
+Com base nessas informações,
+
+\begin{enumerate}[label=\Alph*)]
+  \item se Camila vencer o jogo, então Daniele piscou para Marcos.
+  \item se Daniele vencer o jogo, então Daniele piscou para Camila.
+  \item se Camila não vencer o jogo, então Camila piscou para Daniele.
+  \item se Camila vencer o jogo, então Camila não piscou para Marcos.
+  \item se Daniele não vencer o jogo, então Daniele não piscou para Marcos.
+\end{enumerate}
+\label{qe54}
+\end{blocoquestao}
+% ===== Questão 55 - [Bernoulli/Extra/2021] - Questão 144 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q144/Extra/2021]}}\label{qs55}
+O tradicional jogo da velha é um jogo, em um tabuleiro de 9 casas, no qual, para vencer, o jogador deve alinhar 3 peças iguais: horizontalmente, verticalmente ou diagonalmente.
+
+Dois amigos disputaram uma versão aprimorada desse jogo em um tabuleiro de 16 casas, no qual, para vencer, o jogador deve alinhar 4 peças iguais da mesma maneira que faria no jogo tradicional.
+
+Em um determinado momento da partida, o tabuleiro se encontrava conforme a figura a seguir:
+
+\begin{center}
+  \includegraphics[width=4cm]{figuras/Bernoulli-Extra-2021-q144-enunciado.png}
+\end{center}
+
+Sabendo que o amigo com as peças circulares foi o vencedor, sem que haja rotação da imagem, a figura que completa corretamente as casas em branco do tabuleiro apresentado é:
+
+\begin{center}
+\textbf{A)} \includegraphics[height=2cm]{figuras/Bernoulli-Extra-2021-q144-alternativaA.png} \hspace{0.3cm}
+\textbf{B)} \includegraphics[height=2cm]{figuras/Bernoulli-Extra-2021-q144-alternativaB.png} \hspace{0.3cm}
+\textbf{C)} \includegraphics[height=2cm]{figuras/Bernoulli-Extra-2021-q144-alternativaC.png} \hspace{0.3cm}
+\textbf{D)} \includegraphics[height=2cm]{figuras/Bernoulli-Extra-2021-q144-alternativaD.png} \hspace{0.3cm}
+\textbf{E)} \includegraphics[height=2cm]{figuras/Bernoulli-Extra-2021-q144-alternativaE.png}
+\end{center}
+\label{qe55}
+\end{blocoquestao}
+% ===== Questão 56 - [Poliedro/01/2021] - Questão 80 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q80/01/2021]}}\label{qs56}
+Na área de trabalho de seu computador, uma pessoa criou uma pasta intitulada ``Férias 2020'', a fim de salvar nela as fotos tiradas durante uma viagem de sete dias para o Nordeste. Dentro dessa pasta, ela criou pastas independentes para cada dia da viagem, para, assim, organizar as fotos de acordo com a data do registro. Por fim, dentro das pastas reservadas para cada dia, essa pessoa separou as fotos em outras duas categorias de pastas, denominadas ``Praia'' e ``Hotel'', uma vez que todas as fotografias foram feitas em um desses dois ambientes.
+
+Sabe-se que, para acessar qualquer pasta ou abrir qualquer arquivo de imagem em seu computador, essa pessoa dá dois cliques com o \textit{mouse}. Para retornar à pasta anterior, ela dá apenas um clique com o \textit{mouse} no botão ``voltar''. Além disso, todo o conteúdo das pastas -- formado ou pelos ícones das pastas internas ou pelas miniaturas das imagens -- pode ser visualizado sem a necessidade de cliques com o \textit{mouse}, apenas com auxílio de seu botão de rolagem.
+
+Considere que essa pessoa queira localizar uma foto específica dessa viagem; porém, ela não sabe em qual pasta o arquivo está salvo, apenas que a imagem foi registrada na praia. Considere ainda que, para identificar uma foto entre as miniaturas de imagens, não seja necessário abrir o arquivo.
+
+A partir da área de trabalho de seu computador, qual é o número máximo de cliques com o \textit{mouse} que essa pessoa precisa dar para conseguir abrir o arquivo desejado?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 28
+  \item 32
+  \item 40
+  \item 44
+  \item 56
+\end{enumerate}
+\label{qe56}
+\end{blocoquestao}
+% ===== Questão 57 - [Somos/01/2021] - Questão 153 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q153/01/2021]}}\label{qs57}
+Cinco times de futebol (A, B, C, D e E) ocuparam as primeiras colocações em um campeonato realizado em seu país. A classificação final desses clubes apresentou as seguintes características:
+\begin{itemize}
+  \item O time A superou o time C na classificação;
+  \item O time C ficou imediatamente à frente do time E;
+  \item O time B não ficou entre os 3 últimos colocados;
+  \item O time D ficou em uma classificação melhor que a do time A.
+\end{itemize}
+
+Assim, os dois times mais bem classificados foram
+
+\begin{enumerate}[label=\Alph*)]
+  \item A e B.
+  \item A e C.
+  \item B e D.
+  \item B e E.
+  \item C e D.
+\end{enumerate}
+\label{qe57}
+\end{blocoquestao}
+% ===== Questão 58 - [Somos/03/2021] - Questão 159 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q159/03/2021]}}\label{qs58}
+Um casal deseja utilizar uma prateleira em um armário para guardar vários copos cilíndricos idênticos, com 8 cm de diâmetro cada.
+
+Eles encontraram 5 tipos de prateleiras que caberiam no armário:
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Prateleira} & \textbf{Medida} \\ \hline
+I & 23 cm x 100 cm \\ \hline
+II & 27 cm x 90 cm \\ \hline
+III & 33 cm x 80 cm \\ \hline
+IV & 38 cm x 75 cm \\ \hline
+V & 40 cm x 60 cm \\ \hline
+\end{tabular}
+\end{center}
+
+Em qual das opções de prateleira eles teriam a maior quantidade de copos?
+
+\begin{enumerate}[label=\Alph*)]
+  \item I
+  \item II
+  \item III
+  \item IV
+  \item V
+\end{enumerate}
+\label{qe58}
+\end{blocoquestao}
+% ===== Questão 59 - [Somos/05/2021] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q180/05/2021]}}\label{qs59}
+Roboto é um jogo de tabuleiro cujo objetivo é fazer a personagem pegar a chave com o menor número de movimentos possível.
+
+A personagem pode girar 90º para a esquerda ou para a direita e andar para frente, porém, uma vez iniciado esse movimento, não pode mais parar nem mudar de direção até encontrar o limite do tabuleiro ou uma parede. Os movimentos são realizados dentro dos quadradinhos do tabuleiro.
+
+Uma partida de Roboto se inicia nas configurações da imagem a seguir.
+
+\begin{center}
+  \includegraphics[width=7cm]{figuras/Somos-05-2021-q180-enunciado.png}
+\end{center}
+
+Para alcançar a chave com o menor número de movimentos possível, a personagem deve
+
+\begin{enumerate}[label=\Alph*)]
+  \item andar, girar 90º para a esquerda e andar.
+  \item girar 90º para a esquerda, andar, girar 90º para a direita e andar.
+  \item andar, girar 90º para a direita, andar, girar 90º para a direita, andar, girar 90º para a direita e andar.
+  \item andar, girar 90º para a direita, andar, girar 90º para a direita, andar, girar 90º para a esquerda e andar.
+  \item andar, girar 90º para a esquerda, andar, girar 90º para a esquerda, andar, girar 90º para a esquerda e andar.
+\end{enumerate}
+\label{qe59}
+\end{blocoquestao}
+% ===== Questão 60 - [SAS/03/2021] - Questão 151 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q151/03/2021]}}\label{qs60}
+Após a divulgação do resultado da primeira fase de um concurso composto de duas fases, a comissão organizadora compilou as notas obtidas pelos candidatos participantes na tabela a seguir a fim de gerar dados estatísticos para os concursos futuros.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Nota} & \textbf{Quantidade de candidatos} \\ \hline
+60 & 110 \\ \hline
+70 & 75 \\ \hline
+80 & 105 \\ \hline
+90 & 60 \\ \hline
+100 & 20 \\ \hline
+\end{tabular}
+\end{center}
+
+Sabe-se que foram selecionados para a segunda fase do concurso os 185 candidatos melhor colocados e que a nota de corte da primeira fase do concurso corresponde à nota do último candidato colocado para a segunda fase acrescida de uma unidade.
+
+Dessa forma, a nota de corte da primeira fase desse concurso foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item 61.
+  \item 64.
+  \item 70.
+  \item 80.
+  \item 81.
+\end{enumerate}
+\label{qe60}
+\end{blocoquestao}
+% ===== Questão 61 - [Bernoulli/01/2020] - Questão 138 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q138/01/2020]}}\label{qs61}
+Um determinado clube de futebol teve uma diminuição considerável na quantidade de sócios torcedores, o que poderia afetar diretamente suas receitas. Dessa maneira, foi solicitado ao departamento de \textit{marketing} que elaborasse um \textit{slogan} para atrair os torcedores que haviam se desligado do plano de fidelidade.
+
+O \textit{slogan} enviado, para análise da diretoria, foi o seguinte: ``Se você me abandona, então não temos uma história juntos''. Sabe-se que esse \textit{slogan} teve que ser reescrito, mantendo o sentido original, antes de ser aprovado.
+
+Com base nessas informações, o \textit{slogan} adotado foi:
+
+\begin{enumerate}[label=\Alph*)]
+  \item ``Se você me abandona, então temos que estar juntos.
+  \item ``Se temos uma história juntos, então você me abandona.
+  \item ``Se você me abandona, então não temos que estar juntos.
+  \item ``Se temos uma história juntos, então você não me abandona.
+  \item ``Se não temos uma história juntos, então você não me abandona.
+\end{enumerate}
+\label{qe61}
+\end{blocoquestao}
+% ===== Questão 62 - [Bernoulli/01/2020] - Questão 139 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q139/01/2020]}}\label{qs62}
+Em certa gincana escolar, uma das provas era o tiro ao alvo, na qual os alunos deveriam acertar bolas em um painel, ilustrado a seguir:
+
+\begin{center}
+  \includegraphics[width=0.4\linewidth]{figuras/Bernoulli-01-2020-q139-enunciado.png}
+\end{center}
+
+A fim de tornar o jogo mais interessante, o professor estipulou algumas regras para que os jogadores fossem passando de fase, de acordo com os acertos, a saber:
+\begin{itemize}
+  \item 1ª fase: acertar dois buracos ímpares ou o buraco 4.
+  \item 2ª fase: acertar um buraco par e um buraco ímpar.
+  \item 3ª fase: acertar dois buracos pares e o buraco 3 ou apenas dois buracos ímpares.
+\end{itemize}
+Para ganhar o jogo, passando por todas as fases, o aluno deve acertar no mínimo
+
+\begin{enumerate}[label=\Alph*)]
+  \item três bolas.
+  \item cinco bolas.
+  \item seis bolas.
+  \item sete bolas.
+  \item nove bolas.
+\end{enumerate}
+\label{qe62}
+\end{blocoquestao}
+% ===== Questão 63 - [Bernoulli/01/2020] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q150/01/2020]}}\label{qs63}
+Jorge está organizando sua coleção de livros em três caixas pretas opacas, numeradas de 1 a 3, que se encontram tampadas. No meio do processo, chega Miguel, filho de Jorge, que faz a seguinte afirmação a respeito dos livros que já foram guardados pelo pai: ``Todos os livros estão na caixa 1''.
+
+Se Jorge negou a afirmação do filho, mesmo sem abrir ou pegar as caixas, ele respondeu que
+
+\begin{enumerate}[label=\Alph*)]
+  \item nenhum livro está na caixa 1.
+  \item nenhum livro está nas caixas 2 ou 3.
+  \item pelo menos um livro está na caixa 1.
+  \item pelo menos um livro não está na caixa 1.
+  \item pelo menos um livro não está na caixa 2.
+\end{enumerate}
+\label{qe63}
+\end{blocoquestao}
+% ===== Questão 64 - [Bernoulli/01/2020] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q177/01/2020]}}\label{qs64}
+No Tetris, o jogador deve encaixar as peças nos espaços vazios (quadrados brancos), de tal maneira que as linhas horizontais fiquem completas e sejam eliminadas. No modo desafio, ao final de uma determinada fase, o jogador só pode escolher um tipo de peça, que se repetirá quantas vezes forem necessárias, sendo possível que sejam rotacionadas, para que ocorra um encaixe perfeito, completando as quatro linhas horizontais, e a tela fique limpa. As peças disponíveis e a tela atual são apresentadas a seguir:
+
+\begin{center}
+  \includegraphics[width=0.6\linewidth]{figuras/Bernoulli-01-2020-q177-enunciado.png}
+\end{center}
+
+Se existe ao menos um modo de se vencer o jogo utilizando apenas um tipo de peça, essa peça é do tipo:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1
+  \item 2
+  \item 3
+  \item 4
+  \item 5
+\end{enumerate}
+\label{qe64}
+\end{blocoquestao}
+% ===== Questão 65 - [Bernoulli/02/2020] - Questão 144 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q144/02/2020]}}\label{qs65}
+Um brinquedo eletrônico tem três teclas nomeadas A, B e C, e um visor no qual aparece um número inteiro x.
+
+\begin{center}
+  \includegraphics[width=0.25\linewidth]{figuras/Bernoulli-02-2020-q144-enunciado.png}
+\end{center}
+
+Quando se aperta a tecla A, o número do visor é substituído por $(2x+3)$. Quando se aperta a tecla B, o número do visor é substituído por $(2x-1)$. Quando se aperta a tecla C, o número do visor é substituído por $x^2$. No visor, está o número 4, e são apertadas exatamente quatro teclas, consecutivamente, sendo a última, a tecla A. Ao se apertar a 1ª tecla, apareceu no visor um número primo; ao se apertar a 2ª tecla, apareceu no visor um número quadrado perfeito e, ao se apertar a 3ª tecla, apareceu no visor um número cuja soma dos algarismos é igual a 8. Assim, ao se apertar a última tecla, A, apareceu no visor, o número
+
+\begin{enumerate}[label=\Alph*)]
+  \item 49.
+  \item 53.
+  \item 97.
+  \item 109.
+  \item 193.
+\end{enumerate}
+\label{qe65}
+\end{blocoquestao}
+% ===== Questão 66 - [Bernoulli/02/2020] - Questão 160 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q160/02/2020]}}\label{qs66}
+Em uma gincana, uma das tarefas consistia em retirar, de uma urna, certa quantidade de papéis e conseguir encontrar cinco nomes começados por uma mesma letra. Sabe-se que em cada papel estava escrito apenas um nome e que todos os papéis possuíam nomes diferentes.
+
+Considere que o alfabeto é formado por 26 letras distintas e que todos os nomes que estão nessa urna são compostos por combinações dessas letras.
+
+O número mínimo de papéis que um participante dessa gincana deverá retirar dessa urna, ao acaso, para ter a certeza de que serão retirados cinco nomes que começam pela mesma letra do alfabeto, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 55.
+  \item 80.
+  \item 81.
+  \item 104.
+  \item 105.
+\end{enumerate}
+\label{qe66}
+\end{blocoquestao}
+% ===== Questão 67 - [Bernoulli/02/2020] - Questão 172 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q172/02/2020]}}\label{qs67}
+Após muito tempo de uso, o celular de Eduarda foi infectado por um vírus que altera os números de telefone guardados por meio de duas situações diferentes:
+
+\textbf{X} -- Escreve o número de trás para a frente.
+
+\textbf{Y} -- Troca as posições do segundo e do terceiro algarismo.
+
+Por exemplo, se o vírus aplicar a operação X ao número 12345678, obtém-se 87654321 e se, em seguida, aplicar a operação Y, obtém-se o número 86754321.
+
+Eduarda quer ligar para Bruna a fim de convidá-la para uma festa, mas o número 43215678 foi alterado pelo vírus, usando a sequência de métodos XYXYX.
+
+Qual é o verdadeiro número do telefone da Bruna?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 87651234
+  \item 86751234
+  \item 86751324
+  \item 43215768
+  \item 42315768
+\end{enumerate}
+\label{qe67}
+\end{blocoquestao}
+% ===== Questão 68 - [Bernoulli/03/2020] - Questão 149 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q149/03/2020]}}\label{qs68}
+Perto da casa de Raquel, há uma padaria, uma farmácia e um pequeno restaurante. Diariamente, a padaria fica aberta das 6 às 18 horas; a farmácia, das 8 às 19 horas; o restaurante, das 11 às 23 horas.
+
+O número de horas, por dia, que a padaria e a farmácia ficam abertas, simultaneamente, enquanto o restaurante está fechado é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3.
+  \item 5.
+  \item 6.
+  \item 8.
+  \item 9.
+\end{enumerate}
+\label{qe68}
+\end{blocoquestao}
+% ===== Questão 69 - [Bernoulli/03/2020] - Questão 156 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q156/03/2020]}}\label{qs69}
+Na gaveta da escrivaninha do quarto de João há 5 canetas azuis e 3 canetas vermelhas. Como está escuro e a luz do seu quarto não está funcionando, ele vai passar um tempo desenhando na sala.
+
+O número mínimo de canetas que João deve pegar na escrivaninha do seu quarto para garantir pelo menos uma caneta de cada cor é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2.
+  \item 3.
+  \item 4.
+  \item 5.
+  \item 6.
+\end{enumerate}
+\label{qe69}
+\end{blocoquestao}
+% ===== Questão 70 - [Bernoulli/03/2020] - Questão 171 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q171/03/2020]}}\label{qs70}
+Quatro amigos, Paula, Vinícius, Marcos e Thais, alugaram salas em um prédio comercial com quatro andares, sendo uma sala por andar. Os amigos, não necessariamente nessa ordem, são formados em Engenharia, Odontologia, Advocacia e Medicina. Sabe-se que Thais vive reclamando do barulho do consultório de dentista que se localiza exatamente acima da sua sala de trabalho. Paula não aceitou ter a sua sala no último andar do prédio e exigiu que a sua sala fosse a primeira acima da sala de Marcos, que é advogado, e que, por sua vez, não quis a sua sala no segundo andar do prédio.
+
+Sabendo que os pedidos quanto ao local de trabalho dos amigos foram satisfeitos e que a sala do terceiro andar é um consultório médico, o andar em que Vinícius trabalha e a sua profissão são, respectivamente
+
+\begin{enumerate}[label=\Alph*)]
+  \item primeiro andar, engenheiro.
+  \item segundo andar, dentista.
+  \item terceiro andar, médico.
+  \item quarto andar, engenheiro.
+  \item quarto andar, dentista.
+\end{enumerate}
+\label{qe70}
+\end{blocoquestao}
+% ===== Questão 71 - [Bernoulli/04/2020] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q137/04/2020]}}\label{qs71}
+Truco é um jogo que é praticado apenas com 40 cartas do baralho, retirando-se as cartas 8, 9 e 10, além dos coringas. No jogo, algumas cartas são mais fortes que outras, e é isso que garante a supremacia de um jogador sobre o outro com o passar das rodadas. Existe uma ordem fixa de força, obedecendo a seguinte sequência, independentemente dos naipes:
+\[3>2>A>K>J>Q>7>6>5>4\]
+
+As manilhas são as cartas mais poderosas do jogo. Elas são delimitadas após o ``vira'', a carta que é virada no início de cada turno. Se a carta do ``vira'' for 5, por exemplo, a manilha será a carta que, em seguida, é a mais forte na sequência do jogo. Nesse caso, corresponderia à carta 6. Para as manilhas do truco paulista, existe uma ordem de força específica envolvendo os naipes, em caso de empate no número ou letra da carta, seguindo esta sequência:
+\begin{center}Paus > Copas > Espadas > Ouro\end{center}
+
+\begin{flushright}\footnotesize Disponível em: www.jogosdorei.com.br. Acesso em: 14 maio 2020 (Adaptação).\end{flushright}
+
+Quatro jogadores de truco estão cada um com uma carta na mão, na final de uma etapa do jogo. As cartas dos jogadores do primeiro ao quarto, respectivamente, são Q de copas, 7 de paus, A de copas e 7 de espadas.
+
+A ordem da manilha do truco paulista, da maior para a menor carta dessa roda, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item A de copas > Q de copas > 7 de paus > 7 de espadas.
+  \item A de copas > Q de copas > 7 de espadas > 7 de paus.
+  \item 7 de espadas > 7 de paus > Q de copas > A de copas.
+  \item 7 de paus > Q de copas > A de copas > 7 de espadas.
+  \item 7 de paus > A de copas > Q de copas > 7 de espadas.
+\end{enumerate}
+\label{qe71}
+\end{blocoquestao}
+% ===== Questão 72 - [Bernoulli/04/2020] - Questão 147 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q147/04/2020]}}\label{qs72}
+Um jogo matemático em uma plataforma \textit{online} permite o uso das operações básicas: adição, subtração, divisão e multiplicação. O jogador vence uma fase se descobrir a quantidade mínima de operações necessárias para se chegar a um número informado pelo jogo. Em uma determinada fase desse jogo, só é permitido multiplicar por dois ou adicionar uma unidade.
+
+Nessa fase, sabendo que só são usados números inteiros não negativos, qual é a quantidade mínima de operações que um jogador deve realizar a partir do número 0 para chegar ao número 2,016?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12
+  \item 13
+  \item 14
+  \item 15
+  \item 16
+\end{enumerate}
+\label{qe72}
+\end{blocoquestao}
+% ===== Questão 73 - [Bernoulli/Extra I/2020] - Questão 138 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q138/Extra I/2020]}}\label{qs73}
+Em um jogo \textit{online} de Matemática, é apresentado um alvo em que o jogador atira dardos que, dependendo da mira do jogador, podem atingir as regiões A, B e C vistas na imagem, sendo que o jogo é configurado para que o dardo não atinja a linha que separa as regiões nem a região externa a C.
+
+\begin{center}
+  \includegraphics[width=0.3\linewidth]{figuras/Bernoulli-Extra-I-2020-q138-enunciado.png}
+\end{center}
+
+Nesse jogo, em cada nível, o jogador pode atirar três dardos e a pontuação obtida é acumulada para o próximo nível. A pontuação de cada nível é dada pela soma dos valores obtidos nos três tiros, porém, quando um jogador acerta uma mesma região duas vezes, em vez de ser duplicado, o valor da região é elevado ao quadrado. Caso o jogador acerte a mesma região três vezes, o valor da região será somado três vezes.
+
+Em uma determinada fase desse jogo, o jogador pode ganhar $\sqrt{3}$ pontos ao acertar a região A, perder 2 pontos ao atingir a região B e ganhar 1 ponto ao acertar a região C.
+
+Sabendo que a pontuação de cada nível é definida após o lançamento dos três dardos, o número máximo de pontos que podem ser obtidos nessa fase, segundo as regras do jogo, é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4
+  \item 5
+  \item $3\sqrt{3}$
+  \item $1+\sqrt{3}$
+  \item $4+\sqrt{3}$
+\end{enumerate}
+\label{qe73}
+\end{blocoquestao}
+% ===== Questão 74 - [Bernoulli/Extra I/2020] - Questão 154 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q154/Extra I/2020]}}\label{qs74}
+Em uma esteira transportadora, há sensores que identificam o material e o tamanho das peças que passam por eles. Caso uma peça esteja fora da medida, todo o lote em que ela se encontra deve ser recolhido para inspeção. Para melhor visualização, as peças são representadas por códigos nos relatórios, sendo que o quadrado representa peças metálicas, o círculo representa peças de plástico e a marcação com o ``X'' indica que a peça não está com o tamanho adequado.
+
+O relatório das 20 primeiras peças, divididas em 5 lotes, que passaram pelos sensores em um determinado turno está apresentado a seguir.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/Bernoulli-Extra-I-2020-q154-enunciado.png}
+\end{center}
+
+Dessa maneira, o número de peças de material plástico retiradas para análise foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 2.
+  \item 3.
+  \item 4.
+  \item 5.
+\end{enumerate}
+\label{qe74}
+\end{blocoquestao}
+% ===== Questão 75 - [Bernoulli/Extra I/2020] - Questão 170 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q170/Extra I/2020]}}\label{qs75}
+O DNA (ácido desoxirribonucleico) é uma molécula presente no núcleo das células de todos os seres vivos e que carrega toda a informação genética de um organismo. Os dois filamentos que constituem o DNA enrolam-se um sobre o outro e unem-se através de pontes de hidrogênio, que se formam entre as quatro bases nitrogenadas: adenina (A), timina (T), citosina (C) e guanina (G). As pontes de hidrogênio são formadas com a ligação da adenina com a timina e da citosina com a guanina.
+
+\begin{flushright}\footnotesize Disponível em: <www.todamateria.com.br>. Acesso em: 8 jun. 2020 (Adaptação).\end{flushright}
+
+Um vírus que tinha a sequência TACGGACTAAG em seu DNA sofreu uma mutação genética nesse seguimento e passou a apresentar a sequência TACGGACGAAG.
+
+De acordo com as informações, após a mutação, a sequência de bases nitrogenadas da fita complementar dessa sequência, que juntas formam as pontes de hidrogênio, é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item ATGCCTGATTC
+  \item CTGAATGCTTA
+  \item ATGCCTGATCT
+  \item ATCGCGTATTC
+  \item ATGCCTGCTTC
+\end{enumerate}
+\label{qe75}
+\end{blocoquestao}
+% ===== Questão 76 - [Bernoulli/Extra II/2020] - Questão 165 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q165/Extra II/2020]}}\label{qs76}
+Em uma investigação, os policiais relacionaram cada uma das vítimas a um grupo de suspeitos. Eles descobriram que nenhuma vítima foi prejudicada por dois ou mais suspeitos diferentes, mas duas ou mais vítimas podem ter sido prejudicadas por apenas um suspeito.
+
+Diante disso, os investigadores elaboraram um esquema baseado nos conceitos de função, em que as vítimas fazem parte do conjunto domínio A e os suspeitos fazem parte do conjunto contradomínio B. Cada vítima e cada suspeito foi nomeado por um número inteiro.
+
+Qual é o esquema que melhor descreve a relação feita pelos policiais nessa investigação?
+
+\begin{center}
+\textbf{A)} \includegraphics[height=2.4cm]{figuras/Bernoulli-Extra-II-2020-q165-alternativaA.png} \hspace{0.3cm}
+\textbf{B)} \includegraphics[height=2.4cm]{figuras/Bernoulli-Extra-II-2020-q165-alternativaB.png} \hspace{0.3cm}
+\textbf{C)} \includegraphics[height=2.4cm]{figuras/Bernoulli-Extra-II-2020-q165-alternativaC.png} \hspace{0.3cm}
+\textbf{D)} \includegraphics[height=2.4cm]{figuras/Bernoulli-Extra-II-2020-q165-alternativaD.png} \hspace{0.3cm}
+\textbf{E)} \includegraphics[height=2.4cm]{figuras/Bernoulli-Extra-II-2020-q165-alternativaE.png}
+\end{center}
+\label{qe76}
+\end{blocoquestao}
+% ===== Questão 77 - [Bernoulli/Extra II/2020] - Questão 173 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q173/Extra II/2020]}}\label{qs77}
+Marta e Lucas estavam estudando a relação de divisibilidade no conjunto dos números naturais. Em certo momento, Marta afirmou o seguinte: ``Todo número natural que é divisível por 6 é par''. Lucas concordou com Marta e considerou que essa proposição é verdadeira.
+
+A negação dessa proposição é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item ``Existe número natural que é divisível por 6 e é ímpar.''
+  \item ``Existe número natural que é divisível por 6 ou é ímpar.''
+  \item ``Todo número natural que é divisível por 6 é ímpar.''
+  \item ``Todo número natural que não é divisível por 6 é ímpar.''
+  \item ``Todo número natural que é ímpar não é divisível por 6.''
+\end{enumerate}
+\label{qe77}
+\end{blocoquestao}
+% ===== Questão 78 - [Poliedro/Digital 01/2020] - Questão 48 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q48/Digital 01/2020]}}\label{qs78}
+Para a construção de um mural formado de 200 pequenas molduras quadradas, utilizaram-se palitos idênticos para formar uma grade retangular com 20 palitos de altura e 10 palitos de largura, conforme indicado na figura a seguir.
+
+\begin{center}
+  \includegraphics[width=0.35\linewidth]{figuras/Poliedro-Digital-01-2020-q48-enunciado.png}
+\end{center}
+
+Sabendo que molduras vizinhas compartilham o mesmo palito no lado que têm em comum, o menor número de palitos necessário para construir o mural é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 60.
+  \item 200.
+  \item 410.
+  \item 420.
+  \item 430.
+\end{enumerate}
+\label{qe78}
+\end{blocoquestao}
+% ===== Questão 79 - [Poliedro/Digital 02/2020] - Questão 68 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q68/Digital 02/2020]}}\label{qs79}
+O jogo Tetris Cubo, de 54 peças, utiliza somente peças na forma de ``T'' para que, após os encaixes adequados, se forme um cubo. Na figura a seguir, há um cubo quase completo e duas peças, uma na cor mais clara e outra na cor mais escura.
+
+\begin{center}
+  \includegraphics[width=0.4\linewidth]{figuras/Poliedro-Digital-02-2020-q68-enunciado1.png}
+\end{center}
+
+Uma pessoa está quase no fim da montagem de um cubo, cuja situação é a dada na figura a seguir.
+
+\begin{center}
+  \includegraphics[width=0.35\linewidth]{figuras/Poliedro-Digital-02-2020-q68-enunciado2.png}
+\end{center}
+
+Para completar o cubo, será preciso encaixar peças que formem a figura:
+
+\begin{center}
+\textbf{A)} \includegraphics[height=2.2cm]{figuras/Poliedro-Digital-02-2020-q68-alternativaA.png} \hspace{0.3cm}
+\textbf{B)} \includegraphics[height=2.2cm]{figuras/Poliedro-Digital-02-2020-q68-alternativaB.png} \hspace{0.3cm}
+\textbf{C)} \includegraphics[height=2.2cm]{figuras/Poliedro-Digital-02-2020-q68-alternativaC.png} \hspace{0.3cm}
+\textbf{D)} \includegraphics[height=2.2cm]{figuras/Poliedro-Digital-02-2020-q68-alternativaD.png} \hspace{0.3cm}
+\textbf{E)} \includegraphics[height=2.2cm]{figuras/Poliedro-Digital-02-2020-q68-alternativaE.png}
+\end{center}
+\label{qe79}
+\end{blocoquestao}
+% ===== Questão 80 - [SAS/01/2020] - Questão 147 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q147/01/2020]}}\label{qs80}
+Em agosto de 2019, a conta do Twitter do monumento histórico da Torre de Londres lançou um jogo de perguntas em que os internautas deveriam tomar decisões sequenciadas para tentar, por meio de uma fuga bem planejada, libertar um prisioneiro. O jogo era compreendido por postagens em que cada uma poderia conter uma pergunta simples, que possuía duas respostas possíveis, ou uma mensagem de finalização informando o sucesso ou a falha da fuga. Algumas respostas levavam a postagens com uma nova pergunta, enquanto outras levavam direto às mensagens de finalização sem a necessidade de que cada uma das perguntas tivesse uma resposta correta e uma errada.
+
+No total, o desafio era composto por 47 postagens, sendo que 18 delas apenas indicavam que a missão falhou, 1 indicava que a missão foi um sucesso, e o restante exibia as perguntas a serem respondidas. A única sequência de postagens que levava ao sucesso da fuga continha 18 perguntas e 1 postagem de finalização pela execução bem-sucedida.
+
+O número de postagens com uma pergunta que, independentemente da resposta, levaria à falha da fuga é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 9.
+  \item 10.
+  \item 19.
+  \item 28.
+  \item 29.
+\end{enumerate}
+\label{qe80}
+\end{blocoquestao}
+% ===== Questão 81 - [SAS/01/2020] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q179/01/2020]}}\label{qs81}
+Uma marca de sabão líquido para roupas comercializa esse produto em embalagens acompanhadas de uma tampa com capacidade para 100 mL, que funciona como medidor para as lavagens. A marca aconselha que uma tampa cheia com sabão seja utilizada para cada lavagem de até 8 kg e que, para lavagens acima de 8 kg, seja utilizada uma tampa e meia. Sabe-se que, para realizar uma lavagem eficiente e econômica utilizando uma máquina de lavar, deve-se respeitar o limite de massa suportado por esta.
+
+Uma pessoa comprou esse sabão líquido e deseja lavar um conjunto de roupas que totaliza 25 kg. Ela possui uma máquina de lavar que suporta até 11 kg de roupas.
+
+Para realizar uma lavagem eficiente e econômica utilizando a menor quantidade de sabão líquido e seguindo as recomendações da marca, essa pessoa colocará, ao todo, quantos mililitros de sabão na máquina?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 500
+  \item 450
+  \item 400
+  \item 350
+  \item 300
+\end{enumerate}
+\label{qe81}
+\end{blocoquestao}
+% ===== Questão 82 - [SAS/02/2020] - Questão 144 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q144/02/2020]}}\label{qs82}
+O Grau ou Classes de Proteção IP é um padrão internacional que diz respeito ao nível de proteção de dispositivos eletrônicos, como \textit{smartphones}, contra a intrusão de elementos estranhos, como água e partículas de poeira.
+
+Quando falamos de celulares, os códigos da certificação IP que mais são vistos em especificações são o IP67 e o IP68, que, embora parecidos, possuem diferenças. O código hoje utiliza dois números, sendo que o primeiro determina o grau de proteção contra a poeira, enquanto o segundo informa o grau de proteção contra a água.
+
+\begin{center}
+{\small
+\begin{tabular}{|c|p{3.6cm}|p{8.2cm}|}
+\hline
+\textbf{Grau de proteção} & \textbf{Proteção contra poeira (primeiro número)} & \textbf{Proteção contra água (segundo número)} \\ \hline
+0 & Sem proteção & Sem proteção \\ \hline
+1 & Proteção contra objetos sólidos com 50 mm de diâmetro ou mais & Protegido contra gotas que caiam na vertical (chuvas de 1 mm por minuto) \\ \hline
+2 & Proteção contra objetos sólidos com 12{,}5 mm de diâmetro ou mais & Protegido contra gotas que caiam na vertical com corpo inclinado a até 15° (chuvas de 3 mm por minuto, em ângulo de até 15°) \\ \hline
+3 & Proteção contra objetos sólidos com 2{,}5 mm de diâmetro ou mais & Protegido contra borrifos d'água (um \textit{spray}, por até 5 minutos em modo contínuo ou 10 minutos de forma intercalada) \\ \hline
+4 & Proteção contra objetos sólidos com 1{,}0 mm de diâmetro ou mais & Protegido contra jorro d'água (uma torneira aberta, por até 10 minutos de forma intercalada) \\ \hline
+5 & Proteção contra poeira & Protegido contra jatos d'água (um bocal de 6{,}3 mm, volume de 75 L/min, por até 15 minutos) \\ \hline
+6 & À prova de poeira & Protegido contra jatos d'água potentes (um bocal de 12{,}3 mm, volume de 100 L/min, por até 3 minutos) \\ \hline
+7 & - & Protegido contra imersão temporária de até 1 metro por 30 minutos em água (a água pode entrar, mas não o bastante para danificar o aparelho) \\ \hline
+8 & - & Protegido contra a imersão contínua em água (a profundidade é definida pelo fabricante, mas o limite em geral é de 3 metros) \\ \hline
+\end{tabular}}
+\end{center}
+
+Assim, um celular com IP67 resiste a um mergulho em uma piscina rasa por 30 minutos, enquanto um IP68 pode (em teoria) encarar um mergulho de até 3 metros por tempo indeterminado.
+
+\begin{flushright}\footnotesize Disponível em: https://tecnoblog.net. Acesso em: 28 out. 2019. (adaptado)\end{flushright}
+
+Considere que um celular à prova de poeira caiu, acidentalmente, em uma piscina com 1 metro de profundidade e que o dono do objeto demorou exatamente 1 hora para resgatá-lo do fundo da piscina.
+
+Sabendo que, após o resgate, o aparelho continuou funcionando, conclui-se que seu código de certificação é
+
+\begin{enumerate}[label=\Alph*)]
+  \item IP57.
+  \item IP58.
+  \item IP66.
+  \item IP67.
+  \item IP68.
+\end{enumerate}
+\label{qe82}
+\end{blocoquestao}
+% ===== Questão 83 - [SAS/04/2020] - Questão 146 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q146/04/2020]}}\label{qs83}
+O jogo da memória é composto por um baralho de cartas duplicadas que possuem, em uma de suas faces, uma figura. Para iniciar esse jogo, as cartas são dispostas sobre uma superfície, com a face que possui a figura voltada para baixo.
+
+Cada participante deve, em sua jogada, escolher e desvirar duas cartas. Se as figuras das duas cartas desviradas forem iguais, o participante deve recolher o par formado e realizar uma nova jogada. Se forem diferentes, o participante deve virá-las novamente e passar a vez ao participante seguinte. O ganhador será aquele que obtiver mais pares ao final.
+
+Considere que um determinado baralho desse jogo é formado por oito cartas e que um mesmo par de cartas não é desvirado mais de uma vez.
+
+O maior número de jogadas que podem ser realizadas para se concluir o jogo é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 8.
+  \item 16.
+  \item 20.
+  \item 28.
+  \item 36.
+\end{enumerate}
+\label{qe83}
+\end{blocoquestao}
+% ===== Questão 84 - [SAS/05/2020] - Questão 141 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q141/05/2020]}}\label{qs84}
+Para a construção de uma estrutura, um grupo de jovens empilhou blocos cúbicos sobre uma superfície e obteve a configuração indicada na figura a seguir.
+
+\begin{center}
+  \includegraphics[width=0.3\linewidth]{figuras/SAS-05-2020-q141-enunciado.png}
+\end{center}
+
+Ao final da construção, o grupo se reuniu e resolveu pintar toda a estrutura, exceto a parte em contato com a superfície, com a condição de que os blocos empilhados não fossem movimentados.
+
+O número de blocos que, após a pintura, apresentarão exatamente quatro faces pintadas é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 2.
+  \item 4.
+  \item 5.
+  \item 9.
+\end{enumerate}
+\label{qe84}
+\end{blocoquestao}
+% ===== Questão 85 - [Bernoulli/01/2019] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q136/01/2019]}}\label{qs85}
+O Tetris consiste em empilhar os chamados tetraminós, que descem na tela numa velocidade que cresce gradativamente enquanto o jogo evolui, de forma que completem linhas horizontais. Quando uma linha se forma, ela se desfaz, as camadas superiores caem, e o jogador ganha pontos. Quando a pilha de peças chega ao topo da tela, a partida se encerra.
+
+\begin{flushright}\footnotesize Disponível em: https://www.infoescola.com/. Acesso em: 12 nov. 2018 (Adaptação).\end{flushright}
+
+Considere o jogo a seguir, que mostra no canto superior direito as 5 próximas peças, que virão para serem encaixadas exatamente na mesma posição em que elas estão, podendo o jogador movimentá-las apenas para a direita ou para a esquerda.
+
+\begin{center}
+  \includegraphics[width=0.38\linewidth]{figuras/Bernoulli-01-2019-q136-enunciado.png}
+\end{center}
+
+Qual o número mínimo de peças necessárias para completar uma linha, de acordo com a sequência de peças que virá?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1
+  \item 2
+  \item 3
+  \item 4
+  \item 5
+\end{enumerate}
+\label{qe85}
+\end{blocoquestao}
+% ===== Questão 86 - [Bernoulli/01/2019] - Questão 147 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q147/01/2019]}}\label{qs86}
+Luiza, Gustavo e Júlia se encontraram para jogar \textit{videogame}. Na caixa de jogos, há títulos de boxe, corrida, basquete, futebol e estratégia. Luiza prefere os jogos de boxe, futebol, estratégia, corrida e basquete, nessa ordem. Gustavo, os de corrida, boxe, futebol, estratégia e basquete, nessa ordem. Júlia, os de estratégia, boxe, basquete, futebol e corrida, nessa ordem.
+
+O jogo escolhido será aquele que for o favorito de pelo menos duas pessoas, considerando, também, a ordem de preferência dos três jogadores.
+
+Assim, o jogo escolhido será o de
+
+\begin{enumerate}[label=\Alph*)]
+  \item boxe.
+  \item corrida.
+  \item basquete.
+  \item futebol.
+  \item estratégia.
+\end{enumerate}
+\label{qe86}
+\end{blocoquestao}
+% ===== Questão 87 - [Bernoulli/01/2019] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q148/01/2019]}}\label{qs87}
+Após um levantamento feito por sua equipe, um candidato a deputado obteve os seguintes resultados sobre seus eleitores.
+\begin{itemize}
+  \item Alguns são homens;
+  \item Alguns homens são médicos e estão empregados;
+  \item Todas as mulheres são empresárias ou gerentes e estão empregadas.
+\end{itemize}
+De acordo com as informações, alguns dos eleitores são, necessariamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item homens desempregados.
+  \item homens empresários.
+  \item homens gerentes.
+  \item mulheres médicas.
+  \item mulheres empregadas.
+\end{enumerate}
+\label{qe87}
+\end{blocoquestao}
+% ===== Questão 88 - [Bernoulli/03/2019] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q137/03/2019]}}\label{qs88}
+Em um dia de aplicação de provas, o professor pediu que seus alunos se sentassem nas fileiras de carteiras em ordem alfabética. Cinco alunos se posicionaram em uma fileira de 5 carteiras, mas, como estava no início do ano, eles não se conheciam muito bem. Então, eles afirmaram o seguinte:
+\begin{itemize}
+  \item Aluno 1: Meu nome vem depois do aluno 3;
+  \item Aluno 2: Devo sentar entre o aluno 5 e o aluno 4;
+  \item Aluno 3: Sento antes do aluno 4;
+  \item Aluno 4: Sento imediatamente antes do aluno 1;
+  \item Aluno 5: Eu sou o último.
+\end{itemize}
+Considerando que todos estavam dizendo a verdade, como eles deveriam se sentar nessa fileira, de forma a atender ao pedido do professor?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 34125
+  \item 34215
+  \item 43125
+  \item 43215
+  \item 41325
+\end{enumerate}
+\label{qe88}
+\end{blocoquestao}
+% ===== Questão 89 - [Bernoulli/04/2019] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q136/04/2019]}}\label{qs89}
+Sandra, Lara, Paula e Júlia torcem para times diferentes. Não necessariamente nessa ordem, uma delas é paranista, outra é gremista, outra é atleticana e outra são-paulina. Além disso, sabe-se que:
+
+\begin{enumerate}[label=\Roman*.]
+  \item Sandra e Paula conhecem a atleticana.
+  \item Lara e a paranista conhecem a são-paulina.
+  \item A paranista é irmã de Júlia e estudou com Sandra.
+  \item Sandra não é gremista e não conhece a Júlia.
+\end{enumerate}
+
+Analisando as informações, conclui-se que
+
+\begin{enumerate}[label=\Alph*)]
+  \item Lara é gremista.
+  \item Júlia é gremista.
+  \item Paula é são-paulina.
+  \item Sandra é atleticana.
+  \item Sandra é paranista.
+\end{enumerate}
+\label{qe89}
+\end{blocoquestao}
+% ===== Questão 90 - [Poliedro/01/2019] - Questão 46 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q46/01/2019]}}\label{qs90}
+Considere uma sala de aula em que estão presentes 97 alunos nascidos em dias distintos de um mesmo ano.
+
+A partir da situação apresentada, é possível garantir que, nessa turma, pelo menos
+
+\begin{enumerate}[label=\Alph*)]
+  \item 15 alunos fazem aniversário no mesmo dia da semana, não considerando a data do calendário.
+  \item 9 alunos fazem aniversário no mesmo mês do ano.
+  \item 5 alunos têm a letra inicial do nome igual.
+  \item 2 alunos terão gabaritos idênticos para uma prova de 90 questões com 5 alternativas cada.
+  \item 50 alunos nasceram no mesmo semestre.
+\end{enumerate}
+\label{qe90}
+\end{blocoquestao}
+% ===== Questão 91 - [Poliedro/02/2019] - Questão 82 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q82/02/2019]}}\label{qs91}
+Comunicação é uma palavra derivada do termo latino \textit{communicare}, que significa ``partilhar, participar de algo, tornar comum''.
+
+Por meio da comunicação, os seres humanos e os animais partilham diferentes informações entre si, tornando o ato de comunicar uma atividade essencial para a vida em sociedade.
+\begin{flushright}\footnotesize Disponível em: \textless{}https://significados.com.br\textgreater{}. Acesso em: 22 jan. 2019.\end{flushright}
+
+Atualmente, com o avanço tecnológico, uma das maneiras de as pessoas se comunicarem, tanto com um destinatário em específico (contato contido na agenda do usuário) quanto com um grupo (reunião de vários contatos, que podem estar contidos ou não na agenda do usuário), é por meio de aplicativos de mensagens instantâneas. Nesse tipo de aplicativo, cada nova conversa notificada ao usuário (seja comunicação direta, entre destinatário e usuário, seja indireta, entre destinatário e um grupo do qual o usuário faz parte) gera, pelo menos, 1 mensagem.
+
+Considere uma empresária que utiliza um desses aplicativos. Em um determinado momento da manhã, ela verificou que tinha 43 mensagens de 8 conversas em seu celular. Porém, como estava atrasada para uma reunião, ela não teve como visualizar nenhuma delas, de modo que as notificações permaneceram ativas. Após a reunião, à tarde, a empresária verificou o aplicativo novamente, e este continha 235 mensagens de 17 conversas.
+
+Com base nessas informações, sabe-se que
+
+\begin{enumerate}[label=\Alph*)]
+  \item cada nova conversa gerou, pelo menos, 2 novas mensagens.
+  \item se as 8 primeiras conversas não geraram novas mensagens após a primeira verificação da empresária, cada nova conversa gerou um número ímpar de novas mensagens.
+  \item se as 8 primeiras conversas geraram 39 novas mensagens após a primeira verificação da empresária, cada nova conversa gerou um número par de novas mensagens.
+  \item uma nova conversa pode ter gerado 185 novas mensagens.
+  \item uma nova conversa pode ter gerado, no máximo, 184 novas mensagens.
+\end{enumerate}
+\label{qe91}
+\end{blocoquestao}
+% ===== Questão 92 - [SAS/01/2019] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q142/01/2019]}}\label{qs92}
+Um tabuleiro de xadrez é composto por uma malha quadrada com oito linhas e oito colunas, totalizando 64 casas. Cada peça do xadrez tem seu próprio padrão de movimento e ataque, conforme indicado a seguir.
+
+\begin{center}
+\begin{tabular}{|c|p{9cm}|}
+\hline
+\textbf{Peça} & \textbf{Movimento} \\ \hline
+Peão & Uma casa adiante (exceto no movimento inicial, em que pode andar até duas casas adiante). \\ \hline
+Torre & Qualquer número de casas na horizontal ou vertical em qualquer sentido. \\ \hline
+Bispo & Qualquer número de casas na diagonal em qualquer sentido. \\ \hline
+Cavalo & Em forma de L (1 casa em um sentido e, após isso, duas em outro, sendo esses sentidos vertical e horizontal). \\ \hline
+Rainha & Como a torre e o bispo. \\ \hline
+Rei & Qualquer casa ao redor da sua. \\ \hline
+\end{tabular}
+\end{center}
+
+A quantidade de casas ao alcance de uma peça altera-se de acordo com a sua posição no tabuleiro. O rei, por exemplo, possuirá a quantidade máxima de casas acessíveis se não estiver posicionado nas casas próximas à borda do tabuleiro, como nas imagens a seguir.
+
+\begin{center}
+  \includegraphics[width=0.3\linewidth]{figuras/SAS-01-2019-q142-enunciado1.png}\hspace{1cm}
+  \includegraphics[width=0.3\linewidth]{figuras/SAS-01-2019-q142-enunciado2.png}
+\end{center}
+
+Suponha, em um tabuleiro vazio, uma nova peça que possui a capacidade de movimentação de todas as outras peças.
+
+Nessas condições, o número máximo de casas ao alcance dessa peça, considerando um único ponto de partida, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 43.
+  \item 35.
+  \item 33.
+  \item 27.
+  \item 23.
+\end{enumerate}
+\label{qe92}
+\end{blocoquestao}
+% ===== Questão 93 - [SAS/02/2019] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q142/02/2019]}}\label{qs93}
+Quatro pacotes de biscoitos contendo doze unidades cada foram abertos e despejados dentro de um pote. Dentre os quatro pacotes, havia dois de chocolate, um de morango e um de limão. Uma criança deseja retirar, ao acaso, biscoitos do pote e levá-los consigo, mas quer se certificar de que comerá, pelo menos, seis biscoitos de chocolate.
+
+O número mínimo de biscoitos que essa criança deve retirar é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6.
+  \item 18.
+  \item 24.
+  \item 30.
+  \item 48.
+\end{enumerate}
+\label{qe93}
+\end{blocoquestao}
+% ===== Questão 94 - [SAS/05/2019] - Questão 138 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q138/05/2019]}}\label{qs94}
+\textit{Civilization} é um jogo de estratégia em que o jogador lidera povos desde os tempos mais antigos até as civilizações atuais, conquistando, expandindo e comandando territórios. Para expandir seu território, o jogador deve fundar uma capital e, a partir dela, enviar para qualquer local do mapa grupos de exploradores, com o objetivo de fundar novas cidades.
+
+No jogo, o solo é representado sobre uma malha hexagonal. Cada cidade fundada, inclusive a capital, possui uma área com o limite de expansão esquematizado na imagem a seguir, em que os hexágonos cinzas representam a área total dessa expansão.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/SAS-05-2019-q138-enunciado.png}
+\end{center}
+
+Qualquer hexágono, exceto aquele ocupado pela capital ou pela cidade, pode ser utilizado para fundar uma nova cidade. Logo, na imagem anterior, qualquer hexágono da área cinza ou da área branca pode ser utilizado para fundar uma cidade.
+
+Suponha que um jogador fundou sua capital e criou dois grupos de exploradores. Um dos grupos foi enviado a dois, e o outro, a quatro hexágonos de distância da capital expressa na imagem.
+
+O número máximo de hexágonos que esse jogador comandará no mapa depois da expansão total de suas cidades é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 37.
+  \item 65.
+  \item 79.
+  \item 111.
+  \item 133.
+\end{enumerate}
+\label{qe94}
+\end{blocoquestao}
+% ===== Questão 95 - [SAS/05/2019] - Questão 171 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q171/05/2019]}}\label{qs95}
+Uma jogadora irá viajar para disputar um torneio de futebol. Devido a um engano com o horário da viagem, ela terá que arrumar sua mala às pressas, mas com o cuidado de levar, no mínimo, 2 uniformes brancos.
+
+A jogadora se lembra de que possui 7 uniformes brancos, 5 pretos e 4 vermelhos. Porém, cada um deles está guardado em embalagens opacas, de modo que não é possível visualizar o conteúdo delas. Considere que a jogadora não terá tempo de olhar o conteúdo de cada embalagem.
+
+Para ter certeza de que levará 2 uniformes brancos, a jogadora terá que colocar na mala, no mínimo, quantas embalagens?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 16
+  \item 11
+  \item 9
+  \item 8
+  \item 3
+\end{enumerate}
+\label{qe95}
+\end{blocoquestao}
+% ===== Questão 96 - [SAS/05/2019] - Questão 173 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q173/05/2019]}}\label{qs96}
+No jogo de estratégia \textit{Wargroove}, cada jogador comanda unidades militares com o objetivo de derrotar seus oponentes. Inicialmente, o jogador tem uma base sob seu controle e, a cada turno, pode recrutar novas unidades de acordo com os recursos disponíveis para custear cada uma delas. O custo de algumas das unidades está informado a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Unidade} & \textbf{Custo} \\ \hline
+Soldado & 200 moedas \\ \hline
+Cão de caça & 250 moedas \\ \hline
+Lanceiro & 300 moedas \\ \hline
+Arqueiro & 400 moedas \\ \hline
+Cavaleiro & 600 moedas \\ \hline
+\end{tabular}
+\end{center}
+
+Antes de iniciar um turno, um jogador percebeu que tem disponível 1,400 moedas e sabe que a cada começo de turno 150 novas moedas são adicionadas aos seus recursos. Considere que esse jogador deseja recrutar exatamente uma unidade por turno até que seus recursos cheguem exatamente a zero.
+
+A quantidade mínima de unidades que esse jogador deverá recrutar para conquistar seu objetivo é
+
+\begin{enumerate}[label=\Alph*)]
+  \item duas.
+  \item três.
+  \item quatro.
+  \item cinco.
+  \item sete.
+\end{enumerate}
+\label{qe96}
+\end{blocoquestao}
+% ===== Questão 97 - [SAS/06/2019] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q136/06/2019]}}\label{qs97}
+NIM é um jogo para dois jogadores formado por quatro fileiras de, respectivamente, 1, 3, 5 e 7 traços verticais, como esquematizado na imagem a seguir.
+
+\begin{center}
+  \includegraphics[width=0.3\linewidth]{figuras/SAS-06-2019-q136-enunciado.png}
+\end{center}
+
+Cada jogador, na sua vez de jogar, pode riscar quantos traços quiser desde que estes estejam na mesma fileira horizontal. O objetivo do NIM é deixar um único traço para ser riscado pelo adversário na sua jogada final.
+
+Considere que uma rodada termina quando os dois jogadores finalizam suas jogadas e que cada jogador risca pelo menos um traço em cada rodada.
+
+Nesse caso, a quantidade máxima de jogadas que podem ocorrer é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2.
+  \item 4.
+  \item 8.
+  \item 16.
+  \item 32.
+\end{enumerate}
+\label{qe97}
+\end{blocoquestao}
+% ===== Questão 98 - [SAS/06/2019] - Questão 139 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q139/06/2019]}}\label{qs98}
+Um funcionário de certa empresa trabalha 40 horas semanais com expedientes flexíveis. Porém, nos dias úteis, o início e o fim do expediente só podem acontecer entre 7h e 22h e, aos sábados, entre 8h e 16h. No domingo, não pode haver jornada de trabalho. Além disso, nos dias em que o funcionário trabalhar mais do que 4 horas, deverá reservar, obrigatoriamente, 1 hora para descanso dentro do intervalo reservado para a jornada de trabalho, mas que não é contada como hora trabalhada.
+
+Obedecendo aos critérios anteriores, esse funcionário pode remanejar seus horários de acordo com a sua preferência.
+
+A razão entre o número mínimo de dias que esse funcionário pode trabalhar na semana e o número máximo de dias livres (sem jornada de trabalho) que ele pode ter semanalmente é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{1}{2}$
+  \item $\dfrac{1}{4}$
+  \item $\dfrac{2}{3}$
+  \item $\dfrac{2}{5}$
+  \item $\dfrac{3}{4}$
+\end{enumerate}
+\label{qe98}
+\end{blocoquestao}
+% ===== Questão 99 - [Poliedro/01/2018] - Questão 78 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q78/01/2018]}}\label{qs99}
+A criptografia é um conjunto de técnicas que permite tornar incompreensível uma mensagem, de modo que somente o destinatário, com acesso à convenção combinada (chamada ``chave''), consiga decifrá-la.
+
+Um dos métodos para criptografar, conhecido como Cifra de César, baseia-se em substituir cada uma das letras da mensagem por alguma letra que se encontra algumas posições à frente dela no alfabeto. Se a chave for 4, por exemplo, a letra A deve ser substituída por E, a letra B por F, C por G, e assim sucessivamente. Dessa forma, a palavra ``CRIPTOGRAFAR'' seria ``GVMTXSKVEJEV''.
+
+Uma possível alteração na Cifra de César consiste em utilizar uma chave de dois dígitos; se a chave for 53, por exemplo, o primeiro caractere é substituído por aquele que fica 5 posições à frente, o segundo por aquele 3 posições à frente, o terceiro por aquele 5 posições à frente, e assim por diante.
+
+Utilizando esse método com a chave 53, ``O RATO'' seria ``T UFWT''; logo, ``A PEDRA'' se tornaria
+
+\begin{enumerate}[label=\Alph*)]
+  \item ``F UJIWF''.
+  \item ``F SJGWD''.
+  \item ``D SHGUD''.
+  \item ``C RGFTC''.
+  \item ``B QFESB''.
+\end{enumerate}
+\label{qe99}
+\end{blocoquestao}
+% ===== Questão 100 - [Poliedro/02/2018] - Questão 74 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q74/02/2018]}}\label{qs100}
+Um programador criou uma função matemática $f$ que recebia três parâmetros numéricos: $p_1$, $p_2$ e $p_3$. Essa função era tal que,
+\begin{itemize}
+  \item se $p_1 > p_2$, ela retornaria $p_3$;
+  \item se $p_1 < p_2$, ela retornaria $p_3 - p_1$;
+  \item se $p_1 = p_2$, ela retornaria $p_1$.
+\end{itemize}
+Para checar se sua função estava de acordo com esses requisitos, o programador fez alguns testes, estabelecendo certos parâmetros e comparando o valor efetivamente retornado ao que deveria ter retornado.
+
+Durante os testes, o programador conseguiu resultados satisfatórios para a função $f(p_1, p_2, p_3)$ em
+
+\begin{enumerate}[label=\Alph*)]
+  \item $f(1, 2, 3) = 2$.
+  \item $f(0, 0, 1) = 1$.
+  \item $f(0, 0, 0) = 1$.
+  \item $f(1, 2, 3) = 3$.
+  \item $f(2, 1, 3) = 2$.
+\end{enumerate}
+\label{qe100}
+\end{blocoquestao}
+% ===== Questão 101 - [Poliedro/02/2018] - Questão 88 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q88/02/2018]}}\label{qs101}
+A tabela a seguir apresenta a ordem de colocação dos treze primeiros países nas Olimpíadas do Rio de Janeiro, em 2016.
+
+\begin{center}
+  \includegraphics[width=0.6\linewidth]{figuras/Poliedro-02-2018-q88-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: http://olimpiadas.globoesporte.globo.com/medalhas/index.html. Acesso em: 24 jan. 2018 (adaptado).\end{flushright}
+
+Para ordenar os países, primeiro, são consideradas as medalhas de ouro que o país conquistou; em seguida, as de prata e, por último, as de bronze. Nota-se que a Itália e a Austrália têm o mesmo número de medalhas de ouro e, como a Itália tem mais medalhas de prata que a Austrália, aquela fica em uma posição anterior a esta.
+
+Supondo que o Brasil tivesse conquistado mais 11 medalhas, sendo: uma de ouro, cinco de prata e cinco de bronze, e que os demais países com classificação melhor que o Brasil mantivessem o mesmo número de medalhas apresentadas na tabela, o país-sede das Olimpíadas do Rio de Janeiro passaria a ocupar a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5ª posição.
+  \item 9ª posição.
+  \item 10ª posição.
+  \item 11ª posição.
+  \item 12ª posição.
+\end{enumerate}
+\label{qe101}
+\end{blocoquestao}
+% ===== Questão 102 - [SAS/01/2018] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q180/01/2018]}}\label{qs102}
+Em um torneio mundial de futebol, terão início os jogos da 5ª rodada das eliminatórias sul-americanas. Antes do início da rodada, a classificação era a mostrada a seguir, em que P representa o número de pontos obtidos; V, o número de vitórias; E, o número de empates; e D, o número de derrotas. Os pontos obtidos são contabilizados da seguinte forma: 3 pontos em caso de vitória, 1 ponto em caso de empate e 0 ponto em caso de derrota.
+
+\begin{center}
+{\small
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+\textbf{} & \textbf{P} & \textbf{V} & \textbf{E} & \textbf{D} \\ \hline
+\textbf{1. Brasil} & 37 & 11 & 4 & 1 \\ \hline
+\textbf{2. Uruguai} & 27 & 8 & 3 & 5 \\ \hline
+\textbf{3. Chile} & 25 & 8 & 1 & 7 \\ \hline
+\textbf{4. Colômbia} & 25 & 7 & 4 & 5 \\ \hline
+\textbf{5. Peru} & 24 & 7 & 3 & 6 \\ \hline
+\textbf{6. Argentina} & 24 & 6 & 6 & 4 \\ \hline
+\textbf{7. Equador} & 19 & 6 & 1 & 9 \\ \hline
+\textbf{8. Bolívia} & 13 & 4 & 1 & 11 \\ \hline
+\end{tabular}}
+\end{center}
+
+Os jogos da 5ª rodada estão indicados na tabela a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+Brasil & $\times$ & Chile \\ \hline
+Equador & $\times$ & Argentina \\ \hline
+Peru & $\times$ & Colômbia \\ \hline
+Uruguai & $\times$ & Bolívia \\ \hline
+\end{tabular}
+\end{center}
+
+A classificação dos times é feita de acordo com os pontos acumulados por rodada:
+\begin{itemize}
+  \item Em caso de empate no número de pontos, o 1º critério de desempate é o maior número de ``vitórias''. Se persistir o empate, o 2º critério é o maior número de ``empates''. O terceiro e último critério é o maior saldo de gols por equipe.
+  \item São classificados para a próxima fase do torneio os quatro primeiros colocados na última rodada.
+\end{itemize}
+Se a classificação para a próxima fase do torneio fosse feita ao final da 5ª rodada, uma possível combinação de resultados que classificaria a Argentina seria
+
+{\small
+\begin{enumerate}[label=\Alph*)]
+  \item \raisebox{-0.5\height}{\begin{tabular}{|c|c|c|c|c|}
+\hline
+Brasil & 1 & $\times$ & 0 & Chile \\ \hline
+Equador & 1 & $\times$ & 1 & Argentina \\ \hline
+Peru & 3 & $\times$ & 1 & Colômbia \\ \hline
+Uruguai & 0 & $\times$ & 0 & Bolívia \\ \hline
+\end{tabular}}
+  \item \raisebox{-0.5\height}{\begin{tabular}{|c|c|c|c|c|}
+\hline
+Brasil & 1 & $\times$ & 1 & Chile \\ \hline
+Equador & 2 & $\times$ & 2 & Argentina \\ \hline
+Peru & 1 & $\times$ & 0 & Colômbia \\ \hline
+Uruguai & 3 & $\times$ & 1 & Bolívia \\ \hline
+\end{tabular}}
+  \item \raisebox{-0.5\height}{\begin{tabular}{|c|c|c|c|c|}
+\hline
+Brasil & 2 & $\times$ & 0 & Chile \\ \hline
+Equador & 3 & $\times$ & 3 & Argentina \\ \hline
+Peru & 0 & $\times$ & 0 & Colômbia \\ \hline
+Uruguai & 3 & $\times$ & 1 & Bolívia \\ \hline
+\end{tabular}}
+  \item \raisebox{-0.5\height}{\begin{tabular}{|c|c|c|c|c|}
+\hline
+Brasil & 0 & $\times$ & 1 & Chile \\ \hline
+Equador & 0 & $\times$ & 3 & Argentina \\ \hline
+Peru & 0 & $\times$ & 1 & Colômbia \\ \hline
+Uruguai & 0 & $\times$ & 2 & Bolívia \\ \hline
+\end{tabular}}
+  \item \raisebox{-0.5\height}{\begin{tabular}{|c|c|c|c|c|}
+\hline
+Brasil & 1 & $\times$ & 1 & Chile \\ \hline
+Equador & 0 & $\times$ & 1 & Argentina \\ \hline
+Peru & 1 & $\times$ & 0 & Colômbia \\ \hline
+Uruguai & 2 & $\times$ & 2 & Bolívia \\ \hline
+\end{tabular}}
+\end{enumerate}
+}
+\label{qe102}
+\end{blocoquestao}
+% ===== Questão 103 - [SAS/02/2018] - Questão 176 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q176/02/2018]}}\label{qs103}
+Um garoto coleciona miniaturas de criaturas místicas, as quais ele adquire em uma máquina de sorteio. A máquina sempre informa a quantidade de miniaturas disponíveis por tipo, de modo que a pessoa saiba quais são as chances de obter a criatura desejada. Cada ficha da máquina custa R\$ 1{,}25, concedendo uma única miniatura, sorteada de modo aleatório. A tabela mostra as miniaturas disponíveis na máquina.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Tipo} & \textbf{Quantidade} \\ \hline
+Dragão & 6 \\ \hline
+Fada & 13 \\ \hline
+Fênix & 2 \\ \hline
+Sereia & 7 \\ \hline
+Unicórnio & 14 \\ \hline
+\end{tabular}
+\end{center}
+
+No momento, o garoto deseja obter uma miniatura qualquer de dragão, podendo tentar a sorte na máquina ou comprá-la de um amigo pelo valor exato de R\$ 50{,}00.
+
+Entre as duas possibilidades, a situação mais vantajosa para o garoto é comprar a miniatura
+
+\begin{enumerate}[label=\Alph*)]
+  \item na máquina, pois gastará, no máximo, R\$ 7{,}50.
+  \item na máquina, pois gastará, no máximo, R\$ 26{,}25.
+  \item na máquina, pois gastará, no máximo, R\$ 46{,}25.
+  \item do amigo, pois gastaria até R\$ 51{,}25 na máquina.
+  \item do amigo, pois gastaria até R\$ 52{,}50 na máquina.
+\end{enumerate}
+\label{qe103}
+\end{blocoquestao}
+% ===== Questão 104 - [SAS/04/2018] - Questão 178 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q178/04/2018]}}\label{qs104}
+A equipe de trabalho de um pronto-socorro é composta por dois médicos e cinco enfermeiros. Diariamente, sempre devem estar de plantão um médico e três enfermeiros. Devido à proximidade de um feriado de quatro dias, a equipe do pronto-socorro organizou a escala de trabalho mostrada na tabela.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Dia do feriado} & \textbf{Equipe de plantão} \\ \hline
+1º & Alice, Betina, Camilo e Daniel \\ \hline
+2º & Betina, Camilo, Everton e Fernanda \\ \hline
+3º & Betina, Daniel, Fernanda e Gisele \\ \hline
+4º & Alice, Betina, Fernanda e Gisele \\ \hline
+\end{tabular}
+\end{center}
+
+Durante esses quatro dias, cada médico deve trabalhar exatamente dois dias, de forma que não estejam no pronto-socorro simultaneamente. Os enfermeiros não estão sujeitos a nenhuma restrição.
+
+Os dois médicos do pronto-socorro são
+
+\begin{enumerate}[label=\Alph*)]
+  \item Alice e Fernanda.
+  \item Camilo e Daniel.
+  \item Camilo e Gisele.
+  \item Daniel e Gisele.
+  \item Everton e Gisele.
+\end{enumerate}
+\label{qe104}
+\end{blocoquestao}
+% ===== Questão 105 - [SAS/04/2018] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q179/04/2018]}}\label{qs105}
+Uma instituição de ensino deverá comprar \textit{kits} de régua e compasso para distribuir entre seus alunos. A empresa que vende os \textit{kits} oferece dois tipos de pacotes: o pacote A, que possui 40 \textit{kits} e custa R\$ 560{,}00, e o pacote B, que possui 70 \textit{kits} e custa R\$ 800{,}00. A instituição precisa adquirir pelo menos 240 \textit{kits}.
+
+O menor custo possível, em real, para essa compra é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3,360.
+  \item 3,280.
+  \item 3,200.
+  \item 2,960.
+  \item 2,740.
+\end{enumerate}
+\label{qe105}
+\end{blocoquestao}
+% ===== Questão 106 - [SAS/05/2018] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q155/05/2018]}}\label{qs106}
+Uma mãe resolveu decorar o piso do quarto do filho com azulejos quadrados de mesmo tamanho que formarão um \textit{emoji} (símbolo usado em mensagens eletrônicas via internet). O piso do quarto é quadrado e terá o aspecto mostrado na imagem após a colocação dos azulejos.
+
+\begin{center}
+  \includegraphics[width=0.32\linewidth]{figuras/SAS-05-2018-q155-enunciado.png}
+\end{center}
+
+A mãe comprará azulejos de três cores: amarelo, preto e branco. Os amarelos serão utilizados na região do ``rosto'' do \textit{emoji} (representada em cinza na figura). Os pretos comporão a parte escura dos óculos, a boca e as bordas que delimitam o ``rosto''. Já os brancos formarão o ``brilho'' dos óculos e as bordas externas ao \textit{emoji}.
+
+A quantidade de azulejos brancos que a mãe do garoto deverá comprar é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 54.
+  \item 51.
+  \item 50.
+  \item 48.
+  \item 46.
+\end{enumerate}
+\label{qe106}
+\end{blocoquestao}
+% ===== Questão 107 - [SAS/01/2017] - Questão 169 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q169/01/2017]}}\label{qs107}
+O quadrado mágico é um jogo que consiste em completar uma malha quadriculada $n\times n$ ($n$ linhas por $n$ colunas) com os números naturais de 1 a $n^2$, obedecendo a certas regras. Por exemplo, o quadrado $4\times 4$ é preenchido com os números de 1 a 16, sem repeti-los, de forma a garantir que a soma dos números de cada linha, a soma dos números de cada coluna e a soma dos números de cada diagonal sejam todas iguais.
+
+Uma professora propôs o quadrado mágico a seguir para seus alunos e pediu que eles encontrassem o valor de X.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\makebox[0.7cm]{\rule{0pt}{0.6cm}\textbf{1}} & \makebox[0.7cm]{\rule{0pt}{0.6cm}} & \makebox[0.7cm]{\rule{0pt}{0.6cm}} & \makebox[0.7cm]{\rule{0pt}{0.6cm}\textbf{4}} \\ \hline
+\makebox[0.7cm]{\rule{0pt}{0.6cm}} & \makebox[0.7cm]{\rule{0pt}{0.6cm}\textbf{6}} & \makebox[0.7cm]{\rule{0pt}{0.6cm}\textbf{X}} & \makebox[0.7cm]{\rule{0pt}{0.6cm}} \\ \hline
+\makebox[0.7cm]{\rule{0pt}{0.6cm}} & \makebox[0.7cm]{\rule{0pt}{0.6cm}\textbf{10}} & \makebox[0.7cm]{\rule{0pt}{0.6cm}\textbf{11}} & \makebox[0.7cm]{\rule{0pt}{0.6cm}} \\ \hline
+\makebox[0.7cm]{\rule{0pt}{0.6cm}\textbf{13}} & \makebox[0.7cm]{\rule{0pt}{0.6cm}} & \makebox[0.7cm]{\rule{0pt}{0.6cm}} & \makebox[0.7cm]{\rule{0pt}{0.6cm}\textbf{16}} \\ \hline
+\end{tabular}
+\end{center}
+
+A resposta correta para o problema proposto é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3.
+  \item 5.
+  \item 7.
+  \item 9.
+  \item 15.
+\end{enumerate}
+\label{qe107}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Raciocínio Lógico}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & C & 2 & A & 3 & E & 4 & A & 5 & C \\ \cline{1-10}
+6 & E & 7 & B & 8 & E & 9 & E & 10 & B \\ \cline{1-10}
+11 & E & 12 & B & 13 & C & 14 & E & 15 & C \\ \cline{1-10}
+16 & D & 17 & D & 18 & D & 19 & C & 20 & D \\ \cline{1-10}
+21 & D & 22 & D & 23 & D & 24 & C & 25 & C \\ \cline{1-10}
+26 & A & 27 & B & 28 & B & 29 & C & 30 & D \\ \cline{1-10}
+31 & C & 32 & B & 33 & D & 34 & E & 35 & B \\ \cline{1-10}
+36 & B & 37 & B & 38 & E & 39 & E & 40 & C \\ \cline{1-10}
+41 & C & 42 & A & 43 & E & 44 & D & 45 & D \\ \cline{1-10}
+46 & B & 47 & A & 48 & C & 49 & D & 50 & D \\ \cline{1-10}
+51 & C & 52 & E & 53 & E & 54 & E & 55 & E \\ \cline{1-10}
+56 & D & 57 & C & 58 & C & 59 & C & 60 & E \\ \cline{1-10}
+61 & D & 62 & B & 63 & D & 64 & D & 65 & D \\ \cline{1-10}
+66 & E & 67 & C & 68 & A & 69 & E & 70 & E \\ \cline{1-10}
+71 & A & 72 & E & 73 & E & 74 & C & 75 & E \\ \cline{1-10}
+76 & E & 77 & A & 78 & E & 79 & E & 80 & B \\ \cline{1-10}
+81 & D & 82 & E & 83 & B & 84 & C & 85 & B \\ \cline{1-10}
+86 & A & 87 & E & 88 & A & 89 & B & 90 & B \\ \cline{1-10}
+91 & E & 92 & B & 93 & D & 94 & C & 95 & B \\ \cline{1-10}
+96 & C & 97 & D & 98 & E & 99 & B & 100 & A \\ \cline{1-10}
+101 & C & 102 & E & 103 & C & 104 & C & 105 & D \\ \cline{1-10}
+106 & A & 107 & C \\ \cline{1-4}
+\end{longtable}
+
+
+\end{document}

@@ -1,0 +1,2525 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Projeção Ortogonal - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Bernoulli/00/2026] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q136/00/2026]}}\label{qs1}
+O iglu é uma construção utilizada como moradia pelos povos esquimós. Sua estrutura é basicamente formada por uma semiesfera e um semicilindro, ambos ocos, sendo que este último serve de entrada para essa moradia. A imagem a seguir ilustra um exemplo de iglu:
+
+\begin{center}
+  \includegraphics[width=10.0cm]{figuras/Bernoulli-00-2026-q136-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://brasildelonge.com\textgreater{}. Acesso em: 24 jun. 2021 (Adaptação).\end{flushright}
+
+Um pesquisador estava estudando a estrutura dos iglus e utilizou um \textit{drone} para fazer imagens aéreas da vista superior de um iglu, esboçando, em seguida, a imagem em um papel.
+
+O esboço mais próximo do formato de um iglu na vista superior feito por esse pesquisador foi o:
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-00-2026-q136-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-00-2026-q136-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-00-2026-q136-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-00-2026-q136-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-00-2026-q136-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [Bernoulli/02/2026] - Questão 140 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q140/02/2026]}}\label{qs2}
+Durante um experimento em laboratório, uma bolinha de borracha foi inserida com determinada força dentro de um recipiente cúbico sem tampa e sem uma lateral, o que fez com que a bolinha rebatesse nas faces internas desse cubo até perder a força e sair do recipiente. Durante o processo, uma câmera esteve registrando todo o movimento da bolinha e marcando seu rastro, porém essa câmera foi posicionada exatamente em cima do cubo, paralelamente à base do cubo. No desenho a seguir, pode-se observar a trajetória da bolinha ao se movimentar, iniciando no ponto P, na parte sem lateral, até o ponto S, na borda superior. Sabe-se que o registro da câmera se iniciou quando a bolinha passou pelo ponto P e terminou quando ela passou pelo ponto S.
+
+\begin{center}
+  \includegraphics[width=4.0cm]{figuras/Bernoulli-02-2026-q140-enunciado.png}
+\end{center}
+
+A imagem da trajetória da bolinha registrada por essa câmera é
+
+% Alternativas em figura (A a E)
+\begin{center}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=2.3cm]{figuras/Bernoulli-02-2026-q140-alternativaA.png}} \hfill
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=2.3cm]{figuras/Bernoulli-02-2026-q140-alternativaB.png}} \hfill
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=2.3cm]{figuras/Bernoulli-02-2026-q140-alternativaC.png}} \hfill
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=2.3cm]{figuras/Bernoulli-02-2026-q140-alternativaD.png}} \hfill
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=2.3cm]{figuras/Bernoulli-02-2026-q140-alternativaE.png}}
+\end{center}
+\label{qe2}
+\end{blocoquestao}
+
+% ===== Questão 3 - [Bernoulli/03/2026] - Questão 174 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q174/03/2026]}}\label{qs3}
+Para uma exposição, um artista criou uma árvore de Natal com uma estrutura em formato de uma pirâmide reta. Em alguns vértices dessa estrutura serão colocados dois emissores de laser, que estarão sempre acoplados um no outro, no mesmo ponto, com um deles emitindo um feixe de luz horizontal (paralelo à base da pirâmide) e o outro emitindo um feixe de luz vertical (perpendicular à base). A figura a seguir ilustra o projeto da árvore que será exposta em um salão.
+
+\begin{center}
+  \includegraphics[width=6.1cm]{figuras/Bernoulli-03-2026-q174-enunciado.png}
+\end{center}
+
+O feixe de luz emitido na direção vertical será projetado no teto do salão, paralelo à base da pirâmide. O feixe de luz emitido na direção horizontal incidirá sobre uma parede que é perpendicular ao teto e contém uma reta paralela à aresta BC, pois essa parede está decorada com elementos natalinos que interagem com as projeções. As projeções desses feixes de luz na parede e no teto devem formar pontos não colineares de maneira que sejam vértices de triângulos. Com isso, um projetista apresentou os possíveis trios de vértices nos quais os emissores de lasers podem ser instalados para alcançar o objetivo do artista.
+
+Os triângulos que contêm os trios de vértices apresentados pelo projetista e permitem a projeção desejada são
+
+\begin{enumerate}[label=\Alph*)]
+  \item ABD e ACD.
+  \item ABC e BCD.
+  \item AVB e CVD.
+  \item AVD e BVC.
+  \item ACV e BVD.
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+
+% ===== Questão 4 - [Bernoulli/06/2026] - Questão 152 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q152/06/2026]}}\label{qs4}
+Uma máquina utiliza um feixe de laser para realizar gravações em uma peça de MDF que tem o formato de um paralelepípedo reto. O canhão emissor movimenta-se no espaço tridimensional, e a marca produzida na superfície da peça corresponde à projeção ortogonal desse deslocamento sobre o plano da base da peça, que está apoiada.
+
+Considere que, durante o processo, o canhão de laser percorreu segmentos de reta que ligam, em sequência, os pontos A, B, C e D, conforme ilustrado na figura.
+
+\begin{center}
+  \includegraphics[width=6.5cm]{figuras/Bernoulli-06-2026-q152-enunciado.png}
+\end{center}
+
+Nessas condições, qual é a projeção sobre a base da peça?
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-06-2026-q152-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-06-2026-q152-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-06-2026-q152-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-06-2026-q152-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-06-2026-q152-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe4}
+\end{blocoquestao}
+
+% ===== Questão 5 - [Bernoulli/07/2026] - Questão 139 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q139/07/2026]}}\label{qs5}
+Em um evento de arquitetura, uma instalação luminosa é formada apenas pelas arestas de uma pirâmide reta de base quadrada, apoiada sobre o piso. Para promover o efeito visual da peça, um ponto de luz é programado para deslocar-se ao longo de todas as arestas da estrutura, passando uma única vez por cada uma delas a cada acionamento.
+
+\begin{center}
+  \includegraphics[width=4.5cm]{figuras/Bernoulli-07-2026-q139-enunciado.png}
+\end{center}
+
+Um \textit{software} registra, no piso plano, a projeção ortogonal da posição desse ponto luminoso ao longo de todo o percurso. Ao final do percurso do ponto de luz, o traçado obtido no piso corresponde à união de todas as posições projetadas desse ponto.
+
+A figura formada no piso é
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-07-2026-q139-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-07-2026-q139-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-07-2026-q139-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-07-2026-q139-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-07-2026-q139-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe5}
+\end{blocoquestao}
+
+% ===== Questão 6 - [Bernoulli/08/2026] - Questão 152 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q152/08/2026]}}\label{qs6}
+Uma empresa de cenografia desenvolveu uma instalação artística para um evento. O projeto consiste em um sólido geométrico em forma de prisma de base pentagonal regular suspenso por cabos de aço no centro de um ambiente. Sabe-se que as bases do prisma são paralelas ao plano do solo.
+
+Uma única luminária foi fixada em uma das paredes, à mesma altura do centro do objeto suspenso, direcionando a luz para o interior do espaço.
+
+Na instalação, a parede oposta à luminária funciona como uma superfície de projeção, e a imagem nela formada é determinada pelos raios projetantes emitidos pela fonte luminosa, considerados paralelos entre si, e interceptados pelo sólido, conforme ilustrado na figura.
+
+\begin{center}
+  \includegraphics[width=6.2cm]{figuras/Bernoulli-08-2026-q152-enunciado.png}
+\end{center}
+
+Qual figura representa a projeção do prisma na superfície de projeção?
+
+% Alternativas em figura (A a E)
+\begin{center}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=2.2cm]{figuras/Bernoulli-08-2026-q152-alternativaA.png}} \hfill
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=2.3cm]{figuras/Bernoulli-08-2026-q152-alternativaB.png}} \hfill
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=2.0cm]{figuras/Bernoulli-08-2026-q152-alternativaC.png}} \hfill
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=2.3cm]{figuras/Bernoulli-08-2026-q152-alternativaD.png}} \hfill
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=1.8cm]{figuras/Bernoulli-08-2026-q152-alternativaE.png}}
+\end{center}
+\label{qe6}
+\end{blocoquestao}
+
+% ===== Questão 7 - [Bernoulli/Extra I/2026] - Questão 137 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q137/Extra I/2026]}}\label{qs7}
+Em um jogo de videogame, um personagem tem a habilidade de caminhar sobre as faces de sólidos geométricos para coletar itens especiais. Em uma das fases desse jogo, ele se desloca sobre a superfície de um cubo suspenso. Os pontos P, Q e R estão situados nos centros das faces inferior, frontal e lateral direita, respectivamente.
+
+Partindo de P, o personagem percorre um trajeto formado por segmentos de reta sobre as faces do cubo, passando por Q e R, encerrando o percurso em P, conforme representado na figura.
+
+\begin{center}
+  \includegraphics[width=4.8cm]{figuras/Bernoulli-Extra-I-2026-q137-enunciado.png}
+\end{center}
+
+Considerando que o plano que contém a base do cubo é paralelo ao solo do jogo, a projeção ortogonal desse trajeto sobre o solo é igual a
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-Extra-I-2026-q137-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-Extra-I-2026-q137-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-Extra-I-2026-q137-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-Extra-I-2026-q137-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-Extra-I-2026-q137-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe7}
+\end{blocoquestao}
+
+% ===== Questão 8 - [Poliedro/01/2026] - Questão 177 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q177/01/2026]}}\label{qs8}
+Como parte de um trabalho para a faculdade, uma estudante de Arquitetura decidiu construir uma maquete em acrílico de um monumento com a forma de um tetraedro regular. Para isso, primeiro ela desenhou a figura a seguir, que representa uma possível vista da maquete, em que ABC é a base do tetraedro, V é o seu vértice e os pontos D, E, F, G, H e I são os pontos médios das respectivas arestas a que pertencem.
+
+\begin{center}
+  \includegraphics[width=5.2cm]{figuras/Poliedro-01-2026-q177-enunciado1.png}
+\end{center}
+
+Em seguida, para decorar a maquete já pronta, a estudante utilizou uma caneta hidrográfica e, mantendo sempre o contato da ponta da caneta com o acrílico, ligou em sequência alguns dos pontos médios destacados na figura anterior por meio de traços retilíneos. Após fazer isso, ela pegou a maquete e posicionou a base ABC diante de seus olhos, de modo que os vértices B e C ficaram alinhados horizontalmente e o vértice V pôde ser visto por ela através do acrílico no centro dessa base, pelo fato de o plano que contém ABC estar disposto ortogonalmente em relação à sua linha de visada. Além disso, ela também pôde ver através da maquete o desenho feito com a caneta hidrográfica. A figura a seguir mostra o objeto do ponto de vista da estudante, em que as linhas mais grossas representam os traços feitos em caneta e as linhas tracejadas representam as arestas do tetraedro situadas atrás da face ABC.
+
+\begin{center}
+  \includegraphics[width=6.0cm]{figuras/Poliedro-01-2026-q177-enunciado2.png}
+\end{center}
+
+Uma possível sequência em que os pontos médios poderiam ter sido ligados pela estudante é
+
+\begin{enumerate}[label=\Alph*)]
+  \item DHIEGD.
+  \item HFIEDH.
+  \item GEFHDG.
+  \item GEDHIG.
+  \item DEIHGD.
+\end{enumerate}
+\label{qe8}
+\end{blocoquestao}
+
+% ===== Questão 9 - [Poliedro/05/2026] - Questão 168 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q168/05/2026]}}\label{qs9}
+Em uma exposição artística, a sombra de uma moldura quadrada pendurada por fios é projetada ortogonalmente em uma parede paralela ao plano que contém os vértices A, B, C e D da moldura, como mostra a imagem a seguir.
+
+\begin{center}
+  \includegraphics[width=10.5cm]{figuras/Poliedro-05-2026-q168-enunciado.png}
+\end{center}
+
+Além dos vértices, destacam-se também os pontos O, M, N, P e Q, os quais representam, respectivamente, o centro da moldura e os pontos médios dos lados $\overline{AD}$, $\overline{AB}$, $\overline{CD}$ e $\overline{BC}$.
+
+Um visitante dessa exposição quis interagir com a obra e, para isso, moveu a moldura pendurada efetuando três diferentes rotações de 45°, cada uma delas feita a partir da posição original mostrada na imagem anterior. O objetivo dele era observar como esses movimentos influenciavam o formato da sombra na parede. Considere que os fios que suspendem a moldura são elásticos, permitindo um manuseio da moldura que altere suas extensões de modo independente e sem arrebentá-los.
+
+Inicialmente, o visitante girou a moldura em torno da reta determinada pelos vértices A e C, observou a figura I formada pela sombra projetada e retornou a moldura para a posição inicial.
+
+Em seguida, mantendo a moldura paralela à parede, ele a girou em torno do ponto O, observou a figura II formada pela sombra projetada e retornou a moldura para a posição inicial.
+
+Por fim, o visitante girou a moldura em torno da reta determinada pelos pontos médios N e P, observou a figura III formada pela sombra e concluiu sua interação com a obra.
+
+As melhores representações das figuras I, II e III formadas pela sombra da moldura em cada posição são:
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-05-2026-q168-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-05-2026-q168-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-05-2026-q168-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-05-2026-q168-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-05-2026-q168-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe9}
+\end{blocoquestao}
+
+% ===== Questão 10 - [Somos/01/2026] - Questão 152 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q152/01/2026]}}\label{qs10}
+Programadores criaram um minirrobô que recebe comando via rede Wi-Fi para se movimentar sempre em linha reta. À medida que o minirrobô se desloca, a projeção ortogonal do deslocamento, no plano que contém BCDE, surge na tela de um computador e os programadores conferem se os comandos estão sendo obedecidos corretamente.
+
+Em um teste, o minirrobô deveria se deslocar pelo octaedro de Platão ABCDEF, sendo H e G, respectivamente, pontos médios dos segmentos DC e EB, conforme figura a seguir, a partir dos seguintes comandos:
+\begin{itemize}
+  \item Desloque-se de D até H;
+  \item Desloque-se de H até F;
+  \item Desloque-se de F até B;
+  \item Desloque-se de B até C.
+\end{itemize}
+
+\begin{center}
+  \includegraphics[width=7.1cm]{figuras/Somos-01-2026-q152-enunciado.png}
+\end{center}
+
+Dessa maneira, o deslocamento que o minirrobô deve fazer é:
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-01-2026-q152-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-01-2026-q152-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-01-2026-q152-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-01-2026-q152-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-01-2026-q152-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe10}
+\end{blocoquestao}
+
+% ===== Questão 11 - [Somos/03/2026] - Questão 147 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q147/03/2026]}}\label{qs11}
+Em um parque aquático, um toboágua será construído conforme o representado na imagem, em que o visitante completa uma volta e meia, com raio constante, em torno de um eixo central, antes de cair na piscina a partir de um ramo do toboágua final linear.
+
+\begin{center}
+  \includegraphics[width=5.4cm]{figuras/Somos-03-2026-q147-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize UPKLYAK. Disponível em: www.br.freepik.com. Acesso em: 27 jan. 2022.\end{flushright}
+
+Para deixar a atração mais inovadora, a administração do parque pretende construir o toboágua com material transparente, de forma que seja possível ver a sombra projetada no chão do visitante que está escorregando, quando o dia estiver ensolarado.
+
+Em um momento em que a luz solar incidir perpendicularmente ao toboágua, a trajetória percorrida por essa sombra pode ser melhor representada por:
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-03-2026-q147-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-03-2026-q147-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-03-2026-q147-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-03-2026-q147-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-03-2026-q147-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe11}
+\end{blocoquestao}
+
+% ===== Questão 12 - [Somos/04/2026] - Questão 180 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q180/04/2026]}}\label{qs12}
+O barco pirata em estilo \textit{viking} é a atração mais antiga de um parque de diversões localizado em Santa Catarina. Com capacidade para 60 pessoas e atingindo até 12 metros de altura, o brinquedo funciona como um pêndulo gigante e desafia a lei da gravidade.
+
+\begin{center}
+  \includegraphics[width=10.4cm]{figuras/Somos-04-2026-q180-enunciado1.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: www.roteirosdoviajante.com. Acesso em: 24 nov. 2022.\end{flushright}
+
+O esquema a seguir mostra como o brinquedo funciona:
+
+\begin{center}
+  \includegraphics[width=17.0cm]{figuras/Somos-04-2026-q180-enunciado2.png}
+\end{center}
+
+A projeção ortogonal no solo do trajeto percorrido pelo brinquedo é representada por:
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-04-2026-q180-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-04-2026-q180-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-04-2026-q180-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-04-2026-q180-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-04-2026-q180-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe12}
+\end{blocoquestao}
+
+% ===== Questão 13 - [Somos/05/2026] - Questão 138 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q138/05/2026]}}\label{qs13}
+Existem na Matemática diferentes formas de se medir a distância entre dois pontos. A mais comum é a distância em linha reta, mas uma outra muito famosa é a distância de Manhattan. Essa distância é aplicada em mapas ou objetos que possuem um gradeado, como o tabuleiro de xadrez, em que só se pode mover para esquerda, direita, para cima ou para baixo. Alberto estava observando o seu cubo mágico em cima da bancada da cozinha. Uma formiga caminhava pelo cubo, fazendo um trajeto de Manhattan. O caminho feito por ela foi: A-K-J-H-E-F-G, sempre percorrendo a distância mais curta entre os pontos.
+
+\begin{center}
+  \includegraphics[width=5.0cm]{figuras/Somos-05-2026-q138-enunciado.png}
+\end{center}
+
+Qual a projeção do trajeto da formiga no plano da mesa?
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-05-2026-q138-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-05-2026-q138-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-05-2026-q138-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-05-2026-q138-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-05-2026-q138-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe13}
+\end{blocoquestao}
+
+% ===== Questão 14 - [SAS/01/2026] - Questão 138 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q138/01/2026]}}\label{qs14}
+Em um museu, foi construída uma sala, em formato de prisma regular, para a exposição de joias antigas, conforme a Figura 1. Para garantir a segurança dos objetos expostos nos horários em que o museu está fechado, em cada vértice desse prisma, foi instalado um sensor a \textit{laser}, cujo raio projetado realiza uma trajetória única, garantindo o monitoramento do ambiente.
+
+O raio do sensor a \textit{laser} instalado no vértice G, por exemplo, parte desse ponto, incide no ponto médio da aresta $\overline{JD}$, reflete no vértice E e, em seguida, reflete no ponto médio da aresta $\overline{IC}$, refletindo, por fim, no vértice K. A trajetória realizada pelo raio desse sensor está representada, na Figura 2, pelos segmentos de reta destacados.
+
+\begin{center}
+  \includegraphics[width=10.7cm]{figuras/SAS-01-2026-q138-enunciado.png}
+\end{center}
+
+Considere que, de um ponto a outro, o raio a \textit{laser} tem trajetória retilínea.
+
+Nessas condições, a projeção ortogonal do trajeto do raio do sensor a \textit{laser} instalado no vértice G sobre o plano da base ABCDEF é
+
+% Alternativas em figura (A a E)
+\begin{center}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/SAS-01-2026-q138-alternativaA.png}} \hfill
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/SAS-01-2026-q138-alternativaB.png}} \hfill
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/SAS-01-2026-q138-alternativaC.png}} \hfill
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/SAS-01-2026-q138-alternativaD.png}} \hfill
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/SAS-01-2026-q138-alternativaE.png}}
+\end{center}
+\label{qe14}
+\end{blocoquestao}
+
+% ===== Questão 15 - [SAS/02/2026] - Questão 156 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q156/02/2026]}}\label{qs15}
+O Soares é um movimento registrado pela atleta brasileira Júlia Soares no código da Federação Internacional de Ginástica (FIG). Trata-se de uma entrada na trave de equilíbrio.
+
+\begin{center}
+  \includegraphics[width=6.8cm]{figuras/SAS-02-2026-q156-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https://midianinja.org. Acesso em: 29 out. 2025 (adaptado).\end{flushright}
+
+Uma nova atleta de ginástica artística está estudando o movimento Soares para, posteriormente, tentar repeti-lo. Seu treinador, querendo facilitar o entendimento do que deve ser realizado pela atleta, esboça diferentes vistas e projeções do movimento, inclusive a projeção ortogonal do movimento em relação ao solo.
+
+Considere a atleta como um ponto.
+
+Nessas condições, a projeção ortogonal que o treinador esboçou do movimento foi
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-02-2026-q156-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-02-2026-q156-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-02-2026-q156-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-02-2026-q156-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-02-2026-q156-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe15}
+\end{blocoquestao}
+
+% ===== Questão 16 - [SAS/03/2026] - Questão 136 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q136/03/2026]}}\label{qs16}
+Um laboratório de prototipagem possui dois equipamentos interligados: uma impressora 3D e uma impressora comum de papel. Um usuário solicitou à impressora 3D a produção de uma peça única cuja parte superior tem o formato de um cone reto, enquanto a parte inferior tem o formato de um tronco de cone reto, conforme ilustrado a seguir.
+
+\begin{center}
+  \includegraphics[width=4.0cm]{figuras/SAS-03-2026-q136-enunciado.png}
+\end{center}
+
+Após concluir a fabricação da peça, o sistema enviou automaticamente para a impressora comum de papel o comando para imprimir a vista frontal desse objeto tridimensional.
+
+A figura impressa na folha corresponde a qual representação?
+
+% Alternativas em figura (A a E)
+\begin{center}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=2.3cm]{figuras/SAS-03-2026-q136-alternativaA.png}} \hfill
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=2.3cm]{figuras/SAS-03-2026-q136-alternativaB.png}} \hfill
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=2.3cm]{figuras/SAS-03-2026-q136-alternativaC.png}} \hfill
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=2.3cm]{figuras/SAS-03-2026-q136-alternativaD.png}} \hfill
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=2.3cm]{figuras/SAS-03-2026-q136-alternativaE.png}}
+\end{center}
+\label{qe16}
+\end{blocoquestao}
+
+% ===== Questão 17 - [SAS/04/2026] - Questão 142 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q142/04/2026]}}\label{qs17}
+Durante um show, serão utilizados drones para a composição de figuras dinâmicas. Em um ambiente de simulação computacional, o espaço do evento foi delimitado por um hexaedro regular ABCDEFGH, conforme ilustrado na figura a seguir.
+
+\begin{center}
+  \includegraphics[width=5.2cm]{figuras/SAS-04-2026-q142-enunciado.png}
+\end{center}
+
+Planeja-se que um dos drones parta do centro do poliedro, designado pelo ponto O, e execute um deslocamento retilíneo contínuo percorrendo, sucessivamente, os vértices E $\to$ H $\to$ F $\to$ G $\to$ C.
+
+Sob as condições estabelecidas, a projeção ortogonal da trajetória desse drone sobre o plano da base ABCD é
+
+% Alternativas em figura (A a E)
+\begin{center}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/SAS-04-2026-q142-alternativaA.png}} \hfill
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/SAS-04-2026-q142-alternativaB.png}} \hfill
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/SAS-04-2026-q142-alternativaC.png}} \hfill
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/SAS-04-2026-q142-alternativaD.png}} \hfill
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/SAS-04-2026-q142-alternativaE.png}}
+\end{center}
+\label{qe17}
+\end{blocoquestao}
+
+% ===== Questão 18 - [SAS/05/2026] - Questão 148 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q148/05/2026]}}\label{qs18}
+A tenda central de um acampamento possui um cabo de aço que liga o topo de um poste de sustentação a um ponto fixo no chão. Devido ao seu próprio peso, o cabo de aço forma uma curva. Sabe-se, porém, que todo o cabo está perfeitamente contido em um único plano vertical perpendicular ao plano do solo, conforme ilustra a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=8.9cm]{figuras/SAS-05-2026-q148-enunciado.png}
+\end{center}
+
+A representação que descreve a projeção ortogonal desse cabo de aço sobre o plano do solo é
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-05-2026-q148-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-05-2026-q148-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-05-2026-q148-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-05-2026-q148-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-05-2026-q148-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe18}
+\end{blocoquestao}
+
+% ===== Questão 19 - [SAS/06/2026] - Questão 153 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q153/06/2026]}}\label{qs19}
+Um centro de pesquisas meteorológicas utiliza uma câmara de testes em formato cúbico para calibrar sensores de altitude em balões.
+
+Durante um ensaio, um balão meteorológico é solto a partir de um ponto P, localizado no plano do piso da câmara. Inicialmente, ele se desloca até atingir um ponto S, situado em uma aresta vertical da face traseira do cubo. A partir desse ponto, o balão passa a sofrer a ação de uma segunda corrente de ar, que o desloca simultaneamente na direção vertical e lateral, fazendo-o atingir um ponto L.
+
+A figura a seguir representa essa trajetória no interior da câmara.
+
+\begin{center}
+  \includegraphics[width=4.6cm]{figuras/SAS-06-2026-q153-enunciado.png}
+\end{center}
+
+A projeção ortogonal, no plano ABCD (piso da câmara), do trajeto percorrido pelo balão é representada por
+
+% Alternativas em figura (A a E)
+\begin{center}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/SAS-06-2026-q153-alternativaA.png}} \hfill
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/SAS-06-2026-q153-alternativaB.png}} \hfill
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/SAS-06-2026-q153-alternativaC.png}} \hfill
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/SAS-06-2026-q153-alternativaD.png}} \hfill
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/SAS-06-2026-q153-alternativaE.png}}
+\end{center}
+\label{qe19}
+\end{blocoquestao}
+
+% ===== Questão 20 - [Bernoulli/00/2025] - Questão 139 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q139/00/2025]}}\label{qs20}
+A arte das sombras faz parte das culturas primitivas que atribuíam vida e identidade à sombra do homem. É a partir dessa crença que surge um dos espetáculos mais antigos do mundo que se fundamenta na habilidade gestual das mãos. A imagem a seguir mostra um dos gestos usados para criar sombras:
+
+\begin{center}
+  \includegraphics[width=6.0cm]{figuras/Bernoulli-00-2025-q139-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.educlub.com.br\textgreater{}. Acesso em: 19 ago. 2022. [Fragmento adaptado]\end{flushright}
+
+A ilustração da sombra projetada em uma parede branca do gesto indicado na imagem quando iluminado é:
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-00-2025-q139-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-00-2025-q139-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-00-2025-q139-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-00-2025-q139-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-00-2025-q139-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe20}
+\end{blocoquestao}
+
+% ===== Questão 21 - [Bernoulli/07/2025] - Questão 177 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q177/07/2025]}}\label{qs21}
+Uma exposição em determinado museu conta com salas temáticas. Em uma delas, as instalações em formatos geométricos são iluminadas de modo a projetar sombras em diferentes situações. Em uma dessas situações, uma luz lateral projeta a sombra de um cilindro reto perpendicularmente a uma parede, como ilustrado a seguir:
+
+\begin{center}
+  \includegraphics[width=5.3cm]{figuras/Bernoulli-07-2025-q177-enunciado.png}
+\end{center}
+
+A projeção da sombra do cilindro na parede está melhor representada como
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-07-2025-q177-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-07-2025-q177-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-07-2025-q177-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-07-2025-q177-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-07-2025-q177-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe21}
+\end{blocoquestao}
+
+% ===== Questão 22 - [Bernoulli/08/2025] - Questão 153 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q153/08/2025]}}\label{qs22}
+Um labirinto de forma triangular com paredes de vidro foi desenhado pelo aclamado artista oriundo de Kansas City, Robert Morris, e instalado no Parque das Esculturas de Donald J. Hall. Esta dinâmica escultura oferecerá aos visitantes uma experiência íntima, que induz à interação com a arte através de um labirinto de vidro.
+
+\begin{center}
+  \includegraphics[width=9.7cm]{figuras/Bernoulli-08-2025-q153-enunciado1.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.archdaily.com.br\textgreater{}. Acesso em: 10 ago. 2023.\end{flushright}
+
+A seguir, tem-se, à esquerda, a imagem da vista superior desse labirinto e, à direita, a imagem do deslocamento de um robô de altura desprezível dentro desse local (de P para Q). Esse deslocamento é observado por uma pessoa localizada no ponto O:
+
+\begin{center}
+  \includegraphics[width=9.1cm]{figuras/Bernoulli-08-2025-q153-enunciado2.png}
+\end{center}
+
+Sabe-se que a parede final do labirinto é aquela mais próxima do observador O.
+
+A projeção ortogonal do caminho PQ realizado pelo robô sobre a parede final do labirinto é dada por:
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=3.4cm,keepaspectratio]{figuras/Bernoulli-08-2025-q153-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=3.4cm,keepaspectratio]{figuras/Bernoulli-08-2025-q153-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=3.4cm,keepaspectratio]{figuras/Bernoulli-08-2025-q153-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=3.4cm,keepaspectratio]{figuras/Bernoulli-08-2025-q153-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=3.4cm,keepaspectratio]{figuras/Bernoulli-08-2025-q153-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe22}
+\end{blocoquestao}
+
+% ===== Questão 23 - [Evolucional/02/2025] - Questão 152 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q152/02/2025]}}\label{qs23}
+Duas crianças estão brincando com uma pista de carrinhos que tem uma rampa e dois loops. Após ser lançado pela rampa no ponto $A$, o carrinho passa, primeiramente, pelo loop maior e depois pelo loop menor, até chegar ao final da pista no ponto $C$. Uma das crianças está sentada em frente à rampa, colocando os carrinhos para serem lançados a partir do ponto $A$.
+
+Outra criança está em pé ao lado da pista, com a rampa à sua esquerda, observando-a de cima, com os olhos alinhados ao eixo perpendicular ao plano do chão que passa pelo centro da pista no ponto $B$.
+
+A imagem a seguir ilustra a pista utilizada pelas crianças:
+
+\begin{center}
+  \includegraphics[width=8cm]{figuras/Evolucional-02-2025-q152-enunciado.png}
+\end{center}
+
+Qual é a melhor representação da visualização da criança que está apenas observando a pista?
+
+\begin{center}
+\textbf{A)} \raisebox{-0.4\height}{\includegraphics[width=9cm]{figuras/Evolucional-02-2025-q152-alternativaA.png}} \\[0.8em]
+\textbf{B)} \raisebox{-0.4\height}{\includegraphics[width=9cm]{figuras/Evolucional-02-2025-q152-alternativaB.png}} \\[0.8em]
+\textbf{C)} \raisebox{-0.4\height}{\includegraphics[width=9cm]{figuras/Evolucional-02-2025-q152-alternativaC.png}} \\[0.8em]
+\textbf{D)} \raisebox{-0.4\height}{\includegraphics[height=3.5cm]{figuras/Evolucional-02-2025-q152-alternativaD.png}} \hspace{1.5cm}
+\textbf{E)} \raisebox{-0.4\height}{\includegraphics[height=3.5cm]{figuras/Evolucional-02-2025-q152-alternativaE.png}}
+\end{center}
+\label{qe23}
+\end{blocoquestao}
+% ===== Questão 24 - [Evolucional/03/2025] - Questão 158 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q158/03/2025]}}\label{qs24}
+Um copo com formato de tronco de cone circular reto está sobre uma superfície plana, de modo que a base menor se encontra na superfície. Uma formiga está no ponto $A$ da superfície interna do copo e realiza um trajeto no sentido $ABCDEF$, sempre na superfície interna do copo. Da perspectiva apresentada, os trechos $AB$, $CD$ e $DE$ são realizados pelas bordas do corpo em sentido horário, os demais trechos são realizados em linha reta como indicado na figura a seguir:
+
+\begin{center}
+  \includegraphics[width=6cm]{figuras/Evolucional-03-2025-q158-enunciado.png}
+\end{center}
+
+A projeção ortogonal sobre a superfície plana do trajeto realizado pela formiga, do ponto $A$ até o ponto $F$, é melhor representada por
+
+\begin{center}
+\begin{tabular}{ccc}
+\textbf{A)} \includegraphics[height=3.3cm]{figuras/Evolucional-03-2025-q158-alternativaA.png} & \textbf{B)} \includegraphics[height=3.3cm]{figuras/Evolucional-03-2025-q158-alternativaB.png} & \textbf{C)} \includegraphics[height=3.3cm]{figuras/Evolucional-03-2025-q158-alternativaC.png} \\[1.2em]
+\textbf{D)} \includegraphics[height=3.3cm]{figuras/Evolucional-03-2025-q158-alternativaD.png} & \textbf{E)} \includegraphics[height=3.3cm]{figuras/Evolucional-03-2025-q158-alternativaE.png} & 
+\end{tabular}
+\end{center}
+\label{qe24}
+\end{blocoquestao}
+% ===== Questão 25 - [Evolucional/05/2025] - Questão 141 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q141/05/2025]}}\label{qs25}
+O museu do Louvre é um dos pontos turísticos mais conhecidos da França. Situado em Paris, o local possui milhares de peças em exposição, inclusive a famosa \textit{Mona Lisa}. A imagem a seguir corresponde a uma das entradas do Louvre, que apresenta várias estruturas, sendo a maior delas uma pirâmide reta de base quadrada, chamada de Pirâmide do Louvre.
+
+\begin{center}
+  \includegraphics[width=7.5cm]{figuras/Evolucional-05-2025-q141-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize \textbf{Dicas de Paris}. Disponível em: https://www.dicasparis.com.br. Acesso em: 12 abr. 2023 (adaptado).\end{flushright}
+
+A projeção ortogonal dos vértices e das arestas da pirâmide do Louvre no plano do solo é representada por
+
+\begin{center}
+\textbf{A)} \includegraphics[height=2.3cm]{figuras/Evolucional-05-2025-q141-alternativaA.png} \hspace{0.3cm}
+\textbf{B)} \includegraphics[height=2.3cm]{figuras/Evolucional-05-2025-q141-alternativaB.png} \hspace{0.3cm}
+\textbf{C)} \includegraphics[height=2.3cm]{figuras/Evolucional-05-2025-q141-alternativaC.png} \hspace{0.3cm}
+\textbf{D)} \includegraphics[height=2.3cm]{figuras/Evolucional-05-2025-q141-alternativaD.png} \hspace{0.3cm}
+\textbf{E)} \includegraphics[height=2.3cm]{figuras/Evolucional-05-2025-q141-alternativaE.png}
+\end{center}
+\label{qe25}
+\end{blocoquestao}
+% ===== Questão 26 - [Evolucional/06/2025] - Questão 158 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q158/06/2025]}}\label{qs26}
+Uma empresa trabalha com caixas em formato de prismas de base quadrada, sendo que todas possuem a mesma base e diferentes alturas. No depósito dessa empresa, estão presentes algumas caixas, e um funcionário tem uma visão frontal das caixas, como indica a seta na ilustração abaixo, enxergando uma face de todas as caixas.
+
+\begin{center}
+  \includegraphics[width=5cm]{figuras/Evolucional-06-2025-q158-enunciado.png}
+\end{center}
+
+Qual das figuras abaixo é a que representa a visão do funcionário?
+
+\begin{center}
+\begin{tabular}{ccc}
+\textbf{A)} \includegraphics[height=1.9cm]{figuras/Evolucional-06-2025-q158-alternativaA.png} & \textbf{B)} \includegraphics[height=1.9cm]{figuras/Evolucional-06-2025-q158-alternativaB.png} & \textbf{C)} \includegraphics[height=1.9cm]{figuras/Evolucional-06-2025-q158-alternativaC.png} \\[1.2em]
+\textbf{D)} \includegraphics[height=1.9cm]{figuras/Evolucional-06-2025-q158-alternativaD.png} & \textbf{E)} \includegraphics[height=1.9cm]{figuras/Evolucional-06-2025-q158-alternativaE.png} & 
+\end{tabular}
+\end{center}
+\label{qe26}
+\end{blocoquestao}
+% ===== Questão 27 - [Evolucional/07/2025] - Questão 144 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q144/07/2025]}}\label{qs27}
+Um robô, que tem um ímã em sua base, se desloca sobre a superfície externa de um cubo metálico, ao longo de segmentos de reta cujas extremidades são pontos médios de arestas e centros de faces. Ele inicia seu deslocamento no ponto $P$, centro da face superior do cubo, segue para o centro da próxima face, converte à esquerda e segue para o centro da face seguinte, converte à direita e continua sua movimentação, sempre alternando entre conversões à esquerda e à direita quando alcança o centro de uma face. O robô só termina sua movimentação quando retorna ao ponto $P$. A figura apresenta os deslocamentos iniciais desse robô.
+
+\begin{center}
+  \includegraphics[width=5cm]{figuras/Evolucional-07-2025-q144-enunciado.png}
+\end{center}
+
+A projeção ortogonal do trajeto descrito por esse robô sobre o plano da base, após terminada sua movimentação, visualizada da posição em que se está enxergando esse cubo, é
+
+\begin{center}
+\begin{tabular}{ccc}
+\textbf{A)} \includegraphics[height=1.1cm]{figuras/Evolucional-07-2025-q144-alternativaA.png} & \textbf{B)} \includegraphics[height=1.1cm]{figuras/Evolucional-07-2025-q144-alternativaB.png} & \textbf{C)} \includegraphics[height=1.1cm]{figuras/Evolucional-07-2025-q144-alternativaC.png} \\[1.2em]
+\textbf{D)} \includegraphics[height=1.1cm]{figuras/Evolucional-07-2025-q144-alternativaD.png} & \textbf{E)} \includegraphics[height=1.1cm]{figuras/Evolucional-07-2025-q144-alternativaE.png} & 
+\end{tabular}
+\end{center}
+\label{qe27}
+\end{blocoquestao}
+% ===== Questão 28 - [Evolucional/07/2025] - Questão 156 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q156/07/2025]}}\label{qs28}
+Um estudante de engenharia está projetando o componente de um projeto em um software de geometria dinâmica e, para analisar sua funcionalidade, precisa representar corretamente a vista superior do objeto. O componente está representado na imagem abaixo, com sua vista superior indicada pela orientação da seta.
+
+\begin{center}
+  \includegraphics[width=4cm]{figuras/Evolucional-07-2025-q156-enunciado.png}
+\end{center}
+
+Qual é a imagem que melhor representa a vista superior da peça desenhada pelo estudante?
+
+\begin{center}
+\begin{tabular}{ccc}
+\textbf{A)} \includegraphics[height=1.6cm]{figuras/Evolucional-07-2025-q156-alternativaA.png} & \textbf{B)} \includegraphics[height=1.6cm]{figuras/Evolucional-07-2025-q156-alternativaB.png} & \textbf{C)} \includegraphics[height=1.6cm]{figuras/Evolucional-07-2025-q156-alternativaC.png} \\[1.2em]
+\textbf{D)} \includegraphics[height=1.6cm]{figuras/Evolucional-07-2025-q156-alternativaD.png} & \textbf{E)} \includegraphics[height=1.6cm]{figuras/Evolucional-07-2025-q156-alternativaE.png} & 
+\end{tabular}
+\end{center}
+\label{qe28}
+\end{blocoquestao}
+% ===== Questão 29 - [Evolucional/08/2025] - Questão 162 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q162/08/2025]}}\label{qs29}
+Uma empresa utiliza um software de modelagem 3D para projetar itens antes da produção. Para localizar um projeto em andamento, os designers podem visualizar três perspectivas do objeto: frontal, lateral e superior. Essas visualizações permitem uma prévia do item, sem a necessidade de abrir o modelo tridimensional. A figura abaixo apresenta as visões de um objeto em desenvolvimento.
+
+\begin{center}
+  \includegraphics[width=8cm]{figuras/Evolucional-08-2025-q162-enunciado.png}
+\end{center}
+
+A figura que melhor representa o objeto em desenvolvimento é
+
+\begin{center}
+\begin{tabular}{ccc}
+\textbf{A)} \includegraphics[height=1.4cm]{figuras/Evolucional-08-2025-q162-alternativaA.png} & \textbf{B)} \includegraphics[height=1.4cm]{figuras/Evolucional-08-2025-q162-alternativaB.png} & \textbf{C)} \includegraphics[height=1.4cm]{figuras/Evolucional-08-2025-q162-alternativaC.png} \\[1.2em]
+\textbf{D)} \includegraphics[height=1.4cm]{figuras/Evolucional-08-2025-q162-alternativaD.png} & \textbf{E)} \includegraphics[height=1.4cm]{figuras/Evolucional-08-2025-q162-alternativaE.png} & 
+\end{tabular}
+\end{center}
+\label{qe29}
+\end{blocoquestao}
+% ===== Questão 30 - [Somos/01/2025] - Questão 153 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q153/01/2025]}}\label{qs30}
+Na festa de 1 ano de Pedro, sua mãe comprou chapéus em forma de cone, para que as crianças convidadas pudessem usá-los durante a celebração do aniversário. No dia seguinte, ao organizar os doces que haviam sobrado da festa, ela percebeu que um dos chapéus, que havia sido deixado sobre a mesa, estava todo sujo de doces e, por conta disso, estava com formigas. Uma dessas formigas realizou o seguinte trajeto por esse chapéu: subiu pelo ponto A, caminhou no segmento AB e, em seguida, desceu até o ponto C pelo seguimento BC, conforme indicado.
+
+\begin{center}
+  \includegraphics[width=5.3cm]{figuras/Somos-01-2025-q153-enunciado.png}
+\end{center}
+
+Analisando esse trajeto feito pela formiga, qual é a projeção ortogonal sobre o plano que contém a base desse chapéu?
+
+% Alternativas em figura (A a E)
+\begin{center}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/Somos-01-2025-q153-alternativaA.png}} \hfill
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/Somos-01-2025-q153-alternativaB.png}} \hfill
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/Somos-01-2025-q153-alternativaC.png}} \hfill
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/Somos-01-2025-q153-alternativaD.png}} \hfill
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/Somos-01-2025-q153-alternativaE.png}}
+\end{center}
+\label{qe30}
+\end{blocoquestao}
+
+% ===== Questão 31 - [Somos/05/2025] - Questão 137 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q137/05/2025]}}\label{qs31}
+Uma empresa especializada na fabricação de materiais em acrílico para uso escolar está desenvolvendo um sólido geométrico. Esse objeto será obtido a partir de um corte paralelo à base de uma pirâmide hexagonal regular criando, assim, uma pirâmide menor e um tronco de pirâmide, conforme imagem.
+
+\begin{center}
+  \includegraphics[width=4.9cm]{figuras/Somos-05-2025-q137-enunciado.png}
+\end{center}
+
+Qual é a vista superior do tronco dessa pirâmide formado a partir desse corte?
+
+% Alternativas em figura (A a E)
+\begin{center}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=2.5cm]{figuras/Somos-05-2025-q137-alternativaA.png}} \hfill
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=2.5cm]{figuras/Somos-05-2025-q137-alternativaB.png}} \hfill
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=2.5cm]{figuras/Somos-05-2025-q137-alternativaC.png}} \hfill
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=2.5cm]{figuras/Somos-05-2025-q137-alternativaD.png}} \hfill
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=2.5cm]{figuras/Somos-05-2025-q137-alternativaE.png}}
+\end{center}
+\label{qe31}
+\end{blocoquestao}
+
+% ===== Questão 32 - [SAS/02/2025] - Questão 170 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q170/02/2025]}}\label{qs32}
+A figura representa o formato da rampa em que um campeonato de \textit{skate} será disputado. Acima dela e de forma longitudinal, há um cabo, perfeitamente esticado e paralelo ao solo, no qual uma câmera desliza, filmando as manobras dos skatistas de cima.
+
+\begin{center}
+  \includegraphics[width=11.9cm]{figuras/SAS-02-2025-q170-enunciado.png}
+\end{center}
+
+Considere que as duas bases da pista estão sobre um mesmo plano, paralelo ao solo, e que os pontos A' e B' representam, respectivamente, as projeções ortogonais dos pontos de início e fim do cabo nesse plano.
+
+Sobre o plano citado, a projeção ortogonal do trajeto seguido pela câmera do início ao fim do cabo é
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-02-2025-q170-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-02-2025-q170-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-02-2025-q170-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-02-2025-q170-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-02-2025-q170-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe32}
+\end{blocoquestao}
+
+% ===== Questão 33 - [Somos/03/2025] - Questão 163 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q163/03/2025]}}\label{qs33}
+Uma pessoa utilizou um aplicativo de desenho geométrico para elaborar um trabalho sobre sólidos, conforme mostra a imagem.
+
+\begin{center}
+  \includegraphics[width=10.5cm]{figuras/Somos-03-2025-q163-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https:/\allowbreak{}/\allowbreak{}commons.\allowbreak{}wikimedia.\allowbreak{}org/\allowbreak{}wiki/\allowbreak{}File:Sezione-retta.\allowbreak{}jpg.\allowbreak{} Acesso em: 7 dez. 2022.\end{flushright}
+
+Sabe-se que o desenho foi inicializado a partir do ponto A e seguiu uma ordem: foram traçados primeiramente os segmentos $\overline{AB}$, $\overline{BC}$ e $\overline{CD}$.
+
+Após traçar o segmento $\overline{CD}$, a imagem que aparecia na tela era:
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-03-2025-q163-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-03-2025-q163-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-03-2025-q163-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-03-2025-q163-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-03-2025-q163-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe33}
+\end{blocoquestao}
+
+% ===== Questão 34 - [SAS/03/2025] - Questão 158 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q158/03/2025]}}\label{qs34}
+O tutor de um gato instalou um playground para seu animal de estimação em um dos cômodos de sua casa. Tal aparato é composto de diversas peças de madeira, as quais são fixadas na parede e permitem que o gato se movimente sobre elas.
+
+A Figura 1 a seguir mostra as peças, identificadas por letras, que foram utilizadas para montar o playground, já a Figura 2 mostra os pontos onde tais peças foram fixadas nas paredes do cômodo.
+
+\begin{center}
+  \includegraphics[width=6.4cm]{figuras/SAS-03-2025-q158-enunciado1.png}\hspace{5mm}\includegraphics[width=5.1cm]{figuras/SAS-03-2025-q158-enunciado2.png}
+\end{center}
+
+Suponha que, diariamente, o gato realize o percurso ABCDEFGHI, completando todo o trajeto do playground. A projeção ortogonal, sobre o plano da base, da trajetória realizada pelo gato é
+
+% Alternativas em figura (A a E)
+\begin{center}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/SAS-03-2025-q158-alternativaA.png}} \hfill
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/SAS-03-2025-q158-alternativaB.png}} \hfill
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/SAS-03-2025-q158-alternativaC.png}} \hfill
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/SAS-03-2025-q158-alternativaD.png}} \hfill
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/SAS-03-2025-q158-alternativaE.png}}
+\end{center}
+\label{qe34}
+\end{blocoquestao}
+
+% ===== Questão 35 - [SAS/05/2025] - Questão 179 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q179/05/2025]}}\label{qs35}
+Para a gravação de duas cenas de um filme, um drone com uma câmera acoplada será utilizado para capturar o cenário a partir de diferentes ângulos. O drone será programado para se deslocar entre os vértices do bloco retangular ABCDEFGH, que dá forma à sala de gravação, a fim de atender às exigências da equipe de filmagem.
+
+Para a Cena 1, o equipamento percorrerá os segmentos AE, EG, GH e HB, nessa ordem. Já para a Cena 2, o trajeto será composto pelos segmentos AH, HF e FD.
+
+As figuras a seguir representam os percursos que serão realizados em cada cena.
+
+\begin{center}
+  \includegraphics[width=5.5cm]{figuras/SAS-05-2025-q179-enunciado1.png}\hspace{5mm}\includegraphics[width=5.5cm]{figuras/SAS-05-2025-q179-enunciado2.png}
+\end{center}
+
+Antes de começar as gravações, as projeções ortogonais, sobre o plano da base, das trajetórias seguidas pelo drone nas duas cenas mencionadas serão analisadas, a fim de verificar se os percursos traçados atenderão às expectativas da equipe de filmagem. A análise final será realizada com base na combinação das projeções das duas trajetórias.
+
+Nesse contexto, a análise final será realizada com base em qual figura?
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-05-2025-q179-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-05-2025-q179-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-05-2025-q179-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-05-2025-q179-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-05-2025-q179-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe35}
+\end{blocoquestao}
+
+% ===== Questão 36 - [SAS/06/2025] - Questão 177 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q177/06/2025]}}\label{qs36}
+Uma pessoa deseja construir um modelo de suporte aramado para vasos, com capacidade para três plantas. A peça, metálica e vazada, apresenta o formato ilustrado na figura a seguir.
+
+\begin{center}
+  \includegraphics[width=8.5cm]{figuras/SAS-06-2025-q177-enunciado1.png}
+\end{center}
+
+Para isso, ela esboçou um projeto. Com o objetivo de oferecer mais sustentação aos vasos de planta, decidiu inserir hastes metálicas dentro das regiões circulares, posicionando-as de modo que ficassem perpendiculares entre si, conforme apresentado na figura.
+
+\begin{center}
+  \includegraphics[width=9.1cm]{figuras/SAS-06-2025-q177-enunciado2.png}
+\end{center}
+
+Com o suporte finalizado e com o formato igual ao esboçado, a pessoa observou a sombra gerada pela estrutura sobre o piso de seu apartamento, no exato momento em que os raios luminosos oriundos de uma lâmpada incidiam perpendicularmente à superfície. Nessa condição, a sombra da peça formava uma imagem nítida no chão.
+
+A sombra da estrutura projetada no chão corresponde a
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-06-2025-q177-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-06-2025-q177-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-06-2025-q177-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-06-2025-q177-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-06-2025-q177-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe36}
+\end{blocoquestao}
+
+% ===== Questão 37 - [Bernoulli/00/2024] - Questão 166 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q166/00/2024]}}\label{qs37}
+As pirâmides do Egito são consideradas uma das sete maravilhas do mundo antigo e, portanto, um grande ponto turístico da cidade de Cairo. Uma agência de viagens oferece aos seus clientes uma visita virtual às pirâmides antes da visita física através de um software de visualização 3D. Na visita virtual, os turistas partem do ponto A, visto na imagem, seguem em linha reta até o ponto F, em seguida caminham em linha reta até o ponto G e, depois, seguem em linha reta até o ponto D, finalizando a visita. Os pontos F e G estão à mesma distância do ponto E.
+
+\begin{center}
+  \includegraphics[width=7.3cm]{figuras/Bernoulli-00-2024-q166-enunciado.png}
+\end{center}
+
+A projeção do deslocamento realizado pelos turistas na visita
+
+% Alternativas em figura (A a E)
+\begin{center}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/Bernoulli-00-2024-q166-alternativaA.png}} \hfill
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/Bernoulli-00-2024-q166-alternativaB.png}} \hfill
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/Bernoulli-00-2024-q166-alternativaC.png}} \hfill
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/Bernoulli-00-2024-q166-alternativaD.png}} \hfill
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/Bernoulli-00-2024-q166-alternativaE.png}}
+\end{center}
+\label{qe37}
+\end{blocoquestao}
+
+% ===== Questão 38 - [Poliedro/03/2024] - Questão 138 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q138/03/2024]}}\label{qs38}
+A sala de um escritório passará por uma reforma de infraestrutura com a instalação de novos dutos retilíneos para a passagem de fiação elétrica. Na figura a seguir, as faces do paralelepípedo reto-retângulo IJKLMNOP representam as paredes, o piso e o teto – com centro em Q – desse ambiente.
+
+\begin{center}
+  \includegraphics[width=7.7cm]{figuras/Poliedro-03-2024-q138-enunciado.png}
+\end{center}
+
+De acordo com as especificações da reforma que será realizada, o caminho dos novos dutos retilíneos seguirá:
+
+\begin{itemize}
+  \item de I para M;
+  \item de M para P;
+  \item de P para Q;
+  \item de Q para O;
+  \item de O para N;
+  \item de N para J.
+\end{itemize}
+
+A projeção ortogonal do trajeto dos novos dutos retilíneos sobre o plano que contém o piso IJKL é dada por:
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-03-2024-q138-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-03-2024-q138-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-03-2024-q138-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-03-2024-q138-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-03-2024-q138-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe38}
+\end{blocoquestao}
+
+% ===== Questão 39 - [Poliedro/05/2024] - Questão 143 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q143/05/2024]}}\label{qs39}
+Um confeiteiro reconhecido por suas criações únicas fez um bolo em forma de estrela de cinco pontas. Para isso, ele fez primeiramente um bolo em forma de prisma pentagonal regular e, em seguida, removeu cinco pedaços prismáticos do bolo original, todos retos, iguais e com o formato da base definido por um triângulo obtusângulo isósceles. As figuras a seguir ilustram o bolo em forma de estrela e um dos cinco pedaços removidos.
+
+\begin{center}
+  \includegraphics[width=7.0cm]{figuras/Poliedro-05-2024-q143-enunciado.png}
+\end{center}
+
+Para fazer a decoração, o confeiteiro passou cobertura de chocolate em todas as arestas do bolo. As outras partes da massa não receberam cobertura. O transporte do bolo finalizado foi feito sobre uma plataforma plana forrada com papel-manteiga, sobre a qual o confeiteiro posicionou o bolo de modo que as estrelas das bases ficaram perpendiculares à superfície do papel, cada qual apoiada sobre duas das cinco pontas. Desconsidere qualquer deformação ou movimentação do bolo sobre a plataforma.
+
+Se o bolo foi cuidadosamente removido da plataforma após o transporte, qual figura melhor representa a marca de cobertura de chocolate deixada no papel-manteiga?
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-05-2024-q143-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-05-2024-q143-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-05-2024-q143-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-05-2024-q143-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-05-2024-q143-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe39}
+\end{blocoquestao}
+
+% ===== Questão 40 - [Poliedro/05/2024] - Questão 163 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q163/05/2024]}}\label{qs40}
+A decoração de um buffet infantil é composta de objetos nas cores vermelho, cinza e amarelo. Alguns desses objetos são puffs em forma de um sólido geométrico com quatro faces triangulares amarelas, duas faces triangulares cinza, uma face quadrada vermelha, duas faces quadradas cinza e uma face com formato de hexágono côncavo, a qual é cinza e fica em contato com o piso. A figura a seguir mostra um ângulo de visão do objeto em que sete de suas dez faces podem ser vistas em primeiro plano.
+
+\begin{center}
+  \includegraphics[width=6.1cm]{figuras/Poliedro-05-2024-q163-enunciado.png}
+\end{center}
+
+Para fabricar esse puff, duas estruturas piramidais oblíquas congruentes têm suas bases projetadas a partir de duas faces adjacentes de uma estrutura cúbica. Após a pintura, nota-se que apenas as faces triangulares amarelas e as faces quadradas cinza ficam perpendiculares ao piso plano e horizontal.
+
+Durante uma festa nesse buffet, uma criança que estava na plataforma elevada de um brinquedo, feita em acrílico transparente, avistou um desses puffs exatamente abaixo dela.
+
+A vista do puff observada por essa criança é mais bem representada por:
+
+% Alternativas em figura (A a E)
+\begin{center}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/Poliedro-05-2024-q163-alternativaA.png}} \hfill
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/Poliedro-05-2024-q163-alternativaB.png}} \hfill
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/Poliedro-05-2024-q163-alternativaC.png}} \hfill
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/Poliedro-05-2024-q163-alternativaD.png}} \hfill
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/Poliedro-05-2024-q163-alternativaE.png}}
+\end{center}
+\label{qe40}
+\end{blocoquestao}
+
+% ===== Questão 41 - [Bernoulli/07/2024] - Questão 154 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q154/07/2024]}}\label{qs41}
+Em certo parque de diversões, uma das atrações consiste em uma caixa de vidro no formato de bloco retangular que fica suspensa paralelamente em relação ao solo, erguida por cabos de sustentação, sendo que no seu interior há um drone que faz acrobacias. O público, por sua vez, está sentado na plateia logo embaixo dessa caixa. Em um dia de apresentação, esse drone percorreu o caminho indicado por ABCD na figura a seguir, de modo que a plateia pôde observar todo o movimento de seus lugares (indicados pelo plano paralelo à caixa).
+
+\begin{center}
+  \includegraphics[width=9.6cm]{figuras/Bernoulli-07-2024-q154-enunciado.png}
+\end{center}
+
+A projeção ortogonal do movimento desse drone no solo onde está situada a plateia está melhor representada pela figura:
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-07-2024-q154-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-07-2024-q154-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-07-2024-q154-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-07-2024-q154-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-07-2024-q154-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe41}
+\end{blocoquestao}
+
+% ===== Questão 42 - [Somos/01/2024] - Questão 159 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q159/01/2024]}}\label{qs42}
+Durante um treinamento antiterrorismo, uma equipe da polícia federal testou uma câmera térmica que fornece imagens a partir das ondas de calor emitidas pelas pessoas, colocada em um helicóptero distante poucos metros do local fotografado. Na atividade, dois indivíduos, A e B, entraram em um prédio de três andares que tem todos os pisos iguais à planta mostrada a seguir.
+
+\begin{center}
+  \includegraphics[width=7.8cm]{figuras/Somos-01-2024-q159-enunciado.png}
+\end{center}
+
+O indivíduo A subiu até o 3º andar, caminhou pelo corredor à frente da escada e virou no corredor perpendicular, parando alguns metros à frente. O indivíduo B subiu ao 2º andar e parou logo que saiu da escada.
+
+Sabendo que as imagens são obtidas na mesma orientação da planta ilustrada, no instante em que o helicóptero estava diretamente sobre o prédio, qual era a posição dos dois indivíduos mostrada pela câmera?
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-01-2024-q159-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-01-2024-q159-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-01-2024-q159-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-01-2024-q159-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-01-2024-q159-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe42}
+\end{blocoquestao}
+
+% ===== Questão 43 - [Somos/03/2024] - Questão 159 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q159/03/2024]}}\label{qs43}
+Um palco de eventos tem formato de um prisma reto pentagonal, em que cada vértice representa um controle/ funcionalidade da estrutura, conforme modelo simplificado a seguir:
+
+\begin{center}
+  \includegraphics[width=4.6cm]{figuras/Somos-03-2024-q159-enunciado.png}
+\end{center}
+
+A equipe de manutenção precisa fazer alguns reparos nas estruturas inferior e superior. As instruções direcionam para começar pelo vértice F, onde se localiza a central de som e iluminação, e seguir para o vértice J, subir até o vértice D, prosseguir até C e B e retornar ao piso inferior no vértice H. Depois, ir até o vértice G, conferir o vértice A e depois o E e retornar à central de som para finalizar os reparos.
+
+Durante toda a manutenção, um técnico-segurança precisa ficar no piso inferior do palco acompanhando o técnico que sobe na estrutura (sempre abaixo de todos os seus movimentos). Qual é a sequência de vértices que esse técnico caminha no plano inferior do prisma?
+
+\begin{enumerate}[label=\Alph*)]
+  \item F – J – I – H – G
+  \item F – G – H – I – J – F
+  \item F – J – I – H – G – F
+  \item F – J – D – C – B – H – G – A – E
+  \item F – J – D – C – B – H – G – A – E – F
+\end{enumerate}
+\label{qe43}
+\end{blocoquestao}
+
+% ===== Questão 44 - [Somos/05/2024] - Questão 163 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q163/05/2024]}}\label{qs44}
+Um engenheiro elétrico foi contratado para realizar o projeto de eletricidade de um prédio, representado na figura a seguir. Nela, é possível observar, em forma de setas, o caminho iniciado no ponto A e com término no ponto B, por onde passarão os conduítes que abrigarão os fios elétricos. Segundo o engenheiro contratado, os locais por onde passarão os conduítes viabilizarão os custos da obra, visto que considera esse o menor caminho possível para atingir os pontos de energia que o dono da obra desejava.
+
+\begin{center}
+  \includegraphics[width=8.3cm]{figuras/Somos-05-2024-q163-enunciado.png}
+\end{center}
+
+Qual das figuras a seguir representa a projeção ortogonal sobre o plano $\alpha$ desse projeto?
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-05-2024-q163-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-05-2024-q163-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-05-2024-q163-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-05-2024-q163-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-05-2024-q163-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe44}
+\end{blocoquestao}
+
+% ===== Questão 45 - [SAS/02/2024] - Questão 142 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q142/02/2024]}}\label{qs45}
+Uma empresa desenvolvedora de jogos educacionais digitais criou um jogo no qual, em cada fase, uma personagem deve ser deslocada pelas arestas de um dos sólidos de Platão, tendo seu deslocamento projetado ortogonalmente sobre o plano $\beta$. Antes de a personagem ser movimentada, o jogador recebe as orientações sobre o deslocamento e 5 opções de projeção ortogonal, sendo apenas uma correta. Assim, o jogador deve escolher a opção correta de projeção e, em seguida, dar o comando para iniciar o deslocamento. Se escolher a projeção correta, o jogador ganha moedas e avança de fase.
+
+Em uma das fases, o sólido é o octaedro regular ABCDEF, indicado na figura a seguir, sendo os pontos G e H, respectivamente, os pontos médios das arestas AD e BC.
+
+\begin{center}
+  \includegraphics[width=17.0cm]{figuras/SAS-02-2024-q142-enunciado.png}
+\end{center}
+
+As orientações do deslocamento dentro dessa fase são:
+
+\begin{itemize}
+\item primeiro, desloque-se de D até A;
+\item em seguida, de A até E;
+\item logo depois, de E até B;
+\item e, por fim, de B até C.
+\end{itemize}
+
+Considere A', B', C', D', E', F', G' e H' as projeções dos pontos A, B, C, D, E, F, G e H sobre o plano $\beta$.
+
+A figura que representa a projeção a qual, ao ser escolhida pelo jogador, fará com que ele ganhe moedas e avance de fase é
+
+% Alternativas em figura (A a E)
+\begin{center}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/SAS-02-2024-q142-alternativaA.png}} \hfill
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/SAS-02-2024-q142-alternativaB.png}} \hfill
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/SAS-02-2024-q142-alternativaC.png}} \hfill
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/SAS-02-2024-q142-alternativaD.png}} \hfill
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/SAS-02-2024-q142-alternativaE.png}}
+\end{center}
+\label{qe45}
+\end{blocoquestao}
+
+% ===== Questão 46 - [SAS/02/2024] - Questão 174 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q174/02/2024]}}\label{qs46}
+A escultura Espaço Circular em Cubo Virtual, do artista Franz Weissmann, preenche o cenário da Praça Afonso Arinos, em Belo Horizonte (MG), com planos retos e recortes circulares. A figura a seguir ilustra um protótipo dessa escultura.
+
+\begin{center}
+  \includegraphics[width=7.5cm]{figuras/SAS-02-2024-q174-enunciado.png}
+\end{center}
+
+Uma formiga parte do ponto P, no sentido indicado, e percorre todo o contorno circular da escultura, o qual tem um trajeto contínuo, até retornar ao ponto de partida. Sendo P' a projeção ortogonal do ponto P, o deslocamento dessa formiga sobre o plano horizontal determinado pela base da escultura pode ser representado pela projeção
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-02-2024-q174-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-02-2024-q174-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-02-2024-q174-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-02-2024-q174-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-02-2024-q174-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe46}
+\end{blocoquestao}
+
+% ===== Questão 47 - [SAS/03/2024] - Questão 139 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q139/03/2024]}}\label{qs47}
+Uma escada de seis degraus foi construída com blocos de concreto, de modo que a projeção de sua base determina um plano retangular ABCD.
+
+Uma aranha parte do ponto P, localizado na base dessa escada, e realiza um percurso de subida que contorna os degraus, até chegar ao ponto $P_{1}$, conforme ilustrado na figura a seguir.
+
+\begin{center}
+  \includegraphics[width=8.2cm]{figuras/SAS-03-2024-q139-enunciado.png}
+\end{center}
+
+Considere que a aranha repete esse padrão de movimento até chegar ao ponto $P_{2}$, localizado no topo da escada.
+
+A projeção ortogonal do trajeto realizado por essa aranha sobre o plano ABCD pode ser representada pela figura
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-03-2024-q139-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-03-2024-q139-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-03-2024-q139-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-03-2024-q139-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-03-2024-q139-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe47}
+\end{blocoquestao}
+
+% ===== Questão 48 - [SAS/01/2024] - Questão 140 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q140/01/2024]}}\label{qs48}
+Para uma exposição cultural em homenagem à história egípcia, foi construída uma réplica em tamanho reduzido de uma pirâmide característica dessa civilização. Os túneis do interior dessa pirâmide possuem dimensões suficientes apenas para a entrada de um pequeno drone, que se deslocará dentro da construção captando imagens a serem exibidas em tempo real. Todo o interior da pirâmide foi mapeado previamente, a fim de que o drone possa percorrê-lo sem a necessidade de controle humano.
+
+Durante a programação do percurso, foi estabelecido que o drone deveria se movimentar ao longo de segmentos de reta, iniciando as filmagens no ponto A, que é o centro da base da pirâmide. Ele se deslocará horizontalmente para o ponto B, que é ponto médio de uma das arestas da base, e virará à direita, prosseguindo para o vértice mais próximo, indicado pelo ponto C. Em seguida, percorrerá o segmento que liga esse ponto ao ponto D, que é o mais alto da pirâmide. Por fim, regressará ao local onde começaram as filmagens. A figura a seguir ilustra a trajetória desse deslocamento.
+
+\begin{center}
+  \includegraphics[width=7.5cm]{figuras/SAS-01-2024-q140-enunciado.png}
+\end{center}
+
+Para haver a melhor cobertura possível da região interna da pirâmide, o drone repetirá esse padrão de movimento outras três vezes, sempre iniciando do ponto A e partindo para o ponto médio da aresta da base de uma nova face, até que todas as arestas laterais tenham sido percorridas.
+
+A projeção ortogonal do deslocamento desse drone sobre o plano determinado pela base da pirâmide é
+
+% Alternativas em figura (A a E)
+\begin{center}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/SAS-01-2024-q140-alternativaA.png}} \hfill
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=2.7cm]{figuras/SAS-01-2024-q140-alternativaB.png}} \hfill
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=2.7cm]{figuras/SAS-01-2024-q140-alternativaC.png}} \hfill
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=2.7cm]{figuras/SAS-01-2024-q140-alternativaD.png}} \hfill
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=2.7cm]{figuras/SAS-01-2024-q140-alternativaE.png}}
+\end{center}
+\label{qe48}
+\end{blocoquestao}
+
+% ===== Questão 49 - [SAS/01/2024] - Questão 164 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q164/01/2024]}}\label{qs49}
+Em conjunto, os programas espaciais dos Estados Unidos, da China e dos Emirados Árabes Unidos enviaram sondas espaciais da Terra para Marte em julho de 2020, a fim de explorar o planeta mais parecido com a Terra dentro do Sistema Solar.
+
+\begin{center}
+  \includegraphics[width=17.0cm]{figuras/SAS-01-2024-q164-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https://veja.abril.com.br. Acesso em: 11 out. 2023. (adaptado)\end{flushright}
+
+Considere que um foguete será lançado da Terra e percorrerá a mesma trajetória elíptica das sondas representadas anteriormente até chegar a Marte. Além disso, a órbita do foguete e de Marte serão coplanares durante todo o percurso. No momento do lançamento, será considerado um plano $\alpha$, paralelo à Linha do Equador e tangente ao polo norte de Marte, conforme indicado na imagem.
+
+A representação mais precisa da projeção ortogonal da trajetória do foguete sobre o plano $\alpha$ é:
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-01-2024-q164-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-01-2024-q164-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-01-2024-q164-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-01-2024-q164-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-01-2024-q164-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe49}
+\end{blocoquestao}
+
+% ===== Questão 50 - [SAS/05/2024] - Questão 147 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q147/05/2024]}}\label{qs50}
+Um artista plástico criou uma obra baseada nos sólidos de Platão. Ela é composta de um cubo com um octaedro inscrito nele, conforme representado na imagem a seguir. Para as arestas de ambos os sólidos, o artista usou hastes metálicas e, para a confecção das faces, usou um material plástico transparente no cubo e um translúcido no octaedro.
+
+\begin{center}
+  \includegraphics[width=4.0cm]{figuras/SAS-05-2024-q147-enunciado.png}
+\end{center}
+
+A obra está exposta no meio de um salão. Considere que um observador optou por visualizá-la de cima, de modo a obter projeções perpendiculares à face superior do cubo.
+
+A vista superior contemplada por esse observador é representada por
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-05-2024-q147-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-05-2024-q147-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-05-2024-q147-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-05-2024-q147-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-05-2024-q147-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe50}
+\end{blocoquestao}
+
+% ===== Questão 51 - [SAS/06/2024] - Questão 172 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q172/06/2024]}}\label{qs51}
+A figura a seguir representa a estrutura do hipercubo que, de acordo com os matemáticos, é uma representação tridimensional de um espaço de quatro dimensões. Na figura, pode-se observar dois cubos: ABCDEFGH e IJKLMNOP.
+
+\begin{center}
+  \includegraphics[width=7.1cm]{figuras/SAS-06-2024-q172-enunciado.png}
+\end{center}
+
+Para fazer simulações desse espaço, um computador realiza, por meio de comandos, deslocamentos em linha reta a partir de um ponto qualquer e projeta esses deslocamentos ortogonalmente no plano que contém o quadrado ABCD. Em uma dessas simulações, o deslocamento iniciou-se no ponto O, e foram dados os cinco comandos a seguir:
+
+\begin{itemize}
+\item desloque-se de O para G;
+\item desloque-se de G para F;
+\item desloque-se de F para N;
+\item desloque-se de N para M;
+\item desloque-se de M para P.
+\end{itemize}
+
+Considere que M', N', O' e P' são, respectivamente, as projeções ortogonais dos pontos M, N, O e P sobre o plano que contém o quadrado ABCD.
+
+Qual figura melhor representa a projeção ortogonal do trajeto realizado após a execução desses comandos?
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.0cm,keepaspectratio]{figuras/SAS-06-2024-q172-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.0cm,keepaspectratio]{figuras/SAS-06-2024-q172-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.0cm,keepaspectratio]{figuras/SAS-06-2024-q172-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.0cm,keepaspectratio]{figuras/SAS-06-2024-q172-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.0cm,keepaspectratio]{figuras/SAS-06-2024-q172-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe51}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 52 - [Poliedro/01/2023] - Questão 160 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q160/01/2023]}}\label{qs52}
+Em um jogo virtual de construção, o jogador utiliza sólidos obtidos da união de cubos idênticos para criar formas geométricas variadas com o encaixe dessas peças. Para obter cada sólido, o jogador dispõe de um ambiente do jogo formado por três planos quadriculados perpendiculares entre si, em que ele precisa selecionar, em cada plano, os quadrados correspondentes à projeção ortogonal da peça desejada. Caso esse processo seja feito corretamente, a peça tridimensional idealizada aparece na posição correspondente às três projeções indicadas nos planos, como mostra a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=6.0cm]{figuras/Poliedro-01-2023-q160-enunciado1.png}
+\end{center}
+
+Considere que, ao idealizar uma peça formada pela união de seis cubos, um jogador tenha feito as seleções nos planos de acordo com a imagem a seguir.
+
+\begin{center}
+  \includegraphics[width=6.1cm]{figuras/Poliedro-01-2023-q160-enunciado2.png}
+\end{center}
+
+A figura que representa a peça obtida por esse jogador é:
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-01-2023-q160-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-01-2023-q160-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-01-2023-q160-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-01-2023-q160-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-01-2023-q160-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe52}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 53 - [Poliedro/01/2023] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q179/01/2023]}}\label{qs53}
+A imagem a seguir apresenta um abajur posicionado sobre uma mesa plana e horizontal. A região luminosa desse aparelho tem forma parecida com um tronco de cone, pois as seções das partes superior, que contém os pontos A e D, e inferior, que contém os pontos B e C, são circulares; porém, a parte lateral da região luminosa do abajur é curvilínea, ou seja, não é exatamente como em um tronco de cone, que tem geratriz retilínea. Considere que as seções inferior e superior citadas são totalmente abertas e que tanto o par de pontos A e D como o par de pontos B e C são diametralmente opostos.
+
+\begin{center}
+  \includegraphics[width=5.1cm]{figuras/Poliedro-01-2023-q179-enunciado.png}
+\end{center}
+
+Considere que um inseto realiza o trajeto A $\to$ B $\to$ C $\to$ D percorrendo a menor distância possível por sobre a parte externa da região luminosa.
+
+Nessas condições, qual é a melhor representação da projeção ortogonal, sobre o plano da mesa, do movimento do inseto no trajeto indicado?
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-01-2023-q179-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-01-2023-q179-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-01-2023-q179-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-01-2023-q179-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-01-2023-q179-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe53}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 54 - [Poliedro/03/2023] - Questão 139 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q139/03/2023]}}\label{qs54}
+Durante um show aéreo, um piloto de acrobacias se prepara para realizar uma manobra em que a aeronave dá uma volta circular no ar. A acrobacia começa com um voo retilíneo e paralelo em relação ao solo. Em seguida, o piloto levanta o nariz do avião para dar início à volta circular, a qual é descrita no sentido horário sobre um plano perpendicular ao solo e que também contém a trajetória retilínea de aproximação. Ao completar a volta, a aeronave encerra o movimento circular pela mesma rota retilínea com que a manobra começou, porém em sentido contrário. A figura a seguir esquematiza a situação do ponto de vista lateral, em que as setas e os números indicam o sentido e a sequência do movimento.
+
+\begin{center}
+  \includegraphics[width=4.5cm]{figuras/Poliedro-03-2023-q139-enunciado.png}
+\end{center}
+
+Qual é a melhor representação da projeção ortogonal da trajetória $1 \to 2 \to 3 \to 4$ no solo plano e horizontal?
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-03-2023-q139-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-03-2023-q139-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-03-2023-q139-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-03-2023-q139-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-03-2023-q139-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe54}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 55 - [Poliedro/05/2023] - Questão 174 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q174/05/2023]}}\label{qs55}
+Durante um jantar, uma jovem pediu ao garçom do restaurante um canudo para utilizar em seu suco. Ao rasgar a embalagem que continha o canudo, um pequeno pedaço de papel caiu dentro do copo, e, como a jovem não percebeu de imediato, o fragmento permaneceu na superfície do líquido enquanto ela tomava o suco com o canudo. Assim, o pedaço de papel acompanhou o nível de bebida no copo cilíndrico, mas a sua posição na superfície do líquido não variou. A figura a seguir mostra, respectivamente, o momento quando a jovem colocou o canudo no copo e quando ela percebeu o fragmento de papel, que foi retirado em seguida.
+
+\begin{center}
+  \includegraphics[width=5.5cm]{figuras/Poliedro-05-2023-q174-enunciado.png}
+\end{center}
+
+Qual é a melhor representação para a projeção do movimento do papel sobre a base do copo?
+
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\textbf{A)}\ \includegraphics[height=2.2cm]{figuras/Poliedro-05-2023-q174-alternativaA.png} &
+\textbf{B)}\ \includegraphics[width=3cm]{figuras/Poliedro-05-2023-q174-alternativaB.png} &
+\textbf{C)}\ \includegraphics[height=2.2cm]{figuras/Poliedro-05-2023-q174-alternativaC.png} &
+\textbf{D)}\ \includegraphics[height=2.2cm]{figuras/Poliedro-05-2023-q174-alternativaD.png} &
+\textbf{E)}\ \includegraphics[width=2.8cm]{figuras/Poliedro-05-2023-q174-alternativaE.png} \\
+\end{tabular}
+\end{center}
+\label{qe55}
+\end{blocoquestao}
+
+% ===== Questão 56 - [Somos/01/2023] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q142/01/2023]}}\label{qs56}
+Desde remotos tempos, o homem, ao observar o Sol, percebeu que ele provocava a sombra dos objetos. Ao fazer essas observações, notou que ao longo do dia o tamanho dessas sombras variava. O homem primitivo, primeiramente, usou a própria sombra para estimar as horas (sombras moventes), mas logo depois viu que podia, através de uma vareta fincada no chão na posição vertical, fazer essas mesmas estimativas: estava criado o pai de todos os “Relógios de Sol”, o famoso “Gnômon” [...].
+
+\begin{center}
+  \includegraphics[width=8.7cm]{figuras/Somos-01-2023-q142-enunciado1.png}
+\end{center}
+
+\begin{flushright}\footnotesize .unicamp.br/\textasciitilde{}eliane/\end{flushright}
+
+\begin{center}
+  \includegraphics[width=6.8cm]{figuras/Somos-01-2023-q142-enunciado2.png}
+\end{center}
+
+\begin{flushright}\footnotesize ma241/trabalhos/relogio. Acesso em: 4 nov. 2021.\end{flushright}
+
+As imagens mostram que o próprio eixo da Terra pode ser tomado como um gnômon, e, nesse caso, sua sombra, formada a partir da iluminação solar, varia de posição conforme a mudança de horário do dia.
+
+As duas sombras do eixo representadas, na ordem em que aparecem nas imagens, podem ser tomadas como
+
+\begin{enumerate}[label=\Alph*)]
+  \item duas retas.
+  \item dois segmentos de reta.
+  \item um arco e um diâmetro.
+  \item uma esfera e um círculo.
+  \item uma semicircunferência e um raio.
+\end{enumerate}
+\label{qe56}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 57 - [Somos/02/2023] - Questão 164 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q164/02/2023]}}\label{qs57}
+Dois amigos visitam uma academia de escalada que conta com uma modalidade inovadora. A parede de escalada modificada é, na realidade, um prisma de base quadrada, conforme representado pelo sólido ABCDEFGH. Ela se encontra apoiada sobre a face ABCD e pode ser escalada de várias maneiras pelos atletas.
+
+\begin{center}
+  \includegraphics[width=4.1cm]{figuras/Somos-02-2023-q164-enunciado.png}
+\end{center}
+
+Um dos amigos (1) escala a parede fazendo o trajeto AEGFA, enquanto o outro (2) realiza o trajeto ADHCBA. Ambos são observados por um terceiro atleta parado em frente ao plano ABEF.
+
+Do ponto de vista do observador, qual a trajetória feita, respectivamente, por cada escalador?
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-02-2023-q164-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-02-2023-q164-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-02-2023-q164-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-02-2023-q164-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-02-2023-q164-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe57}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 58 - [Somos/04/2023] - Questão 154 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q154/04/2023]}}\label{qs58}
+Um homem observa um aquário com o formato de um paralelepípedo reto-retângulo posicionado de frente para o centro da face ABCD. O peixe observado inicia uma trajetória, sempre em linha reta, do ponto M (ponto médio de AD), passando pelos pontos M, B, F, N (ponto médio de EF) e P (centro da face EFGH).
+
+\begin{center}
+  \includegraphics[width=6.2cm]{figuras/Somos-04-2023-q154-enunciado.png}
+\end{center}
+
+Considerando as dimensões do peixe desprezíveis, a imagem que melhor representa o percurso observado pelo homem é:
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-04-2023-q154-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-04-2023-q154-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-04-2023-q154-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-04-2023-q154-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-04-2023-q154-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe58}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 59 - [SAS/01/2023] - Questão 138 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q138/01/2023]}}\label{qs59}
+Em 1793, uma escavação no interior da Inglaterra revelou um curioso objeto de metal que tinha o formato de um polígono oco de doze lados – ou, em outras palavras, um dodecaedro. Cada face possuía um buraco esculpido, e, na parte exterior dos cantos da peça, havia pequenas esferas. A precisão com a qual o artefato havia sido moldado impressionou os especialistas da época, porém a característica mais marcante do achado era que eles não faziam a menor ideia de qual era sua função. Desde então, não avançamos muito no nosso conhecimento a respeito dessas relíquias do passado. Datadas do período entre o século 2 d.C. e 3 d.C., na época do Império Romano, elas ficaram apelidadas de dodecaedros romanos.
+
+\begin{center}
+  \includegraphics[width=8.1cm]{figuras/SAS-01-2023-q138-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https://aventurasnahistoria.uol.com.br. Acesso em: 29 set. 2022.\end{flushright}
+
+Considere que apenas a face inferior desse objeto foi posicionada sobre um plano e submetida a uma fonte de luz cujos raios são perpendiculares a esse plano.
+
+A sombra projetada pela face inferior e pelas esferas posicionadas em seus vértices foi:
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-01-2023-q138-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-01-2023-q138-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-01-2023-q138-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-01-2023-q138-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-01-2023-q138-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe59}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 60 - [SAS/02/2023] - Questão 138 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q138/02/2023]}}\label{qs60}
+Em geral, os tipos de iluminação mais utilizados são a luz direta, a indireta e a difusa. A luz direta é aquela que busca evidenciar um local ou objeto, sendo mais direcionada. A indireta é aquela que não causa o ofuscamento dos olhos quando olhada diretamente. Já a luz difusa é aquela em que se usa algum tipo de filtro, como um vidro fosco.
+
+A figura a seguir mostra a vista frontal de uma luminária com a forma de um prisma retangular, a qual utiliza a luz direta para iluminar o piso abaixo dela e é sustentada por um poste circular. Nessa luminária, a base do prisma que lhe dá forma é um retângulo cujo comprimento mede o dobro da largura.
+
+\begin{center}
+  \includegraphics[width=9.1cm]{figuras/SAS-02-2023-q138-enunciado.png}
+\end{center}
+
+Considere que uma região iluminada é representada por uma área clara e que uma região não iluminada é representada por uma área escura.
+
+Nessas condições, a figura que melhor representa a área do piso que recebe a iluminação dessa luminária é
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-02-2023-q138-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-02-2023-q138-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-02-2023-q138-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-02-2023-q138-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-02-2023-q138-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe60}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 61 - [SAS/03/2023] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q142/03/2023]}}\label{qs61}
+Um ginásio poliesportivo adquiriu traves novas para a quadra de futsal, a fim de substituir as atuais. As traves atuais possuem apenas um suporte retangular na parte de trás, o qual as apoiam no piso da quadra, conforme indica a figura 1. Por conta disso, a rede fica presa apenas na trave e no suporte, o que atrapalha a movimentação do goleiro durante os jogos. Já as novas traves possuem, além do suporte retangular, dois arcos de metal para a fixação da rede, conforme indicado na figura 2.
+
+\begin{center}
+  \includegraphics[width=5.8cm]{figuras/SAS-03-2023-q142-enunciado1.png}
+\end{center}
+
+\begin{center}
+  \includegraphics[width=6.0cm]{figuras/SAS-03-2023-q142-enunciado2.png}
+\end{center}
+
+Para que a rede fique bem justa, é utilizado um cabo de aço com ganchos para fixá-la, o qual parte do ponto A e passa, nesta ordem, pelos pontos B, C, D, E e F, sendo este último o ponto em que ele termina.
+
+A figura que melhor representa a projeção ortogonal desse cabo de aço no plano do piso da quadra é
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-03-2023-q142-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-03-2023-q142-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-03-2023-q142-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-03-2023-q142-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-03-2023-q142-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe61}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 62 - [SAS/04/2023] - Questão 143 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q143/04/2023]}}\label{qs62}
+Em um jogo de computador, o jogador deve conduzir um robô que caminha sobre superfícies tridimensionais. Nas fases iniciais, o jogador conduz o robô pelo melhor trajeto que encontrar, desde que saia e chegue aos pontos determinados pelo computador. Em uma fase mais avançada, o computador mostra a projeção ortogonal do caminho que deve ser percorrido, e o jogador deve conduzir o robô de forma que os movimentos correspondam à projeção dada.
+
+Em determinada fase, o sólido em que o robô deverá se movimentar é um octaedro regular, conforme a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=4.9cm]{figuras/SAS-04-2023-q143-enunciado.png}
+\end{center}
+
+De acordo com a projeção dada, o robô deve partir do ponto A e realizar o seguinte trajeto: ir de A até B, de B até E, de E até A, de A até C, de C até D e de D até F. A projeção ortogonal feita pelo computador da movimentação que o robô deve seguir nessa fase é:
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-04-2023-q143-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-04-2023-q143-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-04-2023-q143-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-04-2023-q143-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-04-2023-q143-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe62}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 63 - [SAS/05/2023] - Questão 147 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q147/05/2023]}}\label{qs63}
+Um brinquedo muito comum em parques infantis é a gaiola gínica, a qual permite a realização de escaladas e auxilia no desenvolvimento da coordenação motora e da autoconfiança da criança.
+
+Os fabricantes desse brinquedo buscam constantemente inovar o formato, a fim de proporcionar diferentes níveis de dificuldade durante a utilização. A figura a seguir traz um exemplo de gaiola gínica disponível no mercado, que apresenta escalada torcida e dificuldade média.
+
+\begin{center}
+  \includegraphics[width=5.4cm]{figuras/SAS-05-2023-q147-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: http://reservamadeiraplastica.com.br. Acesso em: 31 maio 2023.\end{flushright}
+
+A projeção ortogonal desse brinquedo sobre o plano do solo é representada por
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-05-2023-q147-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-05-2023-q147-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-05-2023-q147-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-05-2023-q147-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-05-2023-q147-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe63}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 64 - [SAS/06/2023] - Questão 138 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q138/06/2023]}}\label{qs64}
+Localizada no Millennium Park, em Chicago, a Cloud Gate é uma escultura moderna, oficialmente inaugurada em 2006. A estrutura foi projetada pelo artista indo-britânico Anish Kapoor e tornou-se um dos pontos mais famosos da cidade. Apelidada de “The Bean” – em português, “O Feijão” – por conta de seu formato, a Cloud Gate é feita de aço e tem seu exterior completamente polido, sem uniões visíveis, de modo a refletir poeticamente o horizonte de Chicago.
+
+\begin{center}
+  \includegraphics[width=10.2cm]{figuras/SAS-06-2023-q138-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https://www.falandodeviagem.com.br. Acesso em: 29 jun. 2023. (adaptado)\end{flushright}
+
+Considere que uma formiga, em trajetória perfeitamente paralela ao solo, percorre toda a lateral da Cloud Gate, realizando uma volta completa na escultura. Sabe-se que a altura da formiga em relação ao solo permanece constante durante toda a trajetória.
+
+A projeção ortogonal, sobre o plano do solo, do trajeto realizado por essa formiga é representada por
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-06-2023-q138-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-06-2023-q138-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-06-2023-q138-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-06-2023-q138-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-06-2023-q138-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe64}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 65 - [SAS/06/2023] - Questão 160 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q160/06/2023]}}\label{qs65}
+Os terrários são utilizados para o cultivo de pequenas plantas e são muito empregados na decoração de ambientes internos. A figura a seguir representa o formato de um terrário de vidro.
+
+\begin{center}
+  \includegraphics[width=5.0cm]{figuras/SAS-06-2023-q160-enunciado.png}
+\end{center}
+
+A imagem que melhor representa a vista superior desse terrário é
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-06-2023-q160-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-06-2023-q160-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-06-2023-q160-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-06-2023-q160-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-06-2023-q160-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe65}
+\end{blocoquestao}
+
+% ===== Questão 66 - [Bernoulli/07/2022] - Questão 167 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q167/07/2022]}}\label{qs66}
+Um artesão, após pintar a área lateral de suas esculturas, pendura as obras para que a tinta escorra e caia perpendicularmente em uma tela em branco. Sabe-se que, de todos os pontos da escultura, a tinta escorre e a imagem que ela forma ao pingar na tela é a projeção ortogonal da escultura na tela. A imagem a seguir mostra uma escultura desse artesão no processo informado.
+
+\begin{center}
+  \includegraphics[width=9.6cm]{figuras/Bernoulli-07-2022-q167-enunciado.png}
+\end{center}
+
+A figura que representa a imagem formada na tela pelos pingos que escorrem da escultura pendurada na imagem é:
+
+% Alternativas em figura (A a E)
+\begin{center}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=2.0cm]{figuras/Bernoulli-07-2022-q167-alternativaA.png}} \hfill
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=1.9cm]{figuras/Bernoulli-07-2022-q167-alternativaB.png}} \hfill
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=1.9cm]{figuras/Bernoulli-07-2022-q167-alternativaC.png}} \hfill
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=1.9cm]{figuras/Bernoulli-07-2022-q167-alternativaD.png}} \hfill
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=2.2cm]{figuras/Bernoulli-07-2022-q167-alternativaE.png}}
+\end{center}
+\label{qe66}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 67 - [Poliedro/01/2022] - Questão 165 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q165/01/2022]}}\label{qs67}
+Na Figura 1, o polígono ABCD representa o teto de uma casa térrea com formato de paralelepípedo reto-retângulo, cuja face lateral correspondente ao lado $\overline{CD}$ contém uma janela pequena ao lado da porta e cuja face lateral correspondente ao lado $\overline{BC}$ contém uma janela grande. As outras faces da casa não têm portas nem janelas.
+
+\begin{center}
+  \includegraphics[width=6.3cm]{figuras/Poliedro-01-2022-q165-enunciado1.png}
+\end{center}
+
+A fim de construir o telhado desse imóvel, ergue-se, sobre o ponto A, uma viga vertical de concreto, em que se destaca, na Figura 2, o ponto V situado um pouco abaixo de sua extremidade.
+
+\begin{center}
+  \includegraphics[width=6.3cm]{figuras/Poliedro-01-2022-q165-enunciado2.png}
+\end{center}
+
+A partir dessa viga, constrói-se o restante do telhado no formato de uma pirâmide quadrangular de vértice V e base ABCD, conforme mostrado na Figura 3.
+
+\begin{center}
+  \includegraphics[width=6.3cm]{figuras/Poliedro-01-2022-q165-enunciado3.png}
+\end{center}
+
+Considere que, com a obra do telhado concluída, o proprietário da casa observa o imóvel de frente para a face oposta à da porta, de uma posição equidistante dos pontos A e B e suficientemente afastada para que ele enxergue tanto a parede como o telhado.
+
+A forma geométrica observada dessa posição assemelha-se a qual das seguintes imagens?
+
+% Alternativas em figura (A a E)
+\begin{center}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=2.7cm]{figuras/Poliedro-01-2022-q165-alternativaA.png}} \hfill
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=2.7cm]{figuras/Poliedro-01-2022-q165-alternativaB.png}} \hfill
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=2.7cm]{figuras/Poliedro-01-2022-q165-alternativaC.png}} \hfill
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=2.7cm]{figuras/Poliedro-01-2022-q165-alternativaD.png}} \hfill
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=2.7cm]{figuras/Poliedro-01-2022-q165-alternativaE.png}}
+\end{center}
+\label{qe67}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 68 - [Poliedro/02/2022] - Questão 138 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q138/02/2022]}}\label{qs68}
+Presente em diversos parques de diversão ao redor do mundo, a montanha-russa é uma atração bastante popular que atrai adultos e crianças. Esse brinquedo é geralmente constituído de uma estrutura em aço que forma uma pista com trilhos dotada de subidas e descidas, por onde um carrinho se desloca sob ação da gravidade.
+
+A imagem ilustra o trecho de uma montanha-russa construído perpendicularmente ao solo, representado pelo plano CDEF.
+
+\begin{center}
+  \includegraphics[width=10.0cm]{figuras/Poliedro-02-2022-q138-enunciado.png}
+\end{center}
+
+Em um dia com sol a pino, quando o Sol está no ponto mais alto do céu, a trajetória da sombra projetada sobre o solo por um carrinho que percorre o trecho destacado na imagem é mais bem representada por:
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-02-2022-q138-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-02-2022-q138-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-02-2022-q138-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-02-2022-q138-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-02-2022-q138-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe68}
+\end{blocoquestao}
+
+% ===== Questão 69 - [Poliedro/02/2022] - Questão 171 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q171/02/2022]}}\label{qs69}
+O hexaedro regular está entre os 5 sólidos de Platão. Conhecida como cubo, essa forma geométrica é dotada de 6 faces quadrangulares, 8 vértices triédricos que determinam 3 ângulos retos cada, além de 12 arestas de mesmo comprimento.
+
+Uma pessoa tem um pequeno objeto opaco com a forma de hexaedro regular. Com um de seus olhos fechado, ela observa esse objeto de modo que os centros de duas faces opostas fiquem alinhados com a linha de visada do olho aberto.
+
+Ao observar o objeto nessas condições, uma possível imagem vista por essa pessoa é representada por:
+
+% Alternativas em figura (A a E)
+\begin{center}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=1.2cm]{figuras/Poliedro-02-2022-q171-alternativaA.png}} \hfill
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=1.5cm]{figuras/Poliedro-02-2022-q171-alternativaB.png}} \hfill
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=1.3cm]{figuras/Poliedro-02-2022-q171-alternativaC.png}} \hfill
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=1.2cm]{figuras/Poliedro-02-2022-q171-alternativaD.png}} \hfill
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=1.2cm]{figuras/Poliedro-02-2022-q171-alternativaE.png}}
+\end{center}
+\label{qe69}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 70 - [Poliedro/05/2022] - Questão 140 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q140/05/2022]}}\label{qs70}
+Na figura a seguir, os segmentos $\overline{AB}$, $\overline{BC}$, $\overline{CD}$ e $\overline{DE}$ ilustram, em perspectiva, uma estrutura composta de vigas de metal instalada em frente à fachada de um prédio comercial, em que a viga $\overline{AB}$ é perpendicular em relação ao solo plano e horizontal no ponto A. Além disso, as vigas $\overline{BC}$, $\overline{CD}$ e $\overline{DE}$ da estrutura metálica estão contidas em um mesmo plano paralelo ao solo, e os pontos B, C e D podem constituir, juntamente a um quarto ponto P (não indicado na figura), os vértices de um retângulo BCDP, em que o ponto E representa o ponto médio do segmento $\overline{BP}$.
+
+\begin{center}
+  \includegraphics[width=0.45\linewidth]{figuras/Poliedro-05-2022-q140-enunciado.png}
+\end{center}
+
+Suponha que a sombra dessa estrutura seja projetada sobre o chão no momento em que os raios solares incidem perpendicularmente em relação ao solo.
+
+Com base nessas informações, a figura que melhor representa a sombra projetada no chão é:
+
+\begin{center}
+\begin{tabular}{ccc}
+\textbf{A)} \includegraphics[height=2.6cm]{figuras/Poliedro-05-2022-q140-alternativaA.png} & \textbf{B)} \includegraphics[height=2.6cm]{figuras/Poliedro-05-2022-q140-alternativaB.png} & \textbf{C)} \includegraphics[height=2.6cm]{figuras/Poliedro-05-2022-q140-alternativaC.png} \\[1.2em]
+\textbf{D)} \includegraphics[height=2.6cm]{figuras/Poliedro-05-2022-q140-alternativaD.png} & \textbf{E)} \includegraphics[height=2.6cm]{figuras/Poliedro-05-2022-q140-alternativaE.png} & 
+\end{tabular}
+\end{center}
+\label{qe70}
+\end{blocoquestao}
+% ===== Questão 71 - [Poliedro/05/2022] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q155/05/2022]}}\label{qs71}
+Em 1966, o matemático estadunidense Norman Johnson publicou uma lista de 92 sólidos poliédricos formados apenas por faces regulares, como triângulos equiláteros e quadrados. Desde então, essas formas geométricas têm sido amplamente utilizadas em diversos campos da Engenharia, da Arquitetura e do \textit{Design}.
+
+A ilustração a seguir representa o sólido que Norman Johnson chamou de antiprisma quadrangular alongado; porém, uma observação atenta da figura revela que, apesar do nome que recebeu, a quantidade de faces triangulares nesse sólido (24) é muito maior do que a de faces quadradas (2).
+
+\begin{center}
+  \includegraphics[width=0.35\linewidth]{figuras/Poliedro-05-2022-q155-enunciado.png}
+\end{center}
+
+Considere que, como parte de uma instalação artística ao ar livre, um grande antiprisma quadrangular alongado seja construído com plástico reciclado de dois tipos: opaco nas faces triangulares e translúcido nas faces quadradas. Além disso, o sólido geométrico deve ficar suspenso sobre a área em que circulam os visitantes da instalação, de modo que os centros de suas faces quadradas fiquem alinhados por uma reta perpendicular às próprias faces quadrangulares e ao chão plano e horizontal. Destaca-se ainda, conforme a figura, que essas faces quadradas apresentam-se, uma em relação à outra, rotacionadas 45°. Assim, após ser devidamente posicionado, o antiprisma projetará sombras diferentes sobre o chão, de acordo com a hora do dia.
+
+Com base nessas informações, às 12h00 de um dia de sol a pino, a sombra projetada pelo sólido geométrico sobre o chão da instalação artística é mais bem representada pela figura:
+
+\begin{center}
+\textbf{A)} \includegraphics[height=2cm]{figuras/Poliedro-05-2022-q155-alternativaA.png} \hspace{0.3cm}
+\textbf{B)} \includegraphics[height=2cm]{figuras/Poliedro-05-2022-q155-alternativaB.png} \hspace{0.3cm}
+\textbf{C)} \includegraphics[height=2cm]{figuras/Poliedro-05-2022-q155-alternativaC.png} \hspace{0.3cm}
+\textbf{D)} \includegraphics[height=2cm]{figuras/Poliedro-05-2022-q155-alternativaD.png} \hspace{0.3cm}
+\textbf{E)} \includegraphics[height=2cm]{figuras/Poliedro-05-2022-q155-alternativaE.png}
+\end{center}
+\label{qe71}
+\end{blocoquestao}
+% ===== Questão 72 - [SAS/03/2022] - Questão 149 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q149/03/2022]}}\label{qs72}
+Para a confecção do desenho técnico da peça indicada na figura a seguir, um projetista precisa desenhar as vistas ortogonais dela, a fim de que seja possível produzi-la.
+
+\begin{center}
+  \includegraphics[width=4.8cm]{figuras/SAS-03-2022-q149-enunciado.png}
+\end{center}
+
+A vista superior que deve ser desenhada pelo projetista é
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-03-2022-q149-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-03-2022-q149-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-03-2022-q149-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-03-2022-q149-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-03-2022-q149-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe72}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 73 - [SAS/06/2022] - Questão 141 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q141/06/2022]}}\label{qs73}
+Para uma exposição de arte ao ar livre, um artista construiu uma escultura suspensa composta por três aros circulares entrelaçados, conforme mostrado na figura a seguir. Toda a estrutura é sustentada por cabos extrafinos que não interferem no formato da construção.
+
+\begin{center}
+  \includegraphics[width=4.5cm]{figuras/SAS-06-2022-q141-enunciado.png}
+\end{center}
+
+Ao meio-dia, com o Sol a pino, essa escultura projeta ortogonalmente uma sombra sobre o solo.
+
+A sombra projetada no solo é
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-06-2022-q141-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-06-2022-q141-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-06-2022-q141-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-06-2022-q141-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-06-2022-q141-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe73}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 74 - [Somos/01/2022] - Questão 171 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q171/01/2022]}}\label{qs74}
+\begin{center}
+  \includegraphics[width=10.5cm]{figuras/Somos-01-2022-q171-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: www.terra.com.br. Acesso em: 15 mar. 2021.\end{flushright}
+
+No futebol, um novo recurso que vem sendo testado em alguns jogos é o traçado virtual de uma linha para confirmar uma possível situação de impedimento de um jogador, que ocorre quando um futebolista está posicionado mais próximo do gol de seu adversário do que o penúltimo jogador do outro time.
+
+A imagem destaca esse traçado virtual e evidencia que uma parte do corpo do jogador de camisa com listas pretas está à frente do corpo do de camisa branca. Para isso, é utilizado um processo em que cada ponto do corpo dos jogadores é transportado para o gramado utilizando linhas imaginárias que formam um ângulo de 90º com o plano do campo.
+
+Esse processo também pode ser descrito pelo conceito geométrico de
+
+\begin{enumerate}[label=\Alph*)]
+  \item paralelismo.
+  \item circunferência.
+  \item triângulo retângulo.
+  \item perpendicularidade.
+  \item projeção ortogonal.
+\end{enumerate}
+\label{qe74}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 75 - [Somos/06/2022] - Questão 147 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q147/06/2022]}}\label{qs75}
+Uma formiga percorreu três potes cilíndricos em linha reta, de tamanhos diferentes, colocados lado a lado, que estão sobre um plano $\alpha$. Ela partiu do ponto A e foi até o ponto B, percorrendo o caminho destacado na figura a seguir.
+
+\begin{center}
+  \includegraphics[width=9.2cm]{figuras/Somos-06-2022-q147-enunciado.png}
+\end{center}
+
+Qual a vista superior, no plano $\alpha$, do caminho percorrido por essa formiga?
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-06-2022-q147-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-06-2022-q147-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-06-2022-q147-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-06-2022-q147-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-06-2022-q147-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe75}
+\end{blocoquestao}
+
+% ===== Questão 76 - [Bernoulli/07/2021] - Questão 140 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q140/07/2021]}}\label{qs76}
+Um recipiente é formado pela junção de um prisma hexagonal regular reto e uma pirâmide reta de base hexagonal, conforme a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=3.2cm]{figuras/Bernoulli-07-2021-q140-enunciado.png}
+\end{center}
+
+Uma formiga parte do vértice A e caminha pela aresta $\overline{AV}$ até o vértice V. Em seguida, segue em linha reta até o ponto M, ponto médio de $\overline{BC}$, onde para.
+
+Considerando que a sombra da formiga é projetada ortogonalmente no polígono EFGHIJ, a sombra de seu trajeto de A até M pode ser representada pela figura:
+
+\begin{center}
+\textbf{A)} \includegraphics[height=2.5cm]{figuras/Bernoulli-07-2021-q140-alternativaA.png} \hspace{0.3cm}
+\textbf{B)} \includegraphics[height=2.5cm]{figuras/Bernoulli-07-2021-q140-alternativaB.png} \hspace{0.3cm}
+\textbf{C)} \includegraphics[height=2.5cm]{figuras/Bernoulli-07-2021-q140-alternativaC.png} \hspace{0.3cm}
+\textbf{D)} \includegraphics[height=2.5cm]{figuras/Bernoulli-07-2021-q140-alternativaD.png} \hspace{0.3cm}
+\textbf{E)} \includegraphics[height=2.5cm]{figuras/Bernoulli-07-2021-q140-alternativaE.png}
+\end{center}
+\label{qe76}
+\end{blocoquestao}
+% ===== Questão 77 - [Poliedro/01/2021] - Questão 46 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q46/01/2021]}}\label{qs77}
+Um helicóptero sobrevoa uma ilha afetada por um terremoto, com a missão de entregar pacotes de suprimentos. A figura representa o momento em que a aeronave entregou um pacote com mantimentos em uma região de planície da ilha, o qual era suficientemente pesado para não ter sua trajetória durante a queda afetada pelo vento ou por massas de ar. No instante representado, a velocidade do helicóptero era nula, e o pacote foi abandonado no ar, em queda livre.
+
+\begin{center}
+  \includegraphics[width=7cm]{figuras/Poliedro-01-2021-q46-enunciado.png}
+\end{center}
+
+Qual figura melhor representa a projeção ortogonal da trajetória do pacote sobre o plano dessa região da ilha, do momento em que ele foi abandonado até atingir o chão?
+
+\begin{center}
+\textbf{A)} \includegraphics[height=1.6cm]{figuras/Poliedro-01-2021-q46-alternativaA.png} \hspace{0.3cm}
+\textbf{B)} \includegraphics[height=1.6cm]{figuras/Poliedro-01-2021-q46-alternativaB.png} \hspace{0.3cm}
+\textbf{C)} \includegraphics[height=1.6cm]{figuras/Poliedro-01-2021-q46-alternativaC.png} \hspace{0.3cm}
+\textbf{D)} \includegraphics[height=1.6cm]{figuras/Poliedro-01-2021-q46-alternativaD.png} \hspace{0.3cm}
+\textbf{E)} \includegraphics[height=1.6cm]{figuras/Poliedro-01-2021-q46-alternativaE.png}
+\end{center}
+\label{qe77}
+\end{blocoquestao}
+% ===== Questão 78 - [Poliedro/03/2021] - Questão 157 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q157/03/2021]}}\label{qs78}
+Na figura a seguir, o paralelepípedo ABCDEFGH representa um quarto com janela na parede externa da casa.
+
+\begin{center}
+  \includegraphics[width=4.5cm]{figuras/Poliedro-03-2021-q157-enunciado.png}
+\end{center}
+
+Um passarinho entra por essa janela, passando pelo ponto P, centro do retângulo CDHG, e vai até o ponto A. Em seguida, vai até o ponto E e, na sequência, até o ponto B. Por fim, a ave sai do quarto passando pelo mesmo ponto por onde entrou. Considere que todos os movimentos do passarinho no interior do quarto são retilíneos.
+
+Ao coincidir a face EFGH do paralelepípedo com o plano desta página, qual é a melhor representação para a projeção ortogonal do movimento do passarinho sobre o chão do quarto?
+
+\begin{center}
+\begin{tabular}{ccc}
+\textbf{A)} \includegraphics[height=2.2cm]{figuras/Poliedro-03-2021-q157-alternativaA.png} & \textbf{B)} \includegraphics[height=2.2cm]{figuras/Poliedro-03-2021-q157-alternativaB.png} & \textbf{C)} \includegraphics[height=2.2cm]{figuras/Poliedro-03-2021-q157-alternativaC.png} \\[1.2em]
+\textbf{D)} \includegraphics[height=2.2cm]{figuras/Poliedro-03-2021-q157-alternativaD.png} & \textbf{E)} \includegraphics[height=2.2cm]{figuras/Poliedro-03-2021-q157-alternativaE.png} & 
+\end{tabular}
+\end{center}
+\label{qe78}
+\end{blocoquestao}
+% ===== Questão 79 - [Poliedro/03/2021] - Questão 176 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q176/03/2021]}}\label{qs79}
+Durante uma partida de tênis, um saque foi realizado ao meio-dia, com o sol a pino. A figura ilustra a trajetória da bola observada por um espectador situado no nível da quadra, em uma posição alinhada com a rede.
+
+\begin{center}
+  \includegraphics[width=7cm]{figuras/Poliedro-03-2021-q176-enunciado.png}
+\end{center}
+
+Em 1, a bola encontra-se na mão do jogador que faz o saque. Em 2, a bola encontra-se na posição em que ocorre o contato com a raquete do sacador, após ter sido arremessada verticalmente para cima a partir da posição 1. Em 3, a bola faz contato com a quadra do jogador adversário. Por fim, em 4, a bola encontra-se na posição em que a raquete do jogador adversário rebate o saque. Considere que a bola de tênis apresenta pequenas dimensões. Considere ainda que esse saque tenha sido invalidado por ter sido desferido paralelamente às laterais da quadra, o que não é permitido pelas regras da modalidade.
+
+Qual é a melhor representação para a trajetória descrita pela sombra da bola sobre a quadra durante o movimento realizado pelo objeto entre as posições 1 e 4?
+
+\begin{enumerate}[label=\textbf{\Alph*)}]
+\item \raisebox{-0.5\height}{\includegraphics[width=4.5cm]{figuras/Poliedro-03-2021-q176-alternativaA.png}}
+\item \raisebox{-0.5\height}{\includegraphics[width=4.5cm]{figuras/Poliedro-03-2021-q176-alternativaB.png}}
+\item \raisebox{-0.5\height}{\includegraphics[width=4.5cm]{figuras/Poliedro-03-2021-q176-alternativaC.png}}
+\item \raisebox{-0.5\height}{\includegraphics[width=4.5cm]{figuras/Poliedro-03-2021-q176-alternativaD.png}}
+\item \raisebox{-0.5\height}{\includegraphics[width=4.5cm]{figuras/Poliedro-03-2021-q176-alternativaE.png}}
+\end{enumerate}
+\label{qe79}
+\end{blocoquestao}
+% ===== Questão 80 - [Somos/02/2021] - Questão 138 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q138/02/2021]}}\label{qs80}
+Um projetista desenha uma peça na forma de um prisma hexagonal regular com aresta da base medindo 2 cm e aresta lateral com 6 cm de comprimento em um \textit{software} para impressão 3D. No \textit{software}, devem-se inserir as coordenadas dos vértices em um sistema de coordenadas tridimensionais, baseadas no plano cartesiano (figura I) cuja unidade de graduação é 1 cm. Na construção do prisma, uma aresta da base está contida no eixo x e uma aresta lateral está contida no eixo z.
+
+\begin{center}
+  \includegraphics[width=4.5cm]{figuras/Somos-02-2021-q138-enunciado.png}
+\end{center}
+
+Considerando o plano cartesiano formado pelos eixos y e z, as coordenadas (y; z) da projeção do ponto P sobre este plano são
+
+\begin{enumerate}[label=\Alph*)]
+  \item $(\sqrt{3};\,6)$
+  \item $(\sqrt{3};\,3)$
+  \item $(3;\,6)$
+  \item $(2;\,6)$
+  \item $(3;\,2)$
+\end{enumerate}
+\label{qe80}
+\end{blocoquestao}
+% ===== Questão 81 - [SAS/03/2021] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q136/03/2021]}}\label{qs81}
+Uma grande árvore de Natal, com formato semelhante a um cone reto, será colocada na entrada de um \textit{shopping} com luzes pisca-piscas, interligadas por um mesmo fio, que contornará a superfície lateral dela, conforme ilustra a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=3.5cm]{figuras/SAS-03-2021-q136-enunciado.png}
+\end{center}
+
+Ao observar essa árvore exatamente de cima, uma pessoa verá as luzes dos pisca-piscas a partir de qual formato?
+
+\begin{center}
+\textbf{A)} \includegraphics[height=2.2cm]{figuras/SAS-03-2021-q136-alternativaA.png} \hspace{0.3cm}
+\textbf{B)} \includegraphics[height=2.2cm]{figuras/SAS-03-2021-q136-alternativaB.png} \hspace{0.3cm}
+\textbf{C)} \includegraphics[height=2.2cm]{figuras/SAS-03-2021-q136-alternativaC.png} \hspace{0.3cm}
+\textbf{D)} \includegraphics[height=2.2cm]{figuras/SAS-03-2021-q136-alternativaD.png} \hspace{0.3cm}
+\textbf{E)} \includegraphics[height=2.2cm]{figuras/SAS-03-2021-q136-alternativaE.png}
+\end{center}
+\label{qe81}
+\end{blocoquestao}
+% ===== Questão 82 - [SAS/05/2021] - Questão 138 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q138/05/2021]}}\label{qs82}
+Um garoto estava brincando com um jogo educativo composto por peças de madeira em formato de sólidos diversos. Por um descuido, ele derrubou duas peças em latas de tinta que sua mãe utilizava para pintar uma parede. Ao perceber o que ocorreu, a mãe do menino pegou as peças e as colocou para secar sobre uma folha de papel de cor clara, conforme mostrado a seguir.
+
+\begin{center}
+  \includegraphics[width=6.5cm]{figuras/SAS-05-2021-q138-enunciado.png}
+\end{center}
+
+Após as peças secarem por completo, a mãe do garoto as recolheu e observou as marcas de tinta deixadas por essas no papel.
+
+Qual figura melhor representa as marcas de tinta que a mãe do garoto viu no papel?
+
+\begin{center}
+\textbf{A)} \includegraphics[height=1.7cm]{figuras/SAS-05-2021-q138-alternativaA.png} \hspace{0.3cm}
+\textbf{B)} \includegraphics[height=1.7cm]{figuras/SAS-05-2021-q138-alternativaB.png} \hspace{0.3cm}
+\textbf{C)} \includegraphics[height=1.7cm]{figuras/SAS-05-2021-q138-alternativaC.png} \hspace{0.3cm}
+\textbf{D)} \includegraphics[height=1.7cm]{figuras/SAS-05-2021-q138-alternativaD.png} \hspace{0.3cm}
+\textbf{E)} \includegraphics[height=1.7cm]{figuras/SAS-05-2021-q138-alternativaE.png}
+\end{center}
+\label{qe82}
+\end{blocoquestao}
+% ===== Questão 83 - [SAS/06/2021] - Questão 139 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q139/06/2021]}}\label{qs83}
+Marcos e Rafael foram a uma festa infantil e receberam chapéus de aniversário em formato de cone reto, cheios de guloseimas. Após se deliciar com os doces recebidos, Rafael propôs um desafio a Marcos. O desafio proposto consistia em um deles ficar sentado com o chapéu de aniversário sobre a cabeça, enquanto o outro, em pé e atrás do primeiro, realiza um movimento com o seu dedo sobre a superfície do chapéu. O amigo que se encontra sentado deve desenhar em uma folha o movimento realizado pelo amigo que fica em pé e, caso acerte, ganha o desafio.
+
+Considere que Marcos ficou sentado, enquanto Rafael marcou um ponto sobre a superfície do chapéu e realizou uma volta completa ao redor deste, partindo e retornando ao ponto marcado e seguindo uma trajetória paralela à base do chapéu.
+
+Para que Marcos ganhe o desafio, o desenho realizado por ele deverá ser
+
+\begin{center}
+\textbf{A)} \includegraphics[height=2.2cm]{figuras/SAS-06-2021-q139-alternativaA.png} \hspace{0.3cm}
+\textbf{B)} \includegraphics[height=2.2cm]{figuras/SAS-06-2021-q139-alternativaB.png} \hspace{0.3cm}
+\textbf{C)} \includegraphics[height=2.2cm]{figuras/SAS-06-2021-q139-alternativaC.png} \hspace{0.3cm}
+\textbf{D)} \includegraphics[height=2.2cm]{figuras/SAS-06-2021-q139-alternativaD.png} \hspace{0.3cm}
+\textbf{E)} \includegraphics[height=2.2cm]{figuras/SAS-06-2021-q139-alternativaE.png}
+\end{center}
+\label{qe83}
+\end{blocoquestao}
+% ===== Questão 84 - [SAS/06/2021] - Questão 144 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q144/06/2021]}}\label{qs84}
+Toldo é um tipo de cobertura muito utilizado para abrigar portas e janelas do Sol ou da chuva. Um comerciante deseja instalar um toldo na fachada do seu estabelecimento. Para isso, pesquisou alguns modelos e optou por um que, após ser instalado, tem a forma de um semicilindro, como mostra a figura 1. As dimensões dessa estrutura estão indicadas na figura 2.
+
+\begin{center}
+  \includegraphics[width=4.5cm]{figuras/SAS-06-2021-q144-enunciado1.png}
+\end{center}
+\begin{center}{\small Figura 1}\end{center}
+\begin{center}
+  \includegraphics[width=4.5cm]{figuras/SAS-06-2021-q144-enunciado2.png}
+\end{center}
+\begin{center}{\small Figura 2}\end{center}
+
+Considere que, em certo período do ano, os raios solares incidem perpendicularmente sobre a região onde será instalado o toldo do estabelecimento.
+
+Nesse período do ano, a área da sombra projetada pelo toldo sobre a calçada do estabelecimento é, em m$^2$, de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}44.
+  \item 1{,}92.
+  \item 2{,}88.
+  \item 4{,}32.
+  \item 6{,}24.
+\end{enumerate}
+\label{qe84}
+\end{blocoquestao}
+% ===== Questão 85 - [Poliedro/Digital 05/2020] - Questão 160 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q160/Digital 05/2020]}}\label{qs85}
+\begin{center}\textbf{Rio inaugura maior roda-gigante da América Latina em dezembro}\end{center}
+
+A roda-gigante Rio Star será a maior da América Latina, com 90 metros de altura em relação ao chão, e a volta completa vai durar 15 minutos. O público se acomodará em 54 cabines com capacidade para até oito passageiros cada uma.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}http://agenciabrasil.ebc.com.br\textgreater{}. Acesso em: 4 nov. 2019.\end{flushright}
+
+A figura a seguir, fora de escala, apresenta um esquema da roda-gigante Rio Star, em que apenas a cabine situada mais à direita da estrutura aparece representada. Além disso, sabe-se que a menor distância entre a trajetória descrita pela cabine e o chão plano e horizontal vale 10 m.
+
+\begin{center}
+  \includegraphics[width=0.4\linewidth]{figuras/Poliedro-Digital-05-2020-q160-enunciado.png}
+\end{center}
+
+Considere que, a partir do instante representado na figura anterior, a cabine realiza um trajeto de meia-volta até parar por um determinado intervalo de tempo.
+
+Qual é, em metro, o comprimento da projeção ortogonal da cabine sobre o chão durante esse deslocamento?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 80
+  \item 90
+  \item 120
+  \item 135
+  \item 240
+\end{enumerate}
+\label{qe85}
+\end{blocoquestao}
+% ===== Questão 86 - [Poliedro/Digital 05/2020] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q168/Digital 05/2020]}}\label{qs86}
+Durante uma festa de aniversário, um chapéu de festa com formato de cone circular reto foi deixado sobre uma mesa plana. Entre as estampas presentes nesse chapéu, destaca-se uma faixa que percorre a superfície cônica do adereço desde a base até a ponta, ligando os pontos A, B, C e D, conforme a figura a seguir. Sabe-se que $\overline{AB}$ e $\overline{CD}$ são geratrizes do cone e que B e C pertencem a um plano paralelo à base do chapéu.
+
+\begin{center}
+  \includegraphics[width=0.38\linewidth]{figuras/Poliedro-Digital-05-2020-q168-enunciado.png}
+\end{center}
+
+A projeção ortogonal dessa faixa e da base do chapéu sobre o plano da mesa pode ser representada por:
+
+\begin{center}
+\textbf{A)} \includegraphics[height=2.2cm]{figuras/Poliedro-Digital-05-2020-q168-alternativaA.png} \hspace{0.3cm}
+\textbf{B)} \includegraphics[height=2.2cm]{figuras/Poliedro-Digital-05-2020-q168-alternativaB.png} \hspace{0.3cm}
+\textbf{C)} \includegraphics[height=2.2cm]{figuras/Poliedro-Digital-05-2020-q168-alternativaC.png} \hspace{0.3cm}
+\textbf{D)} \includegraphics[height=2.2cm]{figuras/Poliedro-Digital-05-2020-q168-alternativaD.png} \hspace{0.3cm}
+\textbf{E)} \includegraphics[height=2.2cm]{figuras/Poliedro-Digital-05-2020-q168-alternativaE.png}
+\end{center}
+\label{qe86}
+\end{blocoquestao}
+% ===== Questão 87 - [SAS/03/2020] - Questão 138 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q138/03/2020]}}\label{qs87}
+Uma escultura foi produzida a partir de um bloco retangular de madeira com dimensões 30 cm $\times$ 30 cm $\times$ 40 cm, adquirindo a forma apresentada na imagem a seguir.
+
+\begin{center}
+  \includegraphics[width=0.38\linewidth]{figuras/SAS-03-2020-q138-enunciado.png}
+\end{center}
+
+A peça recebeu uma pintura de modo a exibir algumas faces claras e outras escuras.
+
+A única figura que representa uma vista posterior possível dessa escultura é
+
+\begin{center}
+\textbf{A)} \includegraphics[height=2cm]{figuras/SAS-03-2020-q138-alternativaA.png} \hspace{0.3cm}
+\textbf{B)} \includegraphics[height=2cm]{figuras/SAS-03-2020-q138-alternativaB.png} \hspace{0.3cm}
+\textbf{C)} \includegraphics[height=2cm]{figuras/SAS-03-2020-q138-alternativaC.png} \hspace{0.3cm}
+\textbf{D)} \includegraphics[height=2cm]{figuras/SAS-03-2020-q138-alternativaD.png} \hspace{0.3cm}
+\textbf{E)} \includegraphics[height=2cm]{figuras/SAS-03-2020-q138-alternativaE.png}
+\end{center}
+\label{qe87}
+\end{blocoquestao}
+% ===== Questão 88 - [Poliedro/02/2019] - Questão 80 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q80/02/2019]}}\label{qs88}
+O Partenon é uma das construções mais famosas do mundo. Foi construído em Atenas, na Grécia, para substituir um antigo templo destruído pela invasão dos persas em 480 a.C. Sua vista frontal tem o formato de um pentágono e foi idealizada pelos arquitetos Calícrates e Ictinos.
+
+Em Nashville, nos Estados Unidos, há uma réplica em escala real do Partenon, mostrada na figura a seguir.
+
+\begin{center}
+  \includegraphics[width=0.6\linewidth]{figuras/Poliedro-02-2019-q80-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: \textless{}https://pt.wikipedia.org/wiki/Partenon\_(Nashville)\#/media/File:Parthenon,\_Nashville.JPG\textgreater{}. Acesso em: 6 fev. 2019.\end{flushright}
+
+A figura que melhor representa a vista frontal do Partenon construído em Nashville é:
+
+
+
+\begin{center}
+\begin{tabular}{ccc}
+\textbf{A)} \includegraphics[width=3.2cm]{figuras/Poliedro-02-2019-q80-alternativaA.png} & \textbf{B)} \includegraphics[width=3.2cm]{figuras/Poliedro-02-2019-q80-alternativaB.png} & \textbf{C)} \includegraphics[width=3.1cm]{figuras/Poliedro-02-2019-q80-alternativaC.png} \\[1.2em]
+\textbf{D)} \includegraphics[width=5.2cm]{figuras/Poliedro-02-2019-q80-alternativaD.png} & \textbf{E)} \includegraphics[width=5.3cm]{figuras/Poliedro-02-2019-q80-alternativaE.png} & \\
+\end{tabular}
+\end{center}
+\label{qe88}
+\end{blocoquestao}
+% ===== Questão 89 - [SAS/02/2019] - Questão 140 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q140/02/2019]}}\label{qs89}
+Um enfeite em espiral é colocado ao redor de um enfeite cilíndrico de vidro transparente, conforme a imagem:
+
+\begin{center}
+  \includegraphics[width=0.12\linewidth]{figuras/SAS-02-2019-q140-enunciado.png}
+\end{center}
+
+O novo enfeite é posicionado entre uma lanterna e a parede. A lanterna aponta diretamente para o cilindro de forma a projetar uma sombra ortogonal da decoração em espiral.
+
+Nessas condições, uma das possíveis sombras a serem formadas é
+
+\begin{center}
+\textbf{A)} \includegraphics[height=3cm]{figuras/SAS-02-2019-q140-alternativaA.png} \hspace{0.3cm}
+\textbf{B)} \includegraphics[height=3cm]{figuras/SAS-02-2019-q140-alternativaB.png} \hspace{0.3cm}
+\textbf{C)} \includegraphics[height=3cm]{figuras/SAS-02-2019-q140-alternativaC.png} \hspace{0.3cm}
+\textbf{D)} \includegraphics[height=3cm]{figuras/SAS-02-2019-q140-alternativaD.png} \hspace{0.3cm}
+\textbf{E)} \includegraphics[height=3cm]{figuras/SAS-02-2019-q140-alternativaE.png}
+\end{center}
+\label{qe89}
+\end{blocoquestao}
+% ===== Questão 90 - [Poliedro/01/2018] - Questão 89 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q89/01/2018]}}\label{qs90}
+No jogo de futebol, quando ocorre cobrança de pênalti, o jogador batedor tem a oportunidade de marcar um gol chutando a bola a partir da marca do pênalti, sem defensores posicionados à frente, com exceção do goleiro do time adversário. Há situações nas quais os narradores dizem que ``o batedor deslocou o goleiro'', o que significa que o goleiro pulou da posição inicial central para o lado oposto da direção em que o batedor chutou a bola. As imagens a seguir demonstram as vistas superior e frontal da região do campo utilizada para o pênalti.
+
+\begin{center}
+  \includegraphics[width=0.42\linewidth]{figuras/Poliedro-01-2018-q89-enunciado1.png}
+\end{center}
+\begin{center}
+  \includegraphics[width=0.4\linewidth]{figuras/Poliedro-01-2018-q89-enunciado2.png}
+\end{center}
+
+Durante certa cobrança de pênalti, a bola descreveu uma trajetória contida num plano ortogonal ao plano do gramado, entrando no gol junto ao travessão e a uma das traves. O narrador, ao observar o movimento, anunciou que o batedor deslocou o goleiro quando este pulou para o canto esquerdo na tentativa de realizar a defesa.
+
+Sendo assim, no plano do gramado, a projeção ortogonal da trajetória da bola está melhor representada em
+
+\begin{center}
+\textbf{A)} \includegraphics[height=2.6cm]{figuras/Poliedro-01-2018-q89-alternativaA.png} \hspace{0.3cm}
+\textbf{B)} \includegraphics[height=2.6cm]{figuras/Poliedro-01-2018-q89-alternativaB.png} \hspace{0.3cm}
+\textbf{C)} \includegraphics[height=2.6cm]{figuras/Poliedro-01-2018-q89-alternativaC.png} \hspace{0.3cm}
+\textbf{D)} \includegraphics[height=2.6cm]{figuras/Poliedro-01-2018-q89-alternativaD.png} \hspace{0.3cm}
+\textbf{E)} \includegraphics[height=2.6cm]{figuras/Poliedro-01-2018-q89-alternativaE.png}
+\end{center}
+\label{qe90}
+\end{blocoquestao}
+% ===== Questão 91 - [Poliedro/02/2018] - Questão 66 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q66/02/2018]}}\label{qs91}
+A épura é uma representação geométrica de objetos tridimensionais muito usada em Geometria Descritiva e em Desenho Técnico. Essa representação é obtida a partir de projeções ortogonais em planos $\alpha$ e $\beta$, como mostrado na figura a seguir.
+
+\begin{center}
+  \includegraphics[width=0.45\linewidth]{figuras/Poliedro-02-2018-q66-enunciado.png}
+\end{center}
+
+É possível representar, nesses planos, uma trajetória (um caminho percorrido entre alguns pontos). Assim, traçando os segmentos de reta AE, EH, HB e BG, serão formadas, segundo o observador mostrado, respectivamente, nos pontos $\alpha$ e $\beta$, as seguintes projeções:
+
+\begin{center}
+\begin{tabular}{ccc}
+\textbf{A)} \includegraphics[height=2.3cm]{figuras/Poliedro-02-2018-q66-alternativaA.png} & \textbf{B)} \includegraphics[height=2.3cm]{figuras/Poliedro-02-2018-q66-alternativaB.png} & \textbf{C)} \includegraphics[height=2.3cm]{figuras/Poliedro-02-2018-q66-alternativaC.png} \\[1.2em]
+\textbf{D)} \includegraphics[height=2.3cm]{figuras/Poliedro-02-2018-q66-alternativaD.png} & \textbf{E)} \includegraphics[height=2.3cm]{figuras/Poliedro-02-2018-q66-alternativaE.png} & 
+\end{tabular}
+\end{center}
+\label{qe91}
+\end{blocoquestao}
+% ===== Questão 92 - [SAS/02/2018] - Questão 149 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q149/02/2018]}}\label{qs92}
+Dois planos, $\alpha$ e $\beta$, perpendiculares entre si, estão posicionados de modo a formar um diedro. Um segmento de reta paralelo ao plano $\beta$ e perpendicular ao plano $\alpha$ foi projetado ortogonalmente em cada um desses planos.
+
+Qual das imagens melhor representa as projeções desse segmento?
+
+\begin{center}
+\textbf{A)} \includegraphics[height=2.2cm]{figuras/SAS-02-2018-q149-alternativaA.png} \hspace{0.3cm}
+\textbf{B)} \includegraphics[height=2.2cm]{figuras/SAS-02-2018-q149-alternativaB.png} \hspace{0.3cm}
+\textbf{C)} \includegraphics[height=2.2cm]{figuras/SAS-02-2018-q149-alternativaC.png} \hspace{0.3cm}
+\textbf{D)} \includegraphics[height=2.2cm]{figuras/SAS-02-2018-q149-alternativaD.png} \hspace{0.3cm}
+\textbf{E)} \includegraphics[height=2.2cm]{figuras/SAS-02-2018-q149-alternativaE.png}
+\end{center}
+\label{qe92}
+\end{blocoquestao}
+% ===== Questão 93 - [SAS/03/2018] - Questão 158 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q158/03/2018]}}\label{qs93}
+Um desenho técnico deve conter vistas que demonstrem todos os detalhes necessários à execução de um projeto. As vistas adotadas no Brasil são as mesmas utilizadas na Europa: vista frontal, superior, lateral esquerda e lateral direita.
+
+\begin{center}
+  \includegraphics[width=0.25\linewidth]{figuras/SAS-03-2018-q158-enunciado.png}
+\end{center}
+
+Que imagem melhor representa a vista indicada pela seta no desenho mostrado?
+
+\begin{center}
+\textbf{A)} \includegraphics[height=2cm]{figuras/SAS-03-2018-q158-alternativaA.png} \hspace{0.3cm}
+\textbf{B)} \includegraphics[height=2cm]{figuras/SAS-03-2018-q158-alternativaB.png} \hspace{0.3cm}
+\textbf{C)} \includegraphics[height=2cm]{figuras/SAS-03-2018-q158-alternativaC.png} \hspace{0.3cm}
+\textbf{D)} \includegraphics[height=2cm]{figuras/SAS-03-2018-q158-alternativaD.png} \hspace{0.3cm}
+\textbf{E)} \includegraphics[height=2cm]{figuras/SAS-03-2018-q158-alternativaE.png}
+\end{center}
+\label{qe93}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Projeção Ortogonal}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & E & 2 & A & 3 & D & 4 & E & 5 & B \\ \cline{1-10}
+6 & E & 7 & E & 8 & A & 9 & A & 10 & A \\ \cline{1-10}
+11 & B & 12 & A & 13 & B & 14 & A & 15 & B \\ \cline{1-10}
+16 & B & 17 & A & 18 & B & 19 & A & 20 & B \\ \cline{1-10}
+21 & D & 22 & B & 23 & A & 24 & A & 25 & D \\ \cline{1-10}
+26 & B & 27 & A & 28 & A & 29 & A & 30 & E \\ \cline{1-10}
+31 & A & 32 & E & 33 & B & 34 & A & 35 & C \\ \cline{1-10}
+36 & A & 37 & A & 38 & D & 39 & B & 40 & A \\ \cline{1-10}
+41 & A & 42 & B & 43 & C & 44 & E & 45 & D \\ \cline{1-10}
+46 & B & 47 & D & 48 & A & 49 & B & 50 & A \\ \cline{1-10}
+51 & A & 52 & E & 53 & E & 54 & D & 55 & E \\ \cline{1-10}
+56 & E & 57 & A & 58 & B & 59 & B & 60 & D \\ \cline{1-10}
+61 & D & 62 & C & 63 & E & 64 & B & 65 & C \\ \cline{1-10}
+66 & A & 67 & A & 68 & A & 69 & D & 70 & D \\ \cline{1-10}
+71 & B & 72 & B & 73 & E & 74 & E & 75 & B \\ \cline{1-10}
+76 & C & 77 & C & 78 & D & 79 & D & 80 & A \\ \cline{1-10}
+81 & C & 82 & E & 83 & A & 84 & C & 85 & A \\ \cline{1-10}
+86 & A & 87 & E & 88 & A & 89 & C & 90 & E \\ \cline{1-10}
+91 & E & 92 & A & 93 & E \\ \cline{1-6}
+\end{longtable}
+
+
+\end{document}

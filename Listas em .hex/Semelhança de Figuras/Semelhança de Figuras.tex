@@ -1,0 +1,502 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{noto}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Semelhança de Figuras - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Poliedro/04/2025] - Questão 144 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q144/04/2025]}}\label{qs1}
+Os bares molhados são estruturas erguidas dentro de piscinas com o objetivo de aumentar a comodidade dos banhistas, que assim podem consumir bebidas e aperitivos sem precisarem sair da água.
+
+Um hotel conta com cinco piscinas de diferentes formatos, todas com a mesma profundidade. O dono desse estabelecimento pretende construir um bar molhado em uma das piscinas, de modo que a área construída tenha formato semelhante ao da piscina escolhida e ocupe $\dfrac{1}{4}$ da área delimitada por suas bordas. Além disso, o bar molhado deverá ser totalmente cercado pela água da piscina. O quadro a seguir apresenta os formatos das piscinas do hotel e algumas de suas dimensões.
+
+\begin{center}
+  \includegraphics[width=9.4cm]{figuras/Poliedro-04-2025-q144-enunciado.png}
+\end{center}
+
+O hotel dispõe de material de alvenaria suficiente para construir até 14{,}5 m de muro com altura adequada à profundidade das piscinas, o qual, além de conferir formato ao bar, impedirá que o interior dele seja inundado e servirá como balcão para os banhistas. Ciente disso, o proprietário irá escolher a piscina que permite, de acordo com as condições impostas, a construção do bar molhado com balcão de maior perímetro possível, sem que haja a necessidade de compra de mais material de alvenaria. Utilize 3 como aproximação para $\pi$.
+
+Para que a construção do bar molhado atenda às determinações do dono do hotel, ele deve escolher a piscina
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [Somos/02/2024] - Questão 168 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q168/02/2024]}}\label{qs2}
+Um fabricante de calçados infantis comercializa seu produto em caixas no formato de paralelepípedo reto-retângulo. Em uma campanha promocional, serão inclusos brindes na caixa, e o projetista decidiu usar 800\% do material usado nas caixas convencionais para fazer a superfície da nova embalagem.
+
+Uma exigência do projetista é que as dimensões da caixa sejam multiplicadas por uma mesma constante.
+
+\begin{center}
+  \includegraphics[width=5.5cm]{figuras/Somos-02-2024-q168-enunciado1.png}
+\end{center}
+
+\begin{center}
+  \includegraphics[width=7.9cm]{figuras/Somos-02-2024-q168-enunciado2.png}
+\end{center}
+
+Imagens não necessariamente em escala.
+
+Para não haver perda de material, a constante que multiplica cada dimensão da caixa deve ser
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{2}{3}$
+  \item 2
+  \item 3
+  \item 8
+  \item $2\sqrt{2}$
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+
+% ===== Questão 3 - [SAS/03/2024] - Questão 178 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q178/03/2024]}}\label{qs3}
+A prefeitura de uma pequena cidade está projetando uma praça central que incluirá, além de espaços destinados a lazer, dois canteiros arborizados com formatos triangulares. Algumas das medidas previstas para essa construção estão indicadas na figura a seguir.
+
+\begin{center}
+  \includegraphics[width=10.5cm]{figuras/SAS-03-2024-q178-enunciado.png}
+\end{center}
+
+Após analisar o projeto, o comitê municipal deliberou que, considerando fins estéticos e logísticos, os canteiros deveriam ser construídos de modo a formarem triângulos semelhantes. Para atender à nova condição, o arquiteto responsável decidiu alterar a medida da frente do canteiro 1, a qual coincide com a avenida principal da região, de modo que a frente desse canteiro representa o lado homólogo ao que representa a frente do canteiro 2.
+
+A fim de as novas diretrizes serem cumpridas, a referida medida da frente do canteiro 1 deve ser
+
+\begin{enumerate}[label=\Alph*)]
+  \item aumentada em 5 m.
+  \item aumentada em 4 m.
+  \item diminuída em 4 m.
+  \item diminuída em 8 m.
+  \item aumentada em 8 m.
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+
+% ===== Questão 4 - [SAS/01/2021] - Questão 174 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q174/01/2021]}}\label{qs4}
+Uma reação química ocorre em virtude das colisões entre as partículas da superfície do material, assim, quanto maior for a superfície de contato dos reagentes envolvidos, maior será a taxa de desenvolvimento da reação e vice-versa.
+
+\begin{flushright}\footnotesize Disponível em: https://www.mundoeducacao.uol.com.br. Acesso em: 15 set. 2020.\end{flushright}
+
+O corpo técnico de uma indústria farmacêutica pretende ofertar uma versão em pó de um remédio que é fabricado, atualmente, em comprimidos efervescentes cúbicos e, para isso, utilizará um pulverizador capaz de transformar cada um desses comprimidos em mil grãos cúbicos idênticos entre si.
+
+Um engenheiro químico desse corpo técnico apresentará a ideia para o conselho da empresa a fim de exibir o aumento na velocidade de reação de decomposição da nova versão do medicamento em relação à anterior. Na realização desse cálculo, o engenheiro irá considerar que a velocidade da reação é diretamente proporcional à área da superfície de contato.
+
+Dessa forma, a velocidade de reação na nova versão do medicamento, encontrada pelo engenheiro, equivale a quantas vezes a velocidade na versão antiga?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10
+  \item 100
+  \item 600
+  \item 1,000
+  \item 6,000
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+% ===== Questão 5 - [Bernoulli/06/2020] - Questão 175 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q175/06/2020]}}\label{qs5}
+Um pai deseja construir duas pipas utilizando plástico e varetas de bambu, uma maior para si e a outra menor para o seu filho. Para facilitar, ele desenhou o contorno da pipa com a sustentação de bambu, além de detalhar algumas das medidas, conforme representado a seguir.
+
+\begin{center}
+  \includegraphics[width=0.6\linewidth]{figuras/Bernoulli-06-2020-q175-enunciado.png}
+\end{center}
+
+Sabe-se que essas pipas são simétricas em relação ao eixo vertical e possuem o mesmo formato. Além disso, os ângulos destacados na pipa menor são congruentes e as medidas da pipa menor são metade das medidas correspondentes da pipa maior.
+
+Dessa maneira, a soma dos perímetros das duas pipas, em centímetro, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 102.
+  \item 148.
+  \item 156.
+  \item 222.
+  \item 296.
+\end{enumerate}
+\label{qe5}
+\end{blocoquestao}
+% ===== Questão 6 - [Poliedro/Digital 01/2020] - Questão 39 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q39/Digital 01/2020]}}\label{qs6}
+Em suas aulas, uma professora utiliza materiais lúdicos para ajudar seus alunos a desenvolverem habilidades relacionadas ao uso de formas e de conceitos geométricos. Na primeira parte de uma dessas aulas, ela distribuiu 18 peças de madeira idênticas com formato de trapézio isósceles para um grupo de alunos e, em seguida, pediu a eles para montarem um hexágono regular utilizando todas as peças. A figura a seguir mostra duas maneiras diferentes de realizar essa tarefa.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/Poliedro-Digital-01-2020-q39-enunciado.png}
+\end{center}
+
+Na segunda parte da aula, a professora pediu para o grupo montar novamente um hexágono regular; porém, dessa vez, os alunos deveriam utilizar 162 peças de madeira iguais às peças utilizadas na atividade inicial.
+
+A razão entre os perímetros dos hexágonos formados na segunda e na primeira parte da aula, nessa ordem, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3{,}0.
+  \item 4{,}5.
+  \item 9{,}0.
+  \item 13{,}5.
+  \item 27{,}0.
+\end{enumerate}
+\label{qe6}
+\end{blocoquestao}
+% ===== Questão 7 - [Poliedro/Digital 03/2020] - Questão 70 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q70/Digital 03/2020]}}\label{qs7}
+Em uma das paredes de seu quarto, um rapaz fixou um pôster retangular cuja diagonal mede 60 centímetros. Após adquirir um segundo pôster, geometricamente semelhante ao primeiro, mas com diagonal de 96 centímetros, o rapaz o fixou na mesma parede do quarto.
+
+A área da parede ocupada pelo segundo pôster é maior do que a área ocupada pelo primeiro em
+
+\begin{enumerate}[label=\Alph*)]
+  \item 36\%.
+  \item 60\%.
+  \item 156\%.
+  \item 160\%.
+  \item 256\%.
+\end{enumerate}
+\label{qe7}
+\end{blocoquestao}
+% ===== Questão 8 - [SAS/01/2020] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q168/01/2020]}}\label{qs8}
+Uma pessoa deseja comprar uma televisão de LED para colocar na parede de sua sala de estar. Ela está em dúvida se comprará uma TV de 50 ou de 75 polegadas, pois precisa analisar o quanto da área da parede uma TV ocupará a mais que a outra.
+
+Sabe-se que as polegadas de uma televisão correspondem à medida da diagonal do aparelho. Considere que as duas televisões em questão possuem formato de retângulos semelhantes.
+
+Quanto da área da parede a TV de 75 polegadas ocupa a mais que a TV de 50?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 25\%
+  \item 50\%
+  \item 125\%
+  \item 150\%
+  \item 225\%
+\end{enumerate}
+\label{qe8}
+\end{blocoquestao}
+% ===== Questão 9 - [SAS/02/2020] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q180/02/2020]}}\label{qs9}
+Uma empresa especializada em projetores profissionais ilustra o manual de um de seus produtos com a imagem a seguir, em que se destacam duas possibilidades de projeção: a projeção com tamanho recomendado e a projeção com ampliação máxima.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/SAS-02-2020-q180-enunciado.png}
+\end{center}
+
+Considerando que a distância entre o centro de projeção e o ponto A é de 2 metros e que a distância entre os pontos A e B é de 13 metros, a razão entre as áreas de projeção da tela com ampliação máxima e a tela com tamanho recomendado é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 225 : 4.
+  \item 169 : 4.
+  \item 15 : 13.
+  \item 15 : 2.
+  \item 13 : 2.
+\end{enumerate}
+\label{qe9}
+\end{blocoquestao}
+% ===== Questão 10 - [SAS/03/2020] - Questão 178 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q178/03/2020]}}\label{qs10}
+Um projeto arquitetônico, com dimensões indicadas na figura a seguir, prevê a construção de um parque em uma determinada cidade. O parque terá formato retangular e será construído em um terreno da prefeitura da cidade.
+
+\begin{center}
+  \includegraphics[width=0.48\linewidth]{figuras/SAS-03-2020-q178-enunciado.png}
+\end{center}
+
+Sabendo que a figura do projeto e o terreno de construção do parque são figuras planas semelhantes e que a razão entre a área da figura apresentada e a área real do terreno é de $6{,}25\cdot 10^{-8}$, o perímetro real, em metro, desse terreno é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 24.
+  \item 32.
+  \item 480.
+  \item 640.
+  \item 960.
+\end{enumerate}
+\label{qe10}
+\end{blocoquestao}
+% ===== Questão 11 - [SAS/06/2020] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q150/06/2020]}}\label{qs11}
+Um robô aspirador de pó é capaz de limpar o piso, de forma automatizada, de uma residência. Esse leva 1 hora e 30 minutos para limpar certo cômodo da casa e executará um ciclo programado de limpeza que inclui esse cômodo e outro, que é geometricamente semelhante ao primeiro e tem o dobro do perímetro deste. Considere que o tempo que o robô leva para realizar a limpeza é proporcional à área do local a ser limpo.
+
+O tempo, em hora, que o robô levará para realizar o ciclo de limpeza programado é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3{,}0.
+  \item 4{,}5.
+  \item 6{,}0.
+  \item 6{,}5.
+  \item 7{,}5.
+\end{enumerate}
+\label{qe11}
+\end{blocoquestao}
+% ===== Questão 12 - [Poliedro/01/2019] - Questão 83 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q83/01/2019]}}\label{qs12}
+Inventado por Piet Hein e John Nash, o Polygon, ou Hex, é um jogo de tabuleiro que possui a forma de um losango composto de casas hexagonais regulares. Há muitas versões para o jogo, que diferem em relação ao número de casas do tabuleiro, iniciando pela $5 \times 5$. As versões mais populares são a $11 \times 11$, $13 \times 13$ e $19 \times 19$, embora o matemático norte-americano John Nash defendesse a versão $14 \times 14$ como sendo a ideal.
+
+A figura a seguir mostra um tabuleiro de Hex na versão $11 \times 11$.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/Poliedro-01-2019-q83-enunciado.png}
+\end{center}
+
+Um marceneiro possui um modelo desse tabuleiro $11 \times 11$ em que cada casa hexagonal tem 3 cm de lado e cada lado da moldura em forma de losango mede 60 cm. Ele deseja construir outro tabuleiro, semelhante ao primeiro, com casas hexagonais de apenas 2 cm de lado, mas na versão defendida pelo matemático norte-americano. Para isso, o marceneiro deve escolher, entre as opções a seguir, uma única ripa de madeira para confeccionar o losango que emoldura o tabuleiro.
+\begin{itemize}
+  \item Imbuia com 3{,}10 m.
+  \item Mogno com 2{,}80 m.
+  \item Carvalho com 2{,}20 m.
+  \item Cerejeira com 1{,}60 m.
+  \item Peroba com 0{,}60 m.
+\end{itemize}
+Se a ripa escolhida precisa ter o menor comprimento possível, ela deve ser de
+
+\begin{enumerate}[label=\Alph*)]
+  \item carvalho.
+  \item cerejeira.
+  \item imbuia.
+  \item mogno.
+  \item peroba.
+\end{enumerate}
+\label{qe12}
+\end{blocoquestao}
+% ===== Questão 13 - [SAS/02/2019] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q177/02/2019]}}\label{qs13}
+Um \textit{designer} analisou o projeto de redução da embalagem de um produto, de modo que este se encaixasse perfeitamente na sua embalagem, e concluiu que, para pôr o projeto em prática, deveria reduzir as medidas lineares da embalagem atual em 5\%.
+
+Considere V como o volume da embalagem atual e despreze a sua espessura.
+
+De acordo com as informações anteriores, o volume do produto representa, aproximadamente, que porcentagem de V?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 85{,}0\%
+  \item 85{,}7\%
+  \item 90{,}0\%
+  \item 95{,}2\%
+  \item 99{,}9\%
+\end{enumerate}
+\label{qe13}
+\end{blocoquestao}
+% ===== Questão 14 - [SAS/05/2019] - Questão 139 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q139/05/2019]}}\label{qs14}
+Uma pessoa irá transferir água de sua garrafa de 2 L para outra garrafa menor, semelhante à primeira, tal que todas as medidas lineares homólogas da segunda garrafa são metade das medidas da primeira.
+
+Ao preencher a garrafa menor, a quantidade de água, em mililitro, que continuará na garrafa grande é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 250.
+  \item 500.
+  \item 1,000.
+  \item 1,500.
+  \item 1,750.
+\end{enumerate}
+\label{qe14}
+\end{blocoquestao}
+% ===== Questão 15 - [SAS/06/2019] - Questão 160 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q160/06/2019]}}\label{qs15}
+Durante a produção de um livro ampliado para alunos com baixa visão, um pedagogo optou por dobrar as medidas lineares das imagens. A figura a seguir mostra o desenho de um barco ampliado que foi impresso em uma malha quadriculada cujos quadrados menores têm área de 1 cm$^2$ cada.
+
+\begin{center}
+  \includegraphics[width=0.42\linewidth]{figuras/SAS-06-2019-q160-enunciado.png}
+\end{center}
+
+A área, em centímetro quadrado, ocupada pelo desenho do barco antes de a ampliação ser aplicada era de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6{,}75.
+  \item 9{,}25.
+  \item 18{,}5.
+  \item 37{,}0.
+  \item 74{,}0.
+\end{enumerate}
+\label{qe15}
+\end{blocoquestao}
+% ===== Questão 16 - [SAS/02/2018] - Questão 162 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q162/02/2018]}}\label{qs16}
+Para diminuir o custo de produção de uma estatueta de mármore, uma empresa decidiu reduzir em 10\% as medidas de cada uma de suas dimensões. Visando compensar os compradores, a empresa concedeu 30\% de desconto no preço da peça.
+
+Um analista da empresa resolveu comparar o desconto concedido àquele que seria dado caso o preço da estatueta variasse proporcionalmente ao seu volume.
+
+O analista concluiu que, em relação ao desconto proporcional ao volume, o desconto que foi dado pela empresa é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2{,}9\% menor.
+  \item 0{,}1\% menor.
+  \item equivalente.
+  \item 0{,}1\% maior.
+  \item 2{,}9\% maior.
+\end{enumerate}
+\label{qe16}
+\end{blocoquestao}
+% ===== Questão 17 - [SAS/03/2018] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q142/03/2018]}}\label{qs17}
+Durante a apresentação do projeto de construção de um prédio, verificou-se que suas dimensões são maiores do que o terreno pode comportar, devendo ser feita uma redução de 6\% em todas as medidas do edifício.
+
+O volume final do prédio, em relação ao previamente planejado, é mais próximo de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 94\%.
+  \item 88\%.
+  \item 83\%.
+  \item 82\%.
+  \item 75\%.
+\end{enumerate}
+\label{qe17}
+\end{blocoquestao}
+% ===== Questão 18 - [SAS/01/2017] - Questão 165 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q165/01/2017]}}\label{qs18}
+Um agricultor possui um terreno de seis hectares e uma máquina capaz de semeá-lo em três dias. Naturalmente, o tempo gasto pela máquina para a semeadura é proporcional à área do terreno a ser semeado. Esse agricultor planeja comprar um terreno vizinho que é geometricamente semelhante ao seu, mas que possui o dobro do perímetro.
+
+Desse modo, após a aquisição do novo terreno, o tempo gasto pela máquina para a semeadura dos dois terrenos será igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6 dias.
+  \item 9 dias.
+  \item 12 dias.
+  \item 15 dias.
+  \item 18 dias.
+\end{enumerate}
+\label{qe18}
+\end{blocoquestao}
+% ===== Questão 19 - [SAS/02/2017] - Questão 122 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q122/02/2017]}}\label{qs19}
+Os \textit{smartphones} podem gerar fotos no modo retrato ou no modo paisagem, dependendo da posição do aparelho. Na imagem a seguir, estão representadas as fotos (destacadas em cinza) nos modos retrato e paisagem de certo modelo de \textit{smartphone}.
+
+\begin{center}
+  \includegraphics[width=0.42\linewidth]{figuras/SAS-02-2017-q122-enunciado.png}
+\end{center}
+
+Sabendo que a imagem fica com 5 cm de altura no modo retrato, a área da foto nesse modo representa
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{12}{5}$ da área no modo paisagem.
+  \item $\dfrac{5}{12}$ da área no modo paisagem.
+  \item $\dfrac{5}{6}$ da área no modo paisagem.
+  \item $\dfrac{72}{25}$ da área no modo paisagem.
+  \item $\dfrac{25}{72}$ da área no modo paisagem.
+\end{enumerate}
+\label{qe19}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Semelhança de Figuras}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & E & 2 & E & 3 & C & 4 & A & 5 & D \\ \cline{1-10}
+6 & A & 7 & C & 8 & C & 9 & A & 10 & E \\ \cline{1-10}
+11 & E & 12 & A & 13 & B & 14 & E & 15 & B \\ \cline{1-10}
+16 & E & 17 & C & 18 & D & 19 & B \\ \cline{1-8}
+\end{longtable}
+
+
+\end{document}

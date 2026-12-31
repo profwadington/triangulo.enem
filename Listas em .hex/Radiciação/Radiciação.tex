@@ -1,0 +1,508 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{noto}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Radiciação - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Evolucional/01/2025] - Questão 159 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q159/01/2025]}}\label{qs1}
+O padrão internacional ISO 216, da Organização Internacional de Normalização, define os tamanhos de papéis e a série A de tamanhos de papel e alguns dos princípios nos quais são baseados:
+
+\begin{itemize}
+  \item O formato A0 tem uma área de 1 metro quadrado, e possui largura de 841 mm e altura de 1 189 mm.
+  \item O formato A1 é o A0 cortado em dois pedaços iguais. Em outras palavras, a altura de um papel A1 é igual à largura de um A0, e a largura de um A1 é igual à metade da altura de um A0.
+\end{itemize}
+
+Esse processo está apresentado na imagem a seguir:
+
+\begin{center}
+  \includegraphics[width=10cm]{figuras/Evolucional-01-2025-q159-enunciado.png}
+\end{center}
+
+Logo, o papel A1 tem largura de 594 mm e altura de 841 mm.
+
+\begin{itemize}
+  \item Todos os formatos menores da série A são definidos do mesmo modo. A altura de um papel A2 é igual à largura de um A1, e a largura de um A2 é igual à metade da altura de um A1.
+  \item A largura $\times$ altura padronizada dos formatos de papel é igual a um número arredondado de milímetros.
+\end{itemize}
+
+\begin{flushright}\footnotesize WANDER, A. Padrões Internacionais de tamanhos de papéis. Disponível em: https://www.fauufpa.org. Acesso em: 30 mar. 2022 (adaptado).\end{flushright}
+
+A largura de um papel A3, em milímetro, de acordo com a ISO 216, é aproximadamente
+
+\begin{enumerate}[label=\Alph*)]
+  \item 148.
+  \item 210.
+  \item 297.
+  \item 420.
+  \item 594.
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+% ===== Questão 2 - [Bernoulli/03/2023] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q177/03/2023]}}\label{qs2}
+Na macroeconomia, o multiplicador de investimento é um conceito que mede a relação entre possíveis variações de investimento e seus efeitos sobre o Produto Interno Bruto (PIB). Esse multiplicador leva em conta a propensão marginal a consumir (PMC) de acordo com a seguinte expressão:
+
+$$\text{Multiplicador} = \dfrac{1}{1 - \text{PMC}}$$
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.seekpng.com\textgreater{}. Acesso em: 17 jan. 2023 (Adaptação).\end{flushright}
+
+Em um determinado estudo, constatou-se uma PMC de $\dfrac{\sqrt{3}}{3}$. No entanto, foi solicitado pela revisão do estudo que não houvesse raiz no denominador da expressão.
+
+Dessa maneira, a expressão obtida para o multiplicador, equivalente à primeira, passou a ser:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{1 + \sqrt{3}}{2}$
+  \item $\dfrac{3 + \sqrt{3}}{2}$
+  \item $\dfrac{3 + 3\sqrt{3}}{2}$
+  \item $\dfrac{1 + \sqrt{3}}{6}$
+  \item $\dfrac{3 + \sqrt{3}}{6}$
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 3 - [Bernoulli/05/2023] - Questão 138 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q138/05/2023]}}\label{qs3}
+\begin{center}\textbf{Como calcular o IAC}\end{center}
+
+Para desenvolver o índice de gordura corporal, Richard Bergman, da Universidade do Sul da Califórnia, em Los Angeles, e colegas analisaram informações de cerca de 1\,700 americanos de origem mexicana. Eles procuraram as características, tais como gênero, idade, altura, peso, circunferência do quadril ou alguma combinação desses traços que melhor se correlacionasse com a gordura corporal medida através do uso de uma técnica com raio-x.
+
+Os pesquisadores descobriram que a circunferência do quadril e a altura estavam fortemente ligadas à gordura corporal. A partir dessas características, os pesquisadores desenvolveram uma equação para o cálculo do índice de adiposidade corporal:
+
+$$IAC = \dfrac{C_{Quadril}}{(Altura)^{1,5}} - 18$$
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.calculoimc.com.br\textgreater{}. Acesso em: 28 abr. 2021 (Adaptação).\end{flushright}
+
+Um médico, de posse dessas informações, resolveu reescrever a equação para que pudesse calcular a altura de seus pacientes em função do IAC e da medida da circunferência de seus quadris.
+
+A equação obtida pelo médico é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $(Altura) = \sqrt[3]{\left(\dfrac{C_{Quadril}}{IAC + 18}\right)^{2}}$
+  \item $(Altura) = \sqrt{\left(\dfrac{C_{Quadril}}{IAC + 18}\right)^{2}}$
+  \item $(Altura) = \sqrt{\left(\dfrac{C_{Quadril}}{IAC}\right)^{2}}$
+  \item $(Altura) = \sqrt[3]{\left(\dfrac{C_{Quadril}}{IAC}\right)^{2}}$
+  \item $(Altura) = \sqrt[3]{\left(\dfrac{C_{Quadril}}{IAC + 18}\right)}$
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 4 - [Bernoulli/03/2022] - Questão 176 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q176/03/2022]}}\label{qs4}
+Dados para jogos de RPG costumam ser diferentes dos dados tradicionais de jogos de tabuleiro. Alguns deles, como o D20, dado de 20 faces, se tornaram símbolos do gênero entre jogadores e podem ser usados para diversas ações nas partidas. A imagem a seguir mostra, respectivamente, o D20, o D6, que é o dado comum, e o D12, que possui 12 faces.
+
+\begin{center}
+  \includegraphics[width=8.8cm]{figuras/Bernoulli-03-2022-q176-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.zoom.com.br\textgreater{}. Acesso em: 6 nov. 2021 (Adaptação).\end{flushright}
+
+Em certo jogo de RPG, o poder de ataque de um personagem, em determinada fase, é definido pela fórmula $\dfrac{20}{2\sqrt{x}\sqrt{y}} + \sqrt{z}$, em que x, y e z são os valores da face superior ao lançar um D20, um D6 e um D12, respectivamente. Um jogador participava desse jogo e, ao lançar os dados nessa fase, obteve, nas faces superiores dos dados, 8 no D20, 6 no D6 e 12 no D12.
+
+De acordo com a regra do jogo e os valores obtidos com o lançamento dos dados, considerando $\sqrt{12} \cong 3{,}5$, o poder de ataque do personagem desse jogador, na fase apresentada, é aproximadamente
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2.
+  \item 4.
+  \item 5.
+  \item 9.
+  \item 21.
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+
+% ===== Questão 5 - [Bernoulli/04/2022] - Questão 166 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q166/04/2022]}}\label{qs5}
+Em uma das técnicas de amostragem, para selecionar a quantidade de pessoas a serem entrevistadas, é levada em consideração a população total (n), sendo que, para definir a amostra, utiliza-se a seguinte fórmula: $\sqrt{n}$. Uma empresa resolveu utilizar a mesma técnica para selecionar a quantidade de entrevistadores a partir de um banco de 160 colaboradores. Sabe-se que os entrevistadores selecionados deverão visitar no total 300 famílias.
+
+Considerando uma divisão igualitária das famílias entre os entrevistadores, a expressão que melhor indica a quantidade aproximada de famílias que cada entrevistador vai visitar é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{15\sqrt{10}}{2}$
+  \item $\dfrac{\sqrt{30}}{4}$
+  \item $\dfrac{8\sqrt{3}}{5}$
+  \item $\dfrac{\sqrt{30}}{10}$
+  \item $\dfrac{2\sqrt{30}}{15}$
+\end{enumerate}
+\label{qe5}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 6 - [Bernoulli/06/2022] - Questão 146 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q146/06/2022]}}\label{qs6}
+O método babilônico de calcular raízes quadradas é um processo iterativo que fornece uma boa aproximação para o valor de $\sqrt{n}$. Esse método consiste nos seguintes passos:
+
+\begin{itemize}
+  \item inicie com um valor $r_{0}$ que seja próximo da raiz desejada;
+  \item calcule $r_{1} = \dfrac{r_{0} + \dfrac{n}{r_{0}}}{2}$;
+  \item repita o processo anterior sucessivamente usando a relação $r_{k} = \dfrac{r_{k-1} + \dfrac{n}{r_{k-1}}}{2}$.
+\end{itemize}
+
+Verifica-se que os valores de $r_{k}$ obtidos se aproximam da raiz desejada à medida que aumentamos o número de iterações realizadas.
+
+Utilizando o método babilônico para calcular $\sqrt{1764}$, considerando $r_{0}$ = 40, a aproximação $r_{1}$ é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item diferente da raiz quadrada exata de 1\,764 em mais que uma unidade.
+  \item diferente da raiz quadrada exata de 1\,764 em menos que um décimo.
+  \item menor que $r_{0}$.
+  \item menor que $r_{2}$.
+  \item um número irracional.
+\end{enumerate}
+\label{qe6}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 7 - [Bernoulli/07/2022] - Questão 149 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q149/07/2022]}}\label{qs7}
+\begin{center}\textbf{Coeficiente de arrasto – Características de arrasto}\end{center}
+
+As características de arrasto de um corpo são representadas pelo coeficiente de arrasto sem dimensão, $C_{D}$, definido como:
+
+$$C_{D} = \dfrac{F_{D}}{A \cdot \dfrac{\rho \cdot V^{2}}{2}}$$
+
+Nessa expressão, $F_{D}$ é a força de arrasto, A é a área de referência, $\rho$ é a densidade do fluido e V é a velocidade do fluxo em relação ao objeto.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://www.thermal-engineering.org\textgreater{}. Acesso em: 10 ago. 2022.\end{flushright}
+
+Para o cálculo da velocidade de fluxo em uma determinada situação, um técnico obteve os seguintes dados:
+
+\begin{center}
+$A = 18$\\
+$C_{D} = 0{,}49$\\
+$F_{D} = 980$\\
+$\rho = 243$
+\end{center}
+
+A expressão que fornece o valor de V encontrado pelo técnico é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{20\sqrt{15}}{81}$
+  \item $\dfrac{20\sqrt{15}}{27}$
+  \item $\dfrac{20\sqrt{10}}{81}$
+  \item $\dfrac{20\sqrt{10}}{27}$
+  \item $\dfrac{20\sqrt{6}}{81}$
+\end{enumerate}
+\label{qe7}
+\end{blocoquestao}
+
+% ===== Questão 8 - [SAS/02/2022] - Questão 154 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q154/02/2022]}}\label{qs8}
+No campo da medicina e da saúde, é necessário utilizar uma série de medidas sobre o corpo humano. Os dados obtidos são uma ferramenta importante para se estabelecer um diagnóstico e seguir certo tratamento. Um dos parâmetros mais utilizados é a superfície corporal (SC). Existem várias fórmulas para determiná-la, sendo uma delas a fórmula de Mosteller, que afirma que o quadrado da superfície corporal medida em m$^{2}$ é igual à razão entre o produto da massa medida em kg pela altura medida em cm e o valor de 3\,600.
+
+\begin{flushright}\footnotesize Disponível em: https://conceitos.com. Acesso em: 29 nov. 2021. (adaptado)\end{flushright}
+
+Considere uma paciente de 50 kg de massa e de 1{,}62 m de altura.
+
+Qual é a superfície corporal dessa paciente, em m$^{2}$, segundo a fórmula de Mosteller?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}125
+  \item 1{,}200
+  \item 1{,}500
+  \item 2{,}250
+  \item 4{,}500
+\end{enumerate}
+\label{qe8}
+\end{blocoquestao}
+
+% ===== Questão 9 - [Bernoulli/04/2021] - Questão 149 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q149/04/2021]}}\label{qs9}
+O IMC (Índice de Massa Corporal) é uma ferramenta usada para detectar casos de obesidade ou desnutrição, principalmente em estudos que envolvem grandes populações. O IMC é calculado pela fórmula:
+\[\text{IMC}=\frac{\text{massa (kg)}}{\left(\text{altura (m)}\right)^2}\]
+
+\begin{flushright}\footnotesize Disponível em: www.minhavida.com.br. Acesso em: 3 fev. 2021 (Adaptação).\end{flushright}
+
+Ao realizar uma consulta para calcular o IMC de uma pessoa, o médico não registrou a altura do paciente, porém, como já tinha em mãos o IMC dele, que é igual a 21, e sua massa de 70 kg, pôde obter a sua altura.
+
+A altura do paciente, em metro, é representada pela expressão:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{10}{3}$
+  \item $\dfrac{10}{\sqrt{3}}$
+  \item $\dfrac{\sqrt{10}}{3}$
+  \item $\dfrac{\sqrt{30}}{3}$
+  \item $\dfrac{10\sqrt{3}}{3}$
+\end{enumerate}
+\label{qe9}
+\end{blocoquestao}
+% ===== Questão 10 - [Bernoulli/05/2021] - Questão 158 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q158/05/2021]}}\label{qs10}
+Ao analisar um determinado indicador S de qualidade, um técnico em elétrica utiliza a seguinte expressão para os cálculos, em que $\mu$ e $\omega$ são constantes que dependem do material:
+\[S=\frac{\mu-3}{3+\sqrt{\omega}}\]
+
+Para determinado material que estava sendo analisado por esse técnico, os coeficientes $\mu$ e $\omega$ foram classificados, respectivamente, com os valores $\sqrt{2}$ e 2.
+
+O indicador S, na forma simplificada, encontrado pelo técnico durante a análise desse material é igual a:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $-1$
+  \item $\dfrac{6\sqrt{2}-5}{5}$
+  \item $\dfrac{6\sqrt{2}-11}{7}$
+  \item $\dfrac{-7}{11+6\sqrt{2}}$
+  \item $\dfrac{2-3\sqrt{2}}{3\sqrt{2}+2}$
+\end{enumerate}
+\label{qe10}
+\end{blocoquestao}
+% ===== Questão 11 - [Bernoulli/05/2021] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q177/05/2021]}}\label{qs11}
+Um instituto de pesquisas deseja conhecer a realidade dentro de condomínios e discutir possíveis soluções para problemas comuns nesse tipo de moradia. Como amostra, os entrevistados serão selecionados dentro de uma população de n pessoas por condomínio, em condomínios que tenham entre 800 e 1,000 moradores. O número de pessoas entrevistadas é dado pela raiz quadrada de n, sendo esta um número natural.
+
+Com base nessas informações, a maior quantidade de pessoas entrevistadas em um mesmo condomínio que atenda aos critérios exigidos será igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 28.
+  \item 29.
+  \item 30.
+  \item 31.
+  \item 32.
+\end{enumerate}
+\label{qe11}
+\end{blocoquestao}
+% ===== Questão 12 - [Bernoulli/05/2020] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q179/05/2020]}}\label{qs12}
+Uma academia fornece um serviço adicional aos seus clientes, indicando mensalmente um treino fixo, de acordo com os exames médicos apresentados por eles ao se matricularem e o tempo que frequentam a academia. A indicação de treino fornecida pela academia é composta pelas atividades de polichinelos, agachamentos, abdominais e flexões, respectivamente numeradas de 1 a 4. Ao chegar à academia, no início do mês, cinco alunas receberam as seguintes fichas para os seus treinos fixos:
+
+\begin{center}{\small
+\begin{tabular}{|c|c|}\hline \multicolumn{2}{|c|}{\textbf{Ana}}\\ \hline N° & Repetições\\ \hline 1 & 9 \\ \hline 2 & 7 \\ \hline 3 & 8 \\ \hline 4 & $25^{\frac{1}{2}}$ \\ \hline\end{tabular} \hspace{1mm}
+\begin{tabular}{|c|c|}\hline \multicolumn{2}{|c|}{\textbf{Bianca}}\\ \hline N° & Repetições\\ \hline 1 & 9 \\ \hline 2 & $16^{\frac{1}{4}}$ \\ \hline 3 & 8 \\ \hline 4 & 8 \\ \hline\end{tabular} \hspace{1mm}
+\begin{tabular}{|c|c|}\hline \multicolumn{2}{|c|}{\textbf{Cátia}}\\ \hline N° & Repetições\\ \hline 1 & $36^{\frac{1}{2}}$ \\ \hline 2 & 7 \\ \hline 3 & 5 \\ \hline 4 & 8 \\ \hline\end{tabular} \hspace{1mm}
+\begin{tabular}{|c|c|}\hline \multicolumn{2}{|c|}{\textbf{Daiane}}\\ \hline N° & Repetições\\ \hline 1 & 7 \\ \hline 2 & 7 \\ \hline 3 & $27^{\frac{1}{3}}$ \\ \hline 4 & 8 \\ \hline\end{tabular} \hspace{1mm}
+\begin{tabular}{|c|c|}\hline \multicolumn{2}{|c|}{\textbf{Elena}}\\ \hline N° & Repetições\\ \hline 1 & 8 \\ \hline 2 & $16^{\frac{1}{2}}$ \\ \hline 3 & 8 \\ \hline 4 & 8 \\ \hline\end{tabular}
+}\end{center}
+
+Sabe-se que, quanto maior o número total de repetições realizadas em um treino fixo, maior o nível de dificuldade. Dessa forma, a indicação de treino fixo mais fácil fornecida pela academia é a da aluna:
+
+\begin{enumerate}[label=\Alph*)]
+  \item Ana.
+  \item Bianca.
+  \item Cátia.
+  \item Daiane.
+  \item Elena.
+\end{enumerate}
+\label{qe12}
+\end{blocoquestao}
+% ===== Questão 13 - [Bernoulli/06/2020] - Questão 165 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q165/06/2020]}}\label{qs13}
+O dono de um restaurante de comida caseira tem como \textit{hobby} associar as principais promoções do estabelecimento a situações que envolvam operações aritméticas em geral. A promoção em vigor é o ``Desconto Raiz'', na qual é concedido um desconto, em porcentagem, para as pessoas que tenham a idade igual a um quadrado perfeito, cujo valor do desconto é a raiz da idade da pessoa. A seguir está a relação das idades de 20 clientes que foram a esse restaurante em uma determinada noite.
+\begin{center}
+\begin{tabular}{|*{10}{c|}}
+\hline
+25 & 14 & 38 & 76 & 43 & 64 & 80 & 18 & 25 & 40 \\ \hline
+12 & 85 & 51 & 64 & 27 & 49 & 49 & 35 & 70 & 36 \\ \hline
+\end{tabular}
+\end{center}
+
+Sabe-se que cada cliente pagou a sua própria comanda, não havendo descontos somados para casais, por exemplo.
+
+Dessa maneira, o maior desconto dado por esse restaurante na promoção ``Desconto Raiz'', naquela noite, em porcentagem, foi de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5.
+  \item 6.
+  \item 7.
+  \item 8.
+  \item 9.
+\end{enumerate}
+\label{qe13}
+\end{blocoquestao}
+% ===== Questão 14 - [Bernoulli/07/2020] - Questão 175 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q175/07/2020]}}\label{qs14}
+Um professor de Matemática resolveu realizar um sorteio diferente em uma das suas turmas. Para isso, pediu que os estudantes escolhessem uma em dez fichas numeradas de 1 a 10, uma para cada aluno. Os estudantes deveriam substituir o valor da ficha na seguinte expressão anotada no quadro: $\dfrac{1}{\sqrt{x} - 2}$
+
+Sabe-se que foram premiados os alunos que obtiveram um número inteiro como resultado da expressão.
+
+Dessa maneira, o número de estudantes que receberam o prêmio foi igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 2.
+  \item 3.
+  \item 8.
+  \item 9.
+\end{enumerate}
+\label{qe14}
+\end{blocoquestao}
+% ===== Questão 15 - [Bernoulli/09/2020] - Questão 162 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q162/09/2020]}}\label{qs15}
+Em uma atividade interdisciplinar envolvendo Matemática e Educação Física, a trave de futebol da quadra de uma escola foi dividida em seis regiões, indicadas pelos algarismos romanos I até VI, sendo que cada uma delas possui um valor representado por um número real diferente. O objetivo da atividade era que os alunos acertassem as regiões do gol e realizassem operações matemáticas com os valores obtidos. As operações eram definidas previamente pelo professor de Matemática. A figura a seguir ilustra as posições desses números definidas pelos professores responsáveis pela atividade.
+
+\begin{center}
+  \includegraphics[width=0.45\linewidth]{figuras/Bernoulli-09-2020-q162-enunciado.png}
+\end{center}
+
+Em determinado momento da atividade, os professores pediram que, em dois chutes, os alunos acertassem as regiões cuja soma dos números estivesse entre 6{,}5 e 9{,}5.
+
+Se um aluno acertou a região I no primeiro chute, em qual região ele deve acertar a bola no segundo chute para satisfazer o comando fornecido?
+
+\begin{enumerate}[label=\Alph*)]
+  \item II
+  \item III
+  \item IV
+  \item V
+  \item VI
+\end{enumerate}
+\label{qe15}
+\end{blocoquestao}
+% ===== Questão 16 - [Bernoulli/Extra I/2020] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q177/Extra I/2020]}}\label{qs16}
+Em uma sala de aula, um estudante disse ao seu colega que, quanto mais alto é o número, mais difícil é reconhecer as raízes exatas. Ao observar uma expressão que eles deveriam resolver, indicada a seguir, o colega respondeu que eles deveriam encontrar os menores valores distintos e inteiros para a e b, facilitando para encontrar o resultado da racionalização.
+\[\sqrt[3]{\sqrt{12{,}8\sqrt{a^2+b^2}}} =\]
+Após pensar um pouco, eles definiram que o valor de $a^2 + b^2$ é a raiz quadrada de 625.
+
+O menor valor inteiro encontrado por eles como resultado da racionalização é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2.
+  \item 5.
+  \item 8.
+  \item 25.
+  \item 64.
+\end{enumerate}
+\label{qe16}
+\end{blocoquestao}
+% ===== Questão 17 - [Bernoulli/05/2019] - Questão 178 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q178/05/2019]}}\label{qs17}
+Joana é botânica e trabalha em um instituto de pesquisa de vida vegetal. Seu mais recente projeto consiste em observar e modelar o crescimento de uma espécie vegetal em extinção em uma determinada área.
+
+Para modelar o crescimento dos vegetais, Joana anotou diariamente, durante 30 dias, o tamanho médio, em cm, que um conjunto de indivíduos da espécie vegetal ameaçada alcançava. Ela, então, decidiu utilizar esses dados para construir uma função de variável real com domínio nos naturais, cuja expressão é $f(x)=\sqrt{x+5}$, em que:
+\begin{itemize}
+  \item f(1) representa a altura das plantas ao final do primeiro dia;
+  \item f(2), ao final do segundo dia, e assim por diante.
+\end{itemize}
+De acordo com o texto, a variação do tamanho médio das plantas observada entre o 4º e 20º dia é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 2.
+  \item 9.
+  \item 16.
+  \item 25.
+\end{enumerate}
+\label{qe17}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Radiciação}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & C & 2 & B & 3 & A & 4 & C & 5 & A \\ \cline{1-10}
+6 & B & 7 & A & 8 & C & 9 & D & 10 & C \\ \cline{1-10}
+11 & D & 12 & D & 13 & D & 14 & B & 15 & E \\ \cline{1-10}
+16 & A & 17 & B \\ \cline{1-4}
+\end{longtable}
+
+
+\end{document}

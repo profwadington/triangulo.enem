@@ -1,0 +1,489 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{noto}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Sólidos de Revolução - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Poliedro/01/2026] - Questão 157 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q157/01/2026]}}\label{qs1}
+Um bloco de mármore foi lapidado em um torno até assumir a forma de um sólido de revolução. As figuras apresentam duas vistas do mármore lapidado. A Figura 1 representa a vista frontal na direção do eixo do torno. A Figura 2 representa a vista lateral com o eixo do torno em destaque.
+
+\begin{center}
+  \includegraphics[width=9.6cm]{figuras/Poliedro-01-2026-q157-enunciado.png}
+\end{center}
+
+A forma geométrica espacial que admite ambas as vistas apresentadas é o(a)
+
+\begin{enumerate}[label=\Alph*)]
+  \item cone.
+  \item cilindro.
+  \item semiesfera.
+  \item semicilindro.
+  \item tronco de cone.
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [Evolucional/01/2025] - Questão 153 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q153/01/2025]}}\label{qs2}
+A modelagem em argila, muito comum em processos de criação de vasos e outros objetos decorativos, vem se tornando uma prática cada vez mais conhecida. Na figura, um artista está modelando um vaso com formato de um sólido de revolução, ou seja, simétrico em relação a seu eixo vertical perpendicular à base.
+
+\begin{center}
+  \includegraphics[width=5cm]{figuras/Evolucional-01-2025-q153-enunciado.png}
+\end{center}
+
+A visão superior que o artista tem desse sólido pode ser representada por
+
+\begin{center}
+\textbf{A)} \includegraphics[height=2cm]{figuras/Evolucional-01-2025-q153-alternativaA.png} \hspace{0.3cm}
+\textbf{B)} \includegraphics[height=2cm]{figuras/Evolucional-01-2025-q153-alternativaB.png} \hspace{0.3cm}
+\textbf{C)} \includegraphics[height=2cm]{figuras/Evolucional-01-2025-q153-alternativaC.png} \hspace{0.3cm}
+\textbf{D)} \includegraphics[height=2cm]{figuras/Evolucional-01-2025-q153-alternativaD.png} \hspace{0.3cm}
+\textbf{E)} \includegraphics[height=2cm]{figuras/Evolucional-01-2025-q153-alternativaE.png}
+\end{center}
+\label{qe2}
+\end{blocoquestao}
+% ===== Questão 3 - [Evolucional/04/2025] - Questão 157 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q157/04/2025]}}\label{qs3}
+Uma loja de produtos descartáveis deseja produzir uma nova embalagem para um de seus principais produtos. A embalagem deverá ter o formato de um sólido geométrico com duas bases circulares paralelas entre si, mas com medidas de raios diferentes, conectadas por uma superfície lateral curva.
+
+Qual é o sólido geométrico que representa essa nova embalagem?
+
+\begin{enumerate}[label=\Alph*)]
+  \item Cone
+  \item Esfera
+  \item Cilindro
+  \item Tronco de cone
+  \item Tronco de pirâmide
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+% ===== Questão 4 - [Somos/02/2025] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q136/02/2025]}}\label{qs4}
+Em uma festa de formatura, Mariana virou o prato de sobremesa em cima de uma mesa, formando uma figura espacial, na qual a mesa é o plano da base. As figuras mostram a visão lateral e a visão isométrica do prato.
+
+\begin{center}
+  \includegraphics[width=6.6cm]{figuras/Somos-02-2025-q136-enunciado1.png}\hspace{5mm}\includegraphics[width=6.9cm]{figuras/Somos-02-2025-q136-enunciado2.png}
+\end{center}
+
+Ao apoiar o prato na mesa e “esconder” a sua parte oca, Mariana criou um sólido geométrico cujo formato é um(a)
+
+\begin{enumerate}[label=\Alph*)]
+  \item cone.
+  \item cilindro.
+  \item pirâmide.
+  \item tronco de cone.
+  \item tronco de pirâmide.
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+
+% ===== Questão 5 - [Somos/06/2025] - Questão 170 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q170/06/2025]}}\label{qs5}
+O trabalho de conclusão de curso de uma turma de graduação em Matemática consistiu em criar um programa em que se é possível trabalhar com sólidos de revolução. O aplicativo foi programado para que a pessoa possa criar um polígono; em seguida, traçar seu eixo de rotação; e, depois, analisar o efeito dessa rotação, que, no caso, é a formação de um sólido de revolução. A seguir é possível verificar a imagem que essa turma colocou na capa de seu trabalho.
+
+\begin{center}
+  \includegraphics[width=5.1cm]{figuras/Somos-06-2025-q170-enunciado.png}
+\end{center}
+
+Ao ser rotacionado sobre o seu eixo, o polígono dessa imagem formará que sólido?
+
+\begin{enumerate}[label=\Alph*)]
+  \item Um cone com base de 36 cm de diâmetro.
+  \item Um cilindro com base de 18 cm de diâmetro.
+  \item Um tronco de cone com uma das bases de 18 cm de diâmetro.
+  \item Um tronco de cone com uma das bases de 36 cm de diâmetro.
+  \item Um tronco de pirâmide com uma das bases de 18 cm de apótema da base.
+\end{enumerate}
+\label{qe5}
+\end{blocoquestao}
+
+% ===== Questão 6 - [Somos/06/2025] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q179/06/2025]}}\label{qs6}
+Sólidos de revolução são formas tridimensionais geradas pela rotação de uma figura bidimensional em torno de um eixo. Por exemplo, ao girar um círculo em torno de seu diâmetro, forma-se uma esfera. Já ao rotacionar um retângulo ao redor de um de seus lados, obtém-se um cilindro.
+
+Considere o sólido espacial formado pela rotação de um cubo em torno de uma das suas diagonais. Qual figura a seguir, ao ser rotacionada em torno do eixo y, gera o mesmo tipo de sólido de revolução?
+
+% Alternativas em figura (A a E)
+\begin{center}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=2.2cm]{figuras/Somos-06-2025-q179-alternativaA.png}} \hfill
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=1.8cm]{figuras/Somos-06-2025-q179-alternativaB.png}} \hfill
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=1.8cm]{figuras/Somos-06-2025-q179-alternativaC.png}} \hfill
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=1.7cm]{figuras/Somos-06-2025-q179-alternativaD.png}} \hfill
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=1.7cm]{figuras/Somos-06-2025-q179-alternativaE.png}}
+\end{center}
+\label{qe6}
+\end{blocoquestao}
+
+% ===== Questão 7 - [Somos/03/2025] - Questão 166 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q166/03/2025]}}\label{qs7}
+Os silos são uma benfeitoria agrícola destinada ao armazenamento de produtos agrícolas. Muitos produtores rurais armazenam os grãos ensacados em silos, aguardando o melhor momento para vendê-los. Existem diferentes tipos de silos: o armazenador, o secador, o de espera, entre outros. Eles têm tamanhos diferentes, mas os formatos são bem parecidos.
+
+\begin{center}
+  \includegraphics[width=8.0cm]{figuras/Somos-03-2025-q166-enunciado.png}
+\end{center}
+
+No desenho, podemos identificar algumas figuras espaciais, como
+
+\begin{enumerate}[label=\Alph*)]
+  \item cone e pirâmide.
+  \item cilindro e tronco de cone.
+  \item cilindro e tronco de pirâmide.
+  \item pirâmide e tronco de cone.
+  \item cilindro e prisma triangular.
+\end{enumerate}
+\label{qe7}
+\end{blocoquestao}
+
+% ===== Questão 8 - [Somos/04/2025] - Questão 165 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q165/04/2025]}}\label{qs8}
+Uma empresa de produção de cosméticos encomendou para um designer uma logomarca e um recipiente de vidro que tenha a forma da logomarca, no qual um perfume será comercializado.
+
+Para a criação da logomarca, o designer construiu um quadrado e, tomando o ponto médio de um dos lados e os vértices do seu lado oposto, construiu um triângulo, retirando esse triângulo do quadrado.
+
+\begin{center}
+  \includegraphics[width=12.6cm]{figuras/Somos-04-2025-q165-enunciado1.png}
+\end{center}
+
+Para a criação do recipiente, o designer projetou, a partir do ponto M, uma semirreta perpendicular e a utilizou como eixo de rotação em que o frasco solicitado deveria ser o sólido de rotação encontrado após a rotação da logomarca em torno desse eixo.
+
+\begin{center}
+  \includegraphics[width=4.0cm]{figuras/Somos-04-2025-q165-enunciado2.png}
+\end{center}
+
+O projetista construiu alguns frascos. Qual é o recipiente que melhor representa o solicitado pelo designer?
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-04-2025-q165-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-04-2025-q165-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-04-2025-q165-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-04-2025-q165-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-04-2025-q165-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe8}
+\end{blocoquestao}
+
+% ===== Questão 9 - [Poliedro/01/2024] - Questão 151 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q151/01/2024]}}\label{qs9}
+Um grupo de alunos do Ensino Médio está desenvolvendo um projeto de um foguete feito com garrafas PET. A figura a seguir mostra o esboço inicial do foguete, em que se definiram a forma das partes que, em conjunto, vão constituir a sua estrutura principal.
+
+\begin{center}
+  \includegraphics[width=4.0cm]{figuras/Poliedro-01-2024-q151-enunciado.png}
+\end{center}
+
+De acordo com o desenho elaborado pelo grupo, os sólidos geométricos que formam a estrutura principal do foguete são
+
+\begin{enumerate}[label=\Alph*)]
+  \item semiesfera, cilindro e cone.
+  \item semicírculo, cilindro e cone.
+  \item semiesfera, retângulo e cone.
+  \item semiesfera, cilindro e pirâmide.
+  \item semicírculo, retângulo e pirâmide.
+\end{enumerate}
+\label{qe9}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 10 - [Somos/01/2023] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q137/01/2023]}}\label{qs10}
+Cada vez mais comuns nas paisagens rurais do país, silos são grandes estruturas metálicas usadas para armazenar grãos, evitando que estraguem e permitindo que vendedores ganhem tempo para negociá-los.
+
+A figura apresenta um dos diversos tipos de silo que podem ser utilizados em fazendas.
+
+\begin{center}
+  \includegraphics[width=10.5cm]{figuras/Somos-01-2023-q137-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: www.bbc.com. Acesso em: 22 set. 2019. Os sólidos geométricos aos quais o topo e o tronco dos silos na figura se assemelham são, respectivamente,\end{flushright}
+
+\begin{enumerate}[label=\Alph*)]
+  \item cone e cilindro.
+  \item esfera e prisma.
+  \item semiesfera e prisma.
+  \item semiesfera e cilindro.
+  \item cone e tronco de cone.
+\end{enumerate}
+\label{qe10}
+\end{blocoquestao}
+
+% ===== Questão 11 - [Poliedro/01/2022] - Questão 169 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q169/01/2022]}}\label{qs11}
+O Monumento a Washington será reformado e permanecerá fechado ao público durante mais de dois anos, anunciou nesta sexta-feira a entidade que administra o emblemático obelisco da capital americana. As reformas incluem “modernizar o elevador” que permite chegar à plataforma de observação no topo do monumento, a 169 metros de altura, explicou o National Park Service em um comunicado.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://istoe.com.br\textgreater{}. Acesso em: 25 ago. 2021. (Adaptado)\end{flushright}
+
+\begin{center}
+  \includegraphics[width=4.7cm]{figuras/Poliedro-01-2022-q169-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://pt.wikiarquitectura.com\textgreater{}. Acesso em: 25 ago. 2021.\end{flushright}
+
+A imagem do Monumento a Washington revela que sua forma pode ser obtida pela sobreposição dos seguintes sólidos geométricos:
+
+\begin{enumerate}[label=\Alph*)]
+  \item um tronco de pirâmide e uma pirâmide.
+  \item um tronco de cone e um cone.
+  \item um prisma e uma pirâmide.
+  \item dois troncos de pirâmide.
+  \item dois prismas.
+\end{enumerate}
+\label{qe11}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 12 - [SAS/02/2022] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q136/02/2022]}}\label{qs12}
+A figura a seguir mostra os três tipos de copos utilizados por um restaurante para servir seus clientes.
+
+\begin{center}
+  \includegraphics[width=9.6cm]{figuras/SAS-02-2022-q136-enunciado.png}
+\end{center}
+
+Considerando o formato dos recipientes em que a bebida é colocada, identifica-se a representação de três figuras geométricas tridimensionais.
+
+Da esquerda para a direita, essas figuras são
+
+\begin{enumerate}[label=\Alph*)]
+  \item cilindro, tronco de cone e calota esférica.
+  \item cilindro, segmento esférico e cone.
+  \item cilindro, tronco de cone e cone.
+  \item tronco de cone, cilindro e cone.
+  \item tronco de cone, cilindro e hemisfério esférico.
+\end{enumerate}
+\label{qe12}
+\end{blocoquestao}
+
+% ===== Questão 13 - [Somos/01/2022] - Questão 149 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q149/01/2022]}}\label{qs13}
+Para o lançamento de uma nova fragrância, uma empresa de cosméticos produziu 3\,348 litros de um novo perfume. E para a sua comercialização, a empresa desenvolveu como frasco da fragrância um sólido de revolução, baseado na logomarca do produto.
+
+A construção do frasco foi feita da seguinte forma: em um quadrado de lado medindo 6 cm foi montado um triângulo isósceles cuja base coincide com um dos lados do quadrado e um dos vértices é o ponto médio do lado oposto do mesmo quadrado. E depois de traçado, esse triângulo foi removido.
+
+E então o sólido do frasco foi gerado a partir da rotação feita em torno do eixo que contém a altura deste triângulo, como mostra a sequência.
+
+\begin{center}
+  \includegraphics[width=17.0cm]{figuras/Somos-01-2022-q149-enunciado.png}
+\end{center}
+
+Adotando $\pi$ = 3{,}1, o número de frascos a serem produzidos para o volume de perfumes fabricado, de modo que não haja perda, será de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 20.
+  \item 30.
+  \item 3\,000.
+  \item 20\,000.
+  \item 30\,000.
+\end{enumerate}
+\label{qe13}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 14 - [Somos/04/2021] - Questão 139 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q139/04/2021]}}\label{qs14}
+Cada vez mais comuns nas paisagens rurais do país, silos são grandes estruturas metálicas usadas para armazenar grãos, evitando que estraguem e permitindo que vendedores ganhem tempo para negociá-los.
+
+A figura apresenta um dos diversos tipos de silos que podem ser utilizados em fazendas.
+
+\begin{center}
+  \includegraphics[width=7.5cm]{figuras/Somos-04-2021-q139-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: www.bbc.com. Acesso em: 22 set. 2019.\end{flushright}
+
+Os sólidos geométricos aos quais o topo e o tronco dos silos na figura se assemelham são, respectivamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item cone e cilindro.
+  \item esfera e prisma.
+  \item semiesfera e prisma.
+  \item semiesfera e cilindro.
+  \item cone e tronco de cone.
+\end{enumerate}
+\label{qe14}
+\end{blocoquestao}
+% ===== Questão 15 - [SAS/03/2021] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q155/03/2021]}}\label{qs15}
+Em uma das etapas de um processo industrial, uma massa de ar é movimentada pela rotação de uma pá em formato retangular, com um de seus lados fixado a um eixo de rotação. Para garantir que toda a massa de ar seja movimentada, o recipiente em que ela é enclausurada tem o formato muito próximo à região no espaço delimitada pelo movimento da pá.
+
+Dessa forma, o recipiente destinado a esse processo industrial tem formato aproximado a um(a)
+
+\begin{enumerate}[label=\Alph*)]
+  \item cone.
+  \item cilindro.
+  \item esfera.
+  \item paralelepípedo.
+  \item pirâmide retangular.
+\end{enumerate}
+\label{qe15}
+\end{blocoquestao}
+% ===== Questão 16 - [SAS/06/2020] - Questão 139 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q139/06/2020]}}\label{qs16}
+Silos metálicos, como os da imagem a seguir, apresentam maior tendência à compactação e oferecem maior resistência à passagem do ar durante a aeração.
+
+\begin{center}
+  \includegraphics[width=0.45\linewidth]{figuras/SAS-06-2020-q139-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: http://www.agencia.cnptia.embrapa.br. Acesso em: 21 abr. 2020. (adaptado)\end{flushright}
+
+Cada silo metálico na imagem apresentada pode ser obtido pela justaposição entre um
+
+\begin{enumerate}[label=\Alph*)]
+  \item cilindro e um cone.
+  \item cilindro e uma semiesfera.
+  \item tronco de cone e um cone.
+  \item cilindro e um tronco de cone.
+  \item tronco de cilindro e um tronco de cone.
+\end{enumerate}
+\label{qe16}
+\end{blocoquestao}
+% ===== Questão 17 - [SAS/05/2018] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q137/05/2018]}}\label{qs17}
+Durante uma aula, a professora de Arte solicitou que os alunos recortassem um triângulo isósceles em uma folha de papelão e fixassem, em um dos vértices, uma haste de plástico, de modo que ela ficasse paralela ao lado do triângulo oposto a esse vértice, conforme figura a seguir.
+
+\begin{center}
+  \includegraphics[width=0.22\linewidth]{figuras/SAS-05-2018-q137-enunciado.png}
+\end{center}
+
+Concluída a fabricação dos objetos, a professora apagou as luzes e posicionou uma lanterna apontada para a parede. Os alunos, um de cada vez, deveriam segurar verticalmente as hastes do objeto produzido, alocando-o entre a lanterna e a parede. Após isso, cada aluno deveria girar a haste, o mais rápido possível, em torno do próprio eixo, sem deslocá-la, para analisar a sombra projetada na parede pelo objeto produzido.
+
+Das imagens a seguir, a única que representa a projeção vista pelos alunos, conforme as condições apresentadas no texto, é:
+
+\begin{center}
+\textbf{A)} \includegraphics[height=2cm]{figuras/SAS-05-2018-q137-alternativaA.png} \hspace{0.3cm}
+\textbf{B)} \includegraphics[height=2cm]{figuras/SAS-05-2018-q137-alternativaB.png} \hspace{0.3cm}
+\textbf{C)} \includegraphics[height=2cm]{figuras/SAS-05-2018-q137-alternativaC.png} \hspace{0.3cm}
+\textbf{D)} \includegraphics[height=2cm]{figuras/SAS-05-2018-q137-alternativaD.png} \hspace{0.3cm}
+\textbf{E)} \includegraphics[height=2cm]{figuras/SAS-05-2018-q137-alternativaE.png}
+\end{center}
+\label{qe17}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Sólidos de Revolução}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & C & 2 & C & 3 & D & 4 & D & 5 & D \\ \cline{1-10}
+6 & D & 7 & E & 8 & C & 9 & A & 10 & D \\ \cline{1-10}
+11 & A & 12 & C & 13 & E & 14 & D & 15 & B \\ \cline{1-10}
+16 & A & 17 & A \\ \cline{1-4}
+\end{longtable}
+
+
+\end{document}

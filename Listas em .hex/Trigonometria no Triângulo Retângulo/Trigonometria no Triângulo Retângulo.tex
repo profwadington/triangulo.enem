@@ -1,0 +1,2954 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{noto}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Trigonometria no Triângulo Retângulo - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Bernoulli/07/2026] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q168/07/2026]}}\label{qs1}
+Durante a instalação de um sistema de iluminação cênica em um galpão industrial, um técnico precisa fixar um projetor no alto de uma estrutura metálica. Para isso, será usado um suporte reto inclinado que, em conjunto com o piso horizontal e a vertical que passa pelo projetor, formará um triângulo retângulo. De acordo com o projeto, a base do suporte deve ser fixada a 4{,}0 m, na horizontal, do ponto do piso localizado diretamente abaixo do projetor, e o suporte deve formar um ângulo de 30° com o chão.
+
+No almoxarifado, há cinco suportes disponíveis, com os seguintes comprimentos em metro:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Suporte I} & \textbf{Suporte II} & \textbf{Suporte III} & \textbf{Suporte IV} & \textbf{Suporte V} \\ \hline
+4{,}00 & 4{,}50 & 4{,}80 & 5{,}00 & 5{,}60 \\ \hline
+\end{tabular}
+\end{center}
+
+Sabe-se que, para facilitar o encaixe do projetor na estrutura, o suporte escolhido será o que excede a medida necessária pelo menor valor possível.
+
+Considere 1{,}4 e 1{,}7 como valores aproximados para $\sqrt{2}$ e $\sqrt{3}$, respectivamente.
+
+Para que a instalação atenda integralmente às condições do projeto, o técnico deverá selecionar o suporte
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [Poliedro/01/2026] - Questão 166 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q166/01/2026]}}\label{qs2}
+Em um jogo de computador que simula provas de motociclismo, o raio mínimo $r$, em metro, da curva que o piloto pode fazer (sem derrapar) em uma pista seca e plana depende da velocidade $v$, em metro por segundo, com que ele faz a curva e da medida $x$ do ângulo agudo da inclinação da motocicleta em relação ao solo. A relação entre essas grandezas é expressa pela seguinte equação:
+$$10 \cdot r = v^2 \cdot \operatorname{tg}(x)$$
+
+Considere a disputa de uma prova em que o piloto controlado pelo jogador inicia uma curva a uma velocidade de 108 km/h e com uma inclinação de 30° de sua motocicleta em relação à pista plana. Considere ainda a aproximação $\sqrt{3} \cong 1{,}7$.
+
+O raio mínimo, em metro, da curva que esse jogador pode imprimir ao seu piloto, sem que ele derrape na pista, vale, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 172.
+  \item 153.
+  \item 90.
+  \item 63.
+  \item 51.
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+
+% ===== Questão 3 - [Poliedro/02/2026] - Questão 151 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q151/02/2026]}}\label{qs3}
+Os taludes são superfícies inclinadas nas laterais de um terreno, cuja principal função é conferir estabilidade ao solo e, assim, proteger as construções próximas. Sua origem pode ser tanto natural, fruto de intemperismos, como humana, em obras como estradas, pontes e viadutos. Para evitar acidentes nessas áreas com circulação de pessoas, é muito importante realizar trabalhos de contenção e estabilização do talude, garantindo que a superfície permaneça forte e segura. A figura a seguir mostra a finalização de uma obra de contenção de talude.
+
+\begin{center}
+  \includegraphics[width=9.1cm]{figuras/Poliedro-02-2026-q151-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: www.solotrat.com.br. Acesso em: 10 out. 2025 (adaptado).\end{flushright}
+
+Um engenheiro envolvido nessa obra mediu a distância de 30 m de um ponto A, situado no alto da superfície de concreto do talude, até um ponto B, situado na linha da base dessa superfície, a qual ficou perpendicularmente disposta a AB. O engenheiro sabe que o desnível entre as regiões planas e horizontais conectadas pelo talude tem 21 m de altura e, com base nas informações que possui, ele planeja calcular a inclinação da superfície de contenção do talude, dada pelo menor ângulo que AB forma com a horizontal. Para isso, serão consideradas, em caso de necessidade, as aproximações $\sqrt{2} \cong 1{,}4$ e $\sqrt{3} \cong 1{,}7$.
+
+A inclinação obtida pelo engenheiro é mais próxima de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 30°.
+  \item 45°.
+  \item 60°.
+  \item 90°.
+  \item 120°.
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+
+% ===== Questão 4 - [Poliedro/02/2026] - Questão 169 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q169/02/2026]}}\label{qs4}
+A prefeitura de uma cidade apresentou o projeto para a construção de arquibancadas no campo de futebol municipal. Nesse projeto, estão previstas as arquibancadas oeste e leste, que, vistas lateralmente, assemelham-se a triângulos retângulos com medidas das hipotenusas iguais a 30 m e 40 m, respectivamente. Essas hipotenusas --- que representam as partes dessas estruturas destinadas à instalação dos assentos --- diferem-se também em relação aos ângulos de inclinação formados com a base da respectiva arquibancada, medindo 30° no setor oeste e 45° no setor leste, como mostra a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=10.3cm]{figuras/Poliedro-02-2026-q169-enunciado.png}
+\end{center}
+
+Caso necessário, nos cálculos, considere as aproximações $\sqrt{2} \cong 1{,}4$ e $\sqrt{3} \cong 1{,}7$.
+
+Qual é, aproximadamente, a diferença entre as alturas, em metro, das arquibancadas leste e oeste?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10
+  \item 11
+  \item 13
+  \item 14
+  \item 23
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+
+% ===== Questão 5 - [Poliedro/03/2026] - Questão 158 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q158/03/2026]}}\label{qs5}
+Durante a construção de uma casa, o proprietário do imóvel decidiu utilizar parte da laje da residência para instalar painéis solares, favorecendo a redução dos gastos com energia elétrica no local. Para posicionar o equipamento corretamente, são necessários dois suportes verticais com alturas distintas, a fim de manter o painel com uma inclinação $\alpha$, em relação à horizontal, adequada para receber a incidência dos raios solares, como ilustra o esquema a seguir.
+
+\begin{center}
+  \includegraphics[width=8.7cm]{figuras/Poliedro-03-2026-q158-enunciado.png}
+\end{center}
+
+A empresa responsável pelo fornecimento e colocação dos painéis apresentou diferentes opções de tamanhos para os suportes e de inclinação $\alpha$. Essa escolha interfere diretamente na dimensão do painel utilizado, cujas extremidades coincidem com as extremidades dos suportes. As opções consideradas foram:
+\begin{itemize}
+  \item opção I: suporte maior com 14 dm de altura, suporte menor com 3 dm de altura e $\alpha = 30°$;
+  \item opção II: suporte maior com 16 dm de altura, suporte menor com 4 dm de altura e $\alpha = 45°$;
+  \item opção III: suporte maior com 20 dm de altura, suporte menor com 5 dm de altura e $\alpha = 60°$.
+\end{itemize}
+
+O dono do imóvel pretende escolher a opção com a maior distância entre as extremidades desniveladas dos suportes, a fim de utilizar painéis com o maior comprimento possível nessa dimensão.
+
+Qual será o comprimento, em decímetro, de cada painel solar na dimensão definida pelos pontos de contato com os suportes verticais?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 17
+  \item 19
+  \item 22
+  \item 26
+  \item 30
+\end{enumerate}
+\label{qe5}
+\end{blocoquestao}
+
+% ===== Questão 6 - [Poliedro/03/2026] - Questão 162 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q162/03/2026]}}\label{qs6}
+Uma bomba hidráulica será instalada no ponto A de um terreno irregular, a fim de levar água até uma torneira a ser instalada no ponto B do mesmo terreno, cuja posição é mais elevada do que a do ponto A. Para calcular a diferença de elevação entre esses dois pontos, um engenheiro aplica o método topográfico representado na figura a seguir.
+
+\begin{center}
+  \includegraphics[width=10.2cm]{figuras/Poliedro-03-2026-q162-enunciado.png}
+\end{center}
+
+Com base nesse método, o engenheiro posiciona um equipamento topográfico de altura $H = 1{,}6$ m sobre o ponto A e rotaciona um telescópio localizado em sua porção superior até que o instrumento fique perfeitamente alinhado com o topo C de uma haste vertical de altura $h = 0{,}6$ m posicionada sobre o ponto B. Após o alinhamento, o engenheiro mede o ângulo zenital $Z = 60°$ formado entre o telescópio e um eixo vertical imaginário e a distância $d = 10$ m entre o eixo de rotação O do telescópio e o topo C da haste. Ainda na figura, considere D e E como os pontos de interseção entre a vertical que passa por B e as horizontais que passam por A e O, respectivamente.
+
+Sabe-se que o modelo de bomba hidráulica a ser instalado nesse terreno precisa exercer pressão de 0{,}1 bar a cada metro de desnível entre seu ponto de instalação e o ponto de instalação da torneira.
+
+A pressão, em bar, exercida pela bomba hidráulica utilizada deverá ser, no mínimo, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}22.
+  \item 0{,}50.
+  \item 0{,}60.
+  \item 0{,}66.
+  \item 0{,}95.
+\end{enumerate}
+\label{qe6}
+\end{blocoquestao}
+
+% ===== Questão 7 - [Poliedro/04/2026] - Questão 174 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q174/04/2026]}}\label{qs7}
+A imagem a seguir mostra a entrada de um clube onde uma portaria se destaca pela cobertura em formato de zigue-zague.
+
+\begin{center}
+  \includegraphics[width=8.8cm]{figuras/Poliedro-04-2026-q174-enunciado.png}
+\end{center}
+
+A parte suspensa dessa cobertura é sustentada por uma parede divisória que se projeta além da própria cobertura e pela laje de uma guarita, como mostra o ponto C na imagem. Ainda de acordo com essa imagem, considere que as partes da cobertura representadas pelos segmentos AB e AC tenham, respectivamente, comprimentos iguais a 6{,}0 m e 3{,}4 m e ângulos de inclinação com a horizontal iguais a 45° e 30°. Se necessário, utilize as aproximações $\sqrt{2} \cong 1{,}4$ e $\sqrt{3} \cong 1{,}7$.
+
+A altura, em metro, dessa guarita pode ser estimada em
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2{,}5.
+  \item 2{,}6.
+  \item 2{,}7.
+  \item 3{,}4.
+  \item 6{,}2.
+\end{enumerate}
+\label{qe7}
+\end{blocoquestao}
+
+% ===== Questão 8 - [Somos/03/2026] - Questão 161 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q161/03/2026]}}\label{qs8}
+\begin{center}
+  \includegraphics[width=9.9cm]{figuras/Somos-03-2026-q161-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https://cutt.ly/3ISqPO5. Acesso em: 20 jan. 2022 (adaptado).\end{flushright}
+
+Uma cama no formato boxe conta com um baú de dimensões esquematizadas. Para acessá-lo, o pistão do móvel rotaciona o colchão para cima sob ângulo $\theta$, conforme ilustra o esquema.
+
+A maior altura $H_{\text{máx}}$ atingida pelo colchão dessa cama em relação ao piso obedece à relação:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $H_{\text{máx}} > H + C \cdot \text{tg}\,\theta$
+  \item $H_{\text{máx}} > H + L \cdot \text{tg}\,\theta$
+  \item $H_{\text{máx}} > L + C \cdot \text{tg}\,\theta$
+  \item $H_{\text{máx}} > H + L \cdot \text{sen}\,\theta$
+  \item $H_{\text{máx}} > L + C \cdot \text{sen}\,\theta$
+\end{enumerate}
+\label{qe8}
+\end{blocoquestao}
+
+% ===== Questão 9 - [Somos/04/2026] - Questão 162 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q162/04/2026]}}\label{qs9}
+Em determinado horário do dia, Maria deseja estimar a medida do maior ângulo formado pela incidência dos raios de sol e o chão do quintal de sua casa. Para isso, Maria fixa uma estaca vertical de 0{,}87 m de altura ao chão e mede a sombra projetada por ela, obtendo um valor de 1{,}50 m, conforme mostra a figura.
+
+\begin{center}
+  \includegraphics[width=10.5cm]{figuras/Somos-04-2026-q162-enunciado.png}
+\end{center}
+
+Para realizar os cálculos, Maria considera que os raios solares incidentes são paralelos entre si e propagam-se retilineamente. Além disso, ela também adota $\dfrac{\sqrt{3}}{3} = 0{,}58$.
+
+Considerando que Maria efetuou os cálculos corretamente, qual foi o valor que ela encontrou para o maior ângulo de incidência da radiação solar ($\alpha$)?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\alpha = 30^\circ$
+  \item $\alpha = 60^\circ$
+  \item $\alpha = 90^\circ$
+  \item $\alpha = 120^\circ$
+  \item $\alpha = 150^\circ$
+\end{enumerate}
+\label{qe9}
+\end{blocoquestao}
+
+% ===== Questão 10 - [SAS/01/2026] - Questão 139 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q139/01/2026]}}\label{qs10}
+Um alpinista se preparava para escalar uma montanha em um parque natural. Para estimar a altura dessa montanha, ele utilizou um teodolito caseiro, instrumento que permite medir ângulos com a horizontal. Inicialmente, o alpinista posicionou o instrumento no ponto de observação A, de onde avistou o topo da montanha T sob um ângulo de 30°. Em seguida, ele caminhou 1\,600 metros em linha reta na direção da montanha até um novo ponto de observação B, de onde avistou o topo da montanha sob um ângulo de 60°. Após isso, ele traçou um esboço em um papel, conforme a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=9.1cm]{figuras/SAS-01-2026-q139-enunciado.png}
+\end{center}
+
+Despreze a altura do teodolito em relação ao solo, considere que todos os pontos estão no mesmo plano e utilize 1{,}73 como aproximação para $\sqrt{3}$.
+
+Desse modo, a altura da montanha em relação ao solo é, em metro, mais próxima a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 925.
+  \item 1\,125.
+  \item 1\,385.
+  \item 1\,900.
+  \item 2\,770.
+\end{enumerate}
+\label{qe10}
+\end{blocoquestao}
+
+% ===== Questão 11 - [SAS/02/2026] - Questão 174 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q174/02/2026]}}\label{qs11}
+Para garantir a estabilidade de uma torre instalada em uma região plana, cabos de aço serão fixados em diferentes pontos dela e ancorados no solo. Os engenheiros responsáveis recomendaram que todos os cabos fiquem perfeitamente esticados e mantenham a mesma inclinação em relação ao solo.
+
+Um cabo inicial de 20 m de comprimento foi instalado no ponto $P_{1}$ da torre, o qual está a 10 m de altura do chão, e fixado no solo no ponto $T_{1}$, definindo o ângulo de inclinação a ser seguido nas demais instalações.
+
+Um segundo cabo de 36 metros de comprimento será instalado ligando o ponto $P_{2}$ da torre ao ponto $T_{2}$ do solo. A figura a seguir ilustra essa situação.
+
+\begin{center}
+  \includegraphics[width=8.6cm]{figuras/SAS-02-2026-q174-enunciado.png}
+\end{center}
+
+Para garantir que o segundo cabo será instalado seguindo a recomendação dos engenheiros, foram apresentadas as cinco propostas seguintes para a distância do ponto $T_{2}$ ao ponto de fixação $T_{1}$ do cabo inicial:
+
+\begin{itemize}
+  \item Proposta I: d = 13{,}84 metros;
+  \item Proposta II: d = 17{,}30 metros;
+  \item Proposta III: d = 31{,}14 metros;
+  \item Proposta IV: d = 11{,}28 metros;
+  \item Proposta V: d = 8{,}00 metros.
+\end{itemize}
+
+Utilize 1{,}73 como aproximação para $\sqrt{3}$.
+
+Para atender à recomendação dos engenheiros, a proposta que deve ser seguida na instalação do segundo cabo é a
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe11}
+\end{blocoquestao}
+
+% ===== Questão 12 - [SAS/05/2026] - Questão 178 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q178/05/2026]}}\label{qs12}
+Um técnico de uma empresa de telecomunicações precisa instalar uma antena receptora no telhado de uma residência para captar o sinal de uma torre de transmissão local.
+
+A torre, de altura igual a 24 metros, tem seu sinal transmitido em linha reta (visada direta) até o topo da antena na residência, conforme mostrado a seguir.
+
+\begin{center}
+  \includegraphics[width=10.3cm]{figuras/SAS-05-2026-q178-enunciado.png}
+\end{center}
+
+O técnico dispõe de cinco configurações possíveis para a instalação da antena receptora. Em cada opção, ele pode variar a altura (h) do topo da antena em relação ao solo e o seu ângulo de inclinação ($\alpha$), conforme os dados a seguir:
+
+\begin{itemize}
+  \item Opção 1: h = 12 metros; $\alpha$ = 30°;
+  \item Opção 2: h = 11 metros; $\alpha$ = 30°;
+  \item Opção 3: h = 10 metros; $\alpha$ = 45°;
+  \item Opção 4: h = 9 metros; $\alpha$ = 60°;
+  \item Opção 5: h = 7 metros; $\alpha$ = 60°.
+\end{itemize}
+
+Para otimizar a recepção, o técnico escolherá a configuração de instalação que resulte na menor distância percorrida pelo sinal entre a torre e o topo da antena receptora.
+
+Utilize 1{,}4 e 1{,}7 como valores aproximados para $\sqrt{2}$ e $\sqrt{3}$, respectivamente.
+
+Qual opção de instalação deverá ser escolhida pelo técnico?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1
+  \item 2
+  \item 3
+  \item 4
+  \item 5
+\end{enumerate}
+\label{qe12}
+\end{blocoquestao}
+
+% ===== Questão 13 - [Bernoulli/06/2025] - Questão 143 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q143/06/2025]}}\label{qs13}
+Em uma aula de Robótica, os estudantes tinham a tarefa de fazer um robô se deslocar de um ponto ao outro e retornar ao ponto inicial. Nesse circuito, a ida consistia num trajeto retilíneo de 1{,}4 m, enquanto a volta deveria ser avaliada pelos alunos, que tinham a tarefa de buscar alternativas para executá-la, visto que contava com um terceiro ponto, que era um marco de passagem obrigatória. Um dos grupos de estudantes, então, programou seu robô para que ele percorresse o trajeto como ilustrado a seguir, em que A é o marco de passagem obrigatória, B é o ponto inicial (e final) e C é o destino de ida.
+
+\begin{center}
+  \includegraphics[width=9.8cm]{figuras/Bernoulli-06-2025-q143-enunciado.png}
+\end{center}
+
+A distância total, em metro, percorrida pelo robô desse grupo foi de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2{,}8.
+  \item 3{,}0.
+  \item 3{,}6.
+  \item 4{,}0.
+  \item 4{,}5.
+\end{enumerate}
+\label{qe13}
+\end{blocoquestao}
+
+% ===== Questão 14 - [Bernoulli/06/2025] - Questão 178 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q178/06/2025]}}\label{qs14}
+Para a preparação de uma competição de corrida em inclinação e escalada, um participante fez o esboço do circuito que precisa percorrer, ilustrado na figura a seguir, em que é representada uma rampa dividida em dois setores com inclinações diferentes. Conforme as regras da competição, ele precisa percorrer a superfície dessa rampa, indo do ponto A ao ponto C, passando pelo ponto B, em dois trechos lineares contidos no mesmo plano vertical ao solo.
+
+\begin{center}
+  \includegraphics[width=9.1cm]{figuras/Bernoulli-06-2025-q178-enunciado.png}
+\end{center}
+
+A estratégia do participante é preparar-se fisicamente tanto com relação à força quanto com treinos de corrida em alta velocidade para a distância a ser percorrida na competição. Assim, ele pretende criar rotas de treino cujo percurso total tenha exatamente o menor valor inteiro que compreenda a distância total a ser percorrida na competição.
+
+Utilizando 1{,}7 como aproximação para $\sqrt{3}$ e 1{,}4 como aproximação para $\sqrt{2}$, a distância a ser percorrida nas rotas de treino, em metro, é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10.
+  \item 13.
+  \item 15.
+  \item 16.
+  \item 18.
+\end{enumerate}
+\label{qe14}
+\end{blocoquestao}
+
+% ===== Questão 15 - [Bernoulli/07/2025] - Questão 179 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q179/07/2025]}}\label{qs15}
+Para uma filmagem em ambiente externo, um serviço de topografia foi utilizado para determinar os impactos da presença de uma torre de transmissão de celular no cenário desejado, conforme o posicionamento da câmera, como parte do trabalho de edição de imagem. Com auxílio de um teodolito, foram feitas duas medições sobre o mesmo plano, a primeira com um ângulo de 60°, no início da área de filmagem, e a segunda, a 50 m de distância da primeira, com ângulo de 30°. A imagem a seguir, fora de escala, retrata as medições realizadas sendo que o solo é perfeitamente plano.
+
+\begin{center}
+  \includegraphics[width=10.2cm]{figuras/Bernoulli-07-2025-q179-enunciado.png}
+\end{center}
+
+Com base nas medições realizadas, a diferença da altura da torre de transmissão, em metro, em relação à altura do teodolito, é igual a:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 25
+  \item 75
+  \item $25\sqrt{3}$
+  \item $\dfrac{75 + 25\sqrt{3}}{2}$
+  \item $\dfrac{75 + 25\sqrt{3}}{3}$
+\end{enumerate}
+\label{qe15}
+\end{blocoquestao}
+
+% ===== Questão 16 - [Evolucional/04/2025] - Questão 156 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q156/04/2025]}}\label{qs16}
+Para comemorar o aniversário da cidade, a prefeitura planeja montar uma estrutura temporária para realizar shows para a população em uma região completamente plana de um de seus parques. A estrutura será composta por um palco central, uma cobertura e colunas laterais perpendiculares ao chão, com altura igual a 5{,}5 m. Para evitar que ventos laterais comprometam a estabilidade da estrutura, cabos de aço serão instalados a partir do topo da coluna e fixados no solo a uma distância $d$ das colunas, formando um ângulo de 60° com o chão.
+
+\begin{center}
+  \includegraphics[width=7.5cm]{figuras/Evolucional-04-2025-q156-enunciado.png}
+\end{center}
+
+Utilize 1{,}7 como valor aproximado para $\sqrt{3}$.
+
+A distância $d$ em que o cabo deverá ser fixado ao chão, em metro, será aproximadamente
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2{,}8.
+  \item 3{,}2.
+  \item 4{,}7.
+  \item 5{,}5.
+  \item 6{,}5.
+\end{enumerate}
+\label{qe16}
+\end{blocoquestao}
+% ===== Questão 17 - [Evolucional/05/2025] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q179/05/2025]}}\label{qs17}
+Um muro inclinado será construído em uma escola de escalada para a prática desse esporte. A figura a seguir apresenta o projeto proposto:
+
+\begin{center}
+  \includegraphics[width=6cm]{figuras/Evolucional-05-2025-q179-enunciado.png}
+\end{center}
+
+Sabe-se que o pé-direito desse local mede 4{,}76 metros e a inclinação do muro de escalada em relação à parede é de 30°.
+
+Utilize 1{,}7 como aproximação para $\sqrt{3}$.
+
+O comprimento do muro inclinado, em metro, é aproximadamente
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4{,}8.
+  \item 5{,}6.
+  \item 6{,}8.
+  \item 8{,}4.
+  \item 9{,}5.
+\end{enumerate}
+\label{qe17}
+\end{blocoquestao}
+% ===== Questão 18 - [Evolucional/06/2025] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q177/06/2025]}}\label{qs18}
+Em um parque municipal, deseja-se construir um escorregador baseado no modelo apresentado na figura 1. A figura 2 apresenta o projeto de construção do escorregador, de modo que $x$ representa o comprimento da escada do brinquedo, em metro, e está entre o intervalo $1 \leq x \leq 2$; $h$ representa a altura e $y$ representa o comprimento, em metro, da parte de escorregar.
+
+\begin{center}
+  \includegraphics[width=4.5cm]{figuras/Evolucional-06-2025-q177-enunciado1.png}
+\end{center}
+\vspace{-0.4cm}
+\begin{center}\footnotesize Figura 1\end{center}
+\begin{center}
+  \includegraphics[width=6.5cm]{figuras/Evolucional-06-2025-q177-enunciado2.png}
+\end{center}
+\vspace{-0.4cm}
+\begin{center}\footnotesize Figura 2\end{center}
+
+A escolha do valor de $x$ será feita de modo que se obtenha a maior altura $h$ possível. Sabe-se também que o ângulo formado entre a escada e o chão é igual a 60° e o ângulo entre a parte de escorregar e o chão é igual a 30°.
+
+Utilize 1{,}7 como aproximação para $\sqrt{3}$.
+
+Seguindo o projeto da obra, qual deve ser o comprimento aproximado, em metro, da medida $y$?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4{,}00
+  \item 3{,}40
+  \item 2{,}35
+  \item 1{,}70
+  \item 1{,}18
+\end{enumerate}
+\label{qe18}
+\end{blocoquestao}
+% ===== Questão 19 - [Evolucional/07/2025] - Questão 151 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q151/07/2025]}}\label{qs19}
+O técnico de iluminação de um teatro precisa posicionar um holofote para criar um efeito de dramatização durante uma cena de uma peça. A imagem abaixo ilustra o holofote no palco, em que $h$ é a altura da base do holofote até a saída do feixe de luz, $C$ é o centro do feixe de luz projetado no palco e $\alpha$ é o ângulo em que o holofote é posicionado.
+
+\begin{center}
+  \includegraphics[width=6.5cm]{figuras/Evolucional-07-2025-q151-enunciado.png}
+\end{center}
+
+O técnico dispõe de três opções distintas de holofote, que, devido à intensidade luminosa que cada um produz, devem ser posicionados a alturas e ângulos distintos. As opções de holofotes são:
+
+\begin{itemize}
+  \item Opção I: $\alpha = 30°$ e $h = 3{,}0$ m;
+  \item Opção II: $\alpha = 45°$ e $h = 3{,}8$ m;
+  \item Opção III: $\alpha = 60°$ e $h = 2{,}6$ m.
+\end{itemize}
+
+O holofote escolhido será aquele em que o centro do feixe de luz alcança a maior distância da base do holofote.
+
+Utilize 1{,}7 como aproximação para $\sqrt{3}$.
+
+O centro do feixe de luz do holofote escolhido estará a uma distância, em metro, de aproximadamente
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}7.
+  \item 2{,}6.
+  \item 3{,}8.
+  \item 4{,}4.
+  \item 5{,}3.
+\end{enumerate}
+\label{qe19}
+\end{blocoquestao}
+% ===== Questão 20 - [Poliedro/03/2025] - Questão 139 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q139/03/2025]}}\label{qs20}
+Localizado na cidade de Barra do Piraí, no Rio de Janeiro, o toboágua Kilimanjaro é uma das atrações de um parque aquático. Com 50 metros de altura e uma inclinação de 60$^{o}$ em relação ao solo, esse toboágua é considerado um dos maiores do mundo.
+
+\begin{center}
+  \includegraphics[width=9.1cm]{figuras/Poliedro-03-2025-q139-enunciado1.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: www.aldeiadasaguasresort.com.br. Acesso em: 22 nov. 2024.\end{flushright}
+
+O esquema a seguir apresenta um esboço do perfil desse toboágua.
+
+\begin{center}
+  \includegraphics[width=5.4cm]{figuras/Poliedro-03-2025-q139-enunciado2.png}
+\end{center}
+
+Considere as aproximações $\sqrt{2} \cong 1{,}41$ e $\sqrt{3} \cong 1{,}73$. O comprimento, em metro, da parte inclinada desse toboágua é de, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 28{,}8.
+  \item 43{,}3.
+  \item 57{,}7.
+  \item 70{,}5.
+  \item 86{,}5.
+\end{enumerate}
+\label{qe20}
+\end{blocoquestao}
+
+% ===== Questão 21 - [Poliedro/03/2025] - Questão 175 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q175/03/2025]}}\label{qs21}
+Uma locadora de materiais para construção aluga gruas como a ilustrada na figura a seguir.
+
+\begin{center}
+  \includegraphics[width=6.8cm]{figuras/Poliedro-03-2025-q175-enunciado.png}
+\end{center}
+
+Para a correta utilização do equipamento, que é composta de uma base com uma haste vertical fixa de 0{,}95 m e de uma haste móvel com inclinação $\theta$ regulável e 1{,}5 m de comprimento, a grua deve ser posicionada em uma superfície plana e horizontal. Da extremidade livre da haste móvel, pende um cabo de aço com um gancho na ponta. Esse cabo é acoplado a um carretel automático cujo acionamento possibilita elevar o gancho até a extremidade livre da haste móvel ou abaixá-lo até o nível da base da grua, sempre de modo perpendicular ao solo.
+
+Utilize as aproximações $\sqrt{2} \cong 1{,}4$ e $\sqrt{3} \cong 1{,}7$, se necessário.
+
+Quando a inclinação $\theta$ aumenta de 45° para 60°, a variação da altura, em centímetro, do gancho, sem ativar o carretel, é de, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 14{,}25.
+  \item 22{,}50.
+  \item 30{,}00.
+  \item 40{,}00.
+  \item 52{,}50.
+\end{enumerate}
+\label{qe21}
+\end{blocoquestao}
+
+% ===== Questão 22 - [Poliedro/02/2025] - Questão 143 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q143/02/2025]}}\label{qs22}
+A exposição da madeira envernizada aos raios solares pode provocar, com o passar do tempo, danos no verniz, que perde gradualmente o brilho, além de descoloração, ressecamento e até rachaduras na madeira. Por esse motivo, recomenda-se que novas camadas de verniz com proteção UV (ultravioleta) sejam aplicadas regularmente e que, se possível, a superfície de madeira fique abrigada da exposição direta aos raios solares.
+
+O dono de um imóvel quer proteger a porta de entrada de sua casa da incidência dos raios solares. Para isso, ele vai construir uma marquise de concreto logo acima do batente da porta e de modo perpendicular à parede da fachada, como mostra a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=9.2cm]{figuras/Poliedro-02-2025-q143-enunciado.png}
+\end{center}
+
+A porta sobre a qual a cobertura de concreto será construída tem 2{,}4 m de altura. O proprietário da casa já decidiu que a marquise terá a mesma largura da porta; porém, ele ainda precisa definir o comprimento c, em metro, que essa estrutura terá, ou seja, o quanto ela se projetará a partir da parede da fachada. O dono do imóvel pretende que o comprimento c seja grande o suficiente para que, quando os raios solares incidirem paralelamente às laterais opostas da marquise e com um ângulo de inclinação em relação à vertical dentro do intervalo de 0 a 30°, toda a extensão da porta fique protegida da ação direta do sol. Utilize 1{,}7 como aproximação para $\sqrt{3}$.
+
+Para que esse objetivo seja alcançado, o comprimento c, em metro, da marquise deve ter um valor mínimo mais próximo de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}80.
+  \item 1{,}20.
+  \item 1{,}36.
+  \item 1{,}68.
+  \item 2{,}04.
+\end{enumerate}
+\label{qe22}
+\end{blocoquestao}
+
+% ===== Questão 23 - [Poliedro/02/2025] - Questão 155 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q155/02/2025]}}\label{qs23}
+Durante uma competição esportiva, os organizadores precisaram medir a altura de uma parede rochosa que seria escalada pelos atletas. O técnico responsável pela medição se posicionou a 40 m da base da parede e, com o auxílio de um equipamento topográfico, verificou que o topo da parede podia ser observado daquela posição com uma inclinação de 30° em relação à horizontal, como mostra a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=8.7cm]{figuras/Poliedro-02-2025-q155-enunciado.png}
+\end{center}
+
+Sabe-se que o equipamento está a 2{,}80 m de altura em relação à base da parede. Se necessário, adote as aproximações $\sqrt{2} \cong 1{,}41$ e $\sqrt{3} \cong 1{,}74$.
+
+A altura, em metro, da parede rochosa mede, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 22{,}8.
+  \item 26{,}0.
+  \item 37{,}6.
+  \item 49{,}2.
+  \item 72{,}4.
+\end{enumerate}
+\label{qe23}
+\end{blocoquestao}
+
+% ===== Questão 24 - [Poliedro/04/2025] - Questão 148 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q148/04/2025]}}\label{qs24}
+O terreno de um parque de diversões tem o formato do trapézio retângulo LMNO ilustrado a seguir, em que a dimensão informada para o segmento $\overline{LM}$, dada em metro, corresponde à altura do trapézio.
+
+\begin{center}
+  \includegraphics[width=7.2cm]{figuras/Poliedro-04-2025-q148-enunciado.png}
+\end{center}
+
+Dois mastros decorados com a bandeira do parque serão instalados nos pontos P e Q indicados na figura, os quais estão contidos na diagonal $\overline{LN}$. Além disso, o comprimento da base $\overline{LO}$ equivale a $\dfrac{2}{3}$ da base $\overline{MN}$.
+
+Quando estiverem prontos, a distância, em metro, entre os dois mastros será igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 25{,}0.
+  \item 50{,}0.
+  \item 62{,}5.
+  \item 70{,}0.
+  \item 83{,}5.
+\end{enumerate}
+\label{qe24}
+\end{blocoquestao}
+
+% ===== Questão 25 - [Somos/01/2025] - Questão 167 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q167/01/2025]}}\label{qs25}
+Uma banca de frutas fica de frente para a rua e tem um toldo que parte do ponto P e faz um ângulo de 60º com sua fachada, conforme a figura.
+
+\begin{center}
+  \includegraphics[width=4.8cm]{figuras/Somos-01-2025-q167-enunciado.png}
+\end{center}
+
+Sabe-se que PT = 2 m e que, quando o Sol está a pino, o ponto T que está na extremidade do toldo é projetado no ponto Tʼ que está na extremidade da calçada em frente à loja.
+
+O dono da banca gostaria de colocar uma mesa em frente à fachada para exibir suas frutas, mas está com receio de que ela não caberá na largura da calçada.
+
+Considere $\sqrt{3}$ = 1{,}73.
+
+Sabendo que a mesa é quadrada e seus lados medem 1{,}4 m, o dono
+
+\begin{enumerate}[label=\Alph*)]
+  \item conseguirá colocar a mesa, e sobrará mais de 0{,}5 m na largura da calçada.
+  \item conseguirá colocar a mesa, e sobrará menos de 0{,}5 m na largura da calçada.
+  \item conseguirá colocar a mesa, sem sobrar ou faltar espaço na largura da calçada.
+  \item não conseguirá colocar a mesa, pois faltará mais de 0{,}5 m na largura da calçada.
+  \item não conseguirá colocar a mesa, pois faltará menos de 0{,}5 m na largura da calçada.
+\end{enumerate}
+\label{qe25}
+\end{blocoquestao}
+
+% ===== Questão 26 - [Somos/02/2025] - Questão 147 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q147/02/2025]}}\label{qs26}
+O teodolito é um dispositivo óptico usado para quantificar ângulos horizontais e verticais (ou seja, ângulos que são medidos com relação aos planos horizontal e vertical). Deseja-se estimar a altura de um edifício com o auxílio de um teodolito, o qual é posicionado a uma distância de 20 m da base da construção de interesse. Como resultado da medição, o teodolito indica um ângulo de 45º entre o plano horizontal (isto é, o chão) e o topo do edifício.
+
+Quanto mede a altura do edifício?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10 m
+  \item 11 m
+  \item 14 m
+  \item 20 m
+  \item 34 m
+\end{enumerate}
+\label{qe26}
+\end{blocoquestao}
+
+% ===== Questão 27 - [Somos/05/2025] - Questão 155 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q155/05/2025]}}\label{qs27}
+Um estai é uma estrutura utilizada em construções para sustentar objetos muito altos, como postes, mastros e torres. Consiste em um cabo, normalmente de aço, com uma extremidade presa à estrutura, a uma certa altura, e a outra presa ao chão. A figura mostra um poste de energia e um estai de sustentação.
+
+\begin{center}
+  \includegraphics[width=6.6cm]{figuras/Somos-05-2025-q155-enunciado.png}
+\end{center}
+
+Uma empresa de energia elétrica instala estais nos postes que ficam nas extremidades da rede. Por padrão, os estais são presos nos postes a uma altura mínima de 6 metros e fixados no chão com uma inclinação máxima de 30º, conforme norma técnica.
+
+Os funcionários do depósito dessa empresa cortam os cabos de estai no tamanho adequado e deixam uma folga de 20 cm em cada extremidade para sua fixação.
+
+Para os postes em que o estai é preso na altura mínima e com a máxima inclinação, o comprimento mínimo desses cabos, em metros, deve ser
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3{,}4.
+  \item 3{,}8.
+  \item 5{,}5.
+  \item 7{,}2.
+  \item 12{,}4.
+\end{enumerate}
+\label{qe27}
+\end{blocoquestao}
+
+% ===== Questão 28 - [SAS/01/2025] - Questão 159 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q159/01/2025]}}\label{qs28}
+O terreno de um sítio, representado na figura a seguir pelo triângulo ABC, será dividido em duas regiões também triangulares por meio de uma cerca $\overline{AD}$. A região delimitada pelo triângulo ACD será destinada à criação de animais. Sabe-se que a distância entre os pontos C e D mede 44 m e que os ângulos $A\hat{C}D$ e $A\hat{D}B$ medem, respectivamente, $45^\circ$ e $60^\circ$.
+
+\begin{center}
+  \includegraphics[width=7.8cm]{figuras/SAS-01-2025-q159-enunciado.png}
+\end{center}
+
+Considere 1{,}73 como valor aproximado para $\sqrt{3}$.
+
+A área, em metro quadrado, da região destinada à criação de animais é de, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1\,675.
+  \item 1\,936.
+  \item 2\,286.
+  \item 4\,572.
+  \item 7\,170.
+\end{enumerate}
+\label{qe28}
+\end{blocoquestao}
+
+% ===== Questão 29 - [SAS/01/2025] - Questão 165 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q165/01/2025]}}\label{qs29}
+A equipe de engenharia responsável pelo reparo de uma ponte estaiada decidiu inserir cabos adicionais na haste que sustenta a estrutura. Os dois novos cabos, indicados na figura a seguir por linhas pontilhadas, serão presos à haste a uma altura de 30 m, um de cada lado dela, de modo a formarem ângulos de $30^\circ$ com a base horizontal da ponte. A figura ilustra essa estrutura, sendo os cabos do lado direito da haste congruentes aos respectivos cabos do lado esquerdo.
+
+\begin{center}
+  \includegraphics[width=9.1cm]{figuras/SAS-01-2025-q165-enunciado.png}
+\end{center}
+
+Para a aquisição dos cabos necessários para o reparo, foram mapeadas cinco opções de compra, que estão indicadas a seguir.
+
+\begin{itemize}
+  \item \textbf{Opção I:} 2 rolos de 50 m, totalizando 100 m de cabo;
+  \item \textbf{Opção II:} 3 rolos de 45 m, totalizando 135 m de cabo;
+  \item \textbf{Opção III:} 4 rolos de 40 m, totalizando 160 m de cabo;
+  \item \textbf{Opção IV:} 2 rolos de 50 m e 1 rolo de 40 m, totalizando 140 m de cabo;
+  \item \textbf{Opção V:} 3 rolos de 45 m e 2 rolos de 40 m, totalizando 215 m de cabo.
+\end{itemize}
+
+Deve ser efetuada a compra que atende às necessidades da equipe com o menor desperdício possível de material.
+
+Nessas condições, deve ser escolhida a opção de compra
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe29}
+\end{blocoquestao}
+
+% ===== Questão 30 - [Poliedro/02/2024] - Questão 138 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q138/02/2024]}}\label{qs30}
+Um serralheiro vai produzir um portão formado por barras retilíneas metálicas, de acordo com o projeto mostrado a seguir.
+
+\begin{center}
+  \includegraphics[width=9.1cm]{figuras/Poliedro-02-2024-q138-enunciado.png}
+\end{center}
+
+Nesse portão, RO = 1{,}5 m, a largura SQ e a altura PR são perpendiculares entre si e os pontos P, Q, R e S, além de serem vértices de um losango, são pontos médios dos respectivos segmentos que os contêm. Ademais, o triângulo PRS é equilátero. Adote a aproximação $\sqrt{3} \cong 1{,}7$.
+
+A largura, em metro, desse portão é aproximadamente igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2{,}55.
+  \item 3{,}00.
+  \item 3{,}40.
+  \item 5{,}10.
+  \item 6{,}00.
+\end{enumerate}
+\label{qe30}
+\end{blocoquestao}
+
+% ===== Questão 31 - [Poliedro/02/2024] - Questão 140 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q140/02/2024]}}\label{qs31}
+A prefeitura de uma cidade planeja construir duas pontes retilíneas sobre uma represa, de modo a facilitar o acesso ao trecho retilíneo de uma rodovia que margeia esse reservatório. As pontes têm uma extremidade em comum no ponto A, de onde a menor delas se estende em direção ao ponto B e a maior delas se estende em direção ao ponto C, definindo o triângulo ABC, retângulo em B, como mostra a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=7.2cm]{figuras/Poliedro-02-2024-q140-enunciado.png}
+\end{center}
+
+Sabe-se que o trecho BC da rodovia mede 672 m e que cos($\alpha$) = 0{,}28.
+
+A extensão, em metro, da maior ponte que será construída sobre essa represa é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 700.
+  \item 868.
+  \item 896.
+  \item 1\,568.
+  \item 2\,400.
+\end{enumerate}
+\label{qe31}
+\end{blocoquestao}
+
+% ===== Questão 32 - [Bernoulli/07/2024] - Questão 160 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q160/07/2024]}}\label{qs32}
+Em determinado colégio, os alunos do Ensino Médio podem participar de atividades extracurriculares no contraturno, sendo uma delas o aeromodelismo. Essa atividade consiste na construção de pequenos aviões (aeromodelos) aplicando os conhecimentos de Física, Química e Matemática, por exemplo. Porém, antes de se ter o aeromodelo propriamente dito são necessárias maquetes feitas de isopor. Na figura a seguir está apresentado, fora de escala, o modelo escolhido para uma das asas do aeromodelo, com algumas dimensões e um dos ângulos internos indicados:
+
+\begin{center}
+  \includegraphics[width=9.3cm]{figuras/Bernoulli-07-2024-q160-enunciado.png}
+\end{center}
+
+De acordo com as informações apresentadas, o perímetro dessa asa é de:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 42 cm
+  \item 48 cm
+  \item 56 cm
+  \item 60 cm
+  \item 64 cm
+\end{enumerate}
+\label{qe32}
+\end{blocoquestao}
+
+% ===== Questão 33 - [Bernoulli/07/2024] - Questão 177 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q177/07/2024]}}\label{qs33}
+Um canhão de luz que projeta lasers a partir de um ponto A (que indica a origem do sistema cartesiano) faz parte de um show holográfico e está direcionado de forma que haja uma intersecção com uma segunda projeção de lasers, proveniente de outro canhão no ponto C, o qual se localiza 20 metros à frente do primeiro. Além disso, há um drone, localizado no ponto D, estacionado a uma altura h igual a 5 3 metros, sendo controlado por um operador no ponto O(25, 0), equidistante ao segundo canhão de lasers e à projeção do ponto de encontro dos feixes luminosos AB e CB, dado pelo ponto P, conforme indica a imagem a seguir:
+
+\begin{center}
+  \includegraphics[width=11.7cm]{figuras/Bernoulli-07-2024-q177-enunciado.png}
+\end{center}
+
+Para que o resultado desejado seja obtido, a equipe técnica necessita verificar a medida do ângulo $\theta$, formado a partir do ponto de intersecção entre os feixes indicados.
+
+Com base nas informações apresentadas, tem-se que o ângulo $\theta$ deve medir
+
+\begin{enumerate}[label=\Alph*)]
+  \item 15°.
+  \item 30°.
+  \item 45°.
+  \item 60°.
+  \item 75°.
+\end{enumerate}
+\label{qe33}
+\end{blocoquestao}
+
+% ===== Questão 34 - [SAS/01/2024] - Questão 162 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q162/01/2024]}}\label{qs34}
+Em um prédio residencial, será construída uma garagem subterrânea, cujo acesso será realizado por meio de uma rampa. Para seguir as normas estabelecidas na região, a garagem ficará 3 m abaixo do térreo do prédio, e a rampa de acesso a ela terá 20\% de declividade.
+
+Como medida de segurança, foi impresso um cartaz com as indicações das medidas de altura e comprimento dessa rampa. No entanto, percebeu-se uma inconsistência na medida do comprimento porque foi considerado um ângulo de declividade igual a 20°. A figura a seguir apresenta as medidas indicadas no cartaz.
+
+\begin{center}
+  \includegraphics[width=7.5cm]{figuras/SAS-01-2024-q162-enunciado.png}
+\end{center}
+
+Para atender às normas da região, o comprimento indicado no cartaz deverá sofrer um aumento, em metro, de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5{,}2.
+  \item 3{,}6.
+  \item 1{,}6.
+  \item 2{,}4.
+  \item 6{,}8.
+\end{enumerate}
+\label{qe34}
+\end{blocoquestao}
+
+% ===== Questão 35 - [SAS/06/2024] - Questão 161 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q161/06/2024]}}\label{qs35}
+O quadrante é um instrumento de medição que desempenhou importante papel ao longo da história. Ele consiste em um quarto de círculo graduado com ângulos entre 0º e 90º, um par de pínulas contendo orifícios por onde se aponta o objeto-alvo e um fio de prumo centralizado que fornece um ângulo. A figura a seguir, fora de escala, ilustra um observador de 1{,}70 m de altura que está localizado a 10 m de distância do eixo vertical da torre, apontando um quadrante para o ponto mais alto dela.
+
+\begin{center}
+  \includegraphics[width=10.5cm]{figuras/SAS-06-2024-q161-enunciado2.png}
+\end{center}
+
+Considere a tabela a seguir para valores de seno, cosseno e tangente dos ângulos informados e despreze a distância entre os olhos e o topo da cabeça do observador.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Ângulo} & \textbf{Seno} & \textbf{Cosseno} & \textbf{Tangente} \\ \hline
+30° & 0{,}50 & 0{,}87 & 0{,}58 \\ \hline
+45° & 0{,}70 & 0{,}70 & 1{,}00 \\ \hline
+60° & 0{,}87 & 0{,}50 & 1{,}73 \\ \hline
+\end{tabular}
+\end{center}
+
+A altura da torre, em metro, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5{,}0.
+  \item 5{,}8.
+  \item 7{,}5.
+  \item 17{,}3.
+  \item 19{,}0.
+\end{enumerate}
+\label{qe35}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 36 - [Bernoulli/02/2023] - Questão 147 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q147/02/2023]}}\label{qs36}
+As imagens a seguir representam o projeto para a fabricação de um cavalete, que será utilizado na construção de andaimes simples em obras, e a vista lateral dele.
+
+\begin{center}
+  \includegraphics[width=13.1cm]{figuras/Bernoulli-02-2023-q147-enunciado.png}
+\end{center}
+
+Sabendo-se que o ponto C é o baricentro do triângulo equilátero AMN, e que a medida de MN é de $60\sqrt{3}$ cm, o comprimento da haste de segurança AC, em centímetros, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 30.
+  \item $30\sqrt{3}$.
+  \item 60.
+  \item $40\sqrt{3}$.
+  \item 90.
+\end{enumerate}
+\label{qe36}
+\end{blocoquestao}
+
+% ===== Questão 37 - [Bernoulli/04/2023] - Questão 144 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q144/04/2023]}}\label{qs37}
+Conforme a norma de sistemas prediais de esgoto sanitário, a inclinação mínima para uma tubulação de esgoto cujo comprimento é maior do que 10 centímetros é de 1\%. Por outro lado, a inclinação máxima é de 5\%. Com base nesse intervalo, foi construída uma tabela com cinco categorias de inclinação para tubulações:
+
+\begin{center}
+{\small\setlength{\tabcolsep}{3pt}\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+\hline
+\textbf{Categoria} & \textbf{I} & \textbf{II} & \textbf{III} & \textbf{IV} & \textbf{V} \\ \hline
+Inclinação (\%) & 1{,}0 a 1{,}80 & 1{,}81 a 2{,}60 & 2{,}61 a 3{,}40 & 3{,}41 a 4{,}20 & 4{,}21 a 5{,}0 \\ \hline
+\end{tabularx}}
+\end{center}
+
+O projeto do trecho de uma determinada tubulação de esgoto (fora de escala) está apresentado a seguir:
+
+\begin{center}
+  \includegraphics[width=13.9cm]{figuras/Bernoulli-04-2023-q144-enunciado.png}
+\end{center}
+
+A partir das medidas do projeto, é possível determinar a porcentagem de inclinação da tubulação projetada, calculada a partir do valor da tangente do ângulo $\theta$.
+
+De acordo com a tabela, a tubulação do projeto pertence à categoria
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe37}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 38 - [Bernoulli/05/2023] - Questão 153 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q153/05/2023]}}\label{qs38}
+Nas oficinas mecânicas e nos lava-rápidos, é comum o uso de rampas para elevar a altura dos veículos e facilitar o trabalho de manutenção e limpeza por parte da equipe. A figura a seguir apresenta o modelo de uma rampa desse tipo:
+
+\begin{center}
+  \includegraphics[width=10.1cm]{figuras/Bernoulli-05-2023-q153-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.lojadomecanico.com.br\textgreater{}. Acesso em: 19 maio 2023 (Adaptação).\end{flushright}
+
+Com base nas informações apresentadas, o comprimento da parte inclinada dessa rampa (segmento AB), em centímetro, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 120.
+  \item 130.
+  \item 160.
+  \item 170.
+  \item 180.
+\end{enumerate}
+\label{qe38}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 39 - [Bernoulli/05/2023] - Questão 171 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q171/05/2023]}}\label{qs39}
+A figura a seguir representa parte de um rio com margens paralelas. A distância entre as margens é de 40 m e AB representa uma ponte que será construída para interligar as margens do rio facilitando, assim, a locomoção dos moradores da região.
+
+\begin{center}
+  \includegraphics[width=9.7cm]{figuras/Bernoulli-05-2023-q171-enunciado.png}
+\end{center}
+
+Pouco antes do início da execução da obra, o engenheiro responsável teve que se afastar, mas deixou anotações importantes para seu sucessor. Em uma delas, estava escrito que a medida do ângulo formado entre a ponte e a margem inferior do rio era x, sendo 2secx = 3tgx.
+
+Conforme as orientações deixadas, o comprimento AB da ponte, em metro, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 50.
+  \item 55.
+  \item 60.
+  \item 65.
+  \item 70.
+\end{enumerate}
+\label{qe39}
+\end{blocoquestao}
+
+% ===== Questão 40 - [Bernoulli/06/2023] - Questão 178 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q178/06/2023]}}\label{qs40}
+Com o auxílio de um teodolito, um estudante de Engenharia Civil, a partir de seu ponto de observação, concluiu que o ângulo existente entre o plano horizontal, que contém o pé de um edifício, e o topo dessa construção era de 75°. O estudante sabe que a distância entre o seu ponto de observação e o edifício era de 12 m.
+
+Com base nessas informações, a altura do edifício, em metro, é de:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $2 + 12\sqrt{3}$
+  \item $6 + 12\sqrt{3}$
+  \item $16 + 12\sqrt{3}$
+  \item $18 + 12\sqrt{3}$
+  \item $24 + 12\sqrt{3}$
+\end{enumerate}
+\label{qe40}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 41 - [Bernoulli/07/2023] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q150/07/2023]}}\label{qs41}
+O “Dutch angle”, ou “ângulo holandês”, é um tipo de enquadramento no qual a câmera tem seu eixo alterado. A decisão de quanto inclinar a câmera varia entre os diretores de fotografia. Mas, geralmente, os ângulos ficam entre 10 e 35 graus. Menos que isso pode soar apenas um erro técnico, mais do que isso pode ser exagerado. Quanto maior o ângulo, maior a eficiência e a sensação de desorientação causada no espectador.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.zoommagazine.com.br\textgreater{}. Acesso em: 3 jul. 2023 (Adaptação).\end{flushright}
+
+A imagem a seguir apresenta um segmento inclinado com a marcação da altura mínima que a câmera deve atingir, a fim de facilitar a operação por parte do operador da câmera. No entanto, ainda deve ser desenhado, na figura, o segmento inclinado que representa a altura máxima, segundo as recomendações do texto anterior.
+
+\begin{center}
+  \includegraphics[width=11.2cm]{figuras/Bernoulli-07-2023-q150-enunciado.png}
+\end{center}
+
+Para tanto, cinco pessoas no estúdio deram sugestões a respeito:
+
+\begin{itemize}
+  \item Artur: deve-se multiplicar a altura mínima por 3{,}5.
+  \item Bruno: deve-se somar 3{,}6 u.c. ao valor da altura mínima.
+  \item Carlos: deve-se fazer a marcação na parte superior da tela.
+  \item Daniel: deve-se adotar a largura de 9 u.c. como a altura máxima.
+  \item Edson: deve-se adotar a diferença entre o valor de 9 u.c. e a altura mínima.
+\end{itemize}
+
+A fim de verificar qual deveria ser a conduta a ser tomada, eles tinham uma tabela com os seguintes valores:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Ângulo} & \textbf{Seno} & \textbf{Cosseno} & \textbf{Tangente} \\ \hline
+10° & 0{,}17 & 0{,}98 & 0{,}18 \\ \hline
+35° & 0{,}57 & 0{,}82 & 0{,}70 \\ \hline
+\end{tabular}
+\end{center}
+
+Considerando as informações, a pessoa do estúdio que forneceu a indicação mais adequada para essa marcação foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item Artur.
+  \item Bruno.
+  \item Carlos.
+  \item Daniel.
+  \item Edson.
+\end{enumerate}
+\label{qe41}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 42 - [Poliedro/01/2023] - Questão 156 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q156/01/2023]}}\label{qs42}
+No lançamento de um satélite realizado por uma empresa aeroespacial, foram utilizados um foguete, que descreveu um movimento vertical para cima, e um sensor posicionado no solo, que monitorou a altura do satélite (acoplado ao foguete) durante a subida. Para isso, o sensor é munido de um dispositivo de direcionamento que o torna capaz de apontar constantemente para o satélite ao longo de seu deslocamento. Em determinado instante do lançamento, quando o sensor apontava em uma direção que formava 30° com o solo, a altura do satélite era de 3 km, conforme esquematizado a seguir.
+
+\begin{center}
+  \includegraphics[width=6.6cm]{figuras/Poliedro-01-2023-q156-enunciado.png}
+\end{center}
+
+Nessas condições, quando o ângulo formado entre o solo e a direção apontada pelo sensor se tornou igual a 60°, a altura, em km, do satélite era igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5{,}1.
+  \item 6{,}0.
+  \item 9{,}0.
+  \item 10{,}2.
+  \item 12{,}0.
+\end{enumerate}
+\label{qe42}
+\end{blocoquestao}
+
+% ===== Questão 43 - [Poliedro/02/2023] - Questão 157 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q157/02/2023]}}\label{qs43}
+Durante a visita a uma obra, um engenheiro civil precisou calcular a tangente de um ângulo de 41°24', a fim de determinar a altura final de uma coluna de concreto em processo de construção. Porém, quando ele foi pegar o celular para utilizar a calculadora, o aparelho caiu no chão e parte da tela foi danificada, de modo que os comandos seno e tangente da calculadora não puderam ser acionados. Apesar disso, o engenheiro ainda conseguiu acionar o comando cosseno, por meio do qual ele obteve, com aproximação de três casas decimais, cos(41°24') $\cong$ 0{,}750.
+
+Com base no valor obtido e em seus conhecimentos trigonométricos, o engenheiro pôde concluir corretamente que a tangente de 41°24' está mais próxima de:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{\sqrt{7}}{3}$
+  \item $\dfrac{\sqrt{7}}{4}$
+  \item $\dfrac{7}{12}$
+  \item $\dfrac{1}{3}$
+  \item $\dfrac{3\sqrt{7}}{7}$
+\end{enumerate}
+\label{qe43}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 44 - [Poliedro/02/2023] - Questão 166 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q166/02/2023]}}\label{qs44}
+Em uma cidade litorânea, há uma ponte levadiça do tipo basculante que permite a circulação de embarcações em uma baía existente na costa desse município, como mostra a figura a seguir. Assim, quando um barco precisa passar pelo local, o tráfego de veículos é interrompido por um momento, e a pista AD da ponte, que é dividida ao meio, tem suas duas metades suspensas por cabos que elevam as extremidades B e C – as quais se conectam quando a ponte é baixada –, ao passo que as extremidades A e D – situadas nos limites da pista – permanecem em suas respectivas posições.
+
+\begin{center}
+  \includegraphics[width=8.0cm]{figuras/Poliedro-02-2023-q166-enunciado.png}
+\end{center}
+
+Sabe-se que, quando a ponte não está suspensa, a sua pista plana e horizontal fica 25 m acima do nível da água. Quando a ponte é suspensa, as extremidades B e C se elevam a uma altura de 45 m acima do nível da água, e o menor ângulo que cada metade da pista forma com a horizontal vale 30° nessa situação.
+
+Nessas condições, o comprimento, em metro, da pista AD é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 65.
+  \item 70.
+  \item 80.
+  \item 85.
+  \item 90.
+\end{enumerate}
+\label{qe44}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 45 - [Poliedro/03/2023] - Questão 152 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q152/03/2023]}}\label{qs45}
+Um soldador precisa reforçar a estrutura da treliça espacial mostrada na figura a seguir. Para isso, ele vai soldar barras tubulares de 80 cm em alguns dos triângulos equiláteros de lado igual a 1 m.
+
+\begin{center}
+  \includegraphics[width=7.0cm]{figuras/Poliedro-03-2023-q152-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://metalica.com.br\textgreater{}. Acesso em: 27 dez. 2022.\end{flushright}
+
+Sejam ABC um desses triângulos equiláteros e DE o segmento que representa a barra de reforço. Nessas condições, sabe-se que:
+
+\begin{itemize}
+  \item a extremidade D da barra deve ser soldada no lado AB do triângulo;
+  \item a extremidade E da barra deve ser soldada no lado AC do triângulo;
+  \item a distância entre os pontos B e D deve ser igual a 40 cm.
+\end{itemize}
+
+O seno do ângulo agudo que a barra de reforço forma com o lado AC do triângulo equilátero vale:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{3\sqrt{3}}{8}$
+  \item $\dfrac{3\sqrt{2}}{8}$
+  \item $\dfrac{2\sqrt{2}}{3}$
+  \item $\dfrac{\sqrt{3}}{4}$
+  \item $\dfrac{3}{8}$
+\end{enumerate}
+\label{qe45}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 46 - [SAS/05/2023] - Questão 178 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q178/05/2023]}}\label{qs46}
+A corrida de rua é uma modalidade esportiva simples e acessível; no entanto, nem sempre é possível realizá-la. Pensando nisso, algumas fabricantes de esteiras ergométricas possibilitaram a variação da inclinação da esteira, de modo que o usuário seja jogado para trás enquanto corre e, assim, tenha que projetar o corpo para frente, como nas corridas de rua. Para simular esse tipo de corrida, indica-se correr na esteira com inclinação de 0{,}5\% a 1\%.
+
+Considere um modelo de esteira com 1{,}6 m de comprimento que, nesse intervalo, determina sobre o solo uma projeção ortogonal que mede aproximadamente o mesmo comprimento.
+
+Com base nessas informações, a menor altura do desnível dessa esteira para simular uma corrida de rua deve ser, em cm, de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}8.
+  \item 3{,}2.
+  \item 16.
+  \item 32.
+  \item 80.
+\end{enumerate}
+\label{qe46}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 47 - [Bernoulli/04/2022] - Questão 153 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q153/04/2022]}}\label{qs47}
+A resolução do Contran (Conselho Nacional de Trânsito) permite que caminhões sejam elevados em até 2°, o que na prática representa 3{,}5 centímetros de altura por metro de comprimento.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://autopapo.uol.com.br\textgreater{}. Aceso em: 16 mar. 2022 (Adaptação).\end{flushright}
+
+A imagem a seguir mostra um caminhão com elevação máxima em sua carroceria de acordo com o Contran.
+
+Inclinação máxima (fora de escala)
+
+\begin{center}
+  \includegraphics[width=17.0cm]{figuras/Bernoulli-04-2022-q153-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}http://ssmdesenhos.blogspot.com\textgreater{}. Acesso em: 16 mar. 2022 (Adaptação).\end{flushright}
+
+Para a fiscalização da elevação da carroceria dos caminhões, um posto de fiscalização utiliza um programa de computador que calcula o coeficiente angular da reta que indica a inclinação da carroceria. O quadro a seguir apresenta o resultado de cinco medições feitas por esse programa:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Caminhão} & \textbf{I} & \textbf{II} & \textbf{III} & \textbf{IV} & \textbf{V} \\ \hline
+Coeficiente angular & 0{,}02 & 0{,}03 & 0{,}04 & 0{,}35 & 0{,}40 \\ \hline
+\end{tabular}
+\end{center}
+
+Dos caminhões apresentados, a quantidade deles com o coeficiente angular dentro do permitido pela resolução do Contran foi igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 2.
+  \item 3.
+  \item 4.
+  \item 5.
+\end{enumerate}
+\label{qe47}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 48 - [Bernoulli/04/2022] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q163/04/2022]}}\label{qs48}
+No inverno, o Sol tem uma trajetória mais inclinada (mais baixa). Isso faz com que ele penetre mais o interior da edificação pelas janelas. No verão, a trajetória é menos inclinada (mais alta) e, nesse caso, somente no início ou final do dia é que o Sol terá inclinação para penetrar o interior da edificação pelas janelas.
+
+\begin{center}
+  \includegraphics[width=10.3cm]{figuras/Bernoulli-04-2022-q163-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.linearquitetura.com.br\textgreater{}. Acesso em: 19 mar. 2022 (Adaptação).\end{flushright}
+
+Considere que os segmentos $\overline{OA}$ e $\overline{OB}$ sejam congruentes e que os triângulos ACO e BDO sejam triângulos retângulos.
+
+Dessa maneira, o ângulo de incidência do Sol no verão $(A\hat{O}C)$ em relação ao ângulo de incidência no inverno $(B\hat{O}D)$ possui:
+
+\begin{enumerate}[label=\Alph*)]
+  \item O seno maior.
+  \item O cosseno maior.
+  \item A mesma medida.
+  \item A soma suplementar.
+  \item A soma complementar.
+\end{enumerate}
+\label{qe48}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 49 - [Bernoulli/05/2022] - Questão 154 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q154/05/2022]}}\label{qs49}
+No centro de uma cidade, uma placa de trânsito que havia sido instalada com o seu apoio perpendicular a uma rua plana sofreu uma inclinação após um acidente local. Por isso, a equipe de manutenção da prefeitura foi acionada para o conserto. A equipe instalou um cabo de aço ligando o topo do apoio da placa à rua de maneira que o apoio ficasse perpendicular à rua enquanto o conserto era feito, conforme a imagem a seguir:
+
+\begin{center}
+  \includegraphics[width=7.9cm]{figuras/Bernoulli-05-2022-q154-enunciado.png}
+\end{center}
+
+Ao instalar o cabo de aço, o ângulo $\alpha$ que ele formou com a rua foi tal que $\text{tg}(\alpha) = \dfrac{3}{4}$. Sabe-se que todas as medidas estão em metro.
+
+Desse modo, o comprimento mínimo do cabo de aço utilizado pela equipe de manutenção da prefeitura, em metro, foi igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5.
+  \item 7.
+  \item 9.
+  \item 12.
+  \item 30.
+\end{enumerate}
+\label{qe49}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 50 - [Bernoulli/06/2022] - Questão 141 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q141/06/2022]}}\label{qs50}
+Para o projeto de iluminação de uma cidade, foi realizado um estudo sobre a instalação de novos postes de iluminação, com as especificações na figura fora de escala a seguir, em que as medidas estão em metros.
+
+\begin{center}
+  \includegraphics[width=7.2cm]{figuras/Bernoulli-06-2022-q141-enunciado.png}
+\end{center}
+
+Para o estudo da área que seria iluminada por cada poste, um técnico precisou calcular a tangente do ângulo $\alpha$. A expressão para a tangente do ângulo $\alpha$ é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{9}{17}$
+  \item $\dfrac{17}{18}$
+  \item $\dfrac{14}{9}$
+  \item $\dfrac{18}{17}$
+  \item $\dfrac{3}{17}$
+\end{enumerate}
+\label{qe50}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 51 - [Bernoulli/06/2022] - Questão 152 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q152/06/2022]}}\label{qs51}
+Uma escola planeja fixar, nas paredes do corredor de entrada da instituição, tiras de corda com 3 m de comprimento cada corda para pendurar bandeirolas para a festa junina. Pretende-se posicionar as tiras de forma que estejam paralelas entre si e que o ângulo de cada uma com a entrada da escola seja de 30°, conforme a imagem a seguir.
+
+\begin{center}
+  \includegraphics[width=9.5cm]{figuras/Bernoulli-06-2022-q152-enunciado.png}
+\end{center}
+
+Sabe-se que as paredes do corredor são perpendiculares à parede da entrada e que cada tira estará equidistante uma da outra.
+
+Assim, para fixar as cordas, os responsáveis calcularam a distância x entre a parede da entrada da escola e o primeiro ponto de fixação A na parede esquerda do corredor, encontrando um valor, em metro, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}50.
+  \item 1{,}00.
+  \item 1{,}50.
+  \item 2{,}10.
+  \item 2{,}55.
+\end{enumerate}
+\label{qe51}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 52 - [Bernoulli/07/2022] - Questão 143 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q143/07/2022]}}\label{qs52}
+Um projetista de malhas rodoviárias precisou calcular o menor ângulo $\alpha$ entre duas estradas retilíneas. Na sua análise, ele verificou que $\alpha = \text{tg}(\beta - \theta)$.
+
+Uma outra forma de expressar o ângulo $\alpha$ obtido pelo projetista é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\alpha = \text{tg}\,\beta - \text{tg}\,\theta$
+  \item $\alpha = \dfrac{\text{tg}\,\beta}{\text{tg}\,\theta}$
+  \item $\alpha = \dfrac{\text{tg}\,\beta - \text{tg}\,\theta}{\text{tg}\,\beta \cdot \text{tg}\,\theta}$
+  \item $\alpha = \dfrac{\text{tg}\,\beta - \text{tg}\,\theta}{1 + \text{tg}\,\beta \cdot \text{tg}\,\theta}$
+  \item $\alpha = \dfrac{\text{tg}\,\beta - \text{tg}\,\theta}{1 - \text{tg}\,\beta \cdot \text{tg}\,\theta}$
+\end{enumerate}
+\label{qe52}
+\end{blocoquestao}
+
+% ===== Questão 53 - [Bernoulli/07/2022] - Questão 164 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q164/07/2022]}}\label{qs53}
+O dono de um lote precisou resolver um problema de desnível do seu terreno e, para isso, utilizou placas de metal com vigas retilíneas de madeira para escorar o barranco ao lado de seu terreno, conforme a vista lateral a seguir dessa estrutura montada por ele.
+
+\begin{center}
+  \includegraphics[width=8.9cm]{figuras/Bernoulli-07-2022-q164-enunciado.png}
+\end{center}
+
+Na figura, a placa de metal maior $\overline{AC}$ mede 4 metros, os segmentos $\overline{AP}$ e $\overline{PC}$ são congruentes, o ângulo $A\hat{B}P$ é reto e o ângulo $B\hat{A}C$ mede o dobro do ângulo $B\hat{A}P$.
+
+De acordo com as informações, a distância entre os pontos A e B, em que as placas foram fixadas e a viga foi instalada, em metro, é igual a:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1
+  \item $\sqrt{2}$
+  \item 2
+  \item $2\sqrt{2}$
+  \item 4
+\end{enumerate}
+\label{qe53}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 54 - [Bernoulli/07/2022] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q168/07/2022]}}\label{qs54}
+Um aplicativo de desenho industrial precisa que sejam inseridos dados para que ele realize os cálculos trigonométricos necessários para a execução do projeto para o qual foi designado. O responsável pelos dados possuía a secante do ângulo x que seria utilizado no aplicativo. Porém, o dispositivo só aceita os dados em função da tangente do ângulo x utilizado.
+
+Dessa forma, para encontrar a tangente de x, o responsável utilizou, a partir da relação fundamental da trigonometria $\text{sen}^{2}\,x + \cos^{2} x = 1$, a seguinte expressão que relaciona a secante e a tangente:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\sec^{2} x = \text{tg}^{2}\,x$
+  \item $(\sec^{2} x) + 1 = \text{tg}^{2}\,x$
+  \item $\sec^{2} x = (\text{tg}^{2}\,x) + 1$
+  \item $\sec^{2} x + \text{cossec}^{2}\,x = \text{tg}^{2}\,x$
+  \item $\sec^{2} x = -\text{tg}^{2}\,x$
+\end{enumerate}
+\label{qe54}
+\end{blocoquestao}
+
+% ===== Questão 55 - [Bernoulli/Extra/2022] - Questão 147 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q147/Extra/2022]}}\label{qs55}
+A função tangente era a antiga função sombra, que tinha ideias associadas a sombras projetadas por uma vara colocada na vertical, conforme mostra a imagem. A variação na elevação do Sol causava uma variação no ângulo que os raios solares formavam com a vara e, portanto, modificava o tamanho da sombra.
+
+\begin{center}
+  \includegraphics[width=7.3cm]{figuras/Bernoulli-Extra-2022-q147-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}http://ecalculo.if.usp.br\textgreater{}. Acesso em: 24 out. 2021 (Adaptação).\end{flushright}
+
+De acordo com o texto e considerando $\sqrt{3} \cong 1{,}7$, se em determinado momento do dia o ângulo de incidência do Sol com a horizontal foi de 60° e a vara tiver 1{,}5 m, o comprimento aproximado da sombra foi igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2{,}65 m.
+  \item 2{,}55 m.
+  \item 2{,}38 m.
+  \item 1{,}50 m.
+  \item 0{,}88 m.
+\end{enumerate}
+\label{qe55}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 56 - [Bernoulli/Extra/2022] - Questão 156 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q156/Extra/2022]}}\label{qs56}
+Em um shopping, a distância entre dois pavimentos é de 8{,}4 metros, e a rampa que conecta esses pavimentos está indicada na imagem.
+
+\begin{center}
+  \includegraphics[width=12.4cm]{figuras/Bernoulli-Extra-2022-q156-enunciado.png}
+\end{center}
+
+Considerando sen($\alpha$) = 0{,}6, o comprimento dessa rampa é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6{,}3 m.
+  \item 7{,}5 m.
+  \item 10{,}5 m.
+  \item 11{,}2 m.
+  \item 14{,}0 m.
+\end{enumerate}
+\label{qe56}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 57 - [Bernoulli/Extra/2022] - Questão 173 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q173/Extra/2022]}}\label{qs57}
+Em um curso de Engenharia, os estudantes estavam analisando uma estrutura e precisavam determinar algumas medidas solicitadas pelo professor. A imagem a seguir, fora de escala, mostra a vista lateral dessa estrutura.
+
+\begin{center}
+  \includegraphics[width=8.1cm]{figuras/Bernoulli-Extra-2022-q173-enunciado.png}
+\end{center}
+
+Após algumas análises da vista lateral da estrutura, os estudantes encontraram que $\cos(x) = \dfrac{\sqrt{21}}{5}$, $\text{sen}(y) = \dfrac{3}{5}$, $\cos(y) = \dfrac{4}{5}$ e $\text{sen}(x) = \dfrac{2}{5}$.
+
+Se uma das medidas solicitadas pelo professor foi cos(x + y), para responderem corretamente, os estudantes devem informar que essa medida é igual a:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{3\sqrt{21} + 8}{5}$
+  \item $\dfrac{3\sqrt{21} + 8}{25}$
+  \item $\dfrac{3\sqrt{21} - 8}{25}$
+  \item $\dfrac{4\sqrt{21} - 6}{5}$
+  \item $\dfrac{4\sqrt{21} - 6}{25}$
+\end{enumerate}
+\label{qe57}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 58 - [Poliedro/02/2022] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q150/02/2022]}}\label{qs58}
+A entrada de um prédio público fica a 90 cm de altura em relação à calçada horizontal da praça em que o edifício está localizado. Como o único modo de acessar o prédio é por meio de uma escadaria, determinou-se a construção de uma rampa plana e retilínea para pessoas que usam cadeira de rodas na entrada do local.
+
+De acordo com o projeto, a rampa parte da entrada do prédio e alcança o nível da calçada a 4 m de distância do edifício, conforme mostrado na figura. Além disso, com a conclusão da obra, constatou-se que a rampa tem comprimento 10 cm maior do que essa distância.
+
+\begin{center}
+  \includegraphics[width=9.8cm]{figuras/Poliedro-02-2022-q150-enunciado.png}
+\end{center}
+
+Considere a seguinte tabela de senos.
+
+\begin{center}
+{\small\setlength{\tabcolsep}{3pt}\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+\hline
+\textbf{$\alpha$} & \textbf{sen($\alpha$)} & \textbf{$\alpha$} & \textbf{sen($\alpha$)} & \textbf{$\alpha$} & \textbf{sen($\alpha$)} & \textbf{$\alpha$} & \textbf{sen($\alpha$)} \\ \hline
+5° & 0{,}087 & 8° & 0{,}139 & 11° & 0{,}191 & 14° & 0{,}242 \\ \hline
+5°20’ & 0{,}093 & 8°20’ & 0{,}145 & 11°20’ & 0{,}196 & 14°20’ & 0{,}247 \\ \hline
+5°40’ & 0{,}098 & 8°40’ & 0{,}151 & 11°40’ & 0{,}202 & 14°40’ & 0{,}253 \\ \hline
+6° & 0{,}104 & 9° & 0{,}156 & 12° & 0{,}208 & 15° & 0{,}259 \\ \hline
+6°20’ & 0{,}110 & 9°20’ & 0{,}162 & 12°20’ & 0{,}213 & 15°20’ & 0{,}264 \\ \hline
+6°40’ & 0{,}116 & 9°40’ & 0{,}168 & 12°40’ & 0{,}219 & 15°40’ & 0{,}270 \\ \hline
+7° & 0{,}122 & 10° & 0{,}174 & 13° & 0{,}225 & 16° & 0{,}276 \\ \hline
+7°20’ & 0{,}128 & 10°20’ & 0{,}179 & 13°20’ & 0{,}231 & 16°20’ & 0{,}281 \\ \hline
+7°40’ & 0{,}133 & 10°40’ & 0{,}185 & 13°40’ & 0{,}236 & 16°40’ & 0{,}287 \\ \hline
+\end{tabularx}}
+\end{center}
+
+Com base nessas informações, a medida mais próxima do ângulo de inclinação da rampa em relação à calçada da praça vale
+
+\begin{enumerate}[label=\Alph*)]
+  \item 13°.
+  \item 12°40’.
+  \item 9°.
+  \item 6°20’.
+  \item 5°40’.
+\end{enumerate}
+\label{qe58}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 59 - [Poliedro/04/2022] - Questão 147 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q147/04/2022]}}\label{qs59}
+Em uma assembleia realizada com os condôminos de um edifício, aprovou-se a instalação de uma câmera de segurança na fachada do prédio, a fim de registrar a movimentação de moradores e visitantes pelo portão principal.
+
+Sabe-se que, após a câmera ser instalada sobre a vertical que divide a fachada retangular do edifício em duas partes iguais, ela ficará direcionada para determinado ponto A do solo plano e horizontal da região em que se localiza o condomínio. Esse ponto A, além de também estar centralizado em relação à fachada do prédio, situa-se a uma distância do topo dessa fachada igual ao dobro da altura do próprio edifício. Além disso, a reta que representa a direção para a qual a câmera fica apontada corresponde à bissetriz do menor ângulo formado entre o solo e o segmento que liga o ponto A ao topo da fachada do prédio.
+
+Se a altura desse edifício é igual a 60 m, a nova câmera de segurança ficará posicionada, em relação ao solo, a uma distância, em metro, expressa por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $60\left(2\sqrt{3}+3\right)$
+  \item $60\left(2\sqrt{3}-3\right)$
+  \item $\dfrac{60\left(2\sqrt{3}-3\right)}{7}$
+  \item $\dfrac{180\left(2\sqrt{3}-1\right)}{33}$
+  \item $\dfrac{180\left(2\sqrt{3}-1\right)}{39}$
+\end{enumerate}
+\label{qe59}
+\end{blocoquestao}
+% ===== Questão 60 - [SAS/01/2022] - Questão 154 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q154/01/2022]}}\label{qs60}
+Um esqueitista se prepara para descer uma rampa. A parte inclinada da rampa tem 10 metros de comprimento, e seu ângulo de inclinação em relação ao chão ($\theta$) tem cosseno igual a 0{,}6.
+
+\begin{center}
+  \includegraphics[width=6.0cm]{figuras/SAS-01-2022-q154-enunciado.png}
+\end{center}
+
+No momento em que o esqueitista tiver percorrido exatamente metade do comprimento da rampa, a altura dele em relação ao chão será de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2 m.
+  \item 3 m.
+  \item 4 m.
+  \item 5 m.
+  \item 6 m.
+\end{enumerate}
+\label{qe60}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 61 - [SAS/01/2022] - Questão 164 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q164/01/2022]}}\label{qs61}
+Entre os vários objetos utilizados na sinalização interna, os totens são usados para conter informações temporárias e se destinam a locais onde não há possibilidade de fixação de placas de sinalização ou de porta-avisos. Os totens, confeccionados em chapa de aço inoxidável, com acabamento escovado e ranhuras no sentido horizontal, medem 30 cm de largura por 140 cm de comprimento, conforme indica a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=16.6cm]{figuras/SAS-01-2022-q164-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https://www.bcb.gov.br. Acesso em: 12 out. 2021. (adaptado)\end{flushright}
+
+Utilize 0{,}99 como aproximação para cos (5°).
+
+Considerando as especificações indicadas, o valor que mais se aproxima da altura, em metro, desses totens em relação ao piso é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}38.
+  \item 1{,}39.
+  \item 1{,}40.
+  \item 1{,}41.
+  \item 1{,}42.
+\end{enumerate}
+\label{qe61}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 62 - [SAS/06/2022] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q150/06/2022]}}\label{qs62}
+Para posicionar corretamente uma escada, ela deve ser apoiada em uma superfície estável e imóvel, isenta de gordura, óleo ou qualquer outra substância deslizante, e possuir inclinação ($\alpha$) adequada, conforme o quadro a seguir.
+
+\begin{center}
+  \includegraphics[width=10.7cm]{figuras/SAS-06-2022-q150-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https://www.wbertolo.com.br. Acesso em: 31 maio 2022. (adaptado)\end{flushright}
+
+Considere duas escadas de 5 m de comprimento cada, sendo uma do tipo singela e a outra do tipo tesoura dupla, e utilize as aproximações sen (75°) = 0{,}966 e sen (78°) = 0{,}978.
+
+Considerando uma inclinação adequada, a diferença, em centímetro, entre as alturas máximas atingidas por essas duas escadas é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4{,}83.
+  \item 4{,}89.
+  \item 6{,}00.
+  \item 9{,}72.
+  \item 12{,}0.
+\end{enumerate}
+\label{qe62}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 63 - [Somos/02/2022] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q168/02/2022]}}\label{qs63}
+Miopia trata-se de uma dificuldade para enxergar à distância. Via de regra é o resultado de um olho mais alongado que o normal, o que faz o foco se formar antes da retina.
+
+Para corrigir a miopia, uma pessoa passa a fazer o uso de lentes corretivas. Sem os óculos, os raios de luz, que atingem o olho paralelamente, formam um ângulo $\theta$ entre si, após convergirem no foco F dentro do olho, conforme a Figura 1.
+
+\begin{center}\textbf{Figura 1}\end{center}
+
+\begin{center}
+  \includegraphics[width=9.1cm]{figuras/Somos-02-2022-q168-enunciado1.png}
+\end{center}
+
+Com o uso das lentes, os raios se encontram exatamente no ponto R da retina, formando um novo ângulo entre si, de 60º, conforme a Figura 2.
+
+\begin{center}\textbf{Figura 2}\end{center}
+
+\begin{center}
+  \includegraphics[width=9.3cm]{figuras/Somos-02-2022-q168-enunciado2.png}
+\end{center}
+
+Sabe-se que os pontos S, F e R são colineares e a reta que os contém é bissetriz do ângulo formado entre os raios dentro do olho em ambos os casos. Além disso, SR = $\dfrac{4}{3}\cdot$ SF e a distância entre os raios luminosos no momento em que penetram o olho com as lentes é $\dfrac{8}{3}$ vezes a distância entre eles sem as lentes.
+
+Considere tg 15º = 0{,}3; tg 30º = 0{,}6 e tg 60º = 2.
+
+O valor de $\theta$ é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 30º
+  \item 45º
+  \item 50º
+  \item 60º
+  \item 100º
+\end{enumerate}
+\label{qe63}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 64 - [Somos/04/2022] - Questão 151 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q151/04/2022]}}\label{qs64}
+Um shopping center conta com duas escadas rolantes que se iniciam no mesmo andar, mas uma delas liga o piso térreo ao piso superior; e a outra, o piso térreo ao estacionamento, localizado no subsolo. O esquema indica um painel técnico informativo sobre essas escadas, trazendo alguns ângulos formados entre elas e o piso térreo.
+
+\begin{center}
+  \includegraphics[width=6.3cm]{figuras/Somos-04-2022-q151-enunciado.png}
+\end{center}
+
+Se o comprimento das escadas é de 20 metros, a distância vertical que separa o piso superior e o subsolo desse shopping é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10 m.
+  \item 17 m.
+  \item 27 m.
+  \item 34 m.
+  \item 40 m.
+\end{enumerate}
+\label{qe64}
+\end{blocoquestao}
+
+% ===== Questão 65 - [Bernoulli/05/2021] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q180/05/2021]}}\label{qs65}
+Um artesão criou um modelo para uma luminária conforme o projeto esboçado a seguir.
+
+\begin{center}
+  \includegraphics[width=6cm]{figuras/Bernoulli-05-2021-q180-enunciado.png}
+\end{center}
+
+Para o projeto, a medida da hipotenusa do maior triângulo foi definida como o dobro da medida da hipotenusa do triângulo mediano, que, por sua vez, era igual ao dobro da medida da hipotenusa do triângulo menor, representada pelo segmento $\overline{PQ}$, que, segundo o projeto, foi o local destinado à fixação de uma lâmpada.
+
+De acordo com o projeto desse artesão, a medida do segmento $\overline{PQ}$ é, em centímetro, igual a:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4
+  \item 8
+  \item 16
+  \item $4\sqrt{3}$
+  \item $8\sqrt{3}$
+\end{enumerate}
+\label{qe65}
+\end{blocoquestao}
+% ===== Questão 66 - [Bernoulli/06/2021] - Questão 138 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q138/06/2021]}}\label{qs66}
+Um monumento será instalado perpendicular ao solo no centro de uma praça. Apenas o monumento possui 10 m de altura e ele será instalado em um pedestal de x m de altura. Enquanto o monumento estava sendo instalado no pedestal, foram fixados cabos de aço que ligavam o topo do monumento ao solo distantes 7 m do pedestal, como mostra a ilustração a seguir, fora de escala.
+
+\begin{center}
+  \includegraphics[width=6.2cm]{figuras/Bernoulli-06-2021-q138-enunciado.png}
+\end{center}
+
+Considerando $\sqrt{3}\cong1{,}7$, a altura x do pedestal é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}90 m.
+  \item 3{,}00 m.
+  \item 3{,}99 m.
+  \item 4{,}05 m.
+  \item 6{,}01 m.
+\end{enumerate}
+\label{qe66}
+\end{blocoquestao}
+% ===== Questão 67 - [Bernoulli/06/2021] - Questão 166 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q166/06/2021]}}\label{qs67}
+As treliças são estruturas muito utilizadas na construção civil para suportar telhados de edificações. Ele apresenta como vantagens o seu baixo peso próprio e a capacidade de vencer grandes vãos, como pode ser visto na imagem a seguir:
+
+\begin{center}
+  \includegraphics[width=6.5cm]{figuras/Bernoulli-06-2021-q166-enunciado1.png}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: <http://www.ebanataw.com.br/>. Acesso em: 26 dez. 2019.\end{flushright}
+
+Considerando-se a seguinte treliça, com outro formato, o comprimento do segmento AB vale 4 m, EH vale 1{,}5 m e o ângulo $B\hat{A}C$ vale 30º.
+
+\begin{center}
+  \includegraphics[width=8cm]{figuras/Bernoulli-06-2021-q166-enunciado2.png}
+\end{center}
+
+Sendo $\sqrt{3}=1{,}7$, a quantidade linear de material necessário para construir a nova treliça vale, em metros, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 25{,}6.
+  \item 23{,}2.
+  \item 21{,}7.
+  \item 19{,}8.
+  \item 18{,}6.
+\end{enumerate}
+\label{qe67}
+\end{blocoquestao}
+% ===== Questão 68 - [Bernoulli/07/2021] - Questão 154 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q154/07/2021]}}\label{qs68}
+Uma torre de observação será instalada na beirada de uma fenda montanhosa para acompanhar o deslocamento de embarcações no rio que passa no vale no interior da fenda. A imagem a seguir mostra o projeto formulado pela equipe de construção.
+
+\begin{center}
+  \includegraphics[width=8cm]{figuras/Bernoulli-07-2021-q154-enunciado.png}
+\end{center}
+
+A altura da estrutura que sustentará a área de observação, no projeto, é de 10 m, considerando uma linha horizontal rente à beirada da fenda, e o ângulo que a haste $\overline{AB}$ dessa estrutura faz com essa linha horizontal é de 75°.
+
+Segundo o projeto, o comprimento da haste $\overline{AB}$, em metro, é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $10\sqrt{6}$
+  \item $8\left(\sqrt{6}-\sqrt{2}\right)$
+  \item $10\left(\sqrt{6}-\sqrt{2}\right)$
+  \item $8\left(\sqrt{6}+\sqrt{2}\right)$
+  \item $10\left(\sqrt{6}+\sqrt{2}\right)$
+\end{enumerate}
+\label{qe68}
+\end{blocoquestao}
+% ===== Questão 69 - [Bernoulli/Extra/2021] - Questão 149 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q149/Extra/2021]}}\label{qs69}
+Uma equipe de topógrafos estava fazendo o estudo de uma região plana e posicionou dois teodolitos iguais a certas distâncias de dois prédios, a 1 m do chão, conforme imagem. Para a medição do prédio mais alto, o ângulo de visão do teodolito com a horizontal foi de 30°, e para a medição do prédio mais baixo, o ângulo de visão do teodolito com a horizontal foi de 45°.
+
+\begin{center}
+  \includegraphics[width=14cm]{figuras/Bernoulli-Extra-2021-q149-enunciado.png}
+\end{center}
+
+Sabendo que, após as medições, a equipe constatou que as alturas dos prédios mais alto e mais baixo são, respectivamente, 60 m e 40 m, a soma das distâncias x e y dos teodolitos aos prédios é, em metro, de
+
+\begin{enumerate}[label=\Alph*)]
+  \item $59\sqrt{3}+39\sqrt{2}$.
+  \item $59\sqrt{3}+39$.
+  \item $20\sqrt{3}+39$.
+  \item $89\sqrt{2}+39$.
+  \item $89\sqrt{3}$.
+\end{enumerate}
+\label{qe69}
+\end{blocoquestao}
+% ===== Questão 70 - [Poliedro/02/2021] - Questão 154 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q154/02/2021]}}\label{qs70}
+Durante uma partida de basquete infantil, um jogador de 1{,}3 m situado sobre o ponto P da quadra enxerga a cesta, a 3{,}4 m de distância, sob um ângulo que forma 30° com a horizontal. Ao avançar uma determinada distância, ele passa a ocupar o ponto P', de onde enxerga a mesma cesta sob um ângulo que forma 45° com a horizontal. A figura a seguir ilustra a situação descrita.
+
+\begin{center}
+  \includegraphics[width=6cm]{figuras/Poliedro-02-2021-q154-enunciado.png}
+\end{center}
+
+Considere que as dimensões dos pés e da cabeça do jogador e da cesta são desprezíveis. Considere ainda $\sqrt{3}\cong 1{,}7$.
+
+Qual é a distância aproximada, em metro, dos pés do jogador até a cesta quando ele está na segunda posição indicada?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}7
+  \item 3{,}0
+  \item 3{,}4
+  \item 4{,}2
+  \item 5{,}1
+\end{enumerate}
+\label{qe70}
+\end{blocoquestao}
+% ===== Questão 71 - [Poliedro/03/2021] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q155/03/2021]}}\label{qs71}
+Devido a uma falha no sistema elétrico, incêndios ocorreram no 1º e no 3º andar de um edifício, de modo que duas pessoas ficaram presas pelas chamas em seus respectivos apartamentos, situados nesses dois pavimentos. Felizmente, as duas vítimas foram resgatadas, uma após a outra, com o auxílio de uma escada extensível. No resgate de cada morador, a escada ficou apoiada no chão, em um ponto P, e na parede do prédio, rente à janela por onde cada um deles escapou. A figura ilustra os apartamentos em que ocorreram os incêndios e a escada posicionada no momento de cada resgate.
+
+\begin{center}
+  \includegraphics[width=4.5cm]{figuras/Poliedro-03-2021-q155-enunciado.png}
+\end{center}
+
+No resgate do morador do 1º andar, a escada foi aberta até atingir uma extensão de 5{,}7 m e formar um ângulo $\theta$ com a horizontal. Em seguida, para o resgate do morador do 3º andar, a escada sofreu uma rotação de 30°, em relação à sua posição anterior, e foi aberta até que sua extensão atingisse a altura da janela do 3º andar.
+
+Considere que o seno do ângulo $\theta$ vale 0{,}6 e utilize 1{,}7 como aproximação para $\sqrt{3}$.
+
+No resgate do morador do 3º andar, a escada foi aberta até atingir uma extensão, em metro, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 9{,}00.
+  \item 9{,}12.
+  \item 10{,}35.
+  \item 11{,}40.
+  \item 12{,}00.
+\end{enumerate}
+\label{qe71}
+\end{blocoquestao}
+% ===== Questão 72 - [Poliedro/04/2021] - Questão 157 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q157/04/2021]}}\label{qs72}
+Ao decolar de um heliponto, um helicóptero descreveu uma trajetória retilínea ascendente, que formou um ângulo de 30° com a horizontal. Após percorrer 400 m ao longo dessa trajetória, o helicóptero passou a descrever uma nova trajetória, também retilínea e ascendente, mas que formou um ângulo de 60° com a horizontal. Ao longo dessa segunda trajetória, o helicóptero percorreu 300 m até interromper o deslocamento e permanecer em voo pairado.
+
+Com relação à altura do heliponto, a altura, em metro, atingida pelo helicóptero ao interromper o deslocamento é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item $200+150\sqrt{3}$.
+  \item $150+200\sqrt{3}$.
+  \item 350.
+  \item 600.
+  \item 700.
+\end{enumerate}
+\label{qe72}
+\end{blocoquestao}
+% ===== Questão 73 - [Poliedro/05/2021] - Questão 152 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q152/05/2021]}}\label{qs73}
+A figura trapezoidal representa a vista lateral de uma trave de futebol comprada por um clube para o seu centro de treinamento.
+
+\begin{center}
+  \includegraphics[width=6cm]{figuras/Poliedro-05-2021-q152-enunciado.png}
+\end{center}
+
+Sabe-se que a parte dessa estrutura que não fica em contato com o solo e que é representada pela base superior do trapézio mede 40 cm. Considere sen(53°) = 0{,}8 e cos(53°) = 0{,}6.
+
+O perímetro, em metro, da parte lateral dessa trave de futebol, correspondente ao trapézio ilustrado, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 7{,}2.
+  \item 8{,}0.
+  \item 9{,}0.
+  \item 9{,}6.
+  \item 10{,}4.
+\end{enumerate}
+\label{qe73}
+\end{blocoquestao}
+% ===== Questão 74 - [Somos/05/2021] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q163/05/2021]}}\label{qs74}
+Um observador deseja estimar o número de degraus idênticos e sequenciais que existem em um lance de escadas. Para tanto, ele realiza a medição do comprimento da base horizontal do lance e da altura de um único degrau (o primeiro), registrando 4{,}5 m e 14{,}4 cm [considere como $\left(\dfrac{25}{3}\right)\cdot\sqrt{3}$ cm], respectivamente. Ademais, o observador usa um teodolito (instrumento óptico de alta precisão) para quantificar o ângulo compreendido entre o ponto de contato do primeiro degrau com o chão e o topo do lance de escadas, chegando ao valor de 30º (ver figura abaixo).
+
+\begin{center}
+  \includegraphics[width=8cm]{figuras/Somos-05-2021-q163-enunciado.png}
+\end{center}
+
+Qual o número de degraus no lance de escadas?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 8.
+  \item 12.
+  \item 14.
+  \item 18.
+  \item 22.
+\end{enumerate}
+\label{qe74}
+\end{blocoquestao}
+% ===== Questão 75 - [SAS/01/2021] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q148/01/2021]}}\label{qs75}
+Para medir a altura de um prédio, um engenheiro posicionou um teodolito de 1{,}5 m de altura a 32 m de distância do prédio, mirando o topo deste sob um ângulo de medida $\alpha$. Ao caminhar 20 m em linha reta em direção ao prédio e posicionar novamente o teodolito, o engenheiro passou a mirar o topo do prédio sob um ângulo de medida $2\alpha$.
+
+Nessas condições, qual é a altura, em metro, do prédio?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12{,}0
+  \item 13{,}5
+  \item 14{,}5
+  \item 16{,}0
+  \item 17{,}5
+\end{enumerate}
+\label{qe75}
+\end{blocoquestao}
+% ===== Questão 76 - [SAS/01/2021] - Questão 164 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q164/01/2021]}}\label{qs76}
+Um painel de vidro retangular de comprimento L e espessura desprezível, ao ser transportado para a sala de uma casa por dois corredores perpendiculares, I e II, com larguras constantes e iguais a, respectivamente, 3 m e 4 m, formou um ângulo de medida $\theta$ com uma das paredes do corredor I, conforme indica a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=7cm]{figuras/SAS-01-2021-q164-enunciado.png}
+\end{center}
+
+O comprimento (L) do painel, em função ângulo $\theta$, é dado por
+
+\begin{enumerate}[label=\Alph*)]
+  \item $L=3\cdot\text{cossec}\,\theta+4\cdot\sec\theta$
+  \item $L=3\cdot\cos\theta+4\cdot\text{sen}\,\theta$
+  \item $L=3\cdot\text{cotg}\,\theta+4\cdot\text{tg}\,\theta$
+  \item $L=3\cdot\text{cossec}\,\theta$
+  \item $L=4\cdot\sec\theta$
+\end{enumerate}
+\label{qe76}
+\end{blocoquestao}
+% ===== Questão 77 - [SAS/01/2021] - Questão 176 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q176/01/2021]}}\label{qs77}
+Certa área do terreno de uma chácara foi destinada à criação de galinhas. Para cercar essa área, foram utilizadas três telas de arame de comprimento x, em metro. No entanto, essas telas acabaram sendo insuficientes para cercar a área pretendida, de modo que foi necessário improvisar o restante da cerca com telas de náilon de medidas de 5 m, 5 m e 9 m. A figura a seguir representa o galinheiro, em formato triangular, já cercado.
+
+\begin{center}
+  \includegraphics[width=7cm]{figuras/SAS-01-2021-q176-enunciado.png}
+\end{center}
+
+Sabe-se que o cosseno do ângulo $\theta$ vale 0{,}6 e que a área (A) do triângulo PQR é dada pela fórmula $A=\dfrac{PQ\cdot PR\cdot\text{sen}\,\theta}{2}$.
+
+A área do galinheiro, em m$^2$, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 288.
+  \item 192.
+  \item 144.
+  \item 96.
+  \item 48.
+\end{enumerate}
+\label{qe77}
+\end{blocoquestao}
+% ===== Questão 78 - [SAS/02/2021] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q148/02/2021]}}\label{qs78}
+Devido a uma falha no sistema elétrico de um prédio, ocorreram incêndios no 1º e no 3º andares. De cada um dos dois andares, um morador foi resgatado com o auxílio de uma escada extensível. O equipamento ficou apoiado no chão, em um ponto P, e na parede do prédio, rente à janela por onde cada um deles escapou. A figura a seguir ilustra os apartamentos em que ocorreram os incêndios e a escada posicionada no momento de cada resgate.
+
+\begin{center}
+  \includegraphics[width=6.5cm]{figuras/SAS-02-2021-q148-enunciado.png}
+\end{center}
+
+No resgate do morador do 1º andar, a escada foi aberta até atingir uma extensão de 5{,}7 m, formando um ângulo $\theta$ com a horizontal. Em seguida, para o resgate do morador do 3º andar, a escada sofreu uma rotação de 30°, em relação à sua posição anterior, e foi aberta até que sua extensão atingisse a altura da janela do 3º andar.
+
+Sabe-se que o seno do ângulo $\theta$ vale 0{,}6. Utilize 1{,}7 como aproximação para $\sqrt{3}$.
+
+No resgate do morador do 3º andar, a escada foi aberta até atingir uma extensão, em metro, mais próxima de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 9{,}00.
+  \item 9{,}12.
+  \item 10{,}35.
+  \item 11{,}40.
+  \item 12{,}00.
+\end{enumerate}
+\label{qe78}
+\end{blocoquestao}
+% ===== Questão 79 - [SAS/03/2021] - Questão 154 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q154/03/2021]}}\label{qs79}
+O ângulo de abertura de uma lâmpada é o termo referente ao grau em que uma determinada quantidade de luz é emitida. Essa medida é importante para se criar iluminação adequada e que esteja em harmonia com o ambiente no qual a lâmpada é inserida.
+
+\begin{flushright}\footnotesize Disponível em: https://www.eurolume.com.br. Acesso em: 27 nov. 2020. (adaptado)\end{flushright}
+
+O esquema a seguir traz exemplos de fontes luminosas com diferentes ângulos de abertura.
+
+\begin{center}
+  \includegraphics[width=7cm]{figuras/SAS-03-2021-q154-enunciado.png}
+\end{center}
+
+Pretende-se instalar uma lâmpada sobre um balcão de 10 m de comprimento, de modo que ela fique posicionada exatamente acima do ponto central do balcão e que toda a luz emitida por ela seja projetada exatamente sobre o comprimento do móvel.
+
+Sabendo que a lâmpada será posicionada 5 m acima desse balcão, o ângulo de abertura dela deve ser de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 30°.
+  \item 45°.
+  \item 60°.
+  \item 90°.
+  \item 120°.
+\end{enumerate}
+\label{qe79}
+\end{blocoquestao}
+% ===== Questão 80 - [SAS/04/2021] - Questão 175 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q175/04/2021]}}\label{qs80}
+Certo teleférico parte de um ponto A em direção ao topo de um morro, localizado no ponto C, a uma altura ($\overline{CO}$) de 396 m da horizontal ($\overline{AO}$). Para fins de segurança, existe uma cabine, localizada no ponto B, que é utilizada única e exclusivamente para a manutenção do equipamento em caso de necessidade, conforme indica a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=7cm]{figuras/SAS-04-2021-q175-enunciado.png}
+\end{center}
+
+Sabe-se que o ângulo formado entre a linha do teleférico e a horizontal é de 30° e que a distância entre a cabine de manutenção e o ponto de desembarque, no topo do morro, equivale ao dobro da distância entre a cabine de manutenção e o ponto de embarque (ponto A).
+
+Nessas condições, a distância entre o ponto de embarque e a cabine de manutenção é, em metro, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 264
+  \item 528
+  \item 792
+  \item $88\sqrt{3}$
+  \item $264\sqrt{3}$
+\end{enumerate}
+\label{qe80}
+\end{blocoquestao}
+% ===== Questão 81 - [SAS/06/2021] - Questão 166 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q166/06/2021]}}\label{qs81}
+Ao decolar de um heliporto, um helicóptero se movimentou em uma trajetória retilínea ascendente, formando um ângulo de 30° em relação à horizontal. Após percorrer 400 m ao longo dessa trajetória, o helicóptero passou a percorrer uma nova trajetória, também retilínea e ascendente, mas formando um ângulo de 60° em relação à horizontal. Ao longo dessa segunda trajetória, o helicóptero percorreu 300 m.
+
+Em relação à altura do heliporto, a altura atingida pelo helicóptero, em metro, foi de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 700
+  \item 600
+  \item 350
+  \item $150+200\sqrt{3}$
+  \item $200+150\sqrt{3}$
+\end{enumerate}
+\label{qe81}
+\end{blocoquestao}
+% ===== Questão 82 - [Bernoulli/05/2020] - Questão 176 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q176/05/2020]}}\label{qs82}
+Um dos calendários mais pedidos em determinada gráfica é o calendário de mesa. Para a impressão da estrutura interna desses calendários, o \textit{designer} responsável enviou para a gráfica o modelo apresentado na figura, em que a parte lateral corresponde a triângulos isósceles.
+
+\begin{center}
+  \includegraphics[width=0.7\linewidth]{figuras/Bernoulli-05-2020-q176-enunciado.png}
+\end{center}
+
+Com base no modelo enviado pelo \textit{designer}, o responsável pela impressão seleciona o papel em que será impresso o calendário, sendo o seu comprimento na vertical o mesmo do lado do triângulo de medida L.
+
+Desse modo, qual é a medida, em centímetro, do comprimento vertical do papel que será usado nesse calendário da gráfica?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5
+  \item 10
+  \item $5\sqrt{2}$
+  \item $\dfrac{10\sqrt{2}}{3}$
+  \item $\dfrac{5\sqrt{3}}{3}$
+\end{enumerate}
+\label{qe82}
+\end{blocoquestao}
+% ===== Questão 83 - [Bernoulli/06/2020] - Questão 144 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q144/06/2020]}}\label{qs83}
+Um clube de esportes radicais realizou um projeto de uma tirolesa, proporcionando ao aventureiro uma vista panorâmica do local, conforme a figura a seguir:
+
+\begin{center}
+  \includegraphics[width=0.6\linewidth]{figuras/Bernoulli-06-2020-q144-enunciado.png}
+\end{center}
+
+Essa tirolesa terá como pontos de partida e chegada o topo de duas estruturas medindo 25 m e 3 m de altura, respectivamente.
+
+Da estrutura menor até o topo da estrutura maior, a inclinação $x$ do cabo, completamente esticado, possui a tangente igual a $\dfrac{\sqrt{3}}{3}$.
+
+Quantos metros de cabo serão necessários para a instalação da tirolesa?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 11 m
+  \item 12 m
+  \item 22 m
+  \item 44 m
+  \item 50 m
+\end{enumerate}
+\label{qe83}
+\end{blocoquestao}
+% ===== Questão 84 - [Bernoulli/06/2020] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q180/06/2020]}}\label{qs84}
+O uso de painéis solares vem se tornando cada vez mais comum nas residências. Um dos fatores que devem ser levados em conta ao se instalar esses painéis é a localização geográfica, pois a incidência solar é diferente dependendo da latitude.
+
+A tabela a seguir apresenta a inclinação do painel para que seja obtida a maior eficiência energética em cinco estados brasileiros e o valor do seno desses ângulos para eventuais cálculos de inclinação do painel.
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Estado} & Alagoas & Rio de Janeiro & São Paulo & Santa Catarina & Rio Grande do Sul \\ \hline
+\textbf{Inclinação} & 15° & 22° & 25° & 32° & 40° \\ \hline
+\textbf{Seno} & 0{,}26 & 0{,}38 & 0{,}42 & 0{,}53 & 0{,}64 \\ \hline
+\end{tabular}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: http://maisengenharia.altoqi.com.br. Acesso em: 24 jun. 2020 (Adaptação).\end{flushright}
+
+Uma empresa instalou um painel solar em uma dessas localidades seguindo a orientação apresentada na tabela, sendo que o esboço do projeto de instalação está representado na figura, com a altura $h$ e a inclinação $\alpha$ adotadas.
+
+\begin{center}
+  \includegraphics[width=0.35\linewidth]{figuras/Bernoulli-06-2020-q180-enunciado.png}
+\end{center}
+
+Sabendo que esse painel solar tem 2{,}5 m de comprimento, então, de acordo com a tabela, ele foi instalado no seguinte estado:
+
+\begin{enumerate}[label=\Alph*)]
+  \item Alagoas.
+  \item Rio de Janeiro.
+  \item São Paulo.
+  \item Santa Catarina.
+  \item Rio Grande do Sul.
+\end{enumerate}
+\label{qe84}
+\end{blocoquestao}
+% ===== Questão 85 - [Bernoulli/07/2020] - Questão 143 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q143/07/2020]}}\label{qs85}
+A ABNT (Associação Brasileira de Normas Técnicas) define na Norma Técnica NBR 14350 a segurança de brinquedos de \textit{playground}. De acordo com essa norma, os escorregadores não devem ser inclinados em um ângulo superior a 37° em relação à horizontal e o segmento final desse brinquedo deve ficar a não mais de 420 mm acima do nível do chão.
+
+\begin{flushright}\footnotesize Disponível em: https://gsea.com.br. Acesso em: 20 ago. 2020 (Adaptação).\end{flushright}
+
+Seguindo as orientações da ABNT, um engenheiro construiu em um parque um escorregador de comprimento 6{,}5 m com as medidas máximas especificadas na NBR 14350, conforme a imagem.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/Bernoulli-07-2020-q143-enunciado.png}
+\end{center}
+
+Considerando sen(37°) = 0{,}6 e cos(37°) = 0{,}8, a altura total do brinquedo é, aproximadamente, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3{,}90 m.
+  \item 4{,}32 m.
+  \item 5{,}20 m.
+  \item 5{,}62 m.
+  \item 8{,}10 m.
+\end{enumerate}
+\label{qe85}
+\end{blocoquestao}
+% ===== Questão 86 - [Bernoulli/07/2020] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q177/07/2020]}}\label{qs86}
+Uma peça de madeira circular, com centro C e raio r, será cortada por um marceneiro para compor um móvel projetado por um artista plástico. De acordo com o projeto enviado ao marceneiro, a distância entre a linha de corte e o centro da peça é metade do raio. Além disso, os raios AC e BC precisam ser riscados na peça, pois neles haverá uma junção de outras peças de madeira que serão coladas posteriormente.
+
+O projeto que foi enviado ao marceneiro está apresentado na imagem a seguir.
+
+\begin{center}
+  \includegraphics[width=0.4\linewidth]{figuras/Bernoulli-07-2020-q177-enunciado.png}
+\end{center}
+
+O ângulo $\alpha$, entre o raio AC e a linha de corte, encontrado pelo marceneiro ao riscar o raio AC na peça, mede
+
+\begin{enumerate}[label=\Alph*)]
+  \item 15º.
+  \item 30º.
+  \item 45º.
+  \item 60º.
+  \item 90º.
+\end{enumerate}
+\label{qe86}
+\end{blocoquestao}
+% ===== Questão 87 - [Bernoulli/08/2020] - Questão 176 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q176/08/2020]}}\label{qs87}
+O farol de São Thomé, em Campos dos Goytacazes, fica a 200 metros da Avenida Olavo Saldanha, que se assemelha a uma reta, conforme a imagem. O feixe luminoso unidirecional do farol acende de acordo com o horário do pôr do Sol e faz a volta completa em 2 minutos, sendo que a velocidade do farol é constante. À medida que o farol gira, em torno de si mesmo, a luz percorre a avenida, por um período de tempo, de A até B.
+
+\begin{center}
+  \includegraphics[width=0.3\linewidth]{figuras/Bernoulli-08-2020-q176-enunciado.png}
+\end{center}
+
+Ao passar pela Avenida Olavo Saldanha, no ponto mais próximo do farol, uma pessoa é iluminada pelo feixe de luz. Percorrendo a avenida, no mesmo sentido do feixe, a pessoa é novamente iluminada após 2 minutos e 15 segundos.
+
+Nesse intervalo de tempo, a distância, em metro, que a pessoa percorreu foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item 141{,}4.
+  \item 157{,}0.
+  \item 200{,}0.
+  \item 225{,}0.
+  \item 282{,}8.
+\end{enumerate}
+\label{qe87}
+\end{blocoquestao}
+% ===== Questão 88 - [Bernoulli/09/2020] - Questão 167 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q167/09/2020]}}\label{qs88}
+Uma costureira vai cortar um retalho de tecido em formato de triângulo retângulo, dividindo um de seus ângulos agudos ao meio, conforme a imagem. O outro ângulo agudo do retalho mede 50° e um de seus lados, que representa um dos catetos do triângulo, mede 10 cm.
+
+\begin{center}
+\includegraphics[width=0.38\linewidth]{figuras/Bernoulli-09-2020-q167-enunciado1.png}\hspace{0.05\linewidth}\includegraphics[width=0.4\linewidth]{figuras/Bernoulli-09-2020-q167-enunciado2.png}
+\end{center}
+
+Após o corte do retalho, o tecido em formato de triângulo retângulo resultante ficou com a medida do menor lado igual a 3{,}6 cm.
+
+Dessa maneira, qual era a medida aproximada original x do cateto do triângulo que sofreu o corte?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4{,}67 cm
+  \item 7{,}20 cm
+  \item 8{,}27 cm
+  \item 10{,}80 cm
+  \item 11{,}87 cm
+\end{enumerate}
+\label{qe88}
+\end{blocoquestao}
+% ===== Questão 89 - [Bernoulli/10/2020] - Questão 157 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q157/10/2020]}}\label{qs89}
+A figura a seguir representa parte de um terreno que será utilizado para o plantio de quatro tipos diferentes de culturas. AECD é um retângulo, AE//DC e CE = 1,000 m. Todos os segmentos da figura representam cercas que foram construídas para dividir o terreno em quatro partes. Tudo estava pronto para receber as plantações, porém, após uma chuva forte, toda a cerca ao longo do segmento AB foi destruída.
+
+\begin{center}
+  \includegraphics[width=0.2\linewidth]{figuras/Bernoulli-10-2020-q157-enunciado.png}
+\end{center}
+
+Um profissional que foi chamado para refazer essa parte da cerca, sendo seu rendimento médio de trabalho de 100 m a cada 3 dias, finalizará o trabalho em
+
+\begin{enumerate}[label=\Alph*)]
+  \item 45 dias.
+  \item 42 dias.
+  \item 39 dias.
+  \item 38 dias.
+  \item 35 dias.
+\end{enumerate}
+\label{qe89}
+\end{blocoquestao}
+% ===== Questão 90 - [Bernoulli/Extra I/2020] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q150/Extra I/2020]}}\label{qs90}
+Em uma faculdade, para facilitar a acessibilidade a duas áreas, área 1 e área 2, um arquiteto foi contratado para elaborar um projeto de construção de uma rampa. De acordo com as informações recebidas, ele criou um projeto que incluía a imagem a seguir.
+
+\begin{center}
+  \includegraphics[width=0.65\linewidth]{figuras/Bernoulli-Extra-I-2020-q150-enunciado.png}
+\end{center}
+
+Ao receber o projeto, o responsável pela construção informou que, se a rampa fosse construída como no projeto, ela seria muito inclinada, o que impossibilitaria o acesso de pessoas com dificuldade de mobilidade. Com isso, ele sugeriu que houvesse uma mudança no projeto, alterando o cosseno do ângulo $\alpha$ para 0{,}8 e aumentando a distância entre o início da rampa e o ponto P em 2 m.
+
+Sabendo que o projeto foi alterado conforme as sugestões, qual é o novo comprimento da rampa?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6{,}0 m
+  \item 6{,}8 m
+  \item 7{,}5 m
+  \item 12{,}0 m
+  \item 14{,}0 m
+\end{enumerate}
+\label{qe90}
+\end{blocoquestao}
+% ===== Questão 91 - [Bernoulli/Extra II/2020] - Questão 167 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q167/Extra II/2020]}}\label{qs91}
+Em um parque de diversões, a tirolesa é a atividade radical que atrai mais pessoas. Essa atração está montada sobre duas estruturas triangulares, as quais são unidas por um cabo de aço AB, fixado nos vértices A e B das estruturas, e têm o vértice C em comum, conforme ilustrado a seguir.
+
+\begin{center}
+  \includegraphics[width=0.7\linewidth]{figuras/Bernoulli-Extra-II-2020-q167-enunciado.png}
+\end{center}
+
+Sabe-se que a menor estrutura é um triângulo equilátero cuja distância do ponto A ao solo mede 5 m, e a maior estrutura é um triângulo isósceles cuja distância do ponto B ao solo mede 20 m e os ângulos congruentes medem 30°.
+
+De acordo com as informações, o comprimento do cabo de aço AB, que se encontra totalmente esticado, é, em metro:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{40\sqrt{3}}{3}$
+  \item $\dfrac{50\sqrt{3}}{3}$
+  \item $\dfrac{55\sqrt{3}}{3}$
+  \item $\dfrac{65\sqrt{3}}{3}$
+  \item $\dfrac{70\sqrt{3}}{3}$
+\end{enumerate}
+\label{qe91}
+\end{blocoquestao}
+% ===== Questão 92 - [Poliedro/Digital 01/2020] - Questão 37 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q37/Digital 01/2020]}}\label{qs92}
+Em condições bem específicas, uma aeronave pode ser abastecida com combustível durante o voo, o que requer o apoio de um avião-tanque. Nessa operação, o avião-tanque deve sobrevoar a aeronave a ser abastecida, mantendo-se ligeiramente à frente desta, de forma que a ponta livre da mangueira do sistema de transmissão de combustível, que tem aproximadamente 10 metros de comprimento, possa alcançar o receptor de combustível da aeronave em reabastecimento. Devido às condições de voo durante esse processo, a mangueira não fica na vertical, e sim disposta transversalmente entre os aviões, conforme a imagem a seguir.
+
+\begin{center}
+  \includegraphics[width=0.45\linewidth]{figuras/Poliedro-Digital-01-2020-q37-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: https://newsavia.com. Acesso em: 10 jan. 2020.\end{flushright}
+
+Suponha que, durante um abastecimento aéreo, em que os dois aviões voam horizontalmente à mesma velocidade constante, o acoplamento entre a extremidade da mangueira e o receptor de combustível da aeronave em abastecimento seja feito a um ângulo de 60° com a horizontal, mantendo-se assim até o final do processo. Considere que a distância entre os aviões nessa situação seja a mesma que separa as horizontais que compreendem o início e o fim da mangueira do sistema de transmissão de combustível.
+
+Com base nessas informações, na realização desse abastecimento, as duas aeronaves voam separadas por uma distância vertical, em metro, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5.
+  \item 6.
+  \item $5\sqrt{2}$.
+  \item $5\sqrt{3}$.
+  \item 10.
+\end{enumerate}
+\label{qe92}
+\end{blocoquestao}
+% ===== Questão 93 - [Poliedro/Digital 01/2020] - Questão 50 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q50/Digital 01/2020]}}\label{qs93}
+As margens de certo trecho de um rio são paralelas. Dois pontos, A e B, presentes nessas margens, são ligados por uma ponte retilínea, conforme mostrado na figura a seguir. Uma pessoa situada no ponto C da margem, distante 60 m de B, deseja chegar até o ponto A caminhando rente à margem até o ponto B e, em seguida, cruzando a ponte. Sabe-se que, da posição em que se encontra, o ângulo de visão dessa pessoa, delimitado pelos pontos A e B, mede 30°.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/Poliedro-Digital-01-2020-q50-enunciado.png}
+\end{center}
+
+Considerando $\sqrt{3}\cong 1{,}7$, qual a distância, em metro, que essa pessoa irá percorrer de C até A?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 90
+  \item 94
+  \item 111
+  \item 162
+  \item 166
+\end{enumerate}
+\label{qe93}
+\end{blocoquestao}
+% ===== Questão 94 - [SAS/01/2020] - Questão 154 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q154/01/2020]}}\label{qs94}
+Uma festa será realizada em um salão com o formato do triângulo retângulo ABC da imagem a seguir.
+
+\begin{center}
+  \includegraphics[width=0.45\linewidth]{figuras/SAS-01-2020-q154-enunciado.png}
+\end{center}
+
+Para iluminar o salão, um fio com luzes pontuais será fixado do ponto C ao ponto P, localizado no lado $\overline{AB}$. Sabe-se que cada luz pontual equidista dos lados $\overline{AC}$ e $\overline{BC}$.
+
+Se $\overline{BC}$ mede $12\sqrt{3}$ metros, o comprimento do fio $\overline{CP}$, em metro, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 9
+  \item $6\sqrt{3}$
+  \item 12
+  \item $3\sqrt{21}$
+  \item 18
+\end{enumerate}
+\label{qe94}
+\end{blocoquestao}
+% ===== Questão 95 - [SAS/01/2020] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q180/01/2020]}}\label{qs95}
+Uma artesã produz brincos com estampas variadas a partir de setores circulares, como o modelo mostrado na imagem a seguir.
+
+\begin{center}
+  \includegraphics[width=0.4\linewidth]{figuras/SAS-01-2020-q180-enunciado.png}
+\end{center}
+
+Os segmentos $\overline{AB}$ e $\overline{AC}$, bem como os arcos DE e BC, são feitos de aço de espessura desprezível. Na região situada entre os arcos DE e BC, são colocados três aros circulares de mesmo raio \textit{r} de modo que os pontos de contato dos círculos com os raios dos setores e com os arcos são pontos de tangência. Esses arranjos são feitos de forma que o ângulo central D$\hat{\text{A}}$E meça 60° e o raio do setor ADE meça 5 centímetros.
+
+A medida, em centímetro, do raio \textit{r} de cada aro equivale a
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{5}{\text{sen}\,10^{\circ}-1}$
+  \item $\dfrac{5\cdot\text{tg}\,10^{\circ}}{1-\text{tg}\,10^{\circ}}$
+  \item $\dfrac{5\cdot\text{sen}\,10^{\circ}}{1-\text{sen}\,10^{\circ}}$
+  \item $\dfrac{5}{\cos 10^{\circ}-1}$
+  \item $5\cdot\text{sen}\,10^{\circ}$
+\end{enumerate}
+\label{qe95}
+\end{blocoquestao}
+% ===== Questão 96 - [SAS/02/2020] - Questão 161 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q161/02/2020]}}\label{qs96}
+Uma ponta de flecha é feita em formato de um quadrilátero que possui dois pares de lados consecutivos e congruentes. Os lados congruentes formam 45° e 135° entre si, e os lados não congruentes formam um ângulo reto, como na imagem.
+
+\begin{center}
+  \includegraphics[width=0.55\linewidth]{figuras/SAS-02-2020-q161-enunciado.png}
+\end{center}
+
+Considere que $\cos\left(\dfrac{\alpha}{2}\right) = \sqrt{\dfrac{1 + \cos\alpha}{2}}$, em que $\alpha$ é medido em grau e cosseno de 45° é $\dfrac{\sqrt{2}}{2}$.
+
+Se o maior lado do quadrilátero mede 50 mm, então a distância, em milímetro, entre os vértices mais distantes desse quadrilátero é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{50}{\sqrt{2+\sqrt{2}}}$
+  \item $\dfrac{100}{\sqrt{2+\sqrt{2}}}$
+  \item $\dfrac{100}{\sqrt{1+\sqrt{2}}}$
+  \item $\dfrac{50}{\sqrt{2-\sqrt{2}}}$
+  \item $\dfrac{100}{\sqrt{2-\sqrt{2}}}$
+\end{enumerate}
+\label{qe96}
+\end{blocoquestao}
+% ===== Questão 97 - [SAS/02/2020] - Questão 170 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q170/02/2020]}}\label{qs97}
+O professor David Percy, da Universidade de Salford, na Inglaterra, diz que a maioria das vagas dos estacionamentos foi planejada erroneamente, com espaços posicionados em ângulos de 90 graus em relação às faixas de acesso. Segundo ele, se elas forem posicionadas em ângulos de 45 graus, os carros conseguirão entrar e sair de forma mais fácil e rápida, e os \textit{designers} conseguirão criar mais vagas no estacionamento.
+
+\begin{flushright}\footnotesize Disponível em: https://br.noticias.yahoo.com. Acesso em: 21 out. 2019. (adaptado)\end{flushright}
+
+Uma engenheira planeja um estacionamento seguindo as orientações descritas pelo professor David Percy, conforme a imagem a seguir.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/SAS-02-2020-q170-enunciado.png}
+\end{center}
+
+Considere 1{,}4 como aproximação para $\sqrt{2}$ e que a largura padrão de um automóvel é de 1{,}80 m. Considere ainda que devem ser reservados 25 cm de margem de segurança de cada lado das linhas que delimitam as vagas.
+
+Nessa situação, a distância D, em metro, é mais aproximada de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2{,}05.
+  \item 2{,}30.
+  \item 2{,}90.
+  \item 3{,}25.
+  \item 3{,}55.
+\end{enumerate}
+\label{qe97}
+\end{blocoquestao}
+% ===== Questão 98 - [SAS/05/2020] - Questão 164 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q164/05/2020]}}\label{qs98}
+Para medir a altura de uma montanha, um alpinista considerou dois pontos no solo, A e B, de mesma altitude e distantes 2,100 metros um do outro, e, a partir deles, mediu os ângulos de visada, $\alpha$ e $\beta$, para o ponto C no topo dessa montanha, conforme indicado na figura a seguir.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/SAS-05-2020-q164-enunciado.png}
+\end{center}
+
+Considere que os ângulos de visada obtidos pelo alpinista a partir dos pontos A e B são, respectivamente, 36° e 54° e que o cos 36° = 0{,}8.
+
+A altura, em metro, dessa montanha em relação ao solo é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1,575.
+  \item 2,625.
+  \item 2,700.
+  \item 2,800.
+  \item 3,600.
+\end{enumerate}
+\label{qe98}
+\end{blocoquestao}
+% ===== Questão 99 - [SAS/07/2020] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q155/07/2020]}}\label{qs99}
+Com os constantes transbordamentos de um córrego de margens paralelas devido às fortes chuvas que ocorrem anualmente em determinada cidade, a prefeitura contratou uma empresa de engenharia para construir uma ponte que proporcione mais segurança aos pedestres que passeiam pela região. O formato e algumas medidas dessa ponte estão indicados na figura a seguir.
+
+\begin{center}
+  \includegraphics[width=0.4\linewidth]{figuras/SAS-07-2020-q155-enunciado.png}
+\end{center}
+
+Desconsiderando a espessura das paredes dessa ponte, a largura, em metro, desse córrego é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10
+  \item 18
+  \item $4\sqrt{3}+6$
+  \item $6\sqrt{2}+6$
+  \item $12\sqrt{2}+6$
+\end{enumerate}
+\label{qe99}
+\end{blocoquestao}
+% ===== Questão 100 - [Bernoulli/03/2019] - Questão 159 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q159/03/2019]}}\label{qs100}
+Gabriel ganhou de presente um \textit{drone}. Certo dia, ele e seu irmão Tomás fizeram a seguinte brincadeira:
+
+Tomás colocou o \textit{drone} no chão, no ponto D, e em seguida Gabriel, localizado no ponto A, levantou o \textit{drone} até o ponto C, situado a 2 metros do ponto D, formando um ângulo de 30° (D\^{A}C) com a horizontal.
+
+Depois, com o \textit{drone} ainda no ponto C, ele o subiu até o ponto B, formando agora um ângulo de 45° (D\^{A}B) com a horizontal, como mostra a figura a seguir:
+
+\begin{center}
+  \includegraphics[width=0.33\linewidth]{figuras/Bernoulli-03-2019-q159-enunciado.png}
+\end{center}
+
+Considerando $\sqrt{3} \cong 1{,}73$, a medida, em metros, da distância entre os pontos B e C é, aproximadamente, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}73.
+  \item 1{,}47.
+  \item 1{,}73.
+  \item 2{,}46.
+  \item 3{,}46.
+\end{enumerate}
+\label{qe100}
+\end{blocoquestao}
+% ===== Questão 101 - [Bernoulli/04/2019] - Questão 143 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q143/04/2019]}}\label{qs101}
+Para a construção de uma estrutura que será utilizada na sustentação de uma tenda, foi utilizado o seguinte modelo:
+
+\begin{center}
+  \includegraphics[width=0.35\linewidth]{figuras/Bernoulli-04-2019-q143-enunciado.png}
+\end{center}
+
+Nele, a altura H da tenda é constante e diferente de D$_1$, podendo variar os valores de D$_1$ e D$_2$, em metros, e $\theta$, em graus. D$_2$ é o comprimento do cabo de sustentação da tenda, D$_1$ é a distância do pino de fixação P, que prende o cabo ao solo até o ponto O, pé da perpendicular OQ, que representa a altura da tenda, e $\theta$, representa a inclinação do cabo em relação à horizontal.
+
+O comprimento do cabo D$_2$, em metros, pode ser escrito, em função de D$_1$ e $\theta$, como:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{D_1}{\cos\theta}$
+  \item $\dfrac{\cos\theta}{D_1}$
+  \item $\dfrac{D_1}{\operatorname{sen}\theta}$
+  \item $D_1\cdot\operatorname{sen}\theta$
+  \item $D_1\cdot\cos\theta$
+\end{enumerate}
+\label{qe101}
+\end{blocoquestao}
+% ===== Questão 102 - [Bernoulli/05/2019] - Questão 149 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q149/05/2019]}}\label{qs102}
+Em uma pequena cidade do interior do estado de Goiás, um grupo de garotos avistou um objeto voador não identificado, que, segundo eles, voava em trajetória retilínea e paralela ao solo. Procuraram, então, a ajuda de um professor de Física para que, juntos, pudessem descobrir mais fatos sobre o ocorrido.
+
+Na simulação, o professor fez um esquema e definiu que, na primeira vez que o objeto apareceu, ele foi visto sob um ângulo de 60° (na posição P$_1$). Antes de desaparecer, foi avistado do mesmo ponto inicial, sob um ângulo de 30° (na posição P$_2$). Ainda, segundo o relato do grupo, o objeto trafegava a uma altura estimada de 8,000 m em relação ao solo. De acordo com os depoimentos, os garotos conseguiram avistar o objeto apenas no trajeto entre os pontos P$_1$ e P$_2$ destacados na figura a seguir:
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/Bernoulli-05-2019-q149-enunciado.png}
+\end{center}
+
+Desprezando a altura do menino retratado no esquema, a trajetória P$_1$P$_2$, em quilômetros, vista pelos garotos foi de
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{16\sqrt{6}}{3}$
+  \item $\dfrac{16\sqrt{2}}{3}$
+  \item $\dfrac{8\sqrt{3}}{3}$
+  \item $\dfrac{16\sqrt{3}}{3}$
+  \item $\dfrac{16\sqrt{3}}{5}$
+\end{enumerate}
+\label{qe102}
+\end{blocoquestao}
+% ===== Questão 103 - [Poliedro/02/2019] - Questão 51 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q51/02/2019]}}\label{qs103}
+Para alcançar a lâmpada de um lustre fixado em uma parede perpendicular ao chão, o zelador de um prédio apoia uma escada exatamente na parte inferior do lustre, o qual dista 3 m do chão, formando um ângulo de 45° entre a escada e a parede, conforme mostrado na figura 1.
+
+\begin{center}\textbf{Figura 1}\end{center}
+\begin{center}
+  \includegraphics[width=0.4\linewidth]{figuras/Poliedro-02-2019-q51-enunciado1.png}
+\end{center}
+
+Após o zelador subir alguns degraus, a escada desliza até parar em uma pedra que está no chão, de modo que a escada passa a formar um ângulo de 60° com a parede, conforme mostrado na figura 2.
+
+\begin{center}\textbf{Figura 2}\end{center}
+\begin{center}
+  \includegraphics[width=0.4\linewidth]{figuras/Poliedro-02-2019-q51-enunciado2.png}
+\end{center}
+
+Considere o perfil da escada representada nas figuras como elemento linear e adote $\sqrt{2} = 1{,}4$. Sendo assim, na situação representada pela figura 2, a distância entre a parte inferior do lustre e a extremidade da escada mais próxima a ele é aproximadamente igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}06 m.
+  \item 0{,}75 m.
+  \item 0{,}9 m.
+  \item 1{,}5 m.
+  \item 2{,}1 m.
+\end{enumerate}
+\label{qe103}
+\end{blocoquestao}
+% ===== Questão 104 - [Poliedro/02/2019] - Questão 63 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q63/02/2019]}}\label{qs104}
+A figura a seguir representa a vista lateral de uma ponte ferroviária, na qual podem ser observados alguns triângulos retângulos com ângulos agudos de 30° e 60°, além de outras formas geométricas.
+
+\begin{center}
+  \includegraphics[width=0.85\linewidth]{figuras/Poliedro-02-2019-q63-enunciado.png}
+\end{center}
+
+Se o lado horizontal dos menores triângulos retângulos mede 2 m de comprimento, conforme indicado na figura, a ponte tem um comprimento total de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10 m.
+  \item 18 m.
+  \item 20 m.
+  \item 22 m.
+  \item 28 m.
+\end{enumerate}
+\label{qe104}
+\end{blocoquestao}
+% ===== Questão 105 - [Poliedro/02/2019] - Questão 69 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q69/02/2019]}}\label{qs105}
+A primeira roda-gigante do mundo, chamada de Roda de Ferris, foi projetada e construída pelo engenheiro norte-americano George W. G. Ferris, em 1893, em Chicago. O diâmetro dessa roda-gigante era de 250 pés, e seu topo ficava a 264 pés do nível do solo.
+
+\begin{center}
+  \includegraphics[width=0.55\linewidth]{figuras/Poliedro-02-2019-q69-enunciado1.png}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: \textless{}https://pt.wikipedia.org/wiki/Roda-gigante\#/media/File:Ferris-wheel.jpg\textgreater{}. Acesso em: 17 jan. 2019.\end{flushright}
+
+A figura a seguir representa um modelo simplificado da Roda de Ferris, em que $\theta$ é o ângulo formado entre o segmento que vai do centro da roda até A, seu ponto mais baixo, e o segmento que vai do centro da roda até B, ponto situado a uma altura h do solo horizontal.
+
+\begin{center}
+  \includegraphics[width=0.45\linewidth]{figuras/Poliedro-02-2019-q69-enunciado2.png}
+\end{center}
+
+Sabendo que 1 pé = 0{,}3048 m, para $\theta = 60$°, a altura h, em metros, do ponto B em relação ao solo é aproximadamente igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 14{,}0.
+  \item 19{,}1.
+  \item 23{,}3.
+  \item 62{,}5.
+  \item 76{,}5.
+\end{enumerate}
+\label{qe105}
+\end{blocoquestao}
+% ===== Questão 106 - [Poliedro/02/2019] - Questão 88 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q88/02/2019]}}\label{qs106}
+Uma das utilidades da trigonometria é auxiliar no cálculo de longas distâncias por meio do uso de instrumentos adequados. Na figura a seguir, o segmento $\overline{BC}$ representa a altura de um dos pontos de fixação de cabos em uma torre estaiada utilizada para transmissão de energia e cujo eixo de simetria é perpendicular ao solo (este representado pela reta que contém o segmento $\overline{BD}$). Com o auxílio de um teodolito, instrumento utilizado para medir ângulos verticais e horizontais, um engenheiro observa que o cabo de sustentação que parte do ponto C em direção ao ponto A, localizado sobre $\overline{BD}$, forma, com a horizontal, um ângulo de 60°. De maneira semelhante, ele determina que o cabo que parte do mesmo ponto C em direção ao ponto D, distante 100 m de A, forma, com a horizontal, um ângulo de 30°. Ambos os cabos se encontram totalmente esticados.
+
+\begin{center}
+  \includegraphics[width=0.65\linewidth]{figuras/Poliedro-02-2019-q88-enunciado.png}
+\end{center}
+
+Considere que, durante uma manutenção realizada nessa torre, foi feita a troca do cabo $\overline{AC}$ e a instalação de um novo cabo, representado pelo segmento $\overline{BC}$. Nesse processo, utilizou-se o mínimo de cabo necessário para fazer a ligação de C com os outros dois pontos.
+
+Adotando $\sqrt{3} = 1{,}7$, a soma dos comprimentos dos dois novos cabos utilizados na manutenção é, em metros, aproximadamente igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 100.
+  \item 150.
+  \item 185.
+  \item 255.
+  \item 270.
+\end{enumerate}
+\label{qe106}
+\end{blocoquestao}
+% ===== Questão 107 - [SAS/03/2019] - Questão 144 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q144/03/2019]}}\label{qs107}
+A máquina de \textit{leg press} é utilizada para realizar um exercício de mesmo nome que desenvolve, principalmente, a musculatura dos membros inferiores. Uma das categorias da máquina é conhecida como angular, e, dependendo da angulação do equipamento, o exercício pode proporcionar diferentes estímulos musculares.
+
+Suponha que o esforço E, medido em termos de equivalência em kg, que se faz para realizar um exercício utilizando essa máquina, seja dado por $E = M \cdot \cos \varphi$, em que M é a massa da carga, em kg, colocada no equipamento e $\varphi$ é o ângulo de realização do exercício. Considere uma pessoa que coloca 80 kg de carga em uma máquina \textit{leg press} com angulação de 60°.
+
+Para realizar o exercício, essa pessoa fará um esforço, em kg, correspondente a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 40.
+  \item 46.
+  \item 48.
+  \item 56.
+  \item 69.
+\end{enumerate}
+\label{qe107}
+\end{blocoquestao}
+% ===== Questão 108 - [SAS/04/2019] - Questão 160 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q160/04/2019]}}\label{qs108}
+Em um \textit{reality show}, atletas competem em diversas provas que testam suas habilidades físicas.
+
+Uma das provas consiste em subir por um tubo cilíndrico com inclinação fixa de 30°, cuja borda inferior tangencia a superfície da água de uma piscina. Após o competidor entrar no tubo, este começa a ser baixado verticalmente dentro da piscina a uma velocidade constante de 0{,}5 m/s. Sabe-se que o tubo possui 9 m de comprimento e 1{,}2 m de diâmetro.
+
+Considere um atleta que conseguiu passar dessa prova em 6 s. No momento em que ele saiu do tubo, o comprimento deste, em metro, que estava imerso na piscina era
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}5
+  \item 3
+  \item $2\sqrt{3}$
+  \item $3\sqrt{3}$
+  \item 6
+\end{enumerate}
+\label{qe108}
+\end{blocoquestao}
+% ===== Questão 109 - [SAS/05/2019] - Questão 178 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q178/05/2019]}}\label{qs109}
+Ao levantar voo, certo avião divide sua decolagem em dois trechos: AB e BC. A primeira parte é feita em um ângulo de 60°, e a segunda ocorre em um ângulo de 30°. As distâncias horizontais percorridas em cada trecho são equivalentes. Encerrado o processo de decolagem, o avião mantém velocidade e altura constantes, conforme o esquema a seguir.
+
+\begin{center}
+  \includegraphics[width=0.55\linewidth]{figuras/SAS-05-2019-q178-enunciado.png}
+\end{center}
+
+Medindo em relação ao nível do mar, descobre-se que as alturas $h_1$, $h_2$ e $h_3$ se relacionam de acordo com a expressão
+
+\begin{enumerate}[label=\Alph*)]
+  \item $h_1 = \sqrt{h_2h_3}$
+  \item $h_2 = \dfrac{3h_3 + h_1}{4}$
+  \item $h_3 = \dfrac{3h_2 - h_1}{2}$
+  \item $\dfrac{h_2h_3}{h_1^2} = \dfrac{\sqrt{3}}{4}$
+  \item $\dfrac{h_2 - h_1}{h_3 - h_2} = \sqrt{3}$
+\end{enumerate}
+\label{qe109}
+\end{blocoquestao}
+% ===== Questão 110 - [SAS/06/2019] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q150/06/2019]}}\label{qs110}
+Uma senhora idosa costuma caminhar na Avenida Epitácio Pessoa, no Rio de Janeiro, percorrendo uma distância aproximada de 450 m. O mapa a seguir mostra os pontos A e B nos quais ela costuma, respectivamente, começar e terminar a caminhada.
+
+\begin{center}
+  \includegraphics[width=0.4\linewidth]{figuras/SAS-06-2019-q150-enunciado.png}
+\end{center}
+
+Certo dia, uma chuva inviabilizou a caminhada na Avenida, forçando a senhora a fazer outro trajeto. A Avenida Henrique Dumont e a Rua Prudente Morais, que são perpendiculares entre si, foram a rota alternativa encontrada por ela.
+
+Suponha que o menor ângulo formado entre a Avenida Epitácio Pessoa e a Rua Prudente Moraes tem seno e cosseno aproximados de, respectivamente, 0{,}9 e 0{,}4.
+
+Considerando que a senhora, ao terminar a caminhada, retorna ao ponto de partida pelas mesmas vias, a distância total, em metro, percorrida por ela ao pegar a rota alternativa foi de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 585.
+  \item 900.
+  \item 1,035.
+  \item 1,170.
+  \item 1,625.
+\end{enumerate}
+\label{qe110}
+\end{blocoquestao}
+% ===== Questão 111 - [Poliedro/01/2018] - Questão 67 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q67/01/2018]}}\label{qs111}
+Um dos pontos turísticos da capital da Argentina, Buenos Aires, é o Obelisco, monumento histórico erguido em comemoração aos 400 anos da fundação da cidade.
+
+\begin{center}
+  \includegraphics[width=0.42\linewidth]{figuras/Poliedro-01-2018-q67-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: www.hoteisembuenosaires.org/wp-content/uploads/2011/10/\allowbreak elobelsico-de-buenos-aires.jpg. Acesso em: 28 ago. 2017.\end{flushright}
+
+Sabe-se que, ao meio-dia, esse artefato não projeta sombra alguma, pois nesse horário os raios solares incidem de forma perpendicular ao solo; além disso, a variação da inclinação dos raios nessa região do Hemisfério Sul é de 1° a cada 5 minutos. A tabela a seguir apresenta os valores de seno, cosseno e tangente de diferentes ângulos.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{$\alpha$} & \textbf{sen($\alpha$)} & \textbf{cos($\alpha$)} & \textbf{tg($\alpha$)} \\ \hline
+25° & 0{,}42 & 0{,}91 & 0{,}46 \\ \hline
+27° & 0{,}45 & 0{,}89 & 0{,}51 \\ \hline
+29° & 0{,}48 & 0{,}87 & 0{,}55 \\ \hline
+31° & 0{,}52 & 0{,}86 & 0{,}60 \\ \hline
+33° & 0{,}54 & 0{,}84 & 0{,}64 \\ \hline
+35° & 0{,}57 & 0{,}82 & 0{,}70 \\ \hline
+37° & 0{,}60 & 0{,}80 & 0{,}75 \\ \hline
+39° & 0{,}63 & 0{,}78 & 0{,}81 \\ \hline
+\end{tabular}
+\end{center}
+
+Considerando os dados da tabela, calcula-se que, durante a tarde, o comprimento da sombra projetada pelo obelisco é igual a 60\% da altura do monumento às
+
+\begin{enumerate}[label=\Alph*)]
+  \item 16 horas e 15 minutos.
+  \item 16 horas e 10 minutos.
+  \item 15 horas e 25 minutos.
+  \item 15 horas e 5 minutos.
+  \item 14 horas e 35 minutos.
+\end{enumerate}
+\label{qe111}
+\end{blocoquestao}
+% ===== Questão 112 - [Poliedro/01/2018] - Questão 87 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q87/01/2018]}}\label{qs112}
+Durante certa partida de sinuca, um jogador deu uma tacada em uma bola B de modo a atingir uma bola A cujo centro se encontrava a 30 cm das bordas da mesa que contêm a caçapa que ele pretendia acertar. No entanto, o jogador errou o lance, fazendo a bola A atingir uma das bordas, a uma distância de 20 cm em relação ao centro da caçapa, conforme ilustrado a seguir.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/Poliedro-01-2018-q87-enunciado.png}
+\end{center}
+
+Sendo assim, o valor da tangente do ângulo $\beta$ é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $-\dfrac{1}{2}$.
+  \item $\dfrac{1}{2}$.
+  \item 2.
+  \item $-$1.
+  \item 1.
+\end{enumerate}
+\label{qe112}
+\end{blocoquestao}
+% ===== Questão 113 - [Poliedro/04/2018] - Questão 66 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q66/04/2018]}}\label{qs113}
+Em um terreno, que tem a forma de um quadrado, será construída uma cerca retilínea ligando o ponto A ao ponto E, conforme representado na figura a seguir.
+
+\begin{center}
+  \includegraphics[width=0.3\linewidth]{figuras/Poliedro-04-2018-q66-enunciado.png}
+\end{center}
+
+Sabendo que a distância DE corresponde a 12{,}5\% da distância CD, após construída a cerca, o valor do cosseno do ângulo $D\hat{E}A$ será igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{\sqrt{65}}{65}$
+  \item $\dfrac{\sqrt{65}}{8}$
+  \item $\dfrac{8\sqrt{65}}{65}$
+  \item 8
+  \item $\sqrt{65}$
+\end{enumerate}
+\label{qe113}
+\end{blocoquestao}
+% ===== Questão 114 - [SAS/02/2018] - Questão 154 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q154/02/2018]}}\label{qs114}
+Um garoto desce uma tirolesa suspenso por uma roldana apoiada em um cabo de aço retilíneo. Quando atinge o ponto A, ele se desloca com velocidade horizontal constante de 14 m/s e está a 7{,}7 metros de altura da superfície de um lago. 1{,}4 segundo depois, ao atingir o ponto B, ele se solta e cai na água, conforme mostra a figura.
+
+\begin{center}
+  \includegraphics[width=0.47\linewidth]{figuras/SAS-02-2018-q154-enunciado.png}
+\end{center}
+
+O ângulo $\theta$, formado entre o cabo de aço e o suporte vertical que fixa sua extremidade mais alta, é tal que $\operatorname{tg}\theta = 3{,}5$.
+
+A que altura da superfície do lago o garoto estava no momento em que se soltou do cabo de aço?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2{,}1 m
+  \item 2{,}2 m
+  \item 2{,}5 m
+  \item 5{,}5 m
+  \item 5{,}6 m
+\end{enumerate}
+\label{qe114}
+\end{blocoquestao}
+% ===== Questão 115 - [SAS/03/2018] - Questão 161 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q161/03/2018]}}\label{qs115}
+A imagem a seguir representa um guindaste. Os pontos A, B, C e D são coplanares e formam um quadrilátero convexo cujos ângulos $A\hat{B}D$ e $B\hat{C}D$ são retos. O ângulo $D\hat{B}C$ tem o dobro da medida do ângulo $B\hat{A}D$. Os suportes representados pelos segmentos $\overline{BD}$ e $\overline{BC}$ medem, respectivamente, 2{,}25 m e 1{,}75 m.
+
+\begin{center}
+  \includegraphics[width=0.35\linewidth]{figuras/SAS-03-2018-q161-enunciado.png}
+\end{center}
+
+O braço do guindaste, representado pelo segmento $\overline{AD}$, tem comprimento, em metro, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3{,}50.
+  \item 4{,}00.
+  \item 4{,}50.
+  \item 5{,}25.
+  \item 6{,}75.
+\end{enumerate}
+\label{qe115}
+\end{blocoquestao}
+% ===== Questão 116 - [SAS/01/2017] - Questão 162 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q162/01/2017]}}\label{qs116}
+\begin{center}\textbf{Quais as normas e padrões para se construir uma sala de cinema?}\end{center}
+
+\textbf{Os primeirões}
+
+Você já teve o azar de ficar na primeira fileira e saiu da sessão com um torcicolo? Para evitar isso, a regulamentação exige que a distância entre a primeira linha de poltronas e a tela deve sempre ser maior ou igual a 60\% da largura da tela.
+
+\textbf{Visibilidade garantida}
+
+Também há um limite para a oscilação horizontal da cabeça. Na sala ideal, segundo a ABNT (Associação Brasileira de Normas e Técnicas), todo espectador (inclusive aqueles nas poltronas coladas nas paredes laterais) deve conseguir enxergar o meio da tela sem precisar virar o rosto mais que 30°.
+
+\begin{flushright}\footnotesize WOLF, Luiza. Quais as normas e padrões para se construir uma sala de cinema? \textit{Mundo Estranho}, 4 fev. 2016. Disponível em: http://mundoestranho.abril.com.br. Acesso em: 19 set. 2016.\end{flushright}
+
+Em uma sala de cinema que segue as regulamentações citadas, a distância entre a primeira fileira de poltronas e a tela é a menor possível, e o ângulo de inclinação horizontal da cabeça dos espectadores nas poltronas dos extremos laterais da primeira fileira é 30°.
+
+Qual a relação entre a largura $\ell$ da tela dessa sala de cinema e a distância $d$ entre os dois espectadores sentados nas poltronas dos extremos laterais da primeira fila?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $d=0{,}1\sqrt{3}\,\ell$
+  \item $d=0{,}2\sqrt{3}\,\ell$
+  \item $d=0{,}4\sqrt{3}\,\ell$
+  \item $d=0{,}6\sqrt{3}\,\ell$
+  \item $d=1{,}2\sqrt{3}\,\ell$
+\end{enumerate}
+\label{qe116}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Trigonometria no Triângulo Retângulo}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & C & 2 & E & 3 & B & 4 & C & 5 & C \\ \cline{1-10}
+6 & C & 7 & A & 8 & B & 9 & E & 10 & C \\ \cline{1-10}
+11 & A & 12 & D & 13 & B & 14 & B & 15 & C \\ \cline{1-10}
+16 & B & 17 & B & 18 & B & 19 & D & 20 & C \\ \cline{1-10}
+21 & B & 22 & C & 23 & B & 24 & B & 25 & B \\ \cline{1-10}
+26 & D & 27 & E & 28 & C & 29 & B & 30 & D \\ \cline{1-10}
+31 & A & 32 & D & 33 & B & 34 & E & 35 & C \\ \cline{1-10}
+36 & C & 37 & B & 38 & B & 39 & C & 40 & E \\ \cline{1-10}
+41 & C & 42 & C & 43 & A & 44 & C & 45 & A \\ \cline{1-10}
+46 & A & 47 & B & 48 & A & 49 & A & 50 & A \\ \cline{1-10}
+51 & C & 52 & D & 53 & C & 54 & C & 55 & E \\ \cline{1-10}
+56 & E & 57 & E & 58 & B & 59 & B & 60 & C \\ \cline{1-10}
+61 & D & 62 & C & 63 & A & 64 & C & 65 & B \\ \cline{1-10}
+66 & A & 67 & B & 68 & C & 69 & B & 70 & C \\ \cline{1-10}
+71 & E & 72 & A & 73 & B & 74 & D & 75 & E \\ \cline{1-10}
+76 & A & 77 & B & 78 & E & 79 & D & 80 & A \\ \cline{1-10}
+81 & E & 82 & C & 83 & D & 84 & C & 85 & B \\ \cline{1-10}
+86 & B & 87 & C & 88 & C & 89 & A & 90 & C \\ \cline{1-10}
+91 & E & 92 & D & 93 & B & 94 & C & 95 & C \\ \cline{1-10}
+96 & B & 97 & D & 98 & E & 99 & A & 100 & B \\ \cline{1-10}
+101 & A & 102 & D & 103 & C & 104 & D & 105 & C \\ \cline{1-10}
+106 & C & 107 & A & 108 & E & 109 & B & 110 & D \\ \cline{1-10}
+111 & E & 112 & B & 113 & A & 114 & A & 115 & E \\ \cline{1-10}
+116 & C \\ \cline{1-2}
+\end{longtable}
+
+
+\end{document}

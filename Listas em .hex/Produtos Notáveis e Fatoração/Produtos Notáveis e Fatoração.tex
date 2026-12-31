@@ -1,0 +1,1048 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{noto}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Produtos Notáveis e Fatoração - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Bernoulli/03/2026] - Questão 146 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q146/03/2026]}}\label{qs1}
+Um projetista de interiores utiliza um \textit{software} para determinar as dimensões de tapetes personalizados. A área de um modelo de tapete, em metro quadrado, é dada pela expressão $A(x) = 4x^2 - 16$, com $x \geq 3$.
+
+Sabendo-se que o tapete tem formato retangular e que as medidas de seus lados são dadas pelos fatores da expressão da área, ambos em função de $x$, o projetista deve determinar a função do perímetro desse tapete, que tem a forma $P(x) = mx + n$, em que $m$ e $n$ são constantes reais.
+
+Os valores dos coeficientes $m$ e $n$ para a função do perímetro são, respectivamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2 e 4.
+  \item 4 e 0.
+  \item 8 e 0.
+  \item 2 e $-2$.
+  \item 8 e $-2$.
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [Bernoulli/03/2026] - Questão 164 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q164/03/2026]}}\label{qs2}
+\begin{center}\textbf{Suporte de impressão 3D}\end{center}
+
+As impressoras 3D trabalham depositando camada sobre camada de filamento para criar um objeto 3D. Nesse método, cada nova camada deve ser suportada pela camada abaixo dela. Se o modelo 3D tiver uma cobertura que não seja suportada por nada abaixo, deverão ser acrescentadas estruturas de suporte de impressão 3D para garantir uma impressão bem-sucedida. No entanto, isso também significa um acréscimo no material utilizado no projeto.
+
+\begin{center}
+  \includegraphics[width=9.8cm]{figuras/Bernoulli-03-2026-q164-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https://3dlab.com.br. Acesso em: 29 abr. 2024 (adaptado).\end{flushright}
+
+No projeto representado anteriormente, o projetista determinou que a quantidade $Q$ de material utilizado é dada pela expressão $Q = 3x^2 - 5x$, em que $x$ representa a altura da miniatura. Essa expressão, porém, desconsidera o filamento gasto para o suporte da impressão. Assim, para calcular a quantidade total de material gasto para imprimir a figura, incluindo os filamentos do suporte, dada por $Q'$, deve ser adicionado um fator $k$ ao valor de $x$ na expressão original.
+
+Nessas condições, a expressão $Q'$ que representa a quantidade total de material gasto para imprimir a figura é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $3x^2 - 6x + k$
+  \item $3x^2 - 5x - 5k + k^2$
+  \item $3x^2 + kx - 5k + 3k^2$
+  \item $3x^2 - 5x + 11k + 3k^2$
+  \item $3x^2 + 6xk - 5x - 5k + 3k^2$
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+
+% ===== Questão 3 - [Bernoulli/06/2026] - Questão 139 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q139/06/2026]}}\label{qs3}
+Em uma atividade interdisciplinar envolvendo Geografia e Matemática, foi feito um comparativo entre as áreas territoriais da Rússia, maior país em extensão territorial do mundo, e do Brasil, quinto colocado nesse quesito, da seguinte maneira: caso a Rússia fosse representada por um quadrado, ele teria 4\,135 km de lado. O Brasil, por sua vez, na mesma condição, teria 2\,920 km de lado.
+
+Uma expressão matemática que indica a diferença aproximada entre as áreas desses dois países é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $(4\,135 - 2\,920)^2$
+  \item $(4\,135 + 2\,920)^2$
+  \item $(4\,135 - 2\,920) \cdot (4\,135 + 2\,920)$
+  \item $(4\,135 + 2\,920) \cdot (4\,135^2 - 4\,135 \cdot 2\,920 + 2\,920^2)$
+  \item $(4\,135 - 2\,920) \cdot (4\,135^2 + 4\,135 \cdot 2\,920 + 2\,920^2)$
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+
+% ===== Questão 4 - [Somos/02/2026] - Questão 153 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q153/02/2026]}}\label{qs4}
+Um engenheiro cria suas senhas numéricas com base em um padrão: ele escolhe um número natural e forma uma sequência com o quadrado desse número seguido pelo quadrado de seu sucessor.
+
+Para não se esquecer de nenhuma senha, ele as registra em um caderno de forma criptografada -- em vez de escrevê-las por completo, ele anota o produto $P$ entre os quadrados escolhidos por ele para compor a sequência da senha.
+
+A relação entre $P$ e $n$ pode ser expressa por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $P(n) = n^3 + n^2$
+  \item $P(n) = n^2 + 2n + 1$
+  \item $P(n) = 2n^2 + 2n + 1$
+  \item $P(n) = n^3 + 2n^2 + n$
+  \item $P(n) = n^4 + 2n^3 + n^2$
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+
+% ===== Questão 5 - [Bernoulli/04/2025] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q177/04/2025]}}\label{qs5}
+Um engenheiro civil está projetando um reservatório de água com um formato especial. Para calcular a eficiência do projeto, ele precisa determinar a razão entre o volume total do reservatório e a área de sua base, chegando à seguinte expressão:
+
+$$\dfrac{(r - h)(r^{2} + 2rh + h^{2})^{2}}{(r^{3} + h^{3})(r^{3} + 3r^{2}h + 3rh^{2} + h^{3})}$$
+
+Sabe-se que r e h representam o raio e a altura do reservatório, respectivamente, não nulos e diferentes entre si. Para facilitar o cálculo da eficiência, o engenheiro simplificará a expressão, chegando a uma expressão equivalente para ser apresentada.
+
+Após realizar as simplificações, a expressão da eficiência do projeto é equivalente a:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{r + h}{r - h}$
+  \item $\dfrac{r + h}{(r - h)^{2}}$
+  \item $\dfrac{1}{r^{2} - rh + h^{2}}$
+  \item $\dfrac{r - h}{r^{2} - rh + h^{2}}$
+  \item $\dfrac{r - h}{(r + h)(r^{2} - rh + h^{2})}$
+\end{enumerate}
+\label{qe5}
+\end{blocoquestao}
+
+% ===== Questão 6 - [Bernoulli/05/2025] - Questão 143 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q143/05/2025]}}\label{qs6}
+Um observatório cúbico transparente é a mais recente atração de Balneário Camboriú e traz um verdadeiro misto de sensações nos visitantes e turistas: uma delas é a de estar flutuando a 120 metros de altura na Praia Central, uma das mais badaladas e no coração da cidade. O cubo de vidro fica na cobertura do Edifício Imperatriz, na tradicional Avenida Atlântica, e é feito com três camadas de vidro temperado de 1 cm de espessura cada.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://ocp.news/cotidiano\textgreater{}. Acesso em: 3 mar. 2025. [Fragmento]\end{flushright}
+
+Sendo x a distância, em centímetro, entre duas paredes internas opostas desse observatório, o volume total da estrutura de vidro, em centímetro cúbico, é dado pela expressão:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 8 + 12x + 6x$^{2}$ + x$^{3}$
+  \item 27 + 27x + 9x$^{2}$ + x$^{3}$
+  \item 64 + 48x + 12x$^{2}$ + x$^{3}$
+  \item 125 + 75x + 15x$^{2}$ + x$^{3}$
+  \item 216 + 108x + 18x$^{2}$ + x$^{3}$
+\end{enumerate}
+\label{qe6}
+\end{blocoquestao}
+
+% ===== Questão 7 - [Bernoulli/06/2025] - Questão 154 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q154/06/2025]}}\label{qs7}
+Na impressão de panfletos e cartazes, é comum configurar uma margem excedente para que, no processo de corte, a arte original não seja danificada. Em uma gráfica, os panfletos de um determinado cliente são retangulares e têm a área descrita, antes do corte, pela expressão x$^{2}$ + 16x + 60, em cm$^{2}$, em que x indica um valor positivo e os lados do panfleto são obtidos a partir da fatoração dessa expressão da área.
+
+Sabe-se que, em um desses panfletos, antes do corte, será deixado 1 cm de cada lado, como margem excedente, e que, após o corte, o maior lado deverá medir 12 cm.
+
+Dessa maneira, a área do panfleto, antes do corte, será de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 77 cm$^{2}$.
+  \item 96 cm$^{2}$.
+  \item 117 cm$^{2}$.
+  \item 140 cm$^{2}$.
+  \item 192 cm$^{2}$.
+\end{enumerate}
+\label{qe7}
+\end{blocoquestao}
+
+% ===== Questão 8 - [Poliedro/01/2025] - Questão 152 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q152/01/2025]}}\label{qs8}
+Dois irmãos têm cinco anos de diferença entre as suas idades. Cada irmão recebeu uma mesada de R\$ 155{,}00, valor que corresponde à diferença entre os quadrados das idades deles.
+
+A soma das idades dos dois irmãos é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12.
+  \item 17.
+  \item 31.
+  \item 36.
+  \item 38.
+\end{enumerate}
+\label{qe8}
+\end{blocoquestao}
+
+% ===== Questão 9 - [Bernoulli/02/2024] - Questão 155 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q155/02/2024]}}\label{qs9}
+Quatro vizinhos, proprietários de terrenos em formato retangular, compartilham seus muros conforme apresentado na figura a seguir:
+
+\begin{center}
+  \includegraphics[width=7.6cm]{figuras/Bernoulli-02-2024-q155-enunciado1.png}
+\end{center}
+
+Os quatro vizinhos têm um bom relacionamento e são engajados em causas sociais. Eles decidiram, então, construir uma horta comunitária. Cada proprietário cederá parte do próprio terreno para esse fim, conforme ilustrado na figura a seguir. Nessa figura, a área destinada à horta está indicada na cor cinza e os comprimentos p e q são dados em metro.
+
+\begin{center}
+  \includegraphics[width=7.6cm]{figuras/Bernoulli-02-2024-q155-enunciado2.png}
+\end{center}
+
+A área total destinada à horta, em metro quadrado, pode ser dada pela expressão:
+
+\begin{enumerate}[label=\Alph*)]
+  \item p$^{2}$ + q$^{2}$
+  \item p$^{2}$ + 3pq
+  \item p$^{2}$ + pq + q$^{2}$
+  \item p$^{2}$ + 2pq + q$^{2}$
+  \item p$^{2}$ + 4pq + q$^{2}$
+\end{enumerate}
+\label{qe9}
+\end{blocoquestao}
+
+% ===== Questão 10 - [Bernoulli/03/2024] - Questão 139 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q139/03/2024]}}\label{qs10}
+Em um determinado software de matemática utilizado nas aulas de um curso técnico de Edificações, a área e o perímetro de um projeto retangular são representados por expressões algébricas. Sabe-se que a área de um retângulo é dada pelo produto das medidas do seu comprimento e da sua largura, enquanto o perímetro de um retângulo corresponde à soma da medida de todos os seus lados.
+
+Ao utilizar o software, um estudante verificou um projeto retangular cuja área era dada pela expressão algébrica 2x$^{2}$ + 13x + 15, com x > 0.
+
+A partir da expressão algébrica da área desse retângulo, o seu perímetro pode ser representado por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item x + 5
+  \item 2x + 3
+  \item 3x + 8
+  \item 4x + 6
+  \item 6x + 16
+\end{enumerate}
+\label{qe10}
+\end{blocoquestao}
+
+% ===== Questão 11 - [Bernoulli/03/2024] - Questão 170 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q170/03/2024]}}\label{qs11}
+\begin{center}\textbf{Números curiosos}\end{center}
+
+Alguns números se destacam por terem características peculiares nas operações que os envolvem, como é o caso do número 69 e a potenciação. Esse é o único número natural cujos resultados das potências ao quadrado e ao cubo utilizam todos os algarismos de 0 a 9 uma vez cada. Elevando 69 ao quadrado, obtém-se 4\,761 e, ao cubo, 328\,509; estes números contêm todos os dez algarismos de 0 a 9 e eles aparecem uma vez cada.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www2.jornalcruzeiro.com.br\textgreater{}. Acesso em: 22 jan. 2023 (Adaptação).\end{flushright}
+
+Mateus cadastrou a sua senha de acesso a um site usando a soma do quadrado e do cubo de 69. Para facilitar consultas futuras, ele decorou essa senha como o produto envolvendo dois fatores: o quadrado de 69 e um número natural N.
+
+O valor de N é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 23.
+  \item 46.
+  \item 68.
+  \item 70.
+  \item 90.
+\end{enumerate}
+\label{qe11}
+\end{blocoquestao}
+
+% ===== Questão 12 - [Bernoulli/04/2024] - Questão 179 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q179/04/2024]}}\label{qs12}
+Em uma determinada empresa de tecnologia, a comunicação criptografada entre dois dispositivos utiliza chaves que codificam as informações dadas em uma expressão algébrica. Para tal codificação, o dispositivo que envia a mensagem deve fornecer um número natural (a) como valor de entrada, o qual gera uma expressão de saída, dada pela fatoração de x$^{2}$ + 4ax + 4a$^{2}$. Cada valor possível de entrada e expressão de saída permitem o acesso a determinado grupo de arquivos. Sabe-se que, para ter acesso ao fluxo de caixa, por exemplo, o valor de entrada deve ser a = 3.
+
+Nesse caso, a expressão algébrica fatorada recebida no outro dispositivo para acessar o fluxo de caixa será:
+
+\begin{enumerate}[label=\Alph*)]
+  \item (x – 6)$^{2}$
+  \item (x + 6)$^{2}$
+  \item (x + 12)$^{2}$
+  \item (x – 6) . (x + 6)
+  \item (x – 12) . (x + 12)
+\end{enumerate}
+\label{qe12}
+\end{blocoquestao}
+
+% ===== Questão 13 - [Bernoulli/06/2024] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q155/06/2024]}}\label{qs13}
+A Lei de Coulomb estabelece que a intensidade da força eletrostática entre duas partículas com carga elétrica é diretamente proporcional ao módulo do produto das cargas e inversamente proporcional ao quadrado da distância que separa as duas partículas.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://rce.casadasciencias.org\textgreater{}. Acesso em: maio 2024.\end{flushright}
+
+Em um estudo de duas partículas com carga elétrica posicionadas em uma linha reta, cujas localizações são dadas por $x_{1}$ e $x_{2}$, para definir a intensidade da força eletrostática entre elas era preciso utilizar a Lei de Coulomb. O objetivo era analisar os efeitos da variação da distância, mantendo inalteradas as quantidades de carga em cada partícula, em situações em que não há contato entre essas partículas. Para tanto, um estagiário do grupo de pesquisa desse estudo determinou a expressão à qual a intensidade da força eletrostática dessas duas partículas é inversamente proporcional.
+
+A expressão determinada pelo estagiário da pesquisa é dada por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $x_{1} - x_{2}$
+  \item $x_{1}^{2} - x_{2}^{2}$
+  \item $x_{1}^{2} - x_{1} \cdot x_{2} + x_{2}^{2}$
+  \item $x_{1}^{2} + 2x_{1} \cdot x_{2} + x_{2}^{2}$
+  \item $x_{1}^{2} - 2x_{1} \cdot x_{2} + x_{2}^{2}$
+\end{enumerate}
+\label{qe13}
+\end{blocoquestao}
+
+% ===== Questão 14 - [Bernoulli/00/2023] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q179/00/2023]}}\label{qs14}
+Certo dia, um viajante andava pelo deserto, sem água e morrendo de sede, e deparou-se com uma imensa pirâmide que continha, em uma de suas entradas, um enigma, que, se fosse resolvido corretamente, prometia matar a sede do viajante com um estoque de água no interior dessa pirâmide. O enigma era um problema de Matemática e estava escrito na forma de versos:
+
+“Somos dois números reais positivos cujo produto é igual a 273, e cuja soma dos nossos quadrados é igual a 610. Se quiser a água contida no interior da pirâmide, descubra a metade da nossa soma, que essa será a senha secreta.”
+
+Após pensar e escrever os seus cálculos na areia do deserto, o viajante conseguiu matar a sua sede, pois encontrou a senha secreta, cuja soma dos algarismos é um número
+
+\begin{enumerate}[label=\Alph*)]
+  \item primo.
+  \item quadrado perfeito.
+  \item divisor de 34.
+  \item cubo perfeito.
+  \item divisível por 16.
+\end{enumerate}
+\label{qe14}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 15 - [Bernoulli/02/2023] - Questão 174 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q174/02/2023]}}\label{qs15}
+Ao final da sua aula de fatoração, um professor de Matemática lançou o seguinte desafio:
+
+Quem souber responder à pergunta a seguir vai ganhar, exatamente, a quantidade de pontos que equivale à soma dos algarismos da resposta.
+
+Qual número se deve adicionar a 100\,001$^{2}$ para se obter 100\,002$^{2}$?
+
+O aluno que conseguiu resolver corretamente o desafio ganhou
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1 ponto.
+  \item 2 pontos.
+  \item 3 pontos.
+  \item 4 pontos.
+  \item 5 pontos.
+\end{enumerate}
+\label{qe15}
+\end{blocoquestao}
+
+% ===== Questão 16 - [Bernoulli/03/2023] - Questão 146 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q146/03/2023]}}\label{qs16}
+Para prever o sexo de um bebê antes de nascer, pode-se usar a probabilidade. Por exemplo, para um casal que terá trigêmeos, a probabilidade de composições dos sexos, em que P é a probabilidade procurada, P(H) a probabilidade de um filho ser homem e P(M) a probabilidade de um filho ser mulher, pode ser escrita como:
+
+$$P = (P(H) + P(M))^{3}$$
+
+Dessa forma, a expansão desse produto notável que pode ser usada para o estudo de cada possibilidade de composição do sexo das três crianças é igual a:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $(P(H))^{3} + (P(M))^{3}$
+  \item $(P(H))^{3} + 3P(H) + 3P(M) + (P(M))^{3}$
+  \item $(P(H))^{3} - 3P(H) + 3P(M) - (P(M))^{3}$
+  \item $(P(H))^{3} - 3(P(H))^{2}P(M) + 3P(H)(P(M))^{2} - (P(M))^{3}$
+  \item $(P(H))^{3} + 3(P(H))^{2}P(M) + 3P(H)(P(M))^{2} + (P(M))^{3}$
+\end{enumerate}
+\label{qe16}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 17 - [Bernoulli/03/2023] - Questão 173 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q173/03/2023]}}\label{qs17}
+Por motivo de segurança, é importante que as piscinas de grande porte tenham mais de um ralo. Em um determinado projeto, foi proposta uma piscina quadrada com 4 ralos também quadrados, conforme apresentado a seguir:
+
+11 m
+
+\begin{center}
+\begin{tabular}{|c|}
+\hline
+\textbf{y} \\ \hline
+ \\ \hline
+ \\ \hline
+m \\ \hline
+ \\ \hline
+Ralo \\ \hline
+ \\ \hline
+ \\ \hline
+ \\ \hline
+ \\ \hline
+m \\ \hline
+ \\ \hline
+ \\ \hline
+Ralo \\ \hline
+\end{tabular}
+\end{center}
+
+Considerando-se que a área de um quadrado é dada pelo quadrado do seu lado, a área A = x$^{2}$ – 4y$^{2}$ a ser revestida com azulejo no fundo dessa piscina, em metro quadrado, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 81.
+  \item 90.
+  \item 99.
+  \item 110.
+  \item 121.
+\end{enumerate}
+\label{qe17}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 18 - [Bernoulli/02/2022] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q150/02/2022]}}\label{qs18}
+Um engenheiro estava analisando as plantas dos projetos de dois empreendimentos. Nos projetos, as áreas de construção eram quadradas, mas possuíam dimensões diferentes, e haviam sido divididas em regiões retangulares, como mostra a imagem a seguir:
+
+\begin{center}
+  \includegraphics[width=9.2cm]{figuras/Bernoulli-02-2022-q150-enunciado.png}
+\end{center}
+
+Após calcular as áreas de construção dos empreendimentos, o engenheiro verificou que a soma dessas áreas poderia ser representada por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3a$^{2}$ + 26b$^{2}$
+  \item (2a + 6b)$^{2}$
+  \item 4a$^{2}$ + 36b$^{2}$
+  \item (2a + 5b)$^{2}$ – (a + b)$^{2}$
+  \item 2 $\cdot$ [(a + 3b)$^{2}$ + 4b$^{2}$]
+\end{enumerate}
+\label{qe18}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 19 - [Bernoulli/03/2022] - Questão 158 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q158/03/2022]}}\label{qs19}
+Em um jogo de computador de construções, todas as estruturas construídas pelo jogador são maciças. Um jogador construiu duas estruturas, I e II, sendo que a primeira era um paralelepípedo reto retângulo cuja base, na vista de cima, tinha dimensões a e b e a área dessa base era igual a: (a $\cdot$ b) = 364 cm$^{2}$. Já, segunda era composta por dois cubos sobrepostos, cuja vista lateral é apresentada na imagem a seguir:
+
+\begin{center}
+  \includegraphics[width=9.9cm]{figuras/Bernoulli-03-2022-q158-enunciado.png}
+\end{center}
+
+Sabe-se que, na vista lateral da estrutura II, a área é igual a: (a$^{2}$ + b$^{2}$) = 872 cm$^{2}$. Além disso, na estrutura II, o lado do cubo menor é igual à largura da base da estrutura I, e o lado do cubo maior é igual ao comprimento da base da estrutura I. Com base nas informações apresentadas e sabendo que (a + b)$^{2}$ = a$^{2}$ + 2ab + b$^{2}$, a altura total da estrutura II, em centímetro, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 27.
+  \item 28.
+  \item 29.
+  \item 40.
+  \item 41.
+\end{enumerate}
+\label{qe19}
+\end{blocoquestao}
+
+% ===== Questão 20 - [Bernoulli/03/2022] - Questão 172 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q172/03/2022]}}\label{qs20}
+Paula conseguiu juntar 100 mil reais e decide aplicar esse dinheiro integralmente e de uma vez só. A duração da aplicação é de 5 anos e Paula receberá 10\% de juros compostos anuais, sendo que todo o montante será pago integralmente a ela pelo banco ao fim do prazo da aplicação.
+
+Utilizando a aproximação $(1 + x)^{n} \cong 1 + nx + \dfrac{(n)(n-1)}{2}x^{2}$, em que x é a taxa de juros e n o tempo de aplicação, Paula conclui, corretamente, que receberá de juros decorrentes da aplicação um valor aproximado, em milhares de reais, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 50.
+  \item 55.
+  \item 60.
+  \item 65.
+  \item 70.
+\end{enumerate}
+\label{qe20}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 21 - [Bernoulli/04/2022] - Questão 160 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q160/04/2022]}}\label{qs21}
+Em uma gincana matemática, os alunos precisavam resolver enigmas para ganhar os pontos. Um dos desafios era descobrir a quantidade de bolas verdes e pretas dentro de um recipiente. O enigma dado aos alunos para resolver esse desafio foi:
+
+Verdes e pretas as bolas são.
+
+Verdes menos pretas são dezesseis.
+
+V para as verdes e P para as pretas.
+
+De 4V$^{2}$ – 4P$^{2}$, o resultado é 3\,840.
+
+A soma de V e P é \_\_\_\_.
+
+Considerando que uma equipe acertou o desafio, a soma das bolas verdes e pretas dentro do recipiente informada por essa equipe foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item 120.
+  \item 108.
+  \item 96.
+  \item 60.
+  \item 54.
+\end{enumerate}
+\label{qe21}
+\end{blocoquestao}
+
+% ===== Questão 22 - [Bernoulli/05/2022] - Questão 139 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q139/05/2022]}}\label{qs22}
+Um dispositivo de segurança bancária, em uma de suas etapas, possui uma senha formada por um número que é a média aritmética de dois números positivos conhecidos.
+
+Reinaldo usa essa senha quando precisa acessar a sua conta bancária por um computador que não é o seu pessoal. Se, por acaso, ele esquecer essa senha, o banco lhe oferece duas dicas de segurança que o ajudam a lembrar quais são esses dois números, e, assim, lembrá-lo da senha que será usada.
+
+As dicas de segurança são as seguintes:
+
+\begin{itemize}
+  \item A soma dos quadrados desses dois números é igual a 180.
+  \item O produto desses dois números é igual a 72.
+\end{itemize}
+
+Então, a senha usada por Reinaldo é um número
+
+\begin{enumerate}[label=\Alph*)]
+  \item primo.
+  \item maior do que 10.
+  \item quadrado perfeito.
+  \item cubo perfeito.
+  \item múltiplo de 6.
+\end{enumerate}
+\label{qe22}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 23 - [Bernoulli/Extra/2022] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q168/Extra/2022]}}\label{qs23}
+Uma confeitaria foi contratada para fazer o bolo para o aniversário de cem anos de uma escola. A pedido da diretoria escolar, a parte superior do bolo será igual ao símbolo retangular da escola e terá 60 cm de comprimento e 30 cm de largura, conforme a imagem a seguir.
+
+\begin{center}
+  \includegraphics[width=10.5cm]{figuras/Bernoulli-Extra-2022-q168-enunciado.png}
+\end{center}
+
+Sabe-se que o retângulo em que o nome da escola está escrito é branco e que o restante do símbolo da escola é cinza.
+
+Para confeitar o bolo, o confeiteiro usará fondant, que é uma cobertura de açúcar, tingindo uma parte de cinza e deixando a outra parte em branco. Após cortar o fondant na área exata que cada cor terá no bolo, ele aplicará o fondant sobre o bolo e depois escreverá o nome da escola por cima do fondant branco.
+
+Desconsiderando a altura do fondant que será aplicado no bolo, a área do bolo em que o confeiteiro aplicará o fondant branco pode ser representada por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item (30 – x)$^{2}$
+  \item 2(30 – x)$^{2}$
+  \item x (30 – x)
+  \item (60 – x) (30 – x)
+  \item (60 – x$^{2}$) (30 – x)
+\end{enumerate}
+\label{qe23}
+\end{blocoquestao}
+
+% ===== Questão 24 - [Somos/06/2022] - Questão 141 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q141/06/2022]}}\label{qs24}
+Duas grandezas, designadas por x e y, apresentam uma relação de dependência que é expressa por meio da equação $y=\dfrac{x^{4}-1}{x^{3}-x^{2}+x-1}$. Deseja-se calcular o valor de y para x = 1\,549; contudo, não é permitido usar calculadora, e as contas manuais das potências quadrada, cúbica e quarta de x são trabalhosas, resultando em números demasiados grandes, com os quais é relativamente difícil lidar. Nesse sentido, uma maneira de evitar o cálculo das potências de x consiste em identificar uma relação de dependência entre x e y mais simples que a original. Essa forma mais simples da relação de dependência original é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $y=x-3$
+  \item $y=x-2$
+  \item $y=x-1$
+  \item $y=x$
+  \item $y=x+1$
+\end{enumerate}
+\label{qe24}
+\end{blocoquestao}
+
+% ===== Questão 25 - [Bernoulli/06/2021] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q155/06/2021]}}\label{qs25}
+Um programador acrescentou novas teclas em uma calculadora que davam acesso a cálculos operacionais. Para programar uma dessas teclas, ele usou a expressão a seguir, em que x representa um número real não nulo:
+
+\[\left(x-\frac{1}{x}\right)\left(x^2+1+\left(\frac{1}{x}\right)^2\right)\]
+
+A tecla programada pela expressão dada calcula o produto notável:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\left(x-\dfrac{1}{x}\right)^3$
+  \item $\left(x+\dfrac{1}{x}\right)^3$
+  \item $x^3-\left(\dfrac{1}{x}\right)^3$
+  \item $\left(x-\dfrac{1}{x}\right)^2$
+  \item $x^2-\left(\dfrac{1}{x}\right)^2$
+\end{enumerate}
+\label{qe25}
+\end{blocoquestao}
+% ===== Questão 26 - [Bernoulli/07/2021] - Questão 159 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q159/07/2021]}}\label{qs26}
+Márcia chegou na escola um pouco antes de sua aula começar, e no quadro-negro estava o seguinte problema deixado pela professora do turno da manhã:
+
+``Ache dois números reais x e y que satisfazem simultaneamente às duas equações:
+\begin{itemize}
+  \item $x^3-3x^2y+3xy^2-y^3=27$
+  \item $x^2-y^2=15$''
+\end{itemize}
+
+Após algum tempo, com a ajuda de seus conhecimentos sobre produtos notáveis, Márcia resolveu o problema.
+
+O valor de x e y encontrado por Márcia é tal que
+
+\begin{enumerate}[label=\Alph*)]
+  \item x é igual a y.
+  \item x é o dobro de y.
+  \item x é o triplo de y.
+  \item x é o quádruplo de y.
+  \item x é o quíntuplo de y.
+\end{enumerate}
+\label{qe26}
+\end{blocoquestao}
+% ===== Questão 27 - [Bernoulli/Extra/2021] - Questão 153 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q153/Extra/2021]}}\label{qs27}
+Para revestir o fundo das embalagens de seus produtos, uma fábrica utiliza o seguinte processo: de uma folha quadrada, são retirados quatro cortes de três tipos diferentes, conforme a ilustração a seguir. Cada tipo de corte é usado para revestir o fundo de um produto diferente, podendo haver junção entre os tipos dependendo da área a ser revestida.
+
+\begin{center}
+  \includegraphics[width=5.5cm]{figuras/Bernoulli-Extra-2021-q153-enunciado.png}
+\end{center}
+
+Os tipos I e III são quadrados, e os cortes do tipo II são retângulos.
+
+De acordo com as informações, a área do fundo da embalagem que pode ser revestida por dois cortes do tipo II é igual a:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $(m+n)^2$
+  \item $2(m+n)$
+  \item $(mn)^2$
+  \item $mn$
+  \item $2mn$
+\end{enumerate}
+\label{qe27}
+\end{blocoquestao}
+% ===== Questão 28 - [Poliedro/02/2021] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q137/02/2021]}}\label{qs28}
+Trio algébrico é um jogo experimental para quatro jogadores utilizado no ensino de produtos notáveis e constituído de treze cartas: quatro com expressões algébricas fatoradas, quatro com expressões algébricas expandidas correspondentes às expressões fatoradas, quatro com denominações associadas a essas expressões, e uma carta que não faz parte de nenhum dos trios de cartas formados pela correspondência entre expressão algébrica fatorada, expressão algébrica expandida e denominação associada às expressões.
+
+Primeiramente, as treze cartas são embaralhadas e distribuídas aos jogadores, de modo que três deles recebem três cartas cada um, e o quarto jogador, que recebe quatro cartas, fica responsável por iniciar o jogo. Na sua vez de jogar, cada participante escolhe uma das cartas que tem em mãos e passa para o jogador à sua esquerda. Aquele que recebe a carta, após verificá-la, decide se deseja mantê-la ou passá-la para o próximo jogador. Caso decida manter a carta recebida, ele deve passar uma das três cartas restantes para o jogador seguinte. O vencedor será aquele que completar primeiro um trio de cartas compatíveis, ou seja, que apresente correspondência entre a expressão algébrica expandida, a expressão algébrica fatorada e a denominação associada ao par de expressões correspondentes.
+
+\begin{flushright}\footnotesize Disponível em: www.ufjf.br. Acesso em: 11 nov. 2020. (Adaptado)\end{flushright}
+
+Na figura, as cartas do jogo trio algébrico aparecem numeradas de 1 a 13.
+
+\begin{center}
+  \includegraphics[width=7.5cm]{figuras/Poliedro-02-2021-q137-enunciado.png}
+\end{center}
+
+Considere um jogador que receba a carta 7 e decida tentar ganhar o jogo com essa carta.
+
+A fim de alcançar seu objetivo, esse jogador deverá ter em mãos também as cartas
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1 e 13.
+  \item 1 e 10.
+  \item 2 e 6.
+  \item 4 e 5.
+  \item 8 e 12.
+\end{enumerate}
+\label{qe28}
+\end{blocoquestao}
+% ===== Questão 29 - [Poliedro/02/2021] - Questão 152 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q152/02/2021]}}\label{qs29}
+Uma fábrica de produtos de alumínio fez um teste de aquecimento com um produto de formato cúbico feito desse material, cujo coeficiente de dilatação térmica é $\alpha$. Antes do aquecimento, que provocou uma variação de temperatura $\Delta T$, cada lado do cubo tinha comprimento inicial $L_0$. Após o aquecimento, verificou-se que cada lado do cubo sofreu a mesma variação no comprimento (diferença entre os comprimentos final e inicial), dada por $\Delta L=L_0\cdot\alpha\cdot\Delta T$.
+
+Qual é a expressão que representa o volume do cubo após o aquecimento?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $L_0^3\cdot\left(3+\alpha^2\cdot\Delta T+\alpha\cdot\Delta T^2+3\cdot\alpha^3\cdot\Delta T^3\right)$
+  \item $L_0^3\cdot\left(3+\alpha\cdot\Delta T+\alpha^2\cdot\Delta T^2+3\cdot\alpha^3\cdot\Delta T^3\right)$
+  \item $L_0^3\cdot\left(\alpha^3+3\cdot\alpha^2\cdot\Delta T+3\cdot\alpha\cdot\Delta T^2+\Delta T^3\right)$
+  \item $L_0^3\cdot\left(1+3\cdot\alpha\cdot\Delta T+3\cdot\alpha^2\cdot\Delta T^2+\alpha^3\cdot\Delta T^3\right)$
+  \item $L_0^3\cdot\left(1+3\cdot\alpha^2\cdot\Delta T+3\cdot\alpha\cdot\Delta T^2+\alpha^3\cdot\Delta T^3\right)$
+\end{enumerate}
+\label{qe29}
+\end{blocoquestao}
+% ===== Questão 30 - [Poliedro/02/2021] - Questão 157 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q157/02/2021]}}\label{qs30}
+Em uma feira de negócios, o estande quadrado de um expositor foi organizado em espaços com duas funções principais: o espaço livre, maior e centralizado, no qual os visitantes podem interagir entre si e participar de palestras, e o espaço de recepção e suporte, menor e dividido em regiões quadradas congruentes situadas nos quatro cantos do estande, em que são realizados os \textit{coffeebreaks}. A figura ilustra a disposição desses espaços no estande.
+
+\begin{center}
+  \includegraphics[width=3.5cm]{figuras/Poliedro-02-2021-q157-enunciado.png}
+\end{center}
+
+Com base nessas informações, a área correspondente ao espaço livre nesse estande pode ser representada por
+
+\begin{enumerate}[label=\Alph*)]
+  \item $x^2-y^2$
+  \item $(x-2y)^2$
+  \item $(x+2y)^2$
+  \item $(x+y)\cdot(x-y)$
+  \item $(x+2y)\cdot(x-2y)$
+\end{enumerate}
+\label{qe30}
+\end{blocoquestao}
+% ===== Questão 31 - [Bernoulli/03/2020] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q148/03/2020]}}\label{qs31}
+Uma empresa de produtos cerâmicos trabalhava com embalagens cúbicas com x centímetros em cada aresta. Por questão de segurança, foi definida a altura máxima de caixas empilhadas no estoque. Tal medida impossibilitou que a empresa continuasse utilizando as embalagens cúbicas.
+
+A solução proposta pela equipe, para aproveitar melhor o espaço disponível, foi a de reduzir a altura das caixas e aumentar a largura e o comprimento. Dessa maneira, o volume de cada caixa passou a ser definido como $V=x^3+x^2-4x-4$. Com a fatoração do polinômio, é possível saber as medidas aumentadas e a medida reduzida.
+
+Com base nas informações, e considerando o volume da caixa como o produto das suas três dimensões, a altura foi reduzida em
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1 centímetro.
+  \item 2 centímetros.
+  \item 3 centímetros.
+  \item 4 centímetros.
+  \item 6 centímetros.
+\end{enumerate}
+\label{qe31}
+\end{blocoquestao}
+% ===== Questão 32 - [Bernoulli/03/2020] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q163/03/2020]}}\label{qs32}
+Em uma das aulas de Matemática de um colégio, a professora escolheu quatro alunos e contou a quantidade de figurinhas que cada um deles tinha na mochila. Os alunos escolhidos foram André, Caio, Bernardo e Daniel. Os demais alunos não sabiam a quantidade de figurinhas que cada um levava consigo naquele dia. A professora especificou que André tinha A figurinhas, Bernardo, B figurinhas, Caio, C figurinhas e Daniel, D figurinhas. Em seguida, ela disse que:
+\[A\cdot C+A\cdot D+B\cdot C+B\cdot D=792\]
+
+Além disso, ela informou que Caio e Daniel, juntos, tinham 24 figurinhas. O desafio proposto pela professora consistia em determinar quantas figurinhas André e Bernardo possuíam juntos.
+
+Acertou o desafio quem respondeu que os dois, juntos, tinham um número de figurinhas igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 28.
+  \item 29.
+  \item 30.
+  \item 33.
+  \item 35.
+\end{enumerate}
+\label{qe32}
+\end{blocoquestao}
+% ===== Questão 33 - [Bernoulli/03/2020] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q179/03/2020]}}\label{qs33}
+Para a construção de uma escultura que ficará na frente de um prédio, um arquiteto fez o seguinte modelo, composto por um cubo de aresta b. Em cada vértice desse cubo maior, será fixado um cubo menor de aresta a.
+
+\begin{center}
+  \includegraphics[width=0.45\linewidth]{figuras/Bernoulli-03-2020-q179-enunciado.png}
+\end{center}
+
+A expressão que fornece o volume de toda a estrutura é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $(b+a)(b^2-4ab+4a^2)$
+  \item $(b+a)(b^2+4ab+4a^2)$
+  \item $(b+2a)^3$
+  \item $(b+2a)(b^2-2ab+4a^2)$
+  \item $(b+2a)(b^2+2ab+4a^2)$
+\end{enumerate}
+\label{qe33}
+\end{blocoquestao}
+% ===== Questão 34 - [Bernoulli/07/2020] - Questão 171 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q171/07/2020]}}\label{qs34}
+Para a produção de uma peça, uma fábrica corta um cubo de aresta igual a p cm a partir de cada vértice de um cubo maior, conforme a figura a seguir, que ilustra um dos oito cortes realizados.
+
+\begin{center}
+  \includegraphics[width=0.35\linewidth]{figuras/Bernoulli-07-2020-q171-enunciado.png}
+\end{center}
+
+O volume do sólido resultante, após os cortes, pode ser escrito, em centímetro cúbico, como
+
+\begin{enumerate}[label=\Alph*)]
+  \item $10^3 - p^3$
+  \item $10^3 + p^3$
+  \item $(10 + p)(100 + 20p + p^2)$
+  \item $(10 - p)(100 + 20p + p^2)$
+  \item $(10 - 2p)(100 + 20p + 4p^2)$
+\end{enumerate}
+\label{qe34}
+\end{blocoquestao}
+% ===== Questão 35 - [Bernoulli/08/2020] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q155/08/2020]}}\label{qs35}
+No processo de prensagem, sobre um bloco de formato cilíndrico é aplicada uma força, de tal maneira que a altura deste seja reduzida. Para registrar o processo, foi utilizada uma representação em duas dimensões, ou seja, como se o bloco fosse visto de frente. A figura a seguir ilustra esse processo com as devidas representações:
+
+\begin{center}
+  \includegraphics[width=0.45\linewidth]{figuras/Bernoulli-08-2020-q155-enunciado.png}
+\end{center}
+
+Sabe-se que a área inicial da seção transversal do bloco é um quadrado de 25 cm$^2$. No final do processo, o bloco passa a ter 9 cm$^2$ de área de seção transversal, sendo que a redução na altura e o aumento na largura tiveram o mesmo valor.
+
+A altura do bloco ao final do processo é de:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1 cm
+  \item 2 cm
+  \item 3 cm
+  \item 4 cm
+  \item 5 cm
+\end{enumerate}
+\label{qe35}
+\end{blocoquestao}
+% ===== Questão 36 - [Bernoulli/Extra I/2020] - Questão 176 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q176/Extra I/2020]}}\label{qs36}
+Uma área de um sítio foi medida usando a seguinte expressão, que define as proporções que podem ser usadas para formar o retângulo, sendo x a largura e y o comprimento:
+\[(x + y)^2 - (x - y)^2 = 160\]
+Dessa área, o proprietário do sítio reservou uma região de área $x \cdot y$ m$^2$ para a construção de um campo de futebol, e, ao contratar uma empresa para fazer o gramado, precisou mensurar a área destinada para o campo.
+
+A área desse campo, em metro quadrado, definida por $x \cdot y$, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 640.
+  \item 160.
+  \item 80.
+  \item 40.
+  \item 20.
+\end{enumerate}
+\label{qe36}
+\end{blocoquestao}
+% ===== Questão 37 - [Bernoulli/Extra II/2020] - Questão 170 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q170/Extra II/2020]}}\label{qs37}
+Em um condomínio, há três tanques que armazenam água. O tanque 1 é cúbico e acumula água tratada que é usada nos apartamentos, o tanque 2 armazena água da chuva para o uso na limpeza externa do condomínio, e o tanque 3 é cúbico e acumula água tratada para uso nos bebedouros e banheiros das áreas comuns. Uma representação do espaço e da área plana ocupados por esses tanques pode ser vista na imagem a seguir.
+
+\begin{center}
+  \includegraphics[width=0.8\linewidth]{figuras/Bernoulli-Extra-II-2020-q170-enunciado.png}
+\end{center}
+
+Sabe-se que a diferença entre os volumes do tanque 1 e do tanque 3 é de 485 m$^3$ e que a diferença entre os lados do tanque 1 e do tanque 3 é um número primo menor do que 10.
+
+Considerando que o volume de cada tanque é dado pela multiplicação das suas três dimensões (comprimento, largura e altura), a área plana total ocupada pelos três tanques mede
+
+\begin{enumerate}[label=\Alph*)]
+  \item 512 m$^2$.
+  \item 388 m$^2$.
+  \item 97 m$^2$.
+  \item 50 m$^2$.
+  \item 48 m$^2$.
+\end{enumerate}
+\label{qe37}
+\end{blocoquestao}
+% ===== Questão 38 - [Poliedro/Digital 01/2020] - Questão 40 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q40/Digital 01/2020]}}\label{qs38}
+No \textit{shopping} MathPlaza, o departamento de \textit{marketing} de uma loja de eletrônicos organizou uma pequena competição com a participação de alguns clientes que se encontravam na loja em determinado momento. Nessa competição, o primeiro participante que respondesse corretamente ao problema apresentado em um telão ganharia um telefone celular. Assim, depois que os competidores foram definidos, o telão da loja revelou a seguinte questão:
+
+``Qual a relação obrigatoriamente satisfeita entre dois números positivos para que a diferença entre seus quadrados seja igual à soma desses mesmos números?''
+
+O participante vencedor respondeu corretamente que, necessariamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item os números devem ser iguais.
+  \item a soma dos números deve ser igual a 0.
+  \item a soma dos números deve ser igual a 1.
+  \item a diferença entre os números deve ser igual a 1.
+  \item a diferença entre os números deve ser igual a 4.
+\end{enumerate}
+\label{qe38}
+\end{blocoquestao}
+% ===== Questão 39 - [Poliedro/Digital 01/2020] - Questão 52 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q52/Digital 01/2020]}}\label{qs39}
+Em determinado programa de computador voltado para o estudo da Matemática, o usuário deve inserir dois números reais positivos, $a$ e $b$, com $a > b$. Em seguida, o programa converte esses números para medidas dadas em milímetros, a fim de reproduzir na tela do computador um quadrado com lado de medida $(a-b)$ dentro de um quadrado com lado de medida $(a+b)$, como mostrado na figura a seguir.
+
+\begin{center}
+  \includegraphics[width=0.3\linewidth]{figuras/Poliedro-Digital-01-2020-q52-enunciado.png}
+\end{center}
+
+Independentemente da escolha dos valores de $a$ e $b$, a área sombreada na figura será sempre dada, em mm$^2$, por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $4ab$
+  \item $a^2-b^2$
+  \item $2a^2+2b^2$
+  \item $a^2+2ab+b^2$
+  \item $a^2-2ab+b^2$
+\end{enumerate}
+\label{qe39}
+\end{blocoquestao}
+% ===== Questão 40 - [Bernoulli/03/2019] - Questão 176 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q176/03/2019]}}\label{qs40}
+A imagem a seguir representa um brinquedo infantil constituído por blocos de diversas formas, que são usados para representar construções:
+
+\begin{center}
+  \includegraphics[width=0.39\linewidth]{figuras/Bernoulli-03-2019-q176-enunciado1.png}
+\end{center}
+
+Para a construção de alguns desses blocos é utilizado um bloco maior, cúbico, de onde são retiradas várias peças que constituem o brinquedo.
+
+A seguir, temos representado o material utilizado para a fabricação de alguns desses blocos. Na figura 1, temos os cortes que serão feitos no bloco. Na figura 2, temos o bloco dividido, no qual o volume de cada peça está representado:
+
+\begin{center}
+  \includegraphics[width=0.49\linewidth]{figuras/Bernoulli-03-2019-q176-enunciado2.png}
+\end{center}
+
+De acordo com essas informações, outra forma de representar o volume do bloco da figura 1 é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $a^3 + b^3$
+  \item $(a - b)^3$
+  \item $a^3 - b^3$
+  \item $(a + b)^3$
+  \item $(a + b)^2$
+\end{enumerate}
+\label{qe40}
+\end{blocoquestao}
+% ===== Questão 41 - [Poliedro/01/2019] - Questão 70 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q70/01/2019]}}\label{qs41}
+Para resolver equações com variáveis contidas no conjunto dos números inteiros, pode-se fazer uso dos produtos notáveis e da fatoração, em números primos, do número inteiro em questão. Um dos principais produtos notáveis é a diferença de dois quadrados: $a^2 - b^2 = (a + b) \cdot (a - b)$.
+
+Considere x e y inteiros tais que $x^2 - y^2 = 2\,019$. Assim, a quantidade de pares ordenados (x, y) que são soluções inteiras dessa equação é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 2.
+  \item 4.
+  \item 6.
+  \item 8.
+\end{enumerate}
+\label{qe41}
+\end{blocoquestao}
+% ===== Questão 42 - [Poliedro/02/2019] - Questão 61 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q61/02/2019]}}\label{qs42}
+A fatoração permite simplificar cálculos algébricos por meio de regras que transformam somas e subtrações em multiplicações ou potências. Um dos casos de fatoração mais utilizados é a ``diferença de quadrados'', que permite transformar uma subtração entre dois quadrados em um produto de dois fatores, segundo a relação:
+\[ m^2 - n^2 = (m+n)\cdot(m-n) \]
+Assim, pode-se, por exemplo, calcular $2002^2 - 1998^2 = (2002+1998)\cdot(2002-1998) = 4000\cdot 4 = 16000$.
+
+Dados os números $x = a + b + c$, tal que $a^2 - 2bc - b^2 - c^2 = 160$ e $a - b - c = 40$, e $y = 2008^2 \cdot 4000 - 4000 \cdot 1992^2$, o valor da expressão $\dfrac{y}{x^2}$ é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item $4 \cdot 10^6$.
+  \item $16 \cdot 10^6$.
+  \item $64 \cdot 10^6$.
+  \item $256 \cdot 10^6$.
+  \item $1024 \cdot 10^6$.
+\end{enumerate}
+\label{qe42}
+\end{blocoquestao}
+% ===== Questão 43 - [SAS/02/2018] - Questão 140 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q140/02/2018]}}\label{qs43}
+De acordo com a Lei de Stefan-Boltzmann, a energia emitida por um corpo negro (objeto que absorve toda a radiação eletromagnética nele incidente) é proporcional à quarta potência da temperatura absoluta do corpo. A partir da Lei de Stefan-Boltzmann, é possível deduzir que a potência líquida ($P_L$) de energia trocada entre um corpo que emite radiação e o ambiente em que ele está imerso é dada por:
+\[P_L = k\cdot(T_A^4 - T_C^4)\]
+Na equação, $k$ é uma constante e $T_A$ e $T_C$ representam, respectivamente, a temperatura do ambiente e a temperatura absoluta do corpo, ambas medidas em kelvin.
+
+Considerando essas informações, uma expressão equivalente à da potência líquida é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $P_L=k\cdot(T_A-T_C)^4$
+  \item $P_L=k\cdot(T_A^2-T_C^2)^2$
+  \item $P_L=k\cdot(T_A^2+T_C^2)(T_A-T_C)^2$
+  \item $P_L=k\cdot(T_A^2+T_C^2)(T_A+T_C)(T_A-T_C)$
+  \item $P_L=k\cdot(T_A+T_C)^2(T_A+T_C)(T_A-T_C)$
+\end{enumerate}
+\label{qe43}
+\end{blocoquestao}
+% ===== Questão 44 - [SAS/01/2017] - Questão 170 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q170/01/2017]}}\label{qs44}
+Vitor gosta muito de estudar os números e as suas propriedades. Certa vez, em um de seus estudos, ele desafiou seu amigo Diego, que também é muito estudioso, a resolver o seguinte problema:
+\begin{center}
+\fbox{\parbox{0.7\linewidth}{\centering Dado $x\in\mathbb{R}$, com $x>0$, tal que $x+\dfrac{1}{x}=10$,\\[0.4em] qual o valor de $x^2+\dfrac{1}{x^2}$?}}
+\end{center}
+Sabendo que Diego acertou o desafio, qual a resposta dada por ele?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 98
+  \item 99
+  \item 100
+  \item 101
+  \item 102
+\end{enumerate}
+\label{qe44}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Produtos Notáveis e Fatoração}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & C & 2 & E & 3 & C & 4 & E & 5 & D \\ \cline{1-10}
+6 & E & 7 & D & 8 & C & 9 & D & 10 & E \\ \cline{1-10}
+11 & D & 12 & B & 13 & E & 14 & D & 15 & E \\ \cline{1-10}
+16 & E & 17 & D & 18 & E & 19 & D & 20 & C \\ \cline{1-10}
+21 & D & 22 & C & 23 & B & 24 & E & 25 & C \\ \cline{1-10}
+26 & D & 27 & E & 28 & E & 29 & D & 30 & E \\ \cline{1-10}
+31 & B & 32 & D & 33 & D & 34 & E & 35 & A \\ \cline{1-10}
+36 & D & 37 & C & 38 & D & 39 & A & 40 & D \\ \cline{1-10}
+41 & E & 42 & B & 43 & D & 44 & A \\ \cline{1-8}
+\end{longtable}
+
+
+\end{document}

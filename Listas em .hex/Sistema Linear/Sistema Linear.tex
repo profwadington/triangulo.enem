@@ -1,0 +1,2375 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Sistema Linear - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Bernoulli/00/2026] - Questão 165 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q165/00/2026]}}\label{qs1}
+Júlio fez uma compra no sacolão, que totalizou R\$ 30{,}00. O valor gasto com cenouras foi o dobro do de batatas, e o valor desembolsado com as abobrinhas foi o triplo do valor gasto com a compra das batatas. Com relação ao preço do quilograma da batata, o valor por quilograma da cenoura é 25\% maior, e o preço do quilograma da abobrinha é o dobro do valor por quilograma da batata. Comprando um quilograma de cada legume, o valor a pagar seria R\$ 8{,}50.
+
+As quantidades, em quilogramas, de abobrinha, batata e cenoura compradas por Júlio foram, respectivamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4{,}000, 2{,}500 e 3{,}750.
+  \item 4{,}000, 2{,}000 e 2{,}500.
+  \item 2{,}500, 3{,}750 e 4{,}000.
+  \item 3{,}750, 2{,}500 e 4{,}000.
+  \item 15{,}00, 5{,}000 e 10{,}00.
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [Bernoulli/00/2026] - Questão 175 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q175/00/2026]}}\label{qs2}
+A gramatura de uma folha de papel é dada pela massa dela por metro quadrado. Uma determinada apostila de 120 folhas pesa 990 g e é composta de folhas A4 comuns e folhas A4 em material especial. Sabe-se que as gramaturas da folha A4 comum e da folha A4 em material especial são de 112 g/m$^2$ e 208 g/m$^2$, respectivamente.
+
+Considerando que 16 folhas A4 correspondem a 1 metro quadrado de área, a quantidade de folhas A4 comuns nessa apostila é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 25.
+  \item 42.
+  \item 60.
+  \item 78.
+  \item 95.
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+
+% ===== Questão 3 - [Bernoulli/05/2026] - Questão 139 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q139/05/2026]}}\label{qs3}
+Milena e Gabriela foram a uma lanchonete e, no tempo em que estiveram lá, consumiram apenas sucos naturais e sanduíches especiais. Nessa lanchonete, o preço do suco de frutas é fixo, mas o preço do sanduíche especial varia conforme o tipo de pão escolhido: com pão francês, o sanduíche sai R\$ 1{,}50 mais barato do que com pão integral.
+
+Milena consumiu um suco natural de laranja e um sanduíche especial com pão integral. Já Gabriela consumiu dois sucos naturais de laranja e um sanduíche especial com pão francês. Ao fecharem a conta, Milena pagou R\$ 29{,}50 pelo que consumiu e Gabriela pagou R\$ 40{,}50.
+
+Qual é o preço, em real, de um sanduíche especial com pão integral nessa lanchonete?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12{,}50
+  \item 14{,}00
+  \item 15{,}50
+  \item 17{,}00
+  \item 18{,}50
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+
+% ===== Questão 4 - [Bernoulli/05/2026] - Questão 160 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q160/05/2026]}}\label{qs4}
+Durante um fim de semana, uma churrascaria lançou uma promoção na qual o rodízio individual foi vendido por R\$ 85{,}00, enquanto o valor do rodízio para casais era de R\$ 140{,}00 para a dupla. Durante o período promocional, 210 pessoas usufruíram do rodízio nessa churrascaria. Ao final da promoção, a churrascaria registrou uma arrecadação total de R\$ 16\,500{,}00 com o rodízio.
+
+A fim de verificar se a promoção foi efetiva, o gerente da churrascaria calculou o total de rodízios vendidos para casais, que foi igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 45.
+  \item 90.
+  \item 105.
+  \item 120.
+  \item 180.
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+
+% ===== Questão 5 - [Bernoulli/06/2026] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q168/06/2026]}}\label{qs5}
+Em um festival gastronômico, uma barraca vende dois tipos de combos: combo clássico e combo especial. No entanto, durante o evento, foram aplicadas políticas promocionais distintas em dias diferentes. Na sexta-feira, sem descontos, um grupo realizou o seguinte pedido: 3 combos clássicos e 2 combos especiais, totalizando R\$ 94{,}00.
+
+No sábado, a barraca lançou uma promoção em que cada combo clássico recebeu um desconto fixo de R\$ 2{,}00, mas cada combo especial teve seu preço aumentado em R\$ 3{,}00 devido à alta demanda. Nesse segundo momento, o mesmo grupo realizou outro pedido: 2 combos clássicos e 4 combos especiais, totalizando R\$ 116{,}00.
+
+Aproveitando essa promoção no sábado, um segundo grupo pretende fazer um pedido de 5 combos clássicos e 2 combos especiais, mas dispõe somente de R\$ 110{,}00 para todo o pedido. Para conseguir realizar a compra desejada, esse grupo solicitará um desconto.
+
+O valor mínimo, em real, do desconto que o segundo grupo deverá pedir para conseguir comprar o pedido que pretende deverá ser igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 8.
+  \item 10.
+  \item 14.
+  \item 20.
+  \item 24.
+\end{enumerate}
+\label{qe5}
+\end{blocoquestao}
+
+% ===== Questão 6 - [Bernoulli/08/2026] - Questão 162 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q162/08/2026]}}\label{qs6}
+O motorista de um carro \textit{flex}, que pode ser abastecido com gasolina ou etanol, parou em um posto de combustíveis e abasteceu 18 litros, somando a quantidade dos dois combustíveis, pagando um total de R\$ 140{,}00. Nesse posto, a gasolina custa R\$ 8{,}00 o litro e o etanol custa R\$ 7{,}00 o litro.
+
+De acordo com as informações, a quantidade de gasolina, em litro, que foi comprada por esse motorista nesse abastecimento é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4.
+  \item 6.
+  \item 10.
+  \item 14.
+  \item 18.
+\end{enumerate}
+\label{qe6}
+\end{blocoquestao}
+
+% ===== Questão 7 - [Poliedro/01/2026] - Questão 151 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q151/01/2026]}}\label{qs7}
+Em seu quinto aniversário de casamento, um casal realizou um ensaio fotográfico em que o valor total do serviço foi definido de acordo com o número de fotos escolhidas por eles e com a opção ou não, para cada foto selecionada, pelo serviço adicional de tratamento de imagem. Sabe-se que, do total de fotos tiradas no ensaio, metade foi escolhida pelo casal. Das fotos selecionadas, o número de fotos para as quais eles solicitaram o tratamento de imagem foi o triplo do número de fotos que não tiveram essa solicitação. Sabe-se ainda que cada foto com tratamento de imagem custa R\$ 12,00 e que cada foto sem tratamento custa R\$ 7,00.
+
+Considere que, ao fazer o pagamento pelas fotos, o casal dividiu igualmente o custo total do serviço, de modo que cada um pagou R\$ 645,00.
+
+Nessas condições, o número total de fotos tiradas durante o ensaio foi igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 60.
+  \item 120.
+  \item 156.
+  \item 240.
+  \item 312.
+\end{enumerate}
+\label{qe7}
+\end{blocoquestao}
+
+% ===== Questão 8 - [Poliedro/02/2026] - Questão 156 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q156/02/2026]}}\label{qs8}
+Um grupo de oito amigos comprou ingressos para um festival que será realizado em um estádio, de modo que eles puderam escolher entre dois setores disponíveis: arquibancada ou pista. Três deles optaram pela arquibancada e os demais pela pista, resultando em um valor total gasto de R\$ 2\,688,00 com a aquisição de oito entradas. Porém, faltando poucos dias para o festival, dois integrantes do grupo desistiram e pediram o reembolso integral dos valores pagos pelos ingressos, que, juntos, somavam R\$ 628,00, sendo uma entrada para arquibancada e outra para pista.
+
+Qual é o preço, em real, de um ingresso de arquibancada para esse festival?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 226,00
+  \item 292,00
+  \item 314,00
+  \item 336,00
+  \item 402,00
+\end{enumerate}
+\label{qe8}
+\end{blocoquestao}
+
+% ===== Questão 9 - [Poliedro/03/2026] - Questão 159 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q159/03/2026]}}\label{qs9}
+Em uma arena esportiva, há dois tipos de camarotes nas cores da equipe local: o camarote vermelho, com capacidade para 20 pessoas, e o camarote branco, com capacidade para 10 pessoas. Uma empresa reservou cinco desses camarotes, sendo dois vermelhos e três brancos. Para isso, a empresa teve que pagar pelos ingressos relativos a todos os lugares disponíveis nesses camarotes. Sabe-se que o valor do ingresso para um lugar é R\$ 10,00 mais caro no camarote vermelho do que no camarote branco. Além disso, o valor total gasto pela empresa com a reserva dos cinco camarotes foi de R\$ 4\,600,00.
+
+Qual foi o valor, em real, investido pela empresa com a compra dos ingressos necessários para reservar apenas camarotes brancos?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2\,130
+  \item 1\,800
+  \item 1\,600
+  \item 1\,470
+  \item 1\,000
+\end{enumerate}
+\label{qe9}
+\end{blocoquestao}
+
+% ===== Questão 10 - [Poliedro/03/2026] - Questão 168 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q168/03/2026]}}\label{qs10}
+A organização de um campeonato de ciclismo distribuiu bananas e maçãs para os atletas nas duas primeiras etapas da competição. Na primeira etapa, 30 bananas e 20 maçãs foram compradas pelo valor total de R\$ 90,00. Na segunda etapa, 35 bananas e 30 maçãs foram compradas pelo valor total de R\$ 115,00. Para a terceira etapa, a organização pretende comprar o máximo possível dessas duas frutas gastando exatamente R\$ 96,00, com a condição de que as unidades compradas incluam, pelo menos, 10 bananas e 10 maçãs. Considere que os preços unitários da banana e da maçã se mantêm constantes nas compras realizadas para as três etapas. Considere ainda que apenas quantidades inteiras de frutas são vendidas.
+
+O número total de frutas que devem ser compradas para a terceira etapa é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 64.
+  \item 60.
+  \item 53.
+  \item 51.
+  \item 48.
+\end{enumerate}
+\label{qe10}
+\end{blocoquestao}
+
+% ===== Questão 11 - [Poliedro/04/2026] - Questão 173 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q173/04/2026]}}\label{qs11}
+Em uma companhia aérea, o valor cobrado para o despacho de bagagens é dividido em três faixas, as quais são definidas de acordo com o tempo de confirmação, conforme a descrição a seguir:
+\begin{itemize}
+  \item Faixa verde: 48 horas ou mais antes do voo, R\$ 100,00 por mala;
+  \item Faixa amarela: entre 48 horas e 6 horas antes do voo, R\$ 160,00 por mala;
+  \item Faixa vermelha: 6 horas ou menos antes do voo, R\$ 200,00 por mala.
+\end{itemize}
+
+Em um voo dessa companhia, foram despachadas ao todo 90 bagagens nas três faixas de cobrança (verde, amarela e vermelha), resultando em uma arrecadação total de R\$ 12\,600,00. Sabe-se que 50 dessas bagagens se enquadraram nas faixas amarela e vermelha.
+
+Nesse voo, quantas bagagens foram despachadas na faixa de cobrança mais cara?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 15
+  \item 30
+  \item 35
+  \item 40
+  \item 45
+\end{enumerate}
+\label{qe11}
+\end{blocoquestao}
+
+% ===== Questão 12 - [Somos/04/2026] - Questão 151 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q151/04/2026]}}\label{qs12}
+Para alimentar os pássaros de sua granja, um agricultor utiliza dois tipos de rações com o intuito de manter uma boa qualidade de ração e um preço favorável. Sabendo que o quilo de uma das rações custa R\$ 9,00 e que o quilo da outra custa R\$ 12,00, o agricultor decidiu fazer uma mistura de ambas as rações para obter 60 kg de ração, de forma que o valor por quilo dessa mistura seja R\$ 10,50.
+
+Sendo $x$ e $y$ as quantidades de rações de cada tipo, as informações são representadas no sistema:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\begin{cases} x + y = 60 \\ 9x + 12y = 10{,}50 \end{cases}$
+  \item $\begin{cases} x + y = 60 \\ 9x + 12y = 630 \end{cases}$
+  \item $\begin{cases} x + y = 21 \\ 9x + 12y = 60 \end{cases}$
+  \item $\begin{cases} x + y = 60 \\ x + y = 60 \end{cases}$
+  \item $\begin{cases} x + y = 21 \\ 9x + 12y = 630 \end{cases}$
+\end{enumerate}
+\label{qe12}
+\end{blocoquestao}
+
+% ===== Questão 13 - [SAS/01/2026] - Questão 167 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q167/01/2026]}}\label{qs13}
+Para a estreia de um filme, um cinema disponibilizou ingressos para duas sessões: uma dublada e uma legendada. As 28 primeiras reservas foram para a sessão dublada, o que fez a quantidade restante de ingressos dessa sessão passar a ser metade da quantidade de ingressos da sessão legendada. Em seguida, foram feitas 40 reservas consecutivas para a sessão legendada, o que igualou o número de ingressos restantes das duas sessões.
+
+Considere que cada ingresso possibilita a entrada de um espectador na sessão correspondente.
+
+Nessas condições, o número total de espectadores esperados para a estreia desse filme era
+
+\begin{enumerate}[label=\Alph*)]
+  \item 68.
+  \item 92.
+  \item 96.
+  \item 120.
+  \item 148.
+\end{enumerate}
+\label{qe13}
+\end{blocoquestao}
+
+% ===== Questão 14 - [SAS/04/2026] - Questão 165 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q165/04/2026]}}\label{qs14}
+Uma cooperativa agrícola planeja a próxima safra em uma propriedade cuja área disponível para cultivo corresponde a uma região retangular de 1\,200 m por 1\,000 m. Para reduzir riscos financeiros e garantir estabilidade na receita anual, decidiu-se dividir a área entre milho e soja, duas culturas já adaptadas ao solo da região. Estudos técnicos estimam um lucro médio de R\$ 4\,800{,}00 por hectare (ha) de milho e R\$ 3\,200{,}00 por hectare de soja. O objetivo da cooperativa é alcançar um lucro total de exatamente R\$ 528\,000{,}00 ao final da safra, utilizando toda a área disponível.
+
+Considere que 1 ha equivale a 10\,000 m$^{2}$.
+
+Quantos hectares devem ser destinados ao plantio de milho para que esse objetivo seja atingido?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 110
+  \item 90
+  \item 66
+  \item 30
+  \item 18
+\end{enumerate}
+\label{qe14}
+\end{blocoquestao}
+
+% ===== Questão 15 - [SAS/05/2026] - Questão 168 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q168/05/2026]}}\label{qs15}
+Uma cooperativa de reciclagem compra garrafas de vidro vazias de dois tamanhos: pequeno e grande. Para facilitar a logística, essas garrafas são transportadas em dois tipos de engradado: A e B. O engradado do tipo A comporta 12 garrafas pequenas, enquanto o engradado do tipo B comporta 6 garrafas grandes.
+
+Sabe-se que o valor pago por uma garrafa grande excede em R\$ 0{,}10 o valor pago por uma garrafa pequena. Além disso, o valor de duas garrafas pequenas é igual ao valor de uma garrafa grande acrescido de R\$ 0{,}05.
+
+Nessas condições, o valor pago por um engradado do tipo B é
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 0{,}90.
+  \item R\$ 1{,}50.
+  \item R\$ 1{,}80.
+  \item R\$ 3{,}00.
+  \item R\$ 4{,}50.
+\end{enumerate}
+\label{qe15}
+\end{blocoquestao}
+
+% ===== Questão 16 - [SAS/06/2026] - Questão 175 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q175/06/2026]}}\label{qs16}
+Um estúdio de tecnologia educacional produz dois formatos de vídeos para uma plataforma de estudos: “pílulas”, referente aos vídeos de revisão, e “aprofundamentos”, referente às aulas completas. Sabe-se que o tempo de edição é constante para todos os vídeos de um mesmo formato. Em uma determinada semana, a equipe de edição finalizou 12 pílulas e 4 aprofundamentos, contabilizando um total de 36 horas de trabalho.
+
+Para a semana seguinte, a coordenação do estúdio estabeleceu uma nova meta de produção: a equipe deverá aumentar a quantidade de pílulas entregues em 50\% e reduzir a quantidade de aprofundamentos pela metade. O planejamento logístico indica que, para cumprir essa nova meta, serão necessárias 33 horas totais de trabalho de edição.
+
+O tempo de edição necessário para finalizar um único vídeo no formato aprofundamento é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1 hora e 15 minutos.
+  \item 2 horas e 15 minutos.
+  \item 3 horas e 45 minutos.
+  \item 5 horas e 15 minutos.
+  \item 5 horas e 25 minutos.
+\end{enumerate}
+\label{qe16}
+\end{blocoquestao}
+
+% ===== Questão 17 - [Bernoulli/00/2025] - Questão 161 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q161/00/2025]}}\label{qs17}
+Nanossatélite é o termo usado para designar um tipo de pequeno satélite com missões específicas para o seu tamanho. Nas classificações mais modernas, satélites de 1 a 10 kg são chamados nanossatélites.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.gov.br\textgreater{}. Acesso em: 8 ago. 2022. [Fragmento]\end{flushright}
+
+Em uma determinada missão, serão transportados 20 nanossatélites, totalizando 108 kg, de dois tipos, I e II. Sabe-se que os satélites do tipo I pesam 7{,}5 kg e os do tipo II, 4{,}5 kg.
+
+Dessa maneira, a quantidade de satélites do tipo II lançados nessa missão foi igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6.
+  \item 9.
+  \item 10.
+  \item 11.
+  \item 14.
+\end{enumerate}
+\label{qe17}
+\end{blocoquestao}
+
+% ===== Questão 18 - [Bernoulli/03/2025] - Questão 169 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q169/03/2025]}}\label{qs18}
+Uma loja de presentes possuía em seu estoque algumas molduras e canecas para venda. Na parte da manhã de um certo dia, foram vendidas 25 canecas e 10 molduras, ficando na loja a razão entre canecas e molduras igual a $\dfrac{1}{2}$. Na parte da tarde, foram vendidas mais cinco canecas e 20 molduras, ficando a razão entre canecas e molduras igual a $\dfrac{2}{3}$.
+
+O total de molduras que havia inicialmente na loja é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 35.
+  \item 45.
+  \item 50.
+  \item 55.
+  \item 60.
+\end{enumerate}
+\label{qe18}
+\end{blocoquestao}
+
+% ===== Questão 19 - [Bernoulli/04/2025] - Questão 140 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q140/04/2025]}}\label{qs19}
+Um marceneiro mudará a forma como define o preço de seus produtos. Esse preço será dado em função da quantidade de horas de trabalho e da massa do material gasto em quilograma. Antes do ajuste, ele vendia um banco por R\$ 42{,}00, sendo que gastava 4 horas de trabalho e 1 kg de material para confeccioná-lo. Após o ajuste, o marceneiro anotou as informações a respeito de dois produtos que foram vendidos, conforme apresentado na tabela a seguir:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+ & \textbf{Horas trabalhadas} & \textbf{Gasto com material (em kg)} & \textbf{Preço de venda} \\ \hline
+Cadeira de Balanço & 12 & 8 & R\$ 180{,}00 \\ \hline
+Armário & 18 & 17 & R\$ 300{,}00 \\ \hline
+\end{tabular}
+\end{center}
+
+Após a venda, ele percebeu que o preço cobrado pela cadeira de balanço e pelo armário são os valores que quer tomar como referência para definir sua estratégia de precificação, enquanto o valor cobrado pelo banco ficou abaixo do ideal. Após definida a nova estratégia de precificação, o marceneiro a utilizou para calcular qual teria sido o preço ideal do banco. A diferença entre o valor ideal e o valor cobrado inicialmente pelo banco, em real, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5{,}00.
+  \item 7{,}00.
+  \item 8{,}00.
+  \item 10{,}00.
+  \item 11{,}00.
+\end{enumerate}
+\label{qe19}
+\end{blocoquestao}
+
+% ===== Questão 20 - [Bernoulli/04/2025] - Questão 153 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q153/04/2025]}}\label{qs20}
+Na escavação de um buraco para uma obra, serão disponibilizadas duas máquinas (X e Y). A máquina X retira 180 m$^{3}$ de terra por hora e a máquina Y, 240 m$^{3}$ nesse mesmo período. O engenheiro responsável pretende utilizar as duas máquinas, devido às características diferentes do terreno ao longo do processo. Sabe-se que cada uma das máquinas trabalhará sozinha, por algum tempo, totalizando 45 minutos de operação. De acordo com o projeto, o total de terra a ser retirado do local deverá ser de 153 m$^{3}$.
+
+Dessa forma, para cumprir o objetivo, a máquina X trabalhou durante
+
+\begin{enumerate}[label=\Alph*)]
+  \item 9 minutos.
+  \item 18 minutos.
+  \item 23 minutos.
+  \item 27 minutos.
+  \item 36 minutos.
+\end{enumerate}
+\label{qe20}
+\end{blocoquestao}
+
+% ===== Questão 21 - [Bernoulli/04/2025] - Questão 176 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q176/04/2025]}}\label{qs21}
+O Conselho Nacional de Trânsito (CONTRAN) publicou a resolução que estabelece os limites de pesos e dimensões para veículos que transitem por vias terrestres em território nacional. A normativa aborda também as dimensões e os pesos para veículos em trânsito internacional pelo território brasileiro.
+
+Os limites de pesos para veículos em trânsito internacional, em tonelada, em função do tipo de eixo e da quantidade de rodas, estão apresentados na tabela:
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Eixos} & \textbf{Quantidade de rodas} & \textbf{Limite (t)} \\ \hline
+Simples & 2 & 6{,}0 \\ \hline
+Simples & 4 & 10{,}5 \\ \hline
+Duplo & 4 & 10{,}0 \\ \hline
+Duplo & 6 & 14{,}0 \\ \hline
+Duplo & 8 & 18{,}0 \\ \hline
+Triplo & 6 & 14{,}0 \\ \hline
+Triplo & 10 & 21{,}0 \\ \hline
+Triplo & 12 & 25{,}5 \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.omniaonline.com.br\textgreater{}. Acesso em: 4 fev. 2025. [Fragmento adaptado]\end{flushright}
+
+Em uma estrada nacional, um caminhão internacional com eixo duplo e 8 rodas transportava 12 peças do tipo A e 90 peças do tipo B, atingindo o limite máximo do peso permitido para esse veículo, de acordo com a legislação vigente. Sabe-se que, dessas peças, cada uma do tipo A tem massa 5 vezes maior que uma do tipo B. Por motivos de registro, ao fazer a entrega é necessário ter as informações de cada peça, e como não foi realizado anteriormente, será necessário calcular as massas das peças.
+
+A massa de cada peça do tipo B, em kg, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 120.
+  \item 195.
+  \item 200.
+  \item 300.
+  \item 360.
+\end{enumerate}
+\label{qe21}
+\end{blocoquestao}
+
+% ===== Questão 22 - [Bernoulli/05/2025] - Questão 160 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q160/05/2025]}}\label{qs22}
+Em uma loja de eletrônicos, para comprar um celular e um notebook juntos, no início do ano de 2024, o cliente deveria pagar R\$ 7\,600{,}00. No período de um ano, o celular e o notebook tiveram aumentos de 15\% e 20\%, respectivamente. Desse modo, para adquirir os dois juntos no início do ano de 2025, deveriam ser gastos R\$ 1\,350{,}00 a mais do que no princípio do ano anterior.
+
+Nessa loja, o valor do notebook no início do ano de 2025, em real, era de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3\,400.
+  \item 4\,080.
+  \item 4\,200.
+  \item 4\,830.
+  \item 5\,040.
+\end{enumerate}
+\label{qe22}
+\end{blocoquestao}
+
+% ===== Questão 23 - [Bernoulli/06/2025] - Questão 168 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q168/06/2025]}}\label{qs23}
+Determinada loja de açaí vende sua especiaria da seguinte maneira: é cobrado um valor proporcional à quantidade, medida em quilograma, de açaí, uma taxa fixa para cada porção de fruta e outra para cada complemento pedido pelo cliente. Determinado cliente, certo dia, fez um pedido de 0{,}4 kg de açaí, 4 porções de fruta e 2 complementos, pagando o total de R\$ 22{,}50. Posteriormente, retornando à loja com um amigo, eles fizeram dois pedidos: um de 0{,}25 kg de açaí e 5 complementos, no valor de R\$ 20{,}50; e outro de 0{,}7 kg de açaí e 6 frutas, no valor de R\$ 33{,}20. Ao notar a diferença de preços, esse cliente foi informado de que o valor do quilograma do açaí havia se mantido o mesmo, mas cada porção de fruta havia aumentado em R\$ 0{,}50, enquanto o valor de cada complemento havia aumentado em R\$ 0{,}25.
+
+Sendo assim, considerando os preços atualizados, a diferença entre o preço de uma porção de fruta e o preço de um complemento, em real, é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}25.
+  \item 0{,}70.
+  \item 0{,}95.
+  \item 1{,}20.
+  \item 1{,}70.
+\end{enumerate}
+\label{qe23}
+\end{blocoquestao}
+
+% ===== Questão 24 - [Bernoulli/07/2025] - Questão 152 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q152/07/2025]}}\label{qs24}
+Certo supervisor de obras de uma empresa de construção civil trabalha de segunda a sábado. A cada dia nesse período, ele sai da sede da companhia tendo como destino uma das duas cidades (A e B) atendidas e retorna à sede no mesmo dia, até o fim do cronograma de trabalho. Ao final de duas semanas, ele apresentou à administração a planilha a seguir, na qual foi registrado em quantos dias de cada semana o supervisor foi a cada uma das cidades e as distâncias percorridas até a sede, no período de duas semanas consecutivas.
+
+\begin{center}
+{\small\setlength{\tabcolsep}{3pt}\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+\hline
+\textbf{Semana} & \textbf{Dias na cidade A} & \textbf{Dias na cidade B} & \textbf{Distância total percorrida na semana (km)} \\ \hline
+1ª & 5 & 1 & 3\,300 \\ \hline
+2ª & 2 & 4 & 4\,200 \\ \hline
+\end{tabularx}}
+\end{center}
+
+De acordo com o planejamento orçamentário, o trabalho do supervisor deverá ser concluído na semana seguinte, de modo que ele trabalhe em dias consecutivos e se desloque apenas mais uma vez à cidade A, totalizando exatamente 2\,900 km de deslocamento nessa terceira semana.
+
+De acordo com o planejamento orçamentário da empresa, o dia da semana em que o trabalho do supervisor irá ser finalizado é na(o)
+
+\begin{enumerate}[label=\Alph*)]
+  \item terça-feira.
+  \item quarta-feira.
+  \item quinta-feira.
+  \item sexta-feira.
+  \item sábado.
+\end{enumerate}
+\label{qe24}
+\end{blocoquestao}
+
+% ===== Questão 25 - [Bernoulli/08/2025] - Questão 147 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q147/08/2025]}}\label{qs25}
+Em determinada cidade, os dados de arrecadação com o transporte coletivo são acompanhados para fins de gestão pública. Nesse sistema, existem dois tipos de tarifas: a tarifa cheia, no valor de R\$ 4{,}50, e a tarifa social, com valor reduzido de R\$ 2{,}70, destinada a usuários de baixa renda e estudantes utilizando um cartão específico para esse fim. Em um dia típico, foram vendidos 4\,000 bilhetes ao todo, entre os dois tipos, na Estação Central dessa cidade. Sendo que foram arrecadados R\$ 15\,120{,}00 ao todo com passagens nessa estação.
+
+Quantos bilhetes de tarifa social foram vendidos ao todo nesse dia na Estação Central?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1\,480
+  \item 1\,600
+  \item 1\,680
+  \item 2\,000
+  \item 2\,400
+\end{enumerate}
+\label{qe25}
+\end{blocoquestao}
+
+% ===== Questão 26 - [Evolucional/01/2025] - Questão 161 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q161/01/2025]}}\label{qs26}
+Uma empresa de festas oferece serviços com equipes de garçons e seguranças. A tabela a seguir apresenta os valores cobrados por determinadas quantidades de garçons e seguranças nessas equipes:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Equipe} & \textbf{Garçons} & \textbf{Seguranças} & \textbf{Valor} \\ \hline
+I & 3 & 1 & R\$ 390{,}00 \\ \hline
+II & 7 & 2 & R\$ 870{,}00 \\ \hline
+\end{tabular}
+\end{center}
+
+Sabe-se que os valores cobrados por cada garçom ou segurança por evento são fixos. Um cliente quer contratar o máximo de garçons que puder, sem contratar seguranças, e tem uma verba disponível de R\$ 1,000{,}00.
+
+Qual é a quantidade máxima de garçons que podem ser contratados de acordo com a verba disponível?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 7.
+  \item 8.
+  \item 9.
+  \item 10.
+  \item 11.
+\end{enumerate}
+\label{qe26}
+\end{blocoquestao}
+% ===== Questão 27 - [Evolucional/02/2025] - Questão 161 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q161/02/2025]}}\label{qs27}
+Um furgão fará três viagens para entregar encomendas que estão empacotadas em dois modelos de caixas. Durante a primeira viagem, serão entregues 8 caixas do modelo A e 11 caixas do modelo B, totalizando uma carga de 151 kg. Já na segunda viagem serão entregues 12 caixas do modelo A e 9 caixas do modelo B, que somadas têm uma carga de 189 kg. Por fim, na última viagem, serão entregues 10 caixas do modelo A e 7 caixas do modelo B. Todas as caixas estão com o máximo de peso suportado, e o peso da estrutura das caixas é desprezível.
+
+Qual é o peso, em quilograma, da carga transportada na terceira viagem?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 113
+  \item 120
+  \item 134
+  \item 153
+  \item 155
+\end{enumerate}
+\label{qe27}
+\end{blocoquestao}
+% ===== Questão 28 - [Evolucional/03/2025] - Questão 172 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q172/03/2025]}}\label{qs28}
+Uma pessoa encontrou uma promoção de camisetas e bermudas numa loja e decidiu aproveitar para comprar algumas peças de roupa, totalizando quinze peças. A pessoa comprou três bermudas a mais do que camisetas. Todas as camisetas custam o mesmo preço, assim como as bermudas. Cada camiseta custa R\$ 50{,}00, sendo a metade do preço de cada bermuda. A pessoa decide sacar o dinheiro exato do valor final total para realizar a compra das roupas.
+
+Qual deve ser o valor, em real, que a pessoa deve sacar?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 525
+  \item 600
+  \item 750
+  \item 1,050
+  \item 1,200
+\end{enumerate}
+\label{qe28}
+\end{blocoquestao}
+% ===== Questão 29 - [Evolucional/05/2025] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q142/05/2025]}}\label{qs29}
+O diretor de uma campanha publicitária decide contratar uma equipe de, no máximo, 10 pessoas para a elaboração de uma ação. Para isso, ele dispõe de um cachê total de R\$ 7,000{,}00, que deve ser utilizado inteira e exclusivamente para o pagamento da equipe contratada. Além disso, sabe-se que os membros dessa equipe são divididos em pessoas da produção, que recebem cachê de R\$ 1,000{,}00 cada, e do \textit{marketing}, que recebem R\$ 500{,}00 cada. O diretor decide contratar o número máximo de pessoas na equipe, seguindo o cachê de cada cargo.
+
+Qual é a quantidade de pessoas do marketing que serão contratadas?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 7
+  \item 6
+  \item 5
+  \item 4
+  \item 3
+\end{enumerate}
+\label{qe29}
+\end{blocoquestao}
+% ===== Questão 30 - [Evolucional/06/2025] - Questão 160 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q160/06/2025]}}\label{qs30}
+Uma escola realizará um evento para a comunidade, no qual os estudantes apresentarão produções e realizarão atividades relacionadas à sua educação. Em particular, a escola tem dois clubes existentes, o clube de foguetes e o clube de artesanato, e os dois clubes devem produzir, para o evento, vinte e cinco atividades no total.
+
+Para auxiliar na produção das atividades, a coordenação da escola irá doar uma quantia total de R\$ 990{,}00, que inicialmente seria dividida em partes iguais entre os clubes, porém, os estudantes do clube de foguetes concluíram que seriam necessários R\$ 30{,}00 por atividade, e os do clube de artesanato, R\$ 45{,}00 por atividade, assim, a quantidade de atividades por clube foi definida de modo que a quantia total recebida pelos alunos fosse completamente usada, sem restos.
+
+Qual é a quantidade de atividades que o clube de artesanato poderá produzir?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 9
+  \item 11
+  \item 12
+  \item 16
+  \item 18
+\end{enumerate}
+\label{qe30}
+\end{blocoquestao}
+% ===== Questão 31 - [Evolucional/07/2025] - Questão 141 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q141/07/2025]}}\label{qs31}
+Uma pessoa pretende viajar por uma companhia aérea que despacha gratuitamente uma mala com até 10 kg.
+
+Em duas viagens que realizou, essa pessoa utilizou a mesma mala e conseguiu 10 kg com as seguintes combinações de itens:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Viagem} & \textbf{Camisetas} & \textbf{Calças} & \textbf{Sapatos} \\ \hline
+I & 12 & 4 & 3 \\ \hline
+II & 18 & 3 & 2 \\ \hline
+\end{tabular}
+\end{center}
+
+Para ter certeza de que sua bagagem terá massa de 10 kg, ela decide levar essa mala com duas calças, um sapato e o máximo de camisetas, admitindo que itens do mesmo tipo têm a mesma massa.
+
+Qual a quantidade máxima de camisetas que essa pessoa poderá levar?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 22
+  \item 24
+  \item 26
+  \item 33
+  \item 39
+\end{enumerate}
+\label{qe31}
+\end{blocoquestao}
+% ===== Questão 32 - [Poliedro/03/2025] - Questão 143 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q143/03/2025]}}\label{qs32}
+Uma loja de artigos para festas infantis vende dois tipos de pacotes com balões brancos e coloridos. Atualmente, o menor pacote custa R\$ 65{,}00 e contém 100 balões brancos e 150 balões coloridos, e o maior pacote custa R\$ 90{,}00 e contém 150 balões brancos e 200 balões coloridos. Além disso, balões brancos e balões coloridos mantêm os respectivos preços unitários inalterados independentemente do tipo de pacote em que são embalados.
+
+Como parte de uma promoção, a loja lançará um terceiro pacote de balões, com 80 balões brancos e 100 balões coloridos, e o preço promocional desse pacote irá considerar preços unitários para os balões brancos e coloridos de, respectivamente, R\$ 0{,}15 e R\$ 0{,}20. Após o término dessa promoção, esse pacote continuará a ser vendido na loja, porém por um preço total formado pelos mesmos preços unitários dos balões brancos e coloridos vendidos nos outros dois tipos de pacotes existentes na loja.
+
+Com o fim da promoção, o aumento no preço, em real, do terceiro tipo de pacote de balões será de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12{,}00.
+  \item 13{,}00.
+  \item 14{,}00.
+  \item 15{,}00.
+  \item 16{,}00.
+\end{enumerate}
+\label{qe32}
+\end{blocoquestao}
+
+% ===== Questão 33 - [Poliedro/03/2025] - Questão 160 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q160/03/2025]}}\label{qs33}
+Em um teatro municipal, 480 ingressos foram vendidos para a estreia de uma peça. Os ingressos para o espetáculo custaram R\$ 30{,}00 a inteira e R\$ 15{,}00 a meia-entrada. Para obter informações sobre os espectadores, o diretor da peça solicitou ao responsável pela bilheteria do teatro o percentual dos ingressos que foram adquiridos pelo valor inteiro. Porém, o único dado de bilheteria repassado ao diretor foi a receita total de R\$ 11\,880{,}00, a qual foi obtida exclusivamente com a venda dos dois tipos de ingressos.
+
+Qual é o valor percentual correspondente ao dado de interesse do diretor da peça?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12\%
+  \item 35\%
+  \item 54\%
+  \item 65\%
+  \item 88\%
+\end{enumerate}
+\label{qe33}
+\end{blocoquestao}
+
+% ===== Questão 34 - [Poliedro/02/2025] - Questão 172 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q172/02/2025]}}\label{qs34}
+Uma pessoa comprou ingressos de um show para ela e mais sete amigos. Como, nesse grupo, há cinco estudantes e três pessoas que não estudam, cinco dos ingressos comprados são do tipo meia-entrada para estudante e os outros três ingressos são do tipo meia-entrada social, em que se paga, por ingresso, um valor adicional de R\$ 60{,}00 sobre o valor da meia-entrada para estudante – na categoria de ingresso social, o valor adicional é destinado a uma instituição sem fins lucrativos. Sabe-se que o gasto total dessa pessoa com a compra dos ingressos foi de R\$ 3\,660{,}00.
+
+Qual é o valor, em real, de um ingresso do tipo meia-entrada social?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 375{,}00
+  \item 420{,}00
+  \item 435{,}00
+  \item 480{,}00
+  \item 495{,}00
+\end{enumerate}
+\label{qe34}
+\end{blocoquestao}
+
+% ===== Questão 35 - [Poliedro/04/2025] - Questão 143 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q143/04/2025]}}\label{qs35}
+O galão é uma unidade de medida utilizada para indicar capacidade e que pode equivaler tanto a 4{,}5 litros, se for considerado o galão imperial (também conhecido como galão britânico), como a 3{,}8 litros, se for considerado o galão americano. Uma empresa adquiriu 8\,550 litros de combustível para revenda e os distribuiu em recipientes com 10 galões de capacidade cada, os quais ficaram completamente abastecidos. Duas em cada cinco partes de todo o combustível adquirido pela empresa foram comercializadas em recipientes graduados em galão imperial, e o restante do produto foi vendido em recipientes graduados em galão americano. Nessas transações, os preços cobrados por recipiente foram de R\$ 300{,}00, pelas unidades com mais combustível, e de R\$ 250{,}00, pelas unidades com menos combustível.
+
+O valor total, em real, obtido pela empresa com a venda de todos os recipientes é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 56\,550.
+  \item 59\,500.
+  \item 113\,250.
+  \item 230\,850.
+  \item 239\,400.
+\end{enumerate}
+\label{qe35}
+\end{blocoquestao}
+
+% ===== Questão 36 - [Poliedro/04/2025] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q145/04/2025]}}\label{qs36}
+Um vendedor comercializa frutas desidratadas em um quiosque no mercado municipal de sua cidade. As frutas desidratas mais vendidas nesse quiosque são a uva passa preta, por R\$ 15{,}00 o quilo, a banana passa, por R\$ 25{,}00 o quilo, e a ameixa preta, por R\$ 30{,}00 o quilo. Com o objetivo de oferecer um novo produto atrativo para os seus clientes, o vendedor decidiu criar um mix com essas três frutas que custe R\$ 20{,}00 o quilo. Para compor esse mix, ele pretende utilizar 200 g de banana passa e as quantidades adequadas de uva passa preta e ameixa preta que resultem no preço planejado.
+
+Depois de embalar muitos sacos do mix, o vendedor notou que cometeu o mesmo erro em alguns deles: embora a quantidade de banana passa estivesse certa, as quantidades das outras duas frutas desidratadas haviam sido trocadas uma com a outra.
+
+Para compensar esse erro, o vendedor deve comercializar o mix com quantidades trocadas por um preço, em real, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 20{,}00.
+  \item 21{,}00.
+  \item 23{,}00.
+  \item 26{,}00.
+  \item 32{,}00.
+\end{enumerate}
+\label{qe36}
+\end{blocoquestao}
+
+% ===== Questão 37 - [SAS/02/2025] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q155/02/2025]}}\label{qs37}
+Em uma pequena comunidade, um terreno de área igual a 350 m$^{2}$ foi destinado exclusivamente ao plantio de legumes e verduras. Para o início do plantio, a comunidade arrecadou R\$ 960{,}00 para serem gastos totalmente na compra das mudas. O preço de uma muda de legume é R\$ 3{,}00 e o de uma muda de verdura é R\$ 1{,}50. A intenção é usar todo o terreno, sabendo-se que cada legume preenche uma área de 1{,}25 m$^{2}$, enquanto cada verdura preenche uma área de 0{,}5 m$^{2}$. Do montante arrecadado, foi estipulado inicialmente que o valor destinado à compra das mudas de verdura seria de R\$ 300{,}00.
+
+Considerando o que foi estabelecido, o valor estipulado para a compra das mudas de verdura é
+
+\begin{enumerate}[label=\Alph*)]
+  \item suficiente, sobrando ainda R\$ 150{,}00.
+  \item suficiente, sobrando ainda R\$ 100{,}00.
+  \item insuficiente, faltando ainda R\$ 60{,}00.
+  \item insuficiente, faltando ainda R\$ 100{,}00.
+  \item insuficiente, faltando ainda R\$ 300{,}00.
+\end{enumerate}
+\label{qe37}
+\end{blocoquestao}
+
+% ===== Questão 38 - [Somos/04/2025] - Questão 143 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q143/04/2025]}}\label{qs38}
+Um homem é pai de apenas dois filhos e tem a idade que, em um ano de referência, é cinco anos maior que a soma das idades de ambos os filhos. O homem nasceu no ano de 1976. Cinco anos antes do ano de referência, sabe-se que a idade do pai era o triplo da idade do filho mais novo. Sabe-se, também, que dois anos depois do ano de referência a idade do pai equivalerá ao dobro da idade do filho mais velho.
+
+O ano de nascimento do filho mais velho é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2020.
+  \item 2002.
+  \item 1999.
+  \item 1997.
+  \item 1994.
+\end{enumerate}
+\label{qe38}
+\end{blocoquestao}
+
+% ===== Questão 39 - [Somos/04/2025] - Questão 154 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q154/04/2025]}}\label{qs39}
+Uma vendedora comprou, para as vendas de Natal, camisas no tamanho P, M e G, num total de 60 peças. A quantidade de camisas no tamanho M que ela comprou é menor em 8 unidades em relação à soma das quantidades de camisas nos tamanhos P e G. Ela pretende, caso venda todas as peças, faturar um total de R\$ 4\,180{,}00. Os preços de venda das camisas, por tamanho, serão: P por R\$ 60{,}00, M por R\$ 70{,}00 e G por R\$ 80{,}00.
+
+Caso venda todas as camisas, quanto essa vendedora faturaria apenas com as vendas das camisas de tamanho G?
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 880{,}00
+  \item R\$ 960{,}00
+  \item R\$ 1\,120{,}00
+  \item R\$ 1\,280{,}00
+  \item R\$ 1\,600{,}00
+\end{enumerate}
+\label{qe39}
+\end{blocoquestao}
+
+% ===== Questão 40 - [SAS/01/2025] - Questão 160 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q160/01/2025]}}\label{qs40}
+Uma pequena pousada que trabalha com a locação de chalés está planejando uma reforma em duas de suas acomodações. Para isso, a equipe de gerência realizou um levantamento da quantidade de dias em que cada um dos quatro chalés esteve ocupado no último mês. Com base nos dados que foram registrados no gráfico a seguir, foi decidido que a reforma acontecerá de modo simultâneo nos dois chalés mais requisitados pelos visitantes, cujas diárias foram responsáveis por metade da receita da pousada no último mês.
+
+\begin{center}
+  \includegraphics[width=11.2cm]{figuras/SAS-01-2025-q160-enunciado.png}
+\end{center}
+
+Sabe-se que a receita da pousada no mês analisado foi de R\$ 32\,800{,}00 e que a diária do segundo chalé mais procurado excede em apenas R\$ 20{,}00 a diária do primeiro.
+
+Como a reforma dos chalés implica seu fechamento temporário, a gerência da pousada decidiu limitar a duração da obra de modo que a soma das diárias perdidas durante esse período não ultrapasse R\$ 8\,000{,}00.
+
+A reforma dos chalés deve durar quantos dias, no máximo, para que a limitação imposta pela gerência seja satisfeita?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6
+  \item 7
+  \item 12
+  \item 13
+  \item 26
+\end{enumerate}
+\label{qe40}
+\end{blocoquestao}
+
+% ===== Questão 41 - [SAS/03/2025] - Questão 151 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q151/03/2025]}}\label{qs41}
+Uma cooperativa vende dois tipos de pacotes de sementes: A e B. O pacote do tipo A contém sementes de flores e o do tipo B contém sementes de legumes. Os dois tipos de pacotes têm valores unitários fixos e contêm 10 unidades de sementes cada um. O quadro a seguir mostra o registro de duas vendas realizadas nessa cooperativa.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Descrição da compra} & \textbf{Valor total} \\ \hline
+Três pacotes do tipo A e dois pacotes do tipo B & R\$ 46{,}00 \\ \hline
+Dois pacotes do tipo A e quatro pacotes do tipo B & R\$ 64{,}00 \\ \hline
+\end{tabular}
+\end{center}
+
+Com base nesses registros de vendas, o preço da unidade de semente de legume é, em real, de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12{,}50.
+  \item 7{,}00.
+  \item 1{,}95.
+  \item 1{,}25.
+  \item 0{,}70.
+\end{enumerate}
+\label{qe41}
+\end{blocoquestao}
+
+% ===== Questão 42 - [SAS/05/2025] - Questão 141 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q141/05/2025]}}\label{qs42}
+Um comerciante pretende revender jogos de cordas para violão e para guitarra. Para isso, comprou 3 pacotes de cordas para violão, cada um contendo 5 jogos, e 2 pacotes de cordas para guitarra, cada um contendo 6 jogos. O valor total pago nessa compra foi de R\$ 429{,}00.
+
+O comerciante revenderá cada jogo de cordas para violão com lucro de R\$ 7{,}00 e cada jogo de cordas para guitarra com lucro de R\$ 8{,}00. Com isso, a diferença entre os preços de revenda de um jogo de cordas para guitarra e de um jogo de cordas para violão será de R\$ 3{,}00.
+
+Com base nessas informações, por quanto o comerciante revenderá cada jogo de cordas para violão?
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 15{,}00
+  \item R\$ 17{,}00
+  \item R\$ 22{,}00
+  \item R\$ 23{,}00
+  \item R\$ 25{,}00
+\end{enumerate}
+\label{qe42}
+\end{blocoquestao}
+
+% ===== Questão 43 - [SAS/05/2025] - Questão 176 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q176/05/2025]}}\label{qs43}
+Uma rede de fast-food dispõe de três opções de combos família, identificados como $C_{1}$, $C_{2}$ e $C_{3}$, que combinam diferentes quantidades de hambúrguer, esfirra e refrigerante. O quadro a seguir apresenta as quantidades de cada um desses itens presentes nos combos.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Combo} & \textbf{Hambúrguer} & \textbf{Esfirra} & \textbf{Refrigerante} \\ \hline
+C 1 & 3 & 2 & 2 \\ \hline
+C 2 & 2 & 3 & 3 \\ \hline
+C 3 & 2 & 2 & 3 \\ \hline
+\end{tabular}
+\end{center}
+
+Em todos os três combos, um hambúrguer, uma esfirra e um refrigerante saem por, respectivamente, R\$ 20{,}00, R\$ 6{,}00 e R\$ 10{,}00.
+
+A partir do próximo mês, a rede de fast-food dará um brinde aos clientes que comprarem o combo de maior preço.
+
+Para receber o brinde, um cliente deverá comprar no próximo mês o combo
+
+\begin{enumerate}[label=\Alph*)]
+  \item $C_{1}$, que custa R\$ 92{,}00.
+  \item $C_{1}$, que custa R\$ 82{,}00.
+  \item $C_{2}$, que custa R\$ 96{,}00.
+  \item $C_{2}$, que custa R\$ 88{,}00.
+  \item $C_{3}$, que custa R\$ 82{,}00.
+\end{enumerate}
+\label{qe43}
+\end{blocoquestao}
+
+% ===== Questão 44 - [SAS/06/2025] - Questão 162 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q162/06/2025]}}\label{qs44}
+Durante uma feira de agricultura urbana promovida por uma organização voltada à segurança alimentar, dois estandes comercializavam kits de mudas próprias para cultivo doméstico. Cada kit era composto por mudas de alface e de rúcula, com quantidades e preços previamente definidos.
+
+Em um dos estandes, cada kit continha 4 mudas de alface e 6 de rúcula, sendo vendido por R\$ 26{,}00. No outro estande, cada kit continha 6 mudas de alface e 4 de rúcula, com valor de R\$ 25{,}00.
+
+Sabe-se que, em relação ao primeiro estande, o segundo praticava preços R\$ 0{,}50 mais caro para mudas de alface e R\$ 0{,}50 mais barato para mudas de rúcula. Qual é o preço de uma muda de rúcula vendida no segundo estande?
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 1{,}50
+  \item R\$ 2{,}00
+  \item R\$ 2{,}50
+  \item R\$ 3{,}00
+  \item R\$ 3{,}50
+\end{enumerate}
+\label{qe44}
+\end{blocoquestao}
+
+% ===== Questão 45 - [Bernoulli/06/2024] - Questão 154 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q154/06/2024]}}\label{qs45}
+Uma pessoa vai à padaria de segunda-feira a quinta-feira e compra, diariamente, um pacote de pão de forma e um litro de leite pagando R\$ 13{,}50 por dia. Como no sábado e no domingo ela não vai à padaria, na sexta-feira ela compra três pacotes de pão de forma e dois litros de leite, pagando R\$ 34{,}90 por essa compra.
+
+Em um sábado, ao receber visitas, essa pessoa percebeu que a quantidade comprada de litros de leite na sexta-feira não seria suficiente, por isso, foi à padaria e comprou mais três litros de leite.
+
+O valor que essa pessoa gastou com a compra de leite no sábado indicado é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 5{,}60.
+  \item R\$ 7{,}90.
+  \item R\$ 16{,}80.
+  \item R\$ 23{,}70.
+  \item R\$ 29{,}30.
+\end{enumerate}
+\label{qe45}
+\end{blocoquestao}
+
+% ===== Questão 46 - [Poliedro/04/2024] - Questão 167 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q167/04/2024]}}\label{qs46}
+Em uma rodovia interestadual com 420 km de extensão, há postos de abastecimento a cada 7 km. Sabe-se que o primeiro posto fica localizado no quilômetro 7 da rodovia.
+
+Os carros dos motoristas A e B trafegavam por essa rodovia quando, por desatenção dos condutores, o combustível de ambos os veículos acabou. O carro do motorista A parou no quilômetro 100 da rodovia e o carro do motorista B parou no quilômetro 270 da rodovia.
+
+As distâncias mínimas, em quilômetro, que os motoristas A e B precisarão caminhar até os postos de abastecimento mais próximos dos locais em que pararam são, respectivamente, iguais a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2{,}0 e 3{,}0.
+  \item 2{,}0 e 4{,}0.
+  \item 3{,}0 e 2{,}0.
+  \item 3{,}0 e 3{,}0.
+  \item 5{,}0 e 4{,}0.
+\end{enumerate}
+\label{qe46}
+\end{blocoquestao}
+
+% ===== Questão 47 - [Poliedro/03/2024] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q180/03/2024]}}\label{qs47}
+Em um jogo de tabuleiro, o peão de cada jogador deve, com o menor número de jogadas possível, completar uma volta em um percurso circular formado por um total de 50 casas. Vence a partida o jogador cujo peão retornar primeiramente, pelo sentido horário, à casa em que iniciou o jogo. Para isso, os participantes respondem alternadamente a perguntas sorteadas de uma pilha de cartões. A cada resposta correta, o peão avança três casas no sentido horário. A cada resposta incorreta, o peão volta duas casas no sentido anti-horário.
+
+Em uma partida desse jogo, o peão vencedor parou exatamente sobre a casa do tabuleiro de onde partiu após 25 perguntas respondidas pelo respectivo jogador.
+
+O número de perguntas respondidas corretamente pelo jogador que venceu o jogo é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5.
+  \item 8.
+  \item 17.
+  \item 20.
+  \item 25.
+\end{enumerate}
+\label{qe47}
+\end{blocoquestao}
+
+% ===== Questão 48 - [Somos/01/2024] - Questão 150 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q150/01/2024]}}\label{qs48}
+Um dono de hortifrúti foi a um distribuidor de frutas para repor seu estoque de mamão e abacaxi, por serem frutas de grande demanda em seu estabelecimento. Ele tem R\$ 5\,100{,}00 para realizar seu pedido, e sua caminhonete comporta até 1\,200 kg de carga. Nesse lugar, o quilograma do mamão é vendido a R\$ 3{,}00, e o do abacaxi, a R\$ 6{,}00. Considerando que ele gastou todo o dinheiro e comportou a carga de maior massa possível, qual a quantidade em quilogramas de mamão e de abacaxi, nessa ordem, que esse comerciante adquiriu?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 700 e 500
+  \item 500 e 700
+  \item 4\,700 e 400
+  \item 400 e 4\,700
+  \item 1\,700 e 2\,900
+\end{enumerate}
+\label{qe48}
+\end{blocoquestao}
+
+% ===== Questão 49 - [Somos/03/2024] - Questão 174 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q174/03/2024]}}\label{qs49}
+Dados recentes do IPCA apontam um aumento de 17{,}03\% no acumulado de 12 meses no valor de carros novos. Com a inflação corroendo o poder de compra dos brasileiros, até o carro popular parou de fazer jus ao seu nome. Nesse contexto difícil tanto para quem quer trocar de carro quanto para quem quer ter o seu primeiro, uma área começa a ganhar popularidade entre os brasileiros. Área esta que, durante as crises, aumenta ainda mais a sua oferta. Enquanto muitos brasileiros sufocam nas parcelas de novos carros, outros conseguem carros com até 50\% de desconto em leilões (quando comparado com a tabela Fipe).
+
+\begin{flushright}\footnotesize Disponível em: www.moneytimes.com.br. Acesso em: 6 set. 2023.\end{flushright}
+
+Suponha que uma pessoa compre dois carros em um leilão, um da marca A e outro da marca B, ambos nas condições do texto anterior. Essa pessoa revende os dois carros juntos pelo valor de R\$ 40\,000{,}00, obtendo 10\% de lucro sobre o carro A e 20\% sobre o carro B. Contudo, se vendesse para obter 20\% de lucro sobre o carro A e 10\% sobre o carro B, o valor total seria de R\$ 40\,500{,}00.
+
+Dessa forma, o desconto máximo obtido pelo primeiro comprador no leilão em relação aos preços da tabela Fipe foi de
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 5\,000{,}00.
+  \item R\$ 10\,000{,}00.
+  \item R\$ 30\,000{,}00.
+  \item R\$ 35\,000{,}00.
+  \item R\$ 40\,000{,}00.
+\end{enumerate}
+\label{qe49}
+\end{blocoquestao}
+
+% ===== Questão 50 - [Somos/04/2024] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q155/04/2024]}}\label{qs50}
+Um aplicativo de celular utilizado por corredores é capaz de calcular a velocidade de um atleta durante a prática do exercício e de compará-la com a de outros atletas conectados. Dois corredores que utilizam o aplicativo correm numa pista circular com velocidades constantes. Seguindo em direções opostas, encontram-se de 20 em 20 segundos e, correndo na mesma direção, um dos atletas alcança o outro a cada 250 segundos.
+
+Considerando que a pista tem 200 metros, os valores apresentados pelo aplicativo, em metro por segundo, associados à velocidade de cada corredor são
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}1 e 0{,}9.
+  \item 4{,}6 e 5{,}4.
+  \item 5{,}0 e 5{,}0.
+  \item 9{,}6 e 10{,}4.
+  \item 23{,}0 e 27{,}0.
+\end{enumerate}
+\label{qe50}
+\end{blocoquestao}
+
+% ===== Questão 51 - [SAS/02/2024] - Questão 163 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q163/02/2024]}}\label{qs51}
+Uma indústria fabrica produz o produto A, formado pela mistura de 3 frascos da substância X com 2 frascos da substância Y, totalizando 660 mL. A capacidade total do frasco da substância Y é o quadruplo da capacidade total do frasco da substância X. Para atender às mudanças nas normas de composição do produto A, a indústria alterará as capacidades dos frascos das substâncias X e Y. Dessa forma, a nova capacidade do frasco da substância X será o dobro da anterior, e a do frasco da substância Y será reduzida em 20\% em relação à anterior.
+
+O novo volume do produto A, em mililitro, será
+
+\begin{enumerate}[label=\Alph*)]
+  \item 528.
+  \item 564.
+  \item 744.
+  \item 840.
+  \item 936.
+\end{enumerate}
+\label{qe51}
+\end{blocoquestao}
+
+% ===== Questão 52 - [SAS/01/2024] - Questão 174 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q174/01/2024]}}\label{qs52}
+Uma lanchonete montou dois combos de pastéis para atrair mais clientes. Os sabores escolhidos para compor os combos foram carne e queijo, por serem os mais pedidos. A tabela a seguir apresenta as quantidades de cada sabor de pastel nos combos montados, bem como os seus respectivos preços.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Combo} & \textbf{Quantidade de pastéis} & \textbf{Preço} \\ \hline
+I & 4 pastéis de carne e 3 pastéis de queijo & R\$ 50{,}00 \\ \hline
+II & 2 pastéis de carne e 2 pastéis de queijo & R\$ 28{,}00 \\ \hline
+\end{tabular}
+\end{center}
+
+Os preços unitários dos pastéis de carne e queijo sofreram uma redução para a composição dos combos, de modo que pastéis do mesmo sabor apresentam o mesmo preço unitário, independentemente do combo considerado.
+
+Certo dia, um grupo de amigos se reuniu nessa lanchonete e comprou R\$ 60{,}00 em pastéis de carne e queijo, havendo pelo menos um de cada sabor. Devido ao número de pastéis comprados, a gerência os vendeu pelo mesmo preço dos combos.
+
+Com base nessas informações, quantos pastéis esse grupo comprou, no máximo?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10
+  \item 9
+  \item 6
+  \item 8
+  \item 20
+\end{enumerate}
+\label{qe52}
+\end{blocoquestao}
+
+% ===== Questão 53 - [SAS/04/2024] - Questão 160 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q160/04/2024]}}\label{qs53}
+Um produtor rural possui 110 hectares de terra disponíveis para cultivo e deseja utilizar essa área para plantar safras de milho e de soja, que serão comercializadas com o valor de R\$ 5{,}4 mil/hectare e R\$ 7{,}5 mil/hectare, respectivamente. Antes de iniciar o plantio, ele realizou um levantamento dos custos de produção por hectare estimados para esses dois cereais, verificando que o cultivo de milho custaria R\$ 4 mil/hectare, enquanto o de soja teria um custo de R\$ 5{,}5 mil/hectare.
+
+Analisando os valores de mercado, o produtor decidiu distribuir os hectares disponíveis entre as duas plantações de modo que o lucro total obtido com a venda das safras seja de R\$ 184 mil.
+
+Para que a meta de lucro seja atingida, quantos hectares a mais de milho deverão ser cultivados em relação aos hectares de soja?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 50
+  \item 70
+  \item 60
+  \item 10
+  \item 30
+\end{enumerate}
+\label{qe53}
+\end{blocoquestao}
+
+% ===== Questão 54 - [Bernoulli/00/2023] - Questão 166 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q166/00/2023]}}\label{qs54}
+Um time de futebol decidiu fazer uma promoção para o próximo jogo, com o intuito de preencher a lotação máxima de um estádio que tem capacidade para 40 mil pessoas. A promoção proposta foi a seguinte:
+
+“O preço do ingresso individual será R\$ 100{,}00, o par de ingresso para casais será R\$ 150{,}00 e pessoas com idade inferior a 16 anos não pagarão o ingresso.”
+
+Com essa promoção, todos os lugares foram preenchidos. A renda total obtida com a venda dos ingressos foi de R\$ 3\,150\,000{,}00, e o total de pessoas que compraram o ingresso individual foi o triplo do total de casais.
+
+De acordo com esses dados, a quantidade de pessoas presentes no estádio com idade inferior a 16 anos é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12\,000.
+  \item 10\,000.
+  \item 8\,000.
+  \item 7\,000.
+  \item 5\,000.
+\end{enumerate}
+\label{qe54}
+\end{blocoquestao}
+
+% ===== Questão 55 - [Bernoulli/00/2023] - Questão 173 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q173/00/2023]}}\label{qs55}
+Uma churrascaria oferece rodízios por pessoa com as seguintes condições:
+
+\begin{itemize}
+  \item Apenas carne suína: R\$ 45{,}00
+  \item Apenas carne bovina: R\$ 50{,}00
+  \item Churrasco completo: R\$ 60{,}00
+\end{itemize}
+
+Em um determinado dia, 120 rodízios foram vendidos, dos quais 30\% foram só de carne suína, e o número de pessoas que consumiram apenas carne bovina é três vezes maior do que o número de pessoas que consumiram as duas carnes.
+
+O faturamento da churrascaria nesse dia, em reais, foi igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3\,150.
+  \item 4\,410.
+  \item 4\,770.
+  \item 5\,670.
+  \item 6\,030.
+\end{enumerate}
+\label{qe55}
+\end{blocoquestao}
+
+% ===== Questão 56 - [Bernoulli/04/2023] - Questão 161 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q161/04/2023]}}\label{qs56}
+Um menino leva, diariamente, a mesma quantia de dinheiro para a escola e a usa totalmente para comprar seu lanche e algumas balas, de R\$ 0{,}20 cada uma, com o troco do lanche. Num certo dia, quando chegou à cantina da escola, percebeu que o preço do lanche era o mesmo, mas que o valor de cada bala tinha aumentado 25\% e, com isso, o troco lhe permitiu comprar duas balas a menos que o habitual.
+
+Quantas balas o menino comprava diariamente, antes do aumento?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6
+  \item 8
+  \item 10
+  \item 12
+  \item 14
+\end{enumerate}
+\label{qe56}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 57 - [Bernoulli/04/2023] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q163/04/2023]}}\label{qs57}
+Uma determinada loja virtual de eletrônicos apresentou os seguintes produtos em seu site:
+
+\begin{center}
+  \includegraphics[width=9.7cm]{figuras/Bernoulli-04-2023-q163-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://pixabay.com\textgreater{}. Acesso em: 28 fev. 2023 (Adaptação).\end{flushright}
+
+Em um determinado mês, foram vendidos 35 produtos no total, considerando apenas os modelos em destaque. Nesse mesmo mês, o valor arrecadado com as vendas foi de R\$ 55\,970{,}90.
+
+Desse modo, no mês mencionado, a quantidade de computadores vendidos foi igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10.
+  \item 17.
+  \item 18.
+  \item 22.
+  \item 25.
+\end{enumerate}
+\label{qe57}
+\end{blocoquestao}
+
+% ===== Questão 58 - [Bernoulli/05/2023] - Questão 144 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q144/05/2023]}}\label{qs58}
+Uma pessoa realizou uma compra no sacolão. Ao chegar em casa, viu que havia comprado tomates a R\$ 3{,}00 o quilograma, cebolas a R\$ 4{,}00 o quilograma e cenouras a R\$ 5{,}00 o quilograma, e, por esses três itens, pagou R\$ 40{,}00. Durante a compra, ela não anotou a quantidade que comprou de cada produto, porém sabia que a quantidade de tomates era a mesma que a de cenouras e um quilograma menor do que a quantidade de cebolas.
+
+De acordo com as informações, a quantidade comprada de cebolas, em quilograma, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3{,}0.
+  \item 3{,}5.
+  \item 4{,}0.
+  \item 4{,}5.
+  \item 5{,}0.
+\end{enumerate}
+\label{qe58}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 59 - [Bernoulli/06/2023] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q148/06/2023]}}\label{qs59}
+Uma assistência técnica de celulares conserta smartphones de apenas duas marcas, A e S, e conta com dois técnicos que trabalham juntos, mas que são especialistas em marcas diferentes. Fernanda é especialista na marca A e sempre trabalha com as informações online, sem necessidade de impressão, de maneira que a ordem de serviço para os aparelhos da marca A tem apenas uma folha, que é entregue para o cliente. Caio é especialista na marca S, mas prefere trabalhar com as informações em mãos, de maneira que a ordem de serviço para os aparelhos da marca S tem duas folhas, a via do cliente e a via do técnico.
+
+Sabe-se que, em um determinado dia, foram geradas 72 ordens de serviço e, para imprimi-las, foram gastas 110 folhas.
+
+Dessa maneira, Fernanda, especialista na marca A, recebeu, nesse dia,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 8 ordens de serviço a menos que Caio.
+  \item 8 ordens de serviço a mais que Caio.
+  \item 2 ordens de serviço a menos que Caio
+  \item 4 ordens de serviço a menos que Caio.
+  \item 4 ordens de serviço a mais que Caio.
+\end{enumerate}
+\label{qe59}
+\end{blocoquestao}
+
+% ===== Questão 60 - [Bernoulli/07/2023] - Questão 170 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q170/07/2023]}}\label{qs60}
+Uma concessionária tem em seu pátio 600 veículos para a venda, sendo eles de dois modelos distintos: sedã ou hatch. Esses veículos são divididos entre os que utilizam apenas gasolina e os que são flex. Entre os 600 veículos, 120 do tipo hatch e 180 do modelo sedã utilizam apenas gasolina. Sabe-se que o total de veículos sedã flex é o triplo da quantidade de veículos hatch flex.
+
+A quantidade de veículos sedã flex dessa concessionária é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 75.
+  \item 90.
+  \item 100.
+  \item 225.
+  \item 300.
+\end{enumerate}
+\label{qe60}
+\end{blocoquestao}
+
+% ===== Questão 61 - [Bernoulli/07/2023] - Questão 171 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q171/07/2023]}}\label{qs61}
+Um determinado grupo de biólogos trabalha com a proteção dos ninhos de tartarugas em uma praia. Sabe-se que cada tartaruga da mesma espécie bota exatamente a mesma quantidade de ovos por ninho. Uma tartaruga da espécie I bota 90 ovos em seu ninho e uma tartaruga da espécie II, por sua vez, bota 120 ovos em seu ninho, sendo que cada tartaruga, independentemente da espécie, só utiliza um ninho. Nessa praia foram contabilizados, na época de desova, 115 ninhos das duas espécies, totalizando 12\,600 ovos de tartaruga.
+
+Dessa maneira, a quantidade de ninhos da espécie II, nessa praia na época de desova, foi igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 40.
+  \item 55.
+  \item 60.
+  \item 65.
+  \item 75.
+\end{enumerate}
+\label{qe61}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 62 - [Poliedro/03/2023] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q145/03/2023]}}\label{qs62}
+Uma turma de estudantes universitários realizará um jantar beneficente com R\$ 5\,520{,}00 arrecadados por meio de doações. A ideia é que todo o dinheiro proveniente da venda de ingressos para esse evento seja repassado para a administração de um asilo que enfrenta dificuldades financeiras.
+
+Quanto aos gastos para preparar o jantar, definiu-se que o valor total das doações será dividido em partes diretamente proporcionais a 3 e 5, as quais deverão ser utilizadas, respectivamente, para a aquisição de alimentos e de bebidas.
+
+A soma dos algarismos do valor, em real, destinado à compra de alimentos é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6.
+  \item 9.
+  \item 12.
+  \item 13.
+  \item 17.
+\end{enumerate}
+\label{qe62}
+\end{blocoquestao}
+
+% ===== Questão 63 - [Poliedro/03/2023] - Questão 153 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q153/03/2023]}}\label{qs63}
+Em uma hamburgueria, os pedidos são feitos na forma de combos compostos de hambúrguer, fritas e bebida. Além disso, diariamente, um dos combos do cardápio é sorteado para ser vendido com valor promocional, razão pela qual o pedido é chamado de combo do dia apenas no dia do seu sorteio.
+
+Durante o fechamento do caixa em determinado dia da semana, o dono do estabelecimento observou que, dos combos retirados na lanchonete, 30\% foram do combo do dia e, dos combos entregues por delivery, essa mesma porcentagem foi de 45\%. Ele observou ainda que, nesse mesmo dia, ao todo, 80 combos foram retirados na lanchonete e 60 combos foram entregues por delivery. Quantos combos do dia foram vendidos na data em questão?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 50
+  \item 51
+  \item 52
+  \item 53
+  \item 54
+\end{enumerate}
+\label{qe63}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 64 - [Poliedro/04/2023] - Questão 140 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q140/04/2023]}}\label{qs64}
+Em comemoração à Semana Nacional do Livro e da Biblioteca, um grupo de professores decidiu comprar certa quantidade de livros e doá-los para uma biblioteca popular localizada na cidade em que residem. No quadro estão registrados o nome dos escritores dos livros comprados, o preço de cada livro, bem como o total em reais, referente à quantidade de livros comprados por escritor.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Escritor(a)} & \textbf{Preço de cada livro comprado (R\$)} & \textbf{Total (R\$)} \\ \hline
+Aline Bei & 50{,}00 & 600{,}00 \\ \hline
+Carolina Maria de Jesus & 30{,}00 & 360{,}00 \\ \hline
+Conceição Evaristo & 25{,}00 & 275{,}00 \\ \hline
+Itamar Vieira Junior & 40{,}00 & 320{,}00 \\ \hline
+Jeferson Tenório & 35{,}00 & 350{,}00 \\ \hline
+\end{tabular}
+\end{center}
+
+Quantos livros foram doados por esse grupo de professores?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 41
+  \item 53
+  \item 60
+  \item 180
+  \item 381
+\end{enumerate}
+\label{qe64}
+\end{blocoquestao}
+
+% ===== Questão 65 - [Poliedro/05/2023] - Questão 149 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q149/05/2023]}}\label{qs65}
+Uma construtora utilizou o mesmo padrão de edificação em dois prédios entregues em uma cidade. O maior edifício, com 34{,}9 m de altura, tem um piso térreo, oito andares de apartamentos comuns e uma cobertura. O menor edifício, com 22{,}5 m de altura, tem um piso térreo, quatro andares de apartamentos comuns e uma cobertura. Além disso, como o padrão de construção foi o mesmo, esses três tipos de pavimento (térreo, andar comum e cobertura), que se diferenciam em aspectos como a altura, repetem as suas respectivas características estruturais em ambos os empreendimentos, os quais são ilustrados a seguir.
+
+\begin{center}
+  \includegraphics[width=11.0cm]{figuras/Poliedro-05-2023-q149-enunciado.png}
+\end{center}
+
+Sabe-se que a altura do piso térreo nesses edifícios vale 4{,}6 m e que a altura da cobertura é maior do que a de um andar comum. Por fim, sabe-se que todos os andares comuns têm a mesma altura.
+
+Nessas condições, a altura, em metro, de um prédio de 16 pavimentos construído com o mesmo padrão de edificação dos prédios analisados pode ser estimada em
+
+\begin{enumerate}[label=\Alph*)]
+  \item 48{,}0.
+  \item 50{,}4.
+  \item 51{,}1.
+  \item 53{,}5.
+  \item 55{,}1.
+\end{enumerate}
+\label{qe65}
+\end{blocoquestao}
+
+% ===== Questão 66 - [Poliedro/05/2023] - Questão 173 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q173/05/2023]}}\label{qs66}
+Na parte externa da biblioteca de uma escola, existe uma grande régua verticalmente estampada na parede, que serve para medir a altura dos alunos e dos professores. Certo dia, a escola recebeu uma encomenda com livros de Matemática e de Biologia do 9º ano. Ao fazer a entrega desses volumes, o responsável pelo transporte montou três pilhas com todos os livros encomendados próximo a essa parede regrada. Na pilha com 1,2 m de altura, havia 32 livros de Matemática e 24 livros de Biologia. Na pilha com 1,8 m de altura, havia 42 livros de Matemática e 44 livros de Biologia. Por fim, na pilha com 1,08 m de altura, havia somente livros de Matemática.
+
+Considere que, nessa encomenda, as espessuras dos livros diferem-se apenas de acordo com a disciplina, ou seja, todos os livros de Matemática têm a mesma espessura, a qual é diferente da espessura dos livros de Biologia.
+
+A quantidade de livros na menor das três pilhas é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 45.
+  \item 56.
+  \item 60.
+  \item 68.
+  \item 74.
+\end{enumerate}
+\label{qe66}
+\end{blocoquestao}
+
+% ===== Questão 67 - [SAS/03/2023] - Questão 167 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q167/03/2023]}}\label{qs67}
+Uma loja de doces e salgados vende 3 tipos de kits de festa, cujos itens inclusos e preços estão indicados no quadro a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Tipo de kit} & \textbf{Itens inclusos} & \textbf{Preço (R\$)} \\ \hline
+Basic & 100 salgadinhos & 40{,}00 \\ \hline
+Gourmet & 100 salgadinhos e 1 bolo & 85{,}00 \\ \hline
+Premium & 100 salgadinhos, 1 bolo e 10 docinhos & 100{,}00 \\ \hline
+\end{tabular}
+\end{center}
+
+Em certa semana, arrecadaram-se R\$ 1\,125{,}00 com a venda de 12 kits, dos quais nenhum era do tipo basic. Nessa semana, quantos kits do tipo gourmet foram vendidos?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2
+  \item 5
+  \item 6
+  \item 7
+  \item 8
+\end{enumerate}
+\label{qe67}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 68 - [SAS/06/2023] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q177/06/2023]}}\label{qs68}
+Em um determinado jogo on-line, os jogadores podem pontuar de forma individual ou coletiva. A primeira forma de pontuação ocorre quando o jogador realiza sozinho alguma tarefa do jogo. Já a segunda forma ocorre quando um grupo de jogadores se une para juntos realizarem determinada tarefa.
+
+As tarefas são divididas em três níveis de dificuldade: fácil, médio e difícil, de modo que as pontuações relativas àquelas realizadas de forma coletiva correspondem a um percentual das respectivas pontuações obtidas quando elas são realizadas individualmente, conforme indicado no quadro a seguir.
+
+\begin{center}
+\textbf{Quadro de pontuações}
+
+{\small\setlength{\tabcolsep}{3pt}\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+\hline
+\textbf{Nível de dificuldade} & \textbf{Pontuação individual} & \textbf{Percentual da pontuação individual para tarefas realizadas de forma coletiva} \\ \hline
+Fácil & 100 & 25\% \\ \hline
+Médio & 150 & 50\% \\ \hline
+Difícil & 200 & 75\% \\ \hline
+\end{tabularx}}
+\end{center}
+
+Em certa fase desse jogo, são apresentadas 15 tarefas aos jogadores, das quais 6 são fáceis, 5 são médias e 4 são difíceis. Nessa fase, um jogador realizou todas as tarefas fáceis e médias de forma individual e, após concluí-la, recebeu 2\,100 pontos.
+
+Para ter alcançado essa pontuação, o jogador realizou as quatro tarefas difíceis, sendo
+
+\begin{enumerate}[label=\Alph*)]
+  \item todas de forma coletiva.
+  \item todas de forma individual.
+  \item uma de forma individual e três de forma coletiva.
+  \item três de forma individual e uma de forma coletiva.
+  \item duas de forma individual e duas de forma coletiva.
+\end{enumerate}
+\label{qe68}
+\end{blocoquestao}
+
+% ===== Questão 69 - [Bernoulli/04/2022] - Questão 156 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q156/04/2022]}}\label{qs69}
+Por questões de segurança, todos os funcionários de uma determinada empresa devem utilizar equipamentos de proteção individual, cabendo à empresa o fornecimento dos equipamentos para cada um dos colaboradores. Na área de produção, há dois setores distintos, A e B. Para trabalhar no setor A, é necessário utilizar óculos de segurança e capacete. No setor B, por sua vez, apenas os óculos são necessários.
+
+Sabe-se que, em um dia, 240 funcionários compareceram à empresa, sendo que todos trabalharam no setor A ou no setor B. Além disso, a empresa fornece equipamentos do mesmo tipo iguais.
+
+Se nesse dia foram distribuídos, ao todo, 410 óculos de segurança e capacetes, o número de funcionários no setor B naquele dia foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item 70.
+  \item 80.
+  \item 100.
+  \item 160.
+  \item 170.
+\end{enumerate}
+\label{qe69}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 70 - [Bernoulli/05/2022] - Questão 147 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q147/05/2022]}}\label{qs70}
+Para atrair espectadores para a apresentação de abertura em uma cidade, um circo divulgou preços promocionais no valor de R\$ 80{,}00, referente a dois ingressos para casais, e no valor de R\$ 20{,}00, para crianças até 12 anos (crianças de colo não pagam e não recebem ingressos). Sendo que o preço individual para assistir ao espetáculo é de R\$ 50{,}00.
+
+Para o primeiro dia, o total de ingressos individuais vendidos foi duas vezes o número de casais que compraram ingressos, que, por sua vez, foi o dobro do total de ingressos vendidos para crianças.
+
+Sabendo que a arrecadação total em ingressos para a apresentação de abertura do circo foi de R\$ 19\,000{,}00, o número de ingressos vendidos foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item 50.
+  \item 100.
+  \item 200.
+  \item 350.
+  \item 450.
+\end{enumerate}
+\label{qe70}
+\end{blocoquestao}
+
+% ===== Questão 71 - [Poliedro/01/2022] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q168/01/2022]}}\label{qs71}
+Uma lanchonete vende cremes de açaí com diversos tipos de composição, como açaí puro e misturas de açaí com frutas. Os cremes são vendidos em potes de tamanho único (mesmo peso líquido), cujo preço é definido com a adição de R\$ 0{,}50 à soma dos custos de cada ingrediente principal utilizado na composição. A tabela mostra os dois tipos de creme mais vendidos pela lanchonete e as suas respectivas composições em massa.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Tipo de creme} & \textbf{Composição (ingredientes principais)} \\ \hline
+Açaí puro & 100\% açaí \\ \hline
+Açaí com guaraná & 80\% açaí e 20\% pó de guaraná \\ \hline
+\end{tabular}
+\end{center}
+
+Sabe-se que o preço de um pote de açaí puro é R\$ 10{,}50 e que o custo do quilograma de pó de guaraná equivale a $\dfrac{3}{5}$ do custo do quilograma de açaí.
+
+Com base nessas informações, o preço, em real, do pote de creme de açaí com guaraná nessa lanchonete é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 8{,}40.
+  \item 8{,}50.
+  \item 9{,}30.
+  \item 9{,}60.
+  \item 9{,}70.
+\end{enumerate}
+\label{qe71}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 72 - [Poliedro/01/2022] - Questão 170 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q170/01/2022]}}\label{qs72}
+Em um parque de diversões com temática medieval, o ingresso de cada visitante apresenta uma numeração distinta, a qual é utilizada no sorteio de um jantar especial no fim do dia em um dos castelos do parque. Uma família que visitou o parque de sexta a domingo notou que, no sábado, foram sorteados dois ingressos a mais do que na sexta-feira e que o número total de visitantes no parque foi o mesmo nesses dois dias. Em função disso, no sábado, a proporção de visitantes por ingresso sorteado foi 250 unidades menor na comparação com o dia anterior. No domingo, também em comparação com a sexta-feira, foram 1\,500 visitantes a mais e três ingressos sorteados a menos. Consequentemente, no último dia de visita, a proporção de visitantes por ingresso sorteado foi 1\,500 unidades maior do que no primeiro dia.
+
+Considere um dia em que se verificou, em relação à sexta-feira na qual a família visitou o parque, o mesmo número de visitantes e quatro ingressos sorteados a mais. Na data considerada, a proporção de visitantes por ingresso sorteado foi igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 500.
+  \item 600.
+  \item 1\,000.
+  \item 2\,500.
+  \item 3\,000.
+\end{enumerate}
+\label{qe72}
+\end{blocoquestao}
+
+% ===== Questão 73 - [Poliedro/01/2022] - Questão 178 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q178/01/2022]}}\label{qs73}
+Em uma festival de música que durou dois dias, uma pizzaria montou um quiosque e vendeu todas as pizzas do estoque levado no primeiro dia. A tabela a seguir apresenta a quantidade de pizzas de cada sabor vendida nesse dia, além do preço unitário de venda.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Sabor} & \textbf{Preço (R\$)} & \textbf{Quantidade} \\ \hline
+Quatro queijos & 30{,}00 & 400 \\ \hline
+Calabresa & 25{,}00 & 300 \\ \hline
+Portuguesa & 25{,}00 & 400 \\ \hline
+Margherita & 20{,}00 & 500 \\ \hline
+\end{tabular}
+\end{center}
+
+Para o segundo dia, a pizzaria repetiu o estoque da véspera. Porém, em função da alta demanda, foi solicitado ao restaurante um estoque adicional de 300 pizzas, composto apenas dos sabores quatro queijos e portuguesa. Assim, com a venda de todas as pizzas levadas no segundo dia, a receita obtida foi 20\% maior do que a do primeiro dia de festival. O número de pizzas sabor quatro queijos no estoque adicional era igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 80.
+  \item 110.
+  \item 150.
+  \item 190.
+  \item 220.
+\end{enumerate}
+\label{qe73}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 74 - [Somos/01/2022] - Questão 158 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q158/01/2022]}}\label{qs74}
+Mariana, uma entusiasta do café, decidiu ir até uma zona cerealista para comprar o grão já torrado, mas não moído. O café era vendido por peso, sempre colocado em um mesmo pote, mas, caso a quantidade adquirida não coubesse em uma única embalagem, seriam utilizados mais potes, a fim de comportar a quantidade comprada.
+
+O café comprado foi o arábico, que custava R\$ 70{,}00 por quilo, e Mariana levou dois potes, um completamente cheio e outro preenchido pela metade, que pesavam 2{,}2 kg e 1{,}5 kg, respectivamente. Nesse dia, a balança estava com defeito e não conseguia medir a massa de objetos com menos de 1 kg e, por isso, não era possível descontar a massa da embalagem para a cobrança dos grãos comprados.
+
+Por causa do problema com a balança, a dona do estabelecimento decidiu vender a Mariana o café comprado por R\$ 160{,}00, que é um valor
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 13{,}00 acima do preço que deveria ser cobrado.
+  \item R\$ 48{,}00 acima do preço que deveria ser cobrado.
+  \item R\$ 62{,}00 acima do preço que deveria ser cobrado.
+  \item R\$ 50{,}00 abaixo do preço que deveria ser cobrado.
+  \item R\$ 99{,}00 abaixo do preço que deveria ser cobrado.
+\end{enumerate}
+\label{qe74}
+\end{blocoquestao}
+
+% ===== Questão 75 - [Bernoulli/04/2021] - Questão 170 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q170/04/2021]}}\label{qs75}
+E se houvesse humor em todos os programas da TV? Bruno Berg, Thiago Carmona, Bruno Costoli e João Basílio resolvem provar que é possível fazer rir em noticiários, competições para revelar talentos, documentários, \textit{talk shows} e momentos de homenagem do tipo ``esta é a sua vida''.
+
+Quando? Sábado (28), às 21h e domingo (29) às 20h.
+
+Valor? R\$ 40 inteira | R\$ 20 meia.
+
+\begin{flushright}\footnotesize Disponível em: https://bhaz.com.br. Acesso em: 4 fev. 2021 (Adaptação).\end{flushright}
+
+Supondo que 800 pessoas pagantes compareçam à apresentação desse espetáculo no sábado, e que a arrecadação total nesse dia foi de R\$ 29,000{,}00, o total de pessoas que pagaram meia-entrada é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 100.
+  \item 150.
+  \item 200.
+  \item 400.
+  \item 650.
+\end{enumerate}
+\label{qe75}
+\end{blocoquestao}
+% ===== Questão 76 - [Bernoulli/05/2021] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q137/05/2021]}}\label{qs76}
+Com o início das aulas na faculdade, Mariana decidiu que deveria comprar algumas peças de roupas e sapatos para renovar seu guarda-roupas. Ela pesquisou e encontrou uma loja em promoção.
+
+A tabela a seguir mostra o preço original e o preço promocional dos produtos.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Tipo} & \textbf{Preço original} & \textbf{Preço promocional} \\ \hline
+Blusa & R\$ 39{,}00 & R\$ 32{,}00 \\ \hline
+Calça & R\$ 120{,}00 & R\$ 108{,}00 \\ \hline
+Tênis & R\$ 180{,}00 & R\$ 168{,}00 \\ \hline
+\end{tabular}
+\end{center}
+
+No total, Mariana adquiriu dez peças, gastando R\$ 820{,}00.
+
+Sabendo que a garota comprou três calças, o total economizado por ela, por ter comprado as peças com valores promocionais, foi de
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 90{,}00.
+  \item R\$ 92{,}00.
+  \item R\$ 95{,}00.
+  \item R\$ 98{,}00.
+  \item R\$ 100{,}00.
+\end{enumerate}
+\label{qe76}
+\end{blocoquestao}
+% ===== Questão 77 - [Bernoulli/05/2021] - Questão 152 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q152/05/2021]}}\label{qs77}
+Um cliente foi a um açougue comprar 8 kg de carne. Ele comprou alguns quilogramas de acém, cujo preço era R\$ 26{,}00 o quilograma, e alguns quilogramas de asa de frango, cujo preço era R\$ 11{,}00 o quilograma. O total gasto com essa compra foi de R\$ 163{,}00.
+
+Dessa maneira, a quantidade de acém, em quilograma, que esse cliente comprou é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3{,}00.
+  \item 3{,}25.
+  \item 4{,}00.
+  \item 5{,}00.
+  \item 7{,}50.
+\end{enumerate}
+\label{qe77}
+\end{blocoquestao}
+% ===== Questão 78 - [Bernoulli/Extra/2021] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q150/Extra/2021]}}\label{qs78}
+Uma pessoa precisa realizar um deslocamento dentro de sua cidade. Ela decidiu utilizar um serviço de carona paga pelo aplicativo de seu celular. A fim de economizar, ela fez uma pesquisa de valores, simulando sua corrida. Sabe-se que no aplicativo A existe uma tarifa fixa de R\$ 3{,}20 e cobra-se R\$ 1{,}80 por quilômetro rodado e R\$ 0{,}15 por minuto de viagem. No aplicativo B, é cobrado R\$ 1{,}40 por quilômetro rodado e R\$ 0{,}45 por minuto de viagem.
+
+Ao calcular o valor total a ser pago, ela percebeu que, para essa viagem, pagaria R\$ 124{,}80 em ambas as opções de transporte.
+
+Considerando que ambos os serviços gastaram o mesmo tempo e percorreram a mesma distância, a razão entre o tempo total de viagem, em minutos, e a distância total percorrida, em quilômetros, é, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}66.
+  \item 0{,}75.
+  \item 1{,}33.
+  \item 1{,}51.
+  \item 1{,}86.
+\end{enumerate}
+\label{qe78}
+\end{blocoquestao}
+% ===== Questão 79 - [Poliedro/04/2021] - Questão 146 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q146/04/2021]}}\label{qs79}
+Em determinada escola, as aulas ocorrem nos períodos da manhã e da tarde. O turno da manhã supera o turno da tarde em 492 alunos nessa escola, que tem um total de 1,638 alunos matriculados.
+
+Quantos alunos dessa escola estão matriculados no período da tarde?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 327
+  \item 573
+  \item 819
+  \item 1,065
+  \item 1,146
+\end{enumerate}
+\label{qe79}
+\end{blocoquestao}
+% ===== Questão 80 - [Poliedro/04/2021] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q148/04/2021]}}\label{qs80}
+A faculdade X tem o dobro da quantidade total de alunos da faculdade Y. O número de estudantes do sexo masculino em X é o triplo do número de estudantes do sexo masculino em Y, e o módulo da diferença entre esses números é igual a 200. Além disso, a razão entre o número de estudantes do sexo feminino em Y e em X, nessa ordem, é de 5 para 8.
+
+As quantidades de estudantes do sexo feminino em X e do sexo masculino em Y são, respectivamente, iguais a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 250 e 100.
+  \item 250 e 300.
+  \item 400 e 100.
+  \item 400 e 300.
+  \item 800 e 100.
+\end{enumerate}
+\label{qe80}
+\end{blocoquestao}
+% ===== Questão 81 - [Poliedro/05/2021] - Questão 172 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q172/05/2021]}}\label{qs81}
+A construtora de um condomínio fez uma parceria com uma imobiliária, que ficou responsável por vender e alugar os 190 apartamentos do empreendimento, que têm um, dois ou três quartos. Em determinado momento dessa parceria, respectivamente $\dfrac{1}{2}$, $\dfrac{1}{3}$ e $\dfrac{2}{5}$ dos apartamentos de um, dois e três quartos desse condomínio encontravam-se vendidos, totalizando 76 unidades nessa condição. Além disso, respectivamente $\dfrac{2}{3}$, $\dfrac{1}{2}$ e $\dfrac{3}{5}$ dos apartamentos de um, dois e três quartos desse condomínio estavam ocupados, totalizando 109 unidades nessa condição.
+
+Quantos apartamentos de um quarto há nesse condomínio?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 30
+  \item 40
+  \item 50
+  \item 60
+  \item 90
+\end{enumerate}
+\label{qe81}
+\end{blocoquestao}
+% ===== Questão 82 - [Bernoulli/02/2020] - Questão 171 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q171/02/2020]}}\label{qs82}
+Em uma sala de espera de um aeroporto, há 100 pessoas. O número de mulheres é o dobro do número de pessoas que estão mexendo no celular. Um quarto dos homens e um terço das mulheres estão mexendo no celular.
+
+Assim, a quantidade de homens que estão mexendo no celular é representada por um número inteiro cuja soma dos algarismos é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 2.
+  \item 3.
+  \item 4.
+  \item 5.
+\end{enumerate}
+\label{qe82}
+\end{blocoquestao}
+% ===== Questão 83 - [Bernoulli/02/2020] - Questão 178 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q178/02/2020]}}\label{qs83}
+Na final de um campeonato de futebol, um vendedor ambulante comercializa, na entrada do estádio, camisas e bonés do time da casa. Um torcedor, nesse dia, comprou desse vendedor um boné e uma camisa, pagando R\$ 35{,}00 pelas duas peças. Ao final do dia, mantendo os preços, foram vendidas 60 camisas e 80 bonés, gerando uma arrecadação de R\$ 2,400{,}00.
+
+Nesse dia, a porcentagem que deve ser retirada do preço de cada camisa para se obter o preço do boné é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10\%.
+  \item 15\%.
+  \item 20\%.
+  \item 25\%.
+  \item 30\%.
+\end{enumerate}
+\label{qe83}
+\end{blocoquestao}
+% ===== Questão 84 - [Bernoulli/03/2020] - Questão 178 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q178/03/2020]}}\label{qs84}
+Em um aplicativo de jogos matemáticos, a cada fase de um jogo superada, o jogador tem acesso a um desafio que, corretamente solucionado, lhe garante pontos extras. Em um determinado jogo desse aplicativo, ao finalizar uma fase, um jogador recebeu o desafio apresentado na imagem.
+
+\begin{center}
+  \includegraphics[width=0.35\linewidth]{figuras/Bernoulli-03-2020-q178-enunciado.png}
+\end{center}
+
+Sabe-se que cada símbolo não matemático representa um valor e que cada imagem com mais de um símbolo é a soma dos valores de cada símbolo.
+
+Para receber uma pontuação extra, qual valor o jogador precisa colocar no lugar da interrogação?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 23
+  \item 28
+  \item 29
+  \item 39
+  \item 54
+\end{enumerate}
+\label{qe84}
+\end{blocoquestao}
+% ===== Questão 85 - [Bernoulli/05/2020] - Questão 153 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q153/05/2020]}}\label{qs85}
+Em um jogo de computador, cada jogador é responsável por controlar os personagens de um reino diferente. Em determinada fase do jogo, cada reino possui apenas aprendizes e magos, que têm 2 e 9 pontos de magia, respectivamente. O nível do jogador depende do número de magos na sua equipe, conforme a tabela.
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Nível} & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} \\ \hline
+\textbf{Número de magos} & 1 a 10 & 11 a 20 & 21 a 28 & 29 a 35 & 36 a 40 \\ \hline
+\end{tabular}
+\end{center}
+
+Sabe-se que um jogador atingiu a fase do jogo em que há apenas aprendizes e magos. Em seu reino há 40 personagens, totalizando 290 pontos de magia.
+
+Nessas condições, esse jogador se encontra no nível
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 2.
+  \item 3.
+  \item 4.
+  \item 5.
+\end{enumerate}
+\label{qe85}
+\end{blocoquestao}
+% ===== Questão 86 - [Bernoulli/05/2020] - Questão 164 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q164/05/2020]}}\label{qs86}
+Após a virada do ano, uma loja anunciou uma promoção para diminuir seu estoque, na qual cada peça do mesmo tipo de vestuário teria o mesmo preço. Ao saber da promoção, três amigas foram às compras, sendo que uma delas comprou sete blusas, três calças e dois tênis, gastando um total de R\$ 435{,}00; a outra comprou cinco blusas, quatro calças e um tênis, gastando no total R\$ 380{,}00; e a última comprou quatro blusas, cinco calças e dois tênis, pagando um total de R\$ 460{,}00.
+
+Sabendo que o preço de uma calça é o dobro do preço de uma blusa, os preços promocionais anunciados pela loja de cada blusa, calça e tênis, em reais, são, nessa ordem,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 25, 50, 55.
+  \item 26, 52, 53.
+  \item 36, 72, 54.
+  \item 38, 76, 57.
+  \item 42, 84, 63.
+\end{enumerate}
+\label{qe86}
+\end{blocoquestao}
+% ===== Questão 87 - [Bernoulli/05/2020] - Questão 166 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q166/05/2020]}}\label{qs87}
+Para agradar seus clientes, um motorista de aplicativo foi a uma loja de doces e comprou dois pacotes de balas sabor morango e três pacotes de balas sabor maçã verde, totalizando R\$ 31{,}00. Na mesma semana, o motorista precisou retornar à loja e comprar um pacote de balas sabor morango e dois pacotes de balas sabor maçã verde, pagando um total de R\$ 17{,}60.
+
+Sabendo que não houve alteração no preço dos pacotes de balas entre uma compra e outra, o total pago pelo motorista nas duas compras dos pacotes de balas sabor maçã verde foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 4{,}20.
+  \item R\$ 8{,}40.
+  \item R\$ 12{,}60.
+  \item R\$ 21{,}00.
+  \item R\$ 27{,}60.
+\end{enumerate}
+\label{qe87}
+\end{blocoquestao}
+% ===== Questão 88 - [Bernoulli/07/2020] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q150/07/2020]}}\label{qs88}
+Uma determinada empresa paga bônus para os funcionários que ultrapassam a meta estabelecida para o mês, sendo que esse valor varia de acordo com o cargo do colaborador. O quadro a seguir mostra o número de funcionários que foram bonificados de abril a junho e os valores dos bônus pagos:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\multirow{2}{*}{\textbf{Mês}} & \multicolumn{2}{c|}{\textbf{Número de funcionários bonificados}} & \multirow{2}{*}{\textbf{Valor total do bônus pago}} \\ \cline{2-3}
+ & \textbf{Cargo 1} & \textbf{Cargo 2} & \\ \hline
+\textbf{Abril} & 12 & 12 & R\$ 14,220{,}00 \\ \hline
+\textbf{Maio} & 14 & 10 & R\$ 14,070{,}00 \\ \hline
+\textbf{Junho} & 11 & 13 & \\ \hline
+\end{tabular}
+\end{center}
+
+Sabendo que cada cargo tem um valor fixo de bonificação, o valor pago de bônus aos funcionários no mês de junho foi igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 14,295{,}00.
+  \item R\$ 14,145{,}00.
+  \item R\$ 13,905{,}00.
+  \item R\$ 13,745{,}00.
+  \item R\$ 10,340{,}00.
+\end{enumerate}
+\label{qe88}
+\end{blocoquestao}
+% ===== Questão 89 - [Bernoulli/08/2020] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q145/08/2020]}}\label{qs89}
+Um determinado clube de futebol possui 6,000 sócios divididos em três categorias: Geral, Arquibancada e Camarote, em alusão a alguns setores de um estádio. Como forma de agradecimento, o clube resolveu presentear seus sócios da seguinte forma: 2 bonés para cada sócio da categoria Geral; 2 bonés e 1 caneca para cada sócio da categoria Arquibancada; e 1 boné, 2 canecas e 1 mascote de pelúcia para cada sócio da categoria Camarote.
+
+Sabe-se que foram distribuídos 11,200 bonés e 3,800 canecas.
+
+Dessa maneira, a quantidade de mascotes de pelúcia do clube distribuídos aos sócios foi igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 750.
+  \item 800.
+  \item 1,400.
+  \item 2,200.
+  \item 3,000.
+\end{enumerate}
+\label{qe89}
+\end{blocoquestao}
+% ===== Questão 90 - [Bernoulli/Extra II/2020] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q137/Extra II/2020]}}\label{qs90}
+O engenheiro responsável por uma obra comprou, por R\$ 2,000{,}00, dois carregamentos de areia e um de brita em um depósito de materiais de construção. Sabe-se que esse depósito oferece um desconto de 20\% sobre o preço total nas compras acima de dez carregamentos, sendo que o preço total de dez carregamentos de areia e dez carregamentos de brita, com o desconto aplicado, é de R\$ 10,400{,}00.
+
+Considerando os preços sem os descontos, a diferença entre os preços de um carregamento de areia e um de brita nesse depósito é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 100{,}00.
+  \item R\$ 125{,}00.
+  \item R\$ 256{,}00.
+  \item R\$ 496{,}00.
+  \item R\$ 880{,}00.
+\end{enumerate}
+\label{qe90}
+\end{blocoquestao}
+% ===== Questão 91 - [Poliedro/Digital 02/2020] - Questão 61 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q61/Digital 02/2020]}}\label{qs91}
+Uma fábrica vende determinada máquina industrial em $n$ parcelas iguais e sem juros. Há, contudo, outros planos de pagamento. Por exemplo: se a compra for realizada em seis parcelas a mais, o preço de cada parcela diminui em R\$ 400{,}00; se a compra for em doze parcelas a menos, cada parcela aumenta em R\$ 1,600{,}00. Em todos os casos, o preço da máquina é o mesmo, isto é, se aumentar o número de parcelas, não haverá incidência de juros e, se diminuir o número de parcelas, não haverá desconto.
+
+Nessas condições, se a máquina for comprada em $n$ parcelas, o valor de cada parcela será igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 1,400{,}00.
+  \item R\$ 2,000{,}00.
+  \item R\$ 2,400{,}00.
+  \item R\$ 2,800{,}00.
+  \item R\$ 14,000{,}00.
+\end{enumerate}
+\label{qe91}
+\end{blocoquestao}
+% ===== Questão 92 - [Poliedro/Digital 03/2020] - Questão 83 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q83/Digital 03/2020]}}\label{qs92}
+André, Bruno e Carlos são técnicos de manutenção que trabalham na mesma empresa. Certa tarefa de manutenção periódica na empresa geralmente é realizada por uma dupla de técnicos que estejam disponíveis. André e Bruno, trabalhando juntos, conseguem realizar essa tarefa em 90 minutos. Já André e Carlos executam o serviço juntos em 120 minutos. Quando Bruno e Carlos realizam a tarefa em conjunto, conseguem concluí-la em 180 minutos. Considere que, do começo ao fim do serviço, cada técnico executa seu trabalho em um ritmo constante, sem interferir no trabalho do parceiro.
+
+Caso os três técnicos se unam para realizar essa tarefa de manutenção, é possível concluir o serviço em um tempo mínimo de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 30 minutos.
+  \item 60 minutos.
+  \item 65 minutos.
+  \item 80 minutos.
+  \item 130 minutos.
+\end{enumerate}
+\label{qe92}
+\end{blocoquestao}
+% ===== Questão 93 - [Poliedro/Digital 05/2020] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q150/Digital 05/2020]}}\label{qs93}
+Para comemorar o aniversário de seu filho, uma mãe reservou lugares em uma pizzaria para seus convidados, e todos os presentes optaram por comer \textit{pizza} à vontade. No final do aniversário, as pessoas com 15 anos ou mais tinham comido, cada uma, metade de uma \textit{pizza} salgada inteira e um terço de uma \textit{pizza} doce inteira; as com menos de 15 anos tinham comido, cada uma, um terço de uma \textit{pizza} salgada inteira e um sexto de uma \textit{pizza} doce inteira. Sabe-se ainda que, no total, foram consumidas 12 \textit{pizzas} salgadas inteiras e 7 \textit{pizzas} doces inteiras.
+
+Ao todo, quantas pessoas participaram dessa comemoração?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12
+  \item 18
+  \item 19
+  \item 30
+  \item 32
+\end{enumerate}
+\label{qe93}
+\end{blocoquestao}
+% ===== Questão 94 - [SAS/04/2020] - Questão 176 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q176/04/2020]}}\label{qs94}
+A Secretaria de Saúde de uma cidade iniciou uma campanha de vacinação de crianças de 1 a 7 anos contra duas doenças infecciosas, A e B. A campanha disponibilizou para cada doença uma vacina cuja dose varia de acordo com a massa corporal da criança, conforme especificado na tabela a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\cline{2-3}
+\multicolumn{1}{c|}{} & \multicolumn{2}{c|}{\textbf{Dose da vacina em mL}} \\ \hline
+\textbf{Massa corporal da criança} & \textbf{Doença A} & \textbf{Doença B} \\ \hline
+\textbf{Até 15 kg} & 2 & 3 \\ \hline
+\textbf{Acima de 15 kg} & 4 & 5 \\ \hline
+\end{tabular}
+\end{center}
+
+Sabe-se que a campanha alcançou 3,500 crianças e que todas tomaram as duas vacinas.
+
+Se ao todo foram aplicados 27,500 mL de vacina, a quantidade, em mililitro, de vacina utilizada nessa campanha para que as crianças fiquem imunes à doença B foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12,000.
+  \item 12,500.
+  \item 13,750.
+  \item 15,500.
+  \item 16,000.
+\end{enumerate}
+\label{qe94}
+\end{blocoquestao}
+% ===== Questão 95 - [SAS/05/2020] - Questão 176 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q176/05/2020]}}\label{qs95}
+Uma pessoa caminha diariamente em uma esteira por um período de uma hora. Sabe-se que essa esteira possui regulagem de inclinação e de velocidade e que cada combinação dessas variantes corresponde a um único modo. A tabela a seguir indica o gasto energético de uma caminhada nessa esteira para dois modos distintos possíveis.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Modo} & \textbf{Inclinação (\%)} & \textbf{Velocidade (km/h)} & \textbf{Gasto energético (kcal)} \\ \hline
+I & 2 & 6 & 500 \\ \hline
+II & 6 & 7 & 840 \\ \hline
+\end{tabular}
+\end{center}
+
+Considere que o gasto energético (E) de uma caminhada seja dado, em função da inclinação ($i$) e da velocidade ($v$), por $E = a \cdot i + b \cdot v$, em que $a$ e $b$ são constantes reais.
+
+O gasto energético, em quilocaloria, para um terceiro modo que possui inclinação e velocidade iguais a, respectivamente, 3\% e 4 km/h, é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 340.
+  \item 420.
+  \item 450.
+  \item 460.
+  \item 670.
+\end{enumerate}
+\label{qe95}
+\end{blocoquestao}
+% ===== Questão 96 - [SAS/06/2020] - Questão 173 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q173/06/2020]}}\label{qs96}
+Dois irmãos chegaram atrasados em um \textit{shopping} para uma sessão de cinema. Com o objetivo de chegar mais rápido à sala onde assistiria ao filme, o irmão mais alto decidiu utilizar a escada rolante subindo três degraus por vez. Ao mesmo tempo, o irmão mais baixo subia um degrau por vez da mesma escada. Enquanto subia, o mais alto contou 75 degraus nessa escada rolante, ao passo que o mais baixo, ao subir, contou somente 50.
+
+Quantos degraus tem a parte visível da escada rolante utilizada pelos dois irmãos?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 225
+  \item 150
+  \item 125
+  \item 100
+  \item 75
+\end{enumerate}
+\label{qe96}
+\end{blocoquestao}
+% ===== Questão 97 - [Bernoulli/03/2019] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q145/03/2019]}}\label{qs97}
+Gabriela e Túlio fizeram uma viagem para a casa dos seus avós paternos e ficaram 5 dias comprando guloseimas em uma padaria. Ao final do quinto dia, pediram ao dono do estabelecimento que fechasse a conta. O valor final das compras foi de R\$ 72{,}00, que foi pago por eles com notas de R\$ 10{,}00, R\$ 5{,}00 e R\$ 2{,}00, num total de 10 cédulas.
+
+Túlio percebeu que o número de notas de R\$ 10{,}00 usadas no pagamento dessa conta excedeu em 1 unidade o número de notas de R\$ 5{,}00.
+
+A quantidade de notas de R\$ 2{,}00 que foram usadas para pagar as compras é um número
+
+\begin{enumerate}[label=\Alph*)]
+  \item primo.
+  \item maior que 3.
+  \item múltiplo de 2.
+  \item divisível por 3.
+  \item quadrado perfeito.
+\end{enumerate}
+\label{qe97}
+\end{blocoquestao}
+% ===== Questão 98 - [Bernoulli/04/2019] - Questão 139 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q139/04/2019]}}\label{qs98}
+Em um salão de beleza, são utilizadas três marcas de tintura para cabelo: A, B e C. O estoque das marcas não é muito grande. Porém, a proprietária do salão não permite que qualquer uma das três marcas fique em falta. Conferindo o estoque e remarcando os preços de cada uma das marcas, ela percebe que, se vender cada unidade da marca A por R\$ 20{,}00, cada unidade da marca B por R\$ 30{,}00 e cada unidade da marca C por R\$ 40{,}00, o salão arrecadará R\$ 500{,}00 se todas as tinturas forem vendidas. Mas, se cada unidade de tintura das marcas A, B e C for vendida por, respectivamente, R\$ 20{,}00, R\$ 60{,}00 e R\$ 30{,}00, a receita do salão com a venda de todas as tinturas será de R\$ 100{,}00 a mais. Sabe-se que a quantidade de tinturas da marca B é a menor possível.
+
+O total de tinturas no estoque desse salão é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 19.
+  \item 21.
+  \item 23.
+  \item 25.
+  \item 27.
+\end{enumerate}
+\label{qe98}
+\end{blocoquestao}
+% ===== Questão 99 - [Poliedro/01/2019] - Questão 50 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q50/01/2019]}}\label{qs99}
+Para a realização de uma exposição, carros e motocicletas foram estacionados em um pátio, totalizando 40 veículos. Considerando carros (todos com 4 rodas) e motos (todas com 2 rodas) e desconsiderando os estepes, o número total de rodas nesse pátio é 130.
+
+Quantos carros foram estacionados nesse pátio?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 40
+  \item 30
+  \item 25
+  \item 15
+  \item 10
+\end{enumerate}
+\label{qe99}
+\end{blocoquestao}
+% ===== Questão 100 - [Poliedro/01/2019] - Questão 61 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q61/01/2019]}}\label{qs100}
+Em um determinado parque de diversões, ao adquirir uma entrada, cada visitante recebe também 100 fichas, que podem ser trocadas por diversos brindes. Além disso, algumas atrações permitem que o visitante aumente sua quantidade de fichas, podendo, assim, adquirir brindes melhores.
+
+Júlia, uma visitante desse parque, logo após adquirir sua entrada, foi até uma barraca cuja atração consistia em atirar dardos em um alvo. De acordo com as regras do jogo, para cada acerto no alvo, Júlia receberia 25 fichas e, para cada erro, ela deveria desembolsar 20 fichas. Após 23 lançamentos, Júlia teve um saldo positivo de 80 fichas.
+
+A diferença entre a quantidade de acertos e erros de Júlia foi igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 5.
+  \item 11.
+  \item 12.
+  \item 25.
+\end{enumerate}
+\label{qe100}
+\end{blocoquestao}
+% ===== Questão 101 - [SAS/05/2019] - Questão 147 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q147/05/2019]}}\label{qs101}
+Os nichos de um armário são um tipo de cavidade usualmente destinada a expor objetos de decoração, livros ou utensílios. Uma arquiteta projeta, a pedido de sua cliente, um armário com três nichos de faces quadradas e idênticas entre si. A espessura da madeira utilizada é inalterável em todo o projeto, como sugere o esboço a seguir, em que a área cinza escura representa a madeira, e os três quadrados representam os nichos.
+
+\begin{center}
+  \includegraphics[width=0.4\linewidth]{figuras/SAS-05-2019-q147-enunciado.png}
+\end{center}
+
+A medida, em centímetro, dos lados dos nichos desse armário é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 43.
+  \item 45.
+  \item 47.
+  \item 48.
+  \item 49.
+\end{enumerate}
+\label{qe101}
+\end{blocoquestao}
+% ===== Questão 102 - [SAS/06/2019] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q177/06/2019]}}\label{qs102}
+Uma empresa produz espelhos decorativos em formato de triângulos equiláteros de 3 tamanhos: A, B e C. O custo total da produção de cada espelho é dado pela soma dos custos relativos à moldura, ao vidro espelhado e à mão de obra utilizada para a produção de cada um deles.
+
+Os perímetros dos vidros espelhados utilizados para compor os espelhos de tamanho A, B e C medem, respectivamente, $p$, $2p$ e $3p$. Em todos os tamanhos, a moldura é colocada sobre o vidro de modo a manter a relação de 1 : 2 : 3 entre os lados dos espelhos.
+
+O custo relativo à moldura é proporcional ao perímetro do espelho, enquanto o relativo ao vidro é proporcional à superfície espelhada. O custo com a mão de obra é fixo e equivale a R\$ 20{,}00 por peça. Uma peça de tamanho A tem custo total de R\$ 40{,}00; já uma peça de tamanho B tem custo total de R\$ 90{,}00.
+
+O custo total de um espelho de tamanho C equivale a
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 110{,}00.
+  \item R\$ 120{,}00.
+  \item R\$ 130{,}00.
+  \item R\$ 150{,}00.
+  \item R\$ 170{,}00.
+\end{enumerate}
+\label{qe102}
+\end{blocoquestao}
+% ===== Questão 103 - [Poliedro/01/2018] - Questão 63 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q63/01/2018]}}\label{qs103}
+Os jogadores de certo clube de futebol profissional tiveram seus contratos reformulados antes do início de um campeonato. Para os centroavantes, o contrato assinado estabelece que eles receberão a cada oito partidas, mesmo que estejam na reserva, e que o salário será composto de um valor fixo somado a um bônus de R\$ 3\,000{,}00 por gol marcado durante esses oito jogos.
+
+Os centroavantes A e B receberam, pelas oito primeiras partidas do campeonato, R\$ 20\,000{,}00 e R\$ 28\,000{,}00, respectivamente. Sabe-se que o jogador B marcou dois gols a mais que o jogador A.
+
+Sendo assim, a diferença entre os salários fixos desses dois jogadores é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 1\,200{,}00.
+  \item R\$ 1\,600{,}00.
+  \item R\$ 1\,800{,}00.
+  \item R\$ 2\,000{,}00.
+  \item R\$ 2\,200{,}00.
+\end{enumerate}
+\label{qe103}
+\end{blocoquestao}
+% ===== Questão 104 - [Poliedro/02/2018] - Questão 69 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q69/02/2018]}}\label{qs104}
+Em um torneio de perguntas e respostas, foi acordado que cada resposta correta somaria 10 pontos à pontuação total do participante, cada errada subtrairia 15 pontos e, se ele optasse por não responder a uma pergunta, perderia 5 pontos.
+
+Se um participante que acertou a primeira das 10 questões chegou ao fim do torneio com $-35$ pontos, esse participante
+
+\begin{enumerate}[label=\Alph*)]
+  \item acertou apenas uma questão.
+  \item pode ter acertado exatamente duas questões.
+  \item pode ter acertado exatamente três questões.
+  \item pode ter acertado exatamente quatro questões.
+  \item errou exatamente sete questões.
+\end{enumerate}
+\label{qe104}
+\end{blocoquestao}
+% ===== Questão 105 - [Poliedro/03/2018] - Questão 83 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q83/03/2018]}}\label{qs105}
+Considere um planeta fictício em que há quatro tipos de animais: os ápodes (a), sem patas; os bípedes (b), com duas patas; os quadrúpedes (q), com quatro patas, e os octópodes (o), com oito patas. Sabe-se que, nesse planeta, há 100 animais ao todo, sendo que os bípedes e os quadrúpedes juntos possuem 174 patas, os ápodes, os quadrúpedes e os octópodes juntos possuem 440 patas e os bípedes e os octópodes juntos possuem 374 patas.
+
+Assim, nesse planeta há
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3 ápodes, 31 bípedes, 28 quadrúpedes e 41 octópodes.
+  \item 3 ápodes, 27 bípedes, 30 quadrúpedes e 40 octópodes.
+  \item nenhum ápode, 31 bípedes, 28 quadrúpedes e 41 octópodes.
+  \item nenhum ápode, 27 bípedes, 30 quadrúpedes e 40 octópodes.
+  \item nenhum ápode, 23 bípedes, 36 quadrúpedes e 41 octópodes.
+\end{enumerate}
+\label{qe105}
+\end{blocoquestao}
+% ===== Questão 106 - [SAS/01/2018] - Questão 175 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q175/01/2018]}}\label{qs106}
+Uma loja de peças automotivas comercializa três tipos de peças: A, B e C. O quadro a seguir resume o número de vendas de cada tipo de peça e os respectivos faturamentos nos meses de abril, maio e junho.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+ & \multicolumn{3}{c|}{\textbf{Unidades vendidas}} & \\ \cline{2-4}
+\textbf{Mês} & \textbf{A} & \textbf{B} & \textbf{C} & \textbf{Faturamento (R\$)} \\ \hline
+\textbf{Abril} & 5 & 3 & 0 & 54,000 \\ \hline
+\textbf{Maio} & 2 & 0 & 8 & 100,000 \\ \hline
+\textbf{Junho} & 0 & 4 & 6 & 98,000 \\ \hline
+\end{tabular}
+\end{center}
+
+O preço de venda da peça A, em real, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6,000.
+  \item 8,000.
+  \item 9,000.
+  \item 11,000.
+  \item 14,000.
+\end{enumerate}
+\label{qe106}
+\end{blocoquestao}
+% ===== Questão 107 - [SAS/02/2018] - Questão 169 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q169/02/2018]}}\label{qs107}
+Em uma loja de suplementos esportivos, são vendidos três tipos de \textit{kits} promocionais, descritos na tabela.
+
+\begin{center}
+\begin{tabular}{|c|p{8cm}|c|}
+\hline
+\textbf{\textit{Kit}} & \textbf{Descrição} & \textbf{Preço} \\ \hline
+I & 1 kg de proteína do leite, 2 caixas de termogênico, 13 tubos de carboidrato de fácil absorção. & R\$ 295{,}00 \\ \hline
+II & 2 kg de proteína do leite, 3 caixas de termogênico, 9 tubos de carboidrato de fácil absorção. & R\$ 445{,}00 \\ \hline
+III & 3 kg de proteína do leite, 4 caixas de termogênico, 5 tubos de carboidrato de fácil absorção. & \cellcolor{lightgray} \\ \hline
+\end{tabular}
+\end{center}
+
+Considere que os preços individuais do quilograma de proteína do leite, da caixa de termogênico e do tubo de carboidrato de fácil absorção não se alterem de um \textit{kit} para outro.
+
+Nessas condições, qual deve ser o preço do \textit{kit} III?
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 590{,}00
+  \item R\$ 595{,}00
+  \item R\$ 600{,}00
+  \item R\$ 740{,}00
+  \item R\$ 885{,}00
+\end{enumerate}
+\label{qe107}
+\end{blocoquestao}
+% ===== Questão 108 - [SAS/03/2018] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q179/03/2018]}}\label{qs108}
+A tabela exibe dados relativos à quantidade de domicílios atendidos com saneamento básico (água e esgoto) em determinada cidade, nos anos de 2014 e 2017.
+
+\begin{center}
+\begin{tabular}{|c|>{\centering\arraybackslash}p{2.8cm}|>{\centering\arraybackslash}p{2.8cm}|>{\centering\arraybackslash}p{2.8cm}|}
+\hline
+\textbf{} & \textbf{Domicílios atendidos em 2014} & \textbf{Domicílios atendidos em 2017} & \textbf{Acréscimo de 2014 para 2017} \\ \hline
+Água & 82\% & 86\% & 11 mil \\ \hline
+Esgoto & 48\% & 55\% & 9{,}7 mil \\ \hline
+\end{tabular}
+\end{center}
+
+Considerando que houve alteração no número de residências no período analisado, a quantidade de domicílios dessa cidade que contavam com tratamento de esgoto, em 2014, era
+
+\begin{enumerate}[label=\Alph*)]
+  \item 28{,}8 mil.
+  \item 33{,}6 mil.
+  \item 49{,}2 mil.
+  \item 60 mil.
+  \item 70 mil.
+\end{enumerate}
+\label{qe108}
+\end{blocoquestao}
+% ===== Questão 109 - [SAS/04/2018] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q148/04/2018]}}\label{qs109}
+Em algumas provas de concurso, o candidato deve julgar afirmações como verdadeiras ou falsas. Para cada questão julgada corretamente, marca-se um ponto positivo e, para cada questão julgada incorretamente, uma questão assinalada de maneira correta é anulada. Há também a opção de não julgar uma afirmação, deixando-a em branco; nesse caso, o candidato não perde nem ganha ponto.
+
+Uma pessoa realizou uma prova de concurso desse tipo, composta por 75 questões. Ela deixou em branco 10 questões da prova e marcou um total de 35 pontos.
+
+O número de questões que essa pessoa acertou foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item 15.
+  \item 20.
+  \item 30.
+  \item 50.
+  \item 55.
+\end{enumerate}
+\label{qe109}
+\end{blocoquestao}
+% ===== Questão 110 - [SAS/01/2017] - Questão 172 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q172/01/2017]}}\label{qs110}
+O dono de uma barraca de feira livre vende, todos os dias, um determinado número de sacos de laranjas, os quais devem ser transportados em várias bicicletas cargueiras. Cada saco contém cinco dúzias da fruta. O transporte diário pode ser feito de duas maneiras. Na primeira, se dois sacos forem transportados em cada bicicleta, sobram 13 sacos na barraca que precisarão ser transportados posteriormente. Na segunda, se três sacos forem colocados em cada bicicleta, três delas não precisarão ser utilizadas.
+
+Quantas dúzias de laranjas são vendidas diariamente nessa barraca?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 110
+  \item 285
+  \item 684
+  \item 1,320
+  \item 3,420
+\end{enumerate}
+\label{qe110}
+\end{blocoquestao}
+% ===== Questão 111 - [SAS/02/2017] - Questão 128 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q128/02/2017]}}\label{qs111}
+Em uma prova de concurso com 40 questões objetivas, para cada resposta correta, ganham-se 5 pontos, e, para cada resposta errada, perdem-se 3 pontos.
+
+Na prova desse concurso, quantos acertos teve um candidato que respondeu a todas as questões e obteve 40\% da máxima pontuação possível?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10
+  \item 15
+  \item 20
+  \item 25
+  \item 30
+\end{enumerate}
+\label{qe111}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Sistema Linear}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & D & 2 & E & 3 & D & 4 & A & 5 & D \\ \cline{1-10}
+6 & D & 7 & D & 8 & A & 9 & B & 10 & B \\ \cline{1-10}
+11 & A & 12 & B & 13 & E & 14 & B & 15 & B \\ \cline{1-10}
+16 & D & 17 & E & 18 & E & 19 & C & 20 & D \\ \cline{1-10}
+21 & A & 22 & E & 23 & B & 24 & C & 25 & B \\ \cline{1-10}
+26 & E & 27 & E & 28 & E & 29 & B & 30 & D \\ \cline{1-10}
+31 & B & 32 & C & 33 & D & 34 & E & 35 & A \\ \cline{1-10}
+36 & D & 37 & E & 38 & C & 39 & D & 40 & C \\ \cline{1-10}
+41 & D & 42 & C & 43 & A & 44 & C & 45 & C \\ \cline{1-10}
+46 & A & 47 & D & 48 & A & 49 & D & 50 & B \\ \cline{1-10}
+51 & C & 52 & B & 53 & D & 54 & E & 55 & E \\ \cline{1-10}
+56 & C & 57 & C & 58 & C & 59 & D & 60 & D \\ \cline{1-10}
+61 & E & 62 & B & 63 & B & 64 & B & 65 & D \\ \cline{1-10}
+66 & A & 67 & B & 68 & D & 69 & A & 70 & E \\ \cline{1-10}
+71 & E & 72 & B & 73 & A & 74 & A & 75 & B \\ \cline{1-10}
+76 & C & 77 & D & 78 & D & 79 & B & 80 & C \\ \cline{1-10}
+81 & D & 82 & A & 83 & D & 84 & B & 85 & D \\ \cline{1-10}
+86 & A & 87 & D & 88 & A & 89 & B & 90 & A \\ \cline{1-10}
+91 & C & 92 & D & 93 & D & 94 & D & 95 & C \\ \cline{1-10}
+96 & D & 97 & E & 98 & B & 99 & C & 100 & A \\ \cline{1-10}
+101 & B & 102 & E & 103 & D & 104 & C & 105 & B \\ \cline{1-10}
+106 & A & 107 & B & 108 & A & 109 & D & 110 & B \\ \cline{1-10}
+111 & D \\ \cline{1-2}
+\end{longtable}
+
+
+\end{document}

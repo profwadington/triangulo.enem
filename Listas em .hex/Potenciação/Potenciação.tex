@@ -1,0 +1,1219 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Potenciação - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Bernoulli/01/2026] - Questão 169 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q169/01/2026]}}\label{qs1}
+Para controlar a temperatura de um satélite, engenheiros utilizam radiadores que dissipam energia térmica por radiação. Para um corpo real, a potência irradiada pode ser calculada pela expressão $P = \sigma \cdot A \cdot T^4$, em que $P$ é a potência irradiada em watt (W), $A$ é a área do radiador em metro quadrado (m$^2$), $T$ é a temperatura absoluta em Kelvin (K) e $\sigma$ é uma constante conhecida como constante de Stefan-Boltzmann.
+
+A unidade da constante de Stefan-Boltzmann é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\text{W} \cdot \text{m}^{-2} \cdot \text{K}^{-4}$
+  \item $\text{W} \cdot \text{m}^{2} \cdot \text{K}^{-4}$
+  \item $\text{W} \cdot \text{m}^{-2} \cdot \text{K}^{4}$
+  \item $\text{W}^{-1} \cdot \text{m}^{-2} \cdot \text{K}^{-4}$
+  \item $\text{W}^{-1} \cdot \text{m}^{-2} \cdot \text{K}^{4}$
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [Bernoulli/05/2026] - Questão 161 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q161/05/2026]}}\label{qs2}
+A transmitância térmica, também conhecida como coeficiente de transmissão térmica, descreve a taxa de transferência do calor que passa por um material. Quanto menor a transmitância, maior a capacidade de isolamento. A transmitância térmica é dada pelo inverso da resistência térmica ($R_T$), ou seja, $U = \dfrac{1}{R_T}$. Sabe-se que a resistência térmica, por sua vez, tem a unidade dada por $\text{m}^2 \cdot \text{K} \cdot \text{W}^{-1}$.
+
+\begin{flushright}\footnotesize Disponível em https://www.isopur.com.br. Acesso em: 8 abr. 2026 (adaptado).\end{flushright}
+
+A unidade de medida da transmitância térmica é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{1}{\text{m}^2 \cdot \text{K} \cdot \text{W}}$
+  \item $\dfrac{\text{K} \cdot \text{W}}{\text{m}^2}$
+  \item $\dfrac{\text{m}^2 \cdot \text{K}}{\text{W}}$
+  \item $\dfrac{\text{m}^2}{\text{K} \cdot \text{W}}$
+  \item $\dfrac{\text{W}}{\text{m}^2 \cdot \text{K}}$
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+
+% ===== Questão 3 - [Bernoulli/05/2026] - Questão 171 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q171/05/2026]}}\label{qs3}
+A equação de Bernoulli é um dos princípios básicos da física e da engenharia que descrevem a relação entre a velocidade de um fluido e sua pressão. Este princípio é crucial na compreensão da mecânica de fluidos e é utilizado em áreas que vão desde a aerodinâmica, a hidrodinâmica e a engenharia de pontes. Aplicando o teorema, tem-se que a pressão dinâmica ($q$), gerada pelo movimento, é dada pela expressão $q = \dfrac{1}{2}\rho v^2$.
+
+\begin{flushright}\footnotesize Disponível em: https://pt.energia-nuclear.net. Acesso em: 9 abr. 2026 (adaptado).\end{flushright}
+
+No teorema de Bernoulli, a pressão dinâmica é diretamente proporcional à densidade do fluido, medida em quilograma (kg) por metro cúbico (m$^3$), e diretamente proporcional ao quadrado da velocidade de escoamento, medida em metro (m) por segundo (s).
+
+A unidade de medida da pressão dinâmica é expressa por
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\text{kg} \cdot \text{m} \cdot \text{s}^{-2}$.
+  \item $\text{kg} \cdot \text{m}^{-3} \cdot \text{s}^{-2}$.
+  \item $\text{kg} \cdot \text{m}^{-1} \cdot \text{s}^{-2}$.
+  \item $\text{kg} \cdot \text{m}^{2} \cdot \text{s}^{-2}$.
+  \item $\text{kg}^2 \cdot \text{m}^{-3} \cdot \text{s}^{-2}$.
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+
+% ===== Questão 4 - [Bernoulli/06/2026] - Questão 161 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q161/06/2026]}}\label{qs4}
+Em um laboratório de materiais, a resistência mecânica de uma fibra sintética depende de sua espessura. Para fibras de mesma composição, a resistência $R$ é associada à espessura $d$, em milímetro, pela expressão $R = k\,d^{\frac{3}{2}}$, em que $k$ é uma constante positiva. Em um teste, foram analisadas duas fibras de mesma composição: a fibra W, com espessura de 4 mm, e a fibra Z, com espessura de 9 mm. Para avaliar o impacto da variação geométrica sobre a capacidade de carga, um engenheiro calculou a razão entre a resistência da fibra W e a resistência da fibra Z, obtendo um fator comparativo independente da constante $k$.
+
+O fator comparativo obtido pelo engenheiro é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{27}{8}$
+  \item $\dfrac{8}{27}$
+  \item $\dfrac{4}{9}$
+  \item $\dfrac{3}{2}$
+  \item $\dfrac{2}{3}$
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+
+% ===== Questão 5 - [Poliedro/02/2026] - Questão 154 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q154/02/2026]}}\label{qs5}
+A energia liberada por um terremoto pode ser medida em megajoule (MJ). O quadro a seguir apresenta a quantidade aproximada de energia liberada em terremotos de diferentes magnitudes, segundo um modelo simplificado.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Magnitude} & 1 & 2 & 3 \\ \hline
+\textbf{Energia liberada (MJ)} & 2 & 64 & 2\,048 \\ \hline
+\end{tabular}
+\end{center}
+
+Com base no modelo apresentado, o valor da razão entre as energias liberadas por um terremoto de magnitude 8 e um terremoto de magnitude 4 é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $2^{15}$.
+  \item $2^{20}$.
+  \item $2^{24}$.
+  \item $2^{34}$.
+  \item $2^{38}$.
+\end{enumerate}
+\label{qe5}
+\end{blocoquestao}
+
+% ===== Questão 6 - [Poliedro/02/2026] - Questão 167 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q167/02/2026]}}\label{qs6}
+Uma professora de Matemática queria mostrar aos estudantes a rapidez com que ocorre o crescimento exponencial e, para isso, propôs uma dinâmica envolvendo apertos de mãos. Para que todos os 32 alunos da turma pudessem participar, a dinâmica foi dividida em quatro etapas, que funcionaram do modo descrito e ilustrado no quadro a seguir.
+
+\begin{center}
+  \includegraphics[width=17.0cm]{figuras/Poliedro-02-2026-q167-enunciado.png}
+\end{center}
+
+Em seguida, a professora pediu para que a turma imaginasse a mesma dinâmica sendo realizada pelos habitantes de uma cidade fictícia, de modo que a primeira etapa também resultasse em dois apertos de mãos, considerando que, ao todo, 13 etapas fossem necessárias para que a população total da cidade participasse de pelo menos um aperto de mãos.
+
+Qual o número de habitantes dessa cidade fictícia?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $2^{15}$
+  \item $2^{14}$
+  \item $2^{13}$
+  \item $4 \cdot \left(1 + 2^{11}\right)$
+  \item $2 \cdot \left(1 + 2^{11}\right)$
+\end{enumerate}
+\label{qe6}
+\end{blocoquestao}
+
+% ===== Questão 7 - [Poliedro/03/2026] - Questão 143 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q143/03/2026]}}\label{qs7}
+Durante um jogo de \textit{escape room}, em que os participantes precisam desvendar pistas para saírem de uma sala fechada dentro de um determinado tempo, um dos desafios consistiu em descobrir a senha de quatro dígitos de um cadeado. Para isso, eles tiveram que encontrar, na primeira linha do quadro a seguir, quatro representações diferentes para um mesmo número, pois os valores da segunda linha correspondentes a tais representações formariam, da esquerda para a direita, os dígitos da senha que destrava o cadeado.
+
+\begin{center}
+\renewcommand{\arraystretch}{2}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+$8^{\frac{1}{2}}$ & $\left(\dfrac{1}{4}\right)^{-1}$ & $\left(\sqrt{2}\right)^{4}$ & $\sqrt{16}$ & $\left(-\dfrac{1}{2}\right)^{2}$ & $2\dfrac{1}{2}$ & $\left(\dfrac{1}{2}\right)^{-2}$ \\ \hline
+1 & 2 & 3 & 4 & 5 & 6 & 7 \\ \hline
+\end{tabular}
+\end{center}
+
+Qual é a senha do cadeado?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2356
+  \item 2347
+  \item 2345
+  \item 1257
+  \item 1246
+\end{enumerate}
+\label{qe7}
+\end{blocoquestao}
+
+% ===== Questão 8 - [Somos/02/2026] - Questão 154 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q154/02/2026]}}\label{qs8}
+Uma pequena biblioteca decidiu registrar os títulos dos livros de seu catálogo em planilhas criadas por um aplicativo. Nesse catálogo, cada coluna da planilha representa uma das letras do alfabeto, e os títulos de livros iniciados por essa letra são registrados em suas linhas, conforme ilustra o exemplo, no qual as letras do alfabeto ocupam a primeira linha da planilha.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{A} & \textbf{B} & \textbf{C} \\ \hline
+Academia de princesas & Beijada por um anjo & Carta ao pai \\ \hline
+A menina que roubava livros & Bíblia sagrada & Casa velha \\ \hline
+Amores incertos & Branca de Neve e o caçador & Crepúsculo \\ \hline
+\end{tabular}
+\end{center}
+
+Atualmente, na biblioteca, a letra que mais inicia os títulos é a ``A'', totalizando 32 obras, e a que menos inicia é a letra ``Y'', totalizando 3 obras.
+
+No momento, o aplicativo escolhido possibilita apenas a criação de planilhas quadradas (com o número de linhas igual ao número de colunas) e fornece os seguintes modelos de planilhas:
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Planilha} & \textbf{Quantidade de cédulas} \\ \hline
+I & 676 \\ \hline
+II & 841 \\ \hline
+III & 900 \\ \hline
+IV & 1\,024 \\ \hline
+V & 1\,089 \\ \hline
+\end{tabular}
+\end{center}
+
+Sabendo-se que os bibliotecários desejam escolher um modelo que comporte todos os livros atualmente estocados na biblioteca, de maneira que sobre o mínimo de espaços em branco possível, a planilha que melhor atende às necessidades da biblioteca é a
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe8}
+\end{blocoquestao}
+
+% ===== Questão 9 - [Somos/03/2026] - Questão 141 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q141/03/2026]}}\label{qs9}
+A terceira lei de Kepler, chamada lei harmônica, estabelece o seguinte: num referencial fixo no Sol, o quadrado do período de revolução de um planeta ao redor do Sol é proporcional ao cubo do semieixo maior da elipse que representa a órbita do planeta.
+
+\begin{flushright}\footnotesize Disponível em: www.ufsm.br. Acesso: 15 fev. 2022.\end{flushright}
+
+Sendo $k$ a constante de proporcionalidade citada no texto e $a$ o semieixo maior da elipse que representa a órbita de um planeta ao redor do Sol, de acordo com a terceira lei de Kepler, o período $T$ dessa órbita pode ser escrito como:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $T = \sqrt{k^2 \cdot a}$
+  \item $T = \sqrt{k \cdot a^2}$
+  \item $T = \sqrt{k \cdot a^3}$
+  \item $T = \sqrt{k^3 \cdot a}$
+  \item $T = \sqrt{k^2 \cdot a^3}$
+\end{enumerate}
+\label{qe9}
+\end{blocoquestao}
+
+% ===== Questão 10 - [Bernoulli/02/2025] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q150/02/2025]}}\label{qs10}
+Para anotar a senha de seu cartão, uma pessoa utilizou o seguinte mecanismo para que, mesmo se alguém encontrasse sua anotação, não pudesse facilmente decifrar a senha registrada.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+8 & 0 \\ \hline
+7 & 1 \\ \hline
+4 & 2 \\ \hline
+2 & 3 \\ \hline
+\end{tabular}
+\end{center}
+
+Nesse quadro, a primeira coluna é referente a cada algarismo da senha, que tem quatro dígitos. A segunda coluna, por sua vez, indica o expoente da potência de 10 à qual o algarismo da primeira coluna é multiplicado. A senha é formada a partir da soma dos resultados dessas multiplicações.
+
+De acordo com as informações, a senha do cartão dessa pessoa é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 8742.
+  \item 6870.
+  \item 3210.
+  \item 2478.
+  \item 0786.
+\end{enumerate}
+\label{qe10}
+\end{blocoquestao}
+
+% ===== Questão 11 - [Bernoulli/03/2025] - Questão 173 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q173/03/2025]}}\label{qs11}
+Em uma universidade, as turmas do curso de Matemática são semestrais, sendo que cada uma é indicada por um número natural em ordem crescente a partir do 1 desde a fundação do curso, não tendo havido interrupções desde então. O coordenador preparou um discurso para recepcionar a turma do 2º semestre de 2025, relembrando que a primeira turma desse curso ingressou naquela universidade no 1º semestre do último ano representado por um quadrado perfeito antes de 2025, que também é um quadrado perfeito. Sabe-se que no telão do auditório estava indicado o número da turma que estava ingressando no 2º semestre de 2025.
+
+Essa turma de calouros do 2º semestre de 2025 recebeu o número
+
+\begin{enumerate}[label=\Alph*)]
+  \item 89.
+  \item 90.
+  \item 178.
+  \item 179.
+  \item 180.
+\end{enumerate}
+\label{qe11}
+\end{blocoquestao}
+
+% ===== Questão 12 - [Bernoulli/04/2025] - Questão 158 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q158/04/2025]}}\label{qs12}
+A prefeitura de Ribeirão Preto determina que, para estabelecimentos comerciais e industriais, o pé direito mínimo (distância do chão até o teto de uma sala) deva ser de 3{,}00 metros, mas caso haja uma justificativa adequada, esse valor pode ser diminuído para até 2{,}70 metros.
+
+\begin{flushright}\footnotesize PREFEITURA DE RIBEIRÃO PRETO. Normas Específicas das Construções. Disponível em: \textless{}www.ribeiraopreto.sp.gov.br\textgreater{}. Acesso em: 16 jan. 2025. [Fragmento]\end{flushright}
+
+Baseando-se no valor mínimo de 3{,}00 metros, o engenheiro de uma construtora planejou um galpão com pé direito igual a $\sqrt{75} - \sqrt{27}$ metros, devido às especificidades técnicas do ambiente. Ao comprar uma viga para sustentar esse galpão, encontrou as cinco opções a seguir:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Opção} & \textbf{I} & \textbf{II} & \textbf{III} & \textbf{IV} & \textbf{V} \\ \hline
+Comprimento (m) & 2{,}90 & 3{,}15 & 3{,}40 & 3{,}55 & 3{,}65 \\ \hline
+\end{tabular}
+\end{center}
+
+Como não havia nenhuma viga do tamanho exato ao planejado, resolveu comprar aquela que fosse maior que o valor determinado, mas que mais se aproximasse dele, para que fosse cortada do tamanho necessário.
+
+Sendo $\sqrt{3} \cong 1{,}73$, o comprimento aproximado, em metro, do pedaço da viga que não será utilizado pela construtora no novo projeto é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}06.
+  \item 0{,}09.
+  \item 0{,}30.
+  \item 0{,}46.
+  \item 0{,}90.
+\end{enumerate}
+\label{qe12}
+\end{blocoquestao}
+
+% ===== Questão 13 - [Bernoulli/04/2025] - Questão 165 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q165/04/2025]}}\label{qs13}
+Em certo jogo desenvolvido por um professor de matemática há um desafio em que os jogadores devem escolher qual caminho seguir dentre cinco disponíveis (I, II, III, IV, V). Para isso, eles recebem três cartas com expressões que precisam ter seus denominadores racionalizados e, após a racionalização, devem ser colocadas em ordem crescente. A relação entre a ordem das cartas e o caminho correspondente para cada ordem é:
+
+\begin{itemize}
+  \item Caminho I: A $\to$ B $\to$ C
+  \item Caminho II: A $\to$ C $\to$ B
+  \item Caminho III: B $\to$ A $\to$ C
+  \item Caminho IV: B $\to$ C $\to$ A
+  \item Caminho V: C $\to$ B $\to$ A
+\end{itemize}
+
+Um dos grupos recebeu as seguintes cartas:
+
+\begin{center}
+  \includegraphics[width=9.6cm]{figuras/Bernoulli-04-2025-q165-enunciado.png}
+\end{center}
+
+Portanto, esse grupo deve seguir pelo caminho
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe13}
+\end{blocoquestao}
+
+% ===== Questão 14 - [Bernoulli/04/2025] - Questão 173 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q173/04/2025]}}\label{qs14}
+As folhas de papel possuem diferentes tamanhos e diferentes proporções entre si. As folhas da série A são muito comuns no cotidiano brasileiro, variando os tamanhos entre A0 (a maior da série) até a A10 (a menor da série), mas existem folhas de diversas outras séries. Uma série muito utilizada é a série C, que utiliza uma lógica de nomenclatura semelhante às folhas da série A: a C(0) é maior que a C(1), que é maior que a C(2), e assim sucessivamente.
+
+A partir da folha C(t), pode-se determinar o tamanho de uma folha qualquer da série C, como a folha C(k), ao se determinar um fator de redução a ser aplicado sobre a folha C(t). Esse fator de redução é dado por $C(k, t) = 2^{\frac{1 + 4(k - t)}{8}}$.
+
+\begin{flushright}\footnotesize MELLO, J. L. P. A matemática da folha de papel A4. Revista do Professor de Matemática, n. 66, 2008. p. 38-44. [Fragmento]\end{flushright}
+
+De acordo com as informações apresentadas, a partir da folha C(4), o fator de redução para a produção da folha C(10) será apresentado como:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $3\sqrt{2}$
+  \item $17\sqrt{2}$
+  \item $8\sqrt[8]{2}$
+  \item $12\sqrt[8]{2}$
+  \item $32\sqrt[8]{2}$
+\end{enumerate}
+\label{qe14}
+\end{blocoquestao}
+
+% ===== Questão 15 - [Bernoulli/05/2025] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q180/05/2025]}}\label{qs15}
+Uma empresa de tecnologia está desenvolvendo uma bateria inovadora para smartphones, prometendo aumentar a durabilidade dos aparelhos com base em um novo método de carregamento. Para determinar a carga máxima da bateria em miliampere-hora (mAh), os engenheiros utilizam uma fórmula que leva em conta o volume da bateria e a eficiência
+
+2
+
+por volume, em miliampere-hora por centímetro cúbico (mAh/cm$^{3}$). Essa fórmula é dada por $C_{MAX} = E \cdot V^{\frac{2}{3}}$, em que $C_{MAX}$ é a carga máxima da bateria em mAh, V é o volume da bateria em centímetro cúbico (cm$^{3}$) e E é a eficiência por volume, estimada em 5 mAh/cm$^{3}$. Sabe-se que a equipe de tecnologia está testando uma bateria com volume de 64 cm$^{3}$.
+
+Com base nas informações apresentadas, qual é a carga máxima, em mAh/cm$^{3}$, da bateria estudada?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 40
+  \item 80
+  \item 160
+  \item 320
+  \item 480
+\end{enumerate}
+\label{qe15}
+\end{blocoquestao}
+
+% ===== Questão 16 - [Bernoulli/06/2025] - Questão 160 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q160/06/2025]}}\label{qs16}
+Um professor de Matemática gosta de desenvolver jogos para que seus alunos se familiarizem com expressões matemáticas enquanto se divertem. Em determinado jogo desenvolvido por esse professor, tem-se um baralho em que cada carta apresenta uma potência com expoente racional. Conforme as regras do jogo, a cada rodada, cada jogador escolhe uma carta e, em determinado momento, todos viram suas cartas ao mesmo tempo. O jogador que jogar a maior carta ganha 5 pontos, enquanto o jogador que jogar a menor carta ganha 3 pontos. Vence aquele que, ao final de 5 rodadas, acumular mais pontos.
+
+Cinco amigos estão participando dessa rodada e, em determinada rodada, as cartas jogadas estão representadas a seguir:
+
+\begin{center}
+  \includegraphics[width=17.0cm]{figuras/Bernoulli-06-2025-q160-enunciado.png}
+\end{center}
+
+Os amigos que ganharam pontos nessa rodada foram os amigos que jogaram as cartas
+
+\begin{enumerate}[label=\Alph*)]
+  \item I e IV.
+  \item I e V.
+  \item II e III.
+  \item II e IV.
+  \item III e V.
+\end{enumerate}
+\label{qe16}
+\end{blocoquestao}
+
+% ===== Questão 17 - [Bernoulli/08/2025] - Questão 160 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q160/08/2025]}}\label{qs17}
+Muitas pessoas acreditam que uma folha de papel comum não pode ser dobrada mais do que 7 vezes. No entanto, uma pesquisadora alcançou a façanha de realizar 12 dobras consecutivas em uma folha de papel. Um dos fatores que dificultam esse processo é justamente o aumento da espessura, conforme apresentado a seguir:
+
+\begin{center}
+  \includegraphics[width=14.6cm]{figuras/Bernoulli-08-2025-q160-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://super.abril.com.br\textgreater{} e \textless{}https://www.sulinformacao.pt\textgreater{}. Acesso em: 15 fev. 2023 (Adaptação).\end{flushright}
+
+Considere uma folha de papel de 0{,}125 mm de espessura. Após a realização das 12 dobragens, a espessura total, em milímetro, passaria a ser de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2$^{7}$.
+  \item 2$^{8}$.
+  \item 2$^{9}$.
+  \item 2$^{10}$.
+  \item 2$^{11}$.
+\end{enumerate}
+\label{qe17}
+\end{blocoquestao}
+
+% ===== Questão 18 - [Evolucional/07/2025] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q136/07/2025]}}\label{qs18}
+Após analisar um perfil em determinada rede social, o gerenciador desse perfil concluiu que, a cada vez que um vídeo postado é compartilhado, o número de visualizações triplica, de modo que 20\% das visualizações totais correspondem a visualizações repetidas de usuários que já assistiram ao vídeo. No mesmo dia, o gerenciador postou um vídeo nesse perfil que obteve 20 visualizações antes do primeiro compartilhamento.
+
+Após 10 compartilhamentos, qual será a quantidade de usuários que terão assistido ao vídeo?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $2^6\times 5^2\times 3^{10}$
+  \item $2^4\times 5^2\times 3^{10}$
+  \item $2^2\times 5\times 3^{10}$
+  \item $2^4\times 3^{10}$
+  \item $2^2\times 3^{10}$
+\end{enumerate}
+\label{qe18}
+\end{blocoquestao}
+% ===== Questão 19 - [Poliedro/03/2025] - Questão 170 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q170/03/2025]}}\label{qs19}
+No estudo sobre o movimento dos planetas ao redor do Sol, destacam-se as três leis propostas por Johannes Kepler (1571-1630), conhecidas como lei das órbitas (1$^{a}$), lei das áreas (2$^{a}$) e lei dos períodos (3$^{a}$). A primeira lei afirma que os planetas do Sistema Solar descrevem órbitas elípticas em torno do Sol, que ocupa um dos focos da elipse. A segunda lei afirma que o segmento que liga o planeta ao Sol “varre” áreas iguais em intervalos de tempo iguais. A terceira lei afirma que a razão entre o quadrado do período de translação de um planeta e o cubo do raio médio de sua órbita é constante.
+
+Considere T e R, respectivamente, o período de translação e o raio médio da órbita de um planeta ao redor do Sol.
+
+A relação que descreve a terceira lei de Kepler pode ser representada por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item T$^{-2}$ ⋅ R$^{-3}$ = K
+  \item T$^{2}$ ⋅ R$^{-3}$ = K
+  \item T$^{2}$ ⋅ R$^{3}$ = K
+  \item T$^{3}$ ⋅ R$^{-2}$ = K
+  \item T$^{3}$ ⋅ R$^{2}$ = K
+\end{enumerate}
+\label{qe19}
+\end{blocoquestao}
+
+% ===== Questão 20 - [Poliedro/01/2025] - Questão 139 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q139/01/2025]}}\label{qs20}
+\begin{center}\textbf{Superpopulações}\end{center}
+
+Outro animal campeão, em termos quantitativos, é a formiga. Cientistas calculam que existam de 10 quatrilhões a 1 sextilhão (um milhão de quatrilhões) delas no planeta. É o inseto mais numeroso do mundo.
+
+\begin{flushright}\footnotesize FLEMING, N. Disponível em: https://www.bbc.com. Acesso em: 19 set. 2024 (adaptado).\end{flushright}
+
+Quantos algarismos 0 devem ser colocados após o algarismo 1 para escrever a forma natural do maior número de formigas no planeta?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 22
+  \item 21
+  \item 18
+  \item 17
+  \item 16
+\end{enumerate}
+\label{qe20}
+\end{blocoquestao}
+
+% ===== Questão 21 - [Poliedro/01/2025] - Questão 159 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q159/01/2025]}}\label{qs21}
+Na obra de um edifício em construção, há cinco moldes de madeira – I, II, III, IV e V – utilizados na fabricação de blocos cúbicos de concreto. O concreto fresco é despejado no interior do molde até preenchê-lo completamente e, após a secagem do material, o bloco sólido em forma de cubo é retirado. O quadro a seguir apresenta a medida unidimensional $\ell$, em metro, dos blocos fabricados em cada molde, de modo que os respectivos volumes, em metro cúbico, ficam expressos por $\ell^{3}$.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Molde} & \textbf{I} & \textbf{II} & \textbf{III} & \textbf{IV} & \textbf{V} \\ \hline
+$\ell$ (m) & 0{,}5 & 0{,}6 & 0{,}7 & 0{,}8 & 0{,}9 \\ \hline
+\end{tabular}
+\end{center}
+
+Sabe-se que 0{,}54 m$^{3}$ de concreto fresco será utilizado na produção de um bloco. Para tanto, o molde escolhido deve ser o menor entre aqueles que podem armazenar toda essa quantidade de concreto sem transbordar, ainda que a forma do bloco obtido não seja cúbica.
+
+Qual molde deve ser escolhido?
+
+\begin{enumerate}[label=\Alph*)]
+  \item I
+  \item II
+  \item III
+  \item IV
+  \item V
+\end{enumerate}
+\label{qe21}
+\end{blocoquestao}
+
+% ===== Questão 22 - [Bernoulli/03/2024] - Questão 148 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q148/03/2024]}}\label{qs22}
+Uma lanchonete A oferece três tipos de salgados diferentes em seu cardápio, enquanto uma outra lanchonete B oferece cinco tipos. Sabe-se que o número de possibilidades que uma pessoa tem de se servir com os salgados de cada lanchonete A e B, sem repetir nenhum salgado, é dado pelo número de partes dos seus respectivos conjuntos P(A) e P(B).
+
+Desconsiderando-se os conjuntos vazios de P(A) e P(B), a diferença entre as quantidades de opções de combinações distintas que poderiam ser obtidas nas lanchonetes B e A, nessa ordem, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2.
+  \item 8.
+  \item 22.
+  \item 24.
+  \item 32.
+\end{enumerate}
+\label{qe22}
+\end{blocoquestao}
+
+% ===== Questão 23 - [Bernoulli/03/2024] - Questão 174 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q174/03/2024]}}\label{qs23}
+Uma certa empresa comercializa caixas no formato de paralelepípedos retos. As embalagens podem variar de tamanho, mas são sempre semelhantes em relação ao seu formato e medidas. A linha de montagem está programada para operar na montagem de uma caixa padrão de volume V. De acordo com o pedido, ela é ajustada para operar na montagem de uma caixa de volume $\alpha$V, sendo $\alpha$ um valor inteiro que corresponde ao fator de aumento do volume de cada caixa.
+
+Cada caixa tem uma área total, dada em metro quadrado, igual a $S_{\alpha} = \sqrt[3]{\alpha^{2}}$. As especificações dos modelos de caixas disponíveis e dos seus respectivos volumes estão apresentadas a seguir:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+\textbf{Modelo de caixa} & \textbf{Padrão} & \textbf{Alfa} & \textbf{Beta} & \textbf{Gama} & \textbf{Delta} & \textbf{Zeta} \\ \hline
+Volume & V & 2 . V & 3 . V & 4 . V & 8 . V & 27 . V \\ \hline
+\end{tabular}
+\end{center}
+
+Determinado cliente, devido aos elevados custos para customização do produto, ao orçar uma encomenda de caixas, solicitou a essa empresa que fossem informados apenas os preços dos modelos de caixas cuja área tivesse um valor inteiro, inclusive o do tamanho padrão.
+
+De acordo com os dados, a quantidade de modelos a serem informados a esse cliente é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2.
+  \item 3.
+  \item 4.
+  \item 5.
+  \item 6.
+\end{enumerate}
+\label{qe23}
+\end{blocoquestao}
+
+% ===== Questão 24 - [Bernoulli/04/2024] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q148/04/2024]}}\label{qs24}
+Para definir uma chave criptográfica de três dígitos, uma empresa utiliza algumas potências de 5, pois elas apresentam um padrão nos algarismos da classe das unidades simples quando o expoente é maior ou igual a 3: essas potências sempre terminam em 25. Além disso, quando o expoente é ímpar, o algarismo das centenas da potência é 1, e quando o expoente é par, o algarismo das centenas da potência é 6. Sabe-se que a chave para o acesso a uma determinada planilha é dada pelos três últimos algarismos do resultado da expressão: 5$^{14}$ – 5$^{11}$ – 5$^{8}$. Qual chave criptográfica foi utilizada para o acesso a essa planilha?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 000
+  \item 125
+  \item 500
+  \item 625
+  \item 875
+\end{enumerate}
+\label{qe24}
+\end{blocoquestao}
+
+% ===== Questão 25 - [Bernoulli/04/2024] - Questão 162 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q162/04/2024]}}\label{qs25}
+Segundo o perfil da Obmep (Olimpíada Brasileira de Matemática das Escolas Públicas) nas redes sociais, o “Dia da Raiz Quadrada” foi criado no ano de 1981, pelo matemático e professor Ron Gordon. Esses dias têm algo bem curioso: os números que representam o dia e mês são iguais e são a raiz quadrada dos dois últimos dígitos do ano correspondente. Um exemplo de Dia da Raiz Quadrada é o 1º de janeiro de 2001.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.oblogdomestre.com.br\textgreater{}. Acesso em: 6 fev. 2024 (Adaptação).\end{flushright}
+
+Artur e seu filho, Douglas, nasceram em Dias da Raiz Quadrada; o pai nasceu no ano da criação desse dia e o filho, no último Dia da Raiz Quadrada antes de 2020.
+
+No dia do aniversário de 18 anos de Douglas, qual será a idade de Artur?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 38
+  \item 39
+  \item 52
+  \item 53
+  \item 57
+\end{enumerate}
+\label{qe25}
+\end{blocoquestao}
+
+% ===== Questão 26 - [Bernoulli/04/2024] - Questão 175 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q175/04/2024]}}\label{qs26}
+Em equipamentos detectores de gases, são configurados três tipos de alarmes para os limites de exposição a gases tóxicos, sendo levados em conta a concentração do gás (risco imediato) e o tempo de exposição contínua (efeito acumulativo):
+
+\begin{itemize}
+  \item Alarme I (Limite instantâneo): quando se detecta a presença do gás no ambiente em uma concentração que apresenta risco imediato.
+  \item Alarme II (TWA): quando o gás atinge concentração que causa danos acima de 8 horas de exposição contínua.
+  \item Alarme III (STEL): quando o gás atinge uma concentração que causa danos acima de 15 minutos de exposição contínua.
+\end{itemize}
+
+Um exemplo de gás tóxico é o sulfeto de hidrogênio (H$_{2}$S), que pode ser encontrado em situações de perfuração de poços de petróleo. Para esse gás, o alarme I ocorre a 16 ppm (partes por milhão), o alarme II a 8 ppm e o alarme III a 10 ppm.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://lelambiental.com.br\textgreater{}. Acesso em: 6 fev. 2024 (Adaptação).\end{flushright}
+
+Sabe-se que 1 ppm equivale a 1 grama de soluto em 1 milhão de gramas da solução. Em um estudo a respeito de detectores de gases, o pesquisador optou por representar as concentrações usando a razão entre a quantidade de soluto e de solução dada em potências de expoente inteiro. O intervalo que representa a concentração x entre as concentrações verificadas nos dois alarmes de exposição contínua é dado por
+
+\begin{enumerate}[label=\Alph*)]
+  \item $8^{-6} < x < 10^{-6}$.
+  \item $10^{-6} < x < 16^{-6}$.
+  \item $50^{-3} < x < 10^{-5}$.
+  \item $10^{-5} < x < 125^{-2}$.
+  \item $50^{-3} < x < 250^{-2}$.
+\end{enumerate}
+\label{qe26}
+\end{blocoquestao}
+
+% ===== Questão 27 - [Bernoulli/05/2024] - Questão 151 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q151/05/2024]}}\label{qs27}
+Os algoritmos estão presentes em praticamente todas as programações de dispositivos tecnológicos da atualidade. Uma das principais preocupações com relação aos algoritmos está relacionada à sua complexidade, que está associada com seu tempo de execução. Para medir a complexidade de um algoritmo, é necessário observar a quantidade de operações realizadas e o tempo utilizado para cumprir seu objetivo.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://homepages.dcc.ufmg.br\textgreater{}. Acesso em: 23 fev. 2024 (Adaptação).\end{flushright}
+
+As complexidades de tempo de dois algoritmos, $A_{1}$ e $A_{2}$, são mensuradas em ordens exponenciais. Para que dois algoritmos sejam executados de forma aninhada em um programa, é necessário que suas complexidades de tempo sejam multiplicadas entre si. Sabe-se que a complexidade de tempo de $A_{1}$ é igual a 12$^{3,5}$ segundos e que a complexidade de tempo de $A_{2}$ é igual a 3$^{3,5}$ segundos. A complexidade de tempo resultante da execução de forma aninhada dos algoritmos $A_{1}$ e $A_{2}$, em segundo, é dada por
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6$^{3,5}$.
+  \item 6$^{7}$.
+  \item 6$^{14}$.
+  \item 15$^{3,5}$.
+  \item 15$^{7}$.
+\end{enumerate}
+\label{qe27}
+\end{blocoquestao}
+
+% ===== Questão 28 - [Bernoulli/06/2024] - Questão 156 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q156/06/2024]}}\label{qs28}
+Na última rodada de um determinado jogo, cada jogador deve retirar três cartas de um monte, uma por vez, sendo que as opções de cartas são numeradas de I a V. Os resultados dessas três cartas vão modificar a pontuação acumulada ao longo do jogo, determinando a pontuação final. Assim, de acordo com o número sorteado, a pontuação é afetada da seguinte maneira:
+
+\begin{itemize}
+  \item I – Eleve sua pontuação a –1.
+  \item II – Eleve sua pontuação a –2.
+  \item III – Mantenha sua pontuação igual.
+  \item IV – Eleve sua pontuação ao cubo.
+  \item V – Eleve sua pontuação ao quadrado.
+\end{itemize}
+
+Um jogador, inicialmente com uma pontuação acumulada com um valor maior que 0 e menor que 1, retirou a carta V. Em seguida, retirou a carta IV.
+
+Realizados os comandos das cartas sorteadas, para que ele tenha a maior pontuação possível, a terceira carta sorteada deverá ser do tipo
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe28}
+\end{blocoquestao}
+
+% ===== Questão 29 - [Poliedro/04/2024] - Questão 136 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q136/04/2024]}}\label{qs29}
+O coração é um órgão muscular presente no sistema cardiovascular que atua como uma bomba. Assim, ele pode contrair-se e relaxar de forma rítmica propulsionando o sangue para fluir por todo o corpo e retornar até ele. De modo geral, o coração de uma pessoa em repouso bate 72 vezes por minuto e bombeia 85 g de sangue a cada batida, o que equivale a cerca de 9\,000 litros de sangue bombeados por dia.
+
+\begin{flushright}\footnotesize DUARTE, M. O guia dos curiosos. 4 ed. São Paulo: Panda Books, 2015 (adaptado).\end{flushright}
+
+Com base nas informações do texto, o número diário de batimentos de um coração é expresso por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $2^{2} \cdot 5$
+  \item $2^{8} \cdot 3^{4} \cdot 5$
+  \item $2^{15} \cdot 3^{4} \cdot 5$
+  \item $4^{8} \cdot 9^{4} \cdot 5$
+  \item $4^{15} \cdot 9^{4} \cdot 5$
+\end{enumerate}
+\label{qe29}
+\end{blocoquestao}
+
+% ===== Questão 30 - [Poliedro/03/2024] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q177/03/2024]}}\label{qs30}
+Massa solar é a unidade de medida da massa do Sol utilizada no estudo da Astronomia para representar as massas de corpos grandes, como estrelas, buracos negros e galáxias. Uma massa solar corresponde a aproximadamente 2 ⋅ 10$^{30}$ kg.
+
+Astrônomos obtiveram cerca de 8 ⋅ 10$^{36}$ kg como a medida de massa mais precisa do buraco negro que fica no centro da Via Láctea.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://www.deviante.com.br\textgreater{}. Acesso em: 2 nov. 2023 (adaptado).\end{flushright}
+
+O módulo da massa solar desse buraco negro é aproximadamente igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4 ⋅ 10$^{6}$.
+  \item 6 ⋅ 10$^{6}$.
+  \item 16 ⋅ 10$^{6}$.
+  \item 4 ⋅ 10$^{66}$.
+  \item 16 ⋅ 10$^{66}$.
+\end{enumerate}
+\label{qe30}
+\end{blocoquestao}
+
+% ===== Questão 31 - [Bernoulli/07/2024] - Questão 139 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q139/07/2024]}}\label{qs31}
+Um sistema de semáforo inteligente foi implementado como forma de otimizar o fluxo de carros e pedestres em determinada via. Um sensor na pista identifica o fluxo de veículos por minuto, dado por V. Com as informações obtidas a partir dos sensores, o sistema define por quantos segundos o semáforo ficará fechado para os veículos, permitindo a passagem de pedestres, cujo fluxo é identificado por P. Após a análise por parte dos pesquisadores, o tempo T de fechamento do sinal foi modelado pela expressão:
+
+T = P . V$^{-1}$ + 30
+
+Sabe-se que, a partir dessa expressão, os pesquisadores também modelaram o fluxo de veículos em função do tempo de sinal fechado e do fluxo de pedestres.
+
+A expressão que melhor representa essa segunda modelagem é dada por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item V = P . T$^{-1}$ + 30
+  \item V = P$^{-1}$ . T + 30
+  \item V = P . (T – 30)$^{-1}$
+  \item V = P$^{-1}$ . (T – 30)
+  \item V = (P . T)$^{-1}$ – 30
+\end{enumerate}
+\label{qe31}
+\end{blocoquestao}
+
+% ===== Questão 32 - [Somos/02/2024] - Questão 148 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q148/02/2024]}}\label{qs32}
+Uma fábrica de chocolates produz saquinhos com 10 unidades de bombons cada um. Após a produção, esses saquinhos são acomodados em caixas que comportam 100 saquinhos, e, na distribuição para os revendedores, são utilizados caminhões que comportam, em sua carroceria, 100 dessas caixas. Sabe-se que um revendedor encomendou uma quantidade de bombons que pode ser transportada utilizando apenas metade da carroceria de um caminhão.
+
+O número de bombons encomendados pelo revendedor pode ser representado por
+
+\begin{enumerate}[label=\Alph*)]
+  \item $5^{5}$
+  \item $\dfrac{10^{5}}{2}$
+  \item $10^{5}$
+  \item $2\cdot 10^{5}$
+  \item $\dfrac{10^{6}}{2}$
+\end{enumerate}
+\label{qe32}
+\end{blocoquestao}
+
+% ===== Questão 33 - [Poliedro/05/2023] - Questão 156 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q156/05/2023]}}\label{qs33}
+Uma multinacional do ramo de tecnologia lançou no mercado brasileiro um \textit{software} de gerenciamento de atividades de recursos humanos para empresas, como avaliações internas, cadastro de funcionários e premiações. No início do ano, 81 empresas no Brasil utilizavam o \textit{software}. Porém, por causa de uma campanha de \textit{marketing} bem-sucedida, esse número triplicou a cada final de bimestre ao longo de 2023.
+
+O número de empresas usuárias desse \textit{software} no Brasil ao fim do primeiro semestre desse ano é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item $3^{6}$.
+  \item $3^{7}$.
+  \item $3^{8}$.
+  \item $3^{10}$.
+  \item $3^{12}$.
+\end{enumerate}
+\label{qe33}
+\end{blocoquestao}
+
+% ===== Questão 34 - [Poliedro/03/2022] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q148/03/2022]}}\label{qs34}
+Durante uma aula na faculdade de Economia, um graduando estudou o comportamento da produção P de uma fábrica e concluiu que $P=2{,}25\cdot T^{\frac{3}{4}}\cdot C^{\frac{2}{5}}$, em que T é o tempo mensal de trabalho e C é o capital investido. Em seguida, o estudante simulou um cenário no qual o tempo mensal de trabalho nessa empresa é ampliado 16 vezes.
+
+De acordo com a simulação, para dobrar a produção P dessa fábrica, é necessário que o capital investido C seja
+
+\begin{enumerate}[label=\Alph*)]
+  \item ampliado 4 vezes.
+  \item ampliado 6 vezes.
+  \item ampliado 18 vezes.
+  \item reduzido 10 vezes.
+  \item reduzido 32 vezes.
+\end{enumerate}
+\label{qe34}
+\end{blocoquestao}
+% ===== Questão 35 - [Bernoulli/02/2021] - Questão 138 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q138/02/2021]}}\label{qs35}
+No sistema de segurança de uma casa, o dispositivo em que o usuário insere a senha que aciona ou desliga o sistema pode ser visto na imagem a seguir.
+
+\begin{center}
+  \includegraphics[width=4cm]{figuras/Bernoulli-02-2021-q138-enunciado.png}
+\end{center}
+
+Ao criar a senha a ser utilizada nesse dispositivo, o usuário deve informar um código de quatro dígitos, considerando a configuração do dispositivo, em que deve ser digitado inicialmente um número de 0 a 9 e, para os demais dígitos, as letras X ou Y. Quando se aperta a tecla X, o número no visor é substituído pelo seu triplo, e quando se aperta a tecla Y, o número no visor é substituído por seu quadrado. Assim, por exemplo, a senha que possui código 3XYX é 243, pois após digitar 3 o usuário digitou X, então apareceu 9 no visor, em seguida ele digitou Y, logo apareceu 81 no visor e, finalmente, ele digitou X, aparecendo 243 no visor.
+
+Uma pessoa codificou sua senha para que ela seja o menor número de três algarismos que se pode obter ao iniciar o código digitando o número 2 nesse dispositivo de segurança.
+
+A senha dessa pessoa é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 108.
+  \item 144.
+  \item 162.
+  \item 216.
+  \item 256.
+\end{enumerate}
+\label{qe35}
+\end{blocoquestao}
+% ===== Questão 36 - [Bernoulli/03/2021] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q142/03/2021]}}\label{qs36}
+Em um laboratório que produz novos medicamentos, os cientistas estão analisando dois tipos de bactérias, A e B, e a possibilidade de usar uma delas para combater a outra. Em determinado estágio da pesquisa, verificou-se que a população da bactéria A atingiu $9^{99}$ unidades e a população da bactéria B atingiu $5^{55}$ unidades de bactérias. Em seguida, incluindo a população da bactéria B no mesmo ambiente da bactéria A, os cientistas notaram que a população da bactéria A diminuía até que passou a ser $9^{99}-5^{55}$.
+
+Dessa maneira, no estágio da pesquisa informado, o algarismo das unidades da população da bactéria A após a inclusão da população da bactéria B no mesmo ambiente é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 3.
+  \item 4.
+  \item 6.
+  \item 9.
+\end{enumerate}
+\label{qe36}
+\end{blocoquestao}
+% ===== Questão 37 - [Bernoulli/07/2021] - Questão 173 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q173/07/2021]}}\label{qs37}
+Em uma gincana escolar, os alunos de um colégio precisavam completar um desafio de \textit{trekking}, ou seja, caminhada em trilhas de montanhas ou florestas. Cada equipe recebeu um roteiro com instruções que os levaram aos pontos de apoio pelos quais cada grupo deveria passar e o tempo que deveria ser gasto entre os pontos de apoio. Ganhava o desafio a equipe mais regular, e não a mais rápida.
+
+Em cada ponto de apoio, os alunos encontraram dicas de como manter a velocidade constante e chegar no próximo ponto no tempo determinado. Em um desses pontos, a dica dada foi: ``O número aproximado de passos até o próximo ponto de apoio é igual a 100 vezes a soma dos expoentes do número $x=\left(5^4\right)^2\cdot7^7\cdot\left(2^{\frac{1}{2}}\right)^4$''.
+
+De acordo com a dica, o número aproximado de passos que a equipe deveria andar até o próximo ponto era
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1,300.
+  \item 1,400.
+  \item 1,500.
+  \item 1,600.
+  \item 1,700.
+\end{enumerate}
+\label{qe37}
+\end{blocoquestao}
+% ===== Questão 38 - [Somos/04/2021] - Questão 162 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q162/04/2021]}}\label{qs38}
+\begin{center}\textbf{Físico brasileiro cria um nano-violão -- que toca}\end{center}
+
+Já pensou conseguir tocar e ouvir um violão do tamanho de uma célula? [\ldots] Para tocar um violão desses, você precisaria ter uma mão 100 milhões de vezes menor que a sua.
+
+\begin{flushright}\footnotesize ROSSINI, M. C. Físico brasileiro cria um nanoviolão -- que toca. Disponível em: https://super.abril.com.br. Acesso em: 30 maio 2019.\end{flushright}
+
+A representação do tamanho da mão humana para tocar o violão em relação ao tamanho real, em um artigo científico, pode ser feita em forma de uma potência de base dez de ordem
+
+\begin{enumerate}[label=\Alph*)]
+  \item $10^{-3}$.
+  \item $10^{-5}$.
+  \item $10^{-6}$.
+  \item $10^{-7}$.
+  \item $10^{-8}$.
+\end{enumerate}
+\label{qe38}
+\end{blocoquestao}
+% ===== Questão 39 - [Somos/05/2021] - Questão 158 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q158/05/2021]}}\label{qs39}
+A aritmética indiana tem sido igual a números grandes há muito tempo. Hoje em dia encontram-se facilmente nos jornais indianos referências a multas ou gastos de \textit{lakh} ou \textit{crore} rúpias. O padrão é: \textit{das} = 10; \textit{san} = 100; \textit{hazar} = 1,000; \textit{lakh} = $10^5$; \textit{crore} = $10^7$; \textit{nie} = $10^{13}$; \textit{padham} = $10^{15}$; e \textit{sankh} = $10^{17}$.
+
+\begin{flushright}\footnotesize SAGAN, C. Bilhões e bilhões: reflexões sobre vida e morte na virada do milênio. São Paulo: Companhia das Letras, 2002. p. 17.\end{flushright}
+
+Ao avistar anúncios de motocicletas em um \textit{site} de concessionária indiana, é possível encontrar os veículos com valores que variam de 13{,}15 \textit{lakhs} a 42{,}65 \textit{lakhs} rúpias.
+
+Dessa forma, os preços dessas motocicletas, em rúpias, variam de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1,315 a 4,265.
+  \item 13,150 a 42,650.
+  \item 131,500 a 426,500.
+  \item 1,315,000 a 4,265,000.
+  \item 131,500,000 a 426,500,000.
+\end{enumerate}
+\label{qe39}
+\end{blocoquestao}
+% ===== Questão 40 - [Bernoulli/06/2020] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q150/06/2020]}}\label{qs40}
+Após desenvolver os cálculos de um problema algébrico, Rafael encontrou o resultado a seguir:
+\[
+x=\sqrt[5]{\frac{2^{33}+2^{31}}{320}}
+\]
+Ao analisar o resultado, o estudante encerrou sua tarefa. Ao ser perguntado pelo seu professor sobre o motivo de interromper os cálculos, Rafael argumentou que o resultado é um número irracional e, portanto, não havia necessidade de continuar.
+
+O professor terminou os cálculos e convenceu o aluno de que, além de $x$ ser um número racional, $x$ é
+
+\begin{enumerate}[label=\Alph*)]
+  \item primo.
+  \item divisor de 16.
+  \item múltiplo de 10.
+  \item múltiplo de 12.
+  \item divisível por 8.
+\end{enumerate}
+\label{qe40}
+\end{blocoquestao}
+% ===== Questão 41 - [Bernoulli/08/2020] - Questão 138 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q138/08/2020]}}\label{qs41}
+Atualmente, o chamado Limite de Hayflick é considerado a causa física mais importante do envelhecimento. Em seus estudos, o Dr. Leonard Hayflick, pesquisador norte-americano, em 1961, descobriu que na espécie humana existe um número máximo de divisões celulares -- entre 40 e 60 ciclos -- que cada célula pode se dividir. Passado esse limite, a célula não se divide mais, e morre.
+
+\begin{flushright}\footnotesize Disponível em: https://www.portaldoenvelhecimento.com.br. Acesso em: set. 2020 (Adaptação).\end{flushright}
+
+Sabe-se que a cada ciclo uma célula se divide em duas, no segundo ciclo são geradas 4 células, no terceiro 8 e assim sucessivamente. Dessa maneira, a razão entre a quantidade de células geradas no 60º e no 40º ciclos, nessa ordem, é dada por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $2^{1{,}5}$
+  \item $2^{20}$
+  \item $2^{60}$
+  \item $2^{100}$
+  \item $2^{2,400}$
+\end{enumerate}
+\label{qe41}
+\end{blocoquestao}
+% ===== Questão 42 - [Bernoulli/Extra II/2020] - Questão 147 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q147/Extra II/2020]}}\label{qs42}
+Uma pessoa trabalha em casa com televendas e, apesar de ter um horário flexível, a empresa para a qual ela presta esse serviço exige que sejam cumpridas 36 h semanais em cinco dias. Em determinada semana, considerando $x$ o total de horas que essa pessoa precisa trabalhar semanalmente, no primeiro dia, ela fez $\dfrac{x}{4}$ das horas necessárias; no segundo dia, ela trabalhou $\dfrac{x^3}{5x^2}$ do total de horas semanais; no terceiro dia, ela cumpriu $\sqrt{\dfrac{x}{2}-2}$ das horas exigidas; e, no quarto dia, ela trabalhou $\left(3x^{-\frac{1}{2}}\right)^{-2}$ das horas necessárias.
+
+Quantas horas essa pessoa precisa trabalhar no quinto dia para cumprir as horas semanais exigidas pela empresa de televendas?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 24{,}20
+  \item 20{,}87
+  \item 15{,}13
+  \item 14{,}30
+  \item 11{,}80
+\end{enumerate}
+\label{qe42}
+\end{blocoquestao}
+% ===== Questão 43 - [Poliedro/Digital 01/2020] - Questão 42 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q42/Digital 01/2020]}}\label{qs43}
+Em um jogo educativo para computador chamado PotGain, o jogador ganha um ponto a cada rodada em que acerta a operação de potenciação indicada. O jogo funciona da seguinte forma: é fornecido um número inicial e, em seguida, um outro valor para ser aplicado como expoente do número anterior, usado como base da potência. O jogador deve digitar a resposta e, caso ela esteja correta, ele ganha um ponto, e um novo número aparece para ser aplicado como expoente do resultado imediatamente anterior. Porém, caso a resposta esteja errada, o jogo acaba.
+
+Em uma partida do jogo PotGain, considere R1, R2, R3 e R4 as respostas fornecidas pelo jogador a partir do número inicial $-8$. Considere ainda a sequência de números aplicados como expoentes pelo jogador, transcrita na imagem:
+\[
+\frac{1}{3} \qquad 2 \qquad 3 \qquad \frac{1}{6}
+\]
+Sabendo que o jogador obteve 4 pontos nessa partida, a sequência R1, R2, R3 e R4 informada por ele foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item $-2$, $-4$, $-64$ e $-2$.
+  \item $-2$, 4, 64 e 2.
+  \item 2, 4, 64 e 2.
+  \item $-2$, $-4$, $-64$ e 2.
+  \item $-2$, $-4$, 64 e 2.
+\end{enumerate}
+\label{qe43}
+\end{blocoquestao}
+% ===== Questão 44 - [Poliedro/01/2019] - Questão 68 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q68/01/2019]}}\label{qs44}
+Em 1683, Jacob Bernoulli estudou o problema dos juros compostos utilizando a expressão $\left(1+\dfrac{1}{n}\right)^n$, com n tendendo ao infinito. Dessa maneira, ele encontrou para o limite um valor entre 2 e 3, sendo esta considerada uma primeira aproximação do cálculo do valor de uma importante constante matemática utilizada em diversas áreas do conhecimento, como a Biologia, a Economia, as Engenharias e a Física.
+
+\begin{flushright}\footnotesize Disponível em: <www.nilsonjosemachado.net/sema20100831.pdf>. Acesso em: 10 jan. 2019. (Adapt.).\end{flushright}
+
+Sabe-se que essa constante matemática consiste no número irracional correspondente ao limite a que tende a expressão citada no texto para valores suficientemente grandes de n. Considerando a aproximação $101^{100} = 2{,}704 \cdot 10^{200}$ e admitindo que n = 100 seja um valor suficientemente grande, o valor dessa constante, com uma casa decimal, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2{,}7.
+  \item 2{,}5.
+  \item 2{,}4.
+  \item 2{,}2.
+  \item 2{,}1.
+\end{enumerate}
+\label{qe44}
+\end{blocoquestao}
+% ===== Questão 45 - [Poliedro/02/2019] - Questão 46 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q46/02/2019]}}\label{qs45}
+Depois de acumular fotos tiradas ao longo de X anos na memória de seu \textit{notebook}, um rapaz decidiu fazer um \textit{backup} de alguns desses arquivos, transferindo para um HD externo as imagens mais importantes para ele. Após comprar o HD externo, ele criou nesse aparelho uma pasta para cada ano e, dentro de cada uma delas, criou X pastas nomeadas com categorias distintas, a fim de que as fotos de cada ano pudessem ser separadas por temas. Porém, como tinha muitas fotos em seu \textit{notebook}, ele definiu que, em cada pasta temática, ele salvaria uma quantidade de fotos exatamente igual ao quíntuplo do número total de pastas temáticas criadas por ele, no HD externo, para a organização desses arquivos.
+
+Se, após concluir o \textit{backup}, o rapaz ficou com um total de 3,125 fotos salvas no seu HD externo, o número de imagens armazenadas por ele em cada pasta temática foi de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5.
+  \item 25.
+  \item 50.
+  \item 75.
+  \item 125.
+\end{enumerate}
+\label{qe45}
+\end{blocoquestao}
+% ===== Questão 46 - [Poliedro/02/2019] - Questão 73 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q73/02/2019]}}\label{qs46}
+O estudo e a definição formais das operações com números reais permitem a universalização da linguagem matemática, evitando possíveis ambiguidades decorrentes da utilização dos símbolos de operação. As definições empregadas devem ser rigorosamente precisas e universais, a fim de que haja uma base sólida para a utilização das ferramentas em contextos de cálculos mais elaborados.
+
+Considerando os números reais $x = \sqrt{(-2)^2}$, $y = \dfrac{-0{,}444\ldots}{\frac{2}{9}}$, $z = -\left(\sqrt{2}\right)^2$ e $w = 0{,}125^{-\frac{1}{3}}$, o valor da expressão $x + y + z + w$ é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item $-4$.
+  \item $-2$.
+  \item 0.
+  \item 2.
+  \item 4.
+\end{enumerate}
+\label{qe46}
+\end{blocoquestao}
+% ===== Questão 47 - [Poliedro/02/2019] - Questão 86 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q86/02/2019]}}\label{qs47}
+Utilizando um programa com capacidade de realizar cálculos com resultados de até 2,500 dígitos, um estudante universitário multiplica $2^{2018}$ por $5^{2019}$ e encontra um número composto de 2,019 dígitos.
+
+Esse estudante precisa da soma de todos os dígitos desse resultado para a atividade de programação que deve executar. Essa soma é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 5.
+  \item 12.
+  \item 30.
+  \item 100.
+\end{enumerate}
+\label{qe47}
+\end{blocoquestao}
+% ===== Questão 48 - [Poliedro/02/2018] - Questão 72 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q72/02/2018]}}\label{qs48}
+Um fazendeiro precisa saber qual a área de um novo terreno que comprou. Trata-se de um terreno retangular, e a medida do maior lado excede a medida do menor lado em 768 m.
+
+Se o perímetro desse terreno é de $5 \cdot 2^9$ m, sua área é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item $1{,}0 \cdot 2^{80}$ m$^2$
+  \item $1{,}0 \cdot 2^{18}$ m$^2$
+  \item $1{,}0 \cdot 2^{17}$ m$^2$
+  \item $91 \cdot 2^{14}$ m$^2$
+  \item $25 \cdot 2^{14}$ m$^2$
+\end{enumerate}
+\label{qe48}
+\end{blocoquestao}
+% ===== Questão 49 - [Poliedro/03/2018] - Questão 82 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q82/03/2018]}}\label{qs49}
+\begin{center}\textbf{Expressão da velocidade de uma reação química}\end{center}
+
+A expressão da velocidade de uma reação química, também chamada de lei da ação das massas de Guldberg e Waage, é, simplesmente, uma fórmula criada por dois químicos noruegueses (Cato Maximilian Guldberg e Peter Waage) para determinar a velocidade de uma reação química por meio das concentrações molares (molaridade) dos reagentes.
+
+Na expressão da velocidade, além das concentrações dos reagentes elevadas aos seus respectivos expoentes (também denominados de ordens dos reagentes), temos a presença de uma constante K que depende da temperatura em que a reação química está sendo processada.
+
+A expressão da velocidade para uma reação com dois reagentes A e B é escrita, de forma geral, como $v = K \cdot [A]^a \cdot [B]^b$, em que:
+
+v = velocidade da reação;
+
+K = constante da reação química, que depende da temperatura;
+
+{}[A] = concentração do reagente A em mol/L;
+
+a = ordem do reagente A;
+
+{}[B] = concentração do reagente B em mol/L;
+
+b = ordem do reagente B.
+
+\begin{flushright}\footnotesize DIAS, Diogo. \textbf{Portal Mundo Educação}. Disponível em: https://goo.gl/ZtaQRD. Acesso em: 13 mar. 2018 (adaptado).\end{flushright}
+
+Os gráficos a seguir expressam a velocidade de uma reação entre dois reagentes A e B, à mesma temperatura. No primeiro gráfico, fixou-se a concentração molar de A em 1 mol/L, variando a concentração molar de B. No segundo gráfico, fixou-se a concentração molar de B em 1 mol/L, variando a concentração molar de A.
+
+\begin{center}
+  \includegraphics[width=0.48\linewidth]{figuras/Poliedro-03-2018-q82-enunciado1.png}\hfill
+  \includegraphics[width=0.48\linewidth]{figuras/Poliedro-03-2018-q82-enunciado2.png}
+\end{center}
+
+De acordo com as informações do texto, os gráficos apresentados estariam associados a uma velocidade de reação expressa por
+
+\begin{enumerate}[label=\Alph*)]
+  \item $v = [A] \cdot [B]$
+  \item $v = [A]^2 \cdot [B]^3$
+  \item $v = [A]^2 \cdot [B]^2$
+  \item $v = [A]^3 \cdot [B]^2$
+  \item $v = [A]^3 \cdot [B]^3$
+\end{enumerate}
+\label{qe49}
+\end{blocoquestao}
+% ===== Questão 50 - [SAS/01/2017] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q168/01/2017]}}\label{qs50}
+Atualmente, dispositivos de armazenamento digital com capacidades cada vez maiores estão sendo criados. Há alguns anos, os disquetes armazenavam no máximo 5{,}76 MB, enquanto hoje os HDs externos possuem capacidade de 1 TB. Porém, existem necessidades ainda maiores, como armazenar todo o sistema linguístico de todas as línguas naturais. Para esse volume de dados, existem medidas como o \textit{zettabyte}.
+
+Para entender melhor a relação entre as medidas de dados, observe a tabela a seguir.
+
+\begin{center}
+{\small
+\begin{tabular}{|c|c|}
+\hline
+1 \textit{byte} & 8 \textit{bits} \\ \hline
+1 \textit{kilobyte} (KB) & 1,024 \textit{bytes} \\ \hline
+1 \textit{megabyte} (MB) & 1,024 \textit{kilobytes} \\ \hline
+1 \textit{gigabyte} (GB) & 1,024 \textit{megabytes} \\ \hline
+1 \textit{terabyte} (TB) & 1,024 \textit{gigabytes} \\ \hline
+1 \textit{petabyte} (PB) & 1,024 \textit{terabytes} \\ \hline
+1 \textit{exabyte} (EB) & 1,024 \textit{petabytes} \\ \hline
+1 \textit{zettabyte} (ZB) & 1,024 \textit{exabytes} \\ \hline
+1 \textit{yottabyte} (YB) & 1,024 \textit{zettabytes} \\ \hline
+\end{tabular}}
+\end{center}
+
+Sabe-se que um HD externo de 1 TB é capaz de armazenar 320 mil fotos. Para armazenar essa mesma quantidade de fotos em disquetes de 4 MB, qual seria a quantidade necessária de disquetes?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $2^{5}$
+  \item $2^{8}$
+  \item $2^{10}$
+  \item $2^{18}$
+  \item $2^{20}$
+\end{enumerate}
+\label{qe50}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Potenciação}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & A & 2 & E & 3 & C & 4 & B & 5 & B \\ \cline{1-10}
+6 & B & 7 & B & 8 & E & 9 & C & 10 & D \\ \cline{1-10}
+11 & E & 12 & B & 13 & D & 14 & C & 15 & B \\ \cline{1-10}
+16 & E & 17 & C & 18 & D & 19 & B & 20 & B \\ \cline{1-10}
+21 & E & 22 & D & 23 & B & 24 & E & 25 & C \\ \cline{1-10}
+26 & C & 27 & B & 28 & B & 29 & B & 30 & A \\ \cline{1-10}
+31 & C & 32 & B & 33 & B & 34 & E & 35 & A \\ \cline{1-10}
+36 & C & 37 & E & 38 & E & 39 & D & 40 & E \\ \cline{1-10}
+41 & B & 42 & E & 43 & B & 44 & A & 45 & E \\ \cline{1-10}
+46 & C & 47 & B & 48 & B & 49 & B & 50 & D \\ \cline{1-10}
+\end{longtable}
+
+
+\end{document}

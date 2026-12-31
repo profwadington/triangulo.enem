@@ -1,0 +1,2331 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{noto}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Princípio Fundamental da Contagem - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Bernoulli/01/2026] - Questão 164 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q164/01/2026]}}\label{qs1}
+Em uma certa cidade, a numeração das linhas de ônibus, conforme o código municipal, indica a região de origem, o bairro nessa região, a região de destino e o bairro na região de destino de cada linha de ônibus. Assim, cada linha de ônibus tem como origem e destino do seu trajeto dois bairros de regiões distintas, considerando ida e volta em ambos os sentidos para cada trajeto / linha. O quadro a seguir apresenta as regiões dessa cidade e a quantidade de bairros em cada uma delas:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Região} & \textbf{Norte} & \textbf{Leste} & \textbf{Oeste} & \textbf{Sul} \\ \hline
+\textbf{Quantidade de bairros} & 3 & 4 & 5 & 3 \\ \hline
+\end{tabular}
+\end{center}
+
+A quantidade máxima de linhas nessa cidade é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 83.
+  \item 90.
+  \item 105.
+  \item 180.
+  \item 210.
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [Bernoulli/07/2026] - Questão 140 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q140/07/2026]}}\label{qs2}
+Em uma loja de artesanato, uma das peças mais vendidas é um peso de porta de madeira maciça no formato de uma pirâmide de base quadrangular. Para tornar a peça mais detalhada, o artesão entalhou um desenho diferente em cada uma de suas cinco faces (incluindo a base), tornando todas as faces distinguíveis entre si. Para a produção de uma nova remessa, ele dispõe de três cores de tinta e irá pintar cada uma das faces da peça com uma única cor, sendo permitido utilizar uma mesma cor em mais de uma face.
+
+Nessas condições, de quantas maneiras diferentes essa peça pode ser pintada?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 15
+  \item 81
+  \item 120
+  \item 125
+  \item 243
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+
+% ===== Questão 3 - [Bernoulli/08/2026] - Questão 158 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q158/08/2026]}}\label{qs3}
+Uma instituição financeira desenvolveu um novo sistema de autenticação para acesso ao aplicativo de serviços digitais.
+
+Para facilitar a identificação dos perfis de acesso, cada senha é formada por cinco caracteres, organizados segundo a estrutura apresentada a seguir.
+
+\begin{center}
+  \includegraphics[width=8.9cm]{figuras/Bernoulli-08-2026-q158-enunciado.png}
+\end{center}
+
+Como parte das medidas de segurança adotadas no sistema, as letras que ocuparão as duas primeiras posições, dentre as 26 do alfabeto indo-arábico, não podem ser iguais. Além disso, para evitar sequências repetitivas, os algarismos que ocuparão as três últimas posições devem obedecer à condição de que dois algarismos em posições consecutivas não sejam iguais.
+
+Antes de disponibilizar o sistema aos usuários, a equipe responsável precisa estimar a quantidade de senhas distintas que podem ser geradas respeitando a todas essas regras.
+
+O número de senhas válidas que podem ser formadas é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $26^2 \times 10^3$
+  \item $26 \times 25 \times 9^2 \times 8$
+  \item $26 \times 25 \times 10^2 \times 8$
+  \item $26 \times 25 \times 10 \times 9^2$
+  \item $26 \times 25 \times 10 \times 9 \times 8$
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+
+% ===== Questão 4 - [Poliedro/03/2026] - Questão 161 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q161/03/2026]}}\label{qs4}
+O CEP (código de endereçamento postal) é composto de oito dígitos. Os cinco primeiros são representados por algarismos de 0 a 9 e correspondem, da esquerda para a direita, a um(a): região, sub-região, setor, subsetor e divisor de subsetor. Os três últimos, formadores do sufixo, são identificadores de distribuição, sendo que, para as unidades dos Correios, o sufixo pode ir do 970 ao 989, além do 999 (pois, do 990 ao 998, têm-se as caixas postais comunitárias).
+
+\begin{center}
+  \includegraphics[width=9.7cm]{figuras/Poliedro-03-2026-q161-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https://g1.globo.com. Acesso em: 12 set. 2025 (adaptado).\end{flushright}
+
+O número máximo de CEPs distintos que podem ser utilizados para as unidades dos Correios é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3\,000\,000.
+  \item 2\,100\,000.
+  \item 2\,000\,000.
+  \item 1\,712\,421.
+  \item 1\,180\,980.
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+
+% ===== Questão 5 - [Poliedro/04/2026] - Questão 160 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q160/04/2026]}}\label{qs5}
+Na entrada de uma loja, um painel eletrônico decorativo é dividido em quatro quadrantes que mudam de cor de maneira aleatória e sempre ao mesmo tempo. O branco é a única cor que pode aparecer em todos os quadrantes. Qualquer outra cor mostrada no painel é exclusiva de um quadrante, ou seja, não aparece nos demais. Além disso, os quadrantes exibem cores em quantidades distintas, sendo estas, da menor para a maior, iguais a 4, 5, 8 e 10 (todas incluindo o branco). Por fim, as configurações desse painel em que o branco se repete são possíveis para dois ou três quadrantes, mas nunca para os quatro ao mesmo tempo.
+
+De quantas maneiras distintas esse painel pode exibir as cores nos quadrantes?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 633
+  \item 756
+  \item 1\,389
+  \item 1\,576
+  \item 1\,599
+\end{enumerate}
+\label{qe5}
+\end{blocoquestao}
+
+% ===== Questão 6 - [Poliedro/05/2026] - Questão 176 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q176/05/2026]}}\label{qs6}
+Uma distribuidora de medicamentos utiliza um sistema de codificação para identificar seus lotes de vacinas. Cada código é formado por uma sequência de cinco caracteres, sendo dois algarismos seguidos de três letras. Além disso, a definição dos códigos para os lotes deve obedecer ao conjunto de regras listado a seguir.
+\begin{itemize}
+  \item Os algarismos escolhidos devem ser ímpares: 1, 3, 5, 7 e 9;
+  \item É proibida a repetição de algarismos no mesmo código;
+  \item As letras escolhidas devem ser vogais: A, E, I, O e U;
+  \item É proibida a utilização, em um mesmo código, das vogais A e E.
+\end{itemize}
+
+O número máximo de códigos distintos que podem ser gerados por esse sistema é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1\,180.
+  \item 1\,620.
+  \item 2\,020.
+  \item 2\,500.
+  \item 2\,525.
+\end{enumerate}
+\label{qe6}
+\end{blocoquestao}
+
+% ===== Questão 7 - [Somos/04/2026] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q150/04/2026]}}\label{qs7}
+Um time de futebol recém-fundado quer produzir uma bandeira para usar como sua identidade. Os diretores do time decidem que a bandeira, além de possuir uma estrela de quatro pontas na cor preta, deverá ser constituída por quatro retângulos (conforme figura) que poderão apresentar, cada um, uma das seguintes cores: azul, verde, vinho, branca, vermelha e amarela. Os diretores também decidem que, para colorir a bandeira, deve-se observar que os retângulos vizinhos não poderão ter a mesma cor e que os retângulos devem ser pintados na ordem do mais alto para o mais baixo, e, no caso de retângulos horizontalmente vizinhos, a ordem é do mais à esquerda para o mais à direita.
+
+\begin{center}
+  \includegraphics[width=7.4cm]{figuras/Somos-04-2026-q150-enunciado.png}
+\end{center}
+
+De quantas maneiras diferentes a bandeira do time poderá ser colorida?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 16
+  \item 30
+  \item 120
+  \item 480
+  \item 1\,050
+\end{enumerate}
+\label{qe7}
+\end{blocoquestao}
+
+% ===== Questão 8 - [SAS/01/2026] - Questão 137 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q137/01/2026]}}\label{qs8}
+Para estimular o desenvolvimento econômico e a qualidade de vida em uma grande metrópole brasileira, investidores apresentaram um projeto de zoneamento para uma nova área da cidade. Essa área será dividida em seis lotes, de modo que cada lote poderá ser residencial ou comercial. Caso seja residencial, poderá abrigar uma das opções a seguir: condomínios de casas ou condomínios de apartamentos. Sendo comercial, irá contar com um dentre os seguintes tipos de estabelecimentos: lojas, serviços ou alimentação.
+
+Considere que todas as possibilidades de escolhas para cada lote são independentes.
+
+O número total de formas diferentes de definir o zoneamento para esses seis lotes é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 30.
+  \item 729.
+  \item 793.
+  \item 7\,776.
+  \item 15\,625.
+\end{enumerate}
+\label{qe8}
+\end{blocoquestao}
+
+% ===== Questão 9 - [SAS/02/2026] - Questão 153 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q153/02/2026]}}\label{qs9}
+Um provedor de e-mail adota um sistema de autenticação no qual, a cada novo login, o usuário deve inserir um código de acesso. Esse código, enviado ao usuário por meio de um dispositivo móvel previamente cadastrado, é formado por quatro caracteres distintos, distribuídos em dois blocos.
+
+O primeiro bloco é formado por dois caracteres alfabéticos, escolhidos entre seis letras disponibilizadas pelo sistema, as quais podem ser representadas de duas formas distintas: maiúscula e minúscula. Já o segundo bloco é constituído de dois caracteres numéricos, escolhidos entre os dez algarismos indo-arábicos. Nessas condições, quantos códigos de acesso distintos podem ser gerados pelo sistema adotado por esse provedor?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2\,700
+  \item 2\,970
+  \item 11\,880
+  \item 13\,200
+  \item 14\,400
+\end{enumerate}
+\label{qe9}
+\end{blocoquestao}
+
+% ===== Questão 10 - [SAS/03/2026] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q180/03/2026]}}\label{qs10}
+Uma fotógrafa profissional pretende organizar, em um único sábado, quatro sessões fotográficas, cada uma destinada a um cliente distinto. Para isso, ela dispõe de sete horários diferentes: quatro no estúdio e três ao ar livre, sendo possível atender a exatamente um cliente por horário.
+
+Três clientes apresentam restrições quanto ao local da sessão; dois deles não desejam ser fotografados ao ar livre; e um não quer utilizar o estúdio. Já o quarto cliente não tem qualquer restrição, podendo ser atendido em qualquer um dos locais. Cada cliente deve ocupar apenas um horário, respeitando integralmente suas restrições individuais.
+
+Desse modo, o número de maneiras distintas de a fotógrafa distribuir as quatro sessões é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{4!}{2!} \cdot 3!$
+  \item $3! + \dfrac{4!}{2!}$
+  \item $\dfrac{4!}{3!} \cdot \dfrac{3!}{2!}$
+  \item $4! \cdot \dfrac{3!}{2!} + \dfrac{4!}{2!} \cdot 3!$
+  \item $\dfrac{4!}{3!} \cdot \dfrac{3!}{2!} + \dfrac{4!}{2!}$
+\end{enumerate}
+\label{qe10}
+\end{blocoquestao}
+
+% ===== Questão 11 - [SAS/04/2026] - Questão 144 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q144/04/2026]}}\label{qs11}
+Uma central de suporte de vendas recebeu 6 chamados diferentes ao longo do dia e precisa distribuí-los entre 4 atendentes distintos disponíveis. Cada chamado deve ser atribuído a exatamente um atendente, mas um mesmo atendente pode ficar responsável por vários chamados, inclusive todos, se necessário.
+
+O número de maneiras diferentes de distribuir esses chamados é expresso por
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4!
+  \item $\dfrac{6!}{2!}$
+  \item 6!
+  \item $6^{4}$
+  \item $4^{6}$
+\end{enumerate}
+\label{qe11}
+\end{blocoquestao}
+
+% ===== Questão 12 - [SAS/05/2026] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q155/05/2026]}}\label{qs12}
+Uma empresa desenvolveu um sistema digital que gera códigos de identificação de forma automática. Cada código é composto de sete caracteres, os quais podem ser apenas o algarismo 1 ou a letra maiúscula X.
+
+Por questões de segurança, os códigos gerados pelo sistema não podem ser formados por um bloco de letras seguido por um bloco de algarismos, ou vice-versa, nem ser compostos de um único tipo de caractere. Isso significa que, necessariamente, deve haver pelo menos um algarismo entre as letras ou uma letra entre os algarismos.
+
+Nessas condições, quantos códigos distintos esse sistema pode formar?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 114
+  \item 116
+  \item 120
+  \item 126
+  \item 128
+\end{enumerate}
+\label{qe12}
+\end{blocoquestao}
+
+% ===== Questão 13 - [SAS/06/2026] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q168/06/2026]}}\label{qs13}
+Um sistema de segurança de alta tecnologia utiliza senhas compostas de uma sequência de 6 caracteres, formados a partir do conjunto de algarismos {0, 1, 2, 3, 4, 5, 6, 7, 8, 9} e das 26 letras do alfabeto, maiúsculas e minúsculas não diferenciadas. Para aumentar a complexidade, o protocolo de segurança impõe as seguintes condições para a criação de uma senha válida:
+
+\begin{itemize}
+  \item Os dois primeiros caracteres devem ser, obrigatoriamente, letras distintas entre si.
+  \item O último caractere deve ser, obrigatoriamente, um algarismo ímpar.
+  \item Os demais caracteres (3º, 4º e 5º) podem ser letras ou algarismos, podendo haver repetição entre eles e em relação aos demais caracteres da senha.
+\end{itemize}
+
+A expressão que representa o número total de senhas distintas que podem ser formadas sob essas condições é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 25$^{2}\cdot$ 26$^{3}\cdot$ 5
+  \item 26$^{2}\cdot$ 36$^{3}\cdot$ 5
+  \item 26 $\cdot$ 25 $\cdot$ 36$^{3}\cdot$ 4
+  \item 26 $\cdot$ 25 $\cdot$ 36$^{3}\cdot$ 5
+  \item 26 $\cdot$ 25 $\cdot$ 36$^{3}\cdot$ 10
+\end{enumerate}
+\label{qe13}
+\end{blocoquestao}
+
+% ===== Questão 14 - [Bernoulli/03/2025] - Questão 144 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q144/03/2025]}}\label{qs14}
+Em um instrumento musical, um acorde ocorre quando notas musicais são tocadas simultaneamente. Em um violão, por exemplo, cada corda tocada separadamente, solta ou pressionada por algum dedo em uma de suas casas, produz uma nota musical. Na figura a seguir estão apresentadas as 5 primeiras casas de um violão de 6 cordas:
+
+\begin{center}
+  \includegraphics[width=9.6cm]{figuras/Bernoulli-03-2025-q144-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://canone.com.br\textgreater{}. Acesso em: 21 jan. 2025. [Fragmento adaptado]\end{flushright}
+
+Um músico está treinando novos acordes e, para isso, pretende usar apenas a 4ª casa do violão, sendo que esses acordes serão formados por combinações de cordas pressionadas ou não pelo artista, podendo pressionar de nenhuma até todas as 6 cordas ao mesmo tempo nessa casa.
+
+Nessa situação, o total de acordes distintos que podem ser formados é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12.
+  \item 36.
+  \item 64.
+  \item 360.
+  \item 720.
+\end{enumerate}
+\label{qe14}
+\end{blocoquestao}
+
+% ===== Questão 15 - [Bernoulli/07/2025] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q168/07/2025]}}\label{qs15}
+No baralho comum há 52 cartas, sendo 13 cartas de cada naipe. Em cada naipe há 9 cartas numeradas (de 2 a 10) e 4 cartas com letras (A – ás, J – valete, Q – dama e K – rei). Em determinado jogo, os tipos de cartas, em ordem crescente de valor, são organizados da seguinte maneira:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|c|}
+\hline
+2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & J & Q & K & A \\ \hline
+\end{tabular}
+\end{center}
+
+Em uma modalidade desse jogo, sorteia-se uma carta que passa a ser a de maior valor, chamada de manilha. Assim, a disposição das cartas se altera de modo que o conjunto das cartas que estavam acima da manilha passa a ser de menor valor que o conjunto das cartas que estavam abaixo da manilha, mantendo a ordem crescente dentro dos conjuntos.
+
+Sabe-se que, em uma partida, a carta sorteada foi a de número 6 para se tornar a manilha.
+
+Dessa maneira, a sexta carta, considerando a ordem crescente de valor das cartas, após a manilha sorteada, trata-se da carta
+
+\begin{enumerate}[label=\Alph*)]
+  \item 7.
+  \item 9.
+  \item J.
+  \item Q.
+  \item K.
+\end{enumerate}
+\label{qe15}
+\end{blocoquestao}
+
+% ===== Questão 16 - [Evolucional/01/2025] - Questão 176 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q176/01/2025]}}\label{qs16}
+Uma secretária de uma clínica é encarregada de agendar alguns pacientes, cada um em um único horário. Para isso, ela possui três opções distintas de horário: 10h, 15h e 17h. No entanto, existem seis pacientes aguardando o agendamento, sendo que um deles não tem disponibilidade às 10h e não existe prioridade de atendimento entre eles.
+
+Quantas maneiras distintas de agendamento existem para essa secretária?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 360
+  \item 300
+  \item 216
+  \item 120
+  \item 100
+\end{enumerate}
+\label{qe16}
+\end{blocoquestao}
+% ===== Questão 17 - [Evolucional/02/2025] - Questão 140 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q140/02/2025]}}\label{qs17}
+Em uma partida de vôlei, apenas um time pontua por vez, e cada set comum é definido quando uma equipe alcança 25 pontos, com uma diferença de 2 pontos em relação à equipe adversária.
+
+Fixando a pontuação de uma das equipes como os números que representam os dias do mês e a pontuação da outra equipe como os números que representam os meses do ano, deseja-se calcular a quantidade máxima de datas possíveis que um placar pode representar em um set comum.
+
+Ao longo de um set comum de vôlei, qual é a maior quantidade de datas distintas que um placar pode representar?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 36
+  \item 42
+  \item 48
+  \item 289
+  \item 300
+\end{enumerate}
+\label{qe17}
+\end{blocoquestao}
+% ===== Questão 18 - [Evolucional/03/2025] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q137/03/2025]}}\label{qs18}
+Aplicativos de entrega adotaram um sistema de verificação no qual o entregador pergunta à pessoa qual é o código de segurança recebido, que corresponde aos 4 últimos algarismos do número do celular utilizado para realizar o pedido.
+
+Um número de celular genérico pode ser escrito da seguinte forma:
+
+\begin{center}
+(XX) 9 \_ \_ \_ \_ -- \_ \_ \_ \_
+\end{center}
+
+Em que cada espaço sublinhado representa um dígito e XX representa o DDD da região, sendo este um dos 70 DDDs distintos disponíveis no país.
+
+Uma pessoa deseja calcular a quantidade total de possíveis números de telefone, sabendo somente o seu código de segurança e que pode haver repetição de dígitos.
+
+O total de possibilidades calculada pela pessoa foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item 700,000.
+  \item 1,000,000.
+  \item 7,000,000,000.
+  \item 70,000,000,000.
+  \item 100,000,000,000.
+\end{enumerate}
+\label{qe18}
+\end{blocoquestao}
+% ===== Questão 19 - [Evolucional/03/2025] - Questão 141 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q141/03/2025]}}\label{qs19}
+A professora de uma escola decide passar para seus alunos um jogo da memória binário. O jogo consiste em lembrar uma sequência composta apenas pelos números 0 e 1. No primeiro nível, o participante precisa lembrar de apenas um dígito e, em caso de acerto, o jogador sobe de nível e o número de dígitos aumenta em 1 unidade. O objetivo é memorizar a maior sequência possível.
+
+Um aluno decide estudar o jogo e pretende descobrir o número de sequências possíveis no quinto nível desse jogo.
+
+Qual é o total de sequência possíveis que esse aluno encontrou?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 8
+  \item 10
+  \item 16
+  \item 30
+  \item 32
+\end{enumerate}
+\label{qe19}
+\end{blocoquestao}
+% ===== Questão 20 - [Evolucional/03/2025] - Questão 170 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q170/03/2025]}}\label{qs20}
+Uma universidade resolveu adotar um controle de acesso às suas dependências. Cada aluno receberia uma senha no momento de sua matrícula. Para tanto, consultou cinco empresas de segurança, que ofereceram possibilidades para a composição destas senhas.
+
+\begin{itemize}
+  \item Empresa I: senha composta por 4 caracteres, iniciada em 3 algarismos, sem repetição e terminada em 1 letra;
+  \item Empresa II: senha composta por 4 algarismos, com repetição;
+  \item Empresa III: senha composta por 3 letras, com repetição;
+  \item Empresa IV: senha composta por 5 algarismos, sem repetição;
+  \item Empresa V: senha composta por 3 caracteres, que podem ser algarismos ou letras, sem repetição.
+\end{itemize}
+
+Para todas as senhas, foram considerados os algarismos de 0 a 9 e as 26 letras do alfabeto latino.
+
+Dado que a universidade escolherá a empresa cuja proposta apresenta o maior número possível de senhas, a empresa selecionada será a
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe20}
+\end{blocoquestao}
+% ===== Questão 21 - [Evolucional/04/2025] - Questão 141 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q141/04/2025]}}\label{qs21}
+Uma costureira tem à sua disposição pelo menos duas unidades de cada um dos quatro tipos de retalhos retangulares com as estampas e os tamanhos apresentados.
+
+\begin{center}
+  \includegraphics[width=8cm]{figuras/Evolucional-04-2025-q141-enunciado.png}
+\end{center}
+
+Para confeccionar um tapete em formato retangular de 10 cm $\times$ 50 cm, ela utilizará os retalhos, na posição indicada na figura, costurando um lado de um a um lado do outro, sem que haja rotações desses retalhos. O modelo de tapete que pretende confeccionar deverá conter um único retalho de 10 cm $\times$ 20 cm e mais três retalhos de formato 10 cm $\times$ 10 cm, sendo que retalhos de mesma estampa não poderão ficar lado a lado.
+
+Quantos modelos diferentes de tapetes poderão ser confeccionados?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12
+  \item 24
+  \item 34
+  \item 48
+  \item 60
+\end{enumerate}
+\label{qe21}
+\end{blocoquestao}
+% ===== Questão 22 - [Somos/02/2025] - Questão 142 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q142/02/2025]}}\label{qs22}
+Um banco pretende fornecer um novo modelo de senha para seus usuários, que deverá ser composta de 3 letras, maiúsculas e/ou minúsculas, diferindo entre si, e 2 números. Os 5 dígitos podem estar organizados em qualquer ordem.
+
+Quantas senhas diferentes podem ser formadas?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 994\,500
+  \item 4\,972\,500
+  \item 14\,040\,000
+  \item 28\,080\,000
+  \item 119\,340\,000
+\end{enumerate}
+\label{qe22}
+\end{blocoquestao}
+
+% ===== Questão 23 - [Somos/05/2025] - Questão 178 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q178/05/2025]}}\label{qs23}
+Um grupo de 12 amigos alugou uma van para realizar uma longa viagem pelo litoral brasileiro. O carro escolhido possui exatamente 12 lugares, sendo 1 motorista e 11 passageiros. Desses amigos, apenas 5 possuem habilitação e podem se revezar na direção.
+
+De quantos modos esses amigos podem se acomodar no carro para fazer a viagem?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5 $\cdot$ 7!
+  \item 11!
+  \item 5 $\cdot$ 11!
+  \item 12!
+  \item 5 $\cdot$ 12!
+\end{enumerate}
+\label{qe23}
+\end{blocoquestao}
+
+% ===== Questão 24 - [Somos/03/2025] - Questão 154 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q154/03/2025]}}\label{qs24}
+As inscrições para receber e-mails com as ofertas de uma loja popular devem ser realizadas por meio do site da loja, o qual deve possuir um gerador automático de códigos de 6 dígitos. Esses códigos servirão para identificar os inscritos no sistema de disparo de e-mails e poderão conter elementos dos seguintes conjuntos:
+
+A = \{0, 1, 2, 3, 4, 5, 6, 7, 8, 9\} (10 algarismos)
+
+V = \{A, E, I, O, U\} (5 vogais maiúsculas)
+
+C = \{B, C, D, F, G\} (5 primeiras consoantes maiúsculas)
+
+S = \{@, \#, \$, \%, \&, *\} (6 sinais)
+
+É obrigatório que todos os códigos produzidos pelo gerador automático contenham pelo menos um elemento de cada um dos quatro conjuntos. Logo, um exemplo de código possível é AVVCSS (um algarismo, duas vogais maiúsculas, uma entre as 5 consoantes maiúsculas e dois sinais) e um exemplo de código impossível é AACCSS (sem vogal maiúscula).
+
+Tendo em vista o critério anterior, o projetista do site pensa nos seguintes formatos de código para o gerador:
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Formato de código} & \textbf{Código} \\ \hline
+I & AAVVCS \\ \hline
+II & AAAVCS \\ \hline
+III & AVCCCS \\ \hline
+IV & AAVCSS \\ \hline
+V & AAVCCS \\ \hline
+\end{tabular}
+\end{center}
+
+A expectativa quanto ao número de inscritos pelo site é de no mínimo 30\,000 pessoas.
+
+Contudo, devido a limitações técnicas de memória do gerador dos códigos, o aparelho é capaz de gerar até no máximo 40\,000 códigos diferentes, sendo necessário assim que o formato de código disponibilize até no máximo 40\,000 códigos diferentes para até 40\,000 inscritos.
+
+Qual formato de código é compatível com o número esperado de inscritos?
+
+\begin{enumerate}[label=\Alph*)]
+  \item I
+  \item II
+  \item III
+  \item IV
+  \item V
+\end{enumerate}
+\label{qe24}
+\end{blocoquestao}
+
+% ===== Questão 25 - [Somos/04/2025] - Questão 137 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q137/04/2025]}}\label{qs25}
+Foi criada uma tabela que mostra quanto tempo uma senha levaria para ser quebrada em diversas circunstâncias, com variações para o tamanho da senha e o número de tentativas que o invasor pode realizar. A partir desse gráfico é possível saber quanto tempo um computador levaria para quebrar as senhas que usamos.
+
+[...]
+
+Os números absolutos são interessantes para profissionais, porém alguns deles já dão aos leigos uma boa ideia das vantagens de se ter uma senha difícil de quebrar.
+
+Por exemplo: se a sua senha tem nove caracteres e usa apenas letras minúsculas entre as 26 disponíveis no alfabeto, ela levaria 14 anos para ser quebrada por um sistema que realiza 10 mil tentativas por segundo.
+
+\begin{flushright}\footnotesize ROHR, A. Quanto tempo um computador precisa para quebrar uma senha? 2015.\end{flushright}
+
+Disponível em: www.g1.globo.com. Acesso: 23 nov. 2023 (adaptado).
+
+Considere um caso mais complexo do que o referido no texto, em que, além das 26 letras minúsculas, seja possível usar mais 13 símbolos (entre algarismos, sinais, etc.) para compor uma senha de nove caracteres. Considere 38{,}4 como aproximação para 1{,}5$^{9}$.
+
+Utilizando um sistema com exatamente o mesmo desempenho descrito no texto, quantos anos são necessários para a quebra da senha mais complexa?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 154
+  \item 269
+  \item 384
+  \item 500
+  \item 538
+\end{enumerate}
+\label{qe25}
+\end{blocoquestao}
+
+% ===== Questão 26 - [SAS/05/2025] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q137/05/2025]}}\label{qs26}
+Uma fabricante lançou uma campanha de venda de roupas de cama. A linha de produtos foi criada por um designer que utilizou cores e estampas harmoniosas entre si. Dessa forma, o cliente pode montar seu próprio conjunto de roupas de cama, composto de uma fronha, um lençol, uma manta e uma colcha.
+
+A proposta inicial da campanha era oferecer aos clientes um total de 1\,001 configurações possíveis de conjuntos de roupas de cama.
+
+Ao analisar as peças criadas, o designer percebeu que o número de configurações poderia ser 200\% maior do que o estimado inicialmente. Até o momento, a linha já conta com 5 modelos de fronhas, 5 de lençóis e 8 de colchas.
+
+Para a percepção do designer se concretizar, o número mínimo de modelos de mantas da linha deve ser igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5.
+  \item 6.
+  \item 11.
+  \item 15.
+  \item 16.
+\end{enumerate}
+\label{qe26}
+\end{blocoquestao}
+
+% ===== Questão 27 - [SAS/06/2025] - Questão 172 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q172/06/2025]}}\label{qs27}
+Uma empresa de tecnologia permite ao cliente personalizar certo modelo de notebook, escolhendo o processador, a memória RAM e o sistema operacional a ser utilizado. A empresa possui à disposição 4 opções distintas de processadores, 3 de memórias RAM e 3 opções de sistemas operacionais, todos compatíveis entre si.
+
+Para aumentar o número de formas de montagem de cada notebook, ela pretende comercializar o modelo personalizável em n cores diferentes, de modo a garantir que o cliente possa montar seu produto de mais de 500 maneiras distintas, considerando a escolha da cor e dos itens personalizáveis.
+
+Nessas condições, o número mínimo de cores que a empresa deve disponibilizar é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12.
+  \item 13.
+  \item 14.
+  \item 21.
+  \item 51.
+\end{enumerate}
+\label{qe27}
+\end{blocoquestao}
+
+% ===== Questão 28 - [Bernoulli/00/2024] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q179/00/2024]}}\label{qs28}
+Um artesão está construindo um móbile em formato de pentágono. O contorno do móbile é feito de madeira e, em cada vértice do pentágono, o artesão fixou um prego. Com um barbante, ele ligará três vértices do polígono. Primeiro, ligará um vértice do pentágono a um vértice não adjacente a ele. Em seguida, ligará esse último vértice a outro não adjacente a ele e diferente do vértice inicial.
+
+De quantas maneiras diferentes o artesão pode fazer essa ligação entre três vértices do pentágono?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3
+  \item 5
+  \item 10
+  \item 15
+  \item 20
+\end{enumerate}
+\label{qe28}
+\end{blocoquestao}
+
+% ===== Questão 29 - [Poliedro/04/2024] - Questão 146 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q146/04/2024]}}\label{qs29}
+Um grupo de 94 adultos se reuniu em um local de onde partiram juntos para participarem de um evento em uma cidade vizinha. Nessa viagem, um comboio de 22 veículos foi formado por carros com cinco lugares, carros com sete lugares e motos. Cada moto transportou duas pessoas e, com exceção de quatro carros que viajaram com um lugar desocupado cada, os demais carros fizeram o percurso lotados. Além disso, o número de motos no comboio representou o dobro do número de carros com sete lugares. Considere que nenhum veículo excedeu a capacidade de pessoas transportadas.
+
+O número total de carros que participou dessa viagem é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 16.
+  \item 14.
+  \item 12.
+  \item 6.
+  \item 3.
+\end{enumerate}
+\label{qe29}
+\end{blocoquestao}
+
+% ===== Questão 30 - [Poliedro/05/2024] - Questão 150 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q150/05/2024]}}\label{qs30}
+\begin{center}\textbf{Tudo sobre CEP}\end{center}
+
+O CEP (Código de Endereçamento Postal) é um código composto de oito algarismos. Os cinco primeiros algarismos indicam a região, a sub-região, o setor, o subsetor e a divisão de subsetor. Os CEPs do estado do Rio Grande do Sul, por exemplo, iniciam com o algarismo 9. Os três últimos algarismos do CEP representam os identificadores de distribuição (sufixo). Para as unidades de Correios, que têm CEPs próprios, utiliza-se a faixa de sufixos de 970 a 989 e o sufixo 999.
+
+\begin{flushright}\footnotesize Disponível em: https://www.correios.com.br. Acesso em: 22 mar. 2024 (adaptado).\end{flushright}
+
+Com base nessas informações, o número máximo de agências dos Correios no estado do Rio Grande do Sul com CEPs distintos que começam e terminam com o mesmo algarismo é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 20\,000.
+  \item 30\,000.
+  \item 200\,000.
+  \item 210\,000.
+  \item 300\,000.
+\end{enumerate}
+\label{qe30}
+\end{blocoquestao}
+
+% ===== Questão 31 - [Poliedro/02/2024] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q148/02/2024]}}\label{qs31}
+O orçamento para a ampliação de um hospital ultrapassou cinco milhões de reais e foi encaminhado por meio de um relatório aos diretores dessa instituição. O único diretor que ainda estava no hospital no momento em que o documento foi entregue reparou na grande quantidade de zeros utilizados para representar o valor exato do orçamento. Porém, como já estava de saída, ele escreveu rapidamente o valor em um bloco de anotações antes de deixar o hospital, como mostra a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=5.7cm]{figuras/Poliedro-02-2024-q148-enunciado.png}
+\end{center}
+
+Quando retornou ao trabalho no dia seguinte, o diretor percebeu que o número que ele havia anotado era bem menor do que o valor indicado no relatório. Além disso, ele averiguou que essa diferença se devia à falta de um algarismo zero na anotação do bloco.
+
+Com base nessas informações, até quantas suposições distintas e plausíveis podem ser feitas para o valor exato desse orçamento?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2
+  \item 3
+  \item 4
+  \item 5
+  \item 6
+\end{enumerate}
+\label{qe31}
+\end{blocoquestao}
+
+% ===== Questão 32 - [Somos/03/2024] - Questão 177 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q177/03/2024]}}\label{qs32}
+Mariana fará um mochilão de 180 dias passando pela Ásia, Europa e África. Para a viagem, ela já reservou roupas diferentes, entre elas 14 blusas, 8 shorts e 3 chapéus. Para que o número de combinações formadas por uma blusa, um short e um chapéu seja igual à duração em dias de sua viagem, Mariana precisa, apenas, adicionar
+
+\begin{enumerate}[label=\Alph*)]
+  \item um short e retirar dez blusas.
+  \item um chapéu e mais dois shorts.
+  \item oito blusas e mais três chapéus.
+  \item uma blusa e retirar quatro shorts.
+  \item dez blusas e retirar dois chapéus.
+\end{enumerate}
+\label{qe32}
+\end{blocoquestao}
+
+% ===== Questão 33 - [Somos/04/2024] - Questão 156 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q156/04/2024]}}\label{qs33}
+As normas da ANAC (Agência Nacional de Aviação Civil) determinam que o código de um voo deve ser composto de quatro algarismos precedidos pela sigla oficial da companhia aérea responsável.
+
+\begin{flushright}\footnotesize Disponível em: www.economia.uol.com.br. Acesso em: 1º out. 2023 (adaptado).\end{flushright}
+
+Suponha que uma companhia aérea, representada pela sigla X7, estipulou que todos os algarismos devem ser distintos daquele presente em sua sigla.
+
+Nessas condições, a quantidade de códigos de voos possíveis é dada por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 9$^{4}$
+  \item 9$^{6}$
+  \item 9!
+  \item 10$^{4}$
+  \item 10!
+\end{enumerate}
+\label{qe33}
+\end{blocoquestao}
+
+% ===== Questão 34 - [Somos/05/2024] - Questão 141 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q141/05/2024]}}\label{qs34}
+Todos os anos, sempre no período próximo às festas de Natal e Ano-Novo, uma pessoa faz doações a instituições de caridade de sua cidade. Em certo ano, essa pessoa está planejando doar seis brinquedos a duas instituições diferentes, as quais farão a distribuição para crianças em situação de vulnerabilidade econômica. Como os brinquedos são iguais e as instituições, de reconhecida seriedade, atendem às mesmas comunidades carentes, ela fará a doação indistintamente, o que inclui, também, a possibilidade de doar todos os brinquedos a uma única instituição e nenhum à outra.
+
+De quantas maneiras essa pessoa poderá realizar a doação dos brinquedos às instituições?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3
+  \item 7
+  \item 12
+  \item 15
+  \item 36
+\end{enumerate}
+\label{qe34}
+\end{blocoquestao}
+
+% ===== Questão 35 - [Somos/05/2024] - Questão 156 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q156/05/2024]}}\label{qs35}
+A placa Mercosul viabilizou a mudança da combinação composta por 3 letras e 4 números, ABC 1\,234, para o padrão ABC 1C34, com 4 letras e 3 números. Nas placas que passaram pela transição, as letras utilizadas representam a substituição do dígito numérico por um caractere correspondente. Na prática, por exemplo, isso ocorre no caso do número 1 sendo substituído pela letra B. Além disso, as três primeiras letras da placa Mercosul apresentam a indicação do estado em que o veículo foi registrado, visto que há combinações específicas referentes a cada localidade.
+
+\begin{flushright}\footnotesize Disponível em: www.summitmobilidade.estadao.com.br. Acesso em: 15 nov. 2023.\end{flushright}
+
+Suponha que, com o passar do tempo e com o aumento da frota de veículos, haja uma necessidade de aumentar um dígito numérico na placa Mercosul e substituir um dígito numérico já existente por outro dígito que seja uma letra. Nesse caso, a quantidade de placas que poderão ser fabricadas após essa situação hipotética é calculada por
+
+\begin{enumerate}[label=\Alph*)]
+  \item 15 $\cdot$ (26 $\cdot$ 10)
+  \item 20 $\cdot$ (26 $\cdot$ 10)
+  \item 26$^{4}$ $\cdot$ 10$^{4}$
+  \item 26$^{5}$ $\cdot$ 10$^{3}$
+  \item 26$^{5}$ $\cdot$ 10$^{4}$
+\end{enumerate}
+\label{qe35}
+\end{blocoquestao}
+
+% ===== Questão 36 - [SAS/05/2024] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q155/05/2024]}}\label{qs36}
+Uma pizzaria pretende disponibilizar em seu cardápio mais de 2\,000 maneiras distintas de suas \textit{pizzas} serem montadas. A montagem é feita escolhendo-se um sabor, um tamanho, um tipo de borda e os adicionais. Até então, a quantidade de sabores ainda não foi decidida, no entanto há as seguintes opções para as demais categorias.
+
+\begin{itemize}
+\item \textbf{Tamanhos:} pequeno, médio, grande e extragrande;
+\item \textbf{Bordas:} sem recheio, simples recheada com catupiry, simples recheada com \textit{cheddar}, vulcão recheada com catupiry e vulcão recheada com \textit{cheddar};
+\item \textbf{Adicionais:} pimenta, azeitona e parmesão ralado.
+\end{itemize}
+
+Durante a montagem de cada \textit{pizza}, o cliente poderá optar por incluir um, dois, três ou nenhum adicional.
+
+Para atingir a quantidade pretendida de maneiras distintas de montar a \textit{pizza}, o número mínimo de sabores diferentes que a pizzaria deverá disponibilizar é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12.
+  \item 13.
+  \item 17.
+  \item 34.
+  \item 45.
+\end{enumerate}
+\label{qe36}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 37 - [Bernoulli/08/2023] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q163/08/2023]}}\label{qs37}
+\begin{center}\textbf{Festa das Nações terá mais de 40 pratos típicos de diversos países}\end{center}
+
+A Festa das Nações, evento gastronômico solidário realizado em prol do Serviço Social São Judas, contará com dezenas de pratos típicos de diversos países, como: Alemanha, Arábia Saudita e Japão. Na barraca alemã, serão servidos 3 pratos típicos; na árabe, 4 pratos; e na japonesa, 3 pratos.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://eriopreto.com.br\textgreater{}. Acesso em: 10 ago. 2023.\end{flushright}
+
+Uma pessoa nessa feira decidiu experimentar dois pratos típicos de cada um dos três países citados na reportagem. O total de maneiras distintas que essa pessoa pode escolher os pratos que irá experimentar é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6.
+  \item 8.
+  \item 36.
+  \item 54.
+  \item 432.
+\end{enumerate}
+\label{qe37}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 38 - [Poliedro/01/2023] - Questão 140 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q140/01/2023]}}\label{qs38}
+Um jogo de computador permite que os jogadores criem estandartes com duas cores diferentes utilizando um dos padrões geométricos ilustrados a seguir.
+
+\begin{center}
+  \includegraphics[width=4.4cm]{figuras/Poliedro-01-2023-q140-enunciado.png}
+\end{center}
+
+Após a escolha do padrão a ser utilizado, deve-se optar por duas das cores indicadas no quadro a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Preto} & \textbf{Cinza-escuro} & \textbf{Cinza-claro} & \textbf{Branco} \\ \hline
+Azul-escuro & Azul-claro & Azul-ciano & Verde-escuro \\ \hline
+Verde-claro & Roxo-claro & Roxo-escuro & Rosa \\ \hline
+Vermelho & Amarelo & Laranja & Marrom \\ \hline
+\end{tabular}
+\end{center}
+
+Nessas condições, caso um jogador não deseje usar nenhuma tonalidade de azul, quantas possibilidades há para a criação de seu estandarte?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 156
+  \item 240
+  \item 1\,404
+  \item 1\,521
+  \item 2\,160
+\end{enumerate}
+\label{qe38}
+\end{blocoquestao}
+
+% ===== Questão 39 - [Poliedro/02/2023] - Questão 173 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q173/02/2023]}}\label{qs39}
+No mês em que um restaurante completou um ano de funcionamento, todas as pessoas que frequentaram o local puderam participar do sorteio de brindes alusivos à data comemorativa.
+
+O sistema que realiza os sorteios é cíclico e, para cada cliente que inaugura um novo ciclo de sorteios, há um total de seis brindes distintos disponíveis, de modo que ele pode ganhar todos os brindes (6), um número intermediário de brindes (de 1 a 5) ou nenhum brinde (0). Na sequência, o próximo cliente participa do sorteio com os brindes que não foram sorteados para o cliente anterior, de modo que o segundo cliente também pode ganhar todos os brindes restantes, um número intermediário deles ou nenhum brinde. Essa lógica é mantida até que todos os seis brindes disponibilizados inicialmente tenham sido sorteados. Quando isso acontece, os mesmos seis brindes distintos são repostos para o início de um novo ciclo de sorteios.
+
+Considere um casal de clientes desse restaurante que participou de dois sorteios consecutivos. A esposa, que inaugurou um novo ciclo de sorteios, ganhou dois brindes. Em seguida, realizou-se o sorteio com o esposo.
+
+Qual é a diferença entre o número de possibilidades de recebimento de brindes que a esposa e o esposo tinham ao fazerem seus respectivos sorteios?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 16
+  \item 24
+  \item 32
+  \item 48
+  \item 64
+\end{enumerate}
+\label{qe39}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 40 - [Poliedro/05/2023] - Questão 147 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q147/05/2023]}}\label{qs40}
+No cardápio de uma sorveteria, há uma sobremesa personalizável composta de um tipo de sorvete, um tipo de calda e um tipo de granulado. Ao fazer um pedido nessa sorveteria, o cliente dispõe de quatro sabores de sorvete, três sabores de calda e duas variedades de granulado.
+
+Ao fazer um pedido nessa sorveteria, uma pessoa notou que a única restrição em relação às opções existentes para a sobremesa personalizável é que ela não gosta de um dos sabores de sorvete disponíveis.
+
+De quantas maneiras distintas a sobremesa personalizável dessa pessoa pode ser montada?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 8
+  \item 12
+  \item 16
+  \item 18
+  \item 24
+\end{enumerate}
+\label{qe40}
+\end{blocoquestao}
+
+% ===== Questão 41 - [Somos/01/2023] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q136/01/2023]}}\label{qs41}
+O prato de um aluno em um restaurante universitário é composto de arroz, feijão, 1 tipo de salada, 1 tipo de acompanhamento e 1 tipo de proteína. Em cada mês, é predeterminado, pela equipe de nutrição desse restaurante, 2 tipos de salada, 2 tipos de proteína e 2 tipos de acompanhamento para disponibilizar aos alunos diariamente. No próximo mês, composto por 31 dias, o restaurante deseja colocar duas opções de adicionais para que seja possível formar refeições diferentes em todos os dias do mês. Esses adicionais serão sobremesas e frutas, seus preços de custo para o restaurante serão, respectivamente, R\$ 2{,}00 e R\$ 1{,}50, independente do sabor. O aluno poderá escolher somente uma opção de sobremesa e uma de fruta ou escolher uma opção de um único adicional.
+
+Neste mês, para que o restaurante consiga montar a quantidade de refeições diferentes desejada e gaste o menor valor possível com o alimento adicional, deve-se ser adicionado à oferta
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4 opções distintas de fruta.
+  \item 4 opções distintas de sobremesa.
+  \item 1 opção de sobremesa e 3 opções distintas de fruta.
+  \item 3 opções distintas de sobremesa e 1 opção de fruta.
+  \item 2 opções distintas de sobremesa e 2 opções distintas de fruta.
+\end{enumerate}
+\label{qe41}
+\end{blocoquestao}
+
+% ===== Questão 42 - [Somos/02/2023] - Questão 158 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q158/02/2023]}}\label{qs42}
+Duas irmãs, Patrícia e Ludmila, que usam o mesmo manequim, compartilham a mesma mala em uma viagem de férias.
+
+Levaram consigo:
+
+\begin{itemize}
+  \item 4 vestidos;
+  \item 6 camisas;
+  \item 3 calças;
+  \item 3 pares de sapatos;
+  \item 4 pares de tênis.
+\end{itemize}
+
+Para se preparar para uma festa, decidiram usar vestido e sapato ou o conjunto camisa-calça-tênis. Elas combinaram de usar o mesmo tipo de vestuário. Por exemplo, se uma for de vestido e sapato, a outra também usará vestido e sapato. As irmãs poderão se vestir para a festa de quantas formas distintas?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 120
+  \item 168
+  \item 2\,232
+  \item 5\,328
+  \item 155\,520
+\end{enumerate}
+\label{qe42}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 43 - [SAS/02/2023] - Questão 152 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q152/02/2023]}}\label{qs43}
+A sala de jogos de um condomínio é dividida em duas categorias: jogos de tabuleiro e jogos de mesa. Os jogos de mesa disponíveis são sinuca, pebolim e tênis de mesa, sendo as quantidades de mesas disponíveis de cada jogo, respectivamente, três, duas e uma. Já os jogos de tabuleiro disponíveis são dama e xadrez, dispondo de duas e quatro unidades, respectivamente.
+
+Para organizar essa sala, foi definido que os jogos ficariam posicionados em duas fileiras paralelas, sendo uma de jogos de mesa e outra de jogos de tabuleiro. No caso dos de tabuleiro, eles ficariam enfileirados sobre uma bancada. As posições das fileiras na sala e a categoria de jogos que ocupará cada uma delas foram previamente definidas.
+
+Dessa forma, de quantas maneiras distintas a sala de jogos desse condomínio pode ser organizada?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 450
+  \item 720
+  \item 900
+  \item 1\,440
+  \item 1\,800
+\end{enumerate}
+\label{qe43}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 44 - [SAS/04/2023] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q163/04/2023]}}\label{qs44}
+Em um jogo de tabuleiro com temática naval, há 30 cartas divididas em seis grupos (5 caravelas, 5 fragatas, 5 veleiros, 5 iates, 5 caiaques e 5 submarinos), de modo que todas as cartas de um mesmo grupo são iguais. Durante uma rodada, cada participante recebe duas cartas, que podem ser iguais ou diferentes.
+
+Em dado momento do jogo, um jogador observa que estão viradas para cima as seguintes cartas: 2 caravelas, 1 fragata, 1 veleiro, 3 iates, 2 caiaques e 1 submarino. Todas as demais cartas estão dispostas em uma pilha, embaralhadas de forma aleatória.
+
+Sabendo-se que esse jogador deverá retirar, em sequência, duas novas cartas da pilha, qual é a probabilidade de que ele retire, nessa ordem, uma caravela e uma fragata?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{2}{145}$
+  \item $\dfrac{1}{36}$
+  \item $\dfrac{3}{100}$
+  \item $\dfrac{3}{95}$
+  \item $\dfrac{7}{39}$
+\end{enumerate}
+\label{qe44}
+\end{blocoquestao}
+
+% ===== Questão 45 - [Poliedro/01/2022] - Questão 147 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q147/01/2022]}}\label{qs45}
+Um jovem montou uma mala com 3 calças, 7 camisas, 2 pares de sapato, 3 cintos, 2 perfumes e 3 casacos para uma viagem de férias. Quanto aos quatro primeiros itens de vestuário citados, ele decidiu utilizar exatamente um exemplar de cada no primeiro passeio. Além disso, quanto ao perfume, o jovem decidiu utilizar, nesse passeio, uma ou nenhuma das opções existentes, mesmo critério adotado por ele em relação ao casaco.
+
+De quantas formas diferentes esse jovem pode se arrumar?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 126
+  \item 252
+  \item 630
+  \item 756
+  \item 1\,512
+\end{enumerate}
+\label{qe45}
+\end{blocoquestao}
+
+% ===== Questão 46 - [Poliedro/02/2022] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q136/02/2022]}}\label{qs46}
+Entre os alunos que cursam o primeiro ano em determinada universidade, há 30 graduandos de Engenharia, 35 de Biologia, 40 de Direito e 45 de Medicina.
+
+Deseja-se montar uma comissão composta de três estudantes provenientes das turmas de primeiro ano desses cursos, a fim de discutir políticas de permanência e êxito nessa instituição. Para tanto, é imperativo que as pessoas escolhidas sejam de cursos distintos e que os dois cursos com mais alunos tenham representantes nessa comissão.
+
+A quantidade de maneiras distintas com as quais essa comissão pode ser formada é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 63\,000.
+  \item 89\,250.
+  \item 117\,000.
+  \item 206\,250.
+  \item 551\,300.
+\end{enumerate}
+\label{qe46}
+\end{blocoquestao}
+
+% ===== Questão 47 - [Poliedro/02/2022] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q163/02/2022]}}\label{qs47}
+Uma das alternativas que o dono de um celular tem para evitar o uso não autorizado de seu aparelho consiste na criação de um padrão de desbloqueio. Esse padrão, que funciona como uma senha, é definido por meio de uma linha contínua que liga, em ordem específica, alguns dos nove pontos que aparecem na tela do celular toda vez que alguém tenta utilizá-lo. A figura mostra um padrão de sete pontos que começa no ponto superior direito da tela.
+
+\begin{center}
+  \includegraphics[width=4.0cm]{figuras/Poliedro-02-2022-q163-enunciado.png}
+\end{center}
+
+Sabe-se que nenhum padrão pode passar duas vezes pelo mesmo ponto e que, ao ligar dois pontos opostos na tela, o padrão inclui também o ponto alinhado entre o par de pontos opostos.
+
+Uma pessoa quer escolher um padrão de apenas três pontos para proteger seu celular e, para isso, considera a opção de o desenho do padrão começar no ponto:
+
+I. superior esquerdo;
+
+II. central da primeira coluna;
+
+III. central da tela.
+
+Com base nas três opções indicadas, essa pessoa quer escolher aquela que lhe permita o maior número de possibilidades distintas para o desenho do padrão. De acordo com esse critério, ela pode escolher
+
+\begin{enumerate}[label=\Alph*)]
+  \item apenas a opção I.
+  \item apenas a opção II.
+  \item apenas a opção III.
+  \item apenas as opções I ou II.
+  \item qualquer uma das opções.
+\end{enumerate}
+\label{qe47}
+\end{blocoquestao}
+
+% ===== Questão 48 - [Poliedro/02/2022] - Questão 169 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q169/02/2022]}}\label{qs48}
+O dono de uma loja deseja comprar uma fechadura digital para aumentar a segurança de seu estabelecimento. Ao pesquisar diferentes modelos, ele percebeu que todos os dispositivos têm espaço para criar uma senha de seis caracteres distintos e ordenados. A tabela apresenta os modelos de fechadura pesquisados e os respectivos critérios para a criação da senha de liberação de acesso.
+
+\begin{center}
+{\small\setlength{\tabcolsep}{3pt}\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+\hline
+\textbf{Modelo} & \textbf{Critérios} \\ \hline
+I & Senha de seis caracteres formada por algarismos de 0 a 9. \\ \hline
+II & Senha com os dois primeiros caracteres formados por vogais e os quatro últimos formados por consoantes. \\ \hline
+III & Senha com os três primeiros caracteres formados por consoantes e os três últimos formados por algarismos de 1 a 9. \\ \hline
+IV & Senha com os três primeiros caracteres formados por vogais e os três últimos formados por algarismos de 0 a 9. \\ \hline
+V & Senha com os três primeiros caracteres formados por letras e os três últimos formados por caracteres especiais do grupo a seguir: @, \# ou \$. \\ \hline
+\end{tabularx}}
+\end{center}
+
+Sabe-se que o modelo de fechadura mais seguro é aquele que apresenta a maior quantidade possível de senhas válidas.
+
+Qual é o modelo de fechadura que o dono da loja deve comprar se ele quiser o dispositivo que oferece mais segurança?
+
+\begin{enumerate}[label=\Alph*)]
+  \item Modelo I
+  \item Modelo II
+  \item Modelo III
+  \item Modelo IV
+  \item Modelo V
+\end{enumerate}
+\label{qe48}
+\end{blocoquestao}
+
+% ===== Questão 49 - [Poliedro/05/2022] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q142/05/2022]}}\label{qs49}
+Os bens adquiridos por uma empresa, como mesas, cadeiras, computadores etc., são catalogados com etiquetas de identificação exclusivas. O código utilizado em cada etiqueta é composto de duas letras maiúsculas distintas, escolhidas entre as 26 letras do alfabeto, seguidas por uma sequência de três algarismos, que pode ir de 001 a 999.
+
+Com base nessas informações, o número máximo de bens adquiridos por essa empresa que podem ser catalogados é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 421,200.
+  \item 649,350.
+  \item 650,000.
+  \item 675,324.
+  \item 676,000.
+\end{enumerate}
+\label{qe49}
+\end{blocoquestao}
+% ===== Questão 50 - [SAS/03/2022] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q155/03/2022]}}\label{qs50}
+Uma estilista de moda precisará fazer uma viagem e ficará 240 dias fora de casa. Para isso, ela deseja fazer sua mala de forma a levar o mínimo de roupas e sapatos possível, mas de modo a obter uma combinação distinta de roupas a cada dia, sem usar camisas e sapatos da mesma cor no mesmo dia.
+
+Ao organizar a mala, ela colocou 4 camisas azuis, 4 pretas e 2 vermelhas, além de 2 sapatos azuis e 2 pretos, todos em boas condições. Porém, ao procurar as calças, notou que possuía apenas 2 em boas condições; logo, precisaria comprar mais calças para fazer as combinações planejadas.
+
+Sabe-se que todas as camisas, calças e sapatos são diferentes entre si e que, a cada dia, essa estilista usará exatamente uma peça de cada categoria da mala. A quantidade de calças que essa estilista precisa comprar para completar sua mala é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4.
+  \item 6.
+  \item 8.
+  \item 10.
+  \item 13.
+\end{enumerate}
+\label{qe50}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 51 - [SAS/03/2022] - Questão 171 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q171/03/2022]}}\label{qs51}
+Uma pessoa comprou uma mala de viagem que possui um cadeado com código numérico de três dígitos, cuja senha padrão é 000. Os dígitos que compõem a senha são escolhidos entre os algarismos de 0 a 9. O proprietário da mala deseja alterar a senha atual do cadeado, que é a padrão, e não quer que a nova senha seja composta de três algarismos consecutivos em ordem, seja crescente ou decrescente.
+
+Nesse caso, quantas senhas estão disponíveis para a alteração?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 983
+  \item 984
+  \item 991
+  \item 992
+  \item 999
+\end{enumerate}
+\label{qe51}
+\end{blocoquestao}
+
+% ===== Questão 52 - [SAS/04/2022] - Questão 140 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q140/04/2022]}}\label{qs52}
+Uma pessoa precisava realizar um saque em um caixa eletrônico 24h, mas não lembrava a sua senha bancária, a qual é formada por 4 dígitos distintos que variam de 0 a 9. Essa pessoa lembrava apenas que o primeiro dígito de sua senha é o algarismo 3 e que um dos demais dígitos é o algarismo 8.
+
+Desconsiderando qualquer limitação de tentativas sucessivas, a quantidade de possibilidades de senhas que essa pessoa tem para realizar o saque é dada por
+
+\begin{enumerate}[label=\Alph*)]
+  \item $C_{8,2}$ $\cdot$ $C_{8,2}$ $\cdot$ $C_{8,2}$
+  \item $A_{8,2}$ $\cdot$ $A_{8,2}$ $\cdot$ $A_{8,2}$
+  \item 3 $\cdot$ $C_{8,2}$
+  \item 3 $\cdot$ $A_{8,2}$
+  \item $A_{8,2}$ Exame Nacional
+\end{enumerate}
+\label{qe52}
+\end{blocoquestao}
+
+% ===== Questão 53 - [SAS/06/2022] - Questão 160 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q160/06/2022]}}\label{qs53}
+League of Legends é jogado sobre um mapa que possui quatro rotas: topo, meio, selva e inferior. Nele, duas equipes com cinco jogadores se enfrentam com o objetivo de derrubar o Nexus da equipe adversária. Os jogadores de cada equipe se distribuem de forma que fique um jogador na rota topo, um na meio, um na selva e dois na rota inferior.
+
+Cinco jogadores decidiram compor uma equipe nesse jogo e escolheram previamente suas respectivas rotas. O jogador que escolheu a rota topo tinha 12 personagens disponíveis para atuar nessa posição, o da rota meio possuía 15, o da selva tinha 5, e, quanto aos dois jogadores da rota inferior, um tinha 8 personagens, e o outro tinha 10. Considere que cada uma das personagens descritas joga exclusivamente na posição mencionada. 
+
+Dessa forma, quantas equipes distintas podem ser formadas com as personagens desses cinco jogadores?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 50
+  \item 120
+  \item 6\,000
+  \item 72\,000
+  \item 230\,300
+\end{enumerate}
+\label{qe53}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 54 - [Somos/01/2022] - Questão 138 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q138/01/2022]}}\label{qs54}
+Em um jogo de corrida, o jogador deve personalizar o seu veículo com um item das seguintes categorias.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Cor da pintura} & \textbf{Cor do adesivo} & \textbf{Acessório} \\ \hline
+Amarelo & Amarelo & Aerofólio \\ \hline
+Azul & Azul & Para-lamas \\ \hline
+Vermelho & Vermelho & Cano de descarga \\ \hline
+Preto & Preto & Guidom estendido \\ \hline
+\end{tabular}
+\end{center}
+
+Também existem opções de veículos para o jogador escolher.
+
+%TABELA: transcrever
+
+Cada combinação entre opções diferentes gera um modelo de veículo diferente, mas existem algumas regras que restringem o universo de personalização:
+
+\begin{itemize}
+  \item A cor da pintura não pode ser a mesma do adesivo;
+  \item O aerofólio só pode ser aplicado em carros de passeio;
+  \item O guidom estendido só pode ser aplicado em motocicletas;
+  \item O para-lamas só pode ser aplicado em SUVs.
+\end{itemize}
+
+As outras opções podem ser combinadas livremente.
+
+A quantidade de modelos diferentes que podem ser formados é identificada por
+
+\begin{enumerate}[label=\Alph*)]
+  \item 15.
+  \item 27.
+  \item 36.
+  \item 72.
+  \item 96.
+\end{enumerate}
+\label{qe54}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 55 - [Somos/03/2022] - Questão 138 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q138/03/2022]}}\label{qs55}
+O mercado dos carros de 7 lugares – esses verdadeiros “coração de mãe” onde sempre há espaço para mais um e que são ótimos para passeios em família – tem crescido ultimamente e chamado atenção no setor automobilístico. Se antigamente esse tipo de veículo era mais conhecido por seus modelos de minivans e minifurgões, hoje em dia a situação é outra: muitos SUVs e crossovers estão ganhando suas versões de 7 lugares, atraindo quem tem uma família grande ou precisa levar muitas pessoas no carro, mas não quer abrir mão de um design moderno.
+
+\begin{flushright}\footnotesize Disponível em: https://blogcarros.carupi.com . Acesso em: 4 jan. 2022.\end{flushright}
+
+Um grupo de 12 pessoas decidiu fazer uma viagem para a praia, usando dois carros: um com 5 lugares e outro com 7. Três dessas pessoas preferem sentar no lugar do passageiro (ao lado do motorista) e apenas quatro de todo o grupo têm CNH para dirigir. Todas as 3 pessoas que preferem sentar no banco do passageiro não têm CNH.
+
+De quantas maneiras diferentes é possível preencher os lugares dos carros, respeitadas as preferências e as limitações?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12!
+  \item 6(10!)
+  \item 12(10!)
+  \item 72(8!)
+  \item 168(4!)
+\end{enumerate}
+\label{qe55}
+\end{blocoquestao}
+
+% ===== Questão 56 - [Somos/03/2022] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q163/03/2022]}}\label{qs56}
+Para fazer as unhas em um salão de beleza, as clientes podem escolher diferentes modelos que incluem uma cor, um tipo de formato e um tipo de acabamento. A palheta de cores inclui azul, branco, laranja, marrom, nude, rosa, verde, vermelho e vinho. Os formatos das unhas podem ser amendoados, quadradinhos, redondinhos e stilettos, e os acabamentos podem ser cromados, envernizados, foscos, com glitter e metálicos.
+
+Quantos são os modelos de unhas que uma cliente pode escolher?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $9\cdot5\cdot4$
+  \item $\dfrac{9\cdot5\cdot4}{3}$
+  \item $9!\cdot5!\cdot4!$
+  \item $A_{3}^{18}$
+  \item $C_{3}^{18}$
+\end{enumerate}
+\label{qe56}
+\end{blocoquestao}
+
+% ===== Questão 57 - [Somos/05/2022] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q145/05/2022]}}\label{qs57}
+Uma pessoa possui uma conta de e-mail na qual acabou de receber uma mensagem importante, mas, para acessá-la, é preciso digitar a senha composta de seis algarismos distintos. Porém, pelo fato de ter um bom tempo que não utilizava essa conta, ele se esqueceu de alguns dígitos que a compõem. Só se lembra de que termina com o algarismo 2 e que o algarismo 9 ocupa alguma das outras posições.
+
+O número máximo de tentativas que essa pessoa precisa para acertar a senha é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1\,280.
+  \item 1\,680.
+  \item 3\,360.
+  \item 4\,200.
+  \item 8\,400.
+\end{enumerate}
+\label{qe57}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 58 - [Somos/06/2022] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q145/06/2022]}}\label{qs58}
+Visando gerar um código de 5 dígitos, um algoritmo é programado para realizar as seguintes etapas:
+
+(a) os algarismos 1, 2 e 3 devem, cada um, ser colocados em um dos espaços disponíveis no código;
+
+(b) os dois espaços restantes devem ser preenchidos com “X”.
+
+A seguir são apresentados dois exemplos de códigos que podem ser gerados com esse primeiro algoritmo.
+
+\begin{center}
+Etapa (a): \begin{tabular}{|c|c|c|c|c|}\hline 1 & 2 & X & 3 & X \\ \hline\end{tabular} \qquad \begin{tabular}{|c|c|c|c|c|}\hline X & 2 & 1 & X & 3 \\ \hline\end{tabular}
+
+$\downarrow$ \hspace{3.5cm} $\downarrow$
+
+Etapa (b): \begin{tabular}{|c|c|c|c|c|}\hline 1 & 2 & X & 3 & X \\ \hline\end{tabular} \qquad \begin{tabular}{|c|c|c|c|c|}\hline X & 2 & 1 & X & 3 \\ \hline\end{tabular}
+\end{center}
+
+Posteriormente, com o mesmo objetivo de gerar códigos de 5 dígitos, o algoritmo é alterado para executar as seguintes etapas:
+
+(a) os algarismos 1, 2 e 3 devem ser colocados cada um em um dos espaços disponíveis e de modo que o 1 e o 3 fiquem sempre juntos, ocupando espaços consecutivos no código;
+
+(b) os dois espaços restantes devem ser preenchidos com “X”.
+
+Exemplos de códigos que podem ser gerados com esse segundo algoritmo são:
+
+\begin{center}
+Etapa (a): \begin{tabular}{|c|c|c|c|c|}\hline 3 & 1 & X & 2 & X \\ \hline\end{tabular} \qquad \begin{tabular}{|c|c|c|c|c|}\hline X & 1 & 3 & X & 2 \\ \hline\end{tabular}
+
+$\downarrow$ \hspace{3.5cm} $\downarrow$
+
+Etapa (b): \begin{tabular}{|c|c|c|c|c|}\hline 3 & 1 & X & 2 & X \\ \hline\end{tabular} \qquad \begin{tabular}{|c|c|c|c|c|}\hline X & 1 & 3 & X & 2 \\ \hline\end{tabular}
+\end{center}
+
+Qual é a diferença entre os números de códigos que podem ser gerados com cada algoritmo?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 60
+  \item 48
+  \item 36
+  \item 24
+  \item 12
+\end{enumerate}
+\label{qe58}
+\end{blocoquestao}
+
+% ===== Questão 59 - [Bernoulli/04/2021] - Questão 146 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q146/04/2021]}}\label{qs59}
+O Senet é um antigo jogo de tabuleiro egípcio, do tempo dos faraós. Um dos pontos interessantes desse jogo é o fato de que o dado é composto por quatro palitos. Cada um desses palitos possui uma face plana escura e outra face curva clara, sendo que as faces menores paralelas não interferem no resultado. O tabuleiro, as peças e os palitos estão representados na figura a seguir.
+
+\begin{center}
+  \includegraphics[width=6cm]{figuras/Bernoulli-04-2021-q146-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: https://antigoegito.org. Acesso em: 21 jan. 2021.\end{flushright}
+
+Sabe-se que, para definir quantas casas a peça andará, os palitos são lançados simultaneamente, de forma que fiquem deitados, e são observadas as cores das faces dos quatro palitos que estão viradas para cima. Uma configuração possível, vista na imagem, é todas as faces escuras voltadas para cima.
+
+De acordo com o exposto, o número de configurações diferentes que podem ser obtidas ao lançar os quatro palitos é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4.
+  \item 5.
+  \item 8.
+  \item 15.
+  \item 16.
+\end{enumerate}
+\label{qe59}
+\end{blocoquestao}
+% ===== Questão 60 - [Poliedro/03/2021] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q168/03/2021]}}\label{qs60}
+A figura mostra um modelo de mosaico que pode ser utilizado para adornar pisos e paredes. Esse mosaico é composto de peças de cerâmica justapostas, as quais têm formato de hexágonos regulares, todos congruentes entre si.
+
+\begin{center}
+  \includegraphics[width=5.5cm]{figuras/Poliedro-03-2021-q168-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: https://portuguese.alibaba.com\end{flushright}
+
+Em cada uma das peças do mosaico, há um adesivo decorativo, de formato e tamanho fixo, formado por um feixe com 5 segmentos de reta que partem de um dos vértices do hexágono. Considere que, para gerar diferentes configurações do mosaico, pode-se variar apenas a posição do adesivo -- isto é, o vértice do qual parte o feixe de segmentos de reta -- em cada peça de cerâmica.
+
+Ao todo, quantas configurações distintas desse mosaico podem ser geradas?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 36
+  \item 42
+  \item $6^6$
+  \item $7^6$
+  \item $6^7$
+\end{enumerate}
+\label{qe60}
+\end{blocoquestao}
+% ===== Questão 61 - [Poliedro/04/2021] - Questão 147 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q147/04/2021]}}\label{qs61}
+Em um \textit{reality show}, a disputa por determinada premiação se dá em uma prova com 5 jogadores: $J_1$, $J_2$, $J_3$, $J_4$ e $J_5$. Nessa prova, as cabines A, B, C, D e E são dispostas circularmente, conforme a figura.
+
+\begin{center}
+  \includegraphics[width=3cm]{figuras/Poliedro-04-2021-q147-enunciado.png}
+\end{center}
+
+Na sua vez, cada um dos cinco jogadores precisa escolher uma cabine, e eles fazem isso em uma ordem definida: primeiro $J_1$, depois $J_2$, e assim por diante, até $J_5$. Além disso, no momento de escolher uma cabine, eles precisam respeitar as seguintes regras:
+\begin{enumerate}[label=\Roman*.]
+\item O jogador inicial pode escolher qualquer cabine.
+\item A partir do segundo jogador, é preciso escolher uma cabine que não tenha cabines adjacentes ocupadas.
+\item Se não for possível respeitar a regra II, é preciso escolher uma cabine que só tenha uma das cabines adjacentes ocupada.
+\item Se não for possível respeitar a regra III, pode-se escolher livremente qual cabine ocupar.
+\end{enumerate}
+
+Uma vez definidos os jogadores de $J_1$ a $J_5$, de quantas maneiras distintas os participantes dessa prova podem ocupar as cinco cabines?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 8
+  \item 24
+  \item 40
+  \item 60
+  \item 120
+\end{enumerate}
+\label{qe61}
+\end{blocoquestao}
+% ===== Questão 62 - [Poliedro/04/2021] - Questão 159 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q159/04/2021]}}\label{qs62}
+A fim de visitar um parente que mora na capital de outro estado, uma pessoa precisa pegar um ônibus em sua cidade para ir ao aeroporto mais próximo e, em seguida, pegar um avião para a cidade de seu parente. Na viagem de volta, a sequência dos modais utilizados nos traslados inverte-se: primeiro, a pessoa precisa pegar o avião e, depois, o ônibus. Além disso, para apreciar as vistas enquanto viaja, essa pessoa prefere sempre escolher lugares que ficam na janela, tanto no transporte aéreo como no rodoviário. Assim, ao fazer as reservas de assentos, essa pessoa notou que:
+\begin{itemize}
+\item no ônibus da ida, há 8 lugares vazios, e um quarto desses lugares ficam em janelas;
+\item no avião da ida, há 7 lugares vazios, e apenas dois desses lugares ficam em janelas;
+\item no avião da volta, há 9 lugares vazios, e dois terços desses lugares ficam em janelas;
+\item no ônibus da volta, há 10 lugares vazios, e metade desses lugares ficam em janelas.
+\end{itemize}
+
+A fim de que todos os trechos da viagem, tanto na ida como na volta, sejam feitos conforme a preferência dessa pessoa, de quantas maneiras distintas ela pode reservar os seus assentos?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 60
+  \item 120
+  \item 180
+  \item 300
+  \item 360
+\end{enumerate}
+\label{qe62}
+\end{blocoquestao}
+% ===== Questão 63 - [Poliedro/05/2021] - Questão 173 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q173/05/2021]}}\label{qs63}
+A fim de agilizar as tomadas de decisões, a organização de uma empresa divide-se em três frentes focadas na atuação de diferentes líderes: a frente de operações, a frente de inovações e a frente de suporte ao negócio. Na frente de operações, há cinco programas, cada um composto de quatro iniciativas. Na frente de inovações, há três programas, cada um composto de quatro iniciativas. Por fim, na frente de suporte ao negócio, há sete programas, cada um composto de três iniciativas.
+
+Considere que cada iniciativa dessa empresa definiu cinco indicadores como métricas para acompanhar a evolução da companhia.
+
+O número total de indicadores acompanhados nessa empresa é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 160.
+  \item 205.
+  \item 265.
+  \item 275.
+  \item 285.
+\end{enumerate}
+\label{qe63}
+\end{blocoquestao}
+% ===== Questão 64 - [Somos/04/2021] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q136/04/2021]}}\label{qs64}
+Uma empresa produz chaveiros no formato de \textit{mini pyraminx} funcionais. O \textit{mini pyraminx} é um quebra-cabeça inspirado no cubo mágico e, assim como seu precursor, seu objetivo é fazer com que todas suas faces fiquem com apenas uma cor no final. Seu diferencial é o formato tetraédrico, no qual apenas as quatro peças das pontas podem ser rotacionadas, até obter novamente o formato de tetraedro, conforme a figura.
+
+\begin{center}
+  \includegraphics[width=6cm]{figuras/Somos-04-2021-q136-enunciado.png}
+\end{center}
+
+Para que a embalagem dos chaveiros ficasse mais chamativa, a empresa decidiu analisar a possibilidade de vendê-los com o \textit{mini pyraminx} embaralhado, de forma que todas as faces contenham um triângulo de cada uma das 4 cores que compõe o quebra-cabeça.
+
+De quantas formas diferentes é possível embaralhar o quebra-cabeça para satisfazer a nova condição de embalagem da empresa?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2
+  \item $2^3$
+  \item $3!$
+  \item $4!$
+  \item $4\cdot4!$
+\end{enumerate}
+\label{qe64}
+\end{blocoquestao}
+% ===== Questão 65 - [Somos/04/2021] - Questão 156 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q156/04/2021]}}\label{qs65}
+Com a necessidade de implementar aulas à distância, em função do distanciamento social imposto por causa da Covid-19, uma escola implantou um sistema que oferece aos professores três possibilidades para a elaboração de suas aulas: aulas \textit{on-line}, vídeoaulas gravadas previamente e leituras adicionais postadas em uma plataforma. Definiu, ainda, que os professores devem alternar os três métodos, evitando duas aulas seguidas no mesmo formato.
+
+Dessa forma, cada professor deve montar seu planejamento semanal. Por exemplo, para uma carga horária de 4 aulas semanais, uma organização possível seria aula \textit{on-line}, no primeiro dia, vídeoaula no segundo, leitura adicional, no terceiro e vídeoaula no quarto dia.
+
+Um professor que tenha cinco aulas por semana em uma turma de Ensino Médio, seguindo essa orientação, terá quantas possibilidades de montar seu planejamento semanal?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 11
+  \item 15
+  \item 48
+  \item 108
+  \item 243
+\end{enumerate}
+\label{qe65}
+\end{blocoquestao}
+% ===== Questão 66 - [Somos/05/2021] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q142/05/2021]}}\label{qs66}
+Uma empresa de \textit{softwares} desenvolve programas para prefeituras emitirem e controlarem as guias de IPTU. Atendendo a um pedido, os programadores desenvolveram um sistema que identifica cada edificação da cidade por meio de uma sequência formada por duas letras seguidas de dois algarismos. A pedido da prefeitura, todos os imóveis comerciais deverão ser identificados por um código iniciado por duas vogais diferentes: os prédios públicos, por um código iniciado por duas vogais iguais; e os residenciais, por um código iniciado por duas consoantes.
+
+Por exemplo, a prefeitura da cidade tem o código AA00, a Padaria Flor do Pão foi identificada por AE52 e uma residência ficou com o código CB81.
+
+Dessa forma, o número máximo de imóveis residenciais que podem ser cadastrados nesse sistema é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 44,100.
+  \item 65,000.
+  \item 65,600.
+  \item 67,100.
+  \item 67,600.
+\end{enumerate}
+\label{qe66}
+\end{blocoquestao}
+% ===== Questão 67 - [Somos/06/2021] - Questão 171 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q171/06/2021]}}\label{qs67}
+Um programa realiza um jogo no qual os participantes devem adivinhar exatamente o modelo de um carro escondido atrás de uma cortina. O modelo é definido pelos seguintes critérios:
+\begin{itemize}
+  \item Cor: prata, preto ou vermelho;
+  \item Duas ou quatro portas;
+  \item Câmbio manual ou automático;
+  \item Presença de ar-condicionado, direção hidráulica e rádio. Pode ser que não haja nenhum destes, mas, se houver, apenas um deles será escolhido.
+\end{itemize}
+
+O jogador que adivinhar corretamente ganhará o carro como prêmio. Foram montados carros com todos os modelos possíveis para a realização do programa, sendo premiado um veículo por episódio. Um carro com ar-condicionado é considerado como um modelo distinto de um carro com rádio, por exemplo.
+
+Sabendo que nenhum carro será usado mais de uma vez, e que em todos os episódios houve um \textbf{único} vencedor, qual foi a duração, em episódios, desse quadro no programa?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 11
+  \item 16
+  \item 24
+  \item 36
+  \item 48
+\end{enumerate}
+\label{qe67}
+\end{blocoquestao}
+% ===== Questão 68 - [SAS/02/2021] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q180/02/2021]}}\label{qs68}
+O gráfico a seguir mostra a distribuição das famílias brasileiras de acordo com a faixa de renda. Os dados foram colhidos por meio da Pesquisa de Orçamentos Familiares (POF) realizada pelo IBGE entre os anos de 2017 e 2018.
+
+\begin{center}
+  \includegraphics[width=10cm]{figuras/SAS-02-2021-q180-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: https://biblioteca.ibge.gov.br. Acesso em: 7 nov. 2020. (adaptado)\end{flushright}
+
+Uma comissão de moradores de um bairro conta com 1,000 famílias inscritas, e a distribuição de renda dela se aproxima da distribuição obtida com a pesquisa POF para a população brasileira de 2017 e 2018. Para fins de representatividade, a presidência dessa comissão será compartilhada entre 2 membros, de forma que um deles faça parte de uma família com renda de até R\$ 5,724{,}00, e o outro de uma família com renda superior a esse valor.
+
+O regulamento dessa comissão estabelece que apenas o membro mais velho de uma família pode integrar a presidência.
+
+Nessas condições, a quantidade de maneiras distintas de se compor a presidência dessa comissão, aproximado para a centena mais próxima, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 196,600.
+  \item 269,000.
+  \item 499,500.
+  \item 731,000.
+  \item 999,000.
+\end{enumerate}
+\label{qe68}
+\end{blocoquestao}
+% ===== Questão 69 - [SAS/05/2021] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q155/05/2021]}}\label{qs69}
+Quatro luzes serão instaladas em uma sala, de modo que uma delas ficará acima da porta da sala, outra será instalada atrás de um painel de TV, uma ficará acima de uma estante, e a última será posicionada acima de um sofá. Cada uma dessas luzes será de uma única cor entre as opções azul, amarelo e vermelho.
+
+Quantas configurações distintas de iluminação podem ser feitas garantindo que as três opções de cores sejam utilizadas?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12
+  \item 24
+  \item 36
+  \item 72
+  \item 81
+\end{enumerate}
+\label{qe69}
+\end{blocoquestao}
+% ===== Questão 70 - [SAS/06/2021] - Questão 140 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q140/06/2021]}}\label{qs70}
+O Nim é um jogo geralmente jogado em duplas. As jogadas são feitas alternadamente, e cada jogador deve retirar no mínimo um palito ou no máximo todos os palitos de uma mesma fileira, mas não pode retirar palitos de fileiras diferentes. O perdedor é aquele que retirar o último palito da mesa.
+
+A figura a seguir mostra as filas montadas por dois jogadores como preparação para o jogo.
+
+\begin{center}
+\begin{tabular}{ll}
+\textbf{Fila 1} & \textbf{I} \\
+\textbf{Fila 2} & \textbf{I I I} \\
+\textbf{Fila 3} & \textbf{I I I I I} \\
+\textbf{Fila 4} & \textbf{I I I I I I I} \\
+\textbf{Fila 5} & \textbf{I I I I I I I I I} \\
+\end{tabular}
+\end{center}
+
+Iniciado o jogo, o primeiro jogador decidiu retirar palitos da fila 5.
+
+De quantas maneiras distintas esse jogador pode retirar palitos dessa fila?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 9
+  \item 8!
+  \item 9!
+  \item $2^9$
+  \item $2^9-1$
+\end{enumerate}
+\label{qe70}
+\end{blocoquestao}
+% ===== Questão 71 - [SAS/06/2021] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q168/06/2021]}}\label{qs71}
+Uma faculdade oferece cursos de pós-graduação em três áreas: tecnologia, contabilidade e gestão. Na área de tecnologia, há três opções de cursos; em contabilidade, há cinco opções; já em gestão, há apenas duas opções de cursos. Um aluno pode se matricular em até dois cursos de pós-graduação dessa faculdade, desde que sejam de áreas diferentes.
+
+A quantidade de opções de matrícula disponíveis para um aluno nessa faculdade é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10.
+  \item 30.
+  \item 41.
+  \item 45.
+  \item 90.
+\end{enumerate}
+\label{qe71}
+\end{blocoquestao}
+% ===== Questão 72 - [Bernoulli/06/2020] - Questão 151 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q151/06/2020]}}\label{qs72}
+Em um jogo de dois dados não viciados e com as faces numeradas de 1 a 6, vence o jogador que tirar a maior soma no lançamento dos dois dados ou aquele que tirar em ambos os dados o mesmo valor. Caso os dois jogadores tirem, em suas jogadas, dois dados com o mesmo valor, vence o que tiver a maior soma. Em caso de empate, eles jogam os dados novamente.
+
+Dois amigos decidiram jogar esse jogo, e o primeiro deles a jogar tirou 8 na soma dos seus dois dados, porém não eram números iguais. Considere que a ordem de lançamento dos dados seja irrelevante.
+
+Dessa maneira, o número de possibilidades de que o outro amigo vencerá, lançando dois dados, sem a necessidade de novos lançamentos, é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3
+  \item 4
+  \item 5
+  \item 9
+  \item 10
+\end{enumerate}
+\label{qe72}
+\end{blocoquestao}
+% ===== Questão 73 - [Bernoulli/06/2020] - Questão 166 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q166/06/2020]}}\label{qs73}
+Um casal contratou um \textit{buffet} para preparar a recepção do seu casamento. Nessa empresa, é dada aos clientes a opção de personalizar as comidas e bebidas servidas de acordo com o cardápio base, de maneira que os clientes podem escolher quantos tipos de doces, salgados, bebidas alcoólicas e bebidas sem álcool serão servidos na recepção de seu casamento e quais dessas opções serão servidas juntas. A variedade em cada categoria é apresentada na tabela a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\multirow{2}{*}{\textbf{Cardápio base}} & \multicolumn{2}{c|}{Comidas} & \multicolumn{2}{c|}{Bebidas} \\ \cline{2-5}
+ & Doces & Salgados & Alcoólicas & Sem álcool \\ \hline
+\textbf{Variedades} & 20 & 30 & 10 & 20 \\ \hline
+\end{tabular}
+\end{center}
+
+Em cada bandeja serão servidas uma opção de comida e uma opção de bebida, entre as variedades, a fim de atender ao casal. Após analisar o cardápio base, o noivo solicitou que não fossem servidas bebidas alcoólicas junto com os doces, e a noiva, por sua vez, pediu que a variedade de salgados fosse igual ao número máximo de opções de doces.
+
+O número de bandejas diferentes que podem ser servidas é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1,000
+  \item 1,100
+  \item 1,200
+  \item 1,300
+  \item 1,500
+\end{enumerate}
+\label{qe73}
+\end{blocoquestao}
+% ===== Questão 74 - [Poliedro/Digital 03/2020] - Questão 73 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q73/Digital 03/2020]}}\label{qs74}
+Um universitário de Campinas apresentará seu trabalho de graduação em Quioto, no Japão. Para isso, ele fará uma viagem com várias etapas. De Campinas a São Paulo, há duas empresas de ônibus que fazem a viagem, que também pode ser feita de carro. De São Paulo, ele tem três possibilidades de companhias aéreas que levam a lugares distintos: Istambul, na Turquia, ou Dubai ou Catar, no Oriente Médio. Em Istambul, existem três companhias que fazem voos para Tóquio, no Japão. Já para voar do Oriente Médio para Tóquio, há uma opção de companhia aérea em Dubai e três no Catar. Por fim, de Tóquio para Quioto, o universitário pode ir de trem-bala ou de ônibus.
+
+Com base apenas nas opções apresentadas, de quantas formas diferentes o estudante pode ir de Campinas para Quioto?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 18
+  \item 21
+  \item 28
+  \item 42
+  \item 54
+\end{enumerate}
+\label{qe74}
+\end{blocoquestao}
+% ===== Questão 75 - [SAS/02/2020] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q137/02/2020]}}\label{qs75}
+Em uma gincana escolar, uma equipe ficou encarregada de colorir um mapa que contém os 7 estados que formam a Região Norte do Brasil. As cores disponíveis são: azul, preto, verde e cinza. Para cumprir essa atividade corretamente, a equipe deve obedecer às regras:
+\begin{itemize}
+  \item cada estado deve ser pintado com apenas uma cor;
+  \item estados vizinhos não devem ser pintados com a mesma cor.
+\end{itemize}
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/SAS-02-2020-q137-enunciado.png}
+\end{center}
+
+Considerando as regras propostas, a quantidade de formas de a atividade ser cumprida corretamente é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $2^2 \cdot 3^6$
+  \item $2^4 \cdot 3^4$
+  \item $\dfrac{7!}{3!}$
+  \item $\dfrac{7!}{4!}$
+  \item $\dfrac{7!}{4!\,3!}$
+\end{enumerate}
+\label{qe75}
+\end{blocoquestao}
+% ===== Questão 76 - [SAS/02/2020] - Questão 140 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q140/02/2020]}}\label{qs76}
+Boa parte das personagens de \textit{Toy Story} foi inspirada em brinquedos reais, que fizeram sucesso nos EUA (e no mundo). Criado em 1952, o Sr. Cabeça de Batata foi o primeiro brinquedo a aparecer em um comercial na TV.
+
+\begin{flushright}\footnotesize Disponível em: https://super.abril.com.br. Acesso em: 30 out. 2019.\end{flushright}
+
+O Sr. Cabeça de Batata é um brinquedo composto por uma ``base'' com formato de batata e diversos furos, onde podem ser afixadas ``partes do corpo'', como: olhos, boca, nariz, braços, pernas, cabelo ou chapéu, entre outros.
+
+Considere um conjunto composto por seis pares de olhos, cinco bocas, quatro narizes, três cabelos, dois pares de braços e duas batatas que servem como base do brinquedo. Utilizando uma das bases, uma criança escolhe uma peça de cada um dos tipos citados para montar um dos bonecos. Em seguida, ela utiliza a outra base e o restante das peças para montar o outro boneco também com um elemento de cada tipo citado.
+
+Considerando que braços e olhos distintos não formam um par, o número de possibilidades de montagem do primeiro boneco a mais que o do segundo boneco equivale a
+
+\begin{enumerate}[label=\Alph*)]
+  \item $P_6 + P_5$
+  \item $P_6 - P_5$
+  \item $P_6$
+  \item $P_5$
+  \item $\dfrac{P_6}{P_5}$
+\end{enumerate}
+\label{qe76}
+\end{blocoquestao}
+% ===== Questão 77 - [SAS/02/2020] - Questão 164 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q164/02/2020]}}\label{qs77}
+A senha na tela de bloqueio de um aparelho celular é formada por 4 dígitos numéricos. Sabe-se que o primeiro dígito da senha é um número par não nulo e que o último dígito é o triplo do primeiro.
+
+\begin{center}
+  \includegraphics[width=0.25\linewidth]{figuras/SAS-02-2020-q164-enunciado.png}
+\end{center}
+
+A quantidade de senhas distintas possíveis com essa configuração é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1,600.
+  \item 896.
+  \item 100.
+  \item 90.
+  \item 56.
+\end{enumerate}
+\label{qe77}
+\end{blocoquestao}
+% ===== Questão 78 - [SAS/04/2020] - Questão 154 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q154/04/2020]}}\label{qs78}
+Um determinado jogo é composto por cartas distintas entre si que apresentam de um a três objetos. Os objetos presentes em uma mesma carta são iguais em cor, formato e preenchimento. O objetivo do jogo é formar trios de cartas que apresentem objetos com alguma característica em comum.
+
+Sabe-se que, para cada objeto, existem três possibilidades de cor, de formato e de preenchimento.
+
+A quantidade de cartas que compõe esse jogo é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 9.
+  \item 12.
+  \item 27.
+  \item 64.
+  \item 81.
+\end{enumerate}
+\label{qe78}
+\end{blocoquestao}
+% ===== Questão 79 - [SAS/05/2020] - Questão 156 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q156/05/2020]}}\label{qs79}
+Em uma escola de Ensino Médio, serão realizados dois sorteios a fim de premiar, aleatoriamente, duas turmas de alunos com brindes distintos. Sabe-se que essa escola possui 11 turmas de 1\textsuperscript{a} série, 9 turmas de 2\textsuperscript{a} série e 8 turmas de 3\textsuperscript{a} série e que, com o intuito de garantir que serão sorteadas 2 turmas de séries distintas, a escola determinou que a série correspondente à turma sorteada no primeiro sorteio ficará inapta a participar do segundo.
+
+O número de possibilidades para o sorteio das duas turmas é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 259.
+  \item 378.
+  \item 518.
+  \item 756.
+  \item 784.
+\end{enumerate}
+\label{qe79}
+\end{blocoquestao}
+% ===== Questão 80 - [SAS/06/2020] - Questão 140 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q140/06/2020]}}\label{qs80}
+Um dado cúbico com faces numeradas de 1 a 6 é considerado normal quando os números em duas faces opostas somam 7. Desse modo, em um dado normal, o 1 opõe-se ao 6, o 2 opõe-se ao 5, e o 3 opõe-se ao 4.
+
+Uma fábrica de brinquedos pretende inovar na produção de dados para seus jogos e produzirá dados em forma de dodecaedro regular com faces numeradas de 1 a 12.
+
+A quantidade de dados dodecaédricos diferentes que a fábrica poderá produzir satisfazendo a condição de que os números em duas faces opostas somem 13 é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12!
+  \item $\dfrac{1}{5}\cdot 11!$
+  \item $2^6\cdot 6!$
+  \item $2^5\cdot 4!$
+  \item 12
+\end{enumerate}
+\label{qe80}
+\end{blocoquestao}
+% ===== Questão 81 - [SAS/06/2020] - Questão 157 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q157/06/2020]}}\label{qs81}
+No xadrez, normalmente, a torre se move em linha reta horizontal ou vertical, sem poder pular outras peças.
+
+\begin{center}
+  \includegraphics[width=0.3\linewidth]{figuras/SAS-06-2020-q157-enunciado.png}
+\end{center}
+
+Diz-se que uma torre está confrontando outra peça se esta se encontra alinhada horizontal ou verticalmente com a torre.
+
+Em um tabuleiro de xadrez com 64 casas, de quantas maneiras é possível dispor uma torre branca e uma preta sem que ambas se confrontem?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4,096
+  \item 4,032
+  \item 3,136
+  \item 3,072
+  \item 896
+\end{enumerate}
+\label{qe81}
+\end{blocoquestao}
+% ===== Questão 82 - [SAS/07/2020] - Questão 149 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q149/07/2020]}}\label{qs82}
+Uma empresa de telecomunicações instalou em uma cidade seis torres de transmissão de forma que quaisquer três delas não sejam colineares. A posição de cada uma dessas torres foi escolhida de modo que o sistema de transmissão formado, de formato hexagonal, permaneça funcionando mesmo que algumas delas apresentem falhas, desde que as falhas não ocorram em torres vizinhas.
+
+Considerando eventuais falhas apresentadas pelas torres de transmissão, a quantidade de configurações possíveis para que o sistema de transmissão permaneça funcionando é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 9.
+  \item 18.
+  \item 20.
+  \item 64.
+  \item 120.
+\end{enumerate}
+\label{qe82}
+\end{blocoquestao}
+% ===== Questão 83 - [Poliedro/01/2019] - Questão 69 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q69/01/2019]}}\label{qs83}
+A figura a seguir demonstra o teclado numérico de um \textit{smartphone}.
+
+\begin{center}
+  \includegraphics[width=0.18\linewidth]{figuras/Poliedro-01-2019-q69-enunciado.png}
+\end{center}
+
+Uma pessoa pretende ligar para um número de nove dígitos que não está em sua lista de contatos. Ela lembra apenas que o número desse contato contém as seguintes características:
+\begin{itemize}
+  \item os cinco primeiros dígitos são 99123;
+  \item o último dígito é ímpar;
+  \item os outros três dígitos estão em linhas horizontais consecutivas do teclado, sendo que cada um deles ocupa uma linha diferente da dos outros dois.
+\end{itemize}
+O total de números de telefone que atendem a tais condições é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 50.
+  \item 450.
+  \item 900.
+  \item 1\,080.
+  \item 5\,400.
+\end{enumerate}
+\label{qe83}
+\end{blocoquestao}
+% ===== Questão 84 - [SAS/02/2019] - Questão 175 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q175/02/2019]}}\label{qs84}
+Com a intenção de oferecer mais possibilidades de escolha para seus compradores, um vendedor de dados comuns decide pintá-los, de todas as maneiras possíveis, utilizando as cores vermelho, verde e azul. Para deixar sua marca, o vendedor determina que os lados opostos dos dados nunca terão a mesma cor.
+
+Um comprador decide adquirir uma unidade de cada modelo e negocia para que custe R\$ 2{,}50 cada.
+
+O valor total dessa compra é
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 216{,}00.
+  \item R\$ 240{,}00.
+  \item R\$ 540{,}00.
+  \item R\$ 1,215{,}00.
+  \item R\$ 1,822{,}50.
+\end{enumerate}
+\label{qe84}
+\end{blocoquestao}
+% ===== Questão 85 - [SAS/03/2019] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q137/03/2019]}}\label{qs85}
+Uma pessoa precisa marcar dois exames médicos distintos durante o período que vai de 1º a 7 de junho. Devido a problemas de saúde desse paciente, os exames não podem ser marcados para o mesmo dia nem para dias consecutivos.
+
+Nessas condições, a quantidade de formas de marcar esses exames é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 15.
+  \item 21.
+  \item 30.
+  \item 35.
+  \item 42.
+\end{enumerate}
+\label{qe85}
+\end{blocoquestao}
+% ===== Questão 86 - [SAS/03/2019] - Questão 165 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q165/03/2019]}}\label{qs86}
+O Nonograma é um jogo que tem uma malha quadriculada com várias casas que devem ser pintadas de preto ou, caso devam permanecer vazias, marcadas com um xis. Na lateral esquerda de cada linha e no topo de cada coluna, há números que representam a quantidade de casas que devem ser pintadas, como na imagem a seguir.
+
+\begin{center}
+  \includegraphics[width=0.27\linewidth]{figuras/SAS-03-2019-q165-enunciado1.png}
+\end{center}
+
+O objetivo do jogo é descobrir quais são as casas que devem ser pintadas fazendo suposições lógicas. Considere a malha a seguir que está parcialmente preenchida.
+
+\begin{center}
+  \includegraphics[width=0.27\linewidth]{figuras/SAS-03-2019-q165-enunciado2.png}
+\end{center}
+
+Caso o jogador fosse preencher aleatoriamente a parte restante, de acordo com a dica numérica, o número de possibilidades de preenchimento é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2.
+  \item 4.
+  \item 8.
+  \item 15.
+  \item 16.
+\end{enumerate}
+\label{qe86}
+\end{blocoquestao}
+% ===== Questão 87 - [SAS/04/2019] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q137/04/2019]}}\label{qs87}
+O antigo modelo de senha de certo banco continha quatro dígitos e era composto, nesta ordem, por um algarismo par, um algarismo ímpar, um algarismo múltiplo de cinco e um algarismo primo. Como forma de diferenciar seu sistema de segurança, esse banco decidiu criar um novo modelo de senha de quatro dígitos, que deverá ser formado por algarismos distintos.
+
+A diferença entre a quantidade possível de senhas do novo modelo e do modelo antigo é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4,740.
+  \item 4,840.
+  \item 4,940.
+  \item 6,361.
+  \item 9,800.
+\end{enumerate}
+\label{qe87}
+\end{blocoquestao}
+% ===== Questão 88 - [SAS/04/2019] - Questão 152 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q152/04/2019]}}\label{qs88}
+\begin{center}\textbf{RJ é o 1º estado do país a adotar placas de carro modelo Mercosul}\end{center}
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/SAS-04-2019-q152-enunciado.png}
+\end{center}
+
+O Rio de Janeiro será o primeiro estado do Brasil a adotar a placa Mercosul. Os números e letras poderão ser dispostos de maneira aleatória. Na Argentina, por exemplo, adotou-se um padrão ``LL NNN LL'' (sendo L para letras e N para números), a fim de se evitar formação de palavras. No caso do Brasil o padrão inicial será ``LLL NL NN'' para carros e ``LLL NN LN'' para motos.
+
+\begin{flushright}\footnotesize Disponível em: https://www1.folha.uol.com.br. Acesso em: 6 mar. 2019.\end{flushright}
+
+Desde 1990 até atualmente, o padrão para placas de automóveis é LLL-NNNN. Considere as 26 letras do alfabeto e os dez algarismos.
+
+Em relação aos automóveis no Brasil, o padrão de placas atual representa que porcentagem, aproximadamente, da quantidade de placas possíveis no padrão inicialmente adotado do modelo Mercosul?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 26\%
+  \item 30\%
+  \item 34\%
+  \item 38\%
+  \item 43\%
+\end{enumerate}
+\label{qe88}
+\end{blocoquestao}
+% ===== Questão 89 - [SAS/05/2019] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q137/05/2019]}}\label{qs89}
+Seis jogadores titulares de um time de voleibol possuem as camisas numeradas, respectivamente, com: 08, 11, 18, 37, 40 e 51. Esse time revelou ter um ritual para entrar em quadra:
+\begin{itemize}
+  \item O primeiro jogador a entrar na quadra deve vestir uma camisa com número par;
+  \item O último jogador a entrar na quadra deve vestir uma camisa com número primo.
+\end{itemize}
+Ao perceber que sempre ganhava quando realizava esse ritual, o time resolveu manter os jogadores e o ritual de entrada para todos os jogos, promovendo o maior revezamento possível entre as posições dos jogadores.
+
+A maior quantidade possível de jogos dos quais esse time pode participar revezando a posição dos seis jogadores é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 120.
+  \item 144.
+  \item 216.
+  \item 360.
+  \item 720.
+\end{enumerate}
+\label{qe89}
+\end{blocoquestao}
+% ===== Questão 90 - [SAS/05/2019] - Questão 174 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q174/05/2019]}}\label{qs90}
+Uma fabricante de malas lançou dois novos modelos, A e B, cuja segurança é o que chama a atenção para as vendas. O modelo A conta com dois cadeados, de modo que só é possível acessar o conteúdo da mala se os dois cadeados, um após o outro, forem abertos. Cada um desses cadeados contém um segredo composto por três dígitos que variam de 0 a 9. O modelo B possui apenas um cadeado, cujo segredo é uma senha de seis dígitos que, igualmente, variam de 0 a 9.
+
+O cliente que deseja o maior nível de segurança deve optar pelo modelo
+
+\begin{enumerate}[label=\Alph*)]
+  \item B, pois este possui 708 possibilidades a mais de senha que o modelo A.
+  \item A, pois este possui 14,190 possibilidades a mais de senha que o modelo B.
+  \item B, pois este possui 529,983 possibilidades a mais de senha que o modelo A.
+  \item A, pois este possui 367,200 possibilidades a mais de senha que o modelo B.
+  \item B, pois este possui 998,000 possibilidades a mais de senha que o modelo A.
+\end{enumerate}
+\label{qe90}
+\end{blocoquestao}
+% ===== Questão 91 - [SAS/06/2019] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q137/06/2019]}}\label{qs91}
+Um trabalhador, buscando evitar excessos de consumo, reduziu a quantidade de roupas que possuía. Ele ficou com apenas uma roupa para praticar esportes, quatro blusas para poder trabalhar, duas blusas para sair com os amigos, uma calça e uma bermuda. Para evitar usar roupas sujas, ele verificou se a quantidade de possibilidades de ir ao trabalho durante os 5 dias da semana sem usar a mesma blusa dois dias seguidos atenderia às próprias necessidades.
+
+O resultado do cálculo da quantidade de possibilidades que esse trabalhador deve encontrar é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 16.
+  \item 120.
+  \item 243.
+  \item 324.
+  \item 1,024.
+\end{enumerate}
+\label{qe91}
+\end{blocoquestao}
+% ===== Questão 92 - [SAS/06/2019] - Questão 167 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q167/06/2019]}}\label{qs92}
+Certo aplicativo com senha oferece mais de uma opção de entrada para o usuário. Uma dessas opções caracteriza-se pelo envio de um SMS (serviço de mensagem curta) com um código de 4 dígitos numéricos, formado por algarismos de 0 a 9, que funciona para liberar a entrada na conta do usuário. Porém, há uma falha de segurança na entrada por SMS, pois não há um número máximo de tentativas antes de o aplicativo realizar um bloqueio da conta.
+
+Se uma pessoa leva 2 segundos para digitar um número com 4 algarismos, o tempo máximo, em segundo, para que ela acerte um código, aleatoriamente, sem repetir nenhum dos códigos já digitados é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 40,000.
+  \item 20,000.
+  \item 13,122.
+  \item 10,080.
+  \item 10,000.
+\end{enumerate}
+\label{qe92}
+\end{blocoquestao}
+% ===== Questão 93 - [SAS/06/2019] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q168/06/2019]}}\label{qs93}
+Na varanda de um apartamento será colocada uma cortina composta por seis folhas retangulares de vidro idênticas entre si. Em relação à mobilidade, cada folha admite apenas uma das três possibilidades: movimento horizontal, movimento vertical ou posição fixa, mas não é admitido que todas as folhas sejam de posição fixa. A imagem a seguir esboça duas configurações diferentes para a cortina de vidro.
+
+\begin{center}
+  \includegraphics[width=0.6\linewidth]{figuras/SAS-06-2019-q168-enunciado.png}
+\end{center}
+
+Considerando as possibilidades de mobilidade de cada folha da cortina, a quantidade de configurações possíveis para colocá-la na varanda desse apartamento é dada por
+
+\begin{enumerate}[label=\Alph*)]
+  \item $3^6 - 1$
+  \item $6^3 - 1$
+  \item $C_{6,3} - C_{6,1}$
+  \item $A_{6,3} - A_{6,1}$
+  \item $A_{6,3} - C_{3,1}$
+\end{enumerate}
+\label{qe93}
+\end{blocoquestao}
+% ===== Questão 94 - [SAS/02/2018] - Questão 138 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q138/02/2018]}}\label{qs94}
+Uma empresa fabricante de mosaicos utiliza até 5 cores na pintura de cada uma de suas peças. A figura representa um mosaico fabricado pela empresa, que é composto por 8 regiões, sendo 6 triangulares e 2 hexagonais.
+
+\begin{center}
+  \includegraphics[width=0.25\linewidth]{figuras/SAS-02-2018-q138-enunciado.png}
+\end{center}
+
+Para colorir esse mosaico, produzindo-se modelos diversos, as cores são escolhidas de modo que nenhuma região tenha cor igual à de uma região vizinha (que apresenta um lado comum). Mosaicos simétricos não configuram modelos distintos.
+
+Com base no mosaico mostrado, o número de modelos diferentes que podem ser produzidos é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 23,040.
+  \item 40,960.
+  \item 46,080.
+  \item 51,200.
+  \item 81,920.
+\end{enumerate}
+\label{qe94}
+\end{blocoquestao}
+% ===== Questão 95 - [SAS/03/2018] - Questão 152 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q152/03/2018]}}\label{qs95}
+Uma pessoa esqueceu a senha que utiliza para acessar seu computador. No entanto, ela recorda que é uma sequência de quatro algarismos. Ao clicar na opção ``dica de senha'', recebeu a seguinte mensagem:
+
+\begin{center}\fbox{\parbox{0.6\linewidth}{\centering É um número par com algarismos distintos.}}\end{center}
+
+Com a dica fornecida, a quantidade máxima de senhas distintas que seria preciso tentar para acessar o computador é reduzida em quantas unidades?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2,520
+  \item 3,600
+  \item 5,000
+  \item 7,200
+  \item 7,480
+\end{enumerate}
+\label{qe95}
+\end{blocoquestao}
+% ===== Questão 96 - [SAS/04/2018] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q136/04/2018]}}\label{qs96}
+Uma empresa fabrica \textit{kits} contendo seis lápis e seis borrachas de cores sortidas. Em cada \textit{kit}, os 12 objetos ficam dispostos em um arranjo retangular de duas linhas e seis colunas. As borrachas ocupam a primeira linha, e os lápis, a segunda. Cada objeto do \textit{kit} possui uma cor escolhida entre seis disponíveis. As cores dos objetos dispostos em uma mesma linha podem ser iguais, mas objetos em uma mesma coluna sempre têm cores diferentes.
+
+A quantidade de \textit{kits} diferentes que podem ser fabricados é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $6^{12}$
+  \item $30^{6}$
+  \item $12!$
+  \item $\dfrac{12!}{6!\,6!}$
+  \item $\dfrac{12!}{2!\,10!}$
+\end{enumerate}
+\label{qe96}
+\end{blocoquestao}
+% ===== Questão 97 - [SAS/04/2018] - Questão 144 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q144/04/2018]}}\label{qs97}
+\begin{center}\textbf{Placa do Mercosul: entenda como é o item que estará no seu carro até 2023}\end{center}
+
+Novo sistema terá \textit{chip}, código QR e promete padronizar a identificação de veículos entre todos os países do bloco. No caso do Brasil, o padrão inicial será ``LLLNLNN'', sendo L para letras (entre as 26 do alfabeto) e N para algarismos (de 0 a 9). Atualmente, o padrão brasileiro tem o formato ``LLLNNNN''.
+
+\begin{flushright}\footnotesize FELIX, Leonardo. Placa do Mercosul: entenda como é o item que estará no seu carro até 2023. \textit{UOL}, São Paulo, 8 mar. 2018. Disponível em: https://www.uol.com.br. Acesso em: 3 abr. 2018. (adaptado)\end{flushright}
+
+Em relação ao padrão atual, após a implantação do novo formato no Brasil, a quantidade de placas possíveis terá um incremento de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 175,760,000.
+  \item 281,216,000.
+  \item 316,368,000.
+  \item 456,976,000.
+  \item 632,736,000.
+\end{enumerate}
+\label{qe97}
+\end{blocoquestao}
+% ===== Questão 98 - [SAS/04/2018] - Questão 146 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q146/04/2018]}}\label{qs98}
+Uma cidade possui cinco bancos, e cada um deles oferece um sistema de geração de senhas para seus clientes. A tabela a seguir mostra a quantidade de dígitos numéricos (0 a 9) e alfabéticos (26 letras) que compõem a senha dos clientes de cada banco, informando também se é permitida a repetição de dígitos (números ou letras). Em todos os bancos, os dígitos numéricos precedem os alfabéticos.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Banco} & \textbf{Dígitos numéricos} & \textbf{Dígitos alfabéticos} & \textbf{\parbox[c]{3.2cm}{\centering\textbf{Permite repetição de dígitos?}}} \\ \hline
+I & 4 & 2 & Sim \\ \hline
+II & 5 & 1 & Sim \\ \hline
+III & 2 & 4 & Sim \\ \hline
+IV & 1 & 5 & Não \\ \hline
+V & 3 & 3 & Não \\ \hline
+\end{tabular}
+\end{center}
+
+O banco que possui o maior número de opções de senhas distintas é
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe98}
+\end{blocoquestao}
+% ===== Questão 99 - [SAS/05/2018] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q145/05/2018]}}\label{qs99}
+Para se deslocar, de carro, entre duas cidades, A e B, o motorista pode optar por diferentes estradas, de acordo com sua necessidade. A imagem a seguir representa uma visão simplificada dos possíveis trajetos.
+
+\begin{center}
+  \includegraphics[width=0.35\linewidth]{figuras/SAS-05-2018-q145-enunciado.png}
+\end{center}
+
+As linhas representam as estradas, e os pontos de cruzamento dessas linhas correspondem aos centros das cidades da região.
+
+A quantidade de caminhos possíveis partindo-se da cidade A com destino à cidade B e de modo a escolher sempre um caminho mais ao sul é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6.
+  \item 9.
+  \item 10.
+  \item 11.
+  \item 12.
+\end{enumerate}
+\label{qe99}
+\end{blocoquestao}
+% ===== Questão 100 - [SAS/05/2018] - Questão 178 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q178/05/2018]}}\label{qs100}
+Um acidente aconteceu em uma avenida muito movimentada. Um motorista, sem notar que o sinal havia fechado, bateu seu carro em um ciclista e não parou para socorrer a vítima. Um pedestre que estava próximo do acidente viu a placa do veículo e memorizou as três letras: DMB, nessa ordem. Ao depor, contou ao delegado quais eram as letras e se desculpou por não ter visto os algarismos.
+
+Sabendo-se que, no Brasil, as placas dos veículos são formadas por 3 letras, seguidas de quatro algarismos de 0 a 9, qual é o número máximo de placas que a polícia deverá investigar para encontrar o proprietário do veículo que causou o acidente?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3,024
+  \item 5,040
+  \item 6,561
+  \item 10,000
+  \item 60,000
+\end{enumerate}
+\label{qe100}
+\end{blocoquestao}
+% ===== Questão 101 - [SAS/01/2017] - Questão 149 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q149/01/2017]}}\label{qs101}
+\begin{center}
+  \includegraphics[width=0.6\linewidth]{figuras/SAS-01-2017-q149-enunciado.png}
+\end{center}
+
+Uma fábrica de refrigerantes deseja utilizar, nas latinhas de seus produtos, dois ícones de modalidades olímpicas, entre as mostradas na figura anterior. Um deles deve representar um esporte que seja praticado na água (total ou parcialmente), e o outro, não.
+
+Sem distinguir a posição dos ícones nas latinhas, quantas unidades diferentes será possível produzir?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 270
+  \item 290
+  \item 308
+  \item 319
+  \item 324
+\end{enumerate}
+\label{qe101}
+\end{blocoquestao}
+% ===== Questão 102 - [SAS/01/2017] - Questão 152 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q152/01/2017]}}\label{qs102}
+Aline possui três lápis cujas cores são vermelho, amarelo e lilás. Ela desenhou várias flores como a representada a seguir, de forma a pintar cada uma obedecendo às seguintes condições:
+\begin{itemize}
+  \item Cada flor deve estar colorida de forma distinta das demais;
+  \item Cada pétala deve possuir uma cor distinta da cor de suas vizinhas.
+\end{itemize}
+
+\begin{center}
+  \includegraphics[width=0.3\linewidth]{figuras/SAS-01-2017-q152-enunciado.png}
+\end{center}
+
+Satisfazendo às condições descritas anteriormente, quantas flores, no máximo, Aline conseguirá pintar?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $3\cdot 2^{11}$
+  \item $2^{13}$
+  \item $3\cdot 2^{12}$
+  \item $2\cdot 3^{12}$
+  \item $3^{13}$
+\end{enumerate}
+\label{qe102}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Princípio Fundamental da Contagem}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & A & 2 & E & 3 & D & 4 & B & 5 & E \\ \cline{1-10}
+6 & C & 7 & D & 8 & E & 9 & C & 10 & D \\ \cline{1-10}
+11 & E & 12 & A & 13 & D & 14 & C & 15 & D \\ \cline{1-10}
+16 & E & 17 & A & 18 & A & 19 & E & 20 & E \\ \cline{1-10}
+21 & E & 22 & E & 23 & C & 24 & C & 25 & E \\ \cline{1-10}
+26 & E & 27 & C & 28 & C & 29 & A & 30 & B \\ \cline{1-10}
+31 & B & 32 & D & 33 & A & 34 & B & 35 & D \\ \cline{1-10}
+36 & B & 37 & D & 38 & C & 39 & D & 40 & D \\ \cline{1-10}
+41 & A & 42 & C & 43 & C & 44 & D & 45 & E \\ \cline{1-10}
+46 & C & 47 & C & 48 & C & 49 & B & 50 & C \\ \cline{1-10}
+51 & A & 52 & D & 53 & D & 54 & D & 55 & D \\ \cline{1-10}
+56 & A & 57 & E & 58 & C & 59 & B & 60 & E \\ \cline{1-10}
+61 & C & 62 & B & 63 & C & 64 & A & 65 & C \\ \cline{1-10}
+66 & A & 67 & E & 68 & A & 69 & C & 70 & E \\ \cline{1-10}
+71 & C & 72 & E & 73 & A & 74 & D & 75 & B \\ \cline{1-10}
+76 & B & 77 & C & 78 & E & 79 & C & 80 & D \\ \cline{1-10}
+81 & C & 82 & B & 83 & D & 84 & C & 85 & C \\ \cline{1-10}
+86 & B & 87 & B & 88 & D & 89 & B & 90 & E \\ \cline{1-10}
+91 & D & 92 & B & 93 & A & 94 & A & 95 & E \\ \cline{1-10}
+96 & B & 97 & B & 98 & D & 99 & D & 100 & D \\ \cline{1-10}
+101 & C & 102 & A \\ \cline{1-4}
+\end{longtable}
+
+
+\end{document}

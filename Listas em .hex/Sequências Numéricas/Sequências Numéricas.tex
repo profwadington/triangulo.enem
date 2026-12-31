@@ -1,0 +1,1442 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{noto}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Sequências Numéricas - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Bernoulli/01/2026] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q145/01/2026]}}\label{qs1}
+O número de Champernowne ($C_{10}$) foi proposto por David Champernowne no ano de 1933 e consiste em um número irracional dado pela concatenação, após a vírgula, da sequência dos números naturais, como mostrado a seguir:
+\[ 0{,}1234567891011\ldots \]
+
+\begin{flushright}\footnotesize Disponível em: https://www.astropt.org. Acesso em: 3 nov. 2025 (adaptado).\end{flushright}
+
+Durante as comemorações de aniversário de 75 anos de um curso de Matemática, a senha do \textit{wi-fi} da sala de informática foi configurada com 8 dígitos, iniciando no 75º algarismo da parte decimal do $C_{10}$.
+
+O último algarismo dessa senha é o número
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2.
+  \item 3.
+  \item 4.
+  \item 5.
+  \item 8.
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [Bernoulli/02/2026] - Questão 171 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q171/02/2026]}}\label{qs2}
+Em uma praça, foi instalada uma ornamentação natalina que consiste em 8 linhas de pontos de luz que aumentam de quantidade do topo para a base de acordo com o padrão descrito no quadro a seguir, no qual os círculos representam os pontos de luz.
+
+\begin{center}
+  \includegraphics[width=16.3cm]{figuras/Bernoulli-02-2026-q171-enunciado.png}
+\end{center}
+
+Quantos pontos de luz foram utilizados na base desse ornamento natalino?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 128
+  \item 129
+  \item 130
+  \item 256
+  \item 257
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+
+% ===== Questão 3 - [Bernoulli/04/2026] - Questão 144 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q144/04/2026]}}\label{qs3}
+Os números de Hamming são do tipo $H = 2^i \cdot 3^j \cdot 5^k$, em que $i$, $j$ e $k$ são números naturais maiores ou iguais a zero e formam uma sequência infinita. O conjunto crescente a seguir explicita os dez primeiros números de Hamming.
+\[ H = \{1, 2, 3, 4, 5, 6, 8, 9, 10, 12\ldots\} \]
+
+\begin{flushright}\footnotesize Disponível em: https://rosettacode.org/wiki/. Acesso em: 17 mar. 2026 (adaptado).\end{flushright}
+
+Considerando a continuação do conjunto, a soma do 11º com o 12º elemento é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 27.
+  \item 29.
+  \item 30.
+  \item 31.
+  \item 33.
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+
+% ===== Questão 4 - [Poliedro/01/2026] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q163/01/2026]}}\label{qs4}
+A senha para desbloquear a última fase de um jogo de computador é o 10º termo da sequência de números naturais 5, 7, 11, 19, 35, \ldots\ .
+
+Ana, Bia e Caio são três jogadores que acreditam ter descoberto a lógica para encontrar essa senha, cada qual com um raciocínio próprio. De acordo com:
+\begin{itemize}
+  \item Ana, cada termo da sequência, a partir do 2º, é igual ao dobro do termo anterior subtraído de 3 unidades;
+  \item Bia, os resultados da diferença entre dois termos consecutivos formam a sucessão dos números pares;
+  \item Caio, os resultados da diferença entre dois termos consecutivos formam a sucessão das potências do número 2.
+\end{itemize}
+
+Dado que pelo menos um dos jogadores acertou, de fato, a lógica por trás da sequência, conclui-se que
+
+\begin{enumerate}[label=\Alph*)]
+  \item apenas Bia desbloqueou a última fase com a senha 95.
+  \item apenas Ana e Bia desbloquearam a última fase com a senha 1027.
+  \item todos desbloquearam a última fase com a senha 515.
+  \item apenas Ana e Caio desbloquearam a última fase com a senha 2051.
+  \item apenas Ana e Caio desbloquearam a última fase com a senha 1027.
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+
+% ===== Questão 5 - [Poliedro/04/2026] - Questão 152 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q152/04/2026]}}\label{qs5}
+Em uma competição de robótica, um pequeno robô será programado para realizar o trajeto destacado no plano cartesiano a seguir, iniciando o deslocamento a partir da origem (0, 0).
+
+\begin{center}
+  \includegraphics[width=8.5cm]{figuras/Poliedro-04-2026-q152-enunciado1.png}
+\end{center}
+
+O programa de computador que comanda esse robô identifica padrões de movimento que se repetem para simplificar a representação do trajeto completo. Para isso, os símbolos R e $n$ são utilizados para delimitar uma sequência de letras que descreve o trecho que se repete $n$ vezes até completar todo o trajeto. As possíveis letras e os significados delas (no plano cartesiano) são: B (deslocar uma unidade para baixo), C (deslocar uma unidade para cima), D (deslocar uma unidade para a direita) e E (deslocar uma unidade para a esquerda). Por exemplo, no programa em questão, o trajeto mostrado a seguir é representado como RDC2, dado que, por duas vezes, o robô se move uma unidade para a direita seguida de uma unidade para cima.
+
+\begin{center}
+  \includegraphics[width=4.0cm]{figuras/Poliedro-04-2026-q152-enunciado2.png}
+\end{center}
+
+Com relação ao trajeto maior que deverá ser feito para a competição, uma possível representação do deslocamento completo do robô será dada, no programa de computador, por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item RDDD3
+  \item RDCD2
+  \item RDCDD3
+  \item RDCDDB3
+  \item RCDDBDCD2
+\end{enumerate}
+\label{qe5}
+\end{blocoquestao}
+
+% ===== Questão 6 - [Somos/05/2026] - Questão 152 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q152/05/2026]}}\label{qs6}
+Em uma loja cerealista, os produtos são recebidos em caixas, nas quais se carimba um código. Esse código informa uma estimativa sobre o peso das caixas:
+\begin{itemize}
+  \item Caixas muito leves recebem a marcação 01.
+  \item Caixas leves recebem a marcação 20.
+  \item Caixas de peso médio recebem a marcação 31.
+  \item Caixas pesadas recebem a marcação 43.
+  \item Caixas muito pesadas recebem a marcação 54.
+\end{itemize}
+
+Durante o recebimento de uma nova carga, o funcionário responsável carrega as caixas sempre começando por uma muito leve, seguindo para uma leve, depois para uma de peso médio, então para uma pesada, em sequência para uma muito pesada, voltando para uma muito leve, e assim sucessivamente.
+
+Dessa forma, como ele costuma observar o carimbo de cada caixa carregada, o 35º algarismo observado por ele durante o recebimento dessa carga será
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0.
+  \item 1.
+  \item 3.
+  \item 4.
+  \item 5.
+\end{enumerate}
+\label{qe6}
+\end{blocoquestao}
+
+% ===== Questão 7 - [SAS/01/2026] - Questão 149 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q149/01/2026]}}\label{qs7}
+Um condomínio de casas iniciou um projeto de instalação de painéis solares para a geração de energia. Na fase inicial desse projeto, foram instalados 16 painéis idênticos, de mesmo tamanho, dispostos em formato quadrangular, conforme apresentado na Fase 1 da figura. A cada nova fase, houve ampliação da instalação, mantendo-se o mesmo tipo de painel e aumentando-se a quantidade instalada de maneira que o formato quadrangular permanecesse, conforme o padrão apresentado na figura a seguir.
+
+\begin{center}
+  \includegraphics[width=6.9cm]{figuras/SAS-01-2026-q149-enunciado.png}
+\end{center}
+
+Fase 1 Fase 2 Fase 3
+
+A gestão do condomínio planejava instalar uma quantidade total de painéis, que seria atingida na fase 10 do projeto. Contudo, por uma decisão estratégica, essa quantidade precisou ser acrescida em 56 unidades, o que alterou o número necessário de fases para a conclusão.
+
+Nessas condições, o projeto foi concluído na fase
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12.
+  \item 13.
+  \item 15.
+  \item 17.
+  \item 18.
+\end{enumerate}
+\label{qe7}
+\end{blocoquestao}
+
+% ===== Questão 8 - [SAS/03/2026] - Questão 164 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q164/03/2026]}}\label{qs8}
+Uma central de atendimento classifica os chamados recebidos de acordo com o tipo de demanda, utilizando as seguintes siglas: A, para problema de acesso; S, para solicitação de suporte; M, para pedido de migração de sistema; C, para demanda de configuração de sistema; e D, para dúvidas.
+
+Após a classificação, os chamados são organizados em uma fila a fim de serem solucionados pelos atendentes. Essa fila segue um padrão cíclico de priorização, que se repete continuamente na seguinte sequência: A – S – A – S – M – C – C – D – D. Esse ciclo é adotado como padrão pelo sistema de gerenciamento de chamados, com o objetivo de assegurar que todos os tipos de demanda sejam atendidos de forma equilibrada ao longo dos dias.
+
+A central estabelece que, a cada dia útil, devem ser solucionados exatamente 15 chamados. Considere que, na segunda-feira de determinada semana, a lista de chamados pendentes iniciava conforme a sequência apresentada, isto é, o primeiro chamado correspondia ao primeiro termo da sequência, o segundo chamado ao segundo termo, e assim sucessivamente.
+
+Com base nisso, qual foi o tipo de demanda do primeiro chamado solucionado na quarta-feira?
+
+\begin{enumerate}[label=\Alph*)]
+  \item Problema de acesso.
+  \item Solicitação de suporte.
+  \item Pedido de migração de sistema.
+  \item Demanda de configuração de sistema.
+  \item Dúvidas.
+\end{enumerate}
+\label{qe8}
+\end{blocoquestao}
+
+% ===== Questão 9 - [SAS/05/2026] - Questão 159 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q159/05/2026]}}\label{qs9}
+Em um centro de distribuição industrial, a disposição de recipientes cilíndricos é feita formando um hexágono regular. A cada nova etapa de ampliação do estoque, uma nova camada completa de recipientes é acrescentada ao redor do arranjo existente, preservando o padrão hexagonal, conforme ilustra a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=8.5cm]{figuras/SAS-05-2026-q159-enunciado.png}
+\end{center}
+
+Na primeira etapa, há apenas 1 recipiente central. Já na segunda e na terceira, o número total de recipientes passa a ser 7 e 19, respectivamente. As etapas posteriores seguem rigorosamente o mesmo padrão geométrico de crescimento.
+
+Nesse caso, o número total de recipientes na 10ª etapa será igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 217.
+  \item 270.
+  \item 271.
+  \item 301.
+  \item 331.
+\end{enumerate}
+\label{qe9}
+\end{blocoquestao}
+
+% ===== Questão 10 - [Bernoulli/00/2025] - Questão 180 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q180/00/2025]}}\label{qs10}
+O bingo é um jogo no qual bolas numeradas são colocadas dentro de um globo e sorteadas uma a uma. A cada rodada, um número é sorteado e o jogador verifica se esse número está na sua cartela. O jogador completa sua cartela marcando nela os números sorteados que tiver. Uma cartela de bingo com doze números foi criada a partir de uma sequência que obedece ao seguinte padrão: a sequência contém os múltiplos de 3, em ordem crescente, a partir do número 9. Se um dos números da sequência também for múltiplo de 4, ele é substituído pelo menor número primo possível, sem repetir nenhum número.
+
+Com base nas informações apresentadas, os três últimos números dessa cartela são, respectivamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3, 39 e 42.
+  \item 5, 39 e 42.
+  \item 30, 33 e 5.
+  \item 33, 5 e 39.
+  \item 36, 39 e 42.
+\end{enumerate}
+\label{qe10}
+\end{blocoquestao}
+
+% ===== Questão 11 - [Bernoulli/01/2025] - Questão 159 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q159/01/2025]}}\label{qs11}
+Um atleta, praticando para uma competição de corrida, treina todos os dias, variando as distâncias percorridas: 2 km no primeiro dia, 5 km no segundo, 8 km no terceiro, 9 km no quarto e 10 km no quinto dia. No sexto dia de treinamento, o atleta volta a percorrer 2 km, no sétimo dia, 5 km, e assim sucessivamente, sempre nessa ordem das cinco distâncias e sem falhar nenhum dos sete dias da semana. Seu objetivo é, ao final do treinamento, ter percorrido uma distância total de 500 km.
+
+O objetivo do atleta será alcançado ao final do
+
+\begin{enumerate}[label=\Alph*)]
+  \item 70° dia de treino.
+  \item 71° dia de treino.
+  \item 72° dia de treino.
+  \item 74° dia de treino.
+  \item 75° dia de treino.
+\end{enumerate}
+\label{qe11}
+\end{blocoquestao}
+
+% ===== Questão 12 - [Bernoulli/02/2025] - Questão 160 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q160/02/2025]}}\label{qs12}
+Em um jogo de cartas, cada competidor retira uma carta contendo os cinco primeiros valores de uma sequência numérica que obedeça a algum padrão, e deve encontrar sobre a mesa uma carta com dois valores que completem a sequência sorteada, segundo o padrão estabelecido. Em uma rodada desse jogo, a carta sorteada por um dos competidores tem os valores 2, 5, 10, 17 e 26, e existem cinco opções de carta sobre a mesa, com os seguintes valores para completar a sequência sorteada:
+
+\begin{itemize}
+  \item Opção I: 29 e 32.
+  \item Opção II: 31 e 38.
+  \item Opção III: 35 e 44.
+  \item Opção IV: 37 e 50.
+  \item Opção V: 43 e 52.
+\end{itemize}
+
+A carta que completa essa sequência, obedecendo ao padrão, é a da opção
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe12}
+\end{blocoquestao}
+
+% ===== Questão 13 - [Evolucional/02/2025] - Questão 144 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q144/02/2025]}}\label{qs13}
+Algumas plantas vasculares apresentam um padrão geométrico: suas folhas são compostas por vários folíolos, que, por sua vez, se dividem em foliólulos, ainda menores. Esse padrão de repetição é uma característica marcante dos fractais, presentes na natureza e em diversas formas de vida, como ilustrado na figura a seguir:
+
+\begin{center}
+  \includegraphics[width=7cm]{figuras/Evolucional-02-2025-q144-enunciado1.png}
+\end{center}
+
+Uma planta tem folhas compostas por folíolos e foliólulos, semelhante aos fractais, mas que seguem o seguinte padrão:
+
+\begin{center}
+  \includegraphics[width=8cm]{figuras/Evolucional-02-2025-q144-enunciado2.png}
+\end{center}
+
+Considerando o padrão, quantos folíolos a folha seguinte apresentará?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3
+  \item 5
+  \item 7
+  \item 9
+  \item 11
+\end{enumerate}
+\label{qe13}
+\end{blocoquestao}
+% ===== Questão 14 - [Evolucional/06/2025] - Questão 165 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q165/06/2025]}}\label{qs14}
+Para que conclua seu cadastro em um site da internet, uma pessoa deseja formular uma nova senha com 9 dígitos, para uso pessoal, de modo que consiga lembrá-la mais facilmente. Ela decide que a senha deve começar com o dia de seu aniversário, 16, e seguir com os próximos dígitos como a soma dos seus dois antecessores. Ou seja, o próximo dígito, após 16, deve ser $1 + 6 = 7$, e assim por diante. Logo, os três primeiros dígitos são $1 - 6 - 7$. Além disso, se a soma resultar em um número de dois algarismos, ambos devem ser colocados, exceto quando o número de dígitos totais da senha for um fator limitante.
+
+Quais são os últimos seis dígitos, em ordem, da senha cadastrada?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $1-3-4-7-1-1$
+  \item $1-8-9-1-1-2$
+  \item $3-0-3-3-6-9$
+  \item $4-2-6-8-5-4$
+  \item $8-9-1-0-1-2$
+\end{enumerate}
+\label{qe14}
+\end{blocoquestao}
+% ===== Questão 15 - [Poliedro/01/2025] - Questão 163 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q163/01/2025]}}\label{qs15}
+Um estudante de um curso de animação utilizou o computador para criar um desenho animado em que a personagem mantém-se subindo e descendo a mesma sequência de escadas repetidamente, sempre para a direita, como mostra a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=10.6cm]{figuras/Poliedro-01-2025-q163-enunciado.png}
+\end{center}
+
+No início da animação, a personagem sobe três degraus e desce três degraus para transpor a primeira escada. Em seguida, ela repete os mesmos movimentos para atravessar a segunda escada, a terceira escada, e assim sucessivamente. Considere que esse desenho animado criado no computador pode ser exibido, sem interrupção, por tanto tempo quanto for necessário.
+
+Após mudar de degrau pela 2\,025$^{a}$ vez, em qual posição de uma escada a personagem vai estar?
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-01-2025-q163-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-01-2025-q163-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-01-2025-q163-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-01-2025-q163-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-01-2025-q163-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe15}
+\end{blocoquestao}
+
+% ===== Questão 16 - [Somos/05/2025] - Questão 154 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q154/05/2025]}}\label{qs16}
+\begin{center}\textbf{A sequência ISO}\end{center}
+
+1, 2, 4, 8, 16, ... O que vem a seguir? É tentador saltar para conclusões e chutar 32. Mas suponha que eu lhe diga que a sequência que tenho em mente é
+
+\begin{center}1 \quad 2 \quad 4 \quad 8 \quad 16 \quad 77 \quad 145 \quad 668\end{center}
+
+[...]
+
+A regra é: “Inverter, Somar, Ordenar”. Por “ordenar” refiro-me a rearranjar em ordem crescente. Qualquer zero é omitido. Por exemplo:
+
+\begin{itemize}
+  \item 16 + 61 = 77 já está na ordem numérica
+  \item 77 + 77 = 154, reordenando: 145
+  \item 145 + 541 = 686, reordenando: 668
+  \item 668 + 866 = 1\,534, reordenando: 1\,345
+\end{itemize}
+
+\begin{flushright}\footnotesize STEWART, I. Os mistérios matemáticos do Professor Stewart: Resolvidos por Hemlock Soames e o dr. Watsup. Rio de Janeiro: Zahar, 2015.\end{flushright}
+
+p. 35, 277.
+
+O décimo termo da sequência ISO é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 124.
+  \item 512.
+  \item 1\,024.
+  \item 2\,690.
+  \item 6\,677.
+\end{enumerate}
+\label{qe16}
+\end{blocoquestao}
+
+% ===== Questão 17 - [SAS/02/2025] - Questão 149 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q149/02/2025]}}\label{qs17}
+Uma organização ambiental está monitorando a população de uma espécie ameaçada de extinção em determinada região. Inicialmente, foi observada a presença de 20 espécimes. Após a implementação de medidas de conservação, foi percebido que a população dobrou de tamanho após o primeiro semestre e que, ao longo dos quatro semestres seguintes, o aumento no número de indivíduos decaiu, de modo que a população passou a ser de 70, 130, 250 e 490, nessa ordem.
+
+Considerando que o padrão de crescimento se mantenha, o número de indivíduos dessa espécie após o sexto semestre de monitoramento será de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 970.
+  \item 980.
+  \item 1\,280.
+  \item 1\,930.
+  \item 1\,960.
+\end{enumerate}
+\label{qe17}
+\end{blocoquestao}
+
+% ===== Questão 18 - [Somos/03/2025] - Questão 136 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q136/03/2025]}}\label{qs18}
+Uma pessoa sedentária, ciente da necessidade de começar a fazer exercícios físicos para melhorar sua saúde, começou a fazer caminhadas diárias pela manhã. Como não fazia nenhum tipo de atividade física há muito tempo, resolveu começar aos poucos e ir aumentando a quantidade de metros percorridos a cada dia. Como forma de incentivo, resolveu anotar as informações em uma tabela, que se encontra a seguir:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Dia} & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} \\ \hline
+Metros & 800 & 950 & 1\,120 & 1\,310 \\ \hline
+\end{tabular}
+\end{center}
+
+Se o padrão estabelecido por ela continuar durante todo o primeiro mês, qual a quantidade de km essa pessoa terá percorrido no 7$^{o}$ dia?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}70
+  \item 1{,}88
+  \item 2{,}00
+  \item 2{,}39
+  \item 2{,}43
+\end{enumerate}
+\label{qe18}
+\end{blocoquestao}
+
+% ===== Questão 19 - [Somos/03/2025] - Questão 139 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q139/03/2025]}}\label{qs19}
+Em um condomínio à beira-mar há uma rua que tem todas as casas do mesmo lado, de frente para a praia.
+
+\begin{center}
+  \includegraphics[width=10.7cm]{figuras/Somos-03-2025-q139-enunciado.png}
+\end{center}
+
+Essas casas têm uma numeração interessante, pois foi idealizada por um matemático.
+
+Os números das demais casas seguem esse mesmo padrão numérico crescente.
+
+Qual será o número da 8$^{a}$ casa dessa rua?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 23
+  \item 32
+  \item 45
+  \item 64
+  \item 65
+\end{enumerate}
+\label{qe19}
+\end{blocoquestao}
+
+% ===== Questão 20 - [Somos/04/2025] - Questão 160 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q160/04/2025]}}\label{qs20}
+Um número N é considerado um “número triangular” quando for possível montar um triângulo equilátero com N circunferências de mesmo raio, sendo ele igual a um, adjacentes entre si em seu interior. Por exemplo, o número 1 é um número triangular, pois com 1 unidade é possível representar um triângulo equilátero de lado medindo 1 unidade. O número 6 também, pois com 6 unidades é possível representar um triângulo equilátero cujo lado mede 3 unidades. A seguir, temos a representação geométrica da sequência dos quatro primeiros números triangulares: 1, 3, 6 e 10, respectivamente.
+
+\begin{center}
+  \includegraphics[width=10.5cm]{figuras/Somos-04-2025-q160-enunciado.png}
+\end{center}
+
+Sendo assim, qual é a soma do 8$^{o}$ com o 10$^{o}$ número da sequência dos números triangulares?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 91
+  \item 81
+  \item 55
+  \item 54
+  \item 18
+\end{enumerate}
+\label{qe20}
+\end{blocoquestao}
+
+% ===== Questão 21 - [SAS/05/2025] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q177/05/2025]}}\label{qs21}
+Uma fábrica de carrinhos de controle remoto tem 180 dias para realizar uma encomenda. A fim de otimizar a produção, foi decidido que ela produziria, diariamente, um dos três modelos encomendados: Buggy (B), Hatch (H) e Picape (P), seguindo o ciclo apresentado no quadro a seguir, o qual se repete a cada 8 dias.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|}
+\hline
+\textbf{Dia} & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} \\ \hline
+Modelo & H & B & B & B & P & P & B & P \\ \hline
+\end{tabular}
+\end{center}
+
+Considerando que a encomenda foi finalizada no prazo exato, os modelos de carro produzidos nos três últimos dias de produção foram, respectivamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item Hatch, Buggy e Buggy.
+  \item Buggy, Buggy e Buggy.
+  \item Buggy, Picape e Picape.
+  \item Picape, Picape e Buggy.
+  \item Picape, Buggy e Picape.
+\end{enumerate}
+\label{qe21}
+\end{blocoquestao}
+
+% ===== Questão 22 - [SAS/06/2025] - Questão 149 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q149/06/2025]}}\label{qs22}
+Na praça principal de uma cidade, foi instalado um painel interativo que informa as horas e as condições climáticas da região, com uma iluminação dinâmica, proporcionando um efeito visual atrativo. O sistema de iluminação opera em um ciclo fixo de cores. A sequência de cores exibida pelo painel segue o padrão apresentado no quadro a seguir e inicia diariamente às 00h01min com a primeira cor.
+
+\begin{center}
+{\small\setlength{\tabcolsep}{3pt}\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+\hline
+\textbf{Tempo (min)} & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} & \textbf{9} \\ \hline
+Cor & Verde & Amarelo & Azul & Laranja & Branco & Verde & Amarelo & Laranja & Branco \\ \hline
+\end{tabularx}}
+\end{center}
+
+Ao ser concluída, essa sequência é repetida continuamente pelo painel ao longo do dia.
+
+Às 02h37min, a cor exibida pelo painel é a
+
+\begin{enumerate}[label=\Alph*)]
+  \item verde.
+  \item amarela.
+  \item azul.
+  \item laranja.
+  \item branca.
+\end{enumerate}
+\label{qe22}
+\end{blocoquestao}
+
+% ===== Questão 23 - [Bernoulli/01/2024] - Questão 176 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q176/01/2024]}}\label{qs23}
+A sequência de Fibonacci é uma sucessão de números que aparece codificada em muitos fenômenos da natureza. Descrita no final do século XII pelo matemático italiano Leonardo Fibonacci, ela é infinita e começa com 0 e 1. Os números seguintes são sempre a soma dos dois números imediatamente anteriores a eles. Portanto, os cinco primeiros termos dessa sequência são 0, 1, 1, 2, 3.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://super.abril.com.br\textgreater{}. Acesso em: 20 out. 2023 (Adaptação).\end{flushright}
+
+Com base nas informações apresentadas, a razão entre o 10º e o 9º termos dessa sequência fornece um valor mais próximo de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}14.
+  \item 1{,}20.
+  \item 1{,}50.
+  \item 1{,}62.
+  \item 1{,}67.
+\end{enumerate}
+\label{qe23}
+\end{blocoquestao}
+
+% ===== Questão 24 - [Bernoulli/02/2024] - Questão 138 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q138/02/2024]}}\label{qs24}
+Um número natural é dito triangular quando, através de pontos, pode ser organizado de modo que forme triângulos com lados iguais. A imagem a seguir mostra os quatro primeiros números triangulares, 1, 3, 6 e 10.
+
+\begin{center}
+  \includegraphics[width=9.8cm]{figuras/Bernoulli-02-2024-q138-enunciado.png}
+\end{center}
+
+Descobre-se se um número é triangular através da expressão $\dfrac{n(n + 1)}{2}$, em que n é um número natural.
+
+Assim, para n = 1, encontra-se que 1 é triangular, para n = 2, tem-se que 3 é triangular, para n = 3, encontra-se que 6 é triangular, para n = 4, tem-se que 10 é triangular, e assim sucessivamente.
+
+De acordo com a expressão, o quinto número triangular é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 13.
+  \item 15.
+  \item 21.
+  \item 28.
+  \item 36.
+\end{enumerate}
+\label{qe24}
+\end{blocoquestao}
+
+% ===== Questão 25 - [Bernoulli/02/2024] - Questão 141 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q141/02/2024]}}\label{qs25}
+\begin{center}\textbf{O Hotel Hilbert}\end{center}
+
+O gerente do Hotel Hilbert, que tem infinitos quartos, numerados com os números inteiros positivos {1, 2, 3, ...}, está tratando o problema de acomodar novos hóspedes quando o hotel já tem infinitos hóspedes. Cada hóspede está em um quarto. Observa-se que o gerente fala que o hotel está lotado, no sentido de que há infinitos hóspedes, mas não no sentido de que não caibam mais hóspedes. Quando um ônibus com infinitos passageiros procura o hotel, o gerente realoca seus hóspedes, sendo que cada hóspede vai para um quarto cujo número é o dobro do número do seu quarto atual. Feito isso, todos os quartos de número ímpar ficam vagos e, portanto, o Hotel Hilbert dispõe de infinitas vagas e pode hospedar todos os passageiros do ônibus.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://m3.ime.unicamp.br\textgreater{}. Acesso em: 20 out. 2023 (Adaptação).\end{flushright}
+
+O gerente do hotel colocou todos os passageiros do ônibus em uma fila. Sabe-se que, após a realocação dos hóspedes, o primeiro passageiro da fila foi alocado no primeiro quarto disponível; o segundo passageiro, no segundo quarto disponível; e assim por diante.
+
+Se n (com n $\geq$ 1) é a posição do passageiro na fila, a numeração do seu quarto será dada por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2$^{n}$
+  \item 2n
+  \item n − 1
+  \item 2n − 1
+  \item 2$^{n}$ − 1
+\end{enumerate}
+\label{qe25}
+\end{blocoquestao}
+
+% ===== Questão 26 - [Poliedro/04/2024] - Questão 149 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q149/04/2024]}}\label{qs26}
+Um curso preparatório para vestibulares dividiu o seu material da área de Matemática em seis áreas: Álgebra (A), Trigonometria (T), Probabilidade (P), Geometria (G), Estatística (E) e Lógica (L). Os plantões de dúvida de Matemática nesse curso foram organizados com dias exclusivamente dedicados a cada uma dessas áreas, de acordo com a sequência A – T – P – G – E – L, que se repete continuamente de segunda a sexta, mesmo em dias de feriado. Desse modo, semanas consecutivas nunca se iniciam com plantões da mesma área. O calendário a seguir mostra como se deu a distribuição dos plantões de Matemática desse curso durante o mês de abril deste ano.
+
+\begin{center}\textbf{Abril 2024}\end{center}
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Segunda} & \textbf{Terça} & \textbf{Quarta} & \textbf{Quinta} & \textbf{Sexta} \\ \hline
+1 – A & 2 – T & 3 – P & 4 – G & 5 – E \\ \hline
+8 – L & 9 – A & 10 – T & 11 – P & 12 – G \\ \hline
+15 – E & 16 – L & 17 – A & 18 – T & 19 – P \\ \hline
+22 – G & 23 – E & 24 – L & 25 – A & 26 – T \\ \hline
+29 – P & 30 – G &  &  &  \\ \hline
+\end{tabular}
+\end{center}
+
+Nessas condições, a última sequência de cinco plantões de Matemática no mês de junho de 2024 foi dada por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item A, T, P, G, E
+  \item T, P, G, E, L
+  \item P, G, E, L, A
+  \item G, E, L, A, T
+  \item E, L, A, T, P
+\end{enumerate}
+\label{qe26}
+\end{blocoquestao}
+
+% ===== Questão 27 - [Poliedro/02/2024] - Questão 147 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q147/02/2024]}}\label{qs27}
+Uma sequência numérica tem a seguinte lei de formação: o n-ésimo termo é igual ao resto da divisão de n por 7. Por exemplo, o 23$^{o}$ termo da sequência é 2, pois 23 $\div$ 7 = 3 ⋅ 7 + 2, ou seja, deixa resto 2 na divisão por 7.
+
+Como os termos dessa sequência são dados pelos possíveis restos obtidos da divisão por 7, eles só podem ser iguais a 0, 1, 2, 3, 4, 5 ou 6. Além disso, sabe-se que o resto da divisão de um número menor por outro número maior é o próprio número menor.
+
+Nessas condições, quando o termo 6 aparecer na sequência pela 17$^{a}$ vez, será como o
+
+\begin{enumerate}[label=\Alph*)]
+  \item 102$^{o}$ termo da sequência.
+  \item 113$^{o}$ termo da sequência.
+  \item 118$^{o}$ termo da sequência.
+  \item 119$^{o}$ termo da sequência.
+  \item 125$^{o}$ termo da sequência.
+\end{enumerate}
+\label{qe27}
+\end{blocoquestao}
+
+% ===== Questão 28 - [Bernoulli/07/2024] - Questão 155 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q155/07/2024]}}\label{qs28}
+\begin{center}\textbf{“Arranha-solo”: México aposta em}\end{center}
+
+\begin{center}\textbf{empreendimentos sob a terra}\end{center}
+
+Um dos projetos mais polêmicos se chama Rascasuelos (Arranha-solo), e consiste em construir uma pirâmide invertida de 65 andares subterrâneos para abrigar escritórios e lojas sob a principal praça do país, a Zócalo, na capital mexicana.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.terra.com.br\textgreater{}. Acesso em: 18 abr. 2022 (Adaptação).\end{flushright}
+
+Supõe-se que, no subsolo desse prédio, haja três seções: os primeiros 15 andares a partir do nível do solo seriam para lojas, os 20 andares seguintes seriam para residências e os demais para escritórios.
+
+Dessa maneira, caso o primeiro andar subterrâneo seja numerado como –1 e os andares seguintes recebam numerações consecutivas e decrescentes, o segundo andar de escritórios será o de número
+
+\begin{enumerate}[label=\Alph*)]
+  \item –17.
+  \item –22.
+  \item –37.
+  \item –52.
+  \item –64.
+\end{enumerate}
+\label{qe28}
+\end{blocoquestao}
+
+% ===== Questão 29 - [Somos/01/2024] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q137/01/2024]}}\label{qs29}
+Com o objetivo de fazer a recuperação ambiental da fazenda da sua família, a agrônoma Muriel organizou um mutirão com seus amigos. Ela dividiu os voluntários em equipes, de forma que cada grupo realizasse o plantio de mudas em diferentes áreas da fazenda. Também, estimou o número de fileiras em que as mudas deverão ser colocadas e fez uma planilha para guiar as equipes. Observando a tabela, nota-se que a variedade de mudas depende da quantidade de fileiras de plantio.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Número de fileiras} & \textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} & \textbf{9} \\ \hline
+Variedade de mudas & 6 & 11 & 17 & 24 & 32 \\ \hline
+\end{tabular}
+\end{center}
+
+Por fim, toda a equipe se reunirá e realizará o plantio na maior área da fazenda. Para isso, serão necessárias 15 fileiras.
+
+Seguindo o padrão da tabela apresentada, a variedade de mudas deve ser de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 41 mudas.
+  \item 75 mudas.
+  \item 101 mudas.
+  \item 116 mudas.
+  \item 120 mudas.
+\end{enumerate}
+\label{qe29}
+\end{blocoquestao}
+
+% ===== Questão 30 - [Somos/02/2024] - Questão 158 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q158/02/2024]}}\label{qs30}
+A Secretaria de Educação de uma pequena cidade distribuiu pacotes com materiais escolares, confeccionados pelos professores, para que os alunos dessa cidade pudessem estudar durante o período de pandemia. O gráfico apresenta a quantidade de pacotes contendo os materiais que foram distribuídos ao longo dos oito primeiros dias de determinado mês.
+
+\begin{center}
+  \includegraphics[width=10.2cm]{figuras/Somos-02-2024-q158-enunciado.png}
+\end{center}
+
+A quantidade de pacotes entregues por dia segue um mesmo padrão estipulado pela Secretaria de Educação. Sendo assim, observando os dados apresentados no gráfico e sabendo que cada aluno recebe apenas um pacote com os materiais, a Secretaria de Educação sabe o total de alunos que iriam receber esses materiais em cada dia do mês analisado.
+
+Seguindo o padrão de entrega estipulado pela Secretaria de Educação, quantos pacotes serão entregues, no total, no 12º e 13º dias?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 104
+  \item 108
+  \item 113
+  \item 117
+  \item 120
+\end{enumerate}
+\label{qe30}
+\end{blocoquestao}
+
+% ===== Questão 31 - [SAS/03/2024] - Questão 145 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q145/03/2024]}}\label{qs31}
+Após sucessivas apreensões de veículos realizadas por agentes do Departamento Estadual de Trânsito (Detran), os automóveis recolhidos foram designados para diferentes pátios (P), de acordo com a natureza da infração cometida.
+
+\begin{itemize}
+\item P1: Licenciamento anual atrasado;
+\item P2: Prática de manobras perigosas;
+\item P3: Estacionamento em local proibido;
+\item P4: Documentos adulterados e/ou falsificados;
+\item P5: Placa de identificação ilegível ou removida.
+\end{itemize}
+
+A liberação dos veículos aos seus respectivos proprietários foi organizada seguindo um padrão que associou a quantidade de automóveis apreendidos por infração ao pátio (P) em que foram estacionados. A ordem em que os carros foram liberados segue a sequência: P1, P1, P2, P3, P3, P4, P5, que se repetirá ciclicamente até todos os carros serem entregues.
+
+Os 102º e 103º carros liberados estavam previamente recolhidos, respectivamente, nos pátios
+
+\begin{enumerate}[label=\Alph*)]
+  \item P3 e P3.
+  \item P2 e P3.
+  \item P1 e P1.
+  \item P1 e P2.
+  \item P3 e P4.
+\end{enumerate}
+\label{qe31}
+\end{blocoquestao}
+
+% ===== Questão 32 - [SAS/01/2024] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q145/01/2024]}}\label{qs32}
+Em um determinado mês, um estudante estabeleceu a meta de estudar quatro disciplinas diferentes, uma a cada dia, sempre seguindo a mesma ordem. No cronograma, ele incluiu a resolução de questões como uma atividade a ser realizada, de modo que cada dia deve ser dedicado ao estudo de uma das quatro disciplinas escolhidas ou à resolução de questões.
+
+A sequência definida pelo estudante no cronograma foi: Álgebra, Geometria Plana, resolução de questões, Trigonometria, Geometria Espacial e resolução de questões. Além disso, ele estabeleceu que, sempre que concluída, essa sequência será reiniciada, processo que deve ser repetido até o final do mês.
+
+Sabendo-se que a sequência do estudante se inicia no dia 1º do referido mês, o foco de estudo previsto para o dia 28 é a
+
+\begin{enumerate}[label=\Alph*)]
+  \item Trigonometria.
+  \item Geometria Plana.
+  \item resolução de questões.
+  \item Geometria Espacial.
+  \item Álgebra.
+\end{enumerate}
+\label{qe32}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 33 - [SAS/01/2023] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q163/01/2023]}}\label{qs33}
+Um personal trainer montou um plano de treino de musculação para um atleta, de forma a exercitar apenas um dos grupos musculares por dia, todos os dias da semana, conforme a sequência ABCDEDCBABCDEDCBA…, que possui um padrão. As letras A, B, C, D e E referem-se aos seguintes treinos.
+
+A: peitoral e deltoide.
+
+B: glúteos.
+
+C: dorsal e trapézio.
+
+D: quadríceps.
+
+E: tríceps, bíceps e antebraço.
+
+Considerando que o atleta seguiu o plano, ininterruptamente, durante um semestre, o treino realizado por ele no 167$^{o}$ dia foi de
+
+\begin{enumerate}[label=\Alph*)]
+  \item glúteos.
+  \item quadríceps.
+  \item dorsal e trapézio.
+  \item peitoral e deltoide.
+  \item tríceps, bíceps e antebraço.
+\end{enumerate}
+\label{qe33}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 34 - [SAS/03/2022] - Questão 139 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q139/03/2022]}}\label{qs34}
+Uma fábrica de calçados produz sapatos dos tamanhos de 36 a 42. Em uma linha de produção dessa fábrica, os pares de sapatos são confeccionados um a um, de modo que um novo par de sapatos só é feito quando a fabricação de outro é concluída. Além disso, os calçados são produzidos em ordem crescente de tamanho, até o 42, quando se retorna ao tamanho 36.
+
+Em determinado dia, por causa de um defeito na fôrma do tamanho 38, a fábrica não produziu sapatos desse tamanho. Sabe-se que, excepcionalmente nesse dia, o primeiro par de sapatos confeccionado foi do tamanho 37 e que foram produzidos 656 pares de sapatos. Qual foi o tamanho do último par de sapatos produzido nesse dia?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 36
+  \item 37
+  \item 39
+  \item 40
+  \item 41
+\end{enumerate}
+\label{qe34}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 35 - [SAS/06/2022] - Questão 149 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q149/06/2022]}}\label{qs35}
+Uma fábrica de chocolates lançou seis novos bombons e contratou uma agência de publicidade para anunciá-los. A agência propôs a construção de um painel contendo os seis novos bombons, dispostos em 50 linhas (horizontal) e 6 colunas (vertical), de forma que, da esquerda para a direita e de cima para baixo, eles formassem um padrão de repetição, conforme a figura a seguir, em que estão representadas as quatro primeiras linhas do painel.
+
+\begin{center}
+  \includegraphics[width=7.9cm]{figuras/SAS-06-2022-q149-enunciado.png}
+\end{center}
+
+O bombom que está localizado na 146ª posição é
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-06-2022-q149-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-06-2022-q149-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-06-2022-q149-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-06-2022-q149-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-06-2022-q149-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe35}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 36 - [Somos/02/2022] - Questão 164 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q164/02/2022]}}\label{qs36}
+Os números triangulares são bem antigos e remontam à época dos pitagóricos. Eles recebem esse nome porque podem ser representados por triângulos equiláteros, conforme ilustram as imagens.
+
+\begin{center}
+  \includegraphics[width=17.0cm]{figuras/Somos-02-2022-q164-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https://sca.profmat-sbm.org.br/. Acesso em: 12 jun. 2019.\end{flushright}
+
+Analisando a sequência acima, o número que está na 3ª posição é o seis. Seguindo o mesmo padrão, qual número estará na 29ª posição?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 57
+  \item 58
+  \item 434
+  \item 435
+  \item 377
+\end{enumerate}
+\label{qe36}
+\end{blocoquestao}
+
+% ===== Questão 37 - [Somos/02/2022] - Questão 167 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q167/02/2022]}}\label{qs37}
+Um corredor deseja participar da Maratona de Boston, tradicional corrida entre as cidades de Hopkinton e Boston, no estado de Massachussetts, nos EUA. Para conseguir estar preparado para completar a prova, ele pesquisou diversos vídeos de maratonistas americanos que fazem essa prova há muitos anos e chegou à seguinte conclusão: deve começar a correr 5 milhas e sempre aumentar 1 milha no próximo treino. Além disso, a cada 5 treinos completos, deve reduzir a distância em 2 milhas para evitar lesões.
+
+Para estar apto a correr uma maratona de 42 km, um maratonista deve conseguir correr, em 3 treinos seguidos, até no máximo 10 km a menos que a maratona. Considere 1 milha = 1{,}6 km.
+
+Se os treinos do corredor são espaçados de 3 em 3 dias, em quanto tempo ele atingirá sua meta?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 40 dias
+  \item 57 dias
+  \item 111 dias
+  \item 120 dias
+  \item 141 dias
+\end{enumerate}
+\label{qe37}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 38 - [Somos/06/2022] - Questão 139 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q139/06/2022]}}\label{qs38}
+Um técnico em equipamentos de segurança instala cercas elétricas cobrando, além do valor do equipamento gerador de pulsos elétricos, uma parcela variável que depende do comprimento da cerca. Para facilitar suas negociações, ele elaborou uma tabela com preços dos serviços por intervalos. Observe que, a cada 10 metros de comprimento de cerca, o preço aumenta, conforme a ideia apresentada na tabela a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Comprimento (em metros)} & \textbf{Preço (em reais)} \\ \hline
+Até 10 m & 1\,250{,}00 \\ \hline
+Acima de 10 m até 20 m & 1\,500{,}00 \\ \hline
+Acima de 20 m até 30 m & 1\,750{,}00 \\ \hline
+Acima de 30 m até 40 m & 2\,000{,}00 \\ \hline
+... & ... \\ \hline
+\end{tabular}
+\end{center}
+
+Seguindo esse padrão, o custo de instalação de uma cerca com 64 metros de comprimento deverá ser de
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 2\,250{,}00.
+  \item R\$ 2\,750{,}00.
+  \item R\$ 3\,000{,}00.
+  \item R\$ 4\,000{,}00.
+  \item R\$ 8\,750{,}00.
+\end{enumerate}
+\label{qe38}
+\end{blocoquestao}
+
+% ===== Questão 39 - [Poliedro/02/2021] - Questão 141 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q141/02/2021]}}\label{qs39}
+Chamamos de escala cromática a escala de doze sons criada pelos ocidentais por meio do estudo das frequências sonoras. A escala é formada pelas sete notas-padrão da escala diatônica acrescidas dos cinco tons intermediários. [...] A escala cromática tem um único formato, visto que utiliza os doze sons da escala ocidental, portanto nada influi (teoricamente) mudar a nota de início.
+
+\begin{center}– dó – dó\# – ré – ré\# – mi – fá – fá\# – sol – sol\# – lá – lá\# – si\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https://cavaquinhonota10.wordpress.com. Acesso em: 6 nov. 2020. (Adaptado)\end{flushright}
+
+A escala cromática é composta de sete notas naturais (teclas claras) e cinco notas ``acidentadas'' (teclas escuras). Após o ciclo das doze notas da escala cromática, as notas seguintes passam a receber, ordenadamente, os mesmos nomes das notas anteriores, formando um padrão cíclico conforme ilustrado a seguir.
+
+\begin{center}
+  \includegraphics[width=9cm]{figuras/Poliedro-02-2021-q141-enunciado.png}
+\end{center}
+
+Mantendo-se o padrão da figura, a 82ª nota será um
+
+\begin{enumerate}[label=\Alph*)]
+  \item lá.
+  \item dó\#.
+  \item dó.
+  \item fá\#.
+  \item si.
+\end{enumerate}
+\label{qe39}
+\end{blocoquestao}
+% ===== Questão 40 - [Poliedro/03/2021] - Questão 169 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q169/03/2021]}}\label{qs40}
+Utilizando-se palitos de fósforo de mesmo comprimento, constrói-se uma sequência de figuras composta de triângulos equiláteros congruentes entre si, conforme mostrado a seguir.
+
+\begin{center}
+  \includegraphics[width=8cm]{figuras/Poliedro-03-2021-q169-enunciado.png}
+\end{center}
+
+Segundo o padrão de construção da sequência, quantos palitos deve haver na décima figura?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 330
+  \item 300
+  \item 210
+  \item 165
+  \item 150
+\end{enumerate}
+\label{qe40}
+\end{blocoquestao}
+% ===== Questão 41 - [Poliedro/03/2021] - Questão 174 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q174/03/2021]}}\label{qs41}
+Uma pessoa inicia uma rotina de treinos diários em uma terça-feira. A rotina é composta de quatro partes que formam um ciclo: no primeiro dia, a pessoa faz o treino A; no segundo dia, o treino B; no terceiro dia, o treino C; no quarto dia, ela descansa. A partir do dia seguinte, repete-se a rotina de treinos, sempre na mesma ordem do primeiro ciclo.
+
+Considere que essa pessoa prevê uma duração de 150 dias corridos para essa rotina de treinos diários.
+
+No último dia previsto, essa pessoa fará o treino
+
+\begin{enumerate}[label=\Alph*)]
+  \item B, em uma quarta-feira.
+  \item B, em uma quinta-feira.
+  \item C, em uma terça-feira.
+  \item C, em uma quarta-feira.
+  \item C, em uma quinta-feira.
+\end{enumerate}
+\label{qe41}
+\end{blocoquestao}
+% ===== Questão 42 - [Poliedro/04/2021] - Questão 164 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q164/04/2021]}}\label{qs42}
+Um jovem saiu de sua casa para fazer um circuito de bicicleta pelas ruas próximas de onde mora. O esquema ilustra as ruas pelas quais ele passou de bicicleta, além do ponto correspondente à sua casa, que fica na Rua das Laranjeiras.
+
+\begin{center}
+  \includegraphics[width=5.5cm]{figuras/Poliedro-04-2021-q164-enunciado.png}
+\end{center}
+
+Sabe-se que o jovem trocou de rua 51 vezes até parar e descer da bicicleta para beber água de seu cantil. Considere que ele percorreu o circuito sempre no sentido anti-horário.
+
+Em qual rua o jovem parou para beber água?
+
+\begin{enumerate}[label=\Alph*)]
+  \item Rua das Laranjeiras
+  \item Rua das Cerejeiras
+  \item Rua das Palmeiras
+  \item Rua das Mangueiras
+  \item Rua das Bananeiras
+\end{enumerate}
+\label{qe42}
+\end{blocoquestao}
+% ===== Questão 43 - [Somos/05/2021] - Questão 151 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q151/05/2021]}}\label{qs43}
+\begin{center}\textbf{O que é a sequência de Fibonacci?}\end{center}
+
+Ela está presente em muitas coisas do nosso cotidiano: nas mãos, no rosto, nos cartões de crédito e até nas pirâmides do Egito!
+
+É uma sucessão de números que, misteriosamente, aparece em muitos fenômenos da natureza. Descrita no final do século 12 pelo italiano Leonardo Fibonacci, ela é infinita e começa com 0 e 1. Os números seguintes são sempre a soma dos dois números anteriores. Portanto, depois de 0 e 1, vêm 1, 2, 3, 5, 8, 13, 21, 34\ldots
+
+\begin{flushright}\footnotesize Disponível em: www.super.abril.com.br. Acesso em: 14 abr. 2021.\end{flushright}
+
+Um fato curioso sobre essa sequência é que ela pode ser utilizada para converter milhas em quilômetros. Considerando um valor presente na sequência de Fibonacci como uma medida em milhas, o termo seguinte será o valor aproximado de sua representação em quilômetros.
+
+De acordo com a sequência de Fibonacci, 89 milhas equivalem a aproximadamente
+
+\begin{enumerate}[label=\Alph*)]
+  \item 55 quilômetros.
+  \item 76 quilômetros.
+  \item 109 quilômetros.
+  \item 144 quilômetros.
+  \item 233 quilômetros.
+\end{enumerate}
+\label{qe43}
+\end{blocoquestao}
+% ===== Questão 44 - [Somos/06/2021] - Questão 147 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q147/06/2021]}}\label{qs44}
+Determinado serviço fornecido por uma empresa de aluguéis é ofertado em três planos, apresentados na tabela a seguir, na qual os valores por hora são dados em reais.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Plano} & \textbf{1 hora} & \textbf{2 horas} & \textbf{3 horas} & \textbf{4 horas} \\ \hline
+\textbf{A} & 8 & 18 & 28 & 38 \\ \hline
+\textbf{B} & 0{,}3 & 0{,}9 & 2{,}7 & 8{,}1 \\ \hline
+\textbf{C} & 20 & 21 & 24 & 29 \\ \hline
+\end{tabular}
+\end{center}
+
+Duas amigas decidem fazer uso do aluguel, a primeira por 5 horas e a segunda por 6 horas. Como esses dados não estavam registrados na tabela de preços, elas admitiram que os valores de aluguel seguiam uma progressão lógica de aumento em cada plano e usaram esse padrão para calcular qual plano seria o mais recomendado para que cada uma gastasse o menor valor possível.
+
+Qual deve ser o plano escolhido, respectivamente, pela primeira e pela segunda amiga?
+
+\begin{enumerate}[label=\Alph*)]
+  \item Plano A e Plano B.
+  \item Plano B e Plano A.
+  \item Plano B e Plano C.
+  \item Plano C e Plano B.
+  \item Plano C e Plano C.
+\end{enumerate}
+\label{qe44}
+\end{blocoquestao}
+% ===== Questão 45 - [SAS/01/2021] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q177/01/2021]}}\label{qs45}
+Em 1202, Leonardo Pisano, também conhecido como Fibonacci, propôs um enigma acerca da procriação de coelhos. A suposição de Fibonacci, talvez pouco realista, era a de que, depois de todo mês, cada par de coelhos adultos produz um par de coelhos bebês, e coelhos bebês levam um mês para se tornarem adultos.
+
+\begin{flushright}\footnotesize MATEMÁTICA: 50 conceitos e teorias fundamentais explicados de forma clara e rápida. Editor: Richard Brown. Tradução: Ricardo Ploch. São Paulo: Publifolha, 2014.\end{flushright}
+
+Um fazendeiro comprou um par de coelhos no dia que eles se tornaram adultos. Seguindo o modelo proposto por Fibonacci, esse par irá gerar um outro um mês após a compra.
+
+Considerando que o modelo proposto por Fibonacci é válido e que nenhum coelho morreu ao longo do tempo, quantos pares de coelhos terão sido gerados um semestre após a compra?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 8
+  \item 13
+  \item 20
+  \item 21
+  \item 40
+\end{enumerate}
+\label{qe45}
+\end{blocoquestao}
+% ===== Questão 46 - [SAS/04/2021] - Questão 139 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q139/04/2021]}}\label{qs46}
+Uma fábrica de brinquedos recebeu uma demanda para a fabricação de bonecas, carrinhos, jogos de tabuleiro, patinetes e ursos de pelúcia, totalizando 1,500 brinquedos. Para o controle da produção, todos os brinquedos produzidos foram cadastrados no sistema da fábrica, que adotou uma legenda para cada tipo de brinquedo. A legenda adotada pelo sistema correspondia à letra inicial do tipo de brinquedo produzido.
+
+Após a conclusão da demanda, o sistema da fábrica apresentou a sequência de cadastramento dos brinquedos B, J, P, U, C, J, B, B, J, P, U, C, J, B, B, J, P, U, C, J, B, B, ..., que possui uma regularidade.
+
+Considerando que a regularidade apresentada na sequência persista até o cadastramento do último brinquedo, o 985º brinquedo cadastrado no sistema da fábrica foi um(a)
+
+\begin{enumerate}[label=\Alph*)]
+  \item boneca.
+  \item carrinho.
+  \item patinete.
+  \item urso de pelúcia.
+  \item jogo de tabuleiro.
+\end{enumerate}
+\label{qe46}
+\end{blocoquestao}
+% ===== Questão 47 - [Bernoulli/05/2020] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q145/05/2020]}}\label{qs47}
+Em uma empresa, os computadores são compartilhados por mais de um funcionário, havendo revezamento de acordo com o horário de trabalho. Para proteger os arquivos dos empregados, o sistema interno exige que cada funcionário troque a sua senha mensalmente. Sabendo dessa exigência e para não se esquecer da senha escolhida, um empregado utilizou o número 12345679 para obter a sua senha da seguinte forma: no primeiro mês, a senha foi 111111111, que é o produto do número 12345679 por 9; no segundo mês, a senha foi 222222222, que é o produto do número 12345679 por 18; no terceiro mês, a senha foi 333333333, que é o produto do número 12345679 por 27, seguindo esse padrão nos meses seguintes.
+
+Por qual número o funcionário dessa empresa deve multiplicar 12345679 para obter a senha no oitavo mês desde que começou a seguir o padrão indicado anteriormente?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 36
+  \item 54
+  \item 63
+  \item 72
+  \item 88
+\end{enumerate}
+\label{qe47}
+\end{blocoquestao}
+% ===== Questão 48 - [Poliedro/Digital 01/2020] - Questão 34 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q34/Digital 01/2020]}}\label{qs48}
+Em um dos andares de um hotel, há um corredor em que os quartos são numerados de 401 a 430 e ficam todos um ao lado do outro. Nesse andar, vários hóspedes estavam reclamando de quedas de conexão com a internet via \textit{Wi-Fi}. Diante dessas reclamações, a equipe do hotel acionou a assistência técnica para identificar e resolver o problema.
+
+Após a averiguação feita pelos técnicos, descobriu-se que, nesse corredor, havia interferência de sinal entre os quartos. Isso se devia à pouca distância entre as acomodações, aliada ao fato de os seus respectivos roteadores utilizarem canais de frequência muito próximos dentro da mesma banda de 2{,}4 GHz. Desse modo, os técnicos reconfiguraram o roteador de cada quarto desse andar, alterando os canais utilizados pelos equipamentos para 1, 4, 7, 10 ou 13 apenas, pois, conforme pode ser visto no esquema a seguir, esses canais utilizam faixas de frequência com menor nível de sobreposição, o que auxilia na redução da interferência.
+
+\begin{center}
+  \includegraphics[width=0.85\linewidth]{figuras/Poliedro-Digital-01-2020-q34-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: www.techtudo.com.br. Acesso em: 2 jan. 2020.\end{flushright}
+
+Essa reconfiguração foi feita alternando-se os canais 1, 4, 7, 10 e 13, sempre nessa ordem, acompanhando a progressão dos números dos quartos.
+
+Sabendo que, no quarto 401, o canal configurado foi o 7, qual canal foi configurado no quarto 430?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1
+  \item 4
+  \item 7
+  \item 10
+  \item 13
+\end{enumerate}
+\label{qe48}
+\end{blocoquestao}
+% ===== Questão 49 - [SAS/07/2020] - Questão 138 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q138/07/2020]}}\label{qs49}
+Muitos são os arranjos que podem ser feitos com números naturais de forma a se obter padrões geométricos. Um deles está apresentado na figura a seguir.
+
+\begin{center}
+  \includegraphics[width=0.3\linewidth]{figuras/SAS-07-2020-q138-enunciado.png}
+\end{center}
+
+Nesse arranjo, é formada uma sequência de quadrados, em que o primeiro contém 4 números, o segundo contém 9, o terceiro contém 25, o quarto contém 49, e, assim, sucessivamente.
+
+O quadrado que contém 361 números, é o quadrado de ordem
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10.
+  \item 18.
+  \item 19.
+  \item 81.
+  \item 90.
+\end{enumerate}
+\label{qe49}
+\end{blocoquestao}
+% ===== Questão 50 - [SAS/07/2020] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q148/07/2020]}}\label{qs50}
+Utilizando palitos de fósforos de igual comprimento, construiu-se uma sequência de figuras composta de triângulos equiláteros congruentes entre si, conforme indicado a seguir.
+
+\begin{center}
+  \includegraphics[width=0.6\linewidth]{figuras/SAS-07-2020-q148-enunciado.png}
+\end{center}
+
+Mantendo-se o padrão de construção, a quantidade de palitos necessária para construir a décima figura é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 135.
+  \item 150.
+  \item 165.
+  \item 180.
+  \item 210.
+\end{enumerate}
+\label{qe50}
+\end{blocoquestao}
+% ===== Questão 51 - [Bernoulli/01/2019] - Questão 149 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q149/01/2019]}}\label{qs51}
+Gabriel desafiou seu irmão Tomás a descobrir o número representado pela letra n na sequência a seguir. A soma de cada operação, quando adicionada ao resultado anterior, leva ao próximo resultado.
+\[
+\begin{array}{rcl}
+1+4 & \Rightarrow & 5\\
+2+5 & \Rightarrow & 12\\
+3+6 & \Rightarrow & 21\\
+4+7 & \Rightarrow & 32\\
+\vdots & \Rightarrow & \vdots\\
+8+11 & \Rightarrow & n
+\end{array}
+\]
+Após analisar a sequência, Tomás acertou a resposta, afirmando que o número representado pela letra n é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 51.
+  \item 60.
+  \item 77.
+  \item 96.
+  \item 117.
+\end{enumerate}
+\label{qe51}
+\end{blocoquestao}
+% ===== Questão 52 - [SAS/01/2018] - Questão 147 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q147/01/2018]}}\label{qs52}
+Quadrados perfeitos são números naturais que podem ser representados por pontos arranjados na superfície de um quadrado. A seguir, estão representados os cinco primeiros quadrados perfeitos.
+
+\begin{center}
+  \includegraphics[width=0.49\linewidth]{figuras/SAS-01-2018-q147-enunciado.png}
+\end{center}
+
+Sabe-se que a soma dos $n$ primeiros quadrados perfeitos é calculada pela fórmula $\dfrac{n(n+1)(2n+1)}{6}$.
+
+Para qual valor de $n$ a soma dos $n$ primeiros quadrados perfeitos é 285?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 31
+  \item 19
+  \item 17
+  \item 15
+  \item 9
+\end{enumerate}
+\label{qe52}
+\end{blocoquestao}
+% ===== Questão 53 - [SAS/02/2018] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q137/02/2018]}}\label{qs53}
+Analisando a sequência dos números inteiros pares, um estudante começou a escrevê-la em seu caderno, conforme a configuração triangular mostrada.
+
+\begin{center}
+\begin{tabular}{|c@{\hspace{1cm}}r|}
+\hline
+2 & (1ª linha) \\
+4 \qquad 6 & (2ª linha) \\
+8 \qquad 10 \qquad 12 & (3ª linha) \\
+14 \qquad 16 \qquad 18 \qquad 20 & (4ª linha) \\
+22 \qquad 24 \qquad 26 \qquad 28 \qquad 30 & (5ª linha) \\
+\hline
+\end{tabular}
+\end{center}
+
+Segundo a lógica de construção da sequência, qual deve ser o primeiro número escrito, da esquerda para a direita, na décima quinta linha?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 114
+  \item 198
+  \item 212
+  \item 240
+  \item 242
+\end{enumerate}
+\label{qe53}
+\end{blocoquestao}
+% ===== Questão 54 - [SAS/01/2017] - Questão 139 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q139/01/2017]}}\label{qs54}
+Existem diversos exemplos de multiplicações que seguem padrões bem interessantes. Observe as multiplicações a seguir.
+\begin{center}
+$\begin{array}{r}
+1\cdot 1=1\\
+11\cdot 11=121\\
+111\cdot 111=12,321\\
+1,111\cdot 1,111=1,234,321\\
+11,111\cdot 11,111=123,454,321\\
+111,111\cdot 111,111=12,345,654,321
+\end{array}$
+\end{center}
+Com base nos exemplos apresentados, qual a soma dos algarismos do produto obtido ao se multiplicar 111,111,111 por 111,111,111?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 36
+  \item 45
+  \item 49
+  \item 64
+  \item 81
+\end{enumerate}
+\label{qe54}
+\end{blocoquestao}
+% ===== Questão 55 - [SAS/02/2017] - Questão 91 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q91/02/2017]}}\label{qs55}
+Em um jogo eletrônico de corridas, o usuário pode realizar a troca dos pneus de seu carro mediante o pagamento de créditos virtuais. À medida que são realizadas mais trocas, o valor a ser pago aumenta. A tabela a seguir mostra o custo das cinco primeiras trocas.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Troca} & \textbf{Valor em créditos} \\ \hline
+1\textsuperscript{a} & 250 \\ \hline
+2\textsuperscript{a} & 300 \\ \hline
+3\textsuperscript{a} & 370 \\ \hline
+4\textsuperscript{a} & 460 \\ \hline
+5\textsuperscript{a} & 570 \\ \hline
+\end{tabular}
+\end{center}
+
+Analisando o padrão dos aumentos nos valores das trocas, conclui-se que o custo da décima troca será de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 700 créditos.
+  \item 820 créditos.
+  \item 1\,120 créditos.
+  \item 1\,210 créditos.
+  \item 1\,420 créditos.
+\end{enumerate}
+\label{qe55}
+\end{blocoquestao}
+% ===== Questão 56 - [SAS/02/2017] - Questão 92 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q92/02/2017]}}\label{qs56}
+Em uma aula sobre expressões numéricas, um professor apresentou à sua turma as cinco expressões a seguir. Logo após, ele pediu que os alunos identificassem o padrão que ocorre na sequência dos resultados.
+\begin{center}
+$\begin{array}{r}
+1\cdot 8+1=9\\
+12\cdot 8+2=98\\
+123\cdot 8+3=987\\
+1\,234\cdot 8+4=9\,876\\
+12\,345\cdot 8+5=98\,765
+\end{array}$
+\end{center}
+Após identificar o padrão, a turma respondeu corretamente que o resultado de $123\,456\,789\cdot 8+9$ é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 987\,654.
+  \item 9\,876\,543.
+  \item 98\,765\,432.
+  \item 987\,654\,321.
+  \item 9\,876\,543\,210.
+\end{enumerate}
+\label{qe56}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Sequências Numéricas}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & C & 2 & B & 3 & D & 4 & E & 5 & D \\ \cline{1-10}
+6 & C & 7 & A & 8 & B & 9 & C & 10 & B \\ \cline{1-10}
+11 & D & 12 & D & 13 & B & 14 & A & 15 & E \\ \cline{1-10}
+16 & E & 17 & A & 18 & C & 19 & E & 20 & A \\ \cline{1-10}
+21 & B & 22 & D & 23 & D & 24 & B & 25 & D \\ \cline{1-10}
+26 & A & 27 & C & 28 & C & 29 & C & 30 & D \\ \cline{1-10}
+31 & A & 32 & A & 33 & C & 34 & C & 35 & B \\ \cline{1-10}
+36 & D & 37 & D & 38 & B & 39 & A & 40 & D \\ \cline{1-10}
+41 & B & 42 & B & 43 & D & 44 & C & 45 & C \\ \cline{1-10}
+46 & B & 47 & D & 48 & B & 49 & A & 50 & C \\ \cline{1-10}
+51 & D & 52 & E & 53 & C & 54 & E & 55 & E \\ \cline{1-10}
+56 & D \\ \cline{1-2}
+\end{longtable}
+
+
+\end{document}

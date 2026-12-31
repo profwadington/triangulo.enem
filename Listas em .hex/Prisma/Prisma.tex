@@ -1,0 +1,3746 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Prisma - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Bernoulli/00/2026] - Questão 158 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q158/00/2026]}}\label{qs1}
+Uma caixa-d'água possui a forma de um paralelepípedo retângulo com as dimensões indicadas na figura a seguir:
+
+\begin{center}
+  \includegraphics[width=8.8cm]{figuras/Bernoulli-00-2026-q158-enunciado.png}
+\end{center}
+
+Em um determinado instante, a quantidade de água na caixa é de 80\% da capacidade máxima. Nesse momento, para que seja realizada a limpeza, a caixa-d'água deverá ser esvaziada por um ralo com vazão constante de 200 L/min.
+
+O tempo necessário para esvaziar a caixa, após a abertura do ralo, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1 h 6 min.
+  \item 1 h 24 min.
+  \item 1 h 36 min.
+  \item 1 h 48 min.
+  \item 2 h.
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [Bernoulli/01/2026] - Questão 175 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q175/01/2026]}}\label{qs2}
+Um laboratório de química precisa reorganizar seu estoque de vidraçaria. Atualmente, eles utilizam dois tipos de caixas rígidas para guardar os tubos de ensaio, o modelo I, no formato de um paralelepípedo reto retângulo, tendo duas faces quadradas e as demais retangulares, e o modelo II, no formato de um cubo. A imagem a seguir apresenta as planificações dessas duas caixas rígidas:
+
+\begin{center}
+  \includegraphics[width=9.1cm]{figuras/Bernoulli-01-2026-q175-enunciado.png}
+\end{center}
+
+A coordenação do laboratório quer padronizar o armazenamento e decidir qual tipo de caixa oferece maior capacidade interna, considerando as dimensões fornecidas pelos fabricantes e que as espessuras das faces das caixas são desprezíveis.
+
+O modelo escolhido pela coordenação para padronizar as caixas de armazenamento do laboratório foi o
+
+\begin{enumerate}[label=\Alph*)]
+  \item I, com volume de 6\,750 cm$^3$.
+  \item I, com volume de 9\,000 cm$^3$.
+  \item I, com volume de 13\,500 cm$^3$.
+  \item II, com volume de 8\,000 cm$^3$.
+  \item II, com volume de 12\,000 cm$^3$.
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+
+% ===== Questão 3 - [Bernoulli/02/2026] - Questão 164 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q164/02/2026]}}\label{qs3}
+Um aquário de vidro no formato de um bloco retangular de 1 metro de comprimento por 50 centímetros de largura e 80 centímetros de profundidade, como ilustrado a seguir, está sendo preparado para abrigar uma tartaruga de estimação. O fundo desse aquário será revestido com 3 kg de areia, e o restante será preenchido com água, de modo que a altura da água, antes de a tartaruga entrar, fique a 10 cm da borda superior desse aquário.
+
+\begin{center}
+  \includegraphics[width=6.0cm]{figuras/Bernoulli-02-2026-q164-enunciado.png}
+\end{center}
+
+Sabe-se que a densidade da areia que será colocada no fundo do aquário é de 1\,500 kg/m$^3$, e que a quantidade de água infiltrada na areia é desprezível.
+
+De acordo com as condições apresentadas, o volume total de água que deverá ser colocado no aquário, em litro, será igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 345.
+  \item 348.
+  \item 350.
+  \item 398.
+  \item 400.
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+
+% ===== Questão 4 - [Bernoulli/02/2026] - Questão 167 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q167/02/2026]}}\label{qs4}
+Uma loja de cosméticos vai produzir uma nova embalagem feita com um papel especial que é vendido em folhas com 400 cm$^2$ de área. Essa embalagem possui formato de prisma reto, com base no formato de um triângulo isósceles, como mostra a figura a seguir, com algumas de suas medidas indicadas.
+
+\begin{center}
+  \includegraphics[width=7.8cm]{figuras/Bernoulli-02-2026-q167-enunciado.png}
+\end{center}
+
+Inicialmente, serão produzidas 8 dessas embalagens para teste de qualidade, e a empresa deseja fazer a compra das folhas de maneira a permitir a produção desse conjunto de embalagens gerando o menor desperdício com sobras nessa produção inicial. O fornecedor do papel ofereceu as seguintes opções para a compra:
+\begin{itemize}
+  \item Pacote A: Pacote com 1 folha.
+  \item Pacote B: Pacote com 3 folhas.
+  \item Pacote C: Pacote com 4 folhas.
+  \item Pacote D: Pacote com 5 folhas.
+  \item Pacote E: Pacote com 8 folhas.
+\end{itemize}
+
+Qual pacote deve ser adquirido pela empresa a fim de minimizar as sobras?
+
+\begin{enumerate}[label=\Alph*)]
+  \item Pacote A
+  \item Pacote B
+  \item Pacote C
+  \item Pacote D
+  \item Pacote E
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+
+% ===== Questão 5 - [Bernoulli/04/2026] - Questão 150 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q150/04/2026]}}\label{qs5}
+Um ecossistema semelhante ao do seu habitat natural é importante para a qualidade de vida dos peixes. Por isso, antes de decidir ter um ou mais peixes, é preciso levar em consideração o espaço disponível para colocar um aquário. Cada peixe precisa, em média, de um litro de água para cada centímetro de corpo. Um peixe Betta, por exemplo, quando adulto chega a atingir cerca de 7 cm, o que significa que é necessário um aquário com capacidade para, no mínimo, 7 litros de água.
+
+\begin{flushright}\footnotesize Disponível em: https://blog.cobasi.com.br. Acesso em: 24 maio 2024 (adaptado).\end{flushright}
+
+Jorge pretende comprar um aquário no formato de um bloco retangular para seu filho criar um peixe Betta que ganhará de aniversário, e encontrou cinco opções com suas respectivas medidas de comprimento, altura e largura indicadas a seguir:
+\begin{itemize}
+  \item Opção I: 15 cm $\times$ 15 cm $\times$ 30 cm
+  \item Opção II: 25 cm $\times$ 23 cm $\times$ 12 cm
+  \item Opção III: 20 cm $\times$ 28 cm $\times$ 15 cm
+  \item Opção IV: 24 cm $\times$ 25 cm $\times$ 12 cm
+  \item Opção V: 32 cm $\times$ 18 cm $\times$ 10 cm
+\end{itemize}
+
+Sabe-se que o aquário escolhido foi aquele cuja capacidade mais se aproximou do recomendado para um peixe Betta adulto, porém, tendo água o suficiente para a criação desse animal.
+
+Com base nessas informações, o aquário que deverá ser escolhido é o da opção
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe5}
+\end{blocoquestao}
+
+% ===== Questão 6 - [Bernoulli/06/2026] - Questão 143 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q143/06/2026]}}\label{qs6}
+Uma empresa de entregas por motocicleta precisa escolher um modelo de caixa em formato de paralelepípedo reto-retângulo para acomodar uma encomenda no baú da moto, que possui dimensões internas de 40 cm de comprimento por 25 cm de largura por 60 cm de altura. Por questões de segurança e para garantir o fechamento adequado do compartimento, a caixa deve ocupar, no máximo, 80\% do espaço disponível no baú. O objetivo é utilizar a caixa com maior capacidade de armazenamento possível, sem ultrapassar esse limite, entre os modelos disponíveis, com as dimensões apresentadas no quadro.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Modelo} & \textbf{Comprimento (cm)} & \textbf{Largura (cm)} & \textbf{Altura (cm)} \\ \hline
+I & 40 & 20 & 40 \\ \hline
+II & 35 & 24 & 50 \\ \hline
+III & 40 & 25 & 50 \\ \hline
+\end{tabular}
+\end{center}
+
+Para garantir a maior capacidade de armazenamento, o modelo de caixa que deve ser escolhido e a respectiva sobra de espaço interno no baú são
+
+\begin{enumerate}[label=\Alph*)]
+  \item I, com uma sobra de 16\,000 cm$^3$ no baú.
+  \item I, com uma sobra de 28\,000 cm$^3$ no baú.
+  \item II, com uma sobra de 6\,000 cm$^3$ no baú.
+  \item II, com uma sobra de 18\,000 cm$^3$ no baú.
+  \item III, com uma sobra de 10\,000 cm$^3$ no baú.
+\end{enumerate}
+\label{qe6}
+\end{blocoquestao}
+
+% ===== Questão 7 - [Bernoulli/06/2026] - Questão 160 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q160/06/2026]}}\label{qs7}
+Uma empresa de cosméticos projeta uma nova embalagem para os seus produtos, na forma de um bloco retangular, com as medidas indicadas na figura a seguir, faltando ainda definir a medida da altura dessa caixa ($H$). Sabe-se que esse produto tem o volume igual a 240 cm$^3$ e deverá ocupar 80\% do volume interno da caixa.
+
+\begin{center}
+  \includegraphics[width=16.5cm]{figuras/Bernoulli-06-2026-q160-enunciado.png}
+\end{center}
+
+De acordo com as informações apresentadas, a altura dessa caixa deverá ser igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 8{,}0 cm.
+  \item 9{,}6 cm.
+  \item 12{,}0 cm.
+  \item 14{,}4 cm.
+  \item 19{,}2 cm.
+\end{enumerate}
+\label{qe7}
+\end{blocoquestao}
+
+% ===== Questão 8 - [Bernoulli/07/2026] - Questão 141 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q141/07/2026]}}\label{qs8}
+Um artesão comercializa velas aromáticas a serem acondicionadas em moldes descartáveis, confeccionados em papel impermeável. Esse tipo de papel é vendido em placas retangulares com 100 cm de comprimento e 80 cm de largura, sendo que cada uma dessas placas custa R\$ 40{,}00. Para a confecção dos moldes das velas ele está avaliando duas propostas, ambas de moldes compostos apenas pelas faces laterais de prismas:
+\begin{itemize}
+  \item Proposta I: prisma quadrangular reto de base quadrada com 5 cm de lado e 12 cm de altura;
+  \item Proposta II: prisma hexagonal reto com 3 cm de aresta da base e 10 cm de altura.
+\end{itemize}
+
+Sabe-se que esses moldes são vazados, sem as tampas superior e inferior.
+
+Ao precificar a peça produzida, o artesão considera, além de outros fatores, os valores gastos com os moldes. Sabe-se que o custo do molde é calculado como sendo diretamente proporcional à quantidade de papel utilizado e que as velas são vendidas em kits com 20 unidades em cada.
+
+Nessas condições, ao optar a proposta mais econômica, a redução no custo com os moldes por kit em relação à outra, é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}80.
+  \item 2{,}40.
+  \item 3{,}00.
+  \item 4{,}80.
+  \item 6{,}00.
+\end{enumerate}
+\label{qe8}
+\end{blocoquestao}
+
+% ===== Questão 9 - [Bernoulli/08/2026] - Questão 167 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q167/08/2026]}}\label{qs9}
+Uma empresa pretende instalar uma caixa organizadora, em formato de prisma reto retangular, no porta-malas de um carro para transportar os produtos. Em uma loja, dois modelos de caixas se destacaram por caberem no espaço disponível. As dimensões internas de cada modelo de caixa são:
+\begin{itemize}
+  \item Modelo I: 0{,}8 m de comprimento, 0{,}8 m de largura e 0{,}2 m de altura;
+  \item Modelo II: 0{,}6 m de comprimento, 0{,}6 m de largura e 0{,}4 m de altura.
+\end{itemize}
+
+O produto principal dessa empresa é embalado em fardos que contém 12 embalagens cúbicas, cada uma com 20 cm de aresta. O fardo será colocado inteiro na caixa escolhida, sendo que, se preciso, os itens podem ser reorganizados. Sabe-se que a capacidade interna das caixas é informada em litro e que será escolhido o modelo em que, após acomodar o fardo, restar o menor volume livre dentro da caixa.
+
+Nessas condições, o modelo a ser escolhido e a capacidade restante, em litro, após o posicionamento do fardo são, respectivamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item I e 32.
+  \item I e 96.
+  \item II e 48.
+  \item II e 120.
+  \item II e 144.
+\end{enumerate}
+\label{qe9}
+\end{blocoquestao}
+
+% ===== Questão 10 - [Bernoulli/Extra I/2026] - Questão 148 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q148/Extra I/2026]}}\label{qs10}
+Um engenheiro civil está projetando um elemento estrutural de concreto maciço para uma obra de infraestrutura. A peça possui o formato de um prisma oblíquo com base retangular de 2 metros por 3 metros. A aresta lateral da peça mede 4 metros e está inclinada em um ângulo de 30º em relação ao plano da base.
+
+Para a concretagem, foi contratado um caminhão-betoneira com capacidade máxima de 15 m$^3$. Por questões logísticas, todo o volume de concreto necessário para essa peça deve ser transportado em uma única viagem, sendo a operação considerada viável apenas se essa condição for atendida, e inviável, caso contrário.
+
+Considerando as dimensões do projeto, a condição de transporte da carga em uma única viagem é
+
+\begin{enumerate}[label=\Alph*)]
+  \item viável, pois o volume da peça é de 6 m$^3$.
+  \item viável, pois o volume da peça é de 12 m$^3$.
+  \item inviável, pois o volume da peça é de 24 m$^3$.
+  \item inviável, pois o volume da peça é de $12\sqrt{3}$ m$^3$.
+  \item inviável, pois o volume da peça é de $24\sqrt{3}$ m$^3$.
+\end{enumerate}
+\label{qe10}
+\end{blocoquestao}
+
+% ===== Questão 11 - [Bernoulli/Extra I/2026] - Questão 160 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q160/Extra I/2026]}}\label{qs11}
+Uma rampa será construída em concreto e terá o formato de um prisma de base triangular, com algumas de suas dimensões indicadas na figura a seguir (fora de escala):
+
+\begin{center}
+  \includegraphics[width=9.2cm]{figuras/Bernoulli-Extra-I-2026-q160-enunciado.png}
+\end{center}
+
+Sabe-se que o responsável técnico pela obra determinou que essa rampa será uma estrutura maciça preenchida apenas com concreto e que essa mistura deve utilizar 300 kg de cimento para cada metro cúbico de rampa construída.
+
+Nessas condições, qual é a quantidade mínima de cimento, em quilograma, necessária para a construção dessa rampa?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 179
+  \item 504
+  \item 780
+  \item 1\,008
+  \item 1\,056
+\end{enumerate}
+\label{qe11}
+\end{blocoquestao}
+
+% ===== Questão 12 - [Poliedro/04/2026] - Questão 139 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q139/04/2026]}}\label{qs12}
+O projeto da torre de controle de um aeroporto em construção utiliza cubos congruentes para formar sua estrutura. Nesse projeto, quatro cubos são verticalmente alinhados e, sobre as faces livres do terceiro cubo contado de baixo para cima, outros quatro cubos são justapostos de modo a coincidir as faces, como mostra a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=5.1cm]{figuras/Poliedro-04-2026-q139-enunciado.png}
+\end{center}
+
+Na produção da maquete dessa torre, após a confecção em escala da estrutura anteriormente ilustrada, folhas com o mesmo tamanho de uma de suas faces quadradas foram utilizadas para revestir toda a parte externa desse sólido geométrico (inclusive a face que ficará em contato com a base da maquete), sem sobreposições.
+
+A quantidade total de folhas utilizadas nesse processo é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 34.
+  \item 40.
+  \item 42.
+  \item 44.
+  \item 48.
+\end{enumerate}
+\label{qe12}
+\end{blocoquestao}
+
+% ===== Questão 13 - [Poliedro/05/2026] - Questão 159 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q159/05/2026]}}\label{qs13}
+Para fazer o transporte e a conservação de polpas de frutas distribuídas de um fabricante para diferentes pontos de venda, uma transportadora utiliza uma caixa refrigerada em forma de paralelepípedo reto-retângulo, cujas dimensões internas são iguais a 2{,}4 m, 1{,}5 m e 1{,}0 m. A manutenção da temperatura no interior dessa caixa requer um espaço livre de pelo menos 3\,000 L, a fim de que o ar possa se manter frio por mais tempo. Além disso, dentro da caixa refrigerada, as polpas são armazenadas em pacotes padronizados, todos com forma de paralelepípedo reto-retângulo e dimensões iguais a 4 dm, 5 dm e 6 dm.
+
+A quantidade máxima de pacotes padronizados que podem ser transportados nessa caixa refrigerada, respeitando o espaço livre mínimo necessário, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3.
+  \item 5.
+  \item 15.
+  \item 25.
+  \item 30.
+\end{enumerate}
+\label{qe13}
+\end{blocoquestao}
+
+% ===== Questão 14 - [Poliedro/05/2026] - Questão 171 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q171/05/2026]}}\label{qs14}
+O saguão principal de um hotel de luxo será decorado com um aquário em forma de paralelepípedo reto-retângulo e com capacidade para 2\,400 L de água. O gerente do hotel solicitou ao fabricante cinco propostas de projetos com diferentes dimensões. Como o vidro temperado de alta resistência tem custo elevado, o hotel escolherá o projeto que exija a menor área total de vidro. Sabe-se que o aquário não terá tampa, sendo formado apenas pelas quatro paredes laterais e pelo fundo (base). A seguir, são apresentadas, respectivamente, as dimensões internas de altura, largura e comprimento de cada um dos cinco aquários cujas propostas foram encaminhadas ao gerente do hotel.
+\begin{itemize}
+  \item Projeto I: 1{,}0 m; 1{,}5 m; 1{,}6 m.
+  \item Projeto II: 0{,}8 m; 1{,}0 m; 3{,}0 m.
+  \item Projeto III: 1{,}2 m; 1{,}0 m; 2{,}0 m.
+  \item Projeto IV: 0{,}6 m; 2{,}0 m; 2{,}0 m.
+  \item Projeto V: 0{,}5 m; 1{,}2 m; 4{,}0 m.
+\end{itemize}
+
+O projeto escolhido para o hotel será o
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe14}
+\end{blocoquestao}
+
+% ===== Questão 15 - [Somos/01/2026] - Questão 167 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q167/01/2026]}}\label{qs15}
+Um jogo de tabuleiro é vendido com um conjunto de 6 dados guardados em uma pequena caixa plástica, conforme ilustra a imagem.
+
+\begin{center}
+  \includegraphics[width=6.7cm]{figuras/Somos-01-2026-q167-enunciado.png}
+\end{center}
+
+Cada um dos dados tem formato cúbico, com 64 cm$^3$ de volume. Como forma de economia de material, a empresa que produz o jogo analisa algumas opções de caixas plásticas, todas em forma de paralelepípedo reto retângulo, e pretende escolher aquela que armazene adequadamente os dados, com a menor sobra possível de espaço.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Caixa} & \textbf{Comprimento} & \textbf{Largura} & \textbf{Altura} \\ \hline
+I & 4 cm & 4 cm & 4 cm \\ \hline
+II & 12 cm & 8 cm & 4 cm \\ \hline
+III & 12 cm & 8 cm & 8 cm \\ \hline
+IV & 24 cm & 16 cm & 8 cm \\ \hline
+V & 24 cm & 24 cm & 24 cm \\ \hline
+\end{tabular}
+\end{center}
+
+A caixa a ser escolhida pela empresa é a de número
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe15}
+\end{blocoquestao}
+
+% ===== Questão 16 - [Somos/01/2026] - Questão 170 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q170/01/2026]}}\label{qs16}
+Para melhorar a acessibilidade de um prédio comercial, será construída uma rampa de acesso ligando dois pisos separados por altura de 3 metros, conforme mostra o esquema, no qual também estão registradas algumas medidas técnicas.
+
+\begin{center}
+  \includegraphics[width=17.0cm]{figuras/Somos-01-2026-q170-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize RAMPA para deficientes com ícone de sinal de informação. Disponível em: https:/\allowbreak{}/\allowbreak{}br.\allowbreak{}depositphotos.\allowbreak{}com/\allowbreak{}vector-images/\allowbreak{}rampa.\allowbreak{}html?qview=120547018.\allowbreak{} Acesso em: 18 jan. 2022 (adaptado).\end{flushright}
+
+Para efetuar o projeto, o prédio tem em estoque 12 sacos de cimento, cada um suficiente para produção de 1{,}5 m$^3$ de concreto, único material utilizado para construção da rampa.
+
+A partir das medidas técnicas esquematizadas, a quantidade de cimento disponível
+
+\begin{enumerate}[label=\Alph*)]
+  \item será suficiente, com sobra de material para produção de 2{,}0 m$^3$ de concreto.
+  \item será suficiente, com sobra de material para produção de 3{,}00 m$^3$ de concreto.
+  \item não será suficiente, com falta de material para produção de mais 19{,}5 m$^3$ de concreto.
+  \item não será suficiente, com falta de material para produção de mais 3{,}00 m$^3$ de concreto.
+  \item não será suficiente, com falta de material para produção de mais 0{,}75 m$^3$ de concreto.
+\end{enumerate}
+\label{qe16}
+\end{blocoquestao}
+
+% ===== Questão 17 - [Somos/02/2026] - Questão 150 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q150/02/2026]}}\label{qs17}
+Na parede de 25 centímetros de espessura de uma casa, pretende-se instalar duas janelas idênticas com superfície em formato de losango, conforme o esquema a seguir, que também indica as distâncias entre os vértices opostos do losango.
+
+\begin{center}
+  \includegraphics[width=8.3cm]{figuras/Somos-02-2026-q150-enunciado.png}
+\end{center}
+
+O volume de concreto que deve ser retirado da parede para a instalação das duas janelas é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}0875 m$^3$.
+  \item 0{,}1750 m$^3$.
+  \item 0{,}3500 m$^3$.
+  \item 0{,}5000 m$^3$.
+  \item 0{,}7000 m$^3$.
+\end{enumerate}
+\label{qe17}
+\end{blocoquestao}
+
+% ===== Questão 18 - [Somos/03/2026] - Questão 153 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q153/03/2026]}}\label{qs18}
+Uma piscina infantil em formato de paralelepípedo reto-retângulo tem largura de 2 m, comprimento de 2{,}5 m e altura 1 m. Uma pessoa deseja encher essa piscina com uma torneira que tem vazão constante de 20 L/min.
+
+Se ela deixar a torneira aberta por 2{,}5 horas, qual fração da piscina que ainda faltará encher?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{2}{5}$
+  \item $\dfrac{3}{5}$
+  \item $\dfrac{8}{25}$
+  \item $\dfrac{17}{25}$
+  \item $\dfrac{47}{50}$
+\end{enumerate}
+\label{qe18}
+\end{blocoquestao}
+
+% ===== Questão 19 - [Somos/03/2026] - Questão 176 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q176/03/2026]}}\label{qs19}
+Para facilitar a compreensão do público a respeito do volume ou do tamanho de determinado local, a mídia frequentemente compara unidades científicas, como hectares, km$^2$ e litros, a medidas de fácil compreensão, como ``altura de um prédio de 4 andares'' ou ``campos de futebol''.
+
+Dessa forma, para facilitar a compreensão de quanta água cabe em uma piscina semiolímpica -- que poucos brasileiros têm acesso -- é possível compará-la a objetos mais tangíveis, como caixas-d'água.
+
+Uma piscina semiolímpica tem 25 metros de comprimento, 12{,}5 metros de largura e 2{,}0 metros de profundidade, o que comporta muita água se comparada a uma caixa-d'água de 500 litros.
+
+Quantas caixas-d'águas de 500 litros são necessárias para encher uma piscina semiolímpica?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 13
+  \item 63
+  \item 125
+  \item 625
+  \item 1\,250
+\end{enumerate}
+\label{qe19}
+\end{blocoquestao}
+
+% ===== Questão 20 - [Somos/04/2026] - Questão 175 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q175/04/2026]}}\label{qs20}
+Um edifício comercial terá o formato de um bloco retangular de forma que a laje inferior e a cobertura serão formadas por estruturas de betão armado. O projeto do edifício, construído numa maquete na escala de 1 : 30, apresenta as seguintes medidas: 1{,}40 m de comprimento, 45 cm de largura e 6 mm de espessura nas lajes. As faces laterais e a fachada frontal são formadas por painéis de vidro, cuja espessura é desprezível. O edifício é sustentado por quatro pilares que, na maquete, têm 15 cm de altura. A altura total da maquete, até ao solo, é de 1{,}85 m, conforme o desenho a seguir.
+
+\begin{center}
+  \includegraphics[width=11.3cm]{figuras/Somos-04-2026-q175-enunciado.png}
+\end{center}
+
+Qual é a medida do volume real, aproximadamente, do espaço interno desse edifício?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10\,634 m$^3$
+  \item 28\,713 m$^3$
+  \item 28\,917 m$^3$
+  \item 31\,265 m$^3$
+  \item 95\,710 m$^3$
+\end{enumerate}
+\label{qe20}
+\end{blocoquestao}
+
+% ===== Questão 21 - [SAS/01/2026] - Questão 152 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q152/01/2026]}}\label{qs21}
+Uma cooperativa rural pretende ampliar sua capacidade de criação de peixes por meio da instalação de novos tanques de piscicultura, todos com o formato de paralelepípedo reto-retângulo. Foram analisados cinco modelos de tanques, com diferentes dimensões internas. O objetivo da cooperativa é adquirir aquele que ofereça a maior capacidade de armazenamento de água.
+
+As dimensões internas da profundidade, da largura e do comprimento, respectivamente, de cada tanque são:
+
+\begin{itemize}
+  \item Tanque I: 1{,}2 m, 2{,}0 m e 2{,}4 m;
+  \item Tanque II: 1{,}5 m, 1{,}6 m e 2{,}5 m;
+  \item Tanque III: 1{,}1 m, 2{,}3 m e 2{,}4 m;
+  \item Tanque IV: 1{,}4 m, 2{,}0 m e 2{,}2 m;
+  \item Tanque V: 1{,}6 m, 2{,}0 m e 1{,}9 m.
+\end{itemize}
+
+Nessas condições, o tanque adquirido pela cooperativa será o
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe21}
+\end{blocoquestao}
+
+% ===== Questão 22 - [SAS/03/2026] - Questão 176 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q176/03/2026]}}\label{qs22}
+Um trabalhador deseja adquirir um pote reutilizável para levar sua marmita ao trabalho. Para conservar melhor a temperatura dos alimentos, ele deve escolher o pote com menor área superficial interna total (incluindo a tampa), pois, assim, as trocas de calor com o recipiente serão reduzidas, mantendo a comida quente por mais tempo.
+
+O quadro a seguir apresenta os modelos de potes disponíveis:
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Modelo} & \textbf{Formato} & \textbf{Dimensões internas} \\ \hline
+I & Prisma retangular & 10 cm $\times$ 19 cm $\times$ 6 cm \\ \hline
+II & Prisma retangular & 11 cm $\times$ 20 cm $\times$ 5 cm \\ \hline
+III & Cilindro & Raio de 9 cm e altura de 5 cm \\ \hline
+IV & Prisma de base quadrada & Aresta da base de 13 cm e altura de 7 cm \\ \hline
+V & Prisma de base quadrada & Aresta da base de 15 cm e altura de 5 cm \\ \hline
+\end{tabular}
+\end{center}
+
+Utilize 3 como aproximação para $\pi$.
+
+Nessas condições, o pote que deve ser adquirido pelo trabalhador é o de modelo
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe22}
+\end{blocoquestao}
+
+% ===== Questão 23 - [SAS/04/2026] - Questão 158 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q158/04/2026]}}\label{qs23}
+Um município registra alagamentos recorrentes após chuvas intensas. Um levantamento técnico estimou que, em uma tempestade crítica, o volume de água não escoado pelo sistema de drenagem é de 8\,000\,000 litros. Como medida corretiva, a prefeitura pretende construir um reservatório subterrâneo de contenção (piscinão), com formato de prisma reto retângulo de 50 m de comprimento por 25 m de largura. Para a intervenção ser considerada eficaz, o reservatório deverá armazenar, no mínimo, 75\% do volume não escoado estimado.
+
+A profundidade mínima que esse reservatório subterrâneo deverá ter para atender ao critério estabelecido é, em metro, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}6.
+  \item 4{,}8.
+  \item 6{,}4.
+  \item 11{,}2.
+  \item 12{,}5.
+\end{enumerate}
+\label{qe23}
+\end{blocoquestao}
+
+% ===== Questão 24 - [SAS/04/2026] - Questão 170 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q170/04/2026]}}\label{qs24}
+Uma fabricante de sistemas de som projeta uma caixa acústica no formato de um paralelepípedo reto retângulo com dimensões internas de 2{,}5 dm de comprimento, 2{,}0 dm de largura e 4{,}0 dm de altura.
+
+Para aumentar a rigidez estrutural sem alterar seu design externo, foi proposta a instalação de reforços internos em formato de cubo com aresta igual a 1{,}0 dm cada um.
+
+Para garantir a qualidade sonora e a correta sintonia da caixa, o projeto estabelece que o volume de ar livre remanescente no interior da estrutura, após a instalação dos componentes eletrônicos e dos reforços, deve ser de 16{,}0 L, no mínimo.
+
+Considere desprezível a espessura das paredes da caixa acústica e que os componentes eletrônicos ocupam, juntos, um volume fixo de 1{,}0 dm$^{3}$ no interior da caixa.
+
+A quantidade máxima de reforços internos que podem ser instalados nessa caixa acústica é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 3.
+  \item 4.
+  \item 19.
+  \item 20.
+\end{enumerate}
+\label{qe24}
+\end{blocoquestao}
+
+% ===== Questão 25 - [SAS/05/2026] - Questão 153 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q153/05/2026]}}\label{qs25}
+Uma empresa planeja transformar um contêiner metálico, com o formato de um paralelepípedo reto retângulo, em um consultório. Uma das etapas desse processo será aplicar um material de isolamento térmico em toda a superfície interna do contêiner (paredes, piso e teto), a fim de garantir o conforto dos pacientes durante os atendimentos.
+
+Foram identificados cinco modelos de contêiner no mercado, com diferentes dimensões. A equipe técnica irá escolher aquele cuja área superficial total interna esteja entre 60 m$^{2}$ e 65 m$^{2}$, otimizando o uso do material isolante disponível.
+
+A seguir estão listadas as dimensões (comprimento $\times$ largura $\times$ altura) dos cinco modelos identificados.
+
+\begin{itemize}
+  \item Modelo I: 5{,}0 m $\times$ 2{,}0 m $\times$ 2{,}6 m
+  \item Modelo II: 4{,}8 m $\times$ 2{,}0 m $\times$ 3{,}0 m
+  \item Modelo III: 5{,}0 m $\times$ 2{,}2 m $\times$ 2{,}75 m
+  \item Modelo IV: 5{,}5 m $\times$ 2{,}0 m $\times$ 3{,}0 m
+  \item Modelo V: 4{,}5 m $\times$ 2{,}1 m $\times$ 3{,}0 m
+\end{itemize}
+
+Nessas condições, o modelo de contêiner que a equipe técnica irá escolher é o
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe25}
+\end{blocoquestao}
+
+% ===== Questão 26 - [SAS/05/2026] - Questão 162 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q162/05/2026]}}\label{qs26}
+Um fabricante produz pesos de papel maciços em formato de paralelepípedo reto retângulo, cujas dimensões estão apresentadas na figura a seguir.
+
+\begin{center}
+  \includegraphics[width=5.3cm]{figuras/SAS-05-2026-q162-enunciado.png}
+\end{center}
+
+Para a produção de um lote especial, será utilizado um polímero cuja densidade é de 1{,}2 g/cm$^{3}$. Esse lote será enviado ao cliente em caixas por uma transportadora que estabelece que a massa total de cada caixa, incluindo a embalagem, não pode ultrapassar 12 kg.
+
+Sabe-se que cada caixa vazia possui massa de 600 g e que não há outra limitação além do peso máximo permitido.
+
+No máximo, quantas unidades desses pesos de papel poderão ser colocadas em uma caixa?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 43
+  \item 47
+  \item 48
+  \item 50
+  \item 52
+\end{enumerate}
+\label{qe26}
+\end{blocoquestao}
+
+% ===== Questão 27 - [SAS/06/2026] - Questão 137 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q137/06/2026]}}\label{qs27}
+Uma indústria química precisa definir qual modelo de reservatório metálico, em formato de paralelepípedo reto retângulo, será utilizado para o transporte de um produto. Todos os modelos disponíveis possuem a mesma capacidade interna, mas apresentam diferentes dimensões.
+
+Como o reservatório é totalmente fechado, a quantidade de material depende da área interna total, isto é, da soma das áreas das paredes, da base e da tampa. Sabe-se que a chapa metálica utilizada nessa fabricação possui massa de 20 kg/m$^{2}$ e que sua espessura é desprezível.
+
+Para garantir a segurança no transporte, o reservatório escolhido deve ter massa de, no máximo, 900 kg. Entre os modelos que atendem a essa condição, deve-se selecionar aquele que utiliza a menor quantidade de material.
+
+As dimensões internas de profundidade, largura e comprimento, respectivamente, para cada um dos modelos, são:
+
+\begin{itemize}
+  \item Modelo I: 2{,}0 m, 3{,}0 m e 3{,}0 m;
+  \item Modelo II: 1{,}5 m, 3{,}0 m e 4{,}0 m;
+  \item Modelo III: 1{,}0 m, 3{,}0 m e 6{,}0 m;
+  \item Modelo IV: 2{,}0 m, 1{,}5 m e 6{,}0 m;
+  \item Modelo V: 2{,}5 m, 2{,}4 m e 3{,}0 m.
+\end{itemize}
+
+O modelo escolhido pela indústria será o
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe27}
+\end{blocoquestao}
+
+% ===== Questão 28 - [Bernoulli/07/2025] - Questão 159 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q159/07/2025]}}\label{qs28}
+Uma cantina escolar adquiriu potes com formato de prisma reto de base hexagonal de 2 dm de lado (hexágono regular) em quantidade suficiente para o armazenamento dos mantimentos utilizados no mês. Cada pote possui altura de 5 dm, como ilustrado no projeto técnico a seguir:
+
+\begin{center}
+  \includegraphics[width=5.6cm]{figuras/Bernoulli-07-2025-q159-enunciado.png}
+\end{center}
+
+Para o armazenamento de arroz, a quantidade de potes reservada deve ser a menor quantidade que garante o armazenamento de todo o arroz comprado mensalmente. Sabe-se que a escola compra, por mês, 168 kg de arroz, e cada dm$^{3}$ dos potes adquiridos comporta 0{,}8 kg de arroz.
+
+Considerando $\sqrt{3} \cong 1{,}7$, a quantidade mínima de potes reservada para o arroz deve ser igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4.
+  \item 5.
+  \item 9.
+  \item 11.
+  \item 17.
+\end{enumerate}
+\label{qe28}
+\end{blocoquestao}
+
+% ===== Questão 29 - [Bernoulli/08/2025] - Questão 164 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q164/08/2025]}}\label{qs29}
+As capacidades volumétricas das caixas de som geralmente são indicadas em litro. A figura a seguir apresenta uma caixa de som em formato de prisma trapezoidal com as dimensões dadas em função de D:
+
+\begin{center}
+  \includegraphics[width=6.5cm]{figuras/Bernoulli-08-2025-q164-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.tritonaltofalantes.com.br\textgreater{}. Acesso em: 30 jun. 2023 (Adaptação).\end{flushright}
+
+Sabe-se que a medida D, mostrada na figura, foi indicada com a unidade em centímetro.
+
+Com base nessas informações, a expressão que melhor indica a capacidade volumétrica dessa caixa de som, em litro, é dada por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{3D^{3}}{250}$
+  \item $\dfrac{3D^{3}}{200}$
+  \item $\dfrac{9D^{3}}{500}$
+  \item $\dfrac{3D^{3}}{125}$
+  \item $\dfrac{9D^{3}}{200}$
+\end{enumerate}
+\label{qe29}
+\end{blocoquestao}
+
+% ===== Questão 30 - [Evolucional/01/2025] - Questão 138 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q138/01/2025]}}\label{qs30}
+Para construir um objeto de decoração, um designer de interiores recebe uma peça maciça, feita de aço, dada por um prisma retangular oblíquo, como na Figura 1.
+
+Com o intuito de produzir dois itens decorativos a partir desse mesmo material, ele realiza um corte perpendicular às bases, intersectando dois vértices, representando uma divisão desigual nesse objeto. Assim, como resultado, foram obtidos dois novos sólidos de diferentes volumes entre si, representados na Figura 2.
+
+\begin{center}
+  \includegraphics[width=9cm]{figuras/Evolucional-01-2025-q138-enunciado.png}
+\end{center}
+
+O sólido de maior volume é caracterizado como um(a)
+
+\begin{enumerate}[label=\Alph*)]
+  \item prisma triangular.
+  \item prisma trapezoidal.
+  \item pirâmide retangular.
+  \item pirâmide trapezoidal.
+  \item tronco de pirâmide retangular.
+\end{enumerate}
+\label{qe30}
+\end{blocoquestao}
+% ===== Questão 31 - [Evolucional/01/2025] - Questão 144 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q144/01/2025]}}\label{qs31}
+Uma loja escolheu apresentar a um cliente uma caixa em formato de paralelepípedo reto-retângulo. As áreas dos três tipos de retângulos que compõem as faces dessa caixa medem 30 cm$^2$, 35 cm$^2$ e 42 cm$^2$. Dentro dela, além dos artigos comprados pelo cliente, a empresa colocou também brindes, que ocupam 9 cm$^3$.
+
+O volume disponível para os artigos, em centímetro cúbico, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 98.
+  \item 107.
+  \item 201.
+  \item 214.
+  \item 219.
+\end{enumerate}
+\label{qe31}
+\end{blocoquestao}
+% ===== Questão 32 - [Evolucional/01/2025] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q148/01/2025]}}\label{qs32}
+Uma pessoa cria peixes ornamentais e está construindo seu novo aquário. Ele terá forma de prisma retangular com base de dimensões 160 cm $\times$ 15 cm. A altura do recipiente, por sua vez, será escolhida de modo a comportar de maneira adequada os peixes que o criador deseja alocar. Quando pronto, devem ser colocados no aquário 3 peixes de 10 cm de comprimento e 4 peixes de 12 cm de comprimento. Para determinar o volume ideal de água, o criador segue as recomendações da Federação das Associações Alemãs de Aquários e Terrários, que indica que, para cada peixe entre 10 cm e 15 cm de comprimento, utilize-se 3 litros de água por centímetro de comprimento do corpo.
+
+\begin{flushright}\footnotesize Quantos peixes podem ser alocados em um aquário? Disponível em: https://www.blog.terrazoo.com.br. Acesso em: 16 jan. 2021 (adaptado).\end{flushright}
+
+Com base nas recomendações, o aquário deve ter altura, em centímetro, no mínimo, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 8{,}75.
+  \item 27{,}50.
+  \item 32{,}50.
+  \item 97{,}50.
+  \item 234{,}00.
+\end{enumerate}
+\label{qe32}
+\end{blocoquestao}
+% ===== Questão 33 - [Evolucional/02/2025] - Questão 149 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q149/02/2025]}}\label{qs33}
+O piso intertravado é um tipo de bloco pré-fabricado de concreto, no qual as peças são encaixadas umas nas outras. Os pavimentos intertravados apresentam algumas vantagens em termos técnicos e de sustentabilidade, o que os faz se destacar das demais opções. Os impactos se tornam menores à medida que permitem manutenções sem perda de material, podem ser manejados de forma manual e permitem reduzir os escoamentos superficiais.
+
+Um modelo de bloco intertravado e sextavado, que está representado na imagem abaixo, fora de escala, tem o formato de um prisma hexagonal regular, com diâmetro do círculo inscrito igual a 20 cm e altura de 8 cm.
+
+\begin{center}
+  \includegraphics[width=7cm]{figuras/Evolucional-02-2025-q149-enunciado.png}
+\end{center}
+
+Utilize 1{,}7 como aproximação para $\sqrt{3}$.
+
+O volume do modelo de bloco sextavado, em centímetro cúbico, é aproximadamente
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1,088.
+  \item 2,040.
+  \item 2,720.
+  \item 5,440.
+  \item 8,160.
+\end{enumerate}
+\label{qe33}
+\end{blocoquestao}
+% ===== Questão 34 - [Evolucional/02/2025] - Questão 160 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q160/02/2025]}}\label{qs34}
+Uma pessoa deseja embrulhar um presente cujo formato da embalagem é um paralelepípedo retangular reto, com dimensões iguais a 21 cm, 12 cm e 8 cm, utilizando um papel de presente fornecido em um rolo com 30 cm de comprimento. Para facilitar o processo, ela utilizará o comprimento do rolo do papel e o cortará de modo que a largura seja um número inteiro e a área do papel de embrulho seja pelo menos 20\% maior do que a área da superfície da embalagem do presente.
+
+Qual deve ser a largura mínima, em centímetro, do papel de presente?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 28
+  \item 35
+  \item 42
+  \item 54
+  \item 68
+\end{enumerate}
+\label{qe34}
+\end{blocoquestao}
+% ===== Questão 35 - [Evolucional/02/2025] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q163/02/2025]}}\label{qs35}
+Um novo produto, denominado bolo de caneca no micro-ondas, foi lançado no mercado com o objetivo de atingir ao público que não tem muito tempo para cozinhar. Para prepará-lo, uma pessoa tem à sua disposição duas opções de canecas, apresentadas na figura.
+
+\begin{center}
+  \includegraphics[width=7cm]{figuras/Evolucional-02-2025-q163-enunciado.png}
+\end{center}
+
+A caneca A tem formato de um prisma reto regular hexagonal de lado $L = 4$ cm, e a caneca B tem formato de um cilindro circular reto de diâmetro $d = 6$ cm. Sabe-se que ambas têm a mesma altura $h = 10$ cm, e que essa pessoa escolherá a caneca com maior capacidade. Considere $\pi = 3{,}1$ e $\sqrt{3} = 1{,}7$.
+
+A medida da capacidade, em centímetro cúbico, da caneca escolhida é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 186.
+  \item 279.
+  \item 408.
+  \item 816.
+  \item 1,116.
+\end{enumerate}
+\label{qe35}
+\end{blocoquestao}
+% ===== Questão 36 - [Evolucional/03/2025] - Questão 143 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q143/03/2025]}}\label{qs36}
+Uma pessoa quebrou o aquário de seus peixes, acidentalmente, enquanto fazia a limpeza do recipiente e agora precisa comprar outro. O novo aquário, assim como o antigo, terá forma de paralelepípedo reto retângulo, e o proprietário deseja que as dimensões originais sejam mantidas. No entanto, ele não se lembra mais qual era a altura do aquário que foi quebrado. Observando as marcas deixadas sobre a mesa que o apoiava, o proprietário descobriu que a base do aquário tinha medidas de 60 cm $\times$ 30 cm. Além disso, para montá-lo, era colocada uma camada plana de 2 cm de cascalho, depois, o proprietário despejava 50,400 mL de água, de modo que, ao colocar a bomba interna, o termostato, os peixes e os objetos que decoravam o aquário, o nível da água subia até a altura máxima, deixando o espaço interno completamente preenchido.
+
+\begin{center}
+  \includegraphics[width=6.5cm]{figuras/Evolucional-03-2025-q143-enunciado.png}
+\end{center}
+
+Buscando dados na internet, o proprietário estimou que a bomba interna, o termostato, os peixes e os objetos decorativos ocupam, juntos, cerca de 5,400 cm$^3$.
+
+\begin{flushright}\footnotesize Disponível em: https://www.freepik.com. Acesso em: 26 jun. 2022 (adaptado).\end{flushright}
+
+Com base em sua estimativa, o proprietário deverá comprar um aquário com altura, em centímetro, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 25.
+  \item 26.
+  \item 28.
+  \item 30.
+  \item 33.
+\end{enumerate}
+\label{qe36}
+\end{blocoquestao}
+% ===== Questão 37 - [Evolucional/03/2025] - Questão 161 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q161/03/2025]}}\label{qs37}
+Um galpão em formato de paralelepípedo reto retângulo está sendo reformado para armazenar os produtos de uma empresa. Para isso, todas as paredes internas do galpão serão pintadas com duas demãos de tinta, o teto também será pintado nas mesmas condições, mas a porta de entrada não, e nem o chão, que será revestido por piso. A imagem a seguir apresenta as dimensões do galpão, juntamente com a porta de entrada, que mede 3 m x 2 m:
+
+\begin{center}
+  \includegraphics[width=8cm]{figuras/Evolucional-03-2025-q161-enunciado.png}
+\end{center}
+
+A marca da tinta que será utilizada apresenta a informação de que 3{,}6 L rendem uma demão de 90 m$^2$. Tendo isso em vista, os responsáveis pela obra deverão escolher o tamanho da lata a ser comprada, de modo a proporcionar a pintura completa do galpão nas condições definidas. Na loja escolhida, há latas dessa marca nas opções de 15 L, 20 L e 25 L e deseja-se comprar a quantidade mínima necessária para realizar a obra, utilizando o menor número de latas possível e evitando ao máximo desperdícios.
+
+Para realizar a obra nas condições desejadas, será necessário comprar
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1 lata de 20 L.
+  \item 1 lata de 25 L.
+  \item 2 latas de 15 L.
+  \item 3 latas de 20 L.
+  \item 4 latas de 25 L.
+\end{enumerate}
+\label{qe37}
+\end{blocoquestao}
+% ===== Questão 38 - [Evolucional/05/2025] - Questão 159 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q159/05/2025]}}\label{qs38}
+Uma empresa deseja vender unidades de papel higiênico em caixas com 24 unidades. Os rolos de papel higiênico possuem 10 centímetros de altura e um formato cilíndrico. A distância entre os centros das circunferências interiores de dois rolos vizinhos é de 10 centímetros.
+
+Espera-se que os rolos sejam colocados em caixas com formato de paralelepípedo, ocupando o menor volume possível sem que haja deformação do rolo.
+
+A figura apresenta a vista superior de como a empresa espera que os rolos de papel higiênico sejam dispostos na caixa.
+
+\begin{center}
+  \includegraphics[width=8cm]{figuras/Evolucional-05-2025-q159-enunciado.png}
+\end{center}
+
+Para a produção dessas caixas, foram considerados cinco fornecedores que ofereceram caixas cujas medidas internas estão apresentadas na tabela.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Fornecedor} & \textbf{Altura (cm)} & \textbf{Largura (cm)} & \textbf{Comprimento (cm)} \\ \hline
+I & 10 & 20 & 60 \\ \hline
+II & 10 & 40 & 120 \\ \hline
+III & 20 & 10 & 60 \\ \hline
+IV & 20 & 40 & 120 \\ \hline
+V & 20 & 20 & 60 \\ \hline
+\end{tabular}
+\end{center}
+
+O fornecedor que possui uma caixa com as dimensões que atendem às exigências da empresa de papel higiênico é o
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe38}
+\end{blocoquestao}
+% ===== Questão 39 - [Evolucional/05/2025] - Questão 164 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q164/05/2025]}}\label{qs39}
+O Marco Zero de São Paulo está localizado na Praça da Sé, no coração da capital. Implantado em 1934, surgiu inicialmente para enumerar as residências da região. Depois, para apontar as distâncias das rodovias paulistas e da fronteira dos quatro estados em relação ao estado de São Paulo. Hoje, ele assume a finalidade de representar o centro geográfico da prefeitura.
+
+\begin{center}
+  \includegraphics[width=8cm]{figuras/Evolucional-05-2025-q164-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize TRECCO, G. Disponível em: https://www.saopaulosecreto.com. Acesso em: 03 jul. 2023 (adaptado).\end{flushright}
+
+A figura geométrica que melhor se assemelha ao Marco Zero de São Paulo é um
+
+\begin{enumerate}[label=\Alph*)]
+  \item cilindro.
+  \item prisma hexagonal.
+  \item prisma pentagonal.
+  \item tronco de pirâmide hexagonal.
+  \item tronco de pirâmide pentagonal.
+\end{enumerate}
+\label{qe39}
+\end{blocoquestao}
+% ===== Questão 40 - [Evolucional/08/2025] - Questão 144 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q144/08/2025]}}\label{qs40}
+Uma cidade está desenvolvendo um pódio que será utilizado nas finais de campeonatos esportivos. O projeto consiste na montagem de uma única estrutura, formada por três blocos retangulares justapostos, todos com a mesma base quadrada, de área igual a 3,600 cm$^2$. O bloco $A$ terá 50 cm de altura, o bloco $B$ terá 38 cm de altura, e o bloco $C$ terá 27 cm de altura. A composição dos blocos no pódio está representada na imagem a seguir:
+
+\begin{center}
+  \includegraphics[width=7cm]{figuras/Evolucional-08-2025-q144-enunciado.png}
+\end{center}
+
+Após a montagem, todas as laterais e as partes superiores da estrutura serão pintadas com tinta.
+
+Qual será a área total, em centímetro quadrado, da parte que será pintada?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 24,600
+  \item 30,600
+  \item 38,400
+  \item 41,400
+  \item 49,200
+\end{enumerate}
+\label{qe40}
+\end{blocoquestao}
+% ===== Questão 41 - [Evolucional/08/2025] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q148/08/2025]}}\label{qs41}
+Uma fábrica de brinquedos precisa escolher uma embalagem para seu mais novo produto, e o setor de desenvolvimento de produtos propõe cinco opções de embalagens capazes de armazenar devidamente o brinquedo.
+
+Todas as opções são caixas feitas de um mesmo material, no formato de paralelepípedo reto retângulo, variando apenas nas dimensões. As medidas de profundidade, largura e altura, respectivamente, de cada uma das embalagens propostas são:
+
+\begin{itemize}
+  \item Opção 1: 16 cm, 13 cm e 12 cm;
+  \item Opção 2: 20 cm, 16 cm e 7 cm;
+  \item Opção 3: 12 cm, 8 cm e 23 cm;
+  \item Opção 4: 25 cm, 11 cm e 9 cm;
+  \item Opção 5: 8 cm, 20 cm, 14 cm.
+\end{itemize}
+
+A opção de embalagem escolhida será a que utilizar a menor quantidade de material para ser produzida, de modo a diminuir os custos de produção.
+
+A opção de embalagem a ser escolhida é a
+
+\begin{enumerate}[label=\Alph*)]
+  \item Opção 1.
+  \item Opção 2.
+  \item Opção 3.
+  \item Opção 4.
+  \item Opção 5.
+\end{enumerate}
+\label{qe41}
+\end{blocoquestao}
+% ===== Questão 42 - [Evolucional/08/2025] - Questão 154 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q154/08/2025]}}\label{qs42}
+O projeto de um contêiner, em forma de paralelepípedo reto retangular, previa a pintura dos dois lados (interno e externo) de cada uma das quatro paredes com tinta acrílica e a pintura do piso interno com tinta epóxi. O construtor havia pedido, a cinco fornecedores diferentes, orçamentos das tintas necessárias, mas, antes de iniciar a obra, resolveu mudar o projeto original, alterando o comprimento e a largura para o dobro do originalmente previsto, mantendo inalterada a altura. Ao pedir novos orçamentos aos fornecedores, para as novas dimensões, cada um deu uma resposta diferente sobre as novas quantidades de tinta necessárias.
+
+Em relação ao previsto para o projeto original, as novas quantidades de tinta necessárias informadas pelos fornecedores foram as seguintes:
+
+\begin{itemize}
+  \item Fornecedor I: ``O dobro, tanto para as paredes quanto para o piso.''
+  \item Fornecedor II: ``O dobro para as paredes e quatro vezes para o piso.''
+  \item Fornecedor III: ``Quatro vezes, tanto para as paredes quanto para o piso.''
+  \item Fornecedor IV: ``Quatro vezes para as paredes e o dobro para o piso.''
+  \item Fornecedor V: ``Oito vezes para as paredes e quatro vezes para o piso.''
+\end{itemize}
+
+Analisando as informações dos fornecedores, o construtor providenciará a quantidade adequada de material. Considere a porta de acesso do contêiner como parte de uma das paredes.
+
+Qual dos fornecedores prestou as informações adequadas, devendo ser o escolhido pelo construtor para a aquisição do material?
+
+\begin{enumerate}[label=\Alph*)]
+  \item I
+  \item II
+  \item III
+  \item IV
+  \item V
+\end{enumerate}
+\label{qe42}
+\end{blocoquestao}
+% ===== Questão 43 - [Poliedro/04/2025] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q150/04/2025]}}\label{qs43}
+Uma jornalista escreveu uma matéria sobre a grande quantidade de água tratada que é desperdiçada antes de chegar às residências dos brasileiros. No texto, ela relata que, ao longo de determinado ano, 7{,}3 bilhões de metros cúbicos de água foram desperdiçados. A gravidade desse dado foi enfatizada pela jornalista por meio de uma comparação com piscinas olímpicas, na qual ela afirmou que o volume indicado equivaleria a 8\,000 piscinas olímpicas desperdiçadas diariamente durante o ano retratado, que teve 365 dias.
+
+Considere um leitor dessa matéria que, baseado nas informações trazidas pela jornalista, calculou corretamente o volume de água em uma piscina olímpica, a fim de tornar o dado mais evidente para ele.
+
+O volume, em metro cúbico, encontrado por esse leitor é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2\,500.
+  \item 2\,665.
+  \item 2\,920.
+  \item 3\,330.
+  \item 4\,000.
+\end{enumerate}
+\label{qe43}
+\end{blocoquestao}
+
+% ===== Questão 44 - [SAS/04/2025] - Questão 148 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q148/04/2025]}}\label{qs44}
+Para produzir blocos de concreto, um fabricante de materiais de construção utiliza fôrmas similares a um prisma reto de base quadrada, com uma cavidade central menor de mesmo formato. Para fabricar cada bloco, o concreto é despejado em toda a região externa ao prisma menor e interna ao prisma maior.
+
+A figura a seguir apresenta a vista superior de uma dessas fôrmas.
+
+\begin{center}
+  \includegraphics[width=9.0cm]{figuras/SAS-04-2025-q148-enunciado.png}
+\end{center}
+
+O fabricante produz cinco modelos diferentes de blocos, todos com altura medindo 20 centímetros, cujas medidas de área da base estão indicadas no quadro.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Modelo} & \textbf{$a^{2}$ (cm$^{2}$)} & \textbf{$b^{2}$ (cm$^{2}$)} \\ \hline
+I & 400 & 256 \\ \hline
+II & 361 & 169 \\ \hline
+III & 324 & 225 \\ \hline
+IV & 289 & 121 \\ \hline
+V & 256 & 144 \\ \hline
+\end{tabular}
+\end{center}
+
+Visando reduzir os custos, o fabricante descontinuará o modelo de bloco que requer o maior volume de concreto para a fabricação.
+
+Considere desprezível a espessura das paredes das fôrmas.
+
+O modelo de bloco que será descontinuado é o
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe44}
+\end{blocoquestao}
+
+% ===== Questão 45 - [Somos/01/2025] - Questão 168 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q168/01/2025]}}\label{qs45}
+Para a construção de uma casinha de cachorro, um marceneiro molda pedaços de madeira separadamente para depois pregá-los em seu formato final. Primeiro, o marceneiro constrói o telhado da casinha (em amarelo) e, depois, as paredes (em marrom). A última etapa do processo é colocar a parte do topo (telhado) em cima da base (paredes) e, assim, a casinha está pronta.
+
+\begin{center}
+  \includegraphics[width=6.6cm]{figuras/Somos-01-2025-q168-enunciado.png}
+\end{center}
+
+Ao final do processo de construção, o topo e a base da casinha se assemelham a quais sólidos geométricos, respectivamente?
+
+\begin{enumerate}[label=\Alph*)]
+  \item Prisma retangular e cubo.
+  \item Pirâmide triangular e cubo.
+  \item Prisma pentagonal e cubo.
+  \item Prisma triangular e paralelepípedo.
+  \item Pirâmide retangular e paralelepípedo.
+\end{enumerate}
+\label{qe45}
+\end{blocoquestao}
+
+% ===== Questão 46 - [Somos/02/2025] - Questão 151 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q151/02/2025]}}\label{qs46}
+Um arquiteto foi contratado para projetar uma piscina no formato de um paralelepípedo, cuja profundidade fosse constante. Preocupado com a quantidade de litros de água que precisaria para encher essa piscina até uma altura de 20 cm abaixo da borda, o cliente perguntou ao arquiteto a quantidade de água que gastaria para enchê-la até a altura desejada. O arquiteto respondeu que ele poderia contratar caminhões pipas, cuja capacidade do tanque é de 16\,000 litros. Observe o projeto dessa piscina, com suas dimensões, que foi apresentado ao cliente.
+
+\begin{center}
+  \includegraphics[width=10.1cm]{figuras/Somos-02-2025-q151-enunciado.png}
+\end{center}
+
+Quantos caminhões pipas, no mínimo, seriam necessários contratar para encher essa piscina até a altura desejada?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 17
+  \item 18
+  \item 19
+  \item 20
+  \item 21
+\end{enumerate}
+\label{qe46}
+\end{blocoquestao}
+
+% ===== Questão 47 - [Somos/05/2025] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q179/05/2025]}}\label{qs47}
+Um artesão está planejando produzir objetos de decoração para vender em sua loja. Um desses objetos que ele pretende fabricar é um globo de neve esférico com 4 cm de raio inscrito em um cubo.
+
+Para construir o cubo, esse artesão tem alguns moldes em seu estúdio. O quadro apresenta o tipo de molde de acordo com a diagonal do cubo.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Molde} & \textbf{I} & \textbf{II} & \textbf{III} & \textbf{IV} & \textbf{V} \\ \hline
+Medida da diagonal (em cm) & $4\sqrt{2}$ & $4\sqrt{3}$ & $8\sqrt{2}$ & $8\sqrt{3}$ & $12\sqrt{2}$ \\ \hline
+\end{tabular}
+\end{center}
+
+Nessas condições, qual molde o artesão deve escolher para fabricar o objeto de decoração?
+
+\begin{enumerate}[label=\Alph*)]
+  \item I
+  \item II
+  \item III
+  \item IV
+  \item V
+\end{enumerate}
+\label{qe47}
+\end{blocoquestao}
+
+% ===== Questão 48 - [Somos/06/2025] - Questão 166 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q166/06/2025]}}\label{qs48}
+Um restaurante que faz entregas precisa de uma embalagem para seu famoso “Macarrão Super Temperado”. A embalagem deve ter capacidade para 500 mL, que correspondem ao volume da porção.
+
+Pesquisando no mercado, o gerente encontrou 5 embalagens que agradaram esteticamente e vai escolher aquela que tenha o menor custo.
+
+As embalagens têm os seguintes formatos e dimensões:
+
+\begin{itemize}
+  \item {}[I.] cubo com 8 cm de aresta;
+  \item {}[II.] paralelepípedo de dimensões 8 cm x 8 cm x 6 cm;
+  \item {}[III.] prisma triangular regular com arestas medindo 10 cm;
+  \item {}[IV.] prisma hexagonal regular com arestas medindo 6 cm;
+  \item {}[V.] cilindro circular reto de raio 5 cm e altura 7 cm.
+\end{itemize}
+
+O custo das embalagens é proporcional à quantidade de material utilizado na sua fabricação.
+
+Considere 3 como valor aproximado para $\pi$ e 1{,}7 para $\sqrt{3}$.
+
+Desejando o menor custo possível, qual embalagem o gerente do restaurante deve escolher?
+
+\begin{enumerate}[label=\Alph*)]
+  \item I
+  \item II
+  \item III
+  \item IV
+  \item V
+\end{enumerate}
+\label{qe48}
+\end{blocoquestao}
+
+% ===== Questão 49 - [Somos/06/2025] - Questão 172 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q172/06/2025]}}\label{qs49}
+A empresa A Granel Ltda, que comercializa temperos e condimentos, vende seus produtos em embalagens em formato de prismas retos de base quadrada. Com o aumento da procura por seus produtos, a empresa resolveu revender para pequenos mercados maiores quantidades dessas embalagens, e precisa empacotar em caixas de papelão.
+
+A fornecedora das caixas produz cinco tipos diferentes:
+
+\begin{center}
+{\small\setlength{\tabcolsep}{3pt}\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+\hline
+\textbf{Tipo} & \textbf{Formato} & \textbf{Dimensões} \\ \hline
+Tipo 1 & Caixa em formato de prisma & 30 cm (comprimento) $\times$40 cm (largura) $\times$ 20 cm (altura) \\ \hline
+Tipo 2 & Caixa em formato de prisma & 60 cm (comprimento) $\times$ 30 cm (largura) $\times$ 32 cm (altura) \\ \hline
+Tipo 3 & Caixa em formato de prisma & 32 cm (comprimento) $\times$ 20 cm (largura) $\times$ 24 cm (altura) \\ \hline
+Tipo 4 & Caixa em formato de prisma & 40 cm (comprimento) $\times$ 40 cm (largura) $\times$ 40 cm (altura) \\ \hline
+Tipo 5 & Caixa em formato de prisma & 35 cm (comprimento) $\times$ 40 cm (largura) $\times$ 32 cm (altura) \\ \hline
+\end{tabularx}}
+\end{center}
+
+A empresa precisa garantir que seus produtos serão bem transportados, por isso apenas comprará caixas que acomodem perfeitamente, sem sobra, os produtos com a medida da altura em pé. Se as embalagens individuais são prismas de altura 8 cm e base quadrada de lado medindo 2{,}5 cm, a caixa de papelão que comporta a maior quantidade de produtos é a do tipo
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 2.
+  \item 3.
+  \item 4.
+  \item 5.
+\end{enumerate}
+\label{qe49}
+\end{blocoquestao}
+
+% ===== Questão 50 - [Somos/04/2025] - Questão 151 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q151/04/2025]}}\label{qs50}
+\begin{center}\textbf{Quanto pesa um carro de F1?}\end{center}
+
+Em 2023, o peso mínimo de um carro de Fórmula 1 é de 798 kg (1{,}759 lbs). O limite original foi estabelecido em 795 kg, mas acabou sendo aumentado em 3 kg enquanto as equipes lutavam para alcançá-lo. Havia um plano para reduzir o peso em 2 kg, mas a ideia não deu certo e o limite de 798 kg foi mantido, levando em consideração os pneus mais pesados e novos itens eletrônicos obrigatórios no carro.
+
+[...] Esse valor é medido após o GP [Grande Prêmio], quando o carro já esgotou todo o combustível. A capacidade total de combustível em um F1 é de 110 kg, o que significa que no início de uma corrida, com o piloto e uma carga completa de abastecimento, o carro pesará pelo menos 908 kg.
+
+\begin{flushright}\footnotesize Disponível em: www.motorsport.uol.com.br. Acesso em: 20 nov. 2023 (adaptado).\end{flushright}
+
+Para acomodar esse combustível, um engenheiro projetou um tanque em formato de paralelepípedo, com 80 cm de largura e 80 cm de comprimento. Considerando que a gasolina utilizada tem densidade de 0{,}7 kg/litro, a altura aproximada desse tanque, em cm, será
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3{,}0.
+  \item 7{,}0.
+  \item 10{,}0.
+  \item 17{,}2.
+  \item 24{,}5.
+\end{enumerate}
+\label{qe50}
+\end{blocoquestao}
+
+% ===== Questão 51 - [Somos/04/2025] - Questão 153 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q153/04/2025]}}\label{qs51}
+Uma marcenaria fabrica baús com forma paralelepipédica sob encomenda. Apesar de oferecer uma opção de baú com dimensões padronizadas, o cliente pode fornecer as medidas que desejar para a profundidade, o comprimento e a largura do móvel. Recentemente, um cliente solicitou um baú cujas dimensões são todas três vezes maiores o padrão. Os baús são revestidos externamente com couro sintético, exceto na face que fica voltada para o chão, cuja área é o produto do comprimento pela largura.
+
+Tendo como referência o padrão, de quantas vezes maior é a área de couro sintético requerida para recobrir o baú solicitado?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2
+  \item 9
+  \item 18
+  \item 20
+  \item 36
+\end{enumerate}
+\label{qe51}
+\end{blocoquestao}
+
+% ===== Questão 52 - [Somos/04/2025] - Questão 173 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q173/04/2025]}}\label{qs52}
+Em uma campanha de reciclagem, um grupo de estudantes de Química recolheu em lanchonetes óleo usado em frituras e que seria descartado por essas empresas. Para isto, disponibilizou às maiores redes um tanque de inox no formato de um paralelepípedo reto-retângulo com dimensões de 80 cm x 50 cm x 100 cm para recolhimento do material.
+
+Para fazer esse abastecimento, o encarregado da cozinha deveria abastecer o tanque com um vasilhame com capacidade de 600 mL.
+
+\begin{center}
+  \includegraphics[width=9.2cm]{figuras/Somos-04-2025-q173-enunciado.png}
+\end{center}
+
+Considerando que não haverá perda do produto, o número mínimo de vezes que o conteúdo do vasilhame será despejado para encher o tanque é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 666.
+  \item 667.
+  \item 6\,667.
+  \item 66\,666.
+  \item 66\,667.
+\end{enumerate}
+\label{qe52}
+\end{blocoquestao}
+
+% ===== Questão 53 - [SAS/01/2025] - Questão 167 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q167/01/2025]}}\label{qs53}
+A proprietária de uma pequena loja que produz sorvete artesanal deseja adquirir embalagens descartáveis que possuam proteção térmica, a fim de facilitar as entregas do produto via \textit{delivery}. Nessa loja, os sorvetes são vendidos em potes de 400 mL, 600 mL ou 800 mL. Após consultar alguns fornecedores de embalagens, ela reuniu cinco sugestões de modelos possíveis, todos em formato de paralelepípedo, com espessura desprezível e dimensões -- comprimento, largura e altura, respectivamente -- indicadas a seguir.
+
+\begin{itemize}
+  \item \textbf{Modelo I:} 15 cm $\times$ 10 cm $\times$ 6 cm;
+  \item \textbf{Modelo II:} 14 cm $\times$ 10 cm $\times$ 5 cm;
+  \item \textbf{Modelo III:} 14 cm $\times$ 8 cm $\times$ 5 cm;
+  \item \textbf{Modelo IV:} 16 cm $\times$ 12 cm $\times$ 8 cm;
+  \item \textbf{Modelo V:} 16 cm $\times$ 10 cm $\times$ 12 cm.
+\end{itemize}
+
+Sabe-se que será escolhido o modelo de embalagem que seja suficiente para acomodar qualquer um dos três tamanhos de sorvete vendidos pela loja, com o menor desperdício possível de espaço.
+
+Nessas condições, devem ser adquiridas embalagens do modelo
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe53}
+\end{blocoquestao}
+
+% ===== Questão 54 - [SAS/03/2025] - Questão 150 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q150/03/2025]}}\label{qs54}
+Uma empresa de transporte precisa escolher um modelo de caixa para embalar os produtos transportados. A caixa deve ter um volume mínimo de 2\,500 cm$^{3}$ e deve utilizar a menor quantidade possível de material em sua fabricação, ou seja, deve apresentar a menor área superficial.
+
+A empresa dispõe de cinco opções, todas no formato de prismas retos de base retangular. As dimensões da base e a altura dessas cinco opções de caixa estão indicadas a seguir.
+
+\begin{itemize}
+  \item Caixa I: base de 25 cm $\times$ 10 cm e altura de 10 cm;
+  \item Caixa II: base de 20 cm $\times$ 12{,}5 cm e altura de 10 cm;
+  \item Caixa III: base de 30 cm $\times$ 10 cm e altura de 8{,}5 cm;
+  \item Caixa IV: base de 15 cm $\times$ 10 cm e altura de 12 cm;
+  \item Caixa V: base de 20 cm $\times$ 15 cm e altura de 8{,}5 cm.
+\end{itemize}
+
+Com base nessas informações, a caixa que deverá ser escolhida pela empresa é a
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe54}
+\end{blocoquestao}
+
+% ===== Questão 55 - [SAS/06/2025] - Questão 152 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q152/06/2025]}}\label{qs55}
+Uma transportadora utiliza caminhões-baú de dimensões internas iguais a 6{,}0 m de comprimento (c), 2{,}4 m de largura (l) e 2{,}4 m de altura (h) para realizar os fretes e as mudanças. A empresa também disponibiliza cinco modelos de caixa, todas em formato de paralelepípedo reto-retângulo, para o empacotamento dos itens transportados. A seguir, estão apresentadas as dimensões, em metro, desses cinco modelos.
+
+\begin{itemize}
+  \item Modelo I: 1{,}0 (c) $\times$ 1{,}2 (l) $\times$ 1{,}0 (h);
+  \item Modelo II: 1{,}5 (c) $\times$ 1{,}0 (l) $\times$ 1{,}2 (h);
+  \item Modelo III: 2{,}0 (c) $\times$ 0{,}8 (l) $\times$ 0{,}8 (h);
+  \item Modelo IV: 2{,}4 (c) $\times$ 0{,}6 (l) $\times$ 1{,}0 (h);
+  \item Modelo V: 1{,}0 (c) $\times$ 1{,}2 (l) $\times$ 1{,}2 (h).
+\end{itemize}
+
+Uma pessoa contratou essa transportadora para realizar sua mudança e escolheu o modelo de caixa com a maior capacidade de armazenamento e que permite preencher todo o espaço interno dos caminhões-baú utilizados.
+
+O modelo escolhido por essa pessoa foi o
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe55}
+\end{blocoquestao}
+
+% ===== Questão 56 - [Bernoulli/00/2024] - Questão 137 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q137/00/2024]}}\label{qs56}
+É muito comum em hotéis e clubes a variação da profundidade de uma piscina. Para calcular a quantidade de cloro que deve ser adicionada a uma piscina com profundidade variada, utiliza-se a profundidade média. Assim, o volume da piscina pode ser calculado pelo produto entre o comprimento, a largura e a profundidade média dela.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://limpaforte.com.br\textgreater{}. Acesso em: 6 out. 2020 (Adaptação).\end{flushright}
+
+Em um clube, há uma piscina de 8 m de comprimento por 6 m de largura, com profundidade variando de 50 cm a 2 m. Sabe-se que são utilizados 4 g de cloro a cada 1\,000 L de água para o tratamento da água nessa piscina.
+
+Dessa maneira, considerando que a piscina está com a capacidade total de água, a quantidade total de cloro utilizada nessa piscina, em grama, será igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 36.
+  \item 60.
+  \item 144.
+  \item 240.
+  \item 288.
+\end{enumerate}
+\label{qe56}
+\end{blocoquestao}
+
+% ===== Questão 57 - [Bernoulli/00/2024] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q177/00/2024]}}\label{qs57}
+O dono de um clube deseja construir uma nova piscina para a próxima temporada de férias. O projeto escolhido por ele prevê uma piscina no formato de um paralelepípedo com 10 metros de comprimento, 6 metros de largura e 2{,}5 metros de altura. Toda a área interna da piscina será revestida de azulejos.
+
+A área coberta por azulejos será de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 120 m$^{2}$.
+  \item 140 m$^{2}$.
+  \item 150 m$^{2}$.
+  \item 160 m$^{2}$.
+  \item 200 m$^{2}$.
+\end{enumerate}
+\label{qe57}
+\end{blocoquestao}
+
+% ===== Questão 58 - [Bernoulli/04/2024] - Questão 159 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q159/04/2024]}}\label{qs58}
+Uma determinada fábrica produz componentes eletrônicos em formato de bloco retangular com 8 cm de comprimento, 5 cm de largura e 3 cm de altura. Como se trata de um componente extremamente sensível, ele só pode ser armazenado em uma posição específica, como mostrado a seguir:
+
+\begin{center}
+  \includegraphics[width=6.0cm]{figuras/Bernoulli-04-2024-q159-enunciado.png}
+\end{center}
+
+Para armazenar os componentes produzidos, são usadas caixas maiores, também com o formato de bloco retangular, respeitando a posição indicada. No estoque, há cinco tipos diferentes de caixas (I, II, III, IV e V), entre as quais se pretende escolher aquela que, em sua capacidade máxima de embalagens, seja ocupado todo o espaço disponível internamente. As dimensões dessas caixas, desprezando a espessura da embalagem, estão representadas na tabela a seguir:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Caixa} & \textbf{I} & \textbf{II} & \textbf{III} & \textbf{IV} & \textbf{V} \\ \hline
+Comprimento (cm) & 168 & 172 & 178 & 184 & 188 \\ \hline
+Largura (cm) & 115 & 120 & 125 & 130 & 135 \\ \hline
+Altura (cm) & 97 & 90 & 83 & 75 & 73 \\ \hline
+\end{tabular}
+\end{center}
+
+A caixa que melhor se adequa ao proposto é a do tipo
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe58}
+\end{blocoquestao}
+
+% ===== Questão 59 - [Poliedro/03/2024] - Questão 160 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q160/03/2024]}}\label{qs59}
+Um suporte para vasos e enfeites é feito de madeira maciça e tem o formato de uma pirâmide quadrangular irregular, em que todas as faces laterais são triângulos retângulos. A Figura 1 mostra como o suporte deve ser fixado no encontro de duas paredes perpendiculares de um cômodo.
+
+\begin{center}
+  \includegraphics[width=4.0cm]{figuras/Poliedro-03-2024-q160-enunciado1.png}
+\end{center}
+
+Cada peça é produzida a partir de cortes feitos em um bloco de madeira que tem a forma de um prisma quadrangular regular com mesma altura e mesma base da pirâmide que constitui o suporte, como mostra a Figura 2.
+
+\begin{center}
+  \includegraphics[width=4.0cm]{figuras/Poliedro-03-2024-q160-enunciado2.png}
+\end{center}
+
+A porcentagem do volume da madeira do bloco que resta no suporte finalizado é mais próxima de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 25\%.
+  \item 30\%.
+  \item 33\%.
+  \item 42\%.
+  \item 63\%.
+\end{enumerate}
+\label{qe59}
+\end{blocoquestao}
+
+% ===== Questão 60 - [Somos/01/2024] - Questão 180 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q180/01/2024]}}\label{qs60}
+Em uma mudança de residência, um objeto paralelepipédico frágil deve ser guardado em uma caixa de mesma forma geométrica a fim de que possa ser transportado em segurança. As dimensões do objeto são 8{,}0 cm (largura) x 12{,}0 cm (altura) x 15{,}0 cm (comprimento), conforme ilustrado na figura.
+
+\begin{center}
+  \includegraphics[width=8.8cm]{figuras/Somos-01-2024-q180-enunciado.png}
+\end{center}
+
+Para evitar o movimento do objeto na caixa, os espaços vazios (“folgas”) no interior dela serão preenchidos com espuma de isopor. Nesse caso, os seguintes modelos de caixa foram sugeridos para servir de recipiente para o objeto durante a mudança (dimensões na forma largura x altura x comprimento):
+
+\begin{itemize}
+  \item Modelo 1: 6{,}0 cm x 14{,}0 cm x 18{,}0 cm;
+  \item Modelo 2: 10{,}0 cm x 10{,}0 cm x 18{,}0 cm;
+  \item Modelo 3: 16{,}0 cm x 16{,}0 cm x 16{,}0 cm;
+  \item Modelo 4: 12{,}0 cm x 16{,}0 cm x 19{,}0 cm;
+  \item Modelo 5: 10{,}0 cm x 14{,}0 cm x 17{,}0 cm.
+\end{itemize}
+
+Para usar o mínimo de espuma de isopor no preenchimento das folgas, o modelo recomendado é o
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 2.
+  \item 3.
+  \item 4.
+  \item 5.
+\end{enumerate}
+\label{qe60}
+\end{blocoquestao}
+
+% ===== Questão 61 - [Somos/02/2024] - Questão 178 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q178/02/2024]}}\label{qs61}
+O contêiner mostrado na imagem foi modificado e transformado em um tanque aberto, e será inserida água em seu interior. Após completamente cheio, a água ali colocada deverá ser tratada, e para realizar o tratamento será aplicado um produto disponível em 5 tipos de frascos:
+
+\begin{itemize}
+  \item A (frasco 10 mL): Deve ser aplicado 1{,}5 mL do produto a cada a cada 1 m$^{3}$ e custa R\$ 10{,}00 o frasco.
+  \item B (frasco de 12 mL): Deve ser aplicado 1{,}0 mL do produto a cada a cada 2 m$^{3}$ e custa R\$ 29{,}00 o frasco.
+  \item C (frasco de 9 mL): Devem ser aplicados 2{,}0 mL do produto a cada a cada 1 m$^{3}$ e custa R\$ 11{,}00 o frasco.
+  \item D (frasco de 10 mL): Devem ser aplicados 2{,}0 mL do produto a cada a cada 2 m$^{3}$ e custa R\$ 25{,}00 o frasco.
+  \item E (frasco de 18 mL): Devem ser aplicados 3{,}0 mL do produto a cada a cada 1 m$^{3}$ e custa R\$ 16{,}00 o frasco.
+\end{itemize}
+
+\begin{center}
+  \includegraphics[width=9.2cm]{figuras/Somos-02-2024-q178-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https://pixabay.com/pt/vectors/container-exportar- exporta\%c3\%a7\%c3\%a3o-4386213/ Acesso em: 31 dez. 2021.\end{flushright}
+
+Qual dos frascos deve ser escolhido de tal forma a se gastar menos para o tratamento de toda a água do tanque?
+
+\begin{enumerate}[label=\Alph*)]
+  \item A
+  \item B
+  \item C
+  \item D
+  \item E
+\end{enumerate}
+\label{qe61}
+\end{blocoquestao}
+
+% ===== Questão 62 - [Somos/03/2024] - Questão 142 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q142/03/2024]}}\label{qs62}
+Para a construção de uma casa cujo terreno fica em uma esquina e, ao fundo, o terreno faz um ângulo muito agudo, deseja-se construir uma piscina. O único lugar possível de fazê-la é nos fundos do terreno, uma vez que este angulo agudo não é adequado para a construção de um cômodo. A piscina, então, ficaria com um formato bem diferente, como mostrado na figura. Considere 3 como valor aproximado para $\pi$.
+
+\begin{center}
+  \includegraphics[width=9.2cm]{figuras/Somos-03-2024-q142-enunciado.png}
+\end{center}
+
+Após construída, quantos m$^{3}$ de água caberão nela?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 57
+  \item 60
+  \item 66
+  \item 84
+  \item 105
+\end{enumerate}
+\label{qe62}
+\end{blocoquestao}
+
+% ===== Questão 63 - [Somos/03/2024] - Questão 156 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q156/03/2024]}}\label{qs63}
+Um marceneiro precisa construir uma prateleira para um cliente, composta de quatro placas de madeira que serão dispostas de modo a formar um paralelepípedo, sem duas faces: a frontal, que ficará voltada para a fora, e a traseira, que ficará voltada para a parede. O cliente deseja colocar na prateleira apenas uma, entre as três opções que tem disponível:
+
+\begin{itemize}
+  \item um vaso em forma de semiesfera, de raio medindo 14 cm;
+  \item uma coleção de 5 livros com as mesmas dimensões, na qual cada um tem altura medindo 29 cm, largura 10 cm e espessura 3 cm;
+  \item uma caixa de medida frontal igual a 30 cm, altura de 17 cm e medida lateral igual a 15 cm.
+\end{itemize}
+
+O vaso ficará com a sua abertura virada para cima, os livros serão dispostos em pé na posição vertical e a caixa será colocada na prateleira de acordo com sua descrição. A prateleira e os objetos estão representados na figura a seguir.
+
+Considere 3 como valor aproximado para $\pi$.
+
+\begin{center}
+  \includegraphics[width=17.0cm]{figuras/Somos-03-2024-q156-enunciado.png}
+\end{center}
+
+Qual deve ser o volume interno mínimo da prateleira, em cm$^{3}$, para que ela abrigue por completo qualquer uma das opções?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 7\,650
+  \item 12\,180
+  \item 13\,050
+  \item 14\,008
+  \item 24\,360
+\end{enumerate}
+\label{qe63}
+\end{blocoquestao}
+
+% ===== Questão 64 - [Somos/03/2024] - Questão 170 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q170/03/2024]}}\label{qs64}
+A quantidade de pessoas que possuem peixes como animais de estimação ou que possuem aquário como item de decoração tem crescido bastante no Brasil. Uma dessas pessoas tem um aquário muito grande em casa, com formato de paralelepípedo reto-retângulo. O aquário possui profundidade de 500 mm, largura e comprimento iguais a 60 cm e a 150 cm, respectivamente. Ele encheu o aquário até que o nível da água ficasse a 5 cm abaixo da borda do aquário.
+
+Com quantos litros de água essa pessoa encheu o aquário?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 40{,}50
+  \item 41{,}25
+  \item 45{,}00
+  \item 405{,}00
+  \item 450{,}00
+\end{enumerate}
+\label{qe64}
+\end{blocoquestao}
+
+% ===== Questão 65 - [Somos/03/2024] - Questão 176 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q176/03/2024]}}\label{qs65}
+Na organização de sua cozinha, uma pessoa guardava os seus alimentos secos, como arroz, feijão e farinha, em potes em formato de cilindro reto. Essa pessoa comprou novos potes para otimizar o uso do espaço em uma outra prateleira. Seus novos potes são em formato de prisma de base hexagonal regular e a medida do apótema da base hexagonal é igual ao raio da base do pote cilíndrico. A altura dos dois tipos de pote é 10 cm. Ela não quer misturar dois tipos de pote na mesma prateleira. O diâmetro da base do cilindro mede 10{,}2 cm. Considere 3 como valor aproximado para $\pi$, e 1{,}7 como valor aproximado para $\sqrt{3}$.
+
+Para guardar um volume maior de alimentos, essa pessoa deverá usar os potes
+
+\begin{enumerate}[label=\Alph*)]
+  \item hexagonais, pois seu volume é aproximadamente 3 vezes o volume do pote em formato de cilindro.
+  \item cilíndricos, pois seu volume é aproximadamente 3{,}4 vezes o volume do pote em formato hexagonal.
+  \item cilíndricos ou hexagonais, pois o volume do pote hexagonal é igual ao volume do pote em formato cilíndrico.
+  \item cilíndricos, pois seu volume é aproximadamente 18\% maior que o volume do pote em formato hexagonal.
+  \item hexagonais, pois seu volume é aproximadamente 18\% maior que o volume do pote em formato de cilindro.
+\end{enumerate}
+\label{qe65}
+\end{blocoquestao}
+
+% ===== Questão 66 - [Somos/05/2024] - Questão 172 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q172/05/2024]}}\label{qs66}
+Uma empresa está de mudança e precisa transportar todas as 100 caixas com seus pertences de um escritório para o outro. Para isso, os responsáveis alugaram uma pequena van, cujo espaço disponível para armazenamento tem as seguintes dimensões: de 2 m e 3 m para largura e comprimento e 1 m de altura.
+
+Sabe-se que cada caixa é um prisma de base quadrada, com aresta equivalente a 50 cm e altura de 40 cm.
+
+Quantas viagens, contando ida e volta como viagens separadas, devem ser feitas para transportar todos os pertences da empresa?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2
+  \item 3
+  \item 4
+  \item 5
+  \item 6
+\end{enumerate}
+\label{qe66}
+\end{blocoquestao}
+
+% ===== Questão 67 - [SAS/02/2024] - Questão 165 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q165/02/2024]}}\label{qs67}
+Um arquiteto está projetando um salão de exposições no formato de um prisma hexagonal regular de aresta da base medindo 8 metros e altura medindo 6 metros. No planejamento, foi decidido que as paredes e o piso do salão serão cobertos integralmente com azulejos retangulares justapostos, cujas dimensões internas são de 1{,}2 metro por 0{,}5 metro.
+
+Utilize 1{,}7 como aproximação para $\sqrt{3}$.
+
+Qual é número mínimo de azulejos que devem ser utilizados a fim de cobrir completamente as paredes internas e o piso do salão de exposições?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 181
+  \item 272
+  \item 480
+  \item 544
+  \item 752
+\end{enumerate}
+\label{qe67}
+\end{blocoquestao}
+
+% ===== Questão 68 - [SAS/04/2024] - Questão 161 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q161/04/2024]}}\label{qs68}
+Uma cozinheira que fabrica doce de leite caseiro produz, por semana, um volume de doce equivalente a dois recipientes no formato de prisma quadrangular com dimensões 13 cm $\times$ 16 cm $\times$ 43 cm. Ela decidiu comercializar a sobremesa em embalagens herméticas com formatos geométricos. A seguir, estão listadas as especificações dos dois modelos de embalagens que serão adquiridas pela cozinheira para a comercialização do produto.
+
+\begin{itemize}
+\item Modelo A: um cilindro com 8 cm de altura e raio da
+\end{itemize}
+
+base medindo 3 cm.
+
+\begin{itemize}
+\item Modelo B: um prisma quadrangular regular com 14 cm
+\end{itemize}
+
+de altura e arestas da base medindo 8 cm.
+
+Para fins de otimização no custo e na logística de comercialização, ela deseja adquirir a menor quantidade possível de embalagens que comporte toda a produção de doce prevista para uma semana, de modo que todas as embalagens utilizadas sejam completamente preenchidas, sem sobras de espaço.
+
+Considere 3 como aproximação para $\pi$.
+
+A compra que atende às necessidades da cozinheira, sem que haja desperdício, é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4 embalagens do modelo A e 79 do modelo B.
+  \item 3 embalagens do modelo A e 159 do modelo B.
+  \item 3 embalagens do modelo A e 80 do modelo B.
+  \item 4 embalagens do modelo A e 9 do modelo B.
+  \item 4 embalagens do modelo A e 19 do modelo B.
+\end{enumerate}
+\label{qe68}
+\end{blocoquestao}
+
+% ===== Questão 69 - [SAS/06/2024] - Questão 157 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q157/06/2024]}}\label{qs69}
+Um fabricante de piscinas especiais está produzindo dois novos modelos, ambos com 2 metros de profundidade. O modelo A tem formato de um prisma hexagonal regular, de modo que sua aresta da base mede $\sqrt{3}$ m. Já o modelo B tem formato de um prisma triangular regular, cuja aresta da base mede $2\sqrt{3}$ m.
+
+\begin{center}
+  \includegraphics[width=7.2cm]{figuras/SAS-06-2024-q157-enunciado.png}
+\end{center}
+
+A diferença, em metro cúbico, entre os volumes das piscinas dos modelos A e B é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\sqrt{3}$
+  \item $3\sqrt{3}$
+  \item $6\sqrt{3}$
+  \item $15\sqrt{3}$
+  \item $21\sqrt{3}$
+\end{enumerate}
+\label{qe69}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 70 - [Bernoulli/08/2023] - Questão 139 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q139/08/2023]}}\label{qs70}
+Em um condomínio de casas, será instalado um reservatório no formato de um prisma trapezoidal reto, conforme a figura a seguir, para garantir o abastecimento de água para um grupo de 10 residências com média de 4 pessoas em cada uma.
+
+\begin{center}
+  \includegraphics[width=9.1cm]{figuras/Bernoulli-08-2023-q139-enunciado.png}
+\end{center}
+
+Sabendo que o reservatório deve conter uma reserva técnica de 15 metros cúbicos por pessoa, o valor da aresta x do reservatório, que garante tal condição, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 15 m.
+  \item 18 m.
+  \item 20 m.
+  \item 22 m.
+  \item 24 m.
+\end{enumerate}
+\label{qe70}
+\end{blocoquestao}
+
+% ===== Questão 71 - [Poliedro/01/2023] - Questão 166 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q166/01/2023]}}\label{qs71}
+Barracas canadenses são abrigos de acampamento com a forma de prismas triangulares, como mostra a imagem a seguir.
+
+\begin{center}
+  \includegraphics[width=5.3cm]{figuras/Poliedro-01-2023-q166-enunciado.png}
+\end{center}
+
+Considere que o modelo representado tem a forma de um prisma regular cujas arestas medem 1{,}8 m na base e 2{,}4 m nas laterais.
+
+Sejam x a medida, em cm, da altura dessa barraca e y a medida, em cm, da altura do prisma triangular regular que dá forma ao abrigo.
+
+Nessas condições, conclui-se corretamente que
+
+\begin{enumerate}[label=\Alph*)]
+  \item $x = 0{,}9\sqrt{3}$ e $y = 2{,}4$.
+  \item $x = 90\sqrt{3}$ e $y = 240$.
+  \item $x = 240$ e $y = 90\sqrt{3}$.
+  \item $x = 120\sqrt{3}$ e $y = 180$.
+  \item $x = y = 90\sqrt{3}$.
+\end{enumerate}
+\label{qe71}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 72 - [Poliedro/03/2023] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q168/03/2023]}}\label{qs72}
+Um marceneiro produziu uma porta sob encomenda com a forma de um paralelepípedo retangular reto de dimensões iguais a 3 m (altura), 150 cm (largura) e 80 mm (espessura). Depois de pronta, a peça foi entregue a um pintor, que envernizou a porta com um produto que rende 0{,}1 L/m$^{2}$. Nesse processo, a porta recebeu três demãos de verniz sobre toda a sua superfície.
+
+De acordo com o rendimento informado, o volume, em litro, de verniz necessário para concluir esse serviço corresponde a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}458.
+  \item 1{,}944.
+  \item 2{,}700.
+  \item 2{,}844.
+  \item 2{,}916.
+\end{enumerate}
+\label{qe72}
+\end{blocoquestao}
+
+% ===== Questão 73 - [Poliedro/04/2023] - Questão 167 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q167/04/2023]}}\label{qs73}
+Uma empresa de construção civil está fabricando blocos de concreto para formar uma barreira que fará parte de uma obra em uma grande rodovia. Cada bloco tem a forma de um cubo com arestas de 2 m, conforme representação a seguir.
+
+\begin{center}
+  \includegraphics[width=6.1cm]{figuras/Poliedro-04-2023-q167-enunciado.png}
+\end{center}
+
+Para finalizar a construção de cada um desses blocos, a empresa adquiriu latas de 20 L para realizar duas demãos de tinta em todas as superfícies externas.
+
+Considere que cada lata rende 240 m$^{2}$ por demão e que sejam desprezíveis as perdas de tinta no processo de pintura.
+
+O número máximo de blocos de concreto que pode ser completamente pintado com o conteúdo de uma dessas latas é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5.
+  \item 8.
+  \item 10.
+  \item 120.
+  \item 192.
+\end{enumerate}
+\label{qe73}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 74 - [Poliedro/05/2023] - Questão 143 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q143/05/2023]}}\label{qs74}
+Um \textit{box} temático foi lançado por uma editora para armazenar todos os livros de uma coleção de ficção que integra o seu catálogo. Esse \textit{box} é um prisma reto de base quadrada, com 6 cm de altura e 16 cm de lado da base. Para encaixar os livros, o \textit{box} dispõe de uma abertura correspondente a uma das faces laterais do prisma que lhe dá forma.
+
+Qual é a área, em centímetro quadrado, da superfície externa do \textit{box}?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 360
+  \item 456
+  \item 704
+  \item 800
+  \item 896
+\end{enumerate}
+\label{qe74}
+\end{blocoquestao}
+
+% ===== Questão 75 - [Poliedro/05/2023] - Questão 159 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q159/05/2023]}}\label{qs75}
+Preocupado com a estiagem que afeta o seu município todos os anos, um agricultor decidiu construir ao lado de sua casa uma cisterna de alvenaria em forma de paralelepípedo, a qual vai ocupar uma área com 2 m de largura e 3 m de comprimento. Desse modo, ele poderá armazenar a água da chuva durante o período que antecede a seca. Além disso, antes de determinar a profundidade da cisterna, o agricultor definiu que a capacidade do reservatório deve ser igual a 12 000 L.
+
+Qual deve ser a profundidade, em metro, da cisterna para que o agricultor obtenha exatamente a capacidade definida por ele?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2.
+  \item 6.
+  \item 7.
+  \item 12.
+  \item 20.
+\end{enumerate}
+\label{qe75}
+\end{blocoquestao}
+
+% ===== Questão 76 - [Somos/03/2023] - Questão 141 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q141/03/2023]}}\label{qs76}
+Um artesão usou um bloco de madeira em forma de paralelepípedo reto-retângulo com dimensões de 30 cm, 20 cm e 16 cm a fim de formar duas peças para uma escultura. Para isso, realizou uma secção plana na peça, que contém as arestas $\overline{CD}$ e $\overline{A'B'}$. Ele deseja cobrir a superfície das duas peças formadas.
+
+\begin{center}
+  \includegraphics[width=6.2cm]{figuras/Somos-03-2023-q141-enunciado.png}
+\end{center}
+
+Para cobrir os sólidos, serão necessários dois \textit{kits}, compostos, cada um, pelas peças:
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-03-2023-q141-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-03-2023-q141-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-03-2023-q141-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-03-2023-q141-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-03-2023-q141-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe76}
+\end{blocoquestao}
+
+% ===== Questão 77 - [Somos/03/2023] - Questão 166 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q166/03/2023]}}\label{qs77}
+Foi pedido a uma empreiteira que fizesse uma escavação para construção de uma barragem, cuja profundidade variasse linearmente ao longo de seu comprimento, para atender a requisitos técnicos. Sabe-se que, no ponto mais raso, a profundidade deve ser 75 m, enquanto no ponto mais fundo a profundidade deve ser 100 m. Além disso, a largura do buraco cavado deve ser 1 km, e o seu comprimento, 3 km. As laterais cavadas podem ser todas consideradas superfícies lisas e retas.
+
+Qual será o volume escavado?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}500 $\cdot$ 10$^{8}$ m$^{3}$
+  \item 1{,}750 $\cdot$ 10$^{8}$ m$^{3}$
+  \item 2{,}625 $\cdot$ 10$^{8}$ m$^{3}$
+  \item 3{,}000 $\cdot$ 10$^{8}$ m$^{3}$
+  \item 5{,}250 $\cdot$ 10$^{8}$ m$^{3}$
+\end{enumerate}
+\label{qe77}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 78 - [Somos/05/2023] - Questão 144 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q144/05/2023]}}\label{qs78}
+\begin{center}\textbf{O maior cubo mágico do mundo}\end{center}
+
+Tony Fisher, um britânico especializado na criação de brinquedos desde os anos 80, afirma ter criado o maior cubo mágico do mundo. Pesando 100 quilos e com 1{,}56 metro de altura, o brinquedo gigante é 20 mil vezes maior do que o modelo convencional, calcula o autor.
+
+\begin{flushright}\footnotesize Disponível em: www.super.abril.com.br. Acesso em: 11 set. 2022 (adaptado).\end{flushright}
+
+Suponha que o cubo mencionado no texto precise ser transportado de uma cidade para outra e que para tal serviço estejam disponíveis cinco caixas de dimensões diferentes. A caixa a ser utilizada será aquela em que sobre a menor quantidade de espaço vazio de tal forma que o cubo consiga ser acomodado em seu interior. As opções são:
+
+\begin{itemize}
+  \item Caixa I: 1{,}56 m x 1{,}56 m x 1{,}56 m;
+  \item Caixa II: 1{,}55 m x 1{,}60 m x 1{,}72 m;
+  \item Caixa III: 1{,}60 m x 1{,}82 m x 1{,}98 m;
+  \item Caixa IV: 1{,}76 m x 1{,}76 m x 1{,}98 m;
+  \item Caixa V: 1{,}58 m x 1{,}81 m x 1{,}99 m.
+\end{itemize}
+
+A caixa a ser utilizada no transporte do cubo será a
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe78}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 79 - [Somos/05/2023] - Questão 152 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q152/05/2023]}}\label{qs79}
+Fernanda quer construir uma piscina em sua casa. Ela pretende fazer a piscina em uma área triangular, de base B, altura 3{,}0 m e profundidade 1{,}9 m, como mostrado na figura.
+
+\begin{center}
+  \includegraphics[width=6.5cm]{figuras/Somos-05-2023-q152-enunciado.png}
+\end{center}
+
+Se quando ela enche a piscina até um terço de seu volume, gasta 11\,400 L de água, qual deve ser a medida da base B da piscina?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}6 m
+  \item 1{,}2 m
+  \item 4{,}0 m
+  \item 6{,}0 m
+  \item 12{,}0 m
+\end{enumerate}
+\label{qe79}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 80 - [Somos/05/2023] - Questão 157 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q157/05/2023]}}\label{qs80}
+Um projetista desenha uma peça na forma de um prisma hexagonal regular com aresta da base medindo 2 cm e aresta lateral com 6 cm de comprimento em um software para impressão 3D. No software, devem-se inserir as coordenadas dos vértices em um sistema de coordenadas tridimensionais, baseadas no plano cartesiano (figura I) cuja unidade de graduação é 1 cm. Na construção do prisma, uma aresta da base está contida no eixo x e uma aresta lateral está contida no eixo z.
+
+\begin{center}
+  \includegraphics[width=6.6cm]{figuras/Somos-05-2023-q157-enunciado1.png}
+\end{center}
+
+\begin{center}
+  \includegraphics[width=6.6cm]{figuras/Somos-05-2023-q157-enunciado2.png}
+\end{center}
+
+Considerando o plano cartesiano formado pelos eixos y e z, as coordenadas (y; z) da projeção do ponto P sobre este plano são
+
+\begin{enumerate}[label=\Alph*)]
+  \item $(\sqrt{3};\ 6)$
+  \item $(\sqrt{3};\ 3)$
+  \item (3; 6)
+  \item (2; 6)
+  \item (3; 2)
+\end{enumerate}
+\label{qe80}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 81 - [SAS/01/2023] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q180/01/2023]}}\label{qs81}
+Para a exposição em uma feira de ciências, o clube de astronomia de uma escola construirá uma miniatura de satélite artificial, seguindo o modelo representado na figura 1. O núcleo do satélite terá o formato de um prisma hexagonal regular, com um círculo aberto em uma das bases, de modo a permitir o encaixe do motor em miniatura. As medidas do núcleo a ser construído estão descritas na figura 2.
+
+\begin{center}
+  \includegraphics[width=7.8cm]{figuras/SAS-01-2023-q180-enunciado1.png}
+\end{center}
+
+Toda a superfície do núcleo em formato de prisma será composta de folhas de alumínio, moldadas e encaixadas conforme o projeto. As folhas serão adquiridas pelo clube de astronomia pelo preço de R\$ 0{,}01 por centímetro quadrado.
+
+Use 3 como aproximação para $\pi$ e 1{,}7 como aproximação para $\sqrt{3}$.
+
+O custo total, em real, das folhas de alumínio utilizadas na construção da superfície do núcleo do satélite será de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 69{,}06.
+  \item 70{,}53.
+  \item 77{,}46.
+  \item 78{,}93.
+  \item 80{,}40.
+\end{enumerate}
+\label{qe81}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 82 - [SAS/02/2023] - Questão 149 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q149/02/2023]}}\label{qs82}
+Uma fábrica de materiais de acrílico possui uma linha de organizadores de escritório em forma de prismas regulares. Um dos itens dessa linha corresponde a um porta-lápis no formato de um prisma octogonal com aresta da base de medida L cm e altura 300\% maior que essa medida. Considere que a capacidade desse porta-lápis é de 160 cm$^{3}$ e utilize 0{,}4 como aproximação para tg 22{,}5°.
+
+A altura desse porta-lápis, em cm, é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2{,}0.
+  \item 2{,}2.
+  \item 6{,}0.
+  \item 6{,}6.
+  \item 8{,}0.
+\end{enumerate}
+\label{qe82}
+\end{blocoquestao}
+
+% ===== Questão 83 - [SAS/02/2023] - Questão 161 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q161/02/2023]}}\label{qs83}
+Um escultor fabrica e comercializa vasos de plantas, os quais são feitos de cimento e têm três tamanhos distintos, todos com formato de prisma hexagonal regular vazado, com arestas da base medindo 12 cm.
+
+Independentemente do tamanho, as paredes e os pisos têm a mesma espessura, sendo os vasos diferenciados apenas pela altura, conforme indicado na tabela a seguir, em que estão expressas a altura h e a capacidade C deles de acordo com o tamanho.
+
+\begin{center}
+  \includegraphics[width=11.2cm]{figuras/SAS-02-2023-q161-enunciado1.png}
+\end{center}
+
+Esse escultor precifica cada vaso cobrando R\$ 0{,}10/cm$^{3}$ de cimento utilizado em sua fabricação somado ao custo de mão de obra de R\$ 90{,}00, R\$ 70{,}00 ou R\$ 50{,}00 caso seja um vaso do tamanho 1, 2 ou 3, respectivamente. Considere 1{,}7 como aproximação para $\sqrt{3}$.
+
+Sendo assim, o preço de venda do menor vaso fabricado por esse escultor é, em real, de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 112{,}20.
+  \item 162{,}20.
+  \item 367{,}20.
+  \item 417{,}20.
+  \item 477{,}60.
+\end{enumerate}
+\label{qe83}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 84 - [SAS/02/2023] - Questão 175 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q175/02/2023]}}\label{qs84}
+Drywall é um sistema de construção a seco composto de perfis de aço e chapas de gesso. Em geral, esse sistema é utilizado em ambientes internos e tem como principal vantagem a maior possibilidade de personalização do ambiente.
+
+Para uma construção nesse sistema, um engenheiro realizou dois pedidos para uma fábrica. No primeiro, solicitou certa quantidade de chapas de gesso de mesma largura e mesma espessura da chapa padrão (lisa e com forma de prisma de faces retangulares), mas que fossem $\dfrac{1}{6}$ mais altas. No segundo pedido, o engenheiro solicitou a mesma quantidade de chapas do primeiro com a mesma altura e espessura destas, mas sem especificar a largura. A fábrica, então, decidiu produzir as chapas do segundo pedido com uma largura para a qual o volume de gesso utilizado nos dois pedidos fosse o mesmo caso tivessem sido solicitadas apenas chapas padrões.
+
+A razão entre a largura das chapas do segundo pedido e a da chapa padrão é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{1}{7}$
+  \item $\dfrac{5}{7}$
+  \item $\dfrac{6}{7}$
+  \item $\dfrac{7}{6}$
+  \item $\dfrac{7}{5}$
+\end{enumerate}
+\label{qe84}
+\end{blocoquestao}
+
+% ===== Questão 85 - [SAS/03/2023] - Questão 169 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q169/03/2023]}}\label{qs85}
+O panetone é um bolo de origem milanesa tradicional do período natalino. No final de certo ano, uma panificadora recebeu uma encomenda para produzir panetones de 500 g.
+
+Para embalar cada panetone, a panificadora utilizou caixas em formato de tronco de pirâmide, as quais foram compradas desmontadas e sem estampa para que recebessem a identidade visual da panificadora. Na figura a seguir, estão indicadas as dimensões da caixa utilizada.
+
+\begin{center}
+  \includegraphics[width=4.0cm]{figuras/SAS-03-2023-q169-enunciado.png}
+\end{center}
+
+A área disponível para a aplicação da identidade visual da panificadora corresponde à área superficial das caixas após a montagem.
+
+Em cada caixa, a área disponível para a aplicação da identidade visual da panificadora é, em cm$^{2}$, de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 421.
+  \item 986.
+  \item 1\,182.
+  \item 1\,407.
+  \item 3\,570.
+\end{enumerate}
+\label{qe85}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 86 - [SAS/04/2023] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q179/04/2023]}}\label{qs86}
+Uma confeitaria artesanal fabrica bombons maciços de chocolate com 60 g de massa e que possuem o formato de um prisma quadrangular de dimensões 2 cm $\times$ 3 cm $\times$ 10 cm. Semanalmente, são vendidos, em média, 90 bombons desse tipo, sob o preço unitário de R\$ 8{,}00.
+
+Devido a algumas limitações no processo de fabricação, o dono da confeitaria decidiu descontinuar a produção desse bombom, substituindo-o por um modelo com menor volume, que será fabricado com o mesmo tipo de chocolate utilizado no padrão anterior. Foram sugeridas três opções para o novo modelo, cujos formatos e dimensões estão descritos a seguir.
+
+\begin{itemize}
+  \item Modelo I: prisma com 6 cm de altura e base no formato de um triângulo com 4 cm de base e 2 cm de altura.
+  \item Modelo II: prisma quadrangular com dimensões 2 cm $\times$ 2 cm $\times$ 5 cm.
+  \item Modelo III: prisma pentagonal com 6 cm de altura e base com 5 cm$^{2}$ de área.
+\end{itemize}
+
+Os preços unitários estipulados para os modelos I, II e III são, respectivamente, R\$ 4{,}00, R\$ 3{,}00 e R\$ 4{,}50. O faturamento semanal dessa confeitaria com a venda da mesma massa de chocolate comercializada semanalmente no modelo anterior será maior se for escolhido o modelo
+
+\begin{enumerate}[label=\Alph*)]
+  \item I, que gera uma vantagem média de R\$ 90{,}00 em relação ao antigo.
+  \item I, que gera uma vantagem média de R\$ 180{,}00 em relação ao antigo.
+  \item II, que gera uma vantagem média de R\$ 90{,}00 em relação ao antigo.
+  \item II, que gera uma vantagem média de R\$ 900{,}00 em relação ao antigo.
+  \item III, que gera uma vantagem média de R\$ 810{,}00 em relação ao antigo.
+\end{enumerate}
+\label{qe86}
+\end{blocoquestao}
+
+% ===== Questão 87 - [SAS/05/2023] - Questão 151 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q151/05/2023]}}\label{qs87}
+O projeto inicial de uma piscina previa que ela teria formato de bloco retangular e que, em sua capacidade máxima, seriam utilizados 60 g de cloro para o tratamento da água. No entanto, durante a aprovação do projeto, decidiu-se aumentar as dimensões da piscina, de modo que o formato e a profundidade fossem mantidos, o comprimento fosse multiplicado por 1{,}25 e a largura, por 1{,}6. Sabe-se que a quantidade de cloro utilizada no tratamento da água é diretamente proporcional à capacidade da piscina.
+
+Com a ampliação da piscina, quantos gramas de cloro, no máximo, serão necessários para o tratamento da água?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 75
+  \item 96
+  \item 111
+  \item 120
+  \item 171
+\end{enumerate}
+\label{qe87}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 88 - [SAS/05/2023] - Questão 160 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q160/05/2023]}}\label{qs88}
+A ZENA Systems, com sede no Japão, está trabalhando no desenvolvimento de um novo tipo de gerador de energia eólica. O edifício hexagonal de 50 m de altura atua essencialmente como uma enorme concha que comprime o vento de todas as direções e, em seguida, faz o ar passar por uma série de geradores terrestres.
+
+\begin{center}
+  \includegraphics[width=10.5cm]{figuras/SAS-05-2023-q160-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https://inhabitat.com. Acesso em: 19 maio 2023. (adaptado)\end{flushright}
+
+Em uma feira cultural, um grupo de estudantes foi convidado a construir uma réplica desse edifício, a qual deveria possuir 1 m de altura e 0{,}5 m de lado da base. Para isso, esse grupo tinha à disposição cinco peças retangulares iguais para a construção do topo e das laterais da réplica. O quadro a seguir apresenta as dimensões dessas peças.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Peça} & \textbf{Dimensão} \\ \hline
+I & 0{,}5 m $\times$ 1{,}0 m \\ \hline
+II & 1{,}0 m $\times$ 1{,}0 m \\ \hline
+III & 3{,}0 m $\times$ 1{,}0 m \\ \hline
+IV & 4{,}0 m $\times$ 1{,}0 m \\ \hline
+V & 4{,}7 m $\times$ 1{,}0 m \\ \hline
+\end{tabular}
+\end{center}
+
+Considere que o edifício possui formato de prisma hexagonal regular.
+
+Para sobrar a menor quantidade de material possível, o topo e as laterais dessa réplica devem ser produzidos a partir da peça
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe88}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 89 - [SAS/05/2023] - Questão 166 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q166/05/2023]}}\label{qs89}
+Uma marcenaria produz suportes maciços de madeira para mesas com tampo de vidro. Um dos modelos produzidos tem a forma de dois troncos de pirâmide quadrada justapostos, conforme mostra a figura a seguir, cujas medidas estão indicadas em milímetro.
+
+\begin{center}
+  \includegraphics[width=5.2cm]{figuras/SAS-05-2023-q166-enunciado.png}
+\end{center}
+
+O volume de madeira utilizado para a produção desse modelo de suporte é, em cm$^{3}$, de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 52\,000.
+  \item 77\,333.
+  \item 104\,000.
+  \item 154\,667.
+  \item 208\,000.
+\end{enumerate}
+\label{qe89}
+\end{blocoquestao}
+
+% ===== Questão 90 - [SAS/06/2023] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q148/06/2023]}}\label{qs90}
+Em uma feira ao ar livre, foram montadas tendas temáticas para apresentar as manifestações culturais de determinada região. Cada tenda tinha um formato semelhante ao sólido apresentado na figura a seguir.
+
+\begin{center}
+  \includegraphics[width=4.6cm]{figuras/SAS-06-2023-q148-enunciado.png}
+\end{center}
+
+Quantas figuras geométricas de cada tipo são necessárias para compor o sólido que deu forma a essas tendas?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3 triângulos e 3 retângulos.
+  \item 4 triângulos e 3 retângulos.
+  \item 3 triângulos, 3 retângulos e 1 hexágono.
+  \item 4 triângulos, 3 retângulos e 1 hexágono.
+  \item 4 triângulos, 3 retângulos e 1 pentágono.
+\end{enumerate}
+\label{qe90}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 91 - [SAS/06/2023] - Questão 152 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q152/06/2023]}}\label{qs91}
+Uma piscina com formato de L é uma boa opção para divisão em dois espaços: adulto e infantil, diminuindo assim o risco de acidentes. A figura a seguir apresenta a planta baixa simplificada de uma piscina desse formato. O segmento tracejado representa uma parede de divisão dos espaços adulto e infantil, cujas profundidades são
+
+\begin{center}
+  \includegraphics[width=4.8cm]{figuras/SAS-06-2023-q152-enunciado.png}
+\end{center}
+
+A quantidade de água necessária para encher completamente essa piscina é, em litro, de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 11\,700.
+  \item 13\,500.
+  \item 15\,600.
+  \item 17\,700.
+  \item 19\,500.
+\end{enumerate}
+\label{qe91}
+\end{blocoquestao}
+
+% ===== Questão 92 - [SAS/06/2023] - Questão 166 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q166/06/2023]}}\label{qs92}
+Um fabricante de doces comercializa seus produtos em caixas retangulares. A fim de saber se seus clientes estavam satisfeitos com a embalagem utilizada, ele realizou uma pesquisa de satisfação, cujos resultados indicaram que, apesar de satisfeitos, os clientes gostariam que inovações fossem implementadas para que a marca se diferenciasse das concorrentes.
+
+Diante disso, a equipe de design dessa marca apresentou cinco modelos de embalagem, todos em formato de prisma, cujas formas das bases e dimensões estão indicadas no quadro a seguir.
+
+Como critério para a escolha do novo modelo de embalagem, o fabricante considerou o maior volume. Considere 1{,}7 como valor aproximado para $\sqrt{3}$.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Modelo} & \textbf{Forma da base} & \textbf{Aresta da base (cm)} & \textbf{Altura (cm)} \\ \hline
+I & Quadrada & 10 & 4 \\ \hline
+II & Quadrada & 9 & 5 \\ \hline
+III & Quadrada & 8 & 6 \\ \hline
+IV & Hexagonal regular & 6 & 6 \\ \hline
+V & Triangular equilátera & 11 & 4 \\ \hline
+\end{tabular}
+\end{center}
+
+Com base nessas informações, o modelo escolhido pelo fabricante foi o
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe92}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 93 - [Bernoulli/01/2022] - Questão 174 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q174/01/2022]}}\label{qs93}
+Uma perfumaria lançará um novo perfume cujo frasco tem formato cúbico, com comprimento, largura e altura de 0{,}12 metro. Para divulgar esse perfume, a empresa irá distribuir alguns frascos como amostra grátis no mesmo formato do original, porém com capacidade $\dfrac{1}{27}$ do original. Sabe-se que cada frasco de amostra grátis é acondicionado em uma caixa no mesmo formato do frasco para evitar danos e um pouco maior para caber o frasco.
+
+O responsável pelo setor de design da empresa selecionou cinco tipos de caixas para guardar cada amostra, conforme apresentado a seguir:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Tipos de caixa} & \textbf{Comprimento (cm)} & \textbf{Largura (cm)} & \textbf{Altura (cm)} \\ \hline
+I & 4{,}0 & 4{,}0 & 4{,}0 \\ \hline
+II & 4{,}5 & 4{,}5 & 4{,}5 \\ \hline
+III & 8{,}0 & 8{,}0 & 8{,}0 \\ \hline
+IV & 8{,}5 & 8{,}5 & 8{,}5 \\ \hline
+V & 12{,}5 & 12{,}5 & 12{,}5 \\ \hline
+\end{tabular}
+\end{center}
+
+Considerando que a perfumaria escolheu a caixa em que, após acondicionar o frasco, o espaço que sobrou em seu interior foi o menor, qual tipo de caixa foi selecionado para guardar cada frasco de amostra grátis?
+
+\begin{enumerate}[label=\Alph*)]
+  \item I
+  \item II
+  \item III
+  \item IV
+  \item V
+\end{enumerate}
+\label{qe93}
+\end{blocoquestao}
+
+% ===== Questão 94 - [Bernoulli/Extra/2022] - Questão 159 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q159/Extra/2022]}}\label{qs94}
+Em um criadouro de peixes, uma piscina com 60 cm de profundidade, 2 m de largura e 5 m de comprimento abriga peixes da espécie X. Semanalmente, as piscinas do criadouro são limpas e, para isso, os funcionários as esvaziam usando uma bomba-d’água na razão de 1 m$^{3}$/min, sendo que, por definição do criadouro, $\dfrac{1}{6}$ da capacidade total das piscinas precisa continuar com água para que os peixes fiquem vivos. Somente após o esvaziamento é que as piscinas são limpas.
+
+Sabendo que a capacidade total da piscina é dada pelo produto entre as suas dimensões, por quantos minutos o funcionário do criadouro deve esvaziar a piscina de peixes da espécie X antes da limpeza?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5
+  \item 12
+  \item 36
+  \item 60
+  \item 100
+\end{enumerate}
+\label{qe94}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 95 - [Poliedro/03/2022] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q163/03/2022]}}\label{qs95}
+O dono de um rancho comprou um comedouro para ser colocado dentro de uma área cercada do pasto, a fim de garantir a alimentação dos animais confinados. A forma desse comedouro corresponde a um prisma reto trapezoidal, conforme a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=0.45\linewidth]{figuras/Poliedro-03-2022-q163-enunciado.png}
+\end{center}
+
+Sabe-se que as laterais do comedouro são formadas por dois trapézios retos congruentes, em que a base menor, a base maior e a altura medem, respectivamente, 20 cm, 40 cm e 30 cm. Além disso, segundo especificações do fabricante, a capacidade do comedouro é de 108 L.
+
+O dono do rancho deseja construir uma cobertura sobre esse comedouro, para evitar a exposição do alimento dos animais ao sol e à chuva. Porém, a fim de reduzir o custo dos materiais para essa construção, ele pretende que o formato dessa cobertura seja exatamente igual ao da abertura do comedouro.
+
+Nessas condições, a maior dimensão dessa cobertura deve ter medida, em centímetro, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 90.
+  \item 120.
+  \item 135.
+  \item 180.
+  \item 240.
+\end{enumerate}
+\label{qe95}
+\end{blocoquestao}
+% ===== Questão 96 - [Poliedro/04/2022] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q179/04/2022]}}\label{qs96}
+Determinada marca de panetone é vendida em uma caixa de papelão com a forma de prisma hexagonal regular. As ilustrações a seguir apresentam a caixa montada com suas medidas aproximadas e a sua planificação.
+
+\begin{center}
+  \includegraphics[width=0.65\linewidth]{figuras/Poliedro-04-2022-q179-enunciado.png}
+\end{center}
+
+O custo de produção de cada embalagem é proporcional à sua área superficial (o que inclui a base, as laterais e a tampa da caixa) acrescida de 15\%, a fim de compensar o desperdício com os cortes do papelão e as sobreposições necessárias para a colagem das faces da embalagem. Considere que o metro quadrado do papelão utilizado na confecção das caixas custa R\$ 4{,}50.
+
+Nessas condições, o valor, em real, gasto com papelão para confeccionar 1,000 embalagens de panetone é de, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 931{,}50.
+  \item 810{,}00.
+  \item 799{,}55.
+  \item 688{,}50.
+  \item 486{,}45.
+\end{enumerate}
+\label{qe96}
+\end{blocoquestao}
+% ===== Questão 97 - [Poliedro/05/2022] - Questão 149 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q149/05/2022]}}\label{qs97}
+Uma empresa distribuidora de produtos para o varejo consultou a principal imobiliária de uma cidade a respeito de galpões disponíveis para venda no local. Todas as cinco opções apresentadas pela corretora -- I, II, III, IV e V -- têm o mesmo projeto padrão da figura a seguir, apenas com variações em relação ao comprimento e à largura do imóvel.
+
+\begin{center}
+  \includegraphics[width=0.45\linewidth]{figuras/Poliedro-05-2022-q149-enunciado.png}
+\end{center}
+
+Nessa figura, o poliedro ABCDEFGHIJ é um prisma reto, ABCD é um quadrado e CDE é um triângulo equilátero. A tabela a seguir indica o comprimento e a largura de cada uma das opções de galpão ofertadas pela imobiliária.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Galpão} & \textbf{Comprimento (m)} & \textbf{Largura (m)} \\ \hline
+I & 100 & 22 \\ \hline
+II & 90 & 28 \\ \hline
+III & 50 & 40 \\ \hline
+IV & 80 & 40 \\ \hline
+V & 60 & 50 \\ \hline
+\end{tabular}
+\end{center}
+
+A distribuidora precisa de um galpão em que, após a empresa estar completamente instalada, a área destinada aos produtos armazenados seja de 2,520 m$^2$ e que esse valor corresponda de 70\% a 90\% da área da base do galpão. Caso haja mais de uma opção com tais requisitos, o galpão escolhido será aquele com maior volume total.
+
+Com base nessas informações, a empresa distribuidora deve optar pelo galpão
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe97}
+\end{blocoquestao}
+% ===== Questão 98 - [SAS/01/2022] - Questão 146 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q146/01/2022]}}\label{qs98}
+Uma empresa que fabrica caixas organizadoras avaliou o custo de produção de certo modelo do produto e a possibilidade de substituí-lo por um modelo mais econômico. Cinco modelos foram selecionados, sendo o modelo 1 o fabricado atualmente e os demais os novos modelos propostos. Por uma questão de otimização de espaço, tanto o modelo atual quanto todos os novos modelos têm formato de paralelepípedo reto-retângulo. As medidas de comprimento, altura e largura de cada um dos modelos aparecem, nessa ordem, a seguir.
+
+\begin{itemize}
+  \item Modelo 1: 8 cm $\times$ 9 cm $\times$ 3 cm.
+  \item Modelo 2: 7 cm $\times$ 9 cm $\times$ 3 cm.
+  \item Modelo 3: 6 cm $\times$ 12 cm $\times$ 3 cm.
+  \item Modelo 4: 6 cm $\times$ 9 cm $\times$ 4 cm.
+  \item Modelo 5: 6 cm $\times$ 6 cm $\times$ 6 cm.
+\end{itemize}
+
+A fim de manter a capacidade de armazenamento, a empresa deseja escolher o modelo de caixa que possui o mesmo volume do modelo atual, mas que possui a menor área superficial, com o intuito de economizar na matéria-prima de sua produção.
+
+Nessas condições, o modelo de caixa que deverá ser escolhido pela empresa é o de número
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 2.
+  \item 3.
+  \item 4.
+  \item 5.
+\end{enumerate}
+\label{qe98}
+\end{blocoquestao}
+
+% ===== Questão 99 - [SAS/02/2022] - Questão 164 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q164/02/2022]}}\label{qs99}
+Um clube de natação planeja construir uma nova piscina com o formato de um prisma reto, conforme mostra a figura a seguir, cujas medidas indicadas representam as medidas reais da piscina a ser construída.
+
+\begin{center}
+  \includegraphics[width=8.6cm]{figuras/SAS-02-2022-q164-enunciado.png}
+\end{center}
+
+Por questões de segurança, ficou decidido que o volume de água dentro da piscina não deve ultrapassar 80\% da sua capacidade total.
+
+Para atingir essa condição, o nível da água, medido em relação à base ABFJ, deve ser de, no máximo,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2{,}40 m.
+  \item 3{,}20 m.
+  \item 3{,}44 m.
+  \item 3{,}55 m.
+  \item 3{,}80 m.
+\end{enumerate}
+\label{qe99}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 100 - [SAS/03/2022] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q180/03/2022]}}\label{qs100}
+A prefeitura de uma cidade resolveu construir uma caixa-d'água para armazenar água tratada e abastecer uma pequena comunidade afastada do centro. Essa caixa-d'água terá o formato de um prisma reto, e a empresa responsável pela construção apresentou cinco modelos possíveis, conforme a tabela a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Modelo} & \textbf{Polígono da base} & \textbf{Medidas dos lados da base} & \textbf{Altura} \\ \hline
+I & Triângulo retângulo isósceles & 4 m $\times$ 4 m $\times$ $4\sqrt{2}$ m & 5 m \\ \hline
+II & Triângulo equilátero & 4 m $\times$ 4 m $\times$ 4 m & 5 m \\ \hline
+III & Quadrado & 3 m $\times$ 3 m $\times$ 3 m $\times$ 3 m & 3 m \\ \hline
+IV & Quadrado & 2 m $\times$ 2 m $\times$ 2 m $\times$ 2 m & 10 m \\ \hline
+V & Retângulo & 2 m $\times$ 1 m $\times$ 2 m $\times$ 1 m & 12 m \\ \hline
+\end{tabular}
+\end{center}
+
+O setor de saneamento dessa cidade deseja construir o modelo que apresenta o maior volume. Em caso de empate, o modelo escolhido será aquele de menor área da base, pois, devido à evaporação vinda da exposição ao Sol, é necessário que a área de contato com os raios solares seja a menor possível.
+
+Com base nos critérios do setor de saneamento, o modelo de caixa-d'água escolhido será o
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe100}
+\end{blocoquestao}
+
+% ===== Questão 101 - [SAS/04/2022] - Questão 166 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q166/04/2022]}}\label{qs101}
+Um artesão fabrica pingentes para colares utilizando pequenas pedras no formato de prisma hexagonal regular, conforme ilustra a figura 1. Para diversificar os formatos produzidos, ele adquiriu uma máquina que dispõe de duas lâminas de corte: uma que realiza cortes verticais, paralelos à face frontal da pedra original (figura 2), e outra que realiza cortes horizontais, paralelos à base (figura 3).
+
+\begin{center}
+  \includegraphics[width=10.5cm]{figuras/SAS-04-2022-q166-enunciado.png}
+\end{center}
+
+Para sua nova coleção de pingentes, esse artesão decidiu fazer uso das duas lâminas, de modo que, a partir de cada pedra, sejam fabricados quatro pingentes com formatos e tamanhos exatamente iguais.
+
+Cada pingente produzido terá por faces
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2 trapézios e 3 retângulos.
+  \item 2 trapézios e 4 retângulos.
+  \item 2 triângulos e 3 retângulos.
+  \item 2 hexágonos e 6 retângulos.
+  \item 2 pentágonos e 5 retângulos.
+\end{enumerate}
+\label{qe101}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 102 - [SAS/06/2022] - Questão 176 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q176/06/2022]}}\label{qs102}
+Pretende-se projetar a construção de uma cidade de forma sustentável. A estimativa é a de que, inicialmente, 3\,600 pessoas habitem nessa cidade. Por ser construída em um local longe de grandes centros urbanos, algumas caixas-d'água serão distribuídas na cidade, de modo a atender as necessidades básicas de todos os 3\,600 habitantes por uma semana, considerando que cada um deles consuma, em média, 110 litros por dia. As caixas-d'água serão padronizadas no formato de um paralelepípedo retângulo, com altura de 14 m, largura de 4 m e comprimento de 6 m.
+
+O número mínimo de caixas-d'água a serem instaladas nessa cidade, a fim de satisfazer o abastecimento planejado, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2.
+  \item 8.
+  \item 9.
+  \item 11.
+  \item 12.
+\end{enumerate}
+\label{qe102}
+\end{blocoquestao}
+
+% ===== Questão 103 - [Somos/03/2022] - Questão 144 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q144/03/2022]}}\label{qs103}
+Uma indústria recebeu sua matéria-prima em formato de uma peça consistindo de um paralelepípedo, formado por um único material, com especificação de que sua densidade era de d quilogramas por metro cúbico, representado na imagem.
+
+\begin{center}
+  \includegraphics[width=6.6cm]{figuras/Somos-03-2022-q144-enunciado.png}
+\end{center}
+
+As dimensões dessa peça, em que a, b e c foram medidas dadas em metros.
+
+Com isso, em busca de mais informações sobre a peça, o produto a $\cdot$ b $\cdot$ c $\cdot$ d é o(a)
+
+\begin{enumerate}[label=\Alph*)]
+  \item massa.
+  \item volume.
+  \item capacidade.
+  \item comprimento.
+  \item área superficial.
+\end{enumerate}
+\label{qe103}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 104 - [Somos/03/2022] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q180/03/2022]}}\label{qs104}
+Popularmente apelidado de “leite de caixinha”, o longa vida é resultado da ultrapasteurização, obtida a partir da aplicação da Ultra Alta Temperatura (daí seu nome UHT, sigla para a expressão em inglês Ultra High Temperature). O líquido é aquecido entre 130 ºC e 150 ºC por um período de 2 a 4 segundos e, em seguida, resfriado a temperatura ambiente.
+
+Esse tratamento garante a eliminação de todos os micro-organismos. A única substância acrescentada ao leite nesse processo é o citrato de sódio, um composto orgânico já presente na composição do leite natural, que garante a estabilidade das proteínas durante o processo de ultrapasteurização. O citrato de sódio é adicionado na proporção de até 0{,}1 g por 100 mL.
+
+\begin{flushright}\footnotesize Disponível em: https://cienciadoleite.com.br/noticia/ 103/leite-longa-vida. Acesso em: 18 out. 2021.\end{flushright}
+
+Para comemorar seu aniversário, uma empresa de laticínios resolveu lançar um lote promocional de 1\,000 embalagens de leite longa vida com formato de caixinhas com medidas internas de capacidade iguais a 10 cm de comprimento, 5 cm de largura e 12 cm de altura.
+
+Considerando que cada caixa terá sua capacidade interna totalmente preenchida, a quantidade máxima de citrato de sódio que poderá ser utilizada para esse lote será
+
+\begin{enumerate}[label=\Alph*)]
+  \item 37 g.
+  \item 46 g.
+  \item 60 g.
+  \item 460 g.
+  \item 600 g.
+\end{enumerate}
+\label{qe104}
+\end{blocoquestao}
+
+% ===== Questão 105 - [Somos/04/2022] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q142/04/2022]}}\label{qs105}
+Tamiris é proprietária de uma empresa de papelaria caseira que vende agendas e caixas feitas à mão. Buscando um diferencial para o ano de 2019, decide confeccionar também mini caixas, de forma que as caixas antigas possuam o dobro do comprimento das novas, e mesma largura. Tamiris vai manter a altura da caixa original.
+
+Considerando as dimensões da caixa original como largura l, comprimento c e altura a, o volume da mini caixa pode ser encontrado fazendo
+
+\begin{enumerate}[label=\Alph*)]
+  \item $2lca$
+  \item $4lca$
+  \item $\dfrac{lca}{2}$
+  \item $\dfrac{lca}{4}$
+  \item $\dfrac{la}{8}$
+\end{enumerate}
+\label{qe105}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 106 - [Somos/05/2022] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q150/05/2022]}}\label{qs106}
+Luana comprou um lote e quer construir uma piscina com capacidade de 10\,200 litros de água quando totalmente preenchida. Ao traçar algumas medidas, ela decidiu construir uma piscina com o formato retangular com altura de 1{,}2 m e comprimento igual a 3{,}5 m.
+
+A piscina que Luana quer construir ocupará uma área no lote, em metro quadrado, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2{,}43.
+  \item 2{,}88.
+  \item 4{,}20.
+  \item 8{,}50.
+  \item 10{,}20.
+\end{enumerate}
+\label{qe106}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 107 - [Somos/06/2022] - Questão 154 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q154/06/2022]}}\label{qs107}
+Um bolo de aniversário deve ser preparado com uma superfície de geometria inusitada, na forma de octógono regular, diferente dos bolos redondos convencionais. Ele vai ser cortado em 8 fatias cujo comprimento da base é l, o qual é indicado na vista mostrada na figura a seguir, representativa do que se vê ao olhar o bolo de cima. A altura do bolo, constante, também vale l. Seu volume total, um dado importante para estimar as quantidades dos ingredientes usados na preparação, deve ser $1\,024\sqrt{3}$ cm$^{3}$.
+
+\begin{center}
+  \includegraphics[width=4.6cm]{figuras/Somos-06-2022-q154-enunciado.png}
+\end{center}
+
+Qual é o valor do comprimento l?
+
+\begin{enumerate}[label=\Alph*)]
+  \item l = 6 cm
+  \item l = 8 cm
+  \item l = 10 cm
+  \item l = 12 cm
+  \item l = 14 cm
+\end{enumerate}
+\label{qe107}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 108 - [Poliedro/01/2021] - Questão 82 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q82/01/2021]}}\label{qs108}
+Uma jovem empreendedora vende doces caseiros, como trufas, brigadeiros e beijinhos, os quais são comercializados em embalagens de papelão com formato de prisma hexagonal regular reto. A jovem disponibilizará para seus clientes uma segunda versão de embalagem, geometricamente semelhante à primeira, mas com uma redução de 20\% na medida da altura e um aumento de 20\% na medida do lado do hexágono correspondente à base da embalagem.
+
+Desconsiderando a espessura do papelão, o volume da segunda embalagem é, em relação ao volume da primeira,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 20{,}0\% maior.
+  \item 15{,}2\% maior.
+  \item equivalente.
+  \item 4{,}0\% menor.
+  \item 0{,}8\% menor.
+\end{enumerate}
+\label{qe108}
+\end{blocoquestao}
+% ===== Questão 109 - [Poliedro/03/2021] - Questão 164 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q164/03/2021]}}\label{qs109}
+Uma transportadora organizou os objetos de uma mudança em pequenas caixas idênticas que foram, posteriormente, colocadas em uma caixa grande. Sabe-se que o formato de ambos os tipos de caixa corresponde a um prisma reto de base retangular e que a caixa grande, ao armazenar o maior número de caixas pequenas possível, fica com todo o seu espaço interno ocupado após ser fechada. O esquema ilustra uma das caixas pequenas no interior da caixa grande.
+
+\begin{center}
+  \includegraphics[width=6.5cm]{figuras/Poliedro-03-2021-q164-enunciado.png}
+\end{center}
+
+O número máximo de caixas pequenas que podem ser armazenadas na caixa grande, antes que esta seja fechada, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 20.
+  \item 40.
+  \item 80.
+  \item 100.
+  \item 160.
+\end{enumerate}
+\label{qe109}
+\end{blocoquestao}
+% ===== Questão 110 - [Poliedro/04/2021] - Questão 149 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q149/04/2021]}}\label{qs110}
+Um reservatório com formato de prisma reto de base quadrada foi construído para armazenar água em uma fábrica. Internamente, o reservatório tem 8 m de altura e 3 m de lado da base, além de um indicador de altura do nível da água.
+
+O gráfico exibe a altura do nível da água no reservatório no último dia dos três últimos meses de 2020. Durante esse período, o nível de água no reservatório variou, exclusivamente, em decorrência do consumo de água da fábrica. Em 1º de outubro de 2020, o nível da água no reservatório era de 7{,}5 m.
+
+\begin{center}
+  \includegraphics[width=7cm]{figuras/Poliedro-04-2021-q149-enunciado.png}
+\end{center}
+
+Nos três últimos meses de 2020, o volume total, em m$^3$, de água do reservatório consumido pela fábrica foi igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 45{,}0.
+  \item 49{,}5.
+  \item 54{,}0.
+  \item 76{,}5.
+  \item 90{,}0.
+\end{enumerate}
+\label{qe110}
+\end{blocoquestao}
+% ===== Questão 111 - [Poliedro/04/2021] - Questão 169 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q169/04/2021]}}\label{qs111}
+A pedido de um cliente, um artista gráfico fez a personalização da parte externa de um livro com as dimensões indicadas na figura. Para isso, ele pintou integralmente a capa, a contracapa e a lombada do livro (parte lateral que conecta a capa à contracapa).
+
+\begin{center}
+  \includegraphics[width=5.5cm]{figuras/Poliedro-04-2021-q169-enunciado.png}
+\end{center}
+
+A área do livro na qual o artista desenvolveu o trabalho de personalização tem medida, em cm$^2$, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 336.
+  \item 516.
+  \item 540.
+  \item 600.
+  \item 672.
+\end{enumerate}
+\label{qe111}
+\end{blocoquestao}
+% ===== Questão 112 - [Poliedro/05/2021] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q155/05/2021]}}\label{qs112}
+Uma fábrica de peças metálicas utilizadas na construção civil produziu um bloco prismático com 2,700 kg de massa. Posteriormente, peças menores foram obtidas a partir desse bloco prismático, por meio de cortes correspondentes à sua seção transversal, cujas dimensões são apresentadas na figura.
+
+\begin{center}
+  \includegraphics[width=4cm]{figuras/Poliedro-05-2021-q155-enunciado.png}
+\end{center}
+
+Considere que a densidade do metal utilizado na produção desse bloco é igual a 6 g/cm$^3$.
+
+Antes da realização dos cortes, o comprimento, em metro, do bloco prismático era igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}125.
+  \item 1{,}500.
+  \item 2{,}250.
+  \item 3{,}750.
+  \item 4{,}500.
+\end{enumerate}
+\label{qe112}
+\end{blocoquestao}
+% ===== Questão 113 - [Somos/02/2021] - Questão 157 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q157/02/2021]}}\label{qs113}
+Para fazer um metro cúbico de concreto, um pedreiro utilizou 1,075 kg de brita, 630 kg de areia, 455 kg de cimento e 205 litros de água.
+
+Para preencher uma viga com o formato de um paralelepípedo de dimensões 0{,}2 m x 0{,}4 m x 4 m de concreto, quantos quilogramas de areia e cimento ele gastará?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 20{,}16 kg de areia e 14{,}56 kg de cimento.
+  \item 201{,}60 kg de areia e 145{,}60 kg de cimento.
+  \item 945{,}00 kg de areia e 685{,}50 kg de cimento.
+  \item 2,898{,}00 kg de areia e 2,093{,}00 kg de cimento.
+  \item 20,160{,}00 kg de areia e 14,560{,}00 kg de cimento.
+\end{enumerate}
+\label{qe113}
+\end{blocoquestao}
+% ===== Questão 114 - [Somos/05/2021] - Questão 161 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q161/05/2021]}}\label{qs114}
+Um engenheiro foi contratado para projetar uma horta suspensa para pequenas leguminosas, com o objetivo de reaproveitar o espaço de um apartamento. O formato deve ser de um cubo com arestas de 2{,}0 m sem a face superior. A estrutura ficará suspensa por 4 cordas presas nos vértices superiores. Sabe-se que cada 1 m$^3$ de terra para a horta corresponde a 1{,}5 kg. Para a estrutura será utilizada madeira, onde cada 1 m$^2$ corresponde a uma massa de 750 g.
+
+A capacidade mínima, em kg, que as cordas precisarão suportar para a horta ficar suspensa é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12{,}0.
+  \item 13{,}5.
+  \item 16{,}5.
+  \item 27{,}0.
+  \item 30{,}0.
+\end{enumerate}
+\label{qe114}
+\end{blocoquestao}
+% ===== Questão 115 - [Somos/05/2021] - Questão 178 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q178/05/2021]}}\label{qs115}
+Um caminhão, cuja carroceria tem o formato de um paralelepípedo e mede 2 m de largura, 2{,}5 m de altura e 6 m de comprimento deve transportar 150 caixas de um escritório até outro. As caixas são cúbicas, com 1 m de aresta, devem ser organizadas da melhor forma, de modo a realizar o menor número possível de viagens. Sabe-se que 50 caixas já foram transportadas.
+
+O número mínimo de viagens restantes para que todas as caixas sejam transportadas é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2.
+  \item 3.
+  \item 4.
+  \item 5.
+  \item 7.
+\end{enumerate}
+\label{qe115}
+\end{blocoquestao}
+% ===== Questão 116 - [SAS/02/2021] - Questão 160 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q160/02/2021]}}\label{qs116}
+Uma empresa de chocolates utiliza caixas em formato de prisma triangular regular com aresta da base de medida 4 cm e altura de 15 cm. O produto acondicionado nessas caixas tem formato aproximado ao da embalagem, contudo é dividido em pedaços, de forma a tornar mais fácil o consumo, conforme a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=7cm]{figuras/SAS-02-2021-q160-enunciado.png}
+\end{center}
+
+Sabe-se que, pelas normas da empresa, o volume total livre promovido pelos espaçamentos entre os pedaços deve equivaler a um quinto do volume total da embalagem.
+
+Considere 1{,}7 como aproximação para $\sqrt{3}$.
+
+O volume livre gerado por cada espaçamento de uma barra de chocolate dividida em 13 pedaços é, em cm$^3$, de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}57.
+  \item 1{,}70.
+  \item 4{,}08.
+  \item 7{,}85.
+  \item 8{,}50.
+\end{enumerate}
+\label{qe116}
+\end{blocoquestao}
+% ===== Questão 117 - [SAS/05/2021] - Questão 152 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q152/05/2021]}}\label{qs117}
+Uma empresa que produz embalagens para presente possui um modelo antigo de embalagem em formato de paralelepípedo retangular de 15 cm de comprimento, 15 cm de largura e 25 cm de altura. A empresa deseja produzir um novo modelo de embalagem, também em formato de paralelepípedo retangular e com a mesma capacidade do modelo antigo, porém com o comprimento e a largura aumentados igualmente e com a altura reduzida em 36\%.
+
+Dessa forma, qual deve ser o percentual de aumento aplicado sobre as dimensões de comprimento e largura do modelo antigo para se obter o novo modelo?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 20\%
+  \item 25\%
+  \item 67\%
+  \item 75\%
+  \item 80\%
+\end{enumerate}
+\label{qe117}
+\end{blocoquestao}
+% ===== Questão 118 - [SAS/06/2021] - Questão 173 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q173/06/2021]}}\label{qs118}
+Um reservatório com formato de prisma reto de base quadrada foi construído para armazenar água em uma fábrica. O reservatório tem 8 m de altura e 3 m de lado da base como medidas internas e possui um indicador de altura do nível da água em seu interior.
+
+O gráfico a seguir exibe a altura do nível da água no reservatório no último dia dos três últimos meses de 2020. Durante esse período, o nível de água no reservatório variou exclusivamente em decorrência do consumo de água na fábrica. Em 1º de outubro de 2020, o nível da água no reservatório era de 7{,}5 m.
+
+\begin{center}
+  \includegraphics[width=6.5cm]{figuras/SAS-06-2021-q173-enunciado.png}
+\end{center}
+
+Nos três últimos meses de 2020, o volume total de água do reservatório consumido na fábrica foi, em m$^3$, de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 45{,}0.
+  \item 49{,}5.
+  \item 54{,}0.
+  \item 76{,}5.
+  \item 90{,}0.
+\end{enumerate}
+\label{qe118}
+\end{blocoquestao}
+% ===== Questão 119 - [Bernoulli/06/2020] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q145/06/2020]}}\label{qs119}
+No transporte de itens frágeis dentro de embalagens, geralmente são utilizadas substâncias como sílica, plástico, isopor ou gel para preencher o espaço entre a caixa e o produto, a fim de evitar danos a essas mercadorias. Em uma determinada empresa, tanto a embalagem quanto a mercadoria possuem formato cúbico, conforme a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/Bernoulli-06-2020-q145-enunciado.png}
+\end{center}
+
+Nessa empresa, a mercadoria e a substância usada para a proteção ocupam todo o volume disponível dentro da embalagem.
+
+Sabendo que o volume de um cubo é dado pelo cubo da medida do seu lado, o volume que será preenchido pela substância para proteger o produto é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4,000 cm$^3$.
+  \item 8,500 cm$^3$.
+  \item 12,250 cm$^3$.
+  \item 16,000 cm$^3$.
+  \item 19,000 cm$^3$.
+\end{enumerate}
+\label{qe119}
+\end{blocoquestao}
+% ===== Questão 120 - [Bernoulli/09/2020] - Questão 154 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q154/09/2020]}}\label{qs120}
+Em uma fazenda, há dois tanques em formato de paralelepípedo retângulo para armazenamento de água. O tanque 1 é exclusivo para irrigação da plantação e o cuidado com os animais, tendo 5 m de altura e base de dimensões x m e y m, em que x e y são números naturais maiores do que 1 e x $<$ y. Já o tanque 2 é utilizado para armazenar água para consumo dos moradores e trabalhadores da fazenda, tendo 4 m de altura e base de dimensões (x $-$ 1) m e (y $-$ 2) m. A figura a seguir mostra a configuração desses tanques.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/Bernoulli-09-2020-q154-enunciado.png}
+\end{center}
+
+Sabendo que o volume do tanque 1 é 75 m³, a diferença, em litro, entre a capacidade total do tanque 1 e a capacidade total do tanque 2 é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 15,000.
+  \item 24,000.
+  \item 51,000.
+  \item 59,000.
+  \item 67,000.
+\end{enumerate}
+\label{qe120}
+\end{blocoquestao}
+% ===== Questão 121 - [Poliedro/Digital 02/2020] - Questão 83 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q83/Digital 02/2020]}}\label{qs121}
+O Mahjong é um jogo de mesa oriundo da China composto de 144 peças, denominadas ``pedras'', e em cada uma delas há uma inscrição em uma das faces, e a forma das ``pedras'' é muito próxima a um paralelepípedo reto, como ilustra a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=0.45\linewidth]{figuras/Poliedro-Digital-02-2020-q83-enunciado.png}
+\end{center}
+
+Uma pessoa possui um desses jogos, em que cada ``pedra'' tem altura de 1{,}5 cm (distância da face que contém a inscrição até a face oposta), comprimento de 3{,}5 cm e largura de 2{,}5 cm. No entanto, o estojo em que ficam as ``pedras'' está danificado, e a pessoa necessita de outro estojo. No estojo original, as ``pedras'' são guardadas de tal forma que a inscrição fica voltada para cima e elas mantêm contato somente com faces congruentes. Ela pretende encontrar outro estojo que conserve esse tipo de armazenamento e que ainda armazene somente as ``pedras'', uma vez que, no estojo original, são guardados outros componentes do jogo.
+
+Ao pesquisar, a pessoa encontrou cinco opções de estojo, com tampa, no formato de paralelepípedo reto, com as dimensões internas apresentadas na tabela a seguir.
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Tipo} & \textbf{Comprimento (em cm)} & \textbf{Largura (em cm)} & \textbf{Altura (em cm)} \\ \hline
+A & 21 & 9 & 10 \\ \hline
+B & 21 & 10 & 10 \\ \hline
+C & 19 & 10 & 10 \\ \hline
+D & 17 & 10 & 11 \\ \hline
+E & 17 & 9 & 12 \\ \hline
+\end{tabular}
+\end{center}
+
+Qual desses estojos servirá para a pessoa armazenar as ``pedras''?
+
+\begin{enumerate}[label=\Alph*)]
+  \item A
+  \item B
+  \item C
+  \item D
+  \item E
+\end{enumerate}
+\label{qe121}
+\end{blocoquestao}
+% ===== Questão 122 - [Poliedro/Digital 03/2020] - Questão 71 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q71/Digital 03/2020]}}\label{qs122}
+Um contêiner tem a forma de um prisma reto com 4 m de altura; sua seção transversal é um trapézio isósceles com 5 m e 3 m de medida das bases, e suas faces laterais menores são representadas por três retângulos congruentes, conforme mostrado na figura a seguir.
+
+\begin{center}
+  \includegraphics[width=0.35\linewidth]{figuras/Poliedro-Digital-03-2020-q71-enunciado.png}
+\end{center}
+
+Desprezando a espessura das paredes e considerando $\sqrt{2} = 1{,}4$, o volume, em m$^3$, desse contêiner é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 57{,}6.
+  \item 51{,}2.
+  \item 44{,}8.
+  \item 12{,}8.
+  \item 11{,}2.
+\end{enumerate}
+\label{qe122}
+\end{blocoquestao}
+% ===== Questão 123 - [Poliedro/Digital 03/2020] - Questão 89 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q89/Digital 03/2020]}}\label{qs123}
+Uma fabricante de chocolates irá mudar a embalagem e a composição do seu principal produto, cuja embalagem atual consiste em um prisma regular com base em forma de triângulo. A nova embalagem será um prisma regular hexagonal com altura um terço maior do que a do prisma triangular e com lado da base medindo metade do lado da base na embalagem atual. Além disso, em virtude da mudança de composição, a densidade do novo chocolate também sofrerá alteração, passando a ter 80\% da densidade do chocolate atual. Por fim, sabe-se que, no produto atual, 96\% do volume da embalagem é ocupado pelo chocolate.
+
+A fim de que a massa de chocolate do novo produto permaneça a mesma, a porcentagem do volume da nova embalagem que o doce deverá ocupar em seu interior é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 40\%.
+  \item 48\%.
+  \item 50\%.
+  \item 60\%.
+  \item 100\%.
+\end{enumerate}
+\label{qe123}
+\end{blocoquestao}
+% ===== Questão 124 - [Poliedro/Digital 05/2020] - Questão 165 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q165/Digital 05/2020]}}\label{qs124}
+Um produtor brasileiro de açúcar exporta sua produção por um grande porto e, para isso, utiliza contêineres com formato de prisma, conforme a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/Poliedro-Digital-05-2020-q165-enunciado1.png}
+\end{center}
+
+Considere que 80\% do volume de um determinado contêiner tenha sido ocupado por grandes embalagens inteiras de açúcar, as quais também têm formato de prisma, conforme mostrado a seguir.
+
+\begin{center}
+  \includegraphics[width=0.3\linewidth]{figuras/Poliedro-Digital-05-2020-q165-enunciado2.png}
+\end{center}
+
+Quantas embalagens de açúcar há nesse contêiner?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 150
+  \item 300
+  \item 450
+  \item 600
+  \item 750
+\end{enumerate}
+\label{qe124}
+\end{blocoquestao}
+% ===== Questão 125 - [SAS/04/2020] - Questão 153 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q153/04/2020]}}\label{qs125}
+Um artefato cúbico maciço de 60 cm de aresta será transportado em uma caixa de metal. A transportadora dispõe de cinco caixas, todas com formato de paralelepípedo reto-retângulo, mas com diferentes dimensões, conforme descrito na tabela a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Caixa} & \textbf{Dimensões internas (em cm)} \\ \hline
+1 & $72 \times 72 \times 72$ \\ \hline
+2 & $65 \times 90 \times 65$ \\ \hline
+3 & $60 \times 70 \times 88$ \\ \hline
+4 & $60 \times 90 \times 69$ \\ \hline
+5 & $56 \times 70 \times 88$ \\ \hline
+\end{tabular}
+\end{center}
+
+Sabe-se que a caixa escolhida para transportar o artefato deverá comportá-lo deixando o menor espaço livre possível a fim de diminuir o risco de danificação durante o transporte.
+
+Nesse caso, a transportadora deverá optar pela caixa de número
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 2.
+  \item 3.
+  \item 4.
+  \item 5.
+\end{enumerate}
+\label{qe125}
+\end{blocoquestao}
+% ===== Questão 126 - [SAS/05/2020] - Questão 166 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q166/05/2020]}}\label{qs126}
+A partir de um bloco cúbico de madeira de 25 cm de aresta, um determinado modelo de enfeite foi construído removendo-se, a uma distância de 5 cm de todas as arestas, prismas que o transpassam, conforme a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=0.25\linewidth]{figuras/SAS-05-2020-q166-enunciado.png}
+\end{center}
+
+O percentual do bloco de madeira que permaneceu no enfeite após a conclusão deste foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item 21{,}6\%.
+  \item 35{,}2\%.
+  \item 56{,}8\%.
+  \item 61{,}4\%.
+  \item 64{,}8\%.
+\end{enumerate}
+\label{qe126}
+\end{blocoquestao}
+% ===== Questão 127 - [SAS/06/2020] - Questão 149 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q149/06/2020]}}\label{qs127}
+Uma marca de chocolate está lançando um novo bombom, que tem o formato do poliedro representado na figura a seguir.
+
+\begin{center}
+  \includegraphics[width=0.4\linewidth]{figuras/SAS-06-2020-q149-enunciado.png}
+\end{center}
+
+Sabe-se que, com exceção dos ângulos destacados, todos os demais ângulos formados entre um par de arestas concorrentes são retos.
+
+O sólido geométrico que dá forma ao novo bombom é um
+
+\begin{enumerate}[label=\Alph*)]
+  \item prisma retangular.
+  \item prisma trapezoidal.
+  \item tronco de pirâmide retangular.
+  \item tronco de pirâmide hexagonal.
+  \item tronco de pirâmide trapezoidal.
+\end{enumerate}
+\label{qe127}
+\end{blocoquestao}
+% ===== Questão 128 - [SAS/06/2020] - Questão 171 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q171/06/2020]}}\label{qs128}
+A imagem a seguir representa um cubo cujos vértices estão localizados no centro das esferas e cujas arestas são representadas por tubos plásticos.
+
+\begin{center}
+  \includegraphics[width=0.22\linewidth]{figuras/SAS-06-2020-q171-enunciado.png}
+\end{center}
+
+Cada esfera possui 10 mm de diâmetro, e cada tubo possui 40 mm de comprimento. O cubo é construído de modo que os tubos tangenciam as esferas.
+
+Se necessário, utilize 1{,}4 como aproximação para $\sqrt{2}$ e 1{,}7 como aproximação para $\sqrt{3}$.
+
+Deseja-se colocar um tubo, de modo tangente às esferas, para representar a diagonal desse cubo. A medida, em milímetro, que esse tubo deve ter é de, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 60.
+  \item 68.
+  \item 70.
+  \item 75.
+  \item 80.
+\end{enumerate}
+\label{qe128}
+\end{blocoquestao}
+% ===== Questão 129 - [Bernoulli/01/2019] - Questão 156 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q156/01/2019]}}\label{qs129}
+O conteúdo de uma caixa-d'água, no formato de um paralelepípedo retangular reto, será armazenado em latas do mesmo formato. As dimensões dos recipientes estão descritas na imagem a seguir:
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/Bernoulli-01-2019-q156-enunciado.png}
+\end{center}
+
+Sabendo-se que a caixa-d'água estava completamente cheia, o número de latas totalmente preenchidas ao se armazenar todo o conteúdo é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 9.
+  \item 24.
+  \item 63.
+  \item 480.
+  \item 504.
+\end{enumerate}
+\label{qe129}
+\end{blocoquestao}
+% ===== Questão 130 - [Bernoulli/01/2019] - Questão 161 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q161/01/2019]}}\label{qs130}
+Um reservatório de água, com as dimensões de 10 m, 5 m e 10 m, foi construído em uma propriedade rural, sendo instalada uma única entrada de água, denominada ``Entrada de água 1''. Contudo, como a demanda de uso foi grande, foi necessária a instalação de outra entrada para fornecimento do reservatório, chamada ``Entrada de água 2''. Observe a ilustração completa do reservatório a seguir:
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/Bernoulli-01-2019-q161-enunciado.png}
+\end{center}
+
+As entradas de água 1 e 2 possuem vazões iguais a 4 m\textsuperscript{3}/min e 6 m\textsuperscript{3}/min, respectivamente. A segunda entrada somente começa a funcionar quando o nível da água atinge a marca de 4 metros, ou seja, inicialmente, apenas a entrada 1 fornece água para o reservatório, e, após alcançar a marca de 4 metros, as duas entradas fornecem água.
+
+O proprietário deseja estimar o tempo x necessário para encher completamente o reservatório. O valor de x encontrado é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1 h 10 min.
+  \item 1 h 20 min.
+  \item 1 h 30 min.
+  \item 1 h 40 min.
+  \item 1 h 50 min.
+\end{enumerate}
+\label{qe130}
+\end{blocoquestao}
+% ===== Questão 131 - [Bernoulli/03/2019] - Questão 139 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q139/03/2019]}}\label{qs131}
+Rogério decidiu comprar uma caminhonete. Chegando à loja, o vendedor lhe apresentou um veículo cuja caçamba em forma de paralelepípedo reto tinha capacidade para 1,400 L, conforme o modelo a seguir:
+
+\begin{center}
+  \includegraphics[width=0.3\linewidth]{figuras/Bernoulli-03-2019-q139-enunciado.png}
+\end{center}
+
+O volume da caçamba é calculado pelo produto das três dimensões.
+
+Como o modelo não apresentava a altura da caçamba, Rogério resolveu calculá-la, encontrando um valor, em centímetros, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5.
+  \item 25.
+  \item 50.
+  \item 250.
+  \item 500.
+\end{enumerate}
+\label{qe131}
+\end{blocoquestao}
+% ===== Questão 132 - [Bernoulli/05/2019] - Questão 167 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q167/05/2019]}}\label{qs132}
+A microempresária Valéria resolveu abrir em sua casa uma fábrica de bolos feitos com farinha integral. Com isso, comprou formas com as dimensões especificadas na figura a seguir:
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/Bernoulli-05-2019-q167-enunciado.png}
+\end{center}
+
+Valéria fez um bolo e o pesou, ainda na forma, obtendo 1{,}248 kg. Após retirá-lo da forma, ela calculou a razão entre a massa do bolo, em g, e o volume da forma, em cm$^3$, obtendo um valor igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}750.
+  \item 0{,}625.
+  \item 0{,}500.
+  \item 0{,}225.
+  \item 0{,}250.
+\end{enumerate}
+\label{qe132}
+\end{blocoquestao}
+% ===== Questão 133 - [Poliedro/01/2019] - Questão 55 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q55/01/2019]}}\label{qs133}
+Determinado bloco de acrílico em forma de um prisma quadrangular regular com 16 cm de altura tem como base um quadrado com 8 cm de lado. Uma empresa confecciona troféus a partir de blocos como esse, dividindo cada bloco em dois poliedros idênticos, por meio de um corte plano que contém uma das diagonais do bloco e dois pontos médios de suas arestas, conforme mostrado na figura a seguir.
+
+\begin{center}
+  \includegraphics[width=0.25\linewidth]{figuras/Poliedro-01-2019-q55-enunciado.png}
+\end{center}
+
+As inscrições de campeão e vice-campeão são feitas nas faces em forma de losango criadas pelo corte diagonal.
+
+Considerando $\sqrt{2} \cong 1{,}4$ e $\sqrt{3} \cong 1{,}7$, a área da face onde são feitas as inscrições, em cada um desses poliedros, é de, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 45 cm$^2$.
+  \item 96 cm$^2$.
+  \item 109 cm$^2$.
+  \item 128 cm$^2$.
+  \item 218 cm$^2$.
+\end{enumerate}
+\label{qe133}
+\end{blocoquestao}
+% ===== Questão 134 - [Poliedro/01/2019] - Questão 74 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q74/01/2019]}}\label{qs134}
+O volume do porta-malas de um veículo é regulado pela norma internacional ISO 3832. Francisco Satkunas, engenheiro da SAE Brasil, explica que, para calcular esse volume, o departamento de engenharia de uma montadora coloca o máximo de paralelepípedos de madeira ou de isopor de tamanho $20 \times 10 \times 5$ cm no porta-malas. Cada um deles possui volume equivalente a 1 dm$^3$ ou 1 litro. Enche-se o espaço de carga até conseguir fechar o porta-malas sem problemas. Contando-se os paralelepípedos colocados, tem-se, assim, o volume oficial do porta-malas em litros.
+
+\begin{flushright}\footnotesize Disponível em: <https://quatrorodas.abril.com.br/auto-servico/como-e-calculado-o-volume-de-um-porta-malas/>. Acesso em: 5 nov. 2018.\end{flushright}
+
+Sabe-se que o cubo é um sólido cujas arestas têm medidas iguais. Suponha que o porta-malas com 440 litros de um carro seja preenchido com cubos de aresta igual a 20 cm.
+
+Assim, a quantidade máxima de cubos que caberiam no porta-malas desse carro é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 22.
+  \item 44.
+  \item 55.
+  \item 73.
+  \item 88.
+\end{enumerate}
+\label{qe134}
+\end{blocoquestao}
+% ===== Questão 135 - [SAS/01/2019] - Questão 156 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q156/01/2019]}}\label{qs135}
+Um funcionário de um depósito precisa pintar todas as faces de algumas caixas antigas que estão perfeitamente empilhadas no canto de uma sala, conforme a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=0.45\linewidth]{figuras/SAS-01-2019-q156-enunciado.png}
+\end{center}
+
+Todas as caixas possuem formato cúbico e 8 m$^3$ de volume. Sabe-se que 1 L de tinta é suficiente para pintar uma área de 10 m$^2$ e que as latas de tinta são comercializadas com 900 mL cada.
+
+A quantidade de latas que precisam ser encomendadas para que todas as caixas sejam pintadas é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 21.
+  \item 22.
+  \item 27.
+  \item 29.
+  \item 30.
+\end{enumerate}
+\label{qe135}
+\end{blocoquestao}
+% ===== Questão 136 - [SAS/01/2019] - Questão 164 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q164/01/2019]}}\label{qs136}
+Para vender seus produtos, uma empresa utiliza uma embalagem com o formato de um prisma de base triangular com todas as faces regulares e lados medindo 10 cm. O custo de cada embalagem é de R\$ 20{,}00 por metro quadrado.
+
+Considere 1{,}7 como aproximação para $\sqrt{3}$.
+
+O valor gasto na confecção de cada embalagem foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 0{,}68.
+  \item R\$ 0{,}77.
+  \item R\$ 28{,}50.
+  \item R\$ 68{,}50.
+  \item R\$ 77{,}00.
+\end{enumerate}
+\label{qe136}
+\end{blocoquestao}
+% ===== Questão 137 - [SAS/02/2019] - Questão 151 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q151/02/2019]}}\label{qs137}
+O favo, feito de cera, é uma obra espetacular! Ele é composto de alvéolos de base hexagonal regular posicionados lado a lado.
+
+\begin{flushright}\footnotesize Disponível em: <http://www.mat.ufmg.br>. Acesso em: 6 ago. 2018. (adaptado)\end{flushright}
+
+Suponha que, em um apiário, um apicultor seleciona um favo com 3 cm de profundidade cuja medida dos lados da base hexagonal dos alvéolos é igual a 4 mm. Sabe-se que a densidade do mel é aproximadamente 1{,}36 g/mL.
+
+Considere 1{,}7 como aproximação para $\sqrt{3}$.
+
+Desconsiderando a cera das abelhas, a massa de mel que o apicultor extrai de um alvéolo é de, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}28 g.
+  \item 0{,}55 g.
+  \item 0{,}90 g.
+  \item 1{,}66 g.
+  \item 3{,}33 g.
+\end{enumerate}
+\label{qe137}
+\end{blocoquestao}
+% ===== Questão 138 - [SAS/03/2019] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q179/03/2019]}}\label{qs138}
+Uma fábrica disponibiliza 0{,}059 m$^2$ de papelão para a produção de cada uma de suas embalagens. Um funcionário, desatento às orientações, não sabe qual deve ser a altura da caixa, sabendo apenas que as medidas do comprimento e da largura são, respectivamente, 10 cm e 20 cm.
+
+\begin{center}
+  \includegraphics[width=0.32\linewidth]{figuras/SAS-03-2019-q179-enunciado.png}
+\end{center}
+
+Supondo que o material disponibilizado para a confecção da caixa deve ser totalmente utilizado, desconsiderando a espessura do papelão, a altura de cada caixa é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2{,}95 cm.
+  \item 3{,}16 cm.
+  \item 6{,}50 cm.
+  \item 9{,}83 cm.
+  \item 13{,}0 cm.
+\end{enumerate}
+\label{qe138}
+\end{blocoquestao}
+% ===== Questão 139 - [SAS/04/2019] - Questão 154 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q154/04/2019]}}\label{qs139}
+Um cubo com 4 cm de aresta está sendo montado por cubos menores cuja aresta mede 1 cm. Parte da construção do cubo está representada na imagem a seguir.
+
+\begin{center}
+  \includegraphics[width=0.35\linewidth]{figuras/SAS-04-2019-q154-enunciado.png}
+\end{center}
+
+A quantidade máxima de cubos menores necessários para completar essa construção é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12.
+  \item 25.
+  \item 31.
+  \item 34.
+  \item 39.
+\end{enumerate}
+\label{qe139}
+\end{blocoquestao}
+% ===== Questão 140 - [SAS/04/2019] - Questão 176 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q176/04/2019]}}\label{qs140}
+Uma escola encomendou um pódio para utilizar em suas competições internas. O modelo a ser utilizado está representado a seguir com suas medidas em centímetro.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/SAS-04-2019-q176-enunciado.png}
+\end{center}
+
+Para construir esse pódio, um marceneiro produz, separadamente, cada um dos degraus em formato de paralelepípedo retângulo e cobra R\$ 120{,}00 por metro quadrado.
+
+Para construir o pódio, o valor cobrado pelo marceneiro será
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 150{,}00.
+  \item R\$ 180{,}00.
+  \item R\$ 240{,}00.
+  \item R\$ 330{,}00.
+  \item R\$ 420{,}00.
+\end{enumerate}
+\label{qe140}
+\end{blocoquestao}
+% ===== Questão 141 - [SAS/04/2019] - Questão 178 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q178/04/2019]}}\label{qs141}
+Uma cozinheira preparou 1 L de molho de tomate e precisa depositá-lo, sem desperdício, em um recipiente que armazene todo o líquido. Os recipientes disponíveis, que podem ser representados por prismas ou cilindros, e suas respectivas dimensões estão informados na tabela a seguir.
+
+\begin{center}
+\begin{tabular}{|c|>{\centering\arraybackslash}p{4cm}|>{\centering\arraybackslash}p{4.5cm}|}
+\hline
+\textbf{Recipiente} & \textbf{Sólido geométrico} & \textbf{Medidas} \\ \hline
+1 & Cilindro & Raio da base: 8 cm \newline Altura: 5 cm \\ \hline
+2 & Prisma regular de base hexagonal & Arestas da base: 8 cm \newline Altura: 7 cm \\ \hline
+3 & Cilindro & Raio da base: 4 cm \newline Altura: 15 cm \\ \hline
+4 & Paralelepípedo reto-retângulo & Comprimento: 14 cm \newline Largura: 12 cm \newline Altura: 5 cm \\ \hline
+5 & Prisma regular de base triangular & Arestas da base: 12 cm \newline Altura: 15 cm \\ \hline
+\end{tabular}
+\end{center}
+
+Considere 3 como aproximação para o valor de $\pi$ e 1{,}7 como valor aproximado para a $\sqrt{3}$.
+
+O recipiente que deve ser escolhido pela cozinheira é o
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 2.
+  \item 3.
+  \item 4.
+  \item 5.
+\end{enumerate}
+\label{qe141}
+\end{blocoquestao}
+% ===== Questão 142 - [SAS/05/2019] - Questão 175 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q175/05/2019]}}\label{qs142}
+Uma parte de um terreno retangular murado, que está representado na imagem pelo polígono ABCD, será aterrada. Para isso, será construído um muro DE, interno ao terreno, com 30 cm de altura, sendo essa altura a referência para a quantidade de terra a ser utilizada. Algumas medidas do terreno estão informadas no esquema a seguir.
+
+\begin{center}
+  \includegraphics[width=0.4\linewidth]{figuras/SAS-05-2019-q175-enunciado.png}
+\end{center}
+
+O volume de terra, em metro cúbico, necessário para aterrar o terreno BCDE é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12.
+  \item 60.
+  \item 120.
+  \item 180.
+  \item 240.
+\end{enumerate}
+\label{qe142}
+\end{blocoquestao}
+% ===== Questão 143 - [Poliedro/01/2018] - Questão 83 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q83/01/2018]}}\label{qs143}
+Certa lápide de granito tem a forma de um prisma reto de seis faces nos seguintes formatos: dois trapézios, dois quadrados e dois retângulos.
+
+\begin{center}
+  \includegraphics[width=0.4\linewidth]{figuras/Poliedro-01-2018-q83-enunciado.png}
+\end{center}
+
+Sabe-se que a massa de um bloco de 1 m\textsuperscript{3} desse mesmo granito é de 2{,}65 toneladas.
+
+Sendo assim, estima-se que a massa dessa lápide tenha aproximadamente
+
+\begin{enumerate}[label=\Alph*)]
+  \item 950 kg.
+  \item 850 kg.
+  \item 750 kg.
+  \item 650 kg.
+  \item 550 kg.
+\end{enumerate}
+\label{qe143}
+\end{blocoquestao}
+% ===== Questão 144 - [SAS/01/2018] - Questão 153 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q153/01/2018]}}\label{qs144}
+Uma empresa de produtos químicos armazena certo tipo de ácido em recipientes de vidro. Os recipientes têm formato de paralelepípedo retângulo, com medidas externas de 20 cm de comprimento, 16 cm de largura e 12 cm de altura. Devido ao poder de corrosão do ácido, o vidro do qual os recipientes são feitos tem espessura de 2 cm. Além disso, os recipientes são abertos na parte de cima, como ilustra a imagem.
+
+\begin{center}
+  \includegraphics[width=0.3\linewidth]{figuras/SAS-01-2018-q153-enunciado.png}
+\end{center}
+
+Um funcionário da empresa despejou um volume de ácido em um dos recipientes, de modo que faltaram 3 cm para preenchê-lo completamente.
+
+O volume ocupado pelo ácido, em centímetro cúbico, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 960.
+  \item 1,344.
+  \item 1,536.
+  \item 1,764.
+  \item 2,880.
+\end{enumerate}
+\label{qe144}
+\end{blocoquestao}
+% ===== Questão 145 - [SAS/01/2018] - Questão 158 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q158/01/2018]}}\label{qs145}
+Uma pessoa recortou de cada extremidade de um papelão quadrado de lado $x$ (figura 1) o equivalente à décima parte da medida de seu lado (figura 2). Após os cortes, ela dobrou o papelão sobre as linhas pontilhadas indicadas na figura 2, formando uma caixa em formato de paralelepípedo retângulo.
+
+\begin{center}
+  \includegraphics[width=0.49\linewidth]{figuras/SAS-01-2018-q158-enunciado.png}
+\end{center}
+
+A expressão que representa o volume dessa caixa é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{x^3}{125}$
+  \item $\dfrac{8x^3}{125}$
+  \item $\dfrac{81x^3}{1{,}000}$
+  \item $\dfrac{x^3}{10}$
+  \item $\dfrac{16x^3}{25}$
+\end{enumerate}
+\label{qe145}
+\end{blocoquestao}
+% ===== Questão 146 - [SAS/02/2018] - Questão 157 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q157/02/2018]}}\label{qs146}
+Uma empresa vende óleos automotivos em embalagens plásticas com formato de prisma quadrangular reto. A embalagem tem 12 cm de comprimento, 5 cm de largura e 15 cm de altura. Para facilitar o armazenamento e o transporte, a empresa decidiu comercializar seus produtos em um novo modelo de embalagem, que também tem formato de prisma quadrangular reto, porém regular. A base da nova embalagem tem perímetro 10 cm menor que a base da embalagem antiga.
+
+Qual é a altura da embalagem nova, sabendo que ela tem o mesmo volume da embalagem antiga?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 36 cm
+  \item 25 cm
+  \item 21 cm
+  \item 12 cm
+  \item 11 cm
+\end{enumerate}
+\label{qe146}
+\end{blocoquestao}
+% ===== Questão 147 - [SAS/03/2018] - Questão 160 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q160/03/2018]}}\label{qs147}
+Uma sala de estar tem formato de paralelepípedo reto-retângulo com 2 metros de altura e com um piso de 3 metros de largura por 5 metros de comprimento. A sala possui uma porta retangular com 1{,}20 metro de largura por 1{,}90 metro de altura e duas janelas quadradas com 0{,}60 metro de lado.
+
+Será realizada uma reforma nessa sala, de modo a se colocar no piso um porcelanato que custa R\$ 70{,}00 por metro quadrado. Já nas paredes (exceto porta e janelas) e no teto, será usada uma textura que custa R\$ 20{,}00 por metro quadrado.
+
+O custo, em real, dessa reforma será igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1,610.
+  \item 1,670.
+  \item 1,870.
+  \item 1,930.
+  \item 1,990.
+\end{enumerate}
+\label{qe147}
+\end{blocoquestao}
+% ===== Questão 148 - [SAS/03/2018] - Questão 162 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q162/03/2018]}}\label{qs148}
+Um objeto de metal com 576 cm³ de volume é imerso em um recipiente cúbico que contém certa quantidade de água. Após a imersão do objeto, o nível da água se elevou em 4 cm, alcançando a borda superior do recipiente, sem escoamento do líquido.
+
+O volume de água, em centímetro cúbico, inicialmente presente no recipiente é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 512.
+  \item 864.
+  \item 1,088.
+  \item 1,152.
+  \item 1,728.
+\end{enumerate}
+\label{qe148}
+\end{blocoquestao}
+% ===== Questão 149 - [SAS/03/2018] - Questão 166 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q166/03/2018]}}\label{qs149}
+Brincando em uma piscina inflável, um garoto percebeu que, ficando em pé dentro da piscina completamente cheia, a quarta parte de seu corpo, em relação à altura, não fica submersa. A altura do garoto é 1{,}20 m, e o fundo da piscina ocupa uma área de 6 m².
+
+A capacidade máxima da piscina, em litro, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 180.
+  \item 540.
+  \item 1,800.
+  \item 5,400.
+  \item 54,000.
+\end{enumerate}
+\label{qe149}
+\end{blocoquestao}
+% ===== Questão 150 - [SAS/04/2018] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q155/04/2018]}}\label{qs150}
+A imagem a seguir representa um tijolo muito usado em alguns tipos de edificações. As duas cavidades, que o atravessam totalmente, possuem formato de prisma reto de base quadrada, com altura igual à do tijolo. As dimensões desse objeto são dadas em centímetros, conforme a imagem a seguir, considerando que a espessura, igual em todas as partes do objeto, é a região em que fica a argamassa de concreto.
+
+\begin{center}
+  \includegraphics[width=0.45\linewidth]{figuras/SAS-04-2018-q155-enunciado.png}
+\end{center}
+
+O volume de argamassa de concreto presente nesse tijolo é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 7,749 cm$^3$.
+  \item 7,938 cm$^3$.
+  \item 12,474 cm$^3$.
+  \item 16,821 cm$^3$.
+  \item 17,199 cm$^3$.
+\end{enumerate}
+\label{qe150}
+\end{blocoquestao}
+% ===== Questão 151 - [SAS/05/2018] - Questão 149 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q149/05/2018]}}\label{qs151}
+Uma peça em aço fundido foi confeccionada a partir de um paralelepípedo retângulo. Para essa confecção, foi feita uma cavidade no centro do paralelepípedo com o mesmo formato e a mesma altura da peça original. As medidas das arestas da base dessa cavidade equivalem a 40\% das medidas das arestas da base do paralelepípedo maior.
+
+\begin{center}
+  \includegraphics[width=0.38\linewidth]{figuras/SAS-05-2018-q149-enunciado.png}
+\end{center}
+
+Sabendo-se que a densidade do aço fundido é 7{,}50 g/cm$^3$, qual é a massa da referida peça?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 480{,}0 g
+  \item 720{,}0 g
+  \item 768{,}0 g
+  \item 1,008{,}0 g
+  \item 1,123{,}2 g
+\end{enumerate}
+\label{qe151}
+\end{blocoquestao}
+% ===== Questão 152 - [SAS/05/2018] - Questão 153 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q153/05/2018]}}\label{qs152}
+Um jogador de \textit{trading card game}, jogos de cartas colecionáveis, gosta de manter seu baralho bem conservado. Para isso, aplica uma técnica chamada de \textit{double sleeving}, que consiste em inserir uma carta em um protetor extrafino (0{,}1 mm), que será inserido em outro protetor um pouco mais espesso (0{,}12 mm), com 91 mm $\times$ 66 mm de dimensões, cuja textura facilita o embaralhamento e a utilização das cartas.
+
+Considerando um baralho de 60 cartas, no qual cada uma possui 0{,}2 mm de espessura, o volume que ele terá, se nele for aplicada a técnica de \textit{double sleeving}, é mais próximo de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 230{,}63 cm$^3$.
+  \item 151{,}35 cm$^3$.
+  \item 79{,}27 cm$^3$.
+  \item 72{,}07 cm$^3$.
+  \item 54{,}05 cm$^3$.
+\end{enumerate}
+\label{qe152}
+\end{blocoquestao}
+% ===== Questão 153 - [SAS/01/2017] - Questão 160 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q160/01/2017]}}\label{qs153}
+Uma prova de atletismo muito disputada nos Jogos Olímpicos é a dos 3,000 m com obstáculos. Nela, os competidores saltam obstáculos fixos de 91{,}4 cm (no caso dos homens) e 76{,}2 cm (para as mulheres) de altura. Além disso, precisam ultrapassar um fosso de água com 3{,}6 m $\times$ 3{,}6 m de superfície e fundo plano inclinado, com profundidade máxima de 76 cm, que vai diminuindo gradualmente até atingir o nível da pista, conforme a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/SAS-01-2017-q160-enunciado.png}
+\end{center}
+
+Qual o volume, em dm$^3$, do fosso descrito no texto?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 11,845{,}44
+  \item 9,875{,}52
+  \item 9,849{,}60
+  \item 4,924{,}80
+  \item 1,296{,}00
+\end{enumerate}
+\label{qe153}
+\end{blocoquestao}
+% ===== Questão 154 - [SAS/02/2017] - Questão 120 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q120/02/2017]}}\label{qs154}
+A piscina da casa de Carlos possui o formato da letra inicial de seu nome, constituindo um prisma reto, conforme mostrado a seguir. Todas as medidas representadas estão em metros.
+
+\begin{center}
+  \includegraphics[width=0.28\linewidth]{figuras/SAS-02-2017-q120-enunciado.png}
+\end{center}
+
+Um produto antifúngico será aplicado à piscina na razão de 0{,}05 mL para cada litro de água. Considerando a piscina completamente cheia, que quantidade de antifúngico deve ser adquirida por Carlos?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2{,}4 L
+  \item 2{,}7 L
+  \item 3{,}0 L
+  \item 24{,}0 L
+  \item 30{,}0 L
+\end{enumerate}
+\label{qe154}
+\end{blocoquestao}
+% ===== Questão 155 - [SAS/02/2017] - Questão 121 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q121/02/2017]}}\label{qs155}
+Caixas cúbicas de aresta 1 m foram empilhadas dentro de uma barraca de lona em formato de prisma triangular, de modo que toda a sua extensão foi ocupada com as caixas, conforme mostra a figura a seguir. A barraca possui 10 m de profundidade e sua frente corresponde a um triângulo de base 7 m e altura 3{,}5 m.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/SAS-02-2017-q121-enunciado.png}
+\end{center}
+
+Qual a quantidade de caixas que foram colocadas na barraca?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 315
+  \item 245
+  \item 220
+  \item 90
+  \item 70
+\end{enumerate}
+\label{qe155}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Prisma}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & C & 2 & D & 3 & B & 4 & D & 5 & D \\ \cline{1-10}
+6 & D & 7 & C & 8 & E & 9 & A & 10 & B \\ \cline{1-10}
+11 & B & 12 & A & 13 & B & 14 & A & 15 & B \\ \cline{1-10}
+16 & B & 17 & B & 18 & A & 19 & E & 20 & B \\ \cline{1-10}
+21 & D & 22 & D & 23 & B & 24 & B & 25 & C \\ \cline{1-10}
+26 & B & 27 & E & 28 & B & 29 & C & 30 & B \\ \cline{1-10}
+31 & C & 32 & D & 33 & C & 34 & C & 35 & C \\ \cline{1-10}
+36 & E & 37 & D & 38 & E & 39 & B & 40 & B \\ \cline{1-10}
+41 & E & 42 & B & 43 & A & 44 & B & 45 & D \\ \cline{1-10}
+46 & B & 47 & D & 48 & E & 49 & D & 50 & E \\ \cline{1-10}
+51 & B & 52 & B & 53 & A & 54 & B & 55 & E \\ \cline{1-10}
+56 & D & 57 & B & 58 & D & 59 & C & 60 & E \\ \cline{1-10}
+61 & B & 62 & A & 63 & E & 64 & D & 65 & E \\ \cline{1-10}
+66 & E & 67 & E & 68 & E & 69 & B & 70 & C \\ \cline{1-10}
+71 & B & 72 & E & 73 & A & 74 & D & 75 & A \\ \cline{1-10}
+76 & A & 77 & C & 78 & E & 79 & E & 80 & A \\ \cline{1-10}
+81 & D & 82 & E & 83 & B & 84 & B & 85 & D \\ \cline{1-10}
+86 & B & 87 & D & 88 & D & 89 & C & 90 & D \\ \cline{1-10}
+91 & D & 92 & D & 93 & B & 94 & A & 95 & B \\ \cline{1-10}
+96 & A & 97 & E & 98 & E & 99 & C & 100 & D \\ \cline{1-10}
+101 & B & 102 & C & 103 & A & 104 & E & 105 & C \\ \cline{1-10}
+106 & C & 107 & B & 108 & B & 109 & C & 110 & B \\ \cline{1-10}
+111 & C & 112 & D & 113 & B & 114 & D & 115 & D \\ \cline{1-10}
+116 & B & 117 & B & 118 & B & 119 & C & 120 & C \\ \cline{1-10}
+121 & B & 122 & C & 123 & D & 124 & D & 125 & C \\ \cline{1-10}
+126 & B & 127 & B & 128 & D & 129 & E & 130 & B \\ \cline{1-10}
+131 & C & 132 & D & 133 & C & 134 & C & 135 & E \\ \cline{1-10}
+136 & B & 137 & D & 138 & C & 139 & E & 140 & E \\ \cline{1-10}
+141 & B & 142 & D & 143 & B & 144 & B & 145 & B \\ \cline{1-10}
+146 & B & 147 & D & 148 & D & 149 & D & 150 & A \\ \cline{1-10}
+151 & D & 152 & B & 153 & D & 154 & A & 155 & D \\ \cline{1-10}
+\end{longtable}
+
+
+\end{document}

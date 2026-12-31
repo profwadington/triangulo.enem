@@ -1,0 +1,1580 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{noto}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Progressão Geométrica - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Bernoulli/08/2026] - Questão 144 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q144/08/2026]}}\label{qs1}
+Uma empresa de tecnologia desenvolveu um sistema de inteligência artificial capaz de gerar resumos automáticos de documentos. Ao analisar o relatório de dados, observou-se que a quantidade de \textit{tokens} consumidos pela plataforma aumentava 20\% a cada semana após a campanha de divulgação. Sabe-se que na primeira semana, foram consumidos 5\,000 \textit{tokens} e que o padrão foi mantido durante 6 semanas consecutivas. Considere 3{,}0 como valor aproximado para $(1{,}2)^6$.
+
+Nessas condições, o valor que melhor se aproxima do consumo total de \textit{tokens} em 6 semanas consecutivas é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 18\,000.
+  \item 36\,000.
+  \item 50\,000.
+  \item 75\,000.
+  \item 90\,000.
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [Poliedro/03/2026] - Questão 172 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q172/03/2026]}}\label{qs2}
+Durante a criação do cenário de um jogo de computador, um programador utilizou o conceito de progressão geométrica para posicionar 50 blocos de seção quadrada em sequência, como mostra a figura a seguir, em que são indicados os quatro primeiros blocos e os respectivos comprimentos do lado da seção quadrada.
+
+\begin{center}
+  \includegraphics[width=8.7cm]{figuras/Poliedro-03-2026-q172-enunciado.png}
+\end{center}
+
+Utilizando unidade de medida de superfície relacionada à figura anterior, qual é a área da seção quadrada do 50º bloco dessa sequência?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{1}{2^{192}}$
+  \item $\dfrac{3^{49}}{2^{94}}$
+  \item $\dfrac{3^{50}}{2^{96}}$
+  \item $\dfrac{3^{98}}{2^{188}}$
+  \item $\dfrac{3^{100}}{2^{192}}$
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+
+% ===== Questão 3 - [Poliedro/05/2026] - Questão 174 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q174/05/2026]}}\label{qs3}
+A imagem a seguir mostra uma obra de arte instalada em uma galeria durante uma exposição dedicada à \textit{Op Art}, ou Arte Óptica, movimento artístico iniciado na década de 1960 que utiliza figuras geométricas, cores contrastantes e recursos de ilusão de óptica para estimular a percepção visual do público. Nessa instalação, foram suspensos dez triângulos equiláteros de tamanhos variados, todos feitos em acrílico translúcido e alternando as cores vermelho e verde (sendo o primeiro triângulo vermelho). Quando a luz incide sobre a obra, as cores e os formatos dos triângulos são projetados como imagens sobre uma parede branca ao lado da obra.
+
+\begin{center}
+  \includegraphics[width=10.6cm]{figuras/Poliedro-05-2026-q174-enunciado.png}
+\end{center}
+
+Para conferir ritmo, direção e harmonia ao trabalho, os comprimentos dos lados de cada triângulo foram calculados em progressão geométrica decrescente, de modo que, partindo do maior polígono, o comprimento do lado dos triângulos seguintes equivale sempre à altura do triângulo imediatamente anterior. Na imagem, por exemplo, nota-se que o lado CD do triângulo CDE representa uma das alturas do triângulo ABC. Considere o comprimento de um lado do triângulo ABC igual a 2 m.
+
+Uma expressão aritmética que fornece o comprimento, em metro, do lado do menor triângulo vermelho é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{3^2}{2^3}$
+  \item $\dfrac{3^4}{2^7}$
+  \item $\dfrac{3^5}{2^9}$
+  \item $\dfrac{\sqrt{3}^{\,5}}{2^4}$
+  \item $\dfrac{\sqrt{3}^{\,9}}{2^8}$
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+
+% ===== Questão 4 - [Somos/03/2026] - Questão 136 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q136/03/2026]}}\label{qs4}
+Um estudante colocou em prática uma forma de estudar Matemática. A cada dia ele faz mais exercícios que no dia anterior. Assim, durante uma semana, ele se organizou da seguinte forma: no primeiro dia ele fará 2 exercícios; no segundo, 4 exercícios; no terceiro, 8 exercícios; e assim por diante.
+
+Quantos exercícios de Matemática esse estudante terá feito, considerando-se os sete dias da semana?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 14
+  \item 28
+  \item 30
+  \item 130
+  \item 254
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+
+% ===== Questão 5 - [Somos/05/2026] - Questão 144 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q144/05/2026]}}\label{qs5}
+Durante o projeto de ampliação de um canteiro de flores no centro de uma praça, o engenheiro responsável se reuniu com os pedreiros contratados para determinar o ritmo de trabalho do grupo. Sabendo que o canteiro tem a forma de um triângulo equilátero, os pedreiros estimaram que conseguiriam aumentar o tamanho dos lados do triângulo em 15\% a cada dia sem prejudicar o bem-estar das plantas já presentes no solo.
+
+Já pensando na expansão do projeto para outras áreas da cidade, o engenheiro determinou também que o grupo conseguiria manter o mesmo ritmo de ampliação para outros canteiros de mesmo formato, mas com tamanhos ligeiramente distintos daquele do piloto.
+
+No $n$-ésimo dia, o termo que multiplica a variável quadrática na expressão da área de um dos canteiros de flores é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $0{,}15^{n-1}$
+  \item $1{,}15^{n-1}$
+  \item $1{,}15^{2n-2}$
+  \item $\dfrac{\sqrt{3}}{4} \cdot 1{,}15^{2n-2}$
+  \item $\dfrac{3}{16} \cdot 1{,}15^{2n-2}$
+\end{enumerate}
+\label{qe5}
+\end{blocoquestao}
+
+% ===== Questão 6 - [Somos/05/2026] - Questão 178 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q178/05/2026]}}\label{qs6}
+Após o falecimento de um artista, a família observou que um de seus álbuns em uma plataforma de \textit{streaming} teve 500 mil visualizações no primeiro ano e, em cada ano subsequente, o número de novas visualizações foi de um terço do ano anterior.
+
+Considere que a plataforma pague à família 5 dólares por 1\,000 visualizações e que o padrão de novas visualizações se repete indefinidamente. Considere que 1 dólar seja equivalente a R\$ 5,20 e que o pagamento seja realizado por 70 anos.
+
+O total acumulado pela família ao final desse período será mais próximo de
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 2\,500,00.
+  \item R\$ 3\,750,00.
+  \item R\$ 13\,000,00.
+  \item R\$ 17\,500,00.
+  \item R\$ 19\,500,00.
+\end{enumerate}
+\label{qe6}
+\end{blocoquestao}
+
+% ===== Questão 7 - [SAS/02/2026] - Questão 170 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q170/02/2026]}}\label{qs7}
+Em um jogo virtual de exploração espacial, os jogadores viajam por planetas e galáxias remotas, enfrentando conflitos sempre que suas naves são atacadas pelas criaturas que lá habitam.
+
+A cada fase, a quantidade de recursos das naves para combater essas criaturas aumenta, bem como a quantidade de criaturas que surgem.
+
+A figura a seguir traz a quantidade de criaturas que surgem nas três primeiras fases desse jogo.
+
+\begin{center}
+  \includegraphics[width=7.3cm]{figuras/SAS-02-2026-q170-enunciado.png}
+\end{center}
+
+Considere que o padrão de crescimento mostrado na figura se mantém durante todas as fases desse jogo e que um jogador, após muitas batalhas, chegou à 10ª fase.
+
+A quantidade de criaturas que esse jogador irá enfrentar nessa fase é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 512.
+  \item 516.
+  \item 1\,024.
+  \item 2\,048.
+  \item 4\,096.
+\end{enumerate}
+\label{qe7}
+\end{blocoquestao}
+
+% ===== Questão 8 - [SAS/04/2026] - Questão 154 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q154/04/2026]}}\label{qs8}
+Em um museu interativo, um painel luminoso chama a atenção dos visitantes ao exibir uma animação que se modifica a cada instante. A animação tem início com um pequeno círculo central, representando a primeira etapa.
+
+Em cada uma das etapas seguintes dessa animação, certa quantidade de luzes acende simultaneamente, formando uma circunferência.
+
+A figura a seguir apresenta as três primeiras etapas dessa animação e mostra a quantidade de luzes acesas em cada uma delas. Nela, percebe-se que o número de luzes acesas cresce de uma etapa para a seguinte conforme um padrão regular.
+
+\begin{center}
+  \includegraphics[width=10.1cm]{figuras/SAS-04-2026-q154-enunciado.png}
+\end{center}
+
+Com base nesse padrão, a quantidade de luzes que irá acender na sexta etapa é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 54.
+  \item 81.
+  \item 243.
+  \item 364.
+  \item 729.
+\end{enumerate}
+\label{qe8}
+\end{blocoquestao}
+
+% ===== Questão 9 - [SAS/04/2026] - Questão 167 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q167/04/2026]}}\label{qs9}
+Uma universidade implantou um ambiente virtual de aprendizagem para apoiar disciplinas presenciais e ampliar a oferta de cursos de extensão. Inicialmente, o ambiente contava com o registro de 3\,000 usuários.
+
+Desde então, mantidas as condições institucionais, relatórios técnicos indicaram que o número de usuários dobrava a cada 3 anos.
+
+Considerando esse padrão de crescimento e a capacidade atual dos servidores, definiu-se que a infraestrutura deverá ser ampliada quando o total de usuários atingir 96\,000.
+
+Nessas condições, após quantos anos da implantação do ambiente virtual essa ampliação será necessária?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5
+  \item 8
+  \item 12
+  \item 15
+  \item 18
+\end{enumerate}
+\label{qe9}
+\end{blocoquestao}
+
+% ===== Questão 10 - [SAS/06/2026] - Questão 151 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q151/06/2026]}}\label{qs10}
+Uma empresa de tecnologia está reestruturando a conexão de seus terminais de trabalho e optou por utilizar uma topologia de rede em árvore. Para o planejamento da infraestrutura, a equipe de tecnologia da informação (TI) elaborou um esquema que ilustra a expansão física dessa rede ao longo de seus níveis de conexão estrutural, conforme a sequência de figuras a seguir.
+
+\begin{center}
+  \includegraphics[width=10.3cm]{figuras/SAS-06-2026-q151-enunciado.png}
+\end{center}
+
+O projeto prevê que as futuras expansões mantenham rigorosamente a lógica de ramificação observada na sequência. Com base nessa previsão, a quantidade total de computadores que comporá essa rede ao atingir o quinto nível de expansão será igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 9.
+  \item 15.
+  \item 16.
+  \item 31.
+  \item 32.
+\end{enumerate}
+\label{qe10}
+\end{blocoquestao}
+
+% ===== Questão 11 - [Bernoulli/05/2025] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q148/05/2025]}}\label{qs11}
+Em determinado torneio de futebol, de acordo com o regulamento da competição há um chaveamento no qual as equipes se enfrentam em cada fase, duas a duas, em jogos de ida e volta, sendo que todas as fases são eliminatórias, ou seja, apenas uma das duas equipes avança para a fase seguinte. Sabe-se que, ao todo, são 6 fases. Na última, porém, há um jogo único em campo de mando neutro, sendo o vencedor dessa partida declarado como campeão. Quantas partidas serão necessárias ao todo, desde o início da competição, até que seja conhecido o vencedor desse campeonato?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 63
+  \item 64
+  \item 125
+  \item 127
+  \item 128
+\end{enumerate}
+\label{qe11}
+\end{blocoquestao}
+
+% ===== Questão 12 - [Evolucional/02/2025] - Questão 159 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q159/02/2025]}}\label{qs12}
+Em um pronto-socorro, um paciente ingeriu, à meia-noite, um comprimido que continha 800 mg de uma medicação. O médico, ao liberar o paciente, informou que, caso ele voltasse a sentir dores, deveria tomar outro comprimido daquele, no máximo três vezes, nas próximas 24 horas, dependendo das recomendações da bula. Como o paciente voltou a sentir dores ao chegar em casa, ainda na madrugada, decidiu seguir a orientação do médico e leu a bula do remédio. O paciente verificou que, a cada 6 horas, a quantidade dessa medicação no organismo se reduzia à metade da quantidade anterior. Observou também a recomendação de que a pessoa deveria, preferencialmente, ingerir um novo comprimido quando a quantidade de medicação no organismo estivesse compreendida entre 200 mg e 100 mg.
+
+Seguindo as informações e recomendações da bula, em que período(s) do dia o paciente deveria tomar novamente o remédio?
+
+\begin{enumerate}[label=\Alph*)]
+  \item Um na mesma madrugada, um de manhã e mais um à tarde.
+  \item Dois pela manhã e mais um à tarde.
+  \item Um pela manhã, um à tarde e mais um à noite.
+  \item Apenas um à tarde.
+  \item Apenas um à noite.
+\end{enumerate}
+\label{qe12}
+\end{blocoquestao}
+% ===== Questão 13 - [Evolucional/02/2025] - Questão 170 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q170/02/2025]}}\label{qs13}
+O instituto responsável por pesquisas demográficas de um país observa o padrão de crescimento populacional ao longo do tempo. A tabela abaixo apresenta a evolução do número de habitantes desse país nas últimas décadas. Espera-se que o padrão de crescimento se mantenha até 2040, quando a população deverá atingir seu pico. A partir desse ponto, prevê-se uma redução gradual da população.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Ano} & \textbf{Número de habitantes (em milhões)} \\ \hline
+1990 & 160{,}0 \\ \hline
+2000 & 190{,}0 \\ \hline
+2010 & 205{,}0 \\ \hline
+2020 & 212{,}5 \\ \hline
+\end{tabular}
+\end{center}
+
+A população máxima que esse país alcançará, em milhões de habitantes, será aproximadamente
+
+\begin{enumerate}[label=\Alph*)]
+  \item 207{,}0.
+  \item 216{,}2.
+  \item 218{,}1.
+  \item 220{,}0.
+  \item 227{,}5.
+\end{enumerate}
+\label{qe13}
+\end{blocoquestao}
+% ===== Questão 14 - [Evolucional/03/2025] - Questão 166 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q166/03/2025]}}\label{qs14}
+A temperatura média da Terra e suas variações são fatores essenciais para a análise sobre os principais impactos das ações humanas para o meio ambiente. Assim, monitora-se a taxa anual de anormalidade da temperatura, que mede a variação das médias anuais em relação a uma média padrão. Se essa variação é positiva, por exemplo, isso significa que a temperatura média anual está mais elevada do que deveria. Entre as décadas de 1980 e 2010, a variação na temperatura foi reunida e apresentada na tabela a seguir:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{1980} & \textbf{1990} & \textbf{2000} & \textbf{2010} \\ \hline
++0{,}3 °C & +0{,}4 °C & +0{,}8 °C & +1 °C \\ \hline
+\end{tabular}
+\end{center}
+
+A partir disso, alguns cientistas são capazes de afirmar que nas próximas décadas a variação percentual de temperatura continuará igual à variação percentual entre as décadas de 2000 a 2010.
+
+Qual será a década em que a variação de temperatura será maior que +1{,}5 °C?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2020
+  \item 2030
+  \item 2040
+  \item 2060
+  \item 2070
+\end{enumerate}
+\label{qe14}
+\end{blocoquestao}
+% ===== Questão 15 - [Evolucional/04/2025] - Questão 161 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q161/04/2025]}}\label{qs15}
+O esquema mostra como a intensidade luminosa decresce com o aumento da profundidade em um rio, sendo $L_0$ a intensidade na sua superfície.
+
+\begin{center}
+  \includegraphics[width=7cm]{figuras/Evolucional-04-2025-q161-enunciado.png}
+\end{center}
+
+Considere que a intensidade luminosa diminui, a cada metro acrescido na profundidade, segundo o mesmo padrão do esquema.
+
+A intensidade luminosa correspondente à profundidade de 6 m é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{1}{9}L_0$
+  \item $\dfrac{16}{27}L_0$
+  \item $\dfrac{32}{243}L_0$
+  \item $\dfrac{64}{729}L_0$
+  \item $\dfrac{128}{2,187}L_0$
+\end{enumerate}
+\label{qe15}
+\end{blocoquestao}
+% ===== Questão 16 - [Evolucional/08/2025] - Questão 146 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q146/08/2025]}}\label{qs16}
+Os tamanhos de papel seguem padrões internacionais, estabelecidos pela norma ISO 216, que define, entre outras, a série B. Essa série inclui formatos como B0, B1, B2, B3, B4, B5, entre outros, e é amplamente utilizada em impressões gráficas, cartazes e publicações.
+
+Assim como na série A, ao dobrar uma folha B0 ao meio, obtêm-se duas folhas B1; dobrando uma B1, obtêm-se duas folhas B2, e assim por diante.
+
+A imagem abaixo ilustra as dimensões dos formatos da série B.
+
+\begin{center}
+  \includegraphics[width=7.5cm]{figuras/Evolucional-08-2025-q146-enunciado.png}
+\end{center}
+
+A menor dimensão, em milímetro, da folha B7 é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 31{,}250.
+  \item 62{,}500.
+  \item 88{,}375.
+  \item 125{,}000.
+  \item 176{,}250.
+\end{enumerate}
+\label{qe16}
+\end{blocoquestao}
+% ===== Questão 17 - [Poliedro/03/2025] - Questão 146 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q146/03/2025]}}\label{qs17}
+Um programa de inteligência artificial realiza ciclos de operações para a organização dos dados coletados por um robô que explora um ambiente inóspito. As quantidades de operações efetuadas no 4$^{o}$, 5$^{o}$ e 6$^{o}$ ciclos estão indicadas no quadro a seguir.
+
+\begin{center}
+{\small\setlength{\tabcolsep}{3pt}\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+\hline
+\textbf{Ciclo} & \textbf{4º} & \textbf{5º} & \textbf{6º} \\ \hline
+Quantidade de operações realizadas & $8 \cdot 10^{5}$ & $4 \cdot 10^{6}$ & $2 \cdot 10^{7}$ \\ \hline
+\end{tabularx}}
+\end{center}
+
+Considere que o mesmo padrão apresentado no quadro para a variação na quantidade de operações entre ciclos consecutivos também pôde ser observado nos ciclos anteriores.
+
+A quantidade de operações realizadas no 1$^{o}$ ciclo desse programa foi igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1\,280.
+  \item 6\,400.
+  \item 32\,000.
+  \item 3\,200\,000.
+  \item 6\,400\,000.
+\end{enumerate}
+\label{qe17}
+\end{blocoquestao}
+
+% ===== Questão 18 - [Poliedro/03/2025] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q148/03/2025]}}\label{qs18}
+\begin{center}\textbf{O que é o halving do bitcoin?}\end{center}
+
+Novos bitcoins entram em circulação como recompensas para blocos minerados, produzidos pelos esforços de “mineradores”, que utilizam equipamentos eletrônicos caros para ganhá-los, ou “minerá-los”. A cada quatro anos, o número total de novos bitcoins que os mineradores ainda podem ganhar é reduzido pela metade. Esse processo de redução periódica do número de bitcoins disponíveis é conhecido como halving, que vem de half (“metade”, em inglês). Antes do primeiro halving, que ocorreu em 2012, o sistema recompensava mineradores com 50 bitcoins a cada 10 minutos. Após os três primeiros halvings (2012, 2016 e 2020), essa quantidade foi reduzida para 6{,}25 bitcoins a cada 10 minutos.
+
+\begin{flushright}\footnotesize Disponível em: www.infomoney.com.br. Acesso em: 22 nov. 2024.\end{flushright}
+
+Estima-se que o último halving ocorrerá no ano 2140, pois a quantidade de bitcoins será muito pequena. Considere que, até a chegada desse momento, o intervalo de tempo entre dois halvings consecutivos seja mantido. Como a quantidade de bitcoins obtidos em 10 minutos seria ínfima nesse cenário, um pesquisador calculou quantos bitcoins poderiam ser obtidos durante 24 horas em 2140 (após o último halving).
+
+O valor encontrado pelo pesquisador pode ser expresso por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $75 \cdot \left(\dfrac{1}{2}\right)^{29}$
+  \item $450 \cdot \left(\dfrac{1}{2}\right)^{29}$
+  \item $25 \cdot \left(\dfrac{1}{2}\right)^{32}$
+  \item $\dfrac{50}{3} \cdot \left(\dfrac{1}{2}\right)^{36}$
+  \item $\dfrac{50}{9} \cdot \left(\dfrac{1}{2}\right)^{37}$
+\end{enumerate}
+\label{qe18}
+\end{blocoquestao}
+
+% ===== Questão 19 - [Poliedro/01/2025] - Questão 174 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q174/01/2025]}}\label{qs19}
+Um empresário vai abrir uma loja em breve e, para garantir um bom público no dia da inauguração, ele decidiu convidar três amigos que certamente estariam presentes, e os encarregou de cada um convidar mais três amigos que também compareceriam à inauguração e de orientá-los a fazer o mesmo tipo de convite, ou seja, chamar para a inauguração três amigos que não recusariam o convite e que ainda trariam mais três amigos cada. Desse modo, com a repetição desse processo, o empresário espera que um bom número de convidados esteja presente na inauguração da loja.
+
+Considere que o empresário fez os três convites no mesmo dia e que, dali em diante, cada amigo convidado sempre fez os seus três convites no dia seguinte. Além disso, desconsidere a possibilidade de uma pessoa ser convidada mais de uma vez.
+
+Se essa ideia funcionar por exatos seis dias (incluindo o dia dos três convites iniciais) e cada amigo for sozinho para a inauguração, o empresário pode esperar um número mínimo de convidados entre
+
+\begin{enumerate}[label=\Alph*)]
+  \item 500 e 900 pessoas.
+  \item 900 e 1\,300 pessoas.
+  \item 1\,300 e 1\,700 pessoas.
+  \item 1\,700 e 2\,100 pessoas.
+  \item 2\,100 e 2\,500 pessoas.
+\end{enumerate}
+\label{qe19}
+\end{blocoquestao}
+
+% ===== Questão 20 - [SAS/04/2025] - Questão 173 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q173/04/2025]}}\label{qs20}
+Alguns pesquisadores decidiram monitorar a recuperação de uma área degradada por meio da observação da cobertura vegetal ao longo de um ano. O experimento teve início com uma cobertura vegetal de área igual a 1\,000 m$^{2}$. A evolução dessa área ao longo do primeiro trimestre foi registrada mensalmente e está representada no gráfico a seguir.
+
+\begin{center}
+  \includegraphics[width=10.1cm]{figuras/SAS-04-2025-q173-enunciado.png}
+\end{center}
+
+A cada mês, essa área aumenta em uma proporção constante em relação à anterior. Utilize 1{,}61 como aproximação para (1{,}1)$^{5}$.
+
+Após um semestre do início desse experimento, a área da cobertura vegetal será, em metro quadrado, mais próxima de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4\,641.
+  \item 1\,948.
+  \item 1\,771.
+  \item 1\,660.
+  \item 1\,610.
+\end{enumerate}
+\label{qe20}
+\end{blocoquestao}
+
+% ===== Questão 21 - [Somos/02/2025] - Questão 139 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q139/02/2025]}}\label{qs21}
+Uma marcenaria guarda, em caixas numeradas, objetos que são usados na produção de móveis, por exemplo, parafusos, vidros de cola, puxadores, entre outros. Em cada caixa há uma quantidade de puxadores de determinado modelo com o mesmo valor unitário. A tabela mostra algumas dessas caixas numeradas e o total de puxadores que há em cada uma.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Número da caixa} & \textbf{Total de parafusos} \\ \hline
+1 & 3 \\ \hline
+2 & 9 \\ \hline
+3 & 27 \\ \hline
+5 & 243 \\ \hline
+\end{tabular}
+\end{center}
+
+O dono dessa marcenaria, a fim de controlar seus gastos, quis saber qual foi o preço pago por cada puxador que havia na caixa de número 6. Se, na compra de todos os puxadores da caixa 6, foi gasto um total de R\$ 6.561{,}00, qual foi o preço pago por cada unidade?
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 3{,}00
+  \item R\$ 9{,}00
+  \item R\$ 81{,}00
+  \item R\$ 364{,}50
+  \item R\$ 729{,}00
+\end{enumerate}
+\label{qe21}
+\end{blocoquestao}
+
+% ===== Questão 22 - [Somos/03/2025] - Questão 172 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q172/03/2025]}}\label{qs22}
+João, uma criança de 8 anos, vai ao parque perto da sua casa todos os dias para brincar. Em um dia no parque, o dia 1, João encontrou um vendedor de picolés. No dia 3, dois dias depois, João o encontrou novamente, assim como quatro dias depois, no dia 7. No dia 15, João encontrou novamente o vendedor de picolés no parque e, dessa forma, João percebeu que há um padrão nos intervalos em que o vendedor vai ao parque.
+
+Sabendo que João compra um picolé todas as vezes que encontra o vendedor, quantos picolés ele terá comprado após 3 meses do primeiro encontro? (Considere que cada mês possui 30 dias.)
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5
+  \item 6
+  \item 7
+  \item 9
+  \item 32
+\end{enumerate}
+\label{qe22}
+\end{blocoquestao}
+
+% ===== Questão 23 - [SAS/01/2025] - Questão 173 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q173/01/2025]}}\label{qs23}
+Durante o processo de limpeza de uma piscina, uma substância indesejada foi diluída na água. Ao todo, 5\,000 g da substância foram diluídos, formando 1\,000 L de uma solução homogênea. Para realizar a retirada da substância, uma pessoa utilizou a seguinte estratégia: retirar 100 L da solução da piscina a cada 1 hora, descartando-a e colocando em seu lugar 100 L de água limpa; em seguida, misturar a nova solução obtida de modo a torná-la homogênea e repetir o processo quantas vezes forem necessárias.
+
+Considere 0{,}656 como aproximação para $0{,}9^{4}$.
+
+A massa da substância, em grama, que restou na piscina imediatamente após a quarta execução do procedimento foi de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1\,720.
+  \item 2\,000.
+  \item 3\,000.
+  \item 3\,280.
+  \item 3\,645.
+\end{enumerate}
+\label{qe23}
+\end{blocoquestao}
+
+% ===== Questão 24 - [SAS/03/2025] - Questão 147 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q147/03/2025]}}\label{qs24}
+O volume de água de um reservatório está sendo monitorado ao longo de uma semana. A figura a seguir mostra o volume de água restante nesse reservatório ao final de cada um dos três primeiros dias de monitoramento. Inicialmente, o reservatório estava completamente cheio, contendo um volume de água $V_{0}$.
+
+\begin{center}
+  \includegraphics[width=8.8cm]{figuras/SAS-03-2025-q147-enunciado.png}
+\end{center}
+
+Considere que o volume de água desse reservatório diminui, a cada dia que passa, segundo o mesmo padrão da figura.
+
+Ao final do quinto dia, o volume de água restante no reservatório será igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{2\,101}{3\,125}V_{0}$
+  \item $\dfrac{256}{625}V_{0}$
+  \item $\dfrac{1\,024}{3\,125}V_{0}$
+  \item $\dfrac{4\,096}{15\,625}V_{0}$
+  \item $\dfrac{16\,384}{78\,125}V_{0}$
+\end{enumerate}
+\label{qe24}
+\end{blocoquestao}
+
+% ===== Questão 25 - [SAS/06/2025] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q155/06/2025]}}\label{qs25}
+Com o crescimento da demanda por soluções de armazenamento digital, uma empresa passou a disponibilizar um plano gratuito com espaço limitado, voltado para pequenos negócios e estudantes. Após uma campanha de divulgação, a equipe de tecnologia da empresa iniciou o monitoramento do número de usuários ativos nesse plano.
+
+No início do mês de janeiro, foram registrados 2\,000 usuários ativos. Esse número dobrou em fevereiro, chegando a 4\,000 no início desse mês, e continuou dobrando a cada mês subsequente.
+
+Para garantir a qualidade do serviço oferecido, foi definido que, ao atingir a marca de 128\,000 usuários ativos, a plataforma precisará começar uma ação de expansão da infraestrutura.
+
+De acordo com essa tendência de crescimento, em qual mês essa ação deverá ser iniciada?
+
+\begin{enumerate}[label=\Alph*)]
+  \item Maio.
+  \item Junho.
+  \item Julho.
+  \item Agosto.
+  \item Setembro.
+\end{enumerate}
+\label{qe25}
+\end{blocoquestao}
+
+% ===== Questão 26 - [Poliedro/04/2024] - Questão 155 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q155/04/2024]}}\label{qs26}
+Uma caixa de cereais tem a forma de um paralelepípedo reto-retângulo com comprimento, largura e altura respectivamente iguais a 30 cm, 8 cm e 50 cm. A empresa responsável pela venda desse cereal pretende modificar o formato da base dessa embalagem. Para isso, o comprimento da caixa ficará x cm menor e a largura ficará x cm maior. Além disso, essas alterações devem ser feitas de tal modo que a nova embalagem ocupe o maior volume possível dentro das especificações citadas.
+
+Depois que as modificações forem feitas, o volume, em centímetro cúbico, da caixa deverá ser igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12\,000.
+  \item 12\,800.
+  \item 18\,050.
+  \item 25\,230.
+  \item 36\,100.
+\end{enumerate}
+\label{qe26}
+\end{blocoquestao}
+
+% ===== Questão 27 - [Poliedro/02/2024] - Questão 156 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q156/02/2024]}}\label{qs27}
+Um empresário cria peixes em um lago artificial para suprir a demanda dos restaurantes de sua cidade. Ele pretende incluir uma nova espécie na variedade de peixes criados nesse lago. Para isso, um técnico em piscicultura estimou a população máxima dessa espécie que pode habitar o lago sem afetar as outras populações de peixes já existentes no local. Em seguida, realizou-se a soltura de espécimes desse peixe em quantidade equivalente a 5\% do número calculado. Assim, por meio do acompanhamento das taxas de nascimento e de óbito da nova espécie inserida no lago, foi possível obter uma função que fornece a taxa de ocupação desse ambiente - relativa à população máxima estimada -, de acordo com o tempo, em ano, após a soltura dos peixes, como mostra o gráfico a seguir.
+
+\begin{center}
+  \includegraphics[width=9.6cm]{figuras/Poliedro-02-2024-q156-enunciado.png}
+\end{center}
+
+Tempo, em ano, após a soltura dos peixes no lago
+
+Para iniciar a comercialização da nova espécie, é necessário que o número desses peixes no lago seja, no mínimo, igual a 70\% da população máxima estimada. Além disso, considera-se o período compreendido entre 0 e 1 ano após a soltura como a 1$^{a}$ temporada dessa nova criação, o período compreendido entre 1 e 2 anos após a soltura como a 2$^{a}$ temporada, e assim por diante.
+
+Nessas condições, o empresário poderá comercializar a nova espécie de peixe inserida no lago a partir da
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4$^{a}$ temporada.
+  \item 5$^{a}$ temporada.
+  \item 7$^{a}$ temporada.
+  \item 8$^{a}$ temporada.
+  \item 9$^{a}$ temporada.
+\end{enumerate}
+\label{qe27}
+\end{blocoquestao}
+
+% ===== Questão 28 - [Poliedro/02/2024] - Questão 178 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q178/02/2024]}}\label{qs28}
+Uma nova rede social foi lançada em agosto de 2022, e o número de usuários ao longo dos primeiros meses apresentou crescimento, como mostra o quadro a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Data} & \textbf{Número de usuários} \\ \hline
+Novembro/2022 & 6\,144 \\ \hline
+Janeiro/2023 & 10\,240 \\ \hline
+Abril/2023 & 16\,384 \\ \hline
+\end{tabular}
+\end{center}
+
+A equipe de planejamento dessa rede social observou que o crescimento mensal do número de usuários ocorreu linearmente nesse período, o que foi considerado insuficiente. Assim, a equipe implementou estratégias a fim de que, em janeiro de 2024, o número de usuários fosse duas vezes maior que o número que seria alcançado caso o crescimento continuasse apresentando o comportamento mostrado no quadro.
+
+Se as estratégias da equipe foram bem-sucedidas, o número de usuários dessa rede social em janeiro de 2024 era igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 61\,440.
+  \item 65\,536.
+  \item 69\,632.
+  \item 73\,728.
+  \item 77\,824.
+\end{enumerate}
+\label{qe28}
+\end{blocoquestao}
+
+% ===== Questão 29 - [Somos/02/2024] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q150/02/2024]}}\label{qs29}
+Em um popular jogo eletrônico, cada jogador inicia o jogo com 5 pontos de força. No decorrer do jogo, cada jogador tem sua pontuação dobrada a cada batalha disputada e vencida. Quando sua pontuação ultrapassa 320 pontos, ele ganha um poder especial e uma “vida”, que é uma chance de continuar no jogo quando perde uma disputa.
+
+Para que um jogador ganhe seu poder especial e uma vida, ele precisa vencer, pelo menos,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4 batalhas.
+  \item 6 batalhas.
+  \item 7 batalhas.
+  \item 8 batalhas.
+  \item 9 batalhas.
+\end{enumerate}
+\label{qe29}
+\end{blocoquestao}
+
+% ===== Questão 30 - [Somos/05/2024] - Questão 151 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q151/05/2024]}}\label{qs30}
+Em um dos debates que antecedem a eleição para prefeito de um pequeno município, o candidato que atualmente ocupa o cargo de mandatário asseverou que a atual capacidade local de produção de comida, se mantida, será suficiente para garantir a segurança alimentar da população sob o critério do consumo de 1\,000 kg de alimento por pessoa por ano. A fim de verificar se essa afirmação se sustenta, um matemático analisou os dados anuais da produção de alimentos P e do número de habitantes H do lugar, verificando que P cresce segundo uma progressão aritmética, enquanto H, segundo uma progressão geométrica. As sequências que representam essas variáveis até o último ano antes do próximo mandato de quatro anos são:
+
+P (toneladas de comida) = 2\,016, 4\,032, 6\,048, ...
+
+H (número de habitantes) = 1\,680, 2\,520, 3\,780, ...
+
+Considerando o período dos próximos quatro anos de mandato na prefeitura, o matemático concluiu que a afirmação do candidato é
+
+\begin{enumerate}[label=\Alph*)]
+  \item falsa, pois a razão $\dfrac{P}{H}$ será inferior a 1\,000 no segundo ano.
+  \item falsa, uma vez que a razão $\dfrac{P}{H}$ será menor que 700 no quarto ano.
+  \item falsa, uma vez que a razão $\dfrac{P}{H}$ será menor que 950 no terceiro ano.
+  \item verdadeira, pois a menor razão $\dfrac{P}{H}$ é maior que 1\,400 nos quatro anos.
+  \item verdadeira, uma vez que a menor razão $\dfrac{P}{H}$ é superior a 1\,100 nos quatro anos.
+\end{enumerate}
+\label{qe30}
+\end{blocoquestao}
+
+% ===== Questão 31 - [SAS/03/2024] - Questão 154 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q154/03/2024]}}\label{qs31}
+Durante um evento, um matemático observou de uma área elevada uma mesa com sete bandejas em que cada uma continha sete copos cuidadosamente organizados, formando a vista superior ilustrada na figura a seguir.
+
+\begin{center}
+  \includegraphics[width=8.9cm]{figuras/SAS-03-2024-q154-enunciado.png}
+\end{center}
+
+Enquanto observava, ele percebeu que dentro de um círculo podem ser acomodados precisamente sete círculos menores cujo diâmetro é um terço do maior. Também notou que tanto o círculo maior (mesa) quanto o central (bandeja do meio) são tangenciados por todos os outros. Por fim, concluiu que esse padrão se repete infinitamente sempre que, dentro de cada círculo, outros sete forem desenhados.
+
+Quantos círculos haverá no total se o padrão continuar até o menor círculo ter $\dfrac{1}{27}$ do diâmetro do maior?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 392
+  \item 343
+  \item 46
+  \item 57
+  \item 400
+\end{enumerate}
+\label{qe31}
+\end{blocoquestao}
+
+% ===== Questão 32 - [SAS/04/2024] - Questão 140 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q140/04/2024]}}\label{qs32}
+Uma empresa de embalagens fabrica doze modelos de caixas cúbicas, os quais são numerados de 1 a 12 de forma decrescente, isto é, modelos menores recebem maiores numerações. Sabe-se que a medida da aresta de cada caixa a partir do modelo de número 2 é igual a $\dfrac{2}{3}$ da medida da aresta da caixa de numeração anterior e que a medida da aresta do maior modelo de caixa é de 243 centímetros.
+
+Nessas condições, qual é, em centímetro, a medida da aresta do modelo de caixa número 6?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 32
+  \item 48
+  \item 40
+  \item 21
+  \item 27
+\end{enumerate}
+\label{qe32}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 33 - [Bernoulli/05/2023] - Questão 143 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q143/05/2023]}}\label{qs33}
+Uma estratégia popular entre os investidores é a realização de aportes mensais ou periódicos. O valor futuro pode ser obtido a partir da seguinte expressão:
+
+$$FV = \dfrac{PMT \cdot \left[(1 + i)^{n} - 1\right]}{i}$$
+
+(cid:29) (cid:28)
+
+(cid:25) (cid:23)
+
+FV (cid:31)
+
+i
+
+Em que FV indica o valor futuro, PMT, o valor do aporte mensal, n, a quantidade de aportes e i, a taxa de rentabilidade.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://blog.xpeducacao.com.br\textgreater{}. Acesso em: 19 maio 2023.\end{flushright}
+
+Em uma determinada instituição financeira, há cinco tipos de categorias de acordo com o valor futuro do investimento, conforme a tabela a seguir:
+
+\begin{center}
+{\small\setlength{\tabcolsep}{3pt}\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+\hline
+\textbf{Categoria} & \textbf{I} & \textbf{II} & \textbf{III} & \textbf{IV} & \textbf{V} \\ \hline
+Valor futuro (milhares de reais) & Abaixo de 101 & De 101 a 110{,}9 & De 111 a 120{,}9 & De 121 a 135 & Acima de 135 \\ \hline
+\end{tabularx}}
+\end{center}
+
+Considerando-se (1{,}02)$^{20}$ = 1{,}5, um investidor com aportes mensais de R\$ 5\,000{,}00, durante 20 meses, a uma taxa mensal de 2\%, enquadra-se na categoria
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe33}
+\end{blocoquestao}
+
+% ===== Questão 34 - [Somos/01/2023] - Questão 157 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q157/01/2023]}}\label{qs34}
+João é um economista muito experiente que pretende investir seu dinheiro em um novo programa oferecido pelo seu banco. Segundo o contrato fornecido pela instituição bancária, o cliente deve começar investindo a quantia de R\$ 1\,000{,}00 para que ela dobre a cada 4 anos.
+
+Considerando que João não retire nem insira mais dinheiro nesse investimento, o número de anos que o dinheiro deve ficar investido para que complete o montante de R\$ 64\,000{,}00 é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6.
+  \item 24.
+  \item 28.
+  \item 64.
+  \item 256.
+\end{enumerate}
+\label{qe34}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 35 - [Somos/02/2023] - Questão 159 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q159/02/2023]}}\label{qs35}
+Um dos primeiros modelos matemáticos elaborados para descrever o crescimento de uma população foi o modelo de Malthus. Este modelo parte do pressuposto de que o número de indivíduos em um determinado instante de tempo t é proporcional ao quanto a população aumentou (ou diminuiu) do instante anterior para o atual. Por trás deste pressuposto está uma hipótese importante: as condições para o desenvolvimento desta população são ideais, ou seja, há alimento suficiente para todos os indivíduos, não existem limitações de espaço, não ocorrem situações que possam causar danos à população, etc. Neste caso, a função exponencial P(t) = $P_{0}$e$^{kt}$ nos informa a quantidade de bactérias no instante t (em minutos), onde $P_{0}$ é quantidade inicial de bactérias, k é uma constante dada pela taxa de natalidade menos a taxa de mortalidade dos indivíduos, em geral determinada empiricamente, e e é um número real maior do que 1.
+
+\begin{flushright}\footnotesize Disponível em: www1.rc.unesp.br. Acesso em: 4 out. 2022 (adaptado).\end{flushright}
+
+Um grupo de biólogos assume o modelo descrito no texto para estudar o crescimento de uma cultura de bactérias. Observaram que, às 14:00 horas, a população era de 3\,000; às 14:30, recontaram a população, obtendo 12\,000.
+
+Se o grupo vai recontar a população de bactéria a cada 30 minutos, a primeira vez que contarão uma população maior do que 1\,536\,000 será às
+
+\begin{enumerate}[label=\Alph*)]
+  \item 16:00.
+  \item 16:30.
+  \item 17:00.
+  \item 18:30.
+  \item 23:00.
+\end{enumerate}
+\label{qe35}
+\end{blocoquestao}
+
+% ===== Questão 36 - [Somos/03/2023] - Questão 156 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q156/03/2023]}}\label{qs36}
+Uma pane na rede elétrica de um bairro, durante a madrugada de determinado dia, fez que todas as casas da região ficassem sem energia. Logo pela manhã, o engenheiro responsável enviou um técnico para verificar os postes de energia do bairro, que, trabalhando oito horas naquele dia, conseguiu verificar 12 postes, mas não encontrou o problema. Para que a solução fosse encontrada o mais rapidamente possível, nos dias posteriores, o engenheiro decidiu enviar cinco técnicos com uma jornada de 10 horas. Considere que os técnicos possuem a mesma eficiência do primeiro enviado e que o bairro possui 462 postes de luz. Quantos dias, no máximo, levará, desde o início da pane, para que os técnicos encontrem o problema da rede elétrica?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4
+  \item 6
+  \item 7
+  \item 8
+  \item 9
+\end{enumerate}
+\label{qe36}
+\end{blocoquestao}
+
+% ===== Questão 37 - [Somos/04/2023] - Questão 146 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q146/04/2023]}}\label{qs37}
+Para poder comprar um telefone celular novo, uma jovem decide guardar um pouco do seu dinheiro todo mês. Sabe-se que ela sempre deposita o valor que guardará no primeiro dia do mês, e que iniciou o projeto sem nenhuma economia prévia. Além disso, ela registra o valor do seu saldo ao final de cada mês em uma planilha, conforme ilustrado.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Mês} & \textbf{Salário} \\ \hline
+1 & R\$ 2{,}00 \\ \hline
+2 & R\$ 6{,}00 \\ \hline
+3 & R\$ 14{,}00 \\ \hline
+4 & R\$ 30{,}00 \\ \hline
+5 & R\$ 62{,}00 \\ \hline
+\end{tabular}
+\end{center}
+
+Após perceber que seus depósitos seguiram uma progressão geométrica, a jovem decide estimar qual será seu saldo total ao final do décimo mês.
+
+Considerando que o padrão de depósitos será mantido, qual foi o saldo estimado pela jovem?
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 1\,022{,}00
+  \item R\$ 2\,046{,}00
+  \item R\$ 2\,050{,}00
+  \item R\$ 4\,094{,}00
+  \item R\$ 10\,230{,}00
+\end{enumerate}
+\label{qe37}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 38 - [Somos/05/2023] - Questão 162 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q162/05/2023]}}\label{qs38}
+Uma pessoa, ao varrer sua casa, nunca conseguia juntar toda a sujeira de uma vez. Certo dia, alocou todo o lixo em um canto da sala e ao recolhê-lo percebeu que em cada tentativa de colocar o lixo na pá, a quantidade recolhida sempre diminuía 4 vezes em relação à tentativa anterior, como mostra a tabela:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Tentativa} & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{...} \\ \hline
+Quantidade de lixo recolhida (g) & 200 & 50 & 12{,}5 & ... \\ \hline
+\end{tabular}
+\end{center}
+
+A quantidade total de lixo dessa casa, em grama, era mais próximo de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 262{,}5.
+  \item 266{,}7.
+  \item 318{,}8.
+  \item 360{,}0.
+  \item 800{,}0.
+\end{enumerate}
+\label{qe38}
+\end{blocoquestao}
+
+% ===== Questão 39 - [SAS/02/2023] - Questão 158 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q158/02/2023]}}\label{qs39}
+No Brasil, o principal transmissor da dengue é a fêmea do mosquito Aedes aegypti, a qual realiza posturas com cerca de 200 ovos cada uma. Estudos sugerem que a fêmea desse mosquito, após contaminada, transmite o vírus da dengue para cerca de 30\% a 40\% de suas crias.
+
+Suponha que uma fêmea de Aedes aegypti (1$^{a}$ geração) infectada com o vírus da dengue tenha realizado uma postura com 200 ovos e admita que, em cada postura de uma fêmea infectada:
+
+\begin{itemize}
+  \item 50\% das crias são machos, e 50\% são fêmeas;
+  \item 30\% das crias fêmeas nascem infectadas;
+  \item as crias se reproduzem na mesma proporção da mãe.
+\end{itemize}
+
+A quantidade de fêmeas de \textit{Aedes aegypti} infectadas na 5$^{a}$ geração será
+
+\begin{enumerate}[label=\Alph*)]
+  \item 810\,000.
+  \item 27\,000.
+  \item 6\,000.
+  \item 900.
+  \item 30.
+\end{enumerate}
+\label{qe39}
+\end{blocoquestao}
+
+% ===== Questão 40 - [SAS/03/2023] - Questão 139 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q139/03/2023]}}\label{qs40}
+Uma fábrica de peças industriais produz diariamente lotes com 1\,000 unidades cada. Por meio de algumas análises, identificou-se que, em cada lote, em média 35 peças saem com algum defeito da linha de produção. Após a aplicação de uma série de correções no processo de fabricação das peças, foi possível reduzir esse número progressivamente, de modo que, na primeira semana após a aplicação das correções, o número de peças defeituosas por lote caiu para 30; na segunda semana, caiu para 25; na terceira, apenas 20 peças por lote tinham alguma irregularidade; e assim sucessivamente. Mantendo esse padrão, em quantas semanas a fábrica conseguirá produzir apenas peças sem defeito?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4
+  \item 5
+  \item 6
+  \item 7
+  \item 8
+\end{enumerate}
+\label{qe40}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 41 - [SAS/03/2023] - Questão 172 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q172/03/2023]}}\label{qs41}
+O Programa Nacional de Alimentação Escolar (PNAE) oferece alimentação escolar e ações de educação alimentar e nutricional a estudantes de todas as etapas da educação básica pública. O governo federal repassa, a estados, municípios e escolas federais, valores financeiros de caráter suplementar para a cobertura de 200 dias letivos, conforme o número de matriculados em cada rede de ensino.
+
+Atualmente, o valor repassado pela União a estados e municípios por dia letivo para cada aluno é definido de acordo com a etapa e modalidade de ensino.
+
+\begin{itemize}
+  \item Creche: R\$ 1{,}07
+  \item Pré-escola: R\$ 0{,}53
+  \item Ensino Fundamental e Médio: R\$ 0{,}36
+\end{itemize}
+
+O repasse é feito diretamente aos estados e municípios, com base no Censo Escolar realizado no ano anterior ao do atendimento.
+
+\begin{flushright}\footnotesize Disponível em: http://www.fnde.gov.br. Acesso em: 2 jan. 2023. (adaptado)\end{flushright}
+
+A Secretaria de Educação de uma cidade identificou que o número de matrículas na rede municipal aumenta 10\% ao ano. Em 2022, o Censo Escolar apontou que essa cidade possuía 50\,000 alunos matriculados na rede municipal, dos quais 20\% estavam nas creches. A previsão é de que nos próximos anos esses percentuais sejam mantidos.
+
+Utilize 1{,}95 como aproximação para 1{,}1$^{7}$.
+
+Considerando o crescimento anual no número de matrículas da rede municipal, prevê-se que o repasse destinado à alimentação escolar dos alunos matriculados nas creches dessa cidade em 2030 será de
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 1\,404\,000{,}00.
+  \item R\$ 2\,067\,000{,}00.
+  \item R\$ 2\,140\,000{,}00.
+  \item R\$ 4\,173\,000{,}00.
+  \item R\$ 4\,590\,300{,}00.
+\end{enumerate}
+\label{qe41}
+\end{blocoquestao}
+
+% ===== Questão 42 - [SAS/04/2023] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q180/04/2023]}}\label{qs42}
+Na primeira fase de um concurso, cada candidato realiza três provas, sendo uma de Língua Portuguesa, uma de Matemática e uma de Atualidades. Cada uma dessas provas vale de 0 a 5 pontos. Um dos critérios para o candidato ser aprovado e passar para a segunda fase é que ele obtenha uma pontuação (P) maior ou igual a 6, a qual é calculada por meio da fórmula P = m$^{2}$ + m, em que m é a média aritmética das três provas realizadas na primeira fase.
+
+A menor média aritmética que permite a um candidato ser aprovado na primeira fase desse concurso é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}0.
+  \item 2{,}0.
+  \item 2{,}5.
+  \item 3{,}0.
+  \item 5{,}0.
+\end{enumerate}
+\label{qe42}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 43 - [Bernoulli/Extra/2022] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q137/Extra/2022]}}\label{qs43}
+\begin{center}\textbf{A Corrente do Bem – o filme}\end{center}
+
+Eugene Simonet (Kevin Spacey), um professor de Estudos Sociais, faz um desafio aos seus alunos em uma de suas aulas: que eles criem algo que possa mudar o mundo. Trevor McKinney (Haley Joel Osment), um de seus alunos, é incentivado pelo desafio do professor e cria um jogo, chamado “pay it forward”, em que, a cada favor que recebe, você retribui a outras três pessoas.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.adorocinema.com\textgreater{}. Acesso em: 28 abr. 2022 (Adaptação).\end{flushright}
+
+A fase zero do jogo apresentado no filme é composta por apenas uma pessoa, Trevor; a fase 1 do jogo é formada pelas três pessoas diretamente beneficiadas por Trevor; a fase 2 é composta pelas nove pessoas beneficiadas pelas pessoas que Trevor ajudou; e assim sucessivamente. Seguindo o jogo criado por Trevor no filme, na fase 5, quantas pessoas foram beneficiadas?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 27
+  \item 81
+  \item 120
+  \item 243
+  \item 363
+\end{enumerate}
+\label{qe43}
+\end{blocoquestao}
+
+% ===== Questão 44 - [SAS/03/2022] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q177/03/2022]}}\label{qs44}
+As empresas A, B e C possuem planos de carreira semelhantes para o cargo de administrador. Cada uma delas possui três categorias – assistente, adjunto e sênior –, e cada categoria possui três classes: I, II e III. Ao iniciar no cargo de administrador em cada uma dessas empresas, o funcionário começa como assistente I e, se chegar à categoria e classe máximas, ocupará o cargo de administrador sênior III. Ao ser promovido de uma classe para outra ou de uma categoria para outra subsequente, o funcionário recebe um acréscimo salarial percentual fixo em relação à classe ou categoria anterior. A tabela a seguir mostra o salário-base, correspondente ao salário de administrador assistente I, e o acréscimo salarial percentual por promoção nas três empresas.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Empresa} & \textbf{Salário-base} & \textbf{Acréscimo salarial percentual por promoção} \\ \hline
+A & R\$ 2\,050{,}00 & 30\% \\ \hline
+B & R\$ 3\,300{,}00 & 25\% \\ \hline
+C & R\$ 3\,550{,}00 & 20\% \\ \hline
+\end{tabular}
+\end{center}
+
+Uma pessoa pretende se candidatar à vaga de administrador em uma dessas empresas. Contudo, ela pretende escolher aquela em que o cargo de administrador sênior III possui o maior salário.
+
+Utilize 1{,}30$^{8}$ = 8{,}2; 1{,}25$^{8}$ = 6{,}0 e 1{,}20$^{8}$ = 4{,}3.
+
+O salário de administrador sênior III da empresa escolhida por essa pessoa é
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 15\,265{,}00.
+  \item R\$ 16\,810{,}00.
+  \item R\$ 18\,318{,}00.
+  \item R\$ 19\,800{,}00.
+  \item R\$ 21\,853{,}00.
+\end{enumerate}
+\label{qe44}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 45 - [SAS/05/2022] - Questão 159 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q159/05/2022]}}\label{qs45}
+Uma pessoa deseja financiar o valor de construção de uma piscina. Para isso, deverá dar uma entrada, que pode ser dividida em cinco parcelas cujos valores reduzem em progressão geométrica. Após efetivar o financiamento e parcelar o valor da entrada, essa pessoa foi informada que a segunda parcela das cinco seria no valor de R\$ 3\,200{,}00 e que a quarta seria no valor de R\$ 800{,}00.
+
+O valor total a ser dado de entrada nesse financiamento era de
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 1\,600{,}00.
+  \item R\$ 4\,000{,}00.
+  \item R\$ 6\,400{,}00.
+  \item R\$ 12\,400{,}00.
+  \item R\$ 17\,000{,}00.
+\end{enumerate}
+\label{qe45}
+\end{blocoquestao}
+
+% ===== Questão 46 - [Somos/01/2022] - Questão 176 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q176/01/2022]}}\label{qs46}
+Considere uma comunidade de animais de pequeno porte que vivem e multiplicam-se, a uma taxa fixa, em um ambiente cuja capacidade de produção de alimentos aumenta sob incremento constante. Tendo como base um histórico de informações de habitat de animais semelhantes, as progressões do número de animais na comunidade (população) e da quantidade de alimentos disponível no ambiente (comida, em quilogramas) ao longo dos anos (ou seja, períodos de 12 meses) são bem aproximadas pelas seguintes sequências:
+
+População (animais): (4, 8, 16, ...)
+
+Comida (kg): (8\,000, 16\,000, 24\,000, ...)
+
+No ano 1 (primeiro ano), por exemplo, há 4 animais na comunidade e a quantidade de alimentos no ambiente é 8\,000 kg, resultando em uma razão de 2\,000 kg de comida por animal. Levando em conta esse parâmetro, para evitar a carência de comida, o ambiente deve produzir, pelo menos, 125 kg de comida por animal presente na comunidade, o que ocorre, necessariamente, em um ano específico entre os 10 primeiros.
+
+O último ano em que não haverá carência de comida para a comunidade de animais que habitam o ambiente em questão é o ano
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4.
+  \item 5.
+  \item 6.
+  \item 7.
+  \item 8.
+\end{enumerate}
+\label{qe46}
+\end{blocoquestao}
+
+% ===== Questão 47 - [Somos/05/2022] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q177/05/2022]}}\label{qs47}
+Na primeira semana de seu novo treino, uma atleta correu uma distância diferente em cada um dos 7 dias da semana, de forma que as distâncias percorridas, a partir de domingo, formassem uma progressão geométrica decrescente. Na segunda semana, a atleta pretende correr o dobro da distância total da semana anterior, mas mantendo as distâncias diárias em progressão geométrica de mesma razão.
+
+Dessa forma, em relação ao primeiro domingo, a distância a ser percorrida no segundo domingo deve ser
+
+\begin{enumerate}[label=\Alph*)]
+  \item o dobro.
+  \item a mesma.
+  \item a metade.
+  \item um quarto.
+  \item o quádruplo.
+\end{enumerate}
+\label{qe47}
+\end{blocoquestao}
+
+% ===== Questão 48 - [Bernoulli/07/2021] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q168/07/2021]}}\label{qs48}
+No roteiro turístico de uma agência de viagens, há um pacote para passeio em seis cachoeiras de uma região no interior do Brasil. O diferencial desse passeio é que a visita a cada cachoeira ocorre em ordem crescente da altura da queda-d'água, assim o turista terá acesso à maior queda-d'água ao final do passeio.
+
+No folheto de propaganda desse passeio, é informado que a média da altura da queda-d'água dessas cachoeiras é de 42 m, sendo que, a partir da segunda cachoeira, a altura de cada queda-d'água é o dobro da anterior, ou seja, a segunda tem o dobro da altura da primeira, a terceira tem o dobro da segunda, e assim sucessivamente.
+
+Nessas condições, a altura da queda-d'água da última cachoeira a ser visitada nesse passeio é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 128 m.
+  \item 116 m.
+  \item 94 m.
+  \item 72 m.
+  \item 64 m.
+\end{enumerate}
+\label{qe48}
+\end{blocoquestao}
+% ===== Questão 49 - [Poliedro/02/2021] - Questão 173 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q173/02/2021]}}\label{qs49}
+Na semana de inauguração de uma loja especializada em \textit{cookies}, o dono do estabelecimento lançou mão de diversas promoções e métodos de divulgação de seu negócio, a fim de alavancar as vendas. No primeiro dia de operação da loja, foram vendidos 32 \textit{cookies} ao todo. Porém, em função das estratégias implementadas, observou-se que, do segundo até o quinto dia de operação, o número diário de \textit{cookies} vendidos foi sempre o dobro do número de vendas no dia anterior.
+
+O número total de \textit{cookies} vendidos ao longo do quinto dia de operação da loja foi igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item $2^8$
+  \item $2^9$
+  \item $2^{10}$
+  \item $15\cdot 2^5$
+  \item $31\cdot 2^5$
+\end{enumerate}
+\label{qe49}
+\end{blocoquestao}
+% ===== Questão 50 - [SAS/01/2021] - Questão 154 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q154/01/2021]}}\label{qs50}
+Em uma festa de aniversário infantil, havia uma grande bexiga recheada de guloseimas pendurada no teto do salão de festas. Ao ser anunciado que a bexiga seria estourada, as crianças presentes na festa se posicionaram abaixo da bexiga para resgatar as guloseimas.
+
+Sabe-se que a quantidade de guloseimas resgatadas por cinco dessas crianças, ao ordená-las, formava uma progressão geométrica crescente de forma que a soma entre as quantidades resgatadas pela terceira e pela quinta criança correspondia ao dobro da soma entre as quantidades resgatadas pela segunda e pela quarta.
+
+Nessas condições, a razão entre a quantidade de guloseimas resgatadas pela quarta criança e a pela terceira é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{1}{4}$
+  \item $\dfrac{1}{2}$
+  \item 1
+  \item 2
+  \item 4
+\end{enumerate}
+\label{qe50}
+\end{blocoquestao}
+% ===== Questão 51 - [SAS/02/2021] - Questão 143 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q143/02/2021]}}\label{qs51}
+Em uma região, uma pessoa que recebe uma notícia falsa (popularmente conhecida pela expressão em inglês \textit{fake news}) em uma rede social a espalha para outras cinco pessoas que ainda não haviam recebido a notícia.
+
+Para minimizar o impacto, uma campanha de conscientização acerca dos perigos das \textit{fake news} foi lançada pelo governo com o objetivo de reduzir esse número para quatro.
+
+Se a campanha obtiver sucesso, após n gerações de retransmissão, o número de pessoas a entrarem em contato com uma notícia falsa será reduzido
+
+\begin{enumerate}[label=\Alph*)]
+  \item em 4 vezes.
+  \item em 5 vezes.
+  \item a $\dfrac{4}{5}$ do atual.
+  \item a $\left(\dfrac{4}{5}\right)^n$ do atual.
+  \item a $\left(\dfrac{5}{4}\right)^n$ do atual.
+\end{enumerate}
+\label{qe51}
+\end{blocoquestao}
+% ===== Questão 52 - [SAS/02/2021] - Questão 171 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q171/02/2021]}}\label{qs52}
+Fractais são objetos em que cada parte é semelhante ao objeto como um todo, a partir de uma repetição de padrões geométricos. A Árvore Pitagórica é um fractal construído usando-se a interpretação geométrica do Teorema de Pitágoras, seguindo os passos a seguir.
+\begin{enumerate}
+  \item Construa um quadrado;
+  \item Usando como base o lado de cima (topo) desse quadrado, construa um triângulo retângulo tendo como hipotenusa a base;
+  \item Em seguida, nos dois catetos restantes do triângulo, construa dois novos quadrados cujos lados são exatamente os catetos;
+  \item Repita os três passos anteriores nos dois novos quadrados.
+\end{enumerate}
+\begin{flushright}\footnotesize VAZ, Cristina Lúcia Dias; NERI JÚNIOR, Edilson dos Passos. Artemática: explorando o potencial artístico da Matemática. Belém: NITAE²/UFPA, 2018. (adaptado)\end{flushright}
+
+A figura a seguir representa os estágios iniciais da construção de uma Árvore Pitagórica.
+
+\begin{center}
+  \includegraphics[width=10cm]{figuras/SAS-02-2021-q171-enunciado.png}
+\end{center}
+
+Segundo o padrão de construção apresentado, quantos quadrados compõem o estágio 10 da Árvore Pitagórica?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2,048
+  \item 2,047
+  \item 1,024
+  \item 1,023
+  \item 512
+\end{enumerate}
+\label{qe52}
+\end{blocoquestao}
+% ===== Questão 53 - [SAS/03/2021] - Questão 146 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q146/03/2021]}}\label{qs53}
+Tendo em vista a necessidade da escrita musical de representar sons relativamente curtos e longos, nossas primeiras considerações serão sobre a duração das notas musicais. Nesse sentido, a grandeza física tempo surge quantificada na forma das figuras musicais, que representam padrões de durações tanto do som (as notas) quanto do silêncio (as pausas). A figura nomeada semibreve é a de maior valor temporal. As figuras seguintes -- mínima, semínima, colcheia, semicolcheia, fusa, e semifusa -- são definidas a partir das frações da semibreve que elas representam. Um quadro comparativo das durações relativas das figuras musicais pode ser visto na figura a seguir.
+
+\begin{center}
+  \includegraphics[width=8cm]{figuras/SAS-03-2021-q146-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: https://www.scielo.br. Acesso em: 18 dez. 2020. (adaptado)\end{flushright}
+
+A sequência numérica formada pela duração relativa das figuras musicais (do maior para o menor valor) é uma progressão
+
+\begin{enumerate}[label=\Alph*)]
+  \item aritmética de razão $\dfrac{1}{2}$.
+  \item aritmética de razão $\dfrac{1}{4}$.
+  \item geométrica de razão $\dfrac{1}{8}$.
+  \item geométrica de razão $\dfrac{1}{4}$.
+  \item geométrica de razão $\dfrac{1}{2}$.
+\end{enumerate}
+\label{qe53}
+\end{blocoquestao}
+% ===== Questão 54 - [Bernoulli/03/2020] - Questão 152 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q152/03/2020]}}\label{qs54}
+Há uma lenda sobre o jogo de xadrez, que pode ser encontrada em vários livros, como \textit{O homem que calculava}, de Malba Tahan, e \textit{Matemática recreativa}, de Yakov Perelman.
+
+Segundo essa lenda, um rei, empolgado com as tramas possíveis de serem construídas com esse jogo, pede ao sábio responsável por sua invenção que escolha qualquer coisa do seu reino como forma de gratificação pelo trabalho. O sábio pede como prêmio grãos de trigo.
+
+O rei, bastante surpreso pela simplicidade do pedido, pergunta imediatamente qual é a quantidade desejada. O sábio -- deixando o rei ainda mais assustado e intrigado -- pede ao soberano que coloque no tabuleiro 1 grão de trigo na primeira casa, 2 grãos na segunda, 4 grãos na terceira, 8 grãos na quarta, 16 na quinta e assim por diante, dobrando sempre até 64ª casa.
+
+\begin{flushright}\footnotesize Disponível em: https://educacao.uol.com.br. Acesso em: 12 fev. 2019 (Adaptação).\end{flushright}
+
+Considerando que um grão de trigo tem massa igual a 0{,}00000135 g, a massa total de trigo, em tonelada, da última casa do tabuleiro de xadrez preenchida, de acordo com o pedido do sábio, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item $1{,}35\cdot10^{-12}\cdot2^{63}$
+  \item $1{,}35\cdot10^{12}\cdot2^{63}$
+  \item $1{,}35\cdot10^{-6}\cdot2^{63}$
+  \item $1{,}35\cdot10^{-12}\cdot2^{64}$
+  \item $1{,}35\cdot10^{12}\cdot2^{64}$
+\end{enumerate}
+\label{qe54}
+\end{blocoquestao}
+% ===== Questão 55 - [Poliedro/Digital 02/2020] - Questão 50 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q50/Digital 02/2020]}}\label{qs55}
+No regulamento de um torneio de xadrez, em que estavam inscritos 512 enxadristas, são sorteadas duplas para se enfrentarem. Cada dupla faz um único jogo, e somente o vencedor avança para a fase seguinte. É considerado campeão aquele que vence a partida da última fase.
+
+Nesse torneio, desconsiderando a possibilidade de empate, o número de jogos necessários para se conhecer o campeão é dado por
+
+\begin{enumerate}[label=\Alph*)]
+  \item $2\cdot 512$
+  \item $256 + 128 + 64 + 32 + 16 + 8 + 4 + 2$
+  \item $512 + 256 + 128 + 64 + 32 + 16 + 8 + 4 + 2$
+  \item $256 + 128 + 64 + 32 + 16 + 8 + 4 + 2 + 1$
+  \item $512 + 256 + 128 + 64 + 32 + 16 + 8 + 4 + 2 + 1$
+\end{enumerate}
+\label{qe55}
+\end{blocoquestao}
+% ===== Questão 56 - [Poliedro/Digital 05/2020] - Questão 169 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q169/Digital 05/2020]}}\label{qs56}
+Determinado jogo virtual é composto de dez níveis. Ao concluir o primeiro nível, o jogador ganha 2 pontos. A partir do segundo nível, o jogador ganha uma pontuação por cada nível concluído equivalente ao dobro da pontuação recebida pela conclusão do nível anterior, conforme a tabela a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Nível} & \textbf{Pontuação} \\ \hline
+1 & 2 \\ \hline
+2 & 4 \\ \hline
+3 & 8 \\ \hline
+4 & 16 \\ \hline
+$\vdots$ & $\vdots$ \\ \hline
+\end{tabular}
+\end{center}
+
+Sabendo que a pontuação total de um jogador equivale à soma das pontuações dos níveis pelos quais ele já passou, a pontuação total máxima nesse jogo deve ser
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1\,022.
+  \item 1\,023.
+  \item 1\,024.
+  \item 2\,044.
+  \item 2\,046.
+\end{enumerate}
+\label{qe56}
+\end{blocoquestao}
+% ===== Questão 57 - [SAS/01/2020] - Questão 164 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q164/01/2020]}}\label{qs57}
+Um arquiteto projetou uma estrutura composta por cinco colunas de alturas distintas dispostas em torno de uma circunferência. As colunas estão organizadas de modo que, a partir da de menor altura, as demais, no sentido horário, têm altura $\dfrac{1}{3}$ maior do que a anterior.
+
+A razão entre as medidas da menor e da maior altura é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{1}{81}$
+  \item $\dfrac{3}{5}$
+  \item $\dfrac{3}{16}$
+  \item $\dfrac{81}{256}$
+  \item $\dfrac{243}{1{,}024}$
+\end{enumerate}
+\label{qe57}
+\end{blocoquestao}
+% ===== Questão 58 - [SAS/06/2020] - Questão 143 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q143/06/2020]}}\label{qs58}
+Para subir de nível em um jogo de RPG (\textit{role-playing game}), o jogador depende da acumulação de pontos de experiência -- usualmente abreviados pela sigla XP. Para adquirir esses pontos, o participante precisa vencer batalhas dentro do jogo. A cada batalha ganha, o jogador recebe certa quantidade de pontos de experiência; caso seja derrotado, não ganha nem perde ponto.
+
+O nível do jogador é determinado pelos seus pontos de experiência (XP) acumulados. À medida que sobe de nível, a quantidade de XP requerida para alcançar o nível seguinte aumenta progressivamente, de modo que o participante inicia o jogo no nível 0, com 0 XP; assim, para passar do nível 0 ao nível 1, são requeridos 10 XP, e, a partir de então, para passar a cada nível seguinte, a quantidade de XP requerida é o dobro da quantidade requerida para a transição de nível imediatamente anterior. O quadro ilustra as transições de nível iniciais do jogo.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Transição de nível} & \textbf{XP requeridos} & \textbf{XP acumulados} \\ \hline
+$0\to 1$ & 10 & 10 \\ \hline
+$1\to 2$ & 20 & 30 \\ \hline
+$2\to 3$ & 40 & 70 \\ \hline
+$3\to 4$ & 80 & 150 \\ \hline
+\end{tabular}
+\end{center}
+
+Nesse jogo, a quantidade de pontos de experiência que o jogador precisa acumular para atingir o nível 10 é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5,120.
+  \item 10,230.
+  \item 10,240.
+  \item 20,470.
+  \item 25,650.
+\end{enumerate}
+\label{qe58}
+\end{blocoquestao}
+% ===== Questão 59 - [SAS/07/2020] - Questão 167 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q167/07/2020]}}\label{qs59}
+Os gases reais existentes na natureza costumam apresentar um comportamento complexo e que não pode ser completamente modelado através das leis conhecidas para os gases perfeitos. No entanto, é possível estabelecer funções que se aproximem do comportamento desses gases, as chamadas equações do estado virial.
+
+Essas equações envolvem as variáveis de estado do gás, como o volume (V), a pressão (p) e a temperatura (T), e as constantes, como a constante universal dos gases (R) e o número de mols (n). Para o volume, tem-se a seguinte equação do estado virial, na qual B$_1$, B$_2$, B$_3$, B$_4$, \ldots{} são coeficientes a se determinar em função do estado em que o gás se encontra.
+\[pV = nRT\left(1 + \frac{B_1}{V} + \frac{B_2}{V^2} + \frac{B_3}{V^3} + \frac{B_4}{V^4} + \ldots\right)\]
+Considere que para um gás, em certas condições, tenha-se B$_1$ = B$_2$ = B$_3$ = B$_4$ = \ldots{} = 1 e utilize a fórmula do limite da soma dos termos de uma progressão geométrica infinita, apresentada a seguir, em que $a_1$ indica o primeiro termo da progressão e $q$ indica a razão.
+\[S_\infty = \frac{a_1}{1-q}\]
+Desse modo, sabendo que V $>$ 1, a equação do estado virial do volume desse gás pode ser reescrita como
+
+\begin{enumerate}[label=\Alph*)]
+  \item $p(V-1) = nRT$
+  \item $p(V+1) = nRT$
+  \item $p(1-V^2) = nRT$
+  \item $p(V-V^2) = nRT$
+  \item $p(V+V^2) = nRT$
+\end{enumerate}
+\label{qe59}
+\end{blocoquestao}
+% ===== Questão 60 - [Poliedro/01/2018] - Questão 57 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q57/01/2018]}}\label{qs60}
+Durante uma análise laboratorial, Armando acompanhava o crescimento de uma colônia de bactérias que, na primeira contagem realizada, apresentava 512 indivíduos. Um dia após a contagem inicial, havia 1\,024 bactérias; no dia seguinte, 2\,048.
+
+Assim, Armando estimou que a colônia ultrapassaria um milhão de indivíduos
+
+\begin{enumerate}[label=\Alph*)]
+  \item 19 dias após a primeira contagem.
+  \item 17 dias após a primeira contagem.
+  \item 15 dias após a primeira contagem.
+  \item 13 dias após a primeira contagem.
+  \item 11 dias após a primeira contagem.
+\end{enumerate}
+\label{qe60}
+\end{blocoquestao}
+% ===== Questão 61 - [Poliedro/01/2018] - Questão 86 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q86/01/2018]}}\label{qs61}
+Pietra pesquisou a árvore genealógica de sua família e mapeou quatro gerações, a partir dela até seus bisavôs, obtendo o esquema a seguir:
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/Poliedro-01-2018-q86-enunciado.png}
+\end{center}
+
+Ao observar o resultado, Pietra concluiu que, mantendo-se uma ascendência composta de pessoas com nomes que não se repetem, no mapeamento de 10 gerações (incluindo Pietra), haveria na árvore um total de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 100 nomes distintos.
+  \item 511 nomes distintos.
+  \item 1\,023 nomes distintos.
+  \item 1\,249 nomes distintos.
+  \item 2\,047 nomes distintos.
+\end{enumerate}
+\label{qe61}
+\end{blocoquestao}
+% ===== Questão 62 - [Poliedro/02/2018] - Questão 53 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q53/02/2018]}}\label{qs62}
+A gerência de uma fábrica verificou que, toda vez que dobrar a produção de certo tipo de peça, o custo sempre será multiplicado por um valor igual a 2{,}2.
+
+Se, durante três dias consecutivos, a produção diária for o dobro da produção obtida no dia anterior e, no terceiro dia, o custo da produção for C, o custo total nos três dias será
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{31}{133}C$
+  \item $\dfrac{201}{121}C$
+  \item $7C$
+  \item $\dfrac{201}{25}C$
+  \item $\dfrac{201}{133}C$
+\end{enumerate}
+\label{qe62}
+\end{blocoquestao}
+% ===== Questão 63 - [Poliedro/04/2018] - Questão 51 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q51/04/2018]}}\label{qs63}
+Uma \textit{startup} do ramo financeiro, tipo de empresa conhecida como \textit{fintech}, foi fundada em janeiro de 2016 e apresentou um faturamento de R\$ 51,200{,}00 em seu primeiro semestre de funcionamento. Devido ao seu alto potencial de crescimento, a cada semestre, seu faturamento aumentou sempre 50\% em relação ao semestre anterior.
+
+Assim, o faturamento total desta \textit{fintech}, do início do primeiro semestre de 2016 até o final do segundo semestre de 2017, foi de
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 243,200{,}00.
+  \item R\$ 259,200{,}00.
+  \item R\$ 388,800{,}00.
+  \item R\$ 416,000{,}00.
+  \item R\$ 675,200{,}00.
+\end{enumerate}
+\label{qe63}
+\end{blocoquestao}
+% ===== Questão 64 - [Poliedro/04/2018] - Questão 53 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q53/04/2018]}}\label{qs64}
+Em uma segunda-feira, uma lanchonete localizada em uma avenida central da cidade havia atendido, desde a abertura até as 14h, exatamente 50 clientes. Neste momento, a lanchonete lançou uma promoção de divulgação nas redes sociais e, a partir daí, o número acumulado de clientes atendidos no dia dobrou a cada 30 minutos até as 18h dessa mesma segunda-feira, quando a lanchonete fechou e a promoção foi encerrada.
+
+Sendo assim, às 17h dessa segunda-feira, o número acumulado de clientes atendidos nessa lanchonete, desde o início do dia, era
+
+\begin{enumerate}[label=\Alph*)]
+  \item 100
+  \item 400
+  \item 800
+  \item 3,200
+  \item 12,800
+\end{enumerate}
+\label{qe64}
+\end{blocoquestao}
+% ===== Questão 65 - [Poliedro/04/2018] - Questão 72 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q72/04/2018]}}\label{qs65}
+Para aproveitar alguns pedaços de madeira que estavam sobrando em sua oficina, um marceneiro moldou uma peça cuja base é formada pela junção desses pedaços, conforme a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=0.45\linewidth]{figuras/Poliedro-04-2018-q72-enunciado.png}
+\end{center}
+
+Ao terminar de montar, ele percebeu que o triângulo destacado em cinza possui lados com medidas em progressão geométrica de razão $q$ positiva, tal que $q \in \mathbb{R}$. Dessa forma, a razão $q$ é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{1-\sqrt{5}}{2}$
+  \item $\dfrac{1+\sqrt{5}}{2}$
+  \item $\sqrt{\dfrac{1-\sqrt{5}}{2}}$
+  \item $\sqrt{\dfrac{1+\sqrt{5}}{2}}$
+  \item $\sqrt{\dfrac{-1+\sqrt{5}}{2}}$
+\end{enumerate}
+\label{qe65}
+\end{blocoquestao}
+% ===== Questão 66 - [Poliedro/04/2018] - Questão 82 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q82/04/2018]}}\label{qs66}
+Uma determinada cidade encontra-se em uma situação populacional alarmante: a cada duas gerações, o nascimento de crianças está caindo pela metade. Considere que essa observação é verdadeira há, no mínimo, 6 gerações e, além disso, não há tendência de mudança para as próximas gerações. Sabe-se que, há 6 gerações atrás da atual, o número de nascimentos foi 76,800. Consequentemente, na quarta geração futura em relação à atual, o número de nascimentos será de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 38,400.
+  \item 19,200.
+  \item 9,600.
+  \item 4,800.
+  \item 2,400.
+\end{enumerate}
+\label{qe66}
+\end{blocoquestao}
+% ===== Questão 67 - [SAS/02/2017] - Questão 96 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q96/02/2017]}}\label{qs67}
+Um jovem planeja fazer um intercâmbio e começa a depositar R\$ 200{,}00 todo mês em uma poupança com rendimento fixo de 0{,}5\% ao mês. A tabela a seguir mostra o valor acumulado do investimento desse jovem a cada mês.
+
+\begin{center}
+{\small
+\begin{tabular}{|c|c|l|}
+\hline
+\textbf{Mês} & \textbf{\begin{tabular}{@{}c@{}}Valor\\depositado\end{tabular}} & \textbf{\begin{tabular}{@{}c@{}}Valor acumulado\\(rendimento + novo depósito)\end{tabular}} \\ \hline
+1 & R\$ 200{,}00 & $200$ \\ \hline
+2 & R\$ 200{,}00 & $200\cdot 1{,}005+200$ \\ \hline
+3 & R\$ 200{,}00 & $200\cdot 1{,}005^2+200\cdot 1{,}005+200$ \\ \hline
+4 & R\$ 200{,}00 & $200\cdot 1{,}005^3+200\cdot 1{,}005^2+200\cdot 1{,}005+200$ \\ \hline
+5 & R\$ 200{,}00 & $200\cdot 1{,}005^4+200\cdot 1{,}005^3+200\cdot 1{,}005^2+200\cdot 1{,}005+200$ \\ \hline
+\end{tabular}}
+\end{center}
+
+A fim de calcular com mais facilidade o tempo em que conseguirá juntar o valor necessário para o intercâmbio, esse jovem determinou uma expressão que relaciona o valor acumulado $V$ com a quantidade $n$ de meses decorridos.
+
+Qual foi a expressão encontrada por ele?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $V(n)=200\cdot 1{,}005^n$
+  \item $V(n)=200\cdot 1{,}005n$
+  \item $V(n)=(200\cdot 1{,}005)^n$
+  \item $V(n)=200\cdot\left(\dfrac{1}{1-0{,}005}\right)$
+  \item $V(n)=200\cdot\left(\dfrac{1{,}005^n-1}{0{,}005}\right)$
+\end{enumerate}
+\label{qe67}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Progressão Geométrica}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & C & 2 & D & 3 & B & 4 & E & 5 & D \\ \cline{1-10}
+6 & E & 7 & D & 8 & C & 9 & D & 10 & D \\ \cline{1-10}
+11 & C & 12 & D & 13 & C & 14 & B & 15 & D \\ \cline{1-10}
+16 & C & 17 & B & 18 & B & 19 & B & 20 & C \\ \cline{1-10}
+21 & B & 22 & B & 23 & D & 24 & C & 25 & C \\ \cline{1-10}
+26 & C & 27 & B & 28 & C & 29 & C & 30 & C \\ \cline{1-10}
+31 & E & 32 & A & 33 & D & 34 & B & 35 & B \\ \cline{1-10}
+36 & C & 37 & B & 38 & B & 39 & A & 40 & D \\ \cline{1-10}
+41 & D & 42 & B & 43 & D & 44 & D & 45 & D \\ \cline{1-10}
+46 & E & 47 & A & 48 & A & 49 & B & 50 & D \\ \cline{1-10}
+51 & D & 52 & B & 53 & E & 54 & A & 55 & D \\ \cline{1-10}
+56 & E & 57 & D & 58 & B & 59 & A & 60 & E \\ \cline{1-10}
+61 & C & 62 & B & 63 & D & 64 & D & 65 & D \\ \cline{1-10}
+66 & E & 67 & E \\ \cline{1-4}
+\end{longtable}
+
+
+\end{document}

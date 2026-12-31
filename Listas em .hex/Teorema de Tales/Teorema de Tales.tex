@@ -1,0 +1,573 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{noto}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Teorema de Tales - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Somos/01/2026] - Questão 139 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q139/01/2026]}}\label{qs1}
+Duas linhas de metrô passam pela mesma estação e seguem em direções diferentes, conforme ilustra o esquema a seguir:
+
+\begin{center}
+  \includegraphics[width=5.4cm]{figuras/Somos-01-2026-q139-enunciado.png}
+\end{center}
+
+Os pontos $P_1$, $P_2$, $P_3$ e $P_4$ representam a entrada de vias paralelas de conexão técnica entre as linhas. As distâncias entre a estação E e os pontos $P_2$ e $P_3$ são de, respectivamente, 200 metros e 150 metros.
+
+Se a distância entre as entradas $P_1$ e $P_4$, traçada a partir da linha de metrô, é de 525 metros, qual é a distância, em metros, entre a estação e a entrada $P_1$?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 200
+  \item 225
+  \item 300
+  \item 325
+  \item 375
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [Somos/04/2026] - Questão 146 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q146/04/2026]}}\label{qs2}
+Um evento será realizado em um espaço cujo formato é de um trapézio de lados oblíquos medindo 120 m e 150 m. A figura a seguir apresenta o projeto de como será a localização das barracas de comidas e bebidas desse evento. As barracas ficarão dispostas sobre os lados do trapézio, quatro em seus vértices e duas em lados opostos de modo que a distância entre elas seja paralela às bases desse trapézio. Devida a uma melhor movimentação dos participantes, foi necessário localizar a barraca E a 20 m da barraca F.
+
+\begin{center}
+  \includegraphics[width=11.3cm]{figuras/Somos-04-2026-q146-enunciado.png}
+\end{center}
+
+Qual é a distância entre as barracas B e C?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 60 m
+  \item 75 m
+  \item 100 m
+  \item 125 m
+  \item 130 m
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+
+% ===== Questão 3 - [Bernoulli/06/2024] - Questão 166 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q166/06/2024]}}\label{qs3}
+A figura a seguir representa a vista lateral de um projeto de uma estrutura metálica que será utilizada na construção de uma prateleira de livros. Nesse projeto, os segmentos CE, FG e DB representam as bases das prateleiras, que são paralelas. Os segmentos AB e CD indicam as estruturas de sustentação da prateleira, presente nos dois lados, e ambos têm 200 cm de comprimento. O segmento AE, por sua vez, mede 15 cm e faz parte da decoração da estrutura a ser construída.
+
+\begin{center}
+  \includegraphics[width=5.2cm]{figuras/Bernoulli-06-2024-q166-enunciado.png}
+\end{center}
+
+Após comprar as peças para a montagem da prateleira, o responsável pelo projeto, ao encaixar uma peça correspondente ao segmento BG, verificou que ela mede 111 cm. No entanto, percebeu que ficou faltando comprar uma peça correspondente ao segmento DF, a qual deverá ser encomendada para a finalização do móvel.
+
+Conforme o projeto, a peça a ser encomendada deverá ter o comprimento, em centímetro, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 74.
+  \item 80.
+  \item 120.
+  \item 126.
+  \item 185.
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 4 - [Bernoulli/05/2023] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q150/05/2023]}}\label{qs4}
+Um serralheiro pretende realizar um corte transversal, representado pelo segmento MN, em uma peça trapezoidal, conforme a figura a seguir, em que AB // CD // MN.
+
+\begin{center}
+  \includegraphics[width=7.2cm]{figuras/Bernoulli-05-2023-q150-enunciado.png}
+\end{center}
+
+Para registrar todas as dimensões necessárias para a realização do serviço, foi necessário determinar a medida do segmento MD, sendo esta, em metro, aproximadamente igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 7{,}0.
+  \item 6{,}5.
+  \item 5{,}6.
+  \item 5{,}0.
+  \item 4{,}2.
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+
+% ===== Questão 5 - [Bernoulli/03/2022] - Questão 143 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q143/03/2022]}}\label{qs5}
+O treinador de uma equipe de corrida dividiu o desempenho dos atletas em cinco categorias de acordo com a velocidade média desenvolvida por cada um, conforme o quadro a seguir:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Categoria} & \textbf{Iniciante} & \textbf{Amador} & \textbf{Júnior} & \textbf{Pleno} & \textbf{Sênior} \\ \hline
+Velocidade média no trecho (km/h) & 3{,}9 & 4{,}5 & 6{,}0 & 7{,}5 & 9{,}0 \\ \hline
+\end{tabular}
+\end{center}
+
+A pista em que esses atletas treinam está ilustrada a seguir com algumas medidas, sendo os segmentos AC, EF e BD paralelos.
+
+\begin{center}
+  \includegraphics[width=7.2cm]{figuras/Bernoulli-03-2022-q143-enunciado.png}
+\end{center}
+
+Sabe-se que o atleta Y percorreu o trecho AB em 4 minutos.
+
+De acordo com a classificação do treinador, o atleta Y, ao percorrer o trecho AB, encontra-se na categoria
+
+\begin{enumerate}[label=\Alph*)]
+  \item iniciante.
+  \item amador.
+  \item júnior.
+  \item pleno.
+  \item sênior.
+\end{enumerate}
+\label{qe5}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 6 - [Bernoulli/Extra/2022] - Questão 164 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q164/Extra/2022]}}\label{qs6}
+A imagem a seguir mostra uma cuba para uma área de serviço e a representação de sua vista lateral.
+
+\begin{center}
+  \includegraphics[width=14.5cm]{figuras/Bernoulli-Extra-2022-q164-enunciado1.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.amazon.com\textgreater{}. Acesso em: 18 abr. 2022 (Adaptação).\end{flushright}
+
+Ao comprar a cuba, o responsável pela instalação dos itens em um apartamento verificou que era necessário ajustar o objeto para a adequação nessa residência, por isso decidiu realizar um corte transversal, como o indicado a seguir, fazendo os devidos reparos após o corte.
+
+\begin{center}
+  \includegraphics[width=9.9cm]{figuras/Bernoulli-Extra-2022-q164-enunciado2.png}
+\end{center}
+
+De acordo com as informações, a medida x indicada na representação esquemática do corte, em centímetro, era igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2{,}7.
+  \item 5{,}0.
+  \item 6{,}0.
+  \item 7{,}5.
+  \item 8{,}0.
+\end{enumerate}
+\label{qe6}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 7 - [Poliedro/02/2022] - Questão 156 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q156/02/2022]}}\label{qs7}
+A imagem mostra parte do projeto elétrico do andar de um edifício, em que os segmentos representam fiações e os pontos indicam tomadas e interruptores.
+
+\begin{center}
+  \includegraphics[width=9.9cm]{figuras/Poliedro-02-2022-q156-enunciado.png}
+\end{center}
+
+Considere AB//EC//GH, AE//FG//BD, AB = BC = 12 m, BF = 7 m e BD = 36 m.
+
+O comprimento, em metro, da fiação CH é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10.
+  \item 14.
+  \item 15.
+  \item 21.
+  \item 24.
+\end{enumerate}
+\label{qe7}
+\end{blocoquestao}
+
+% ===== Questão 8 - [SAS/03/2022] - Questão 160 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q160/03/2022]}}\label{qs8}
+A figura a seguir representa a área de plantação de uma fazenda, a qual foi dividida em três lotes (A, B e C).
+
+\begin{center}
+  \includegraphics[width=6.1cm]{figuras/SAS-03-2022-q160-enunciado.png}
+\end{center}
+
+Os pontos P, Q, R, S, T, U, V e W representam portões posicionados de modo que P, Q, R e S são colineares, assim como T, U, V e W. Além disso, os segmentos PT, QU, RV e SW, que delimitam os lotes, são todos paralelos entre si, e o segmento TW mede 1\,152 m. A distância, em metro, entre os portões U e V é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 480.
+  \item 408.
+  \item 404.
+  \item 384.
+  \item 264.
+\end{enumerate}
+\label{qe8}
+\end{blocoquestao}
+
+% ===== Questão 9 - [Bernoulli/05/2021] - Questão 157 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q157/05/2021]}}\label{qs9}
+Para comemoração da festa junina, os moradores de uma rua resolveram repetir a decoração do ano anterior, com três fileiras de corda com bandeirolas paralelas, 1, 2 e 3, e duas fileiras de cordas transversais às outras três, definidas por 4 e 5. O projeto executado no ano anterior está representado na imagem a seguir.
+
+\begin{center}
+  \includegraphics[width=7cm]{figuras/Bernoulli-05-2021-q157-enunciado.png}
+\end{center}
+
+Os moradores verificaram que as cordas com bandeirolas das transversais 4 e 5 estavam danificadas. Sendo assim, foi necessária a compra de novas cordas com bandeirolas.
+
+Sabendo que para cada corda transversal foi comprado um metro de corda a mais, o comprimento total de corda com bandeirolas comprado foi:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 23 m.
+  \item 36 m.
+  \item 40 m.
+  \item 45 m.
+  \item 47 m.
+\end{enumerate}
+\label{qe9}
+\end{blocoquestao}
+% ===== Questão 10 - [Poliedro/02/2021] - Questão 165 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q165/02/2021]}}\label{qs10}
+Em uma praia do litoral brasileiro, os hotéis 1 e 2 estão separados por uma casa particular. Essas três propriedades têm os fundos em contato com a faixa de areia da praia e as fachadas voltadas para a mesma rua, conforme a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=6cm]{figuras/Poliedro-02-2021-q165-enunciado.png}
+\end{center}
+
+De acordo com a figura, as três propriedades se estendem por 112{,}5 m dessa rua, dos quais 37{,}5 m correspondem apenas à fachada do hotel 1. Além disso, os segmentos relativos à faixa de areia e à rua são transversais aos segmentos paralelos que formam as laterais dessas propriedades.
+
+Considere que, somados, os comprimentos das faixas de areia correspondentes aos dois hotéis equivalem a 80 m e que, caso o hotel 2 comprasse a casa que o separa do hotel 1, o comprimento de sua faixa de areia ficaria 20\% maior.
+
+Com base nessas informações, o comprimento, em metro, da faixa de areia correspondente à casa é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6.
+  \item 10.
+  \item 11.
+  \item 12.
+  \item 16.
+\end{enumerate}
+\label{qe10}
+\end{blocoquestao}
+% ===== Questão 11 - [SAS/04/2021] - Questão 147 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q147/04/2021]}}\label{qs11}
+A figura a seguir representa um esquema da estrutura de concreto da lateral de uma casa. O segmento $\overline{AD}$ representa uma viga de concreto necessária para a sustentação da cobertura. Por razões estruturais, o trecho $\overline{DE}$ dessa viga foi reforçado, o que acarretou um aumento no gasto de 20\% em relação ao gasto para construí-lo sem o reforço.
+
+\begin{center}
+  \includegraphics[width=7cm]{figuras/SAS-04-2021-q147-enunciado.png}
+\end{center}
+
+Sabe-se que o trecho $\overline{AE}$ mede 3 m a mais que o $\overline{DE}$ e que o custo da viga utilizada tanto para a construção da estrutura quanto para o reforço do trecho $\overline{DE}$ foi de R\$ 25{,}00 por metro linear.
+
+Nessas condições, o custo total relativo à viga $\overline{AD}$ é, em real, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 250.
+  \item 300.
+  \item 375.
+  \item 405.
+  \item 450.
+\end{enumerate}
+\label{qe11}
+\end{blocoquestao}
+% ===== Questão 12 - [Bernoulli/04/2020] - Questão 162 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q162/04/2020]}}\label{qs12}
+Para a construção de uma torre, foi usado um projeto com barras paralelas de sustentações. Observe a fotografia e a figura auxiliar associada.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/Bernoulli-04-2020-q162-enunciado.png}
+\end{center}
+
+Na construção, foram calculados os comprimentos de todas as hastes da torre. A razão entre as medidas dos segmentos $A_7A_{12}$ e $A_{10}A_{12}$ é igual a:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{23}{11}$
+  \item $\dfrac{25}{11}$
+  \item $\dfrac{26}{11}$
+  \item $\dfrac{27}{11}$
+  \item $\dfrac{28}{11}$
+\end{enumerate}
+\label{qe12}
+\end{blocoquestao}
+% ===== Questão 13 - [Poliedro/Digital 01/2020] - Questão 56 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q56/Digital 01/2020]}}\label{qs13}
+A figura a seguir representa a vista superior de duas avenidas cortadas por três ruas paralelas.
+
+\begin{center}
+  \includegraphics[width=0.45\linewidth]{figuras/Poliedro-Digital-01-2020-q56-enunciado.png}
+\end{center}
+
+Considere que cada uma dessas avenidas foi percorrida por uma pessoa diferente: a primeira deslocou-se do ponto C até o ponto A, e a segunda do ponto D até o ponto F.
+
+Sabendo que a segunda pessoa percorreu uma distância total de 75 m, $x$ e $y$ medem, em metro, respectivamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 15 e 60.
+  \item 30 e 45.
+  \item 40 e 35.
+  \item 45 e 30.
+  \item 100 e 75.
+\end{enumerate}
+\label{qe13}
+\end{blocoquestao}
+% ===== Questão 14 - [SAS/01/2020] - Questão 162 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q162/01/2020]}}\label{qs14}
+Em determinada cidade, as ruas Euler, Gauss e Arquimedes são paralelas entre si e cortadas pelas avenidas Pitágoras e Euclides, como mostra a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=0.55\linewidth]{figuras/SAS-01-2020-q162-enunciado.png}
+\end{center}
+
+Na Av. Euclides, a extensão entre as ruas Euler e Gauss é de 32 metros, e, entre as ruas Gauss e Arquimedes, a extensão é de 80 metros.
+
+Todos os dias, um operário percorre a Av. Euclides a caminho do trabalho. Certo dia, porém, essa avenida foi interditada para obras e o operário teve que trafegar, exclusivamente, pela Av. Pitágoras. Nesse novo caminho, ele demorou dois minutos para andar da Rua Euler até a Rua Gauss e, em seguida, prosseguiu até chegar à Rua Arquimedes. Considere que esse trajeto foi realizado em linha reta e com velocidade constante e que a largura das ruas e avenidas é irrelevante.
+
+No dia em que a Av. Euclides estava interditada, o tempo, em minuto, que o operário demorou para caminhar da Rua Gauss até a Rua Arquimedes foi de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}8.
+  \item 2{,}5.
+  \item 3{,}0.
+  \item 5{,}0.
+  \item 7{,}0.
+\end{enumerate}
+\label{qe14}
+\end{blocoquestao}
+% ===== Questão 15 - [SAS/03/2020] - Questão 153 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q153/03/2020]}}\label{qs15}
+Os aspersores são alguns dos principais componentes de um sistema de irrigação por aspersão. Eles operam sob pressão e fazem o lançamento do jato de água no ar, o qual é fracionado em gotas, caindo sobre a área em forma de chuva artificial.
+
+\begin{flushright}\footnotesize Disponível em: https://www.cpt.com.br. Acesso em: 14 jan. 2020.\end{flushright}
+
+Um fazendeiro, visando reduzir seu consumo de água, decidiu reestruturar seu sistema de irrigação por aspersão conectando, em um terreno plano, canos lineares com aspersores a uma linha principal fornecedora de água, conforme indicado na figura.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/SAS-03-2020-q153-enunciado.png}
+\end{center}
+
+Para uma distribuição uniforme de água no terreno, foram inseridos os canos $\overline{BD}$ e $\overline{BP}$ ao sistema de irrigação antigo de tal forma que $A\hat{B}D\equiv C\hat{B}D$ e $C\hat{B}P\equiv E\hat{B}P$.
+
+Sabendo que os pontos A, B e E estão alinhados, a distância, em metro, entre os pontos C e P no novo sistema de irrigação é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 9{,}6.
+  \item 16{,}0.
+  \item 20{,}0.
+  \item 24{,}0.
+  \item 32{,}0.
+\end{enumerate}
+\label{qe15}
+\end{blocoquestao}
+% ===== Questão 16 - [Bernoulli/03/2019] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q150/03/2019]}}\label{qs16}
+A imagem a seguir representa um modelo de represa, com indicação do nível de água e das comportas C$_1$ e C$_2$, responsáveis pelo escoamento da água. O nível da água AB é paralelo à base da barragem CD, e as medidas são dadas em metros.
+
+\begin{center}
+  \includegraphics[width=0.47\linewidth]{figuras/Bernoulli-03-2019-q150-enunciado.png}
+\end{center}
+
+Levando em consideração o modelo apresentado, ao diminuir 20 m, o nível de água estará no mesmo nível da comporta C$_1$.
+
+Para que o nível de água passe de C$_1$ para C$_2$, ele deve diminuir uma altura, em metros, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 20.
+  \item 40.
+  \item 48.
+  \item 54.
+  \item 60.
+\end{enumerate}
+\label{qe16}
+\end{blocoquestao}
+% ===== Questão 17 - [Poliedro/02/2019] - Questão 89 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q89/02/2019]}}\label{qs17}
+Um escritório de engenharia civil em determinada cidade foi contratado para realizar o projeto de recapeamento de dois trechos, $\overline{AB}$ e $\overline{CD}$, da avenida q, que é transversal a outras quatro avenidas paralelas entre si: r, s, t e v. Para estimar prazos e custos envolvidos no projeto, o engenheiro precisava descobrir a extensão dos trechos a serem recapeados; porém, ele dispunha apenas de informações relativas aos comprimentos dos trechos $\overline{BC}$ (da avenida q) e $\overline{EH}$ (da avenida p), conforme mostrado na figura a seguir, que haviam sido recapeados no ano anterior.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/Poliedro-02-2019-q89-enunciado.png}
+\end{center}
+
+O engenheiro, após calcular corretamente os comprimentos dos trechos $\overline{AB}$ e $\overline{CD}$, descobriu que suas medidas são respectivamente iguais a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 143{,}3 m e 86{,}0 m.
+  \item 392{,}5 m e 177{,}5 m.
+  \item 465{,}1 m e 279{,}0 m.
+  \item 515{,}0 m e 315{,}0 m.
+  \item 537{,}5 m e 322{,}5 m.
+\end{enumerate}
+\label{qe17}
+\end{blocoquestao}
+% ===== Questão 18 - [Poliedro/03/2018] - Questão 63 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q63/03/2018]}}\label{qs18}
+Na planta de reurbanização da região central de uma cidade, há uma praça que possui a forma de um triângulo ABC, em que AB = 40 m, AC = 96 m e BC = 104 m. A prefeitura resolveu incluir no plano de reurbanização a construção de uma ciclofaixa que partirá do vértice A, passando por dentro da praça, chegará a um ponto P do lado $\overline{BC}$ e dividirá a praça em duas partes.
+
+Sabendo que a ciclofaixa será construída exatamente sobre a bissetriz do ângulo $B\hat{A}C$, se o ponto P dividir o lado $\overline{BC}$ em duas partes, a maior dessas partes terá medida igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 24 m.
+  \item $\dfrac{520}{17}$ m.
+  \item $\dfrac{1\,248}{17}$ m.
+  \item $\dfrac{520}{7}$ m.
+  \item 80 m.
+\end{enumerate}
+\label{qe18}
+\end{blocoquestao}
+% ===== Questão 19 - [Poliedro/03/2018] - Questão 75 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q75/03/2018]}}\label{qs19}
+Em Talesópolis, há cruzamentos de 4 avenidas paralelas entre si com uma rua perpendicular a elas e, ainda, com uma outra rua transversal, sendo todas as ruas e avenidas coplanares entre si, conforme mostra o mapa a seguir.
+
+\begin{center}
+  \includegraphics[width=0.6\linewidth]{figuras/Poliedro-03-2018-q75-enunciado.png}
+\end{center}
+
+Durante a semana, Guilherme, que reside no ponto A, usa seu carro para ir até a escola onde leciona, situada no ponto B.
+
+Considerando as distâncias mostradas no mapa e sabendo que Guilherme sempre segue pelo caminho mais curto, então, cada vez que o professor se desloca de sua casa até a escola, ele percorre uma distância de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 906 metros.
+  \item 1,275 metros.
+  \item 1,372 metros.
+  \item 1,442 metros.
+  \item 1,805 metros.
+\end{enumerate}
+\label{qe19}
+\end{blocoquestao}
+% ===== Questão 20 - [SAS/04/2018] - Questão 161 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q161/04/2018]}}\label{qs20}
+O mapa a seguir foi construído na escala 1 : 1,500 e exibe parte da cidade de Curitiba, no Paraná. Os pontos A, B, C, D e E representam esquinas de algumas ruas. No mapa, AC = 15 cm, AB = 6 cm e AE = 8 cm. As ruas 1 e 2 são paralelas.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/SAS-04-2018-q161-enunciado.png}
+\end{center}
+\begin{center}\small (Figura fora de escala)\end{center}
+
+A distância real, em metro, entre as esquinas D e E é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12.
+  \item 18.
+  \item 30.
+  \item 180.
+  \item 300.
+\end{enumerate}
+\label{qe20}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Teorema de Tales}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & C & 2 & D & 3 & C & 4 & C & 5 & E \\ \cline{1-10}
+6 & C & 7 & A & 8 & B & 9 & E & 10 & B \\ \cline{1-10}
+11 & D & 12 & C & 13 & B & 14 & D & 15 & D \\ \cline{1-10}
+16 & B & 17 & E & 18 & C & 19 & B & 20 & D \\ \cline{1-10}
+\end{longtable}
+
+
+\end{document}

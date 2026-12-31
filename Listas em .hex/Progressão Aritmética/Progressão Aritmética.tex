@@ -1,0 +1,3123 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{noto}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Progressão Aritmética - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Bernoulli/02/2026] - Questão 146 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q146/02/2026]}}\label{qs1}
+Durante um experimento em laboratório, foi observada a redução da temperatura de uma substância inicialmente aquecida em um tubo de ensaio até atingir uma temperatura $T_0$. Após o aquecimento, a substância foi levada a uma câmara fria, e a sua temperatura, observada por minuto, seguiu o padrão representado no quadro a seguir:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Tempo decorrido em minutos} & 0 & 1 & 2 & 3 \\ \hline
+\textbf{Temperatura em função de $T_0$} & $T_0$ & $\frac{7}{8}T_0$ & $\frac{6}{8}T_0$ & $\frac{5}{8}T_0$ \\ \hline
+\end{tabular}
+\end{center}
+
+Sabe-se que o decaimento da temperatura seguiu o padrão apresentado por todo o experimento. Um relatório da pesquisa, além de apresentar o quadro da temperatura a cada minuto, precisa também registrar qual foi a redução da temperatura da substância a cada 5 minutos.
+
+Qual foi a redução da temperatura dessa substância após 5 minutos do início do resfriamento?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{1}{8}T_0$
+  \item $\dfrac{2}{8}T_0$
+  \item $\dfrac{3}{8}T_0$
+  \item $\dfrac{4}{8}T_0$
+  \item $\dfrac{5}{8}T_0$
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [Bernoulli/03/2026] - Questão 143 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q143/03/2026]}}\label{qs2}
+Uma prefeitura pretende plantar árvores ao longo da avenida principal da cidade, transformando-a em um corredor arborizado. A avenida será dividida em seis trechos, os quais são separados por ruas transversais. No primeiro trecho, serão plantadas 10 mudas de árvores. No segundo trecho, além das 10 mudas do trecho inicial, será plantada mais uma quantidade determinada de árvores e, em cada trecho seguinte, acrescenta-se essa mesma quantidade de mudas, sempre aumentando o total das plantas por trecho. Para a realização do projeto, a prefeitura disponibilizou um total de 105 mudas de árvores e todas deverão ser plantadas no corredor arborizado.
+
+Nessas condições, a quantidade exata de árvores a serem plantadas no sexto trecho é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 25.
+  \item 21.
+  \item 20.
+  \item 19.
+  \item 17.
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+
+% ===== Questão 3 - [Bernoulli/04/2026] - Questão 180 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q180/04/2026]}}\label{qs3}
+Em uma loja de utilidades domésticas, são comercializados baldes plásticos com 22 cm de altura e de mesmo formato, conforme ilustrado na Figura 1. Nessa figura, destacam-se a altura do corpo do balde ($c$) e a da borda superior ($b$), cujo diâmetro é maior que o do corpo do balde. Ao serem encaixados, a borda permanece para fora. No espaço de vendas, esses recipientes eram organizados nas prateleiras mais altas dos corredores e podiam ser empilhados em até seis unidades, formando uma pilha com altura total de 52 cm, conforme mostrado na Figura 2.
+
+\begin{center}
+  \includegraphics[width=7.3cm]{figuras/Bernoulli-04-2026-q180-enunciado.png}
+\end{center}
+
+Com o objetivo de impulsionar as vendas e evitar acidentes, o gerente orientou os repositores a posicionar os baldes em prateleiras mais baixas, de modo que fiquem ao alcance e no campo de visão dos clientes. Para isso, deverá considerar prateleiras que acomodem até três baldes empilhados, além de um espaço livre de 8 cm acima da pilha, facilitando o manuseio.
+
+O estabelecimento dispõe de cinco opções de prateleiras, com as seguintes alturas internas:
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Opção} & \textbf{Altura (em centímetro)} \\ \hline
+I & 35 \\ \hline
+II & 40 \\ \hline
+III & 45 \\ \hline
+IV & 50 \\ \hline
+V & 60 \\ \hline
+\end{tabular}
+\end{center}
+
+Para atender às especificações de capacidade e espaço livre com a prateleira de menor altura possível, o repositor deve utilizar a prateleira do tipo
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+
+% ===== Questão 4 - [Bernoulli/05/2026] - Questão 144 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q144/05/2026]}}\label{qs4}
+Em parte da construção de uma igreja, terá um vitral composto por triângulos dispostos em fileiras. O artista responsável pela decoração da obra determinou no projeto que o número de triângulos por fileira pode ser encontrado por meio de uma relação $A \cdot N + K$, em que $A$ e $K$ são números naturais e $N$ é o número da fileira em questão. Adicionalmente, foi definido que o vitral terá um total de 40 fileiras. O esquema a seguir mostra as quatro primeiras fileiras desse vitral.
+
+\begin{center}
+  \includegraphics[width=10.2cm]{figuras/Bernoulli-05-2026-q144-enunciado.png}
+\end{center}
+
+Para a confecção da última fileira foi necessário comprar mais triângulos. Sabe-se que os triângulos utilizados são vendidos em caixas que vêm com 30 unidades cada e, nessa compra, foi comprada exatamente a quantidade mínima necessária de caixas para construção de toda a fileira.
+
+O número de caixas compradas para a confecção da última fileira desse vitral foi igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2.
+  \item 3.
+  \item 4.
+  \item 5.
+  \item 7.
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+
+% ===== Questão 5 - [Bernoulli/06/2026] - Questão 165 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q165/06/2026]}}\label{qs5}
+Uma rua conta com um sistema de numeração predial que segue perfeitamente a seguinte regra: do lado direito todas as casas têm numeração ímpar, a partir da primeira casa, numerada como 1; e do lado esquerdo todas as casas têm numeração par, a partir da primeira casa, numerada como 2, sem pular nenhum número. Ao notar que os lotes são divididos de maneira uniforme, com a casa 1 de frente para a casa 2, a casa 3 de frente para a casa 4 e assim por diante, um entregador parou em frente à casa 30 do lado esquerdo para se localizar sabendo que deveria realizar essa entrega na casa 51 dessa rua.
+
+Considerando a casa do lado direito que fica em frente à casa 30, qual é a posição da casa 51 em relação a ela?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10ª
+  \item 11ª
+  \item 15ª
+  \item 21ª
+  \item 26ª
+\end{enumerate}
+\label{qe5}
+\end{blocoquestao}
+
+% ===== Questão 6 - [Bernoulli/07/2026] - Questão 137 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q137/07/2026]}}\label{qs6}
+Uma empresa de logística utiliza etiquetas numeradas sequencialmente para identificar o envio de produtos de um mesmo tipo. Conforme as regras operacionais, produtos com códigos de 500 a 599 devem ser encaminhados para um setor de inspeção adicional, o que aumenta o tempo de entrega para o dia seguinte, além do tempo de codificação. Para certo tipo de envio, a numeração começa no código 150 para o primeiro produto do dia e, a cada novo produto cadastrado, o código aumenta em 7 unidades, de forma contínua e sem reiniciar entre os lotes.
+
+Um lote especial desse tipo de envio é composto por 55 itens que devem ser enviados juntos no mesmo dia. Para garantir que nenhum produto desse lote especial seja separado do conjunto para inspeção, a equipe de logística avaliou cinco propostas de intervenção operacional, que determinam quantos produtos desse mesmo tipo devem ser codificados nesse mesmo dia antes do início da codificação do lote especial:
+\begin{itemize}
+  \item Estratégia I: Codificar 0 produtos antes (o lote especial inicia no 1º produto do dia);
+  \item Estratégia II: Codificar exatamente 16 produtos antes;
+  \item Estratégia III: Codificar exatamente 65 produtos antes;
+  \item Estratégia IV: Codificar exatamente 71 produtos antes;
+  \item Estratégia V: Codificar exatamente 85 produtos antes.
+\end{itemize}
+
+Sabe-se que a meta da equipe responsável é iniciar a codificação desse lote o mais cedo possível, garantindo que nenhum item do lote especial seja encaminhado para a inspeção.
+
+Nessas condições, a estratégia que cumpre a meta é a
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe6}
+\end{blocoquestao}
+
+% ===== Questão 7 - [Bernoulli/08/2026] - Questão 164 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q164/08/2026]}}\label{qs7}
+Uma plataforma de simuladores de corrida lançou um evento composto por uma temporada de 30 dias para a comemoração dos 6 anos do lançamento do primeiro jogo da franquia. De acordo com o regulamento, o sistema libera códigos promocionais gratuitos diariamente, de modo que, a cada dia, são liberados 6 códigos a mais do que no dia anterior. Sabe-se que no 1º dia do evento foram concedidos 18 códigos.
+
+No último dia da temporada, a quantidade de códigos disponibilizados será igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 198.
+  \item 192.
+  \item 186.
+  \item 180.
+  \item 174.
+\end{enumerate}
+\label{qe7}
+\end{blocoquestao}
+
+% ===== Questão 8 - [Bernoulli/Extra I/2026] - Questão 177 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q177/Extra I/2026]}}\label{qs8}
+Uma empresa de geração de energia solar monitora mensalmente a produtividade de suas usinas para planejar a expansão da rede e garantir o abastecimento em períodos de alta demanda. A tabela a seguir apresenta os dados de geração de energia dessa empresa, em megawatts-hora (MWh), ao longo do ano de 2025.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Trimestre} & \textbf{Mês} & \textbf{Geração de Energia (MWh)} \\ \hline
+\multirow{3}{*}{1º} & Janeiro & 3\,120 \\ \cline{2-3}
+ & Fevereiro & 3\,185 \\ \cline{2-3}
+ & Março & 3\,250 \\ \hline
+\multirow{3}{*}{2º} & Abril & 3\,315 \\ \cline{2-3}
+ & Maio & 3\,385 \\ \cline{2-3}
+ & Junho & 3\,460 \\ \hline
+\multirow{3}{*}{3º} & Julho & 3\,515 \\ \cline{2-3}
+ & Agosto & 3\,590 \\ \cline{2-3}
+ & Setembro & 3\,670 \\ \hline
+\multirow{3}{*}{4º} & Outubro & 3\,725 \\ \cline{2-3}
+ & Novembro & 3\,800 \\ \cline{2-3}
+ & Dezembro & 3\,880 \\ \hline
+\end{tabular}
+\end{center}
+
+O setor técnico da empresa observou que a geração de energia nos meses finais de cada trimestre de 2025 seguiu um padrão de crescimento linear. Para fins de planejamento financeiro, decidiu-se adotar esse padrão para estimar as metas mensais do primeiro trimestre de 2026, considerando que o crescimento mensal interno nesse trimestre também se mantenha constante.
+
+De acordo com a projeção do setor técnico, o total de energia gerada no primeiro trimestre de 2026, em MWh, será
+
+\begin{enumerate}[label=\Alph*)]
+  \item 11\,405.
+  \item 11\,615.
+  \item 12\,060.
+  \item 12\,270.
+  \item 12\,900.
+\end{enumerate}
+\label{qe8}
+\end{blocoquestao}
+
+% ===== Questão 9 - [Poliedro/01/2026] - Questão 178 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q178/01/2026]}}\label{qs9}
+Um homem se exercita diariamente na esteira, em sua própria casa. Para os próximos oito dias, ele planeja aumentar progressivamente seu tempo de corrida na esteira e tem como metas:
+\begin{itemize}
+  \item correr por 10 minutos no 1º dia e aumentar o tempo de forma constante a cada dia seguinte;
+  \item no fim do 4º dia, ter corrido um tempo total acumulado de, no mínimo, 75 minutos;
+  \item no fim do 8º dia, ter corrido um tempo total acumulado entre 200 e 250 minutos.
+\end{itemize}
+
+Para isso, o homem tem algumas opções, como mostra a tabela.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Opção} & \textbf{Aumento diário de tempo de corrida} \\ \hline
+I & 7 minutos \\ \hline
+II & 6 minutos \\ \hline
+III & 5 minutos \\ \hline
+IV & 4 minutos \\ \hline
+V & 3 minutos \\ \hline
+\end{tabular}
+\end{center}
+
+Para atingir suas metas, o homem deve escolher o aumento diário de tempo proposto na opção
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe9}
+\end{blocoquestao}
+
+% ===== Questão 10 - [Poliedro/02/2026] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q148/02/2026]}}\label{qs10}
+Uma equipe de biólogos coordenou o projeto de despoluição de um lago. Um dos indicadores utilizados para medir o progresso desse trabalho consistia no registro do número mensal de peixes observados em uma parte específica do lago, possível graças a um monitoramento com câmeras iniciado juntamente com a limpeza da água. O quadro a seguir mostra os registros obtidos pela equipe nos três primeiros meses.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Mês} & \textbf{Número de peixes observados} \\ \hline
+1º & 120 \\ \hline
+2º & 180 \\ \hline
+3º & 240 \\ \hline
+\end{tabular}
+\end{center}
+
+Os biólogos decidiram interromper o monitoramento ao final do mês em que a quantidade de peixes se tornou cinco vezes maior do que a registrada no primeiro mês do projeto. Considere que, até a chegada desse momento, a variação do número de peixes observados se manteve constante mês a mês.
+
+Nessas condições, a interrupção do monitoramento se deu ao final do
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4º mês.
+  \item 5º mês.
+  \item 8º mês.
+  \item 9º mês.
+  \item 10º mês.
+\end{enumerate}
+\label{qe10}
+\end{blocoquestao}
+
+% ===== Questão 11 - [Poliedro/03/2026] - Questão 164 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q164/03/2026]}}\label{qs11}
+Uma empresa de reflorestamento precisa selecionar um fornecedor de mudas para auxiliar no replantio de 82\,000 mudas ao longo do próximo ano. Ao serem consultados separadamente, os fornecedores I, II e III informaram a quantidade de mudas que conseguiriam entregar em janeiro: 1\,000, 1\,500 e 2\,000 mudas, respectivamente. Além disso, os três fornecedores asseguraram que, de fevereiro em diante, a quantidade mensal de mudas entregues seria sempre 1\,000 unidades maior em relação ao mês anterior. Após analisar os orçamentos, a direção da empresa acabou optando pelo fornecedor cujo montante de mudas entregues em um ano mais se aproxima, com um número inferior ou superior, da quantidade que deverá ser replantada no próximo ano.
+
+Nessas condições, o fornecedor escolhido pela empresa de reflorestamento é o
+
+\begin{enumerate}[label=\Alph*)]
+  \item I, que em um ano entrega 2\,000 mudas a mais do que o número que será replantado.
+  \item I, que em um ano entrega 4\,000 mudas a menos do que o número que será replantado.
+  \item II, que em um ano entrega 2\,000 mudas a mais do que o número que será replantado.
+  \item II, que em um ano entrega 1\,000 mudas a menos do que o número que será replantado.
+  \item III, que em um ano entrega 2\,000 mudas a mais do que o número que será replantado.
+\end{enumerate}
+\label{qe11}
+\end{blocoquestao}
+
+% ===== Questão 12 - [Poliedro/04/2026] - Questão 149 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q149/04/2026]}}\label{qs12}
+As luvas descartáveis são equipamentos de proteção individual (EPIs) exigidos em diversos procedimentos hospitalares. O quadro a seguir apresenta a quantidade de pares de luvas utilizadas em duas alas de um hospital no primeiro trimestre do ano.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\multicolumn{4}{|c|}{\textbf{Quantidade de pares de luvas utilizadas mensalmente (por ala)}} \\ \hline
+\textbf{Ala} & \textbf{Janeiro} & \textbf{Fevereiro} & \textbf{Março} \\ \hline
+CTI & 1\,600 & 1\,800 & 2\,000 \\ \hline
+UTI & 2\,000 & 2\,400 & 2\,800 \\ \hline
+\end{tabular}
+\end{center}
+
+Sabe-se que esse EPI é adquirido em caixas que contêm 500 pares de luvas cada. Além disso, o orçamento anual desse hospital considera que o CTI e a UTI somam um consumo mensal máximo de 16 caixas de luvas descartáveis.
+
+Caso o padrão de aumento no consumo mensal de luvas seja mantido conforme o quadro anterior para ambas as alas, o orçamento será ultrapassado, nesse mesmo ano, no mês de
+
+\begin{enumerate}[label=\Alph*)]
+  \item maio.
+  \item junho.
+  \item julho.
+  \item agosto.
+  \item setembro.
+\end{enumerate}
+\label{qe12}
+\end{blocoquestao}
+
+% ===== Questão 13 - [Poliedro/04/2026] - Questão 161 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q161/04/2026]}}\label{qs13}
+Uma linha urbana de ônibus opera, durante os dias úteis da semana, das 06:00 às 22:00 e, aos fins de semana, das 08:00 às 20:00. A primeira e a última partida de um ônibus dessa linha ocorrem nos horários de início e de término de operação. Além disso, o intervalo de tempo entre duas partidas consecutivas é de 10 minutos, nos dias úteis, e de 15 minutos, nos fins de semana.
+
+Nessa linha, quantas partidas a mais acontecem em um dia útil comparado com um dia de fim de semana?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 16
+  \item 24
+  \item 28
+  \item 32
+  \item 48
+\end{enumerate}
+\label{qe13}
+\end{blocoquestao}
+
+% ===== Questão 14 - [Poliedro/05/2026] - Questão 144 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q144/05/2026]}}\label{qs14}
+\textbf{Texto para as Questões 144 e 145.}
+
+A figura a seguir apresenta as três primeiras fileiras de assentos do auditório de uma escola, as quais são identificadas pelas letras do alfabeto e divididas em duas partes iguais por um corredor central. Sabe-se que o padrão de aumento no número de assentos por fileira é mantido ao longo de todo o auditório, que atualmente conta com dez fileiras no total (de A a J).
+
+\begin{center}
+  \includegraphics[width=11.2cm]{figuras/Poliedro-05-2026-q144-enunciado.png}
+\end{center}
+
+Um projeto para a reforma desse auditório prevê a instalação de mais duas fileiras no fundo do auditório (K e L), cujas quantidades de assentos deverão obedecer ao padrão já existente.
+
+Ao todo, quantos assentos serão adicionados nessa reforma?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 34
+  \item 38
+  \item 66
+  \item 70
+  \item 74
+\end{enumerate}
+\label{qe14}
+\end{blocoquestao}
+
+% ===== Questão 15 - [Poliedro/05/2026] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q145/05/2026]}}\label{qs15}
+\textbf{Texto para as Questões 144 e 145.}
+
+A figura a seguir apresenta as três primeiras fileiras de assentos do auditório de uma escola, as quais são identificadas pelas letras do alfabeto e divididas em duas partes iguais por um corredor central. Sabe-se que o padrão de aumento no número de assentos por fileira é mantido ao longo de todo o auditório, que atualmente conta com dez fileiras no total (de A a J).
+
+\begin{center}
+  \includegraphics[width=11.2cm]{figuras/Poliedro-05-2026-q145-enunciado.png}
+\end{center}
+
+Um projeto para a reforma desse auditório prevê a instalação de mais duas fileiras no fundo do auditório (K e L), cujas quantidades de assentos deverão obedecer ao padrão já existente.
+
+Após a conclusão da reforma, qual será a nova capacidade, em número de assentos, desse auditório?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 336
+  \item 276
+  \item 264
+  \item 230
+  \item 210
+\end{enumerate}
+\label{qe15}
+\end{blocoquestao}
+
+% ===== Questão 16 - [Somos/01/2026] - Questão 169 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q169/01/2026]}}\label{qs16}
+Um médico determinou para a mãe de um bebê que ele deveria tomar suplemento de ferro a partir do 1º mês de vida. Esse suplemento deveria ser oferecido de forma líquida da seguinte forma: duas gotinhas por dia no primeiro mês, quatro gotinhas por dia no segundo mês; seis gotinhas por dia no terceiro mês; e assim por diante até completar 1 ano. Cada gota de suplemento de ferro equivale a 1 mg.
+
+Considerando que um mês é composto de 30 dias e 1 frasco de suplemento de ferro tem 250 mg, ao final de 6 meses, quantos frascos serão utilizados por essa mãe para dar o suplemento ao seu bebê?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1 frasco
+  \item 2 frascos
+  \item 5 frascos
+  \item 6 frascos
+  \item 9 frascos
+\end{enumerate}
+\label{qe16}
+\end{blocoquestao}
+
+% ===== Questão 17 - [Somos/01/2026] - Questão 176 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q176/01/2026]}}\label{qs17}
+Um representante comercial, que trabalha viajando para vender produtos para construção civil, calculou que, em 2020, seus gastos com alimentação totalizaram R\$ 7\,200,00. Em 2021, ele começou a anotar os valores gastos em uma tabela.
+
+\begin{center}
+\begin{tabular}{|l|r|}
+\hline
+Janeiro & R\$ 800,00 \\ \hline
+Fevereiro & R\$ 820,00 \\ \hline
+Março & R\$ 840,00 \\ \hline
+Abril & R\$ 860,00 \\ \hline
+Maio & R\$ 880,00 \\ \hline
+\end{tabular}
+\end{center}
+
+Pelas suas anotações, ele percebeu que os gastos estavam aumentando mês a mês.
+
+Fazendo uma projeção, considerando que os aumentos continuassem da mesma forma ao longo dos demais meses, ele concluiu que seus gastos com alimentação em 2021 ultrapassariam o valor gasto no ano anterior em
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 3\,000,00.
+  \item R\$ 3\,160,00.
+  \item R\$ 3\,720,00.
+  \item R\$ 3\,840,00.
+  \item R\$ 6\,100,00.
+\end{enumerate}
+\label{qe17}
+\end{blocoquestao}
+
+% ===== Questão 18 - [Somos/02/2026] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q136/02/2026]}}\label{qs18}
+Uma paciente com sobrepeso segue as orientações de uma nutricionista para o planejamento de suas refeições ao longo do dia. Ela precisa consumir diariamente o total de 1\,800 quilocalorias, mas a profissional recomenda que a primeira refeição do dia seja a mais calórica, e que cada refeição sucessiva a ela tenha 100 quilocalorias a menos do que a refeição anterior.
+
+Se a paciente define que quer fazer 5 refeições diárias, qual deve ser o valor calórico de sua primeira refeição do dia?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 160 kcal
+  \item 360 kcal
+  \item 460 kcal
+  \item 560 kcal
+  \item 610 kcal
+\end{enumerate}
+\label{qe18}
+\end{blocoquestao}
+
+% ===== Questão 19 - [Somos/05/2026] - Questão 146 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q146/05/2026]}}\label{qs19}
+Ao final de junho de um determinado ano, a diretoria de uma usina de açúcar se reuniu para analisar o desempenho da empresa. Na reunião foi apresentado o gráfico ilustrado que indica o número de toneladas exportadas em cada mês do primeiro semestre.
+
+\begin{center}
+  \includegraphics[width=8.9cm]{figuras/Somos-05-2026-q146-enunciado.png}
+\end{center}
+
+O gráfico mostra que no segundo trimestre do ano houve uma queda na taxa de crescimento mensal das exportações em relação ao primeiro trimestre causada por uma crise internacional.
+
+Para definir a política da empresa no segundo semestre, os diretores consideram dois cenários:
+\begin{itemize}
+  \item Cenário I -- A crise passará e as exportações voltarão a crescer na mesma taxa do primeiro trimestre.
+  \item Cenário II -- A crise vai continuar e as exportações crescerão na mesma taxa do segundo trimestre.
+\end{itemize}
+
+No caso de ocorrência do cenário I, a quantidade de toneladas exportadas em dezembro em relação ao cenário II será maior em
+
+\begin{enumerate}[label=\Alph*)]
+  \item 75 toneladas.
+  \item 150 toneladas.
+  \item 225 toneladas.
+  \item 450 toneladas.
+  \item 675 toneladas.
+\end{enumerate}
+\label{qe19}
+\end{blocoquestao}
+
+% ===== Questão 20 - [SAS/01/2026] - Questão 141 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q141/01/2026]}}\label{qs20}
+A eletrificação da frota de ônibus do transporte público no Brasil é uma das principais estratégias para reduzir as emissões de gases de efeito estufa e melhorar a qualidade do ar nas cidades.
+
+\begin{flushright}\footnotesize Disponível em: https://itdpbrasil.org. Acesso em: 27 ago. 2025 (adaptado).\end{flushright}
+
+O quadro a seguir mostra a evolução anual prevista por um grupo de especialistas para a frota de ônibus elétricos do Brasil de 2026 a 2030.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Ano} & \textbf{2026} & \textbf{2027} & \textbf{2028} & \textbf{2029} & \textbf{2030} \\ \hline
+Frota elétrica (em unidade) & 3\,960 & 6\,790 & 9\,620 & 12\,450 & 15\,280 \\ \hline
+\end{tabular}
+\end{center}
+
+Autoridades determinaram que a quantidade ótima irá ocorrer quando a frota elétrica ultrapassar 32\,100 unidades.
+
+Considere o ritmo de evolução do período mostrado no quadro.
+
+Em que ano a frota elétrica atingirá a quantidade ótima pela primeira vez?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2033
+  \item 2035
+  \item 2036
+  \item 2038
+  \item 2042
+\end{enumerate}
+\label{qe20}
+\end{blocoquestao}
+
+% ===== Questão 21 - [SAS/01/2026] - Questão 143 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q143/01/2026]}}\label{qs21}
+Uma instituição decidiu contratar uma consultoria para auxiliar na implantação de um novo sistema de gestão. Para isso, analisou as propostas de pagamento de duas empresas diferentes desse ramo. As propostas recebidas foram as seguintes:
+
+\begin{itemize}
+  \item Proposta I: 48 parcelas mensais, sendo a primeira no valor de R\$ 1\,800{,}00, com acréscimo de R\$ 200{,}00 a cada mês;
+  \item Proposta II: 54 parcelas mensais, sendo a primeira no valor de R\$ 1\,500{,}00, com acréscimo de R\$ 250{,}00 a cada mês.
+\end{itemize}
+
+A empresa contratante escolherá a proposta mais econômica ao longo do contrato.
+
+Nessas condições, a instituição deverá contratar a empresa de consultoria que apresentou a proposta
+
+\begin{enumerate}[label=\Alph*)]
+  \item I, que é R\$ 42\,000{,}00 mais econômica.
+  \item I, que é R\$ 126\,750{,}00 mais econômica.
+  \item I, que é R\$ 130\,650{,}00 mais econômica.
+  \item II, que é R\$ 5\,400{,}00 mais econômica.
+  \item II, que é R\$ 16\,200{,}00 mais econômica.
+\end{enumerate}
+\label{qe21}
+\end{blocoquestao}
+
+% ===== Questão 22 - [SAS/02/2026] - Questão 143 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q143/02/2026]}}\label{qs22}
+Um engenheiro desenvolveu um sistema de carregamento ultrarrápido para baterias de veículos elétricos, o qual é programado para reduzir gradualmente a potência de energia ao longo do processo, a fim de preservar a vida útil das baterias.
+
+O sistema segue um padrão de decréscimo da potência, medida em watt, a cada minuto após o início do carregamento.
+
+O quadro a seguir exibe a potência de energia desse sistema nos primeiros minutos de uma recarga.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Tempo (minuto)} & \textbf{Potência (watt)} \\ \hline
+1 & 205 \\ \hline
+2 & 199 \\ \hline
+3 & 193 \\ \hline
+\end{tabular}
+\end{center}
+
+A potência registrada no vigésimo minuto desse carregamento será, em watt, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 73.
+  \item 79.
+  \item 84.
+  \item 85.
+  \item 91.
+\end{enumerate}
+\label{qe22}
+\end{blocoquestao}
+
+% ===== Questão 23 - [SAS/03/2026] - Questão 171 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q171/03/2026]}}\label{qs23}
+Uma empresa de decoração produz conjuntos de luminárias artesanais. Cada conjunto é composto de 1 luminária principal e peças decorativas penduradas ao seu redor.
+
+O primeiro modelo possui 3 peças decorativas; o segundo, 6; o terceiro, 9; e assim sucessivamente, sempre acrescentando-se 3 peças em relação ao modelo anterior.
+
+Um cliente encomendou os 10 primeiros modelos dessa linha para decorar um único ambiente. Por esse motivo, todos os modelos serão enviados misturados nas caixas, para que a equipe de instalação receba tudo junto.
+
+Para o transporte, a empresa utiliza caixas com capacidade para 15 itens cada, considerando luminárias principais e peças decorativas. No estoque, ainda restam 5 caixas vazias, que serão usadas no atendimento desse pedido.
+
+Qual é o número mínimo de caixas adicionais que a empresa deverá providenciar para conseguir embalar todo o pedido desse cliente?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 13
+  \item 12
+  \item 7
+  \item 6
+  \item 5
+\end{enumerate}
+\label{qe23}
+\end{blocoquestao}
+
+% ===== Questão 24 - [SAS/04/2026] - Questão 137 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q137/04/2026]}}\label{qs24}
+Uma cooperativa agrícola acompanha sua produção de milho ao longo das safras para planejar contratos de comercialização de longo prazo. O gráfico a seguir apresenta a produção registrada nas cinco últimas safras.
+
+\begin{center}
+  \includegraphics[width=11.3cm]{figuras/SAS-04-2026-q137-enunciado1.png}
+\end{center}
+
+A produção de cada safra é destinada à exportação, à indústria nacional e ao mercado interno, conforme os percentuais apresentados no gráfico a seguir.
+
+\begin{center}
+  \includegraphics[width=10.9cm]{figuras/SAS-04-2026-q137-enunciado2.png}
+\end{center}
+
+Mantendo-se o crescimento observado na produção das cinco últimas safras, estima-se que a produção de milho destinada à exportação na 20ª safra será, em tonelada, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 13\,000.
+  \item 15\,400.
+  \item 16\,000.
+  \item 17\,600.
+  \item 19\,200.
+\end{enumerate}
+\label{qe24}
+\end{blocoquestao}
+
+% ===== Questão 25 - [SAS/06/2026] - Questão 171 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q171/06/2026]}}\label{qs25}
+Uma sonda exploratória foi enviada, a partir de uma estação espacial, para instalar repetidores de sinal em uma lua de Júpiter. A bateria principal dessa sonda possui uma carga total de 1\,000 unidades de energia.
+
+Devido à variação da temperatura e do terreno, o custo energético para instalar cada repetidor aumenta conforme uma sequência: o primeiro consome 14 unidades; o segundo, 18; o terceiro, 22; e assim sucessivamente.
+
+O protocolo da missão determina que a instalação deve ser interrompida assim que a carga da bateria atingir 30\% da carga total, pois essa energia remanescente deve ser preservada exclusivamente para a manobra de retorno à base.
+
+Seguindo o protocolo de segurança, qual é o número máximo de repetidores que a sonda instalará antes de iniciar sua manobra de retorno?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 15
+  \item 19
+  \item 32
+  \item 39
+  \item 46
+\end{enumerate}
+\label{qe25}
+\end{blocoquestao}
+
+% ===== Questão 26 - [Bernoulli/00/2025] - Questão 160 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q160/00/2025]}}\label{qs26}
+Em uma atividade recreativa com as crianças dos Anos Iniciais, os alunos do Ensino Médio tiveram que retomar algumas cantigas populares, sendo uma delas a “Cantiga do Elefante”, conforme trecho apresentado a seguir:
+
+\begin{center}\textbf{Estrofe 1}\end{center}
+
+Um elefante incomoda muita gente.
+
+Dois elefantes incomodam, incomodam muito mais.
+
+\begin{center}\textbf{Estrofe 2}\end{center}
+
+Dois elefantes incomodam muita gente.
+
+Três elefantes incomodam, incomodam, incomodam muito mais.
+
+\begin{center}\textbf{Estrofe 3}\end{center}
+
+Três elefantes incomodam muita gente.
+
+Quatro elefantes incomodam, incomodam, incomodam, incomodam muito mais.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://minhasletras.com\textgreater{}. Acesso em: 8 ago. 2022. [Fragmento adaptado]\end{flushright}
+
+Com base nessas informações, a expressão que melhor descreve a quantidade de vezes em que a palavra “incomodam” (no plural) aparece em n estrofes dessa cantiga, considerando apenas a segunda linha de cada estrofe, é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{n^{2}+n}{2}$
+  \item $\dfrac{n^{2}+2n}{2}$
+  \item $\dfrac{n^{2}+3n}{2}$
+  \item $\dfrac{n^{2}-n+2}{2}$
+  \item $\dfrac{n^{2}+5n-2}{2}$
+\end{enumerate}
+\label{qe26}
+\end{blocoquestao}
+
+% ===== Questão 27 - [Evolucional/03/2025] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q155/03/2025]}}\label{qs27}
+Uma criança está brincando com palitos de dente, criando quadrados. Ela construiu o primeiro quadrado com quatro palitos e formou mais quadrados à direita do quadrado inicial, conforme a figura a seguir:
+
+\begin{center}
+  \includegraphics[width=8cm]{figuras/Evolucional-03-2025-q155-enunciado.png}
+\end{center}
+
+Seguindo esse padrão, ela pretende construir um total de 20 quadrados.
+
+O número mínimo de palitos que a criança irá precisar, para atingir seu objetivo, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 60.
+  \item 61.
+  \item 64.
+  \item 79.
+  \item 80.
+\end{enumerate}
+\label{qe27}
+\end{blocoquestao}
+% ===== Questão 28 - [Evolucional/03/2025] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q180/03/2025]}}\label{qs28}
+Um aplicativo de interação social preza pelo respeito e utiliza algumas restrições para controlar as informações e interações que circulam por essa rede. Quando uma pessoa viola os padrões da comunidade, ela recebe uma restrição de acesso que dura 1 hora. A cada nova violação, a restrição aumenta em 3 horas. O tempo entre cada restrição aumenta de maneira constante até a oitava vez. Caso haja uma nona violação, a conta é desativada permanentemente.
+
+A duração, em hora, da oitava restrição de acesso é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10.
+  \item 15.
+  \item 17.
+  \item 22.
+  \item 25.
+\end{enumerate}
+\label{qe28}
+\end{blocoquestao}
+% ===== Questão 29 - [Evolucional/04/2025] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q142/04/2025]}}\label{qs29}
+Uma pessoa deseja acompanhar o crescimento de seu cabelo anotando o comprimento no primeiro dia de cada mês. Ao longo do período observado, o cabelo não foi cortado e a pessoa percebeu que o comprimento aumentava constantemente, sendo que o comprimento era 24{,}2 cm na primeira medição, e, na terceira medição, era 27{,}6 cm.
+
+Considere que todos os meses têm a mesma quantidade de dias.
+
+Qual será o comprimento do cabelo, em centímetro, na sexta anotação?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 29{,}3
+  \item 32{,}7
+  \item 41{,}2
+  \item 44{,}6
+  \item 55{,}2
+\end{enumerate}
+\label{qe29}
+\end{blocoquestao}
+% ===== Questão 30 - [Evolucional/04/2025] - Questão 149 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q149/04/2025]}}\label{qs30}
+Uma pessoa deseja trocar de celular e, para isso, monitora o preço do modelo que pretende adquirir em uma plataforma que registra a variação de preço do produto e a probabilidade de seu estoque esgotar na semana da compra. Ao analisar os dados, ela observa que o preço do celular e a probabilidade de esgotamento variam de forma constante ao longo do tempo e, por isso, considera que esse padrão se manterá nas próximas semanas. A pessoa deseja comprar o celular na primeira semana em que o preço do aparelho estiver abaixo de R\$ 2,800{,}00, e a probabilidade de esgotamento for, no máximo, 30\%. O gráfico a seguir apresenta os dados coletados nas últimas cinco semanas:
+
+\begin{center}
+  \includegraphics[width=8.5cm]{figuras/Evolucional-04-2025-q149-enunciado.png}
+\end{center}
+
+Em qual semana a pessoa deverá comprar o celular?
+
+\begin{enumerate}[label=\Alph*)]
+  \item Semana 6
+  \item Semana 7
+  \item Semana 8
+  \item Semana 9
+  \item Semana 10
+\end{enumerate}
+\label{qe30}
+\end{blocoquestao}
+% ===== Questão 31 - [Evolucional/05/2025] - Questão 144 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q144/05/2025]}}\label{qs31}
+A organização de um campeonato de futebol decide punir com uma multa o atleta que receber algum cartão durante uma partida.
+
+O primeiro cartão amarelo recebido pelo atleta não é passível de multa, o segundo cartão gera uma multa de R\$ 150{,}00 e os próximos cartões amarelos geram multas cujos valores são sempre acrescidos de R\$ 50{,}00 em relação à multa anterior.
+
+Ao final desse campeonato, um atleta de uma determinada equipe recebeu 12 cartões amarelos.
+
+O valor pago de multa pelo atleta ao final do campeonato, em reais, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2,150.
+  \item 3,300.
+  \item 4,400.
+  \item 5,100.
+  \item 5,225.
+\end{enumerate}
+\label{qe31}
+\end{blocoquestao}
+% ===== Questão 32 - [Evolucional/05/2025] - Questão 175 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q175/05/2025]}}\label{qs32}
+Uma escola, após estudar os impactos positivos que árvores podem trazer para o ambiente, iniciou um projeto de reflorestamento da sua região com mudas de árvores típicas do bioma local, com o objetivo de diminuir os níveis de CO$_2$ na região. Sabe-se que as árvores plantadas podem capturar cerca de 16 quilos de CO$_2$ por ano. No primeiro mês de plantio do projeto, realizado mensalmente durante um ano, foram plantadas 75 mudas e, a partir do segundo mês, foram plantadas 5 unidades de mudas a mais em relação ao mês anterior, até a finalização do período de um ano.
+
+A quantidade de CO$_2$, em quilograma, que será capturada pelas árvores anualmente após o fim do plantio é cerca de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 16,400.
+  \item 16,800.
+  \item 19,680.
+  \item 20,160.
+  \item 20,640.
+\end{enumerate}
+\label{qe32}
+\end{blocoquestao}
+% ===== Questão 33 - [Evolucional/06/2025] - Questão 146 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q146/06/2025]}}\label{qs33}
+Um produto é considerado lucrativo quando a receita excede os custos de produção. O departamento de vendas de uma empresa acompanha a receita gerada com determinado produto, que ainda não gera lucro. O gráfico apresenta os valores mensais arrecadados com esse produto, em milhar de real, no período de janeiro a abril.
+
+\begin{center}
+  \includegraphics[width=6.5cm]{figuras/Evolucional-06-2025-q146-enunciado.png}
+\end{center}
+
+A previsão é que o crescimento absoluto mensal da receita com o produto mantenha o ritmo até o final do ano. Caso essa estimativa se confirme, a receita será lucrativa a partir do mês de outubro.
+
+De acordo com as informações, a partir de qual valor, em milhar de real, a receita do produto será lucrativa?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 250
+  \item 260
+  \item 270
+  \item 280
+  \item 300
+\end{enumerate}
+\label{qe33}
+\end{blocoquestao}
+% ===== Questão 34 - [Evolucional/07/2025] - Questão 138 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q138/07/2025]}}\label{qs34}
+O triângulo da figura é denominado triângulo mágico. Nos círculos, escrevem-se os números de 1 a 6, sem repetição, com um número em cada círculo. O objetivo é distribuir os números de forma que as somas dos números em cada lado do triângulo sejam iguais.
+
+\begin{center}
+  \includegraphics[width=3.5cm]{figuras/Evolucional-07-2025-q138-enunciado.png}
+\end{center}
+
+Considere que os números colocados nos vértices do triângulo estejam em progressão aritmética de razão igual a 2.
+
+Nas condições propostas, quais as possíveis soluções para as somas dos números que formam os lados do triângulo?
+
+\begin{enumerate}[label=\Alph*)]
+  \item Há somente uma solução possível, e as somas em cada lado do triângulo são iguais a 7.
+  \item Há somente uma solução possível, e as somas em cada lado do triângulo são iguais a 9.
+  \item Há somente duas soluções possíveis, uma em que as somas em cada lado do triângulo são iguais a 7 e outra em que as somas são iguais a 9.
+  \item Há somente duas soluções possíveis, uma em que as somas em cada lado do triângulo são iguais a 9 e outra em que as somas são iguais a 12.
+  \item Há somente duas soluções possíveis, uma em que as somas em cada lado do triângulo são iguais a 10 e outra em que as somas são iguais a 11.
+\end{enumerate}
+\label{qe34}
+\end{blocoquestao}
+% ===== Questão 35 - [Evolucional/07/2025] - Questão 162 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q162/07/2025]}}\label{qs35}
+Em uma sala de cinema, para garantir que os espectadores vejam toda a imagem projetada na tela, a disposição das poltronas deve obedecer à norma técnica da Associação Brasileira de Normas Técnicas (ABNT), que faz as seguintes indicações:
+
+\begin{itemize}
+  \item Distância mínima ($D_{\text{mín}}$) entre a tela de projeção e o encosto da poltrona da primeira fileira deve ser de, pelo menos, 60\% da largura ($L$) da tela.
+  \item Distância máxima ($D_{\text{máx}}$) entre a tela de projeção e o encosto da poltrona da última fileira deve ser o dobro da largura ($L$) da tela, sendo aceitável uma distância de até 2{,}9 vezes a largura ($L$) da tela.
+\end{itemize}
+
+Para o espaçamento entre as fileiras de poltronas, é considerada a distância de 1 metro entre os encostos de poltronas em duas fileiras consecutivas.
+
+\begin{flushright}\footnotesize Disponível em: https://www.ctav.gov.br. Acesso em: 14 nov. 2013.\end{flushright}
+
+Uma sala de cinema, cuja largura da tela mede 12 m, está montada em conformidade com as normas da ABNT e tem suas dimensões especificadas na figura.
+
+\begin{center}
+  \includegraphics[width=9cm]{figuras/Evolucional-07-2025-q162-enunciado.png}
+\end{center}
+
+Pretende-se ampliar essa sala, mantendo-se na mesma posição a tela e todas as poltronas já instaladas, ampliando-se ao máximo a sala para os fundos (área de instalação de novas poltronas), respeitando-se o limite aceitável da norma da ABNT. A intenção é aumentar, ao máximo, a quantidade de poltronas da sala, instalando-se novas unidades, iguais às já instaladas.
+
+Quantas fileiras de poltronas a sala comportará após essa ampliação?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 26
+  \item 27
+  \item 28
+  \item 29
+  \item 35
+\end{enumerate}
+\label{qe35}
+\end{blocoquestao}
+% ===== Questão 36 - [Poliedro/03/2025] - Questão 168 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q168/03/2025]}}\label{qs36}
+Em um baralho comum, há 52 cartas igualmente distribuídas entre quatro naipes (♠, ♣, ♥ e ♦). Para cada naipe, há quatro cartas com letras (A, J, Q e K) e nove cartas numeradas (de 2 a 10). Considere um jogo de baralho em que uma das jogadas possíveis consiste em reunir cinco cartas numeradas consecutivamente, de modo que a pontuação obtida na jogada é dada pela soma dos valores das cartas reunidas. Pelas regras do jogo, o autor dessa jogada deve dizer em voz alta a palavra “quina” seguida do valor de uma carta específica do conjunto de cinco cartas. A especificidade dessa carta se refere ao fato de que o produto de seu valor por 5 resulta na pontuação da jogada, ou seja, na soma dos cinco números consecutivos. Por exemplo, a “quina 6” vale 6 ⋅ 5 = 30 pontos.
+
+Para todos os conjuntos de cinco cartas que possibilitam a jogada descrita, a carta cuja numeração deve ser mencionada após a palavra “quina” é sempre a de
+
+\begin{enumerate}[label=\Alph*)]
+  \item menor valor do conjunto, pois indica o início da sequência.
+  \item valor central do conjunto, pois vale um quinto da soma dos termos.
+  \item valor central do conjunto, pois indica a razão da sequência formada.
+  \item maior valor do conjunto, pois vale cinco vezes a razão da sequência.
+  \item maior valor do conjunto, pois vale cinco vezes o primeiro termo da sequência.
+\end{enumerate}
+\label{qe36}
+\end{blocoquestao}
+
+% ===== Questão 37 - [Poliedro/01/2025] - Questão 144 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q144/01/2025]}}\label{qs37}
+Em uma prova de resistência para atletas de crossfit, os participantes precisaram correr baterias com 12 minutos de duração cada. O ganhador da prova foi o atleta com a maior soma das distâncias percorridas ao longo de dez baterias. O gráfico a seguir mostra as distâncias, em metro, percorridas pelo ganhador da prova nas cinco primeiras baterias disputadas.
+
+\begin{center}
+  \includegraphics[width=10.1cm]{figuras/Poliedro-01-2025-q144-enunciado.png}
+\end{center}
+
+Considere que o atleta em questão conseguiu manter o desempenho retratado pelo gráfico até a última bateria da prova.
+
+A distância, em metro, que o ganhador dessa competição correu na última bateria é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2\,400.
+  \item 2\,760.
+  \item 2\,880.
+  \item 3\,000.
+  \item 4\,560.
+\end{enumerate}
+\label{qe37}
+\end{blocoquestao}
+
+% ===== Questão 38 - [Poliedro/01/2025] - Questão 172 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q172/01/2025]}}\label{qs38}
+A prefeitura de uma cidade fechou uma parceria com uma empresa terceirizada que, a partir de janeiro deste ano, passou a alugar patinetes elétricos para a população se locomover pelas ruas e ciclovias. O gráfico mostra a quantidade de usuários desse meio de transporte nos primeiros meses de funcionamento do sistema de locação.
+
+\begin{center}
+  \includegraphics[width=10.4cm]{figuras/Poliedro-01-2025-q172-enunciado.png}
+\end{center}
+
+Suponha que a variação mensal do número de usuários continue a ocorrer linearmente, como no período representado no gráfico.
+
+Qual é a quantidade de usuários de patinete esperada para o mês de junho deste ano?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 17\,640
+  \item 19\,412
+  \item 21\,184
+  \item 24\,728
+  \item 28\,192
+\end{enumerate}
+\label{qe38}
+\end{blocoquestao}
+
+% ===== Questão 39 - [Poliedro/02/2025] - Questão 154 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q154/02/2025]}}\label{qs39}
+Em 2020, uma jovem comprou um carro reconhecido por ter alta durabilidade e baixa desvalorização com o passar dos anos. A partir do ano seguinte, ela monitorou o preço tabelado de revenda do veículo, sempre no mesmo dia do ano, como mostra o quadro a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Ano} & \textbf{Valor (R\$)} \\ \hline
+2021 & 75\,000{,}00 \\ \hline
+2022 & 73\,800{,}00 \\ \hline
+2023 & 72\,600{,}00 \\ \hline
+2024 & 71\,400{,}00 \\ \hline
+\end{tabular}
+\end{center}
+
+Supondo que a desvalorização anual mostrada no quadro se manterá constante ao longo do tempo, a jovem decidiu que trocará de carro quando o preço de revenda do automóvel dela diminuir 16\% em relação ao primeiro valor monitorado. Desconsidere efeitos de inflação e valor da moeda.
+
+Em que ano ela deve trocar de carro?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2026
+  \item 2029
+  \item 2030
+  \item 2031
+  \item 2032
+\end{enumerate}
+\label{qe39}
+\end{blocoquestao}
+
+% ===== Questão 40 - [Poliedro/02/2025] - Questão 166 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q166/02/2025]}}\label{qs40}
+Uma empresa que auxilia pessoas desempregadas a conseguirem uma recolocação no mercado de trabalho analisa os dados do governo brasileiro sobre as taxas de desemprego no país. O gráfico a seguir mostra a variação da taxa de desemprego no Brasil do final do 1$^{o}$ trimestre de 2022 ao final do 2$^{o}$ trimestre de 2024.
+
+\begin{center}
+  \includegraphics[width=10.7cm]{figuras/Poliedro-02-2025-q166-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: www.ibge.gov.br. Acesso em: 13 out. 2024 (adaptado).\end{flushright}
+
+Em uma simulação dessa empresa, projetou-se que, a partir do 3$^{o}$ trimestre de 2024, o decrescimento na taxa de desemprego trimestral seria mantido com a mesma variação absoluta observada no último trimestre registrado no gráfico.
+
+Nessa simulação, a taxa de desemprego deve atingir 4{,}0\% no
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3$^{o}$ trimestre de 2024.
+  \item 4$^{o}$ trimestre de 2024.
+  \item 1$^{o}$ trimestre de 2025.
+  \item 2$^{o}$ trimestre de 2025.
+  \item 4$^{o}$ trimestre de 2025.
+\end{enumerate}
+\label{qe40}
+\end{blocoquestao}
+
+% ===== Questão 41 - [Poliedro/04/2025] - Questão 159 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q159/04/2025]}}\label{qs41}
+Em uma atividade pedagógica de Matemática, o professor propôs um jogo que envolve os números naturais e as fases de um semáforo (sinal de trânsito). Nesse jogo, a sequência crescente dos números naturais não nulos é utilizada para representar a alternância das três fases de um semáforo (verde, amarelo e vermelho), de modo que:
+
+\begin{itemize}
+  \item os oito primeiros números são “verdes”;
+  \item após os “verdes”, os dois números que vêm em seguida são “amarelos”;
+  \item após os “amarelos”, os cinco números que vêm em seguida são “vermelhos”;
+  \item após os “vermelhos”, a sequência anterior é repetida, ou seja, com oito números “verdes”, dois “amarelos”, cinco “vermelhos”, e assim sucessivamente.
+\end{itemize}
+
+Além disso, a regra do jogo exige que cada número que inaugura uma sequência de números de determinada cor seja sempre substituído na contagem pelo termo:
+
+\begin{itemize}
+  \item “Siga”, se for “verde”;
+  \item “Atenção”, se for “amarelo”;
+  \item “Pare”, se for “vermelho”.
+\end{itemize}
+
+O objetivo do jogo consiste em fazer a contagem de mais números sem quebrar o padrão definido anteriormente. A sequência a seguir mostra os 15 primeiros “números” contados corretamente.
+
+“Siga”, 2, 3, 4, 5, 6, 7, 8, “Atenção”, 10, “Pare”, 12, 13, 14, 15, …
+
+Nesse jogo, o décimo “Pare” deve ser utilizado para substituir o número
+
+\begin{enumerate}[label=\Alph*)]
+  \item 110.
+  \item 131.
+  \item 136.
+  \item 146.
+  \item 161.
+\end{enumerate}
+\label{qe41}
+\end{blocoquestao}
+
+% ===== Questão 42 - [Poliedro/04/2025] - Questão 161 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q161/04/2025]}}\label{qs42}
+Uma concessionária de automóveis fixou uma meta de vendas de R\$ 7\,500\,000{,}00, nas categorias SUV e sedã, para o quarto trimestre de 2024. O gráfico a seguir mostra as receitas mensais, em real, que a concessionária obteve em outubro e novembro com as vendas desses dois tipos de carro.
+
+\begin{center}
+  \includegraphics[width=10.5cm]{figuras/Poliedro-04-2025-q161-enunciado.png}
+\end{center}
+
+Sabe-se que as receitas geradas pelas vendas das categorias SUV e sedã mantiveram, ao longo dos meses seguintes, as respectivas variações mensais indicadas no gráfico. Desse modo, a meta fixada para o quarto trimestre de 2024 não pôde ser atingida.
+
+Para que essa meta fosse batida, o valor a mais, em real, que precisaria ter sido arrecadado com as vendas dessas duas categorias de automóveis em dezembro de 2024 era, no mínimo, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 140\,000.
+  \item 145\,000.
+  \item 345\,000.
+  \item 515\,000.
+  \item 860\,000.
+\end{enumerate}
+\label{qe42}
+\end{blocoquestao}
+
+% ===== Questão 43 - [SAS/04/2025] - Questão 139 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q139/04/2025]}}\label{qs43}
+A taxa de desocupação representa a proporção de pessoas que estão desempregadas, mas que estão ativamente buscando emprego. O quadro a seguir apresenta a taxa de desocupação nacional no último trimestre de cada ano do período de 2020 a 2024. Os dados são do Instituto Brasileiro de Geografia e Estatística (IBGE).
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Ano} & \textbf{Taxa de desocupação (em \%)} \\ \hline
+2020 & 14{,}5 \\ \hline
+2021 & 11{,}1 \\ \hline
+2022 & 7{,}9 \\ \hline
+2023 & 7{,}4 \\ \hline
+2024 & 6{,}2 \\ \hline
+\end{tabular}
+\end{center}
+
+Suponha que especialistas prevejam que a redução absoluta observada de 2023 a 2024 na taxa de desocupação do último trimestre se manterá para os próximos anos.
+
+Com base nessa previsão, espera-se que a taxa de desocupação do último trimestre de 2025 seja de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2{,}8\%.
+  \item 3{,}0\%.
+  \item 5{,}0\%.
+  \item 5{,}2\%.
+  \item 5{,}7\%.
+\end{enumerate}
+\label{qe43}
+\end{blocoquestao}
+
+% ===== Questão 44 - [SAS/04/2025] - Questão 144 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q144/04/2025]}}\label{qs44}
+Uma loja de eletrodomésticos vende um modelo de sofá à vista por R\$ 2\,400{,}00 e, para compras parceladas, ela oferece duas opções de pagamento:
+
+\begin{itemize}
+  \item Opção 1: Parcelado em 12 vezes, com a primeira parcela no valor de R\$ 160{,}00 e as demais parcelas aumentando progressivamente R\$ 20{,}00 a cada mês.
+  \item Opção 2: Parcelado em 6 vezes, com a primeira parcela no valor de R\$ 600{,}00 e as demais parcelas diminuindo progressivamente R\$ 40{,}00 a cada mês. Em certa semana, três clientes, A, B e C, compraram esse modelo de sofá. O cliente A decidiu comprar o sofá à vista. Já os clientes B e C decidiram pelas opções de pagamento 1 e 2, respectivamente.
+\end{itemize}
+
+Considere que não houve atualização monetária no preço do sofá durante o período das compras.
+
+Nesse caso, o valor total a ser pago pelo cliente B, comparado ao valor total a ser pago pelo cliente C, na compra do sofá será de
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 440{,}00 a menos.
+  \item R\$ 120{,}00 a menos.
+  \item R\$ 240{,}00 a mais.
+  \item R\$ 600{,}00 a mais.
+  \item R\$ 840{,}00 a mais.
+\end{enumerate}
+\label{qe44}
+\end{blocoquestao}
+
+% ===== Questão 45 - [Somos/01/2025] - Questão 173 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q173/01/2025]}}\label{qs45}
+Suponha que determinada rodovia esteja em obras para uma revitalização e que serão instalados postes de iluminação a cada 140 metros um do outro. Sabe-se que nessa mesma rodovia há um posto policial no km 65. O engenheiro responsável pela obra teve a seguinte ideia para economizar energia: uma noite os postes de posição ímpar estariam ligados e, na noite seguinte, os postes da posição par, sendo intercalados nessa ordem de forma contínua. Considere que o primeiro poste seja instalado exatamente na marcação inicial do km 56.
+
+Na noite em que os postes de posição par estiverem funcionando, o poste aceso mais próximo do posto policial estará deste à distância de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0 m.
+  \item 40 m.
+  \item 100 m.
+  \item 140 m.
+  \item 180 m.
+\end{enumerate}
+\label{qe45}
+\end{blocoquestao}
+
+% ===== Questão 46 - [Somos/02/2025] - Questão 161 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q161/02/2025]}}\label{qs46}
+Um técnico em equipamentos de segurança instala cercas elétricas cobrando, além do valor do equipamento gerador de pulsos elétricos, uma parcela variável que depende do comprimento da cerca. Para facilitar suas negociações, ele elaborou uma tabela com preços dos serviços por intervalos. Observe que, a cada 10 metros de comprimento de cerca, o preço aumenta, conforme a ideia apresentada na tabela.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Comprimento (em metros)} & \textbf{Preço (em reais)} \\ \hline
+Até 10 m & 1.250{,}00 \\ \hline
+Acima de 10 m até 20 m & 1.500{,}00 \\ \hline
+Acima de 20 m até 30 m & 1.750{,}00 \\ \hline
+Acima de 30 m até 40 m & 2.000{,}00 \\ \hline
+... & ... \\ \hline
+\end{tabular}
+\end{center}
+
+Seguindo esse padrão, o custo de instalação de uma cerca com 64 metros de comprimento deverá ser de
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 2\,250{,}00
+  \item R\$ 2\,750{,}00
+  \item R\$ 3\,000{,}00
+  \item R\$ 4\,000{,}00
+  \item R\$ 8\,750{,}00
+\end{enumerate}
+\label{qe46}
+\end{blocoquestao}
+
+% ===== Questão 47 - [Somos/05/2025] - Questão 171 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q171/05/2025]}}\label{qs47}
+Uma das fachadas laterais de um prédio receberá uma decoração na sua pintura. O arquiteto responsável pela reforma contratou pintores que cobram R\$ 75{,}00 por metro quadrado pintado e os instruiu que pintassem faixas retangulares, em forma de colunas, da seguinte forma: a primeira faixa será cinza, a segunda será branca, a terceira será cinza, e assim sucessivamente. A figura apresenta parte do projeto dessa decoração com a medida da área de cada retângulo que receberá a pintura.
+
+\begin{center}
+  \includegraphics[width=7.1cm]{figuras/Somos-05-2025-q171-enunciado.png}
+\end{center}
+
+Se essas colunas mantiverem o padrão de área dos retângulos que receberão as pinturas, quantos reais serão gastos na pintura da vigésima coluna, que será pintada de cinza?
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 2\,475{,}00
+  \item R\$ 7\,350{,}00
+  \item R\$ 7\,500{,}00
+  \item R\$ 14\,475{,}00
+  \item R\$ 14\,850{,}00
+\end{enumerate}
+\label{qe47}
+\end{blocoquestao}
+
+% ===== Questão 48 - [SAS/02/2025] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q137/02/2025]}}\label{qs48}
+Um artista plástico foi contratado para pintar a escadaria de uma cidade, que contém 50 degraus. Na obra que ele criará, os degraus da escada terão uma quantidade crescente de estrelas. No primeiro degrau, ele pintará 3 estrelas. No segundo e no terceiro degrau, 6 e 9 estrelas, respectivamente, e assim sucessivamente.
+
+Para estimar a quantidade de tinta necessária para essa obra, primeiro o artista precisará determinar o número de estrelas que serão pintadas no último degrau.
+
+Considerando que o artista manterá o padrão de pintura em toda a escadaria, o número de estrelas pintadas no último degrau será
+
+\begin{enumerate}[label=\Alph*)]
+  \item 144.
+  \item 147.
+  \item 150.
+  \item 153.
+  \item 156.
+\end{enumerate}
+\label{qe48}
+\end{blocoquestao}
+
+% ===== Questão 49 - [SAS/02/2025] - Questão 179 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q179/02/2025]}}\label{qs49}
+Uma pessoa registrou o seu consumo de energia elétrica ao longo dos seis primeiros meses de 2024. O gráfico a seguir exibe os valores registrados em kWh.
+
+\begin{center}
+  \includegraphics[width=11.8cm]{figuras/SAS-02-2025-q179-enunciado.png}
+\end{center}
+
+Após os registros, essa pessoa observou que, desde fevereiro, o seu consumo mensal vem aumentando de forma constante. Além disso, estimou que o valor máximo que o seu consumo mensal pode atingir, a fim de não extrapolar o valor disponível para essa despesa, é de 280 kWh.
+
+Caso o crescimento no consumo se mantenha, em que mês o limite estimado para o consumo mensal será atingido?
+
+\begin{enumerate}[label=\Alph*)]
+  \item Agosto
+  \item Setembro
+  \item Outubro
+  \item Novembro
+  \item Dezembro
+\end{enumerate}
+\label{qe49}
+\end{blocoquestao}
+
+% ===== Questão 50 - [Somos/04/2025] - Questão 139 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q139/04/2025]}}\label{qs50}
+Uma escola de determinado município irá organizar uma excursão para que os alunos do 3$^{o}$ ano do Ensino Médio possam visitar os museus de uma cidade histórica. Para tanto, a direção permitiu que os alunos organizassem rifas para serem vendidas entre todos que fazem parte da comunidade escolar. A fim de contabilizar e acompanhar a quantia arrecadada ao final de cada semana, foi construída uma tabela com os valores, como se pode observar a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Semanas} & \textbf{Quantia (R\$)} \\ \hline
+1a & 98 \\ \hline
+2a & 147 \\ \hline
+3a & 220{,}5 \\ \hline
+\end{tabular}
+\end{center}
+
+Após a organização dos valores, percebeu-se que a quantia vendida, a cada semana, aumentava segundo um mesmo padrão. Além disso, para que a excursão aconteça, de forma que todos os alunos possam viajar gratuitamente, é preciso que eles consigam arrecadar um total de R\$ 2\,800{,}00, pois essa quantia cobre os custos da viagem e ainda inclui um lanche para cada um deles.
+
+Mantendo o padrão da quantidade arrecadada com as vendas a cada semana, quanto é preciso arrecadar, após a quarta semana de vendas, para que a escola consiga obter o valor desejado?
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 2\,003{,}75
+  \item R\$ 2\,334{,}50
+  \item R\$ 2\,469{,}25
+  \item R\$ 2\,506{,}00
+  \item R\$ 2\,579{,}50
+\end{enumerate}
+\label{qe50}
+\end{blocoquestao}
+
+% ===== Questão 51 - [SAS/01/2025] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q136/01/2025]}}\label{qs51}
+Após a abertura das inscrições para um curso on-line de planilhas eletrônicas, o número de alunos inscritos passou a ser acompanhado mensalmente. O quadro a seguir apresenta a variação desse número ao longo dos três primeiros meses das matrículas.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\multicolumn{3}{|c|}{\textbf{Número de alunos inscritos}} \\ \hline
+\textbf{Janeiro} & \textbf{Fevereiro} & \textbf{Março} \\ \hline
+160 & 180 & 200 \\ \hline
+\end{tabular}
+\end{center}
+
+A fim de garantir que os alunos tenham uma boa experiência com a plataforma, as inscrições serão encerradas no último dia do mês cujo número de inscritos atingir a marca de 360.
+
+Considerando que a tendência de crescimento mensal no número de inscritos se mantenha, em que mês as inscrições serão encerradas?
+
+\begin{enumerate}[label=\Alph*)]
+  \item Junho.
+  \item Agosto.
+  \item Setembro.
+  \item Outubro.
+  \item Novembro.
+\end{enumerate}
+\label{qe51}
+\end{blocoquestao}
+
+% ===== Questão 52 - [SAS/01/2025] - Questão 143 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q143/01/2025]}}\label{qs52}
+Um importante indicador econômico de um país é a balança comercial, que corresponde à diferença entre os valores totais das exportações e importações, nessa ordem. Uma balança comercial superavitária, que ocorre quando essa diferença é positiva, indica uma economia forte no setor exportador, enquanto uma balança comercial deficitária, que ocorre quando a diferença é negativa, indica uma maior dependência de produtos importados. O gráfico a seguir mostra a evolução dos valores totais das exportações e importações brasileiras no período de 2018 a 2023, em bilhão de dólar.
+
+\begin{center}
+  \includegraphics[width=10.9cm]{figuras/SAS-01-2025-q143-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https://balanca.economia.gov.br. Acesso em: 4 out. 2024.\end{flushright}
+
+Suponha que especialistas, com base em análises de mercado, preveem que, a partir de 2022, o crescimento absoluto da balança comercial se manterá constante.
+
+Com base nessa previsão, a balança comercial do ano de 2026 apresentará um
+
+\begin{enumerate}[label=\Alph*)]
+  \item déficit de 38 bilhões de dólares.
+  \item déficit de 61 bilhões de dólares.
+  \item superávit de 145 bilhões de dólares.
+  \item superávit de 213 bilhões de dólares.
+  \item superávit de 358 bilhões de dólares.
+\end{enumerate}
+\label{qe52}
+\end{blocoquestao}
+
+% ===== Questão 53 - [SAS/01/2025] - Questão 175 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q175/01/2025]}}\label{qs53}
+Os números triangulares são representados, a partir do segundo, por triângulos equiláteros. A figura a seguir mostra os cinco primeiros números triangulares. A partir dela, observa-se que o primeiro número triangular é formado por apenas um ponto; o segundo é formado adicionando-se dois pontos à base do primeiro número; o terceiro, adicionando-se três pontos à base do segundo, e assim sucessivamente.
+
+\begin{center}
+  \includegraphics[width=10.8cm]{figuras/SAS-01-2025-q175-enunciado.png}
+\end{center}
+
+Quantos pontos são usados para representar os 10 primeiros números triangulares?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 27
+  \item 55
+  \item 136
+  \item 220
+  \item 280
+\end{enumerate}
+\label{qe53}
+\end{blocoquestao}
+
+% ===== Questão 54 - [SAS/03/2025] - Questão 173 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q173/03/2025]}}\label{qs54}
+Em uma competição amadora de levantamento de peso, os participantes eram desafiados a levantar barras com cargas que aumentavam de forma constante a cada rodada. As três primeiras cargas a serem levantadas eram de 2, 5 e 8 kg, respectivamente, mantendo esse padrão de crescimento até chegar à última carga, de 50 kg. Certo competidor conseguiu levantar todas as barras e venceu a competição.
+
+Considerando todas as rodadas, quantos quilogramas de carga esse competidor levantou ao todo?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 390
+  \item 416
+  \item 442
+  \item 816
+  \item 850
+\end{enumerate}
+\label{qe54}
+\end{blocoquestao}
+
+% ===== Questão 55 - [SAS/05/2025] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q150/05/2025]}}\label{qs55}
+O órgão de trânsito de determinada cidade implantará, em uma via de 30 km de extensão, um novo modelo de radar, o qual se baseia na velocidade média do veículo entre um radar e outro em vez de na velocidade instantânea dele no momento em que ultrapassa o dispositivo.
+
+Os primeiros radares já foram instalados, de modo que o primeiro ficou a 500 m do início da via expressa, o segundo a 2\,000 m e o terceiro a 3\,500 m do início da via expressa. Os demais serão instalados seguindo o mesmo padrão de distanciamento dos três primeiros radares. Nessas condições, quantos radares, no máximo, ainda poderão ser instalados na via?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 15
+  \item 17
+  \item 18
+  \item 20
+  \item 21
+\end{enumerate}
+\label{qe55}
+\end{blocoquestao}
+
+% ===== Questão 56 - [SAS/05/2025] - Questão 164 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q164/05/2025]}}\label{qs56}
+Uma fábrica de eletrônicos vem acompanhando sua produção semanal de smartphones e notebooks a fim de prever riscos que a impeçam de atingir a meta de produção mensal de 9\,000 aparelhos nas quatro semanas de certo mês. O gráfico a seguir apresenta o número desses equipamentos que foram produzidos nas três primeiras semanas do mês em questão.
+
+\begin{center}
+  \includegraphics[width=10.4cm]{figuras/SAS-05-2025-q164-enunciado.png}
+\end{center}
+
+Estima-se que a tendência de crescimento semanal da produção de smartphones e notebooks se mantenha. Desse modo, quantos aparelhos faltarão para que a meta de produção seja atingida?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 450
+  \item 700
+  \item 2\,750
+  \item 3\,450
+  \item 8\,300
+\end{enumerate}
+\label{qe56}
+\end{blocoquestao}
+
+% ===== Questão 57 - [SAS/06/2025] - Questão 170 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q170/06/2025]}}\label{qs57}
+Uma biblioteca pública tem buscado alternativas para atrair leitores digitais. Uma das iniciativas implementadas consistiu no lançamento de uma campanha de incentivo à utilização do acervo eletrônico. O objetivo da campanha é promover uma transição gradual no perfil de empréstimos, de modo que a quantidade de livros digitais emprestados passe a ser igual ou superior ao dobro da quantidade de livros físicos emprestados no mesmo mês.
+
+Após o lançamento da campanha, foi realizado um estudo de monitoramento da adesão dos usuários ao novo formato. O quadro a seguir apresenta os dados registrados nos três primeiros meses de 2025.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Mês} & \textbf{Livros físicos emprestados} & \textbf{Livros digitais emprestados} \\ \hline
+Janeiro & 350 & 70 \\ \hline
+Fevereiro & 320 & 100 \\ \hline
+Março & 290 & 130 \\ \hline
+\end{tabular}
+\end{center}
+
+Considerando que essa tendência de crescimento e redução se mantenha mês a mês, a meta proposta será alcançada em que mês de 2025?
+
+\begin{enumerate}[label=\Alph*)]
+  \item Maio.
+  \item Junho.
+  \item Julho.
+  \item Agosto.
+  \item Setembro.
+\end{enumerate}
+\label{qe57}
+\end{blocoquestao}
+
+% ===== Questão 58 - [Poliedro/04/2024] - Questão 159 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q159/04/2024]}}\label{qs58}
+Para fazer a pintura dos 50 quartos de um hotel, o dono do estabelecimento contratou uma empresa de pintura que, para pintar os cinco primeiros quartos, demorou um tempo considerado inviável por ele, que pretendia ter todas as acomodações pintadas o mais breve possível. Assim, o dono do hotel substituiu a primeira empresa por outra que deu continuidade ao serviço.
+
+A segunda empresa contratada enviou uma equipe que, em cinco dias, pintou mais cinco quartos. Porém, como o dono do hotel ainda não estava satisfeito com o ritmo de trabalho apresentado, a equipe foi reforçada com mais alguns pintores. Desse modo, nos cinco dias seguintes, mais dez quartos foram pintados, e o dono do hotel finalmente se contentou com a nova previsão de finalização do serviço. O gráfico a seguir representa o número de quartos pintados nos dez primeiros dias de trabalho da segunda empresa.
+
+\begin{center}
+  \includegraphics[width=7.3cm]{figuras/Poliedro-04-2024-q159-enunciado.png}
+\end{center}
+
+Dias trabalhados pela 2$^{a}$ empresa
+
+Após o incremento da equipe da segunda empresa, quantos dias de trabalho são necessários para que o serviço de pintura do hotel seja finalizado?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 15
+  \item 20
+  \item 25
+  \item 30
+  \item 40
+\end{enumerate}
+\label{qe58}
+\end{blocoquestao}
+
+% ===== Questão 59 - [Poliedro/04/2024] - Questão 173 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q173/04/2024]}}\label{qs59}
+Um comerciante empacotou um saco com castanhas e, ao pesar o pacote, notou que o visor da balança estava com o leitor das dezenas danificado. No retângulo a seguir aparece o valor, em grama, indicado no visor da balança.
+
+\begin{center}
+  \includegraphics[width=7.5cm]{figuras/Poliedro-04-2024-q173-enunciado1.png}
+\end{center}
+
+Para descobrir a massa do pacote de castanhas, esse comerciante tinha à disposição pesos de 50 g, 30 g e 20 g. Ao colocar na balança o peso de 50 g junto com o pacote, o visor permaneceu inalterado. Porém, ao colocar um segundo peso na balança, com 30 g, o visor indicou o valor, em grama, mostrado no retângulo a seguir.
+
+\begin{center}
+  \includegraphics[width=7.5cm]{figuras/Poliedro-04-2024-q173-enunciado2.png}
+\end{center}
+
+Por fim, ao substituir o peso de 30 g pelo de 20 g, sem remover o peso de 50 g da balança, o visor ficou igual ao primeiro retângulo novamente.
+
+Com base nessas averiguações, o comerciante concluiu que a massa, em grama, do pacote de castanhas é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1\,806.
+  \item 1\,816.
+  \item 1\,826.
+  \item 1\,836.
+  \item 1\,846.
+\end{enumerate}
+\label{qe59}
+\end{blocoquestao}
+
+% ===== Questão 60 - [Poliedro/03/2024] - Questão 159 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q159/03/2024]}}\label{qs60}
+No dia 1$^{o}$ de outubro de 2023, uma galeria de lojas aberta 24 horas por dia foi inaugurada próximo à entrada de uma cidade. Como a ocasião foi pouco divulgada e devido ao fato de o estabelecimento contar com um estacionamento terceirizado que cobra R\$ 8{,}00 pelo aluguel diário de uma vaga, independentemente do tempo de permanência no local, apenas 20 automóveis estiveram na galeria no dia da inauguração. Apesar do início discreto, a quantidade de clientes aumentou aos poucos nos dias seguintes, de modo que, da data de inauguração até o dia 30 de novembro de 2023, a empresa responsável pelo estacionamento registrou um aumento diário de cinco automóveis no local. Qual foi a receita total, em real, obtida pela empresa terceirizada com o aluguel de vagas do dia 1$^{o}$ de outubro até o dia 30 de novembro de 2023?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2\,560
+  \item 10\,370
+  \item 69\,296
+  \item 80\,400
+  \item 82\,960
+\end{enumerate}
+\label{qe60}
+\end{blocoquestao}
+
+% ===== Questão 61 - [Poliedro/03/2024] - Questão 165 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q165/03/2024]}}\label{qs61}
+Para comprar o primeiro imóvel, uma pessoa recorreu ao financiamento habitacional oferecido por seu banco. A dívida desse financiamento foi dividida em 340 parcelas mensais, e o pagamento da primeira parcela se deu em junho do ano passado.
+
+Se essa pessoa pagar todas as parcelas sem atraso até a quitação da dívida, o pagamento da última parcela ocorrerá no mês de
+
+\begin{enumerate}[label=\Alph*)]
+  \item abril.
+  \item maio.
+  \item setembro.
+  \item outubro.
+  \item dezembro.
+\end{enumerate}
+\label{qe61}
+\end{blocoquestao}
+
+% ===== Questão 62 - [Poliedro/01/2024] - Questão 140 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q140/01/2024]}}\label{qs62}
+A prefeitura de determinada cidade investiu R\$ 85\,000\,000{,}00 em programas de educação este ano. Se forem considerados os últimos 12 anos – período que engloba o ano vigente e os 11 anos precedentes –, verifica-se que, nesse município, o aumento do investimento em programas de educação tem sido constante, sempre com um acréscimo de R\$ 2\,000\,000{,}00 em relação ao valor investido no ano anterior.
+
+Nesse intervalo de 12 anos, qual foi o investimento total desse município em programas de educação?
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 1\,164\,000\,000{,}00
+  \item R\$ 1\,152\,000\,000{,}00
+  \item R\$ 1\,020\,000\,000{,}00
+  \item R\$ 888\,000\,000{,}00
+  \item R\$ 876\,000\,000{,}00
+\end{enumerate}
+\label{qe62}
+\end{blocoquestao}
+
+% ===== Questão 63 - [Poliedro/05/2024] - Questão 154 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q154/05/2024]}}\label{qs63}
+O acesso a projeções a respeito do comportamento dos perfis de diferentes faixas etárias é importante para a proposta de políticas públicas. Nesse sentido, um dos grupos que merece mais atenção é o dos idosos. O quadro a seguir apresenta os percentuais de idosos em Alagoas e no Brasil com base em projeções feitas pelo IBGE (Instituto Brasileiro de Geografia e Estatística) para os anos de 2024 a 2027.
+
+\begin{center}\textbf{Percentual de idosos na população (\%)}\end{center}
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Localidade} & \textbf{Ano} &  &  &  \\ \hline
+ & 2024 & 2025 & 2026 & 2027 \\ \hline
+Alagoas & 11{,}95 & 12{,}35 & 12{,}75 & 13{,}15 \\ \hline
+Brasil & 15{,}30 & 15{,}75 & 16{,}20 & 16{,}65 \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https://www.conass.org.br. Acesso em: 15 mar. 2024 (adaptado).\end{flushright}
+
+Suponha que a variação no percentual de idosos em Alagoas e no Brasil se manteve, ano a ano, como no período mostrado no quadro anterior.
+
+Nessas condições, o percentual de idosos esperado para o estado de Alagoas em 2030 é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 13{,}55.
+  \item 14{,}35.
+  \item 14{,}75.
+  \item 17{,}05.
+  \item 17{,}85.
+\end{enumerate}
+\label{qe63}
+\end{blocoquestao}
+
+% ===== Questão 64 - [Poliedro/05/2024] - Questão 158 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q158/05/2024]}}\label{qs64}
+Os percentuais de gordura corporal oscilam na medida em que a idade avança, e, ao comparar esses indicadores para homens e mulheres, verificam-se comportamentos distintos relacionados principalmente a questões hormonais. O quadro a seguir apresenta a análise dos percentuais de gordura corporal para homens de 20 a 59 anos.
+
+HOMENS
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Categoria} & \textbf{20 a 29 anos} & \textbf{30 a 39 anos} & \textbf{40 a 49 anos} & \textbf{50 a 59 anos} \\ \hline
+Atleta & Menos de 11\% & Menos de 12\% & Menos de 14\% & Menos de 15\% \\ \hline
+Bom & 11\% a 13\% & 12\% a 14\% & 14\% a 16\% & 15\% a 17\% \\ \hline
+Normal & 14\% a 20\% & 15\% a 21\% & 17\% a 23\% & 18\% a 24\% \\ \hline
+Elevado & 21\% a 23\% & 22\% a 24\% & 24\% a 26\% & 25\% a 27\% \\ \hline
+Muito elevado & Mais de 23\% & Mais de 24\% & Mais de 26\% & Mais de 27\% \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https://jc.ne10.uol.com.br. Acesso em: 28 mar. 2024 (adaptado).\end{flushright}
+
+Aos 36 anos de idade, um homem que tinha um percentual de gordura corporal de 24\% começou a treinar diariamente e, como resultado, obteve duas reduções sucessivas de 20\% nesse indicador, ambas dentro de um período de 10 anos contados a partir do início do treinamento.
+
+Ao fim desse período, o percentual de gordura corporal desse homem se enquadrava na categoria
+
+\begin{enumerate}[label=\Alph*)]
+  \item atleta.
+  \item bom.
+  \item normal.
+  \item elevado.
+  \item muito elevado.
+\end{enumerate}
+\label{qe64}
+\end{blocoquestao}
+
+% ===== Questão 65 - [Poliedro/05/2024] - Questão 166 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q166/05/2024]}}\label{qs65}
+O treinador de um grupo de ciclistas observou que, em relação ao número de quilômetros percorridos após os 5 km iniciais de certa prova de resistência, o desempenho de cada atleta é diretamente proporcional ao número semanal de horas dedicadas ao programa de treinamento que ele montou. Nesse sentido, o treinador fez uma projeção de que apenas os ciclistas que alcançassem uma marca maior ou igual a 15 horas de treino por semana conseguiriam completar todo o trajeto da prova.
+
+Sabe-se que um dos ciclistas desse grupo treinou 10 horas por semana e, no dia da competição, ele percorreu 35 km do trajeto previsto antes de abandonar a prova. Com base nas recomendações do treinador, a extensão total, em quilômetro, do trajeto previsto para essa prova pode ser estimado em
+
+\begin{enumerate}[label=\Alph*)]
+  \item 40.
+  \item 45.
+  \item 47.
+  \item 50.
+  \item 53.
+\end{enumerate}
+\label{qe65}
+\end{blocoquestao}
+
+% ===== Questão 66 - [Somos/03/2024] - Questão 157 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q157/03/2024]}}\label{qs66}
+Um ciclista amador começou um treinamento de 31 semanas para conseguir, ao final dele, participar de uma prova de 90 km de distância. Nesse treinamento, em um dia na semana, ele deve realizar um treino longo para simular a situação da prova e nunca percorrer uma distância maior do que a distância da prova. A quantidade de km a mais na distância de um treino longo de uma semana para a outra será sempre igual até que, na última semana de treino, o ciclista percorra a distância total da prova. Na semana 1 de treinamento, o ciclista percorreu 15 km.
+
+O aumento da distância a cada treino longo, em quilômetros, será de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2{,}4.
+  \item 2{,}5.
+  \item 2{,}9.
+  \item 3{,}0.
+  \item 3{,}4.
+\end{enumerate}
+\label{qe66}
+\end{blocoquestao}
+
+% ===== Questão 67 - [Somos/04/2024] - Questão 157 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q157/04/2024]}}\label{qs67}
+Foi elaborado o levantamento do lucro anual de uma grande empresa ao longo dos anos de 2012 a 2022, por períodos de dois em dois anos, para poder visualizar com mais clareza a evolução dos lucros. O gráfico elaborado após o levantamento pode ser visto na imagem a seguir.
+
+\begin{center}
+  \includegraphics[width=9.6cm]{figuras/Somos-04-2024-q157-enunciado.png}
+\end{center}
+
+Suponha que o novo aumento anual do lucro será igual ao aumento do lucro entre o biênio 2020-2022 devido à maior estabilidade da empresa no mercado.
+
+Nesse caso, o lucro, em milhões, dessa empresa no ano de 2029 seria de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10{,}2.
+  \item 10{,}7.
+  \item 10{,}9.
+  \item 11{,}1.
+  \item 12{,}3.
+\end{enumerate}
+\label{qe67}
+\end{blocoquestao}
+
+% ===== Questão 68 - [Somos/05/2024] - Questão 143 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q143/05/2024]}}\label{qs68}
+Hoje em dia é possível encontrar no mercado TVs com polegadas cada vez maiores e com imagens cada vez mais nítidas, as chamadas “TVs de LED”. Os fabricantes recomendam, orientados por oftalmologistas, que, com as TVs com números de polegadas maiores, o consumidor respeite uma distância ideal do sofá até a tela para não prejudicar a saúde dos olhos. A imagem a seguir apresenta as distâncias mínimas e máximas recomendadas.
+
+\begin{center}
+  \includegraphics[width=10.2cm]{figuras/Somos-05-2024-q143-enunciado.png}
+\end{center}
+
+A partir das telas com 42”, essas distâncias respeitam um padrão de medidas tanto para a distância mínima quanto para a distância máxima.
+
+A diferença, em decímetros, que um consumidor deve respeitar entre as distâncias máxima e mínima de uma TV de 62” até o sofá é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2{,}35.
+  \item 4{,}70.
+  \item 21{,}0.
+  \item 23{,}5.
+  \item 42{,}0.
+\end{enumerate}
+\label{qe68}
+\end{blocoquestao}
+
+% ===== Questão 69 - [SAS/02/2024] - Questão 140 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q140/02/2024]}}\label{qs69}
+Em uma eleição, o número de abstenções representa a quantidade de eleitores que não compareceram para votar. No Brasil, esse número tem crescido desde 2006. O gráfico a seguir representa a taxa de abstenção nas últimas eleições do país.
+
+\begin{center}\textbf{Percentual de abstenções nas últimas eleições}\end{center}
+
+\begin{center}
+  \includegraphics[width=10.0cm]{figuras/SAS-02-2024-q140-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https://g1.globo.com. Acesso em: 22 nov. 2023. (adaptado)\end{flushright}
+
+Suponha que, se nenhuma ação for tomada, a diferença absoluta observada entre as taxas de abstenção de 2018 para 2022 será mantida. Desconsidere a variação da quantidade de eleitores ao longo do tempo.
+
+Nessas condições, partindo da eleição de 2022, em quantos anos, no mínimo, a taxa de abstenção excederá o percentual de 25\%?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4
+  \item 8
+  \item 28
+  \item 32
+  \item 36
+\end{enumerate}
+\label{qe69}
+\end{blocoquestao}
+
+% ===== Questão 70 - [SAS/02/2024] - Questão 144 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q144/02/2024]}}\label{qs70}
+Em determinada empresa, o sistema de gerenciamento de e-mails é programado para armazenar relatórios com o compilado dos e-mails enviados, quando estes atingem determinada quantidade. Na primeira, na segunda e na terceira semanas, foram armazenados 210, 280 e 350 relatórios, respectivamente. Considere que, nas semanas seguintes, o aumento semanal no número de relatórios armazenados se manteve constante.
+
+Esse sistema atingiu a quantidade de 5\,250 relatórios armazenados em uma única semana na
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10ª semana.
+  \item 37ª semana.
+  \item 71ª semana.
+  \item 73ª semana.
+  \item 76ª semana.
+\end{enumerate}
+\label{qe70}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 71 - [Poliedro/02/2023] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q136/02/2023]}}\label{qs71}
+A Amazônia intacta é considerada um dos maiores reservatórios de carbono do mundo, armazenando um volume comparável aos dos estoques de carbono dos pergelissolos congelados (permafrost) do Ártico. A floresta armazena CO$_{2}$ equivalente às emissões de um século de atividades econômicas dos EUA, o maior emissor do ranking mundial.
+
+Queimar a floresta significa liberar muito CO$_{2}$ na atmosfera, mas o que uma pesquisa recente concluiu pode causar um choque maior. O grande pico da emissão líquida na Amazônia não acontece no momento da queima, e sim quatro anos depois. E, pior, a floresta pode demorar quase um século para conseguir recompor a sua capacidade de estocar o mesmo carbono que emitiu ao longo desse período. Além disso, essa recuperação só ocorre se a região não for perturbada por novas queimadas.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://ecoo.com.br\textgreater{}. Acesso em: 21 nov. 2022. (Adaptado)\end{flushright}
+
+O gráfico a seguir mostra a evolução do valor líquido, em miligrama por hectare, de CO$_{2}$ emitido por decomposição das árvores que morrem após a queimada.
+
+4 anos após
+
+\begin{center}
+  \includegraphics[width=13.1cm]{figuras/Poliedro-02-2023-q136-enunciado.png}
+\end{center}
+
+5 anos 10 anos 15 anos 20 anos 25 anos 30 anos
+
+A observação do gráfico permite notar que, após a queimada, a emissão liquida de CO$_{2}$ segue como uma função que cresce e decresce alternadamente, em dois períodos contínuos diferentes.
+
+O primeiro período em que essa função é decrescente dura
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5 anos.
+  \item 6 anos.
+  \item 10 anos.
+  \item 15 anos.
+  \item 26 anos.
+\end{enumerate}
+\label{qe71}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 72 - [Poliedro/02/2023] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q145/02/2023]}}\label{qs72}
+Ao desenvolver um projeto de programação, um aluno do Ensino Médio criou um dispositivo eletrônico inteligente composto de 120 lâmpadas ligadas por um fio conectado a um computador, como mostra a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=10.4cm]{figuras/Poliedro-02-2023-q145-enunciado.png}
+\end{center}
+
+Ao digitar um número natural qualquer nesse computador, cada lâmpada de posição n$^{ésima}$, tal que n é um divisor positivo do número digitado, é acesa. Porém, se n não for divisor positivo do número digitado, a lâmpada da respectiva posição permanece apagada.
+
+Considere que, ao fazer dois testes com o dispositivo, o aluno digitou 100 e, depois, 120. Considere ainda que ambos os testes foram bem-sucedidos.
+
+Nessas condições, o número de lâmpadas distintas que foram acesas durante os dois testes é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 31.
+  \item 25.
+  \item 19.
+  \item 16.
+  \item 9.
+\end{enumerate}
+\label{qe72}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 73 - [Poliedro/04/2023] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q142/04/2023]}}\label{qs73}
+A conscientização ambiental é fundamental para a preservação dos recursos naturais e a promoção de práticas sustentáveis. Uma campanha nacional de reciclagem foi realizada em uma cidade do interior de São Paulo, com o objetivo de incentivar a coleta seletiva e o descarte adequado de resíduos, visando à redução do impacto ambiental. O sucesso da campanha foi tão grande, que ela se tornou uma política de estado, e não de governo, o que significa que, independentemente do gestor público que assumir a administração pública da cidade, ele deverá continuar a desenvolver essa campanha.
+
+O gráfico apresenta as taxas de reciclagem (porcentagem de resíduos reciclados) nos anos de 2018, 2019, 2020, 2021 e 2022, fornecendo uma visão da evolução ao longo do tempo dos resultados dessa política.
+
+\begin{center}
+  \includegraphics[width=8.7cm]{figuras/Poliedro-04-2023-q142-enunciado.png}
+\end{center}
+
+Considere que o padrão de crescimento mostrado no gráfico se mantenha constante ao longo dos próximos anos, e que o objetivo dessa campanha é chegar ao patamar de 80\% de reciclagem dos resíduos.
+
+Dado o objetivo da campanha, em que ano a cidade terá conseguido atingir esse percentual?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2056
+  \item 2031
+  \item 2026
+  \item 2025
+  \item 2024
+\end{enumerate}
+\label{qe73}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 74 - [Poliedro/04/2023] - Questão 176 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q176/04/2023]}}\label{qs74}
+Em um jogo disponível para celulares e computadores, uma personagem fica posicionada sobre um tapete localizado em um cenário tridimensional. O jogador tem uma visão ortogonal desse cenário e pode mover a personagem somente pelos quadrinhos enumerados que compõem o tapete. Em cada fase, o jogador precisa mover a personagem de modo que ela percorra um trajeto em que os números formem uma sequência predeterminada pelo jogo.
+
+Um jogador está na fase ilustrada na figura a seguir e precisa mover a personagem por um caminho que forneça uma progressão aritmética crescente.
+
+\begin{center}
+  \includegraphics[width=8.1cm]{figuras/Poliedro-04-2023-q176-enunciado1.png}
+\end{center}
+
+Para mover a personagem, ele pode usar os botões apresentados no quadro a seguir.
+
+\begin{center}
+  \includegraphics[width=8.3cm]{figuras/Poliedro-04-2023-q176-enunciado2.png}
+\end{center}
+
+Na perspectiva do jogador que visualiza essa fase, para que ele alcance seu objetivo, é necessário usar qual sequência de botões?
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-04-2023-q176-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-04-2023-q176-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-04-2023-q176-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-04-2023-q176-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-04-2023-q176-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe74}
+\end{blocoquestao}
+
+% ===== Questão 75 - [Poliedro/05/2023] - Questão 151 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q151/05/2023]}}\label{qs75}
+Um estudante economizou durante 20 meses para comprar um \textit{notebook}. Para isso, ele realizou depósitos mensais em sua conta poupança. No primeiro mês, o estudante depositou R\$ 50,00 e, nos meses seguintes, conseguiu economizar sempre R\$ 10,00 a mais do que o valor depositado no mês anterior. Considere que esse padrão foi mantido até o vigésimo mês.
+
+O valor, em real, do último depósito feito pelo estudante antes da compra do \textit{notebook} é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 60.
+  \item 230.
+  \item 240.
+  \item 690.
+  \item 2,900.
+\end{enumerate}
+\label{qe75}
+\end{blocoquestao}
+
+% ===== Questão 76 - [Somos/01/2023] - Questão 159 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q159/01/2023]}}\label{qs76}
+Uma professora de Matemática aplica 9 avaliações com notas até 20{,}0 durante o ano, variando entre provas, trabalhos e apresentações. Ao entregar a nota da 8$^{a}$ avaliação, ela percebeu que o desempenho de um aluno seguia um padrão de crescimento, de forma que a diferença entre as notas de duas avaliações consecutivas é uma constante. Sabe-se que esse aluno tirou 5{,}55 na 1$^{a}$ avaliação e 7{,}8 na 6$^{a}$.
+
+Se o desempenho desse aluno continuar aumentando segundo o mesmo padrão, qual será sua nota na 9$^{a}$ avaliação?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 8{,}70
+  \item 9{,}15
+  \item 9{,}60
+  \item 10{,}50
+  \item 13{,}55
+\end{enumerate}
+\label{qe76}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 77 - [Somos/03/2023] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q155/03/2023]}}\label{qs77}
+Após o falecimento de um artista, a família observou que um de seus álbuns em uma plataforma de streaming teve 500 mil visualizações no primeiro ano e, em cada ano subsequente, o número de novas visualizações foi de um terço do ano anterior. Considere que a plataforma pague à família 5 dólares por 1\,000 visualizações e que o padrão de novas visualizações se repete indefinidamente.
+
+Considere que 1 dólar seja equivalente a R\$ 5{,}20, e que o pagamento seja realizado por 70 anos. O total acumulado pela família ao final desse período será mais próximo de
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 2\,500{,}00.
+  \item R\$ 3\,750{,}00.
+  \item R\$ 13\,000{,}00.
+  \item R\$ 17\,500{,}00.
+  \item R\$ 19\,500{,}00.
+\end{enumerate}
+\label{qe77}
+\end{blocoquestao}
+
+% ===== Questão 78 - [Somos/04/2023] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q145/04/2023]}}\label{qs78}
+Estima-se que a produção de uma área agrícola cresça a cada ano segundo uma progressão aritmética. Sabe-se que a produção no 2$^{o}$ ano foi de 600 toneladas. No 10$^{o}$ ano, depois da consolidação de diversas melhorias no cultivo, na proteção das plantas contra pragas e na colheita, foi possível aumentar a produção da área para 1\,400 toneladas.
+
+O crescimento, em tonelada, da produção dessa área agrícola entre o 1$^{o}$ e o 7$^{o}$ ano foi de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 450.
+  \item 500.
+  \item 600.
+  \item 840.
+  \item 1\,100.
+\end{enumerate}
+\label{qe78}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 79 - [Somos/05/2023] - Questão 171 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q171/05/2023]}}\label{qs79}
+Um pedreiro foi contratado para construir o muro de uma residência. Sr. Joaquim, o contratante, tinha pressa na conclusão desse serviço. Sendo assim, o dono da obra percebeu que, se o pedreiro construir 55 m$^{2}$ desse muro por dia, ele entregaria a obra pronta 4 dias antes do que se construísse 45 m$^{2}$ por dia. Atendendo ao pedido do Sr. Joaquim, o pedreiro executou a obra construindo os 55 m$^{2}$ de muro por dia.
+
+Quantos metros quadrados tem o muro depois de construído?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 220
+  \item 810
+  \item 990
+  \item 1\,210
+  \item 1\,430
+\end{enumerate}
+\label{qe79}
+\end{blocoquestao}
+
+% ===== Questão 80 - [Somos/05/2023] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q177/05/2023]}}\label{qs80}
+Um cliente recebe do gerente de seu banco uma proposta de um novo investimento adequado ao seu perfil conservador. Dessa forma, não será necessário investir grandes aportes financeiros. O cliente não quer arriscar muito e, por isso, resolve aceitar a proposta do gerente investindo o mínimo possível para conhecer o investimento. Dessa forma, investe inicialmente R\$ 100{,}00, sendo considerado esse o primeiro mês e, a cada mês subsequente, investe de forma que o montante seja sempre R\$ 50{,}00 maior que o do mês anterior durante todo o período de vigência do investimento.
+
+Seja N o mês de investimento, a expressão que representa o valor que o cliente terá investido no enésimo mês é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 50 + 49N.
+  \item 50 + 51N.
+  \item 50 + 50N.
+  \item 100 + 50N.
+  \item 150 + 50N.
+\end{enumerate}
+\label{qe80}
+\end{blocoquestao}
+
+% ===== Questão 81 - [SAS/01/2023] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q150/01/2023]}}\label{qs81}
+Segundo o Anuário Estatístico de Energia Elétrica 2021, a capacidade instalada de geração elétrica no Brasil, em megawatt (MW), nos anos de 2018, 2019 e 2020, foi de, respectivamente, 164\,503, 170\,118 e 174\,737.
+
+\begin{flushright}\footnotesize Disponível em: https://www.epe.gov.br. Acesso em: 23 set. 2022. (adaptado)\end{flushright}
+
+Considere que, em 2020, especialistas do setor estimavam que a capacidade instalada de geração elétrica aumentaria 5\% e, em seguida, 8\% para os anos de 2021 e 2022, respectivamente.
+
+Considerando essa estimativa, a capacidade instalada de geração elétrica para o ano de 2022, em MW, deveria ter sido de, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 183\,474.
+  \item 188\,716.
+  \item 192\,914.
+  \item 197\,453.
+  \item 198\,152.
+\end{enumerate}
+\label{qe81}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 82 - [SAS/02/2023] - Questão 147 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q147/02/2023]}}\label{qs82}
+De quatro em quatro anos, seleções de futebol de diversos países do mundo se reúnem para disputar a Copa do Mundo de Futebol.
+
+A competição foi criada pelo francês Jules Rimet, em 1928, após ter assumido o comando da instituição mais importante do futebol mundial: a FIFA (Federation International Football Association).
+
+A primeira edição da Copa do Mundo foi realizada no Uruguai em 1930 e contou com a participação de apenas 16 seleções, que foram convidadas pela FIFA, sem disputa de eliminatórias, como acontece atualmente.
+
+\begin{flushright}\footnotesize Disponível em: http://www.educacaofisica.seed.pr.gov.br. Acesso em: 1 dez. 2022. (adaptado)\end{flushright}
+
+A expressão que permite calcular o ano ($a_{n}$) de ocorrência da enésima edição da Copa do Mundo é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $a_{n}$ = 1\,924 + 4n
+  \item $a_{n}$ = 1\,926 + 4n
+  \item $a_{n}$ = 1\,928 + 4n
+  \item $a_{n}$ = 1\,930 + 4n
+  \item $a_{n}$ = 1\,934 + 4n
+\end{enumerate}
+\label{qe82}
+\end{blocoquestao}
+
+% ===== Questão 83 - [SAS/03/2023] - Questão 170 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q170/03/2023]}}\label{qs83}
+Um reservatório com capacidade para 11\,100 km$^{3}$ de água contava com apenas 10\% desse volume. A fim de evitar que a região abastecida por ele sofresse escassez, decidiu-se fazer a transposição de um rio próximo - técnica na qual o curso de um rio é alterado para suprir a demanda de uma área em carência.
+
+Com a tomada dessa decisão, previu-se que o tempo (t), em dia, necessário para preencher esse reservatório na totalidade de sua capacidade seria dado pela equação t = log (V + 10) - 1, em que V representa o volume desocupado dele, em km$^{3}$, no início da transposição. Segundo essa previsão, após quantos dias do início da transposição do rio o reservatório alcançaria sua capacidade total?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3
+  \item 4
+  \item 5
+  \item 6
+  \item 7
+\end{enumerate}
+\label{qe83}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 84 - [SAS/04/2023] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q150/04/2023]}}\label{qs84}
+Uma empresa imobiliária está projetando um novo centro comercial composto por dois edifícios idênticos, em formato de paralelepípedos de base retangular, que serão construídos lado a lado e interligados por uma passarela de 12 m de comprimento. Para apresentar o projeto aos investidores, essa empresa construiu uma maquete na qual os edifícios foram apoiados em uma tábua retangular com dimensões 29{,}6 cm $\times$ 60 cm, de modo a restar uma margem de 4 cm entre os limites dos prédios e as bordas da tábua. Observe essas dimensões na figura a seguir, que ilustra a vista superior da maquete construída.
+
+\begin{center}
+  \includegraphics[width=8.1cm]{figuras/SAS-04-2023-q150-enunciado.png}
+\end{center}
+
+Sabe-se que a escala da maquete é de 1 : 250. Cada edifício desse centro comercial terá uma base de dimensões
+
+\begin{enumerate}[label=\Alph*)]
+  \item 54 m $\times$ 59 m.
+  \item 64 m $\times$ 64 m.
+  \item 54 m $\times$ 65 m.
+  \item 69 m $\times$ 74 m.
+  \item 74 m $\times$ 75 m.
+\end{enumerate}
+\label{qe84}
+\end{blocoquestao}
+
+% ===== Questão 85 - [SAS/05/2023] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q163/05/2023]}}\label{qs85}
+Um artista plástico pintou 10 telas quadradas e as apresentou enfileiradas em uma exposição. Essas telas têm tamanhos distintos, sendo a primeira com lados medindo 10 cm, a segunda com lados medindo 15 cm, a terceira com lados medindo 20 cm, e assim sucessivamente.
+
+Seguindo esse padrão, a medida do lado da oitava tela é, em cm, de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 45.
+  \item 50.
+  \item 55.
+  \item 60.
+  \item 65.
+\end{enumerate}
+\label{qe85}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 86 - [SAS/06/2023] - Questão 178 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q178/06/2023]}}\label{qs86}
+Uma empresa de moda lançou uma nova coleção de roupas em janeiro de determinado ano. O gráfico a seguir exibe as vendas mensais dessa nova coleção, em milhar de peça, registradas no primeiro quadrimestre desse ano.
+
+\begin{center}\textbf{Vendas mensais da nova coleção no primeiro quadrimestre}\end{center}
+
+\begin{center}\textbf{do ano de lançamento}\end{center}
+
+\begin{center}
+  \includegraphics[width=10.0cm]{figuras/SAS-06-2023-q178-enunciado.png}
+\end{center}
+
+Segundo testes de mercado, a expectativa é de que, a partir do terceiro mês, a venda mensal das peças siga crescendo conforme uma progressão geométrica.
+
+Nessas condições, a expectativa para o número de peças a serem vendidas no mês de outubro desse ano é, em milhão, de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4{,}50.
+  \item 6{,}30.
+  \item 38{,}40.
+  \item 40{,}96.
+  \item 656{,}10.
+\end{enumerate}
+\label{qe86}
+\end{blocoquestao}
+
+% ===== Questão 87 - [SAS/01/2022] - Questão 160 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q160/01/2022]}}\label{qs87}
+Os moradores de uma zona rural solicitaram, por meio do envio de um projeto, a instalação de iluminação pública em uma estrada de 850 m que dá acesso à igreja da região. Após a solicitação, a Secretaria Municipal de Serviços Públicos enviou o projeto para análise e aprovação. O projeto proposto pelos moradores previa a instalação de 25 postes de iluminação igualmente espaçados e fixados do mesmo lado da estrada onde se encontra a igreja, sendo o primeiro poste instalado a 10 m da igreja e o último a 850 m dela. Sabe-se que um dos critérios para a aprovação de um projeto de iluminação pública é que a distância entre dois postes consecutivos seja de, no mínimo, 35 m e de, no máximo, 40 m.
+
+Considerando apenas o critério descrito, o projeto enviado pelos moradores será
+
+\begin{enumerate}[label=\Alph*)]
+  \item reprovado, pois a distância entre dois postes consecutivos é de 32 m.
+  \item reprovado, pois a distância entre dois postes consecutivos é de 33 m.
+  \item reprovado, pois a distância entre dois postes consecutivos é de 34 m.
+  \item aprovado, pois a distância entre dois postes consecutivos é de 35 m.
+  \item aprovado, pois a distância entre dois postes consecutivos é de 36 m.
+\end{enumerate}
+\label{qe87}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 88 - [SAS/04/2022] - Questão 158 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q158/04/2022]}}\label{qs88}
+Em 5 de junho de 2012, a Solar Dynamics Observatory (SDO) coletou imagens de um dos eventos solares previsíveis mais raros – o trânsito de Vênus pela face do Sol. Esse evento dura cerca de 6 horas e acontece em intervalos de oito anos de diferença, que estão separados uns dos outros por 105 e 121 anos.
+
+\begin{flushright}\footnotesize Disponível em: https://solarsystem.nasa.gov. Acesso em: 14 mar. 2022. (adaptado)\end{flushright}
+
+Considere que os anos 1762, 1770, 1875 e 1883 formam uma sequência de trânsitos e que o trânsito anterior ao do ano de 2012 ocorreu em 2004.
+
+Após 2012, os três próximos anos de ocorrência desse evento são
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2020, 2028 e 2036.
+  \item 2020, 2125 e 2133.
+  \item 2117, 2125 e 2246.
+  \item 2117, e 2327.
+  \item 2133, 2254 e 2375.
+\end{enumerate}
+\label{qe88}
+\end{blocoquestao}
+
+% ===== Questão 89 - [Somos/01/2022] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q168/01/2022]}}\label{qs89}
+Helder está estudando para prestar vestibular e fez um cronograma do número de horas que deverá estudar em cada dia da semana. Ele começa estudando n horas no domingo e determina que nos outros dias da semana ele estudaria quinze minutos a mais do que estudou no dia anterior. No domingo seguinte, ele voltaria a estudar as n horas iniciais.
+
+Considerando que na quarta-feira Helder estudou quatro horas, o valor de n é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3 horas e 15 minutos.
+  \item 3 horas e 30 minutos.
+  \item 3 horas e 45 minutos.
+  \item 4 horas e 15 minutos.
+  \item 4 horas e 30 minutos.
+\end{enumerate}
+\label{qe89}
+\end{blocoquestao}
+
+% ===== Questão 90 - [Bernoulli/08/2021] - Questão 173 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q173/08/2021]}}\label{qs90}
+Um grupo de cientistas está avaliando o padrão de crescimento de uma colônia de bactérias de acordo com a temperatura do líquido no qual elas estão inseridas. Para isso, essa colônia foi dividida em n recipientes. O primeiro recipiente é mantido a uma temperatura de 5{,}0 °C, sendo que a cada próximo recipiente a temperatura é aumentada em 0{,}5 °C. Sabe-se que os recipientes se encontram alinhados por valor crescente de temperatura, sendo $n=1$ a posição do primeiro recipiente.
+
+Dessa maneira, para se determinar a temperatura do recipiente de posição n, pode ser usada a expressão:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $a_n=-4{,}5+5{,}0n$
+  \item $a_n=-0{,}5+5{,}0n$
+  \item $a_n=4{,}5+0{,}5n$
+  \item $a_n=5{,}0+0{,}5n$
+  \item $a_n=5{,}5-0{,}5n$
+\end{enumerate}
+\label{qe90}
+\end{blocoquestao}
+% ===== Questão 91 - [Poliedro/02/2021] - Questão 162 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q162/02/2021]}}\label{qs91}
+Dados da edição 2020 do infográfico \textit{Data Never Sleeps} (``Dados nunca dormem'', em tradução livre) da Domo, empresa especializada em computação na nuvem, indicam que a população da internet (uma parte dos 7 bilhões de habitantes do planeta com acesso à rede) vem crescendo. Em 2020, eram 4{,}5 bilhões de pessoas com algum nível de acesso à internet, crescimento expressivo diante dos 4{,}3 bilhões estimados em 2018.
+
+\begin{center}
+  \includegraphics[width=7cm]{figuras/Poliedro-02-2021-q162-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize GARRETT, Filipe. ``O que acontece a cada minuto na internet? Estudo traz dados surpreendentes''. Disponível em: https://www.techtudo.com.br. Acesso em: 2 set. 2020. (Adaptado)\end{flushright}
+
+Considere que, para cada ano subsequente a 2020, o aumento absoluto da população global da internet é constante e igual ao crescimento anual médio observado de 2014 a 2020.
+
+Em 2025, a população global da internet, em bilhões de pessoas, será igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5{,}750.
+  \item 6{,}375.
+  \item 10{,}750.
+  \item 17{,}166.
+  \item 23{,}500.
+\end{enumerate}
+\label{qe91}
+\end{blocoquestao}
+% ===== Questão 92 - [Poliedro/02/2021] - Questão 169 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q169/02/2021]}}\label{qs92}
+Os painéis solares são uma fonte cada vez mais importante de energia renovável que têm papel essencial no combate às mudanças climáticas. [...] A maioria dos fabricantes de energia solar afirma que os painéis solares têm vida útil de 25 anos.
+
+\begin{flushright}\footnotesize Disponível em: https://epocanegocios.globo.com. Acesso em: 25 ago. 2020. (Adaptado)\end{flushright}
+
+Certa empresa que atua no ramo de energia solar desde o início de 2010 produz 2,000 painéis solares por ano. Considere que a empresa manterá esse ritmo anual de produção pelo menos até 2050 e que a vida útil de um painel solar começa valer a partir do ano de sua produção.
+
+O número total de painéis solares produzidos por essa empresa, a partir de 2010, cuja vida útil se esgotará até o fim do ano de 2050 é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 30,000.
+  \item 32,000.
+  \item 34,000.
+  \item 80,000.
+  \item 82,000.
+\end{enumerate}
+\label{qe92}
+\end{blocoquestao}
+% ===== Questão 93 - [Poliedro/04/2021] - Questão 176 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q176/04/2021]}}\label{qs93}
+De acordo com certo programa de treinamento voltado para competições de 100 m rasos, o atleta faz determinado número de tiros de 100 m no primeiro dia de treino; no dia seguinte, ele faz dois tiros a mais do que no dia anterior, e assim sucessivamente, sem alterar o padrão de incremento no número diário de tiros de 100 m e sem ``pular'' dias de treino. Além disso, esse programa tem duração de 15 dias.
+
+Considere que, ao fazer o número de tiros de 100 m previstos para o 9º dia de treinamento, um corredor adepto desse programa corre uma distância total de 2{,}6 km.
+
+Qual é a distância total percorrida, em quilômetro, ao longo dos 15 dias de treinamento?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 32{,}2
+  \item 36{,}0
+  \item 37{,}5
+  \item 39{,}0
+  \item 40{,}0
+\end{enumerate}
+\label{qe93}
+\end{blocoquestao}
+% ===== Questão 94 - [Poliedro/04/2021] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q179/04/2021]}}\label{qs94}
+O projeto de um supermercado elaborado por uma arquiteta prevê a construção de um espaço para armazenar os carrinhos de compras. Nesse espaço, os carrinhos guardados ficarão encaixados uns nos outros, de modo a formarem fileiras. O primeiro carrinho de cada fileira ocupa 32 polegadas, e cada carrinho encaixado no anterior adiciona a medida de 1 pé ao comprimento total da fileira. Além disso, de acordo com o projeto, cada fileira de carrinhos deverá ter, no máximo, 375 cm de comprimento.
+
+Considere que 1 pé equivale a 12 polegadas e que 1 polegada equivale a 2{,}5 cm.
+
+De acordo com o projeto da arquiteta, qual é o número máximo de carrinhos de compras que cada fileira poderá comportar?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4
+  \item 5
+  \item 9
+  \item 10
+  \item 11
+\end{enumerate}
+\label{qe94}
+\end{blocoquestao}
+% ===== Questão 95 - [SAS/01/2021] - Questão 169 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q169/01/2021]}}\label{qs95}
+Durante a negociação de compra de um apartamento, a construtora propôs que o comprador pagasse uma entrada de R\$ 150,000{,}00 e que o saldo remanescente fosse parcelado ao longo de 350 prestações cujo valor decrescerá de modo linear, conforme o gráfico a seguir.
+
+\begin{center}
+  \includegraphics[width=7cm]{figuras/SAS-01-2021-q169-enunciado.png}
+\end{center}
+
+Considerando que o comprador aceite a proposta da construtora, o valor total pago por ele será
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 1,312,500{,}00.
+  \item R\$ 1,162,500{,}00.
+  \item R\$ 922,200{,}00.
+  \item R\$ 920,000{,}00.
+  \item R\$ 917,800{,}00.
+\end{enumerate}
+\label{qe95}
+\end{blocoquestao}
+% ===== Questão 96 - [SAS/02/2021] - Questão 178 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q178/02/2021]}}\label{qs96}
+A tabela a seguir traz alguns valores observados do Índice de Desenvolvimento da Educação Básica (Ideb) para o Ensino Médio, e as metas de notas para alguns anos.
+
+\begin{center}
+{\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|}
+\hline
+\multicolumn{16}{|c|}{\textbf{Ensino Médio}} \\ \hline
+ & \multicolumn{7}{c|}{\textbf{Ideb Observado}} & \multicolumn{8}{c|}{\textbf{Metas}} \\ \hline
+ & \textbf{2005} & \textbf{2007} & \textbf{2009} & \textbf{2011} & \textbf{2013} & \textbf{2015} & \textbf{2017} & \textbf{2007} & \textbf{2009} & \textbf{2011} & \textbf{2013} & \textbf{2015} & \textbf{2017} & \textbf{2019} & \textbf{2021} \\ \hline
+\textbf{Total} & 3{,}4 & 3{,}5 & 3{,}6 & 3{,}7 & 3{,}7 & 3{,}7 & 3{,}8 & 3{,}4 & 3{,}5 & 3{,}7 & 3{,}9 & 4{,}3 & 4{,}7 & 5{,}0 & 5{,}2 \\ \hline
+\multicolumn{16}{|c|}{\textbf{Dependência Administrativa}} \\ \hline
+\textbf{Estadual} & 3{,}0 & 3{,}2 & 3{,}4 & 3{,}4 & 3{,}4 & 3{,}5 & 3{,}5 & 3{,}1 & 3{,}2 & 3{,}3 & 3{,}6 & 3{,}9 & 4{,}4 & 4{,}6 & 4{,}9 \\ \hline
+\textbf{Privada} & 5{,}6 & 5{,}6 & 5{,}6 & 5{,}7 & 5{,}4 & 5{,}3 & 5{,}8 & 5{,}6 & 5{,}7 & 5{,}8 & 6{,}0 & 6{,}3 & 6{,}7 & 6{,}8 & 7{,}0 \\ \hline
+\textbf{Pública} & 3{,}1 & 3{,}2 & 3{,}4 & 3{,}4 & 3{,}4 & 3{,}5 & 3{,}5 & 3{,}1 & 3{,}2 & 3{,}4 & 3{,}6 & 4{,}0 & 4{,}4 & 4{,}7 & 4{,}9 \\ \hline
+\end{tabular}}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: http://ideb.inep.gov.br. Acesso em: 10 nov. 2020.\end{flushright}
+
+Sabe-se que a meta estabelecida para 2022 é 6, valor que corresponde a um sistema educacional de qualidade comparável ao dos países desenvolvidos.
+
+Partindo do último resultado total do Ideb observado apresentado na tabela, qual deve ser o acréscimo anual médio de nota para que a meta de 2022 seja alcançada?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}28
+  \item 0{,}44
+  \item 1{,}10
+  \item 1{,}40
+  \item 2{,}20
+\end{enumerate}
+\label{qe96}
+\end{blocoquestao}
+% ===== Questão 97 - [SAS/03/2021] - Questão 162 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q162/03/2021]}}\label{qs97}
+A tabela SAC é um sistema de amortização de financiamento que funciona de forma constante ao longo da transação. O valor da amortização nas parcelas mensais de financiamento se mantém igual ao longo de todo o pagamento, o que se altera é o valor mensal dos juros, que decresce até o fim da dívida.
+
+\begin{flushright}\footnotesize Disponível em: https://www.melhortaxa.com.br. Acesso em: 18 dez. 2020.\end{flushright}
+
+No sistema SAC, o valor da amortização é calculado dividindo-se o valor a ser financiado pela quantidade de parcelas. Por sua vez, os juros são calculados sempre sobre o saldo devedor. Finalmente, o valor da parcela corresponde à soma entre o valor da amortização e o valor dos juros.
+
+Considere que um casal está analisando a possibilidade de financiar, junto a um banco que opera de acordo com a tabela SAC, um imóvel no valor V, em real, com taxa mensal de juros i, dividindo o pagamento em 99 parcelas mensais.
+
+Caso esse casal realize o financiamento, o valor total, em real, a ser pago por ele será
+
+\begin{enumerate}[label=\Alph*)]
+  \item $V\cdot(1+50i)$
+  \item $V\cdot(1+99i)$
+  \item $V\cdot(1+100i)$
+  \item $V\cdot(1+i)^{99}$
+  \item $V\cdot(1+i)^{100}$
+\end{enumerate}
+\label{qe97}
+\end{blocoquestao}
+% ===== Questão 98 - [SAS/04/2021] - Questão 154 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q154/04/2021]}}\label{qs98}
+Uma pessoa negociou o pagamento de uma dívida dividindo-a em nove parcelas de valores decrescentes, de modo que a diferença entre quaisquer duas parcelas consecutivas fosse constante. Sabe-se que o valor da última parcela ficou em R\$ 450{,}00, o equivalente a 10\% da soma entre os valores das parcelas anteriores.
+
+Qual é o valor da primeira parcela?
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 550{,}00
+  \item R\$ 650{,}00
+  \item R\$ 675{,}00
+  \item R\$ 4,500{,}00
+  \item R\$ 4,950{,}00
+\end{enumerate}
+\label{qe98}
+\end{blocoquestao}
+% ===== Questão 99 - [SAS/05/2021] - Questão 169 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q169/05/2021]}}\label{qs99}
+Aos interessados em comprar uma propriedade nas Bahamas, a maior ilha privada da região será listada à venda por meio de um leilão. Embora não exista um lance mínimo, a expectativa é de que os valores já comecem altos, com US\$ 19{,}5 milhões, cerca de R\$ 110 milhões, de acordo com a Concierge Auctions, casa de leilões que detém a venda.
+
+\begin{flushright}\footnotesize Disponível em: https://www.uol.com.br. Acesso em: 15 abr. 2021. (adaptado)\end{flushright}
+
+Considere que, em leilões de grandes propriedades, os valores são dados com aumentos de, no mínimo, R\$ 2{,}5 milhões em cada lance, e que a maior ilha das Bahamas tenha sido arrematada no décimo sexto lance.
+
+Supondo que de um lance para outro o incremento tenha sido mínimo, o arrematante comprou a ilha pelo valor, em milhão de real, de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 32{,}0.
+  \item 57{,}0.
+  \item 147{,}5.
+  \item 206{,}0.
+  \item 612{,}0.
+\end{enumerate}
+\label{qe99}
+\end{blocoquestao}
+% ===== Questão 100 - [SAS/06/2021] - Questão 158 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q158/06/2021]}}\label{qs100}
+Uma arquiteta está projetando o espaço onde ficarão armazenados os carrinhos de compras de um supermercado em construção. Nesse espaço, os carrinhos são guardados encaixados, formando fileiras. O primeiro carrinho de cada fileira ocupa 32 polegadas, e cada carrinho encaixado no anterior adiciona a medida de 1 pé ao comprimento total da fileira. De acordo com o projeto da arquiteta, cada fileira de carrinhos deverá ter, no máximo, 375 cm de comprimento.
+
+Considere que 1 pé equivale a 12 polegadas e que 1 polegada equivale a 2{,}5 cm.
+
+Conforme o projeto da arquiteta, qual o número máximo de carrinhos de compras que cada fileira poderá comportar?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4
+  \item 5
+  \item 9
+  \item 10
+  \item 11
+\end{enumerate}
+\label{qe100}
+\end{blocoquestao}
+% ===== Questão 101 - [SAS/06/2021] - Questão 167 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q167/06/2021]}}\label{qs101}
+Um ciclista que treina diariamente deseja seguir um treino nos seus próximos oito dias de pedaladas a fim de atingir as seguintes metas.
+\begin{itemize}
+  \item Pedalar 10 km no primeiro dia e aumentar a distância de forma constante nos dias restantes;
+  \item Ao final do quarto dia, ter pedalado um total de 75 km no mínimo;
+  \item Ao final do oitavo dia, ter pedalado entre 200 km e 250 km.
+\end{itemize}
+
+As opções de treino que o ciclista possui estão indicadas a seguir.
+\begin{itemize}
+  \item Treino 1: aumentar a distância diária em 3 km.
+  \item Treino 2: aumentar a distância diária em 4 km.
+  \item Treino 3: aumentar a distância diária em 5 km.
+  \item Treino 4: aumentar a distância diária em 6 km.
+  \item Treino 5: aumentar a distância diária em 7 km.
+\end{itemize}
+
+Para atender às metas estabelecidas, o ciclista deverá optar pelo treino
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 2.
+  \item 3.
+  \item 4.
+  \item 5.
+\end{enumerate}
+\label{qe101}
+\end{blocoquestao}
+% ===== Questão 102 - [Poliedro/Digital 02/2020] - Questão 69 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q69/Digital 02/2020]}}\label{qs102}
+Uma máquina foi comprada para produzir certo tipo de parafuso. Para prolongar o desempenho da máquina nova, foi estruturada a seguinte produção:
+\begin{itemize}
+  \item 1º dia de produção: 1,000 parafusos.
+  \item 2º dia de produção: 1,350 parafusos.
+  \item 3º dia de produção: 1,700 parafusos.
+  \item[] $\vdots$
+  \item enésimo dia de produção: 6,950 parafusos.
+\end{itemize}
+Nessa linha de produção, o número de parafusos produzidos, até o enésimo dia, aumenta de um dia para o outro em 350 parafusos.
+
+Considere que o custo para produzir um parafuso seja de R\$ 1{,}05.
+
+Nos $n$ primeiros dias, o custo total da produção de parafusos dessa máquina foi igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 70,953{,}75.
+  \item R\$ 63,600{,}00.
+  \item R\$ 67,575{,}00.
+  \item R\$ 75,127{,}50.
+  \item R\$ 75,525{,}00.
+\end{enumerate}
+\label{qe102}
+\end{blocoquestao}
+% ===== Questão 103 - [Poliedro/Digital 02/2020] - Questão 76 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q76/Digital 02/2020]}}\label{qs103}
+A moeda de certo país tem sua unidade monetária representada pelo símbolo D\$. No gráfico, a seguir, tem-se a cotação do dólar nesse país nos cinco primeiros meses de 2019.
+
+\begin{center}
+  \includegraphics[width=0.45\linewidth]{figuras/Poliedro-Digital-02-2020-q76-enunciado.png}
+\end{center}
+
+Sabe-se que a cotação do dólar, no mês de junho, foi igual à média aritmética das duas maiores cotações dos meses anteriores de 2019. Segundo analistas de mercado, a cotação do dólar, em D\$, manterá tendência de alta, e a terça parte do aumento na cotação de maio para junho, em D\$, permanecerá constante nos meses subsequentes a junho.
+
+Se essa tendência de aumento se verificar, então a cotação do dólar, em D\$, será igual à maior cotação mensal do primeiro semestre de 2019, na cotação mensal do mês de
+
+\begin{enumerate}[label=\Alph*)]
+  \item julho de 2019.
+  \item agosto de 2019.
+  \item setembro de 2019.
+  \item novembro de 2019.
+  \item setembro de 2020.
+\end{enumerate}
+\label{qe103}
+\end{blocoquestao}
+% ===== Questão 104 - [Poliedro/Digital 03/2020] - Questão 63 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q63/Digital 03/2020]}}\label{qs104}
+Um \textit{site} de estatísticas de futebol analisou o número de gols feitos ao longo da carreira de um atacante que se aposentou precocemente aos 31 anos devido a uma lesão. Esse jogador começou a carreira profissional aos 17 anos, e marcou 3 gols com essa idade. Com 18 anos, marcou 7 gols; com 19, 11 gols; e assim por diante, mantendo esse padrão até os 30 anos. Sabe-se ainda que, com 31 anos, ele não marcou gols antes de sofrer a lesão.
+
+Quantos gols esse jogador marcou ao longo de sua carreira profissional?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 351
+  \item 377
+  \item 406
+  \item 434
+  \item 465
+\end{enumerate}
+\label{qe104}
+\end{blocoquestao}
+% ===== Questão 105 - [Poliedro/Digital 05/2020] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q137/Digital 05/2020]}}\label{qs105}
+Logo após seu casamento, um casal irá financiar a compra de um imóvel. O valor do financiamento é de R\$ 240\,000{,}00, que será pago em 300 prestações mensais, com taxa de juros efetiva de 1\% ao mês. A primeira prestação será paga um mês após a liberação dos recursos, e o valor da prestação mensal é de R\$ 800{,}00 mais juro de 1\% sobre o saldo devedor (valor devido antes do pagamento). Note que, a cada pagamento, o saldo devedor é reduzido em exatamente R\$ 800{,}00, ou seja, os valores pagos como juros não são considerados para a amortização da dívida. Além disso, considere que o casal pagará as prestações sempre em dia.
+
+O valor a ser pago pelo casal na décima primeira prestação será
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 3\,200{,}00.
+  \item R\$ 3\,120{,}00.
+  \item R\$ 3\,112{,}00.
+  \item R\$ 2\,960{,}00.
+  \item R\$ 2\,880{,}00.
+\end{enumerate}
+\label{qe105}
+\end{blocoquestao}
+% ===== Questão 106 - [Poliedro/Digital 05/2020] - Questão 170 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q170/Digital 05/2020]}}\label{qs106}
+Em um armário de almoxarifado, pretende-se guardar baldes idênticos, de modo que eles formem uma única pilha. A imagem a seguir mostra 7 desses baldes empilhados, bem como a altura dessa pilha e a de um dos baldes que a compõe.
+
+\begin{center}
+  \includegraphics[width=0.42\linewidth]{figuras/Poliedro-Digital-05-2020-q170-enunciado.png}
+\end{center}
+
+A altura mínima, em centímetro, que o armário do almoxarifado deve ter para acomodar uma pilha com 18 baldes é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 75{,}6.
+  \item 83{,}2.
+  \item 101{,}2.
+  \item 111{,}4.
+  \item 115{,}6.
+\end{enumerate}
+\label{qe106}
+\end{blocoquestao}
+% ===== Questão 107 - [SAS/02/2020] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q155/02/2020]}}\label{qs107}
+Inajá, no noroeste do Paraná, está em situação de epidemia de dengue, de acordo com o boletim divulgado nesta terça-feira (24) pela Secretaria de Saúde do Paraná. O boletim semanal registra 454 casos confirmados da dengue no estado. São 100 casos a mais do que na semana anterior.
+
+\begin{flushright}\footnotesize INAJÁ está em estado de epidemia de dengue, indica boletim. \textit{G1}, 24 set. 2019. Disponível em: http://g1.globo.com. Acesso em: 11 nov. 2019. (adaptado)\end{flushright}
+
+Um cientista prevê que, se nenhuma ação for tomada pela prefeitura e pela população, a cada semana, a quantidade de registros de casos confirmados terá um aumento igual à variação verificada nas duas semanas analisadas.
+
+Nesse caso, após quantas semanas, contando a partir da semana do dia 24, a quantidade semanal de registros ultrapassará a marca de 2,000 casos confirmados?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4
+  \item 15
+  \item 16
+  \item 17
+  \item 21
+\end{enumerate}
+\label{qe107}
+\end{blocoquestao}
+% ===== Questão 108 - [SAS/02/2020] - Questão 158 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q158/02/2020]}}\label{qs108}
+\begin{center}\textbf{Faixa de travessia de pedestres}\end{center}
+
+Indica a área da pista onde os pedestres devem executar a travessia. A faixa de travessia tem poder regulamentador próprio, previsto no CTB (Código de Trânsito Brasileiro), e, em especial, estabelece a prioridade de passagem dos pedestres em relação aos veículos, exceto nos locais com sinalização semafórica de controle de passagem.
+
+\textbf{Características:}
+\begin{itemize}
+  \item cor: branca;
+  \item tipo: zebrada;
+  \item constituída de linhas paralelas com largura de 0{,}40 m, espaçadas de 0{,}60 m.
+\end{itemize}
+
+\begin{center}
+  \includegraphics[width=0.6\linewidth]{figuras/SAS-02-2020-q158-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize SÃO PAULO (Estado). Companhia de Engenharia de Tráfego. Espaço Cicloviário. \textit{In: Manual de Sinalização Urbana}. São Paulo: dez. 2014. v. 13. Disponível em: http://www.cetsp.com.br. Acesso em: 23 fev. 2019. (adaptado)\end{flushright}
+
+Em uma pista com 6{,}60 m de largura, será pintada uma faixa de pedestre do tipo zebrada, sendo que a primeira e a última linhas paralelas ficarão a uma distância de 0{,}10 m das bordas da pista.
+
+Qual é a quantidade máxima de linhas paralelas que essa faixa poderá ter?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6
+  \item 7
+  \item 10
+  \item 11
+  \item 16
+\end{enumerate}
+\label{qe108}
+\end{blocoquestao}
+% ===== Questão 109 - [SAS/03/2020] - Questão 141 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q141/03/2020]}}\label{qs109}
+A divulgação dos dados preliminares da variação do PIB brasileiro no segundo trimestre confirma o ritmo lento da retomada do crescimento da economia do país. O Instituto Brasileiro de Economia, da Fundação Getúlio Vargas (IBRE/FGV), divulgou em seu Boletim de Macroeconomia (Monitor do PIB/FGV) os dados da variação do PIB no segundo trimestre.
+
+\begin{center}
+  \includegraphics[width=0.9\linewidth]{figuras/SAS-03-2020-q141-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize LOPES, Vivaldo. A economia do país respira. \textit{RDNews}, 23 ago. 2018. Disponível em: https://www.rdnews.com.br. Acesso em: 6 dez. 2019. (adaptado)\end{flushright}
+
+Considere que a taxa de variação do PIB apresentada desde dezembro de 2017 tenha se mantido constante a partir de então.
+
+O número de meses decorridos, a partir de junho de 2018, para que essa taxa volte ao mesmo patamar de março de 2017 é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 36.
+  \item 33.
+  \item 30.
+  \item 27.
+  \item 24.
+\end{enumerate}
+\label{qe109}
+\end{blocoquestao}
+% ===== Questão 110 - [SAS/03/2020] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q168/03/2020]}}\label{qs110}
+Um acidente de trânsito em uma rodovia federal impediu a utilização de uma das faixas da via do início do quilômetro 245 até o início do quilômetro 250. Para realizar a interdição da faixa, a polícia rodoviária federal utilizou, ao longo desse trecho, cones igualmente espaçados.
+
+Sabendo que a largura da base de cada cone é de 50 cm e que a distância entre as bases de um cone e outro é de 3{,}5 m, o número máximo de cones utilizados pela polícia rodoviária federal foi de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 62.
+  \item 70.
+  \item 1,250.
+  \item 1,500.
+  \item 2,500.
+\end{enumerate}
+\label{qe110}
+\end{blocoquestao}
+% ===== Questão 111 - [SAS/04/2020] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q142/04/2020]}}\label{qs111}
+A amortização é um processo de redução de uma dívida através de pagamentos periódicos e definidos com antecedência, ou seja, ao amortizar uma dívida, o valor do saldo devedor vai diminuindo progressivamente, até que ele seja quitado.
+\begin{flushright}\footnotesize Disponível em: https://www.sunoresearch.com.br. Acesso em: 15 maio. 2020. (adaptado)\end{flushright}
+
+Um cliente de uma imobiliária amortizou o financiamento de um imóvel no valor de R\$ 400,000{,}00. Sabe-se que, nesse financiamento, o cliente deu uma entrada de R\$ 120,000{,}00 e dividiu o restante da dívida em 360 parcelas, pagas em seus devidos prazos, cujo valor, devido ao processo de amortização, decresce linearmente.
+
+Sabendo que a primeira parcela do financiamento foi de R\$ 2,459{,}43 e que a última foi de R\$ 782{,}45, o valor total de juros que será pago é
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 1,682{,}00.
+  \item R\$ 11,769{,}20.
+  \item R\$ 183,538{,}40.
+  \item R\$ 303,538{,}40.
+  \item R\$ 605,394{,}80.
+\end{enumerate}
+\label{qe111}
+\end{blocoquestao}
+% ===== Questão 112 - [SAS/04/2020] - Questão 156 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q156/04/2020]}}\label{qs112}
+Um jovem, a fim de aprimorar seus hábitos de leitura, traçou uma meta de ler certa quantidade de livros, de diferentes gêneros, em um ano. O primeiro livro escolhido para leitura foi de ficção científica e possuía 185 páginas.
+
+Para otimizar seu tempo e conseguir cumprir a meta estabelecida, o jovem leu esse livro em dias consecutivos de tal forma que, no primeiro dia, foram lidas 5 páginas e, do segundo dia em diante, ele aumentava 3 páginas na sua leitura diária em relação ao dia anterior.
+
+Considerando que o jovem seguiu esse cronograma até terminar de ler esse livro, o número de dias necessários para a conclusão da leitura foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10.
+  \item 30.
+  \item 32.
+  \item 60.
+  \item 61.
+\end{enumerate}
+\label{qe112}
+\end{blocoquestao}
+% ===== Questão 113 - [SAS/04/2020] - Questão 166 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q166/04/2020]}}\label{qs113}
+A Prova Brasil é uma avaliação para diagnóstico, em larga escala, desenvolvida pelo Instituto Nacional de Estudos e Pesquisas Educacionais Anísio Teixeira (Inep/MEC). Aplicada a cada dois anos, a prova tem o objetivo de avaliar a qualidade do ensino oferecido pelo sistema educacional brasileiro.
+\begin{flushright}\footnotesize Disponível em: http://portal.mec.gov.br. Acesso em: 20 fev. 2020. (adaptado)\end{flushright}
+
+Os dados a seguir exibem o percentual de alunos do 5\textsuperscript{o} ano da rede estadual de ensino que apresentaram aprendizado adequado em Matemática, de acordo com os resultados obtidos nas aplicações da Prova Brasil de 2013 a 2017.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/SAS-04-2020-q166-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: https://www.qedu.org.br. Acesso em: 20 fev. 2020. (adaptado)\end{flushright}
+
+Uma certa organização definiu uma meta determinando que, até 2021, pelo menos 70\% dos alunos brasileiros tenham o aprendizado adequado a seu ano escolar.
+
+Considerando que o crescimento percentual apresentado se manterá constante nos próximos anos, entre os alunos do 5\textsuperscript{o} ano da rede estadual de ensino e em relação ao aprendizado adequado em Matemática, a meta definida pela organização será
+
+\begin{enumerate}[label=\Alph*)]
+  \item atingida, pois o percentual de alunos com aprendizado adequado será de 72\%.
+  \item atingida, pois o percentual de alunos com aprendizado adequado será de 77\%.
+  \item atingida, pois o percentual de alunos com aprendizado adequado será de 82\%.
+  \item malsucedida, pois o percentual de alunos com aprendizado adequado será de 52\%.
+  \item malsucedida, pois o percentual de alunos com aprendizado adequado será de 62\%.
+\end{enumerate}
+\label{qe113}
+\end{blocoquestao}
+% ===== Questão 114 - [Poliedro/01/2019] - Questão 57 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q57/01/2019]}}\label{qs114}
+Uma decoração natalina será instalada no saguão de um edifício residencial. Entre os elementos decorativos, está prevista a montagem de uma árvore de Natal que consiste em um grande cone circular reto preso a um suporte metálico. Na superfície lateral desse cone, serão colocadas pequenas lâmpadas coloridas ligadas por fios elétricos instalados em sete níveis distintos, sendo que, em cada nível, as lâmpadas conectadas pelo fio formam uma circunferência situada em um plano paralelo aos planos das demais lâmpadas, conforme representam as faixas escuras na figura a seguir.
+
+\begin{center}
+  \includegraphics[width=0.3\linewidth]{figuras/Poliedro-01-2019-q57-enunciado.png}
+\end{center}
+
+Sabe-se que as faixas estão igualmente afastadas umas das outras, que o comprimento da menor circunferência formada por lâmpadas é igual a 0{,}5 m e que o comprimento da maior circunferência formada por lâmpadas (correspondente à base do cone) é igual a 2{,}3 m.
+
+Para formar todos os sete níveis de lâmpadas dessa árvore de Natal, sendo cada um desses níveis compostos de fios independentes e perfeitamente esticados ao redor da superfície do cone, em torno da qual completam uma única volta, o menor comprimento suficiente de fio, de valor inteiro, a ser utilizado na montagem da árvore é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5 m.
+  \item 7 m.
+  \item 10 m.
+  \item 14 m.
+  \item 20 m.
+\end{enumerate}
+\label{qe114}
+\end{blocoquestao}
+% ===== Questão 115 - [Poliedro/01/2019] - Questão 78 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q78/01/2019]}}\label{qs115}
+Um robô está programado para se deslocar em um plano cartesiano por meio de movimentos retilíneos. Durante um teste, o robô parte do ponto (0, 0) e percorre, sucessivamente e em forma de zigue-zague, os pontos (1, 1), (1, 0), (3, 2), (3, 0), (6, 3), (6, 0), (10, 4), mantendo o padrão apresentado no gráfico a seguir, cuja unidade de medida dos eixos está em metros.
+
+\begin{center}
+  \includegraphics[width=0.75\linewidth]{figuras/Poliedro-01-2019-q78-enunciado.png}
+\end{center}
+
+As coordenadas do ponto em que o robô chegará após se deslocar $55\left(1+\sqrt{2}\right)$ m são
+
+\begin{enumerate}[label=\Alph*)]
+  \item (55, 55).
+  \item (55, 10).
+  \item (10, 55).
+  \item (15, 5).
+  \item (55, 0).
+\end{enumerate}
+\label{qe115}
+\end{blocoquestao}
+% ===== Questão 116 - [Poliedro/01/2019] - Questão 86 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q86/01/2019]}}\label{qs116}
+Um amante de corridas de rua que estava há muito tempo sem treinar estabeleceu para si mesmo a meta de correr todos os dias até que completasse uma distância total de 105 km percorridos. No primeiro dia, ele conseguiu correr 25 km. Contudo, por conta do desgaste físico acumulado, ele correu 22 km no segundo dia, 19 km no terceiro e assim continuou com essas reduções sucessivas e constantes até completar os 105 km percorridos, correndo diariamente sem exceção.
+
+Quantos dias foram necessários para o corredor concluir a meta de 105 km percorridos?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5
+  \item 6
+  \item 10
+  \item 15
+  \item 35
+\end{enumerate}
+\label{qe116}
+\end{blocoquestao}
+% ===== Questão 117 - [SAS/01/2019] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q136/01/2019]}}\label{qs117}
+Em certa academia, há uma máquina com blocos de pesos cujas massas variam de 5 kg a 80 kg, seguindo uma progressão aritmética com razão 7{,}5 kg. Para selecionar um peso na máquina, deve-se encaixar uma alavanca no bloco correspondente. Para todos os blocos, exceto para o mais leve e o mais pesado, há outras duas posições de encaixe da alavanca. Selecionando-se uma dessas posições, acrescenta-se, respectivamente, 2{,}5 kg ou 5 kg ao peso escolhido.
+
+Nessas condições, a quantidade de configurações de pesos possíveis para a execução dos exercícios nessa máquina é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10.
+  \item 11.
+  \item 28.
+  \item 29.
+  \item 31.
+\end{enumerate}
+\label{qe117}
+\end{blocoquestao}
+% ===== Questão 118 - [SAS/03/2019] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q145/03/2019]}}\label{qs118}
+Com o objetivo de atrair clientes para a sessão de frutas, um comerciante lançou uma promoção no preço das maçãs. Inicialmente, o quilo da fruta custa R\$ 3{,}20, mas para cada 500 g adicionados ao quilo inicial na balança, o preço por quilo baixa em R\$ 0{,}15 até um limite de compra de 5 kg. Para compras acima desse limite, o preço por quilo permanece igual àquele com o último desconto aplicado.
+
+\begin{center}
+  \includegraphics[width=0.9\linewidth]{figuras/SAS-03-2019-q145-enunciado.png}
+\end{center}
+
+Uma pessoa que comprou 6 kg de maçã durante a promoção pagou
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 10{,}00.
+  \item R\$ 10{,}20.
+  \item R\$ 12{,}00.
+  \item R\$ 18{,}30.
+  \item R\$ 20{,}70.
+\end{enumerate}
+\label{qe118}
+\end{blocoquestao}
+% ===== Questão 119 - [SAS/04/2019] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q148/04/2019]}}\label{qs119}
+Uma pessoa possui um lago com peixes e deseja plantar árvores na área próxima. As árvores devem ficar a uma certa distância do lago, pois as folhas que caem prejudicam o bem-estar das espécies de peixe.
+
+O dono do terreno pretende plantar seis árvores enfileiradas perpendicularmente ao lago, de modo que as árvores localizadas na primeira e na sexta posição estejam, respectivamente, mais próxima e mais distante do lago. A árvore localizada na sexta posição estará a 27 m de distância do lago, e a soma da menor distância de cada árvore em relação ao lago é de 102 m. A distância entre duas árvores consecutivas será sempre a mesma.
+
+Desconsiderando a espessura dessas árvores, a distância, em metro, entre árvores consecutivas será
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2.
+  \item 4.
+  \item 7.
+  \item 10.
+  \item 17.
+\end{enumerate}
+\label{qe119}
+\end{blocoquestao}
+% ===== Questão 120 - [SAS/06/2019] - Questão 152 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q152/06/2019]}}\label{qs120}
+Certa lâmpada tem a estrutura formada por uma casca semiesférica e uma base circular composta por LEDs, conforme a imagem a seguir.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/SAS-06-2019-q152-enunciado.png}
+\end{center}
+
+Para cada 1 cm de raio cria-se um anel com $5 \cdot r$ unidades de LED, em que $r$ é o raio da circunferência formada pelo anel.
+
+A quantidade de LEDs necessários para compor uma lâmpada cujo diâmetro da base mede 8 cm é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 20.
+  \item 30.
+  \item 50.
+  \item 75.
+  \item 80.
+\end{enumerate}
+\label{qe120}
+\end{blocoquestao}
+% ===== Questão 121 - [Poliedro/01/2018] - Questão 50 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q50/01/2018]}}\label{qs121}
+Ao visitar uma loja de brinquedos, Nícolas observou um quebra-cabeça, composto de figuras geométricas, em que as três primeiras peças estavam dispostas conforme mostrado a seguir.
+
+\begin{center}
+  \includegraphics[width=0.42\linewidth]{figuras/Poliedro-01-2018-q50-enunciado.png}
+\end{center}
+
+Nícolas associou essas peças a uma sequência numérica e calculou que a centésima peça dessa sequência teria
+
+\begin{enumerate}[label=\Alph*)]
+  \item 199 lados.
+  \item 200 lados.
+  \item 201 lados.
+  \item 202 lados.
+  \item 203 lados.
+\end{enumerate}
+\label{qe121}
+\end{blocoquestao}
+% ===== Questão 122 - [Poliedro/02/2018] - Questão 47 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q47/02/2018]}}\label{qs122}
+Uma empresa adquiriu uma máquina nova para produzir determinado tipo de peça. Para testar a eficiência dessa máquina, a produção diária foi variada uniformemente, de modo que, no primeiro dia, foram produzidas 6 peças, no segundo dia, 18 peças; no terceiro dia, 30 peças, e assim sucessivamente.
+
+Considerando que, durante os primeiros 365 dias, a função $P = P(n)$ fornece o número de peças produzidas pela máquina no $n$-ésimo dia, dois dos elementos que pertencem ao conjunto imagem de $P$ são
+
+\begin{enumerate}[label=\Alph*)]
+  \item 222 e 228.
+  \item 270 e 275.
+  \item 342 e 366.
+  \item 384 e 390.
+  \item 690 e 694.
+\end{enumerate}
+\label{qe122}
+\end{blocoquestao}
+% ===== Questão 123 - [Poliedro/03/2018] - Questão 49 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q49/03/2018]}}\label{qs123}
+Na conta de energia das casas de uma cidade, cobra-se R\$ 0{,}50 por kWh consumido, mais uma tarifa de iluminação pública, que é reajustada a cada mês.
+
+No mês de janeiro, a tarifa de iluminação pública foi de R\$ 10{,}00 e a conta de energia de determinada casa dessa cidade foi de R\$ 60{,}00. No mês de fevereiro, a tarifa de iluminação pública foi de R\$ 12{,}00, e o consumo dessa mesma casa foi de 110 kWh.
+
+Considerando que o aumento mensal da tarifa de iluminação pública se manteve constante ao longo do primeiro semestre, assim como o crescimento mensal do consumo, em kWh, da casa mencionada, pode-se afirmar que a conta de energia elétrica dessa casa no mês de junho custou
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 67{,}00.
+  \item R\$ 75{,}00.
+  \item R\$ 87{,}00.
+  \item R\$ 95{,}00.
+  \item R\$ 102{,}00.
+\end{enumerate}
+\label{qe123}
+\end{blocoquestao}
+% ===== Questão 124 - [Poliedro/04/2018] - Questão 57 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q57/04/2018]}}\label{qs124}
+Em um armazém, existem 50 prateleiras enfileiradas em linha reta e distantes 2 m uma da outra. Três metros à frente da primeira prateleira, que está alinhada com todas, existe um almoxarifado. Todas as prateleiras e o almoxarifado estão alinhados e, em relação à prateleira número 1, todas as demais encontram-se de um lado e o almoxarifado do outro.
+
+Um operador de empilhadeiras carrega caixas desde o almoxarifado até cada prateleira para repor o estoque. Inicialmente, pega caixas no almoxarifado e as leva até a prateleira 1; depois, retorna ao almoxarifado para pegar caixas e levá-las até a prateleira 2, retorna ao almoxarifado para pegar as caixas e levá-las até a prateleira 3, e assim por diante, até abastecer a 50ª prateleira. O esquema ilustrativo da situação descrita está representado a seguir.
+
+\begin{center}
+  \includegraphics[width=0.33\linewidth]{figuras/Poliedro-04-2018-q57-enunciado.png}
+\end{center}
+
+Desprezando as dimensões das prateleiras, quando o operador abastecer a última prateleira, antes de retornar ao almoxarifado, a empilhadeira terá percorrido
+
+\begin{enumerate}[label=\Alph*)]
+  \item 101 m.
+  \item 2,600 m.
+  \item 4,998 m.
+  \item 5,099 m.
+  \item 5,200 m.
+\end{enumerate}
+\label{qe124}
+\end{blocoquestao}
+% ===== Questão 125 - [Poliedro/04/2018] - Questão 75 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q75/04/2018]}}\label{qs125}
+Com o objetivo de se preparar para uma competição de natação, um nadador olímpico fez um plano de treino em que, a cada dia, ele aumentava a distância percorrida durante o nado em 200 m. Se no 12º dia de treino ele nadou 2,400 m, ele irá nadar 6,000 m, sua meta estabelecida, no
+
+\begin{enumerate}[label=\Alph*)]
+  \item 30º dia.
+  \item 32º dia.
+  \item 35º dia.
+  \item 38º dia.
+  \item 50º dia.
+\end{enumerate}
+\label{qe125}
+\end{blocoquestao}
+% ===== Questão 126 - [Poliedro/04/2018] - Questão 85 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q85/04/2018]}}\label{qs126}
+Fábio propôs um desafio ao pai dele: como mesada, em vez de receber 80 reais por semana durante quatro semanas, ele quer receber R\$ 1{,}00 no primeiro dia, R\$ 2{,}00 no segundo, R\$ 3{,}00 no terceiro, e assim por diante, até completar 30 dias. Seu pai não titubeou e aceitou o desafio.
+
+Sendo assim, a nova proposta de Fábio é, para ele,
+
+\begin{enumerate}[label=\Alph*)]
+  \item vantajosa, pois recebe 135 reais a mais.
+  \item vantajosa, pois recebe 145 reais a mais.
+  \item desvantajosa, pois recebe 145 reais a menos.
+  \item desvantajosa, pois recebe 135 reais a menos.
+  \item indiferente, pois recebe a mesma quantia.
+\end{enumerate}
+\label{qe126}
+\end{blocoquestao}
+% ===== Questão 127 - [SAS/01/2018] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q148/01/2018]}}\label{qs127}
+Uma pessoa endividou-se com uma empresa de telefonia e fez um acordo para pagar a dívida em oito parcelas decrescentes. A primeira parcela deve corresponder a 20\% do valor total da dívida, e cada parcela subsequente deve ser R\$ 30{,}00 mais barata que a parcela anterior.
+
+Em relação à primeira parcela do pagamento, a última parcela corresponderá a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2{,}5\%.
+  \item 5{,}0\%.
+  \item 12{,}5\%.
+  \item 15{,}0\%.
+  \item 25{,}0\%.
+\end{enumerate}
+\label{qe127}
+\end{blocoquestao}
+% ===== Questão 128 - [SAS/02/2018] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q180/02/2018]}}\label{qs128}
+Uma programadora elaborou um painel virtual de acesso a informações sobre cursos ofertados por uma universidade. O painel é composto por 13 células com formato de hexágono regular, que são perfeitamente justapostos e numerados conforme mostra a imagem.
+
+\begin{center}
+  \includegraphics[width=0.75\linewidth]{figuras/SAS-02-2018-q180-enunciado.png}
+\end{center}
+
+Para a construção do painel, foi criado um algoritmo que posiciona os centros das células com base na sequência numérica formada pelas distâncias horizontais do centro de cada hexágono até a margem esquerda do painel. Admita que L é a medida do lado dos hexágonos.
+
+Considerando a ordem exibida na imagem, a sequência numérica que originou o algoritmo usado na construção do painel é uma progressão
+
+\begin{enumerate}[label=\Alph*)]
+  \item aritmética de razão L.
+  \item aritmética de razão 2L.
+  \item aritmética de razão $\dfrac{L\sqrt{3}}{2}$.
+  \item geométrica alternada de razão $\dfrac{L}{2}$.
+  \item geométrica alternada de razão $L\sqrt{3}$.
+\end{enumerate}
+\label{qe128}
+\end{blocoquestao}
+% ===== Questão 129 - [SAS/03/2018] - Questão 139 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q139/03/2018]}}\label{qs129}
+\begin{center}\textbf{Por que as Olimpíadas acontecem a cada quatro anos?}\end{center}
+
+Para respeitar as origens dos Jogos da Grécia Antiga, que ocorriam a cada quatro anos, em Olímpia. Não à toa, o período de quatro anos entre as competições foi batizado de Olimpíada.
+
+Desde 1896, na primeira edição da Era Moderna, em Atenas, o intervalo de tempo é mantido [...].
+
+\begin{flushright}\footnotesize Por que as Olimpíadas acontecem a cada quatro anos? \textit{Superinteressante}, 21 dez. 2016. Disponível em: https://super.abril.com.br. Acesso em: 12 mar. 2018.\end{flushright}
+
+Em que ano a quinquagésima sexta edição das Olimpíadas será realizada?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2116
+  \item 2120
+  \item 2124
+  \item 2133
+  \item 2140
+\end{enumerate}
+\label{qe129}
+\end{blocoquestao}
+% ===== Questão 130 - [SAS/05/2018] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q136/05/2018]}}\label{qs130}
+Dois irmãos treinarão todos os dias, com treinos diferentes, para uma importante maratona. O irmão mais novo iniciará o treinamento correndo 4 quilômetros e aumentará, a cada dia, 2 quilômetros em relação ao total percorrido no dia anterior. Já o irmão mais velho iniciará com 7 quilômetros e aumentará, a cada dia, 1 quilômetro sobre o total percorrido no dia anterior.
+
+Sabendo-se que eles treinarão durante 7 dias, em relação ao irmão mais velho, a distância total percorrida pelo irmão mais novo será
+
+\begin{enumerate}[label=\Alph*)]
+  \item menor em 15 km.
+  \item maior em 15 km.
+  \item menor em 30 km.
+  \item igual em 40 km.
+  \item igual em 70 km.
+\end{enumerate}
+\label{qe130}
+\end{blocoquestao}
+% ===== Questão 131 - [SAS/05/2018] - Questão 143 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q143/05/2018]}}\label{qs131}
+A bateria de certo celular descarrega, em modo de descanso, 1\% a cada 10 minutos. Ao sair de casa, uma pessoa percebeu que a bateria do seu celular estava com 4\% da capacidade e que, devido à correria do trabalho e dos estudos, só conseguiria carregar o celular por 20 minutos a cada início de hora, recarregando 10\% da carga total da bateria em cada uma dessas vezes.
+
+Considerando que o celular foi mantido em modo de descanso, se essa pessoa saiu de casa às 7 horas da manhã, em que horário o celular dela estará com a bateria 100\% carregada?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 23h00min
+  \item 22h12min
+  \item 17h40min
+  \item 12h20min
+  \item 10h12min
+\end{enumerate}
+\label{qe131}
+\end{blocoquestao}
+% ===== Questão 132 - [SAS/02/2017] - Questão 93 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q93/02/2017]}}\label{qs132}
+Uma turma de 26 alunos participa de um jogo no qual deve ser construída uma sequência de símbolos. O primeiro aluno escolhe um símbolo, desenha-o em uma folha e mostra ao segundo aluno, que utiliza o mesmo símbolo para desenhar o próximo termo da sequência, a partir de um padrão numérico que não pode revelar a ninguém. O aluno seguinte vê os dois desenhos anteriores e tenta descobrir o padrão, desenhando o próximo termo da sequência, e assim sucessivamente. Os quatro primeiros alunos desenharam as figuras a seguir.
+
+\begin{center}
+  \includegraphics[width=0.6\linewidth]{figuras/SAS-02-2017-q93-enunciado.png}
+\end{center}
+
+Sabendo que todos os alunos conseguiram descobrir o padrão, quantos pontos o último desenhou?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 131
+  \item 130
+  \item 105
+  \item 104
+  \item 101
+\end{enumerate}
+\label{qe132}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Progressão Aritmética}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & E & 2 & A & 3 & C & 4 & D & 5 & B \\ \cline{1-10}
+6 & C & 7 & B & 8 & C & 9 & B & 10 & D \\ \cline{1-10}
+11 & C & 12 & E & 13 & E & 14 & C & 15 & B \\ \cline{1-10}
+16 & D & 17 & C & 18 & D & 19 & B & 20 & C \\ \cline{1-10}
+21 & B & 22 & E & 23 & C & 24 & B & 25 & A \\ \cline{1-10}
+26 & C & 27 & B & 28 & D & 29 & B & 30 & C \\ \cline{1-10}
+31 & C & 32 & C & 33 & C & 34 & E & 35 & C \\ \cline{1-10}
+36 & B & 37 & C & 38 & B & 39 & D & 40 & C \\ \cline{1-10}
+41 & D & 42 & C & 43 & C & 44 & C & 45 & C \\ \cline{1-10}
+46 & B & 47 & D & 48 & C & 49 & C & 50 & A \\ \cline{1-10}
+51 & E & 52 & D & 53 & D & 54 & C & 55 & B \\ \cline{1-10}
+56 & B & 57 & D & 58 & B & 59 & C & 60 & E \\ \cline{1-10}
+61 & C & 62 & D & 63 & B & 64 & B & 65 & D \\ \cline{1-10}
+66 & B & 67 & C & 68 & D & 69 & D & 70 & D \\ \cline{1-10}
+71 & B & 72 & C & 73 & C & 74 & E & 75 & C \\ \cline{1-10}
+76 & B & 77 & E & 78 & C & 79 & C & 80 & C \\ \cline{1-10}
+81 & E & 82 & B & 83 & A & 84 & A & 85 & A \\ \cline{1-10}
+86 & E & 87 & D & 88 & C & 89 & A & 90 & C \\ \cline{1-10}
+91 & A & 92 & C & 93 & B & 94 & D & 95 & D \\ \cline{1-10}
+96 & B & 97 & A & 98 & B & 99 & C & 100 & D \\ \cline{1-10}
+101 & D & 102 & D & 103 & C & 104 & C & 105 & B \\ \cline{1-10}
+106 & D & 107 & C & 108 & B & 109 & E & 110 & C \\ \cline{1-10}
+111 & D & 112 & A & 113 & E & 114 & C & 115 & E \\ \cline{1-10}
+116 & B & 117 & D & 118 & C & 119 & B & 120 & C \\ \cline{1-10}
+121 & C & 122 & C & 123 & D & 124 & D & 125 & A \\ \cline{1-10}
+126 & B & 127 & E & 128 & C & 129 & A & 130 & E \\ \cline{1-10}
+131 & B & 132 & E \\ \cline{1-4}
+\end{longtable}
+
+
+\end{document}

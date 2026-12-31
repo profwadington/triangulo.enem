@@ -1,0 +1,218 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{noto}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Ponto Médio - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Bernoulli/00/2026] - Questão 169 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q169/00/2026]}}\label{qs1}
+Para brincar com o seu filho em um dia de folga, um pai construiu um mapa do tesouro usando o plano cartesiano para representar o quintal da casa. O pai fez algumas marcações no chão do quintal para indicar os quadrantes, levou a criança até um ponto que determinou como a origem do plano cartesiano e entregou para o filho o mapa com as seguintes dicas:
+\begin{itemize}
+  \item há dois pontos $P_1$ e $P_2$ do plano cartesiano cujas coordenadas são, respectivamente, $(a,\ b)$ e $(c,\ d)$;
+  \item $P_1$ é o ponto do primeiro quadrante que é simétrico ao ponto $K = (-1,\ 6)$ em relação ao eixo das ordenadas;
+  \item $P_2$ é o ponto do segundo quadrante que é simétrico ao ponto $N = (5,\ -8)$ em relação à origem do sistema cartesiano;
+  \item o tesouro foi escondido no ponto médio do segmento de reta formado por $P_1$ e $P_2$.
+\end{itemize}
+
+De acordo com as dicas, em qual ponto do sistema cartesiano construído pelo pai no quintal o filho encontrará o tesouro?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $(-2,\ 7)$
+  \item $(4,\ -7)$
+  \item $(6,\ -2)$
+  \item $(6,\ -7)$
+  \item $(7,\ 4)$
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [Bernoulli/06/2026] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q177/06/2026]}}\label{qs2}
+Em uma determinada competição de futebol, caso os dois primeiros confrontos entre duas equipes terminem empatados, o terceiro jogo será realizado em um campo neutro. Os estádios dessas equipes estão localizados nos pontos P e Q, de coordenadas $(6,\ 2)$ e $(3,\ 9)$, respectivamente. As coordenadas dos cinco estádios disponíveis como campo neutro (I, II, III, IV e V) estão apresentadas na tabela a seguir:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Estádio} & \textbf{Coordenadas} \\ \hline
+I & $\left(4,\ \frac{11}{2}\right)$ \\ \hline
+II & $\left(\frac{9}{2},\ 5\right)$ \\ \hline
+III & $\left(\frac{9}{2},\ \frac{11}{2}\right)$ \\ \hline
+IV & $(5,\ 5)$ \\ \hline
+V & $(5,\ 6)$ \\ \hline
+\end{tabular}
+\end{center}
+
+Por questões democráticas, a partida será realizada no estádio mais próximo ao ponto médio entre os estádios dessas duas equipes.
+
+Com base nas informações apresentadas, essa partida será disputada no estádio
+
+\begin{enumerate}[label=\Alph*)]
+  \item I
+  \item II
+  \item III
+  \item IV
+  \item V
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+
+% ===== Questão 3 - [Bernoulli/06/2025] - Questão 139 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q139/06/2025]}}\label{qs3}
+No Brasil, o georreferenciamento de imóveis contém as coordenadas dos vértices que definem os limites de cada imóvel rural, com precisão posicional, a fim de retratar os casos de desmembramento, remembramento e mudança de titularidade. Os estudantes de uma turma de engenharia de agrimensura, numa simulação de georreferenciamento, usaram o plano cartesiano como referência para representar dois imóveis, um com limite em P(1, 2) e outro com limite em Q(7, 10), sendo as unidades expressas em metro. Em seguida, o professor solicitou que fosse determinado um ponto M sobre o segmento PQ que deveria ficar localizado exatamente à mesma distância desses dois pontos, a fim de servir como referência de limite entre as duas propriedades. As coordenadas do ponto M são dadas por
+
+\begin{enumerate}[label=\Alph*)]
+  \item (3, 4).
+  \item (4, 6).
+  \item (6, 8).
+  \item (2, 10).
+  \item (8, 12).
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+
+% ===== Questão 4 - [Bernoulli/07/2025] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q148/07/2025]}}\label{qs4}
+Em um determinado aplicativo de smartphone, dois amigos, Anderson e Bruna, informaram suas localizações e decidiram se encontrar em um restaurante localizado no ponto médio entre essas localizações:
+
+\begin{itemize}
+  \item Anderson: (–50, –20)
+  \item Bruna: (70, –40)
+\end{itemize}
+
+Dessa maneira, as coordenadas do restaurante em questão são:
+
+\begin{enumerate}[label=\Alph*)]
+  \item (10, –30).
+  \item (20, –20).
+  \item (25, –45).
+  \item (50, –30).
+  \item (70, –20).
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+
+% ===== Questão 5 - [Bernoulli/00/2024] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q180/00/2024]}}\label{qs5}
+O engenheiro responsável pela construção de um centro comercial apresentou o projeto aos sócios do estabelecimento em um plano cartesiano, em que os pontos A(2, 8) e B(5, 3) representam as duas entradas do centro comercial. A pedido dos sócios, o engenheiro incluiu no projeto um jardim no ponto médio entre as duas entradas. De acordo com o projeto do engenheiro, as coordenadas do ponto que representa o jardim é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item (3, 5)
+  \item (7, 11)
+  \item $\left(\dfrac{3}{2}, \dfrac{5}{2}\right)$
+  \item $\left(\dfrac{7}{2}, \dfrac{11}{2}\right)$
+  \item $\left(\dfrac{5}{2}, \dfrac{13}{2}\right)$
+\end{enumerate}
+\label{qe5}
+\end{blocoquestao}
+
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Ponto Médio}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & A & 2 & C & 3 & B & 4 & A & 5 & D \\ \cline{1-10}
+\end{longtable}
+
+
+\end{document}

@@ -1,0 +1,477 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{noto}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Quadriláteros - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Bernoulli/04/2021] - Questão 152 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q152/04/2021]}}\label{qs1}
+Uma empresa de construção civil adquiriu três lotes que compõem um quarteirão e solicitou que um técnico fizesse a vistoria do local para que a empresa decidisse qual deveria ser o melhor investimento a ser construído em cada lote. Os três lotes, I, II e III, podem ser vistos na imagem a seguir, em que as ruas A e B são paralelas e as ruas C e D são paralelas entre si e perpendiculares às ruas A e B.
+
+\begin{center}
+  \includegraphics[width=5.5cm]{figuras/Bernoulli-04-2021-q152-enunciado.png}
+\end{center}
+
+Uma das informações incluídas pelo técnico em seu relatório foi o formato dos lotes, sendo o lote I de formato retangular.
+
+De acordo com as informações, o lote II possui o formato de
+
+\begin{enumerate}[label=\Alph*)]
+  \item trapézio oblíquo.
+  \item trapézio retângulo.
+  \item trapézio isósceles.
+  \item pentágono regular.
+  \item prisma trapezoidal.
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+% ===== Questão 2 - [Bernoulli/06/2021] - Questão 165 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q165/06/2021]}}\label{qs2}
+Um artesão faz pingentes para brincos em formatos geométricos e expõe suas criações em um \textit{site} de vendas. Atualmente, ele possui cinco modelos diferentes de pingentes, apresentados no quadro a seguir:
+
+\begin{center}
+  \includegraphics[width=14cm]{figuras/Bernoulli-06-2021-q165-enunciado.png}
+\end{center}
+
+Todos os modelos de pingentes disponibilizados por esse artesão são classificados como
+
+\begin{enumerate}[label=\Alph*)]
+  \item losangos.
+  \item retângulos.
+  \item pentágonos.
+  \item quadriláteros.
+  \item paralelogramos.
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+% ===== Questão 3 - [Bernoulli/07/2021] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q148/07/2021]}}\label{qs3}
+O auditório de uma determinada escola possui o formato de um trapézio, com lados paralelos medindo 12 m e 20 m. Para facilitar a circulação dos presentes, entre dois grandes blocos de fileiras, há um corredor paralelo às bases desse trapézio. O \textit{layout} desse auditório com as dimensões principais está apresentado a seguir fora de escala.
+
+\begin{center}
+  \includegraphics[width=7.5cm]{figuras/Bernoulli-07-2021-q148-enunciado.png}
+\end{center}
+
+Dessa maneira, ao seguir a trajetória em destaque, nesse auditório, do ponto A até o ponto B, a distância percorrida, em metro, será de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 30.
+  \item 32.
+  \item 34.
+  \item 36.
+  \item 39.
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+% ===== Questão 4 - [Bernoulli/Extra/2021] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q155/Extra/2021]}}\label{qs4}
+Uma transportadora possui dois modelos de vagões: X e Y. Os desenhos, fora de escala, das vistas laterais desses vagões estão indicados a seguir, com as medidas principais:
+
+\begin{center}
+  \includegraphics[width=7cm]{figuras/Bernoulli-Extra-2021-q155-enunciado.png}
+\end{center}
+
+Considerando o formato e as medidas dos desenhos que representam a vista lateral dos vagões X e Y, eles podem ser classificados, respectivamente, em
+
+\begin{enumerate}[label=\Alph*)]
+  \item trapézio escaleno e trapézio equilátero.
+  \item trapézio equilátero e trapézio isósceles.
+  \item trapézio escaleno e trapézio isósceles.
+  \item trapézio retângulo e trapézio isósceles.
+  \item trapézio equilátero e trapézio retângulo.
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+% ===== Questão 5 - [Somos/03/2021] - Questão 178 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q178/03/2021]}}\label{qs5}
+O claustro é uma parte da arquitetura de um mosteiro, que consiste em quatro corredores que formam uma área com um jardim. Pensando em fazer uma maquete do claustro mostrado na imagem, um arquiteto iniciou um esboço a partir da figura geométrica formada pelos corredores que o delimitam.
+
+\begin{center}
+  \includegraphics[width=7.5cm]{figuras/Somos-03-2021-q178-enunciado.png}
+\end{center}
+
+O arquiteto iniciou o desenho a partir de um
+
+\begin{enumerate}[label=\Alph*)]
+  \item quadrilátero.
+  \item pentágono.
+  \item hexágono.
+  \item octógono.
+  \item triângulo.
+\end{enumerate}
+\label{qe5}
+\end{blocoquestao}
+% ===== Questão 6 - [Somos/05/2021] - Questão 174 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q174/05/2021]}}\label{qs6}
+Procurando investir em energia sustentável, uma montadora pretende instalar painéis solares em formato de quadriláteros no teto de seus carros, sendo um painel por automóvel. Para avaliar a viabilidade da tecnologia, será feito um teste com uma frota de 500 unidades, nas quais, por recomendações técnicas, serão instaladas placas com perímetro de 4,400 mm.
+
+\begin{flushright}\footnotesize Disponível em: www.inovacaotecnologica.com.br. Acesso em: 22 set. 2019 (adaptado).\end{flushright}
+
+Qual a maior área de painel solar que a montadora poderá utilizar em sua frota para respeitar as recomendações técnicas?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}10 m$^2$
+  \item 1{,}21 m$^2$
+  \item 2{,}20 m$^2$
+  \item 2{,}42 m$^2$
+  \item 4{,}84 m$^2$
+\end{enumerate}
+\label{qe6}
+\end{blocoquestao}
+% ===== Questão 7 - [SAS/02/2021] - Questão 146 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q146/02/2021]}}\label{qs7}
+Um marceneiro produz molduras quadradas para quadros utilizando peças de madeira em formato de trapézios isósceles congruentes entre si. A figura a seguir apresenta um exemplo de moldura produzida por esse marceneiro.
+
+\begin{center}
+  \includegraphics[width=3.8cm]{figuras/SAS-02-2021-q146-enunciado.png}
+\end{center}
+
+Para conseguir replicar a fabricação dessa moldura, o marceneiro anotou a medida do ângulo interno obtuso do trapézio isósceles que dá forma às peças.
+
+A medida, em grau, anotada pelo marceneiro foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item 45.
+  \item 90.
+  \item 120.
+  \item 135.
+  \item 225.
+\end{enumerate}
+\label{qe7}
+\end{blocoquestao}
+% ===== Questão 8 - [Bernoulli/05/2020] - Questão 178 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q178/05/2020]}}\label{qs8}
+Uma mansão foi construída no formato de um paralelogramo e, a pedido dos proprietários que queriam que no primeiro andar o piso das diagonais fosse diferente do restante do piso, o arquiteto solicitou ao seu auxiliar que medisse o comprimento das diagonais da propriedade.
+
+A figura a seguir mostra os dados coletados pelo auxiliar do arquiteto, em que as medidas estão em metros.
+
+\begin{center}
+  \includegraphics[width=0.6\linewidth]{figuras/Bernoulli-05-2020-q178-enunciado.png}
+\end{center}
+
+Sabendo que uma das informações que o arquiteto solicitou ao seu auxiliar foi a razão entre as medidas da diagonal menor e da diagonal maior, qual é o valor dessa razão de acordo com o que foi apresentado pelo auxiliar?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{3}{2}$
+  \item $\dfrac{6}{5}$
+  \item $\dfrac{5}{6}$
+  \item $\dfrac{2}{3}$
+  \item $\dfrac{1}{2}$
+\end{enumerate}
+\label{qe8}
+\end{blocoquestao}
+% ===== Questão 9 - [Bernoulli/06/2020] - Questão 149 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q149/06/2020]}}\label{qs9}
+A figura a seguir apresenta um modelo de brasão de armas de guerra, denominado lisonja, em que os ângulos adjacentes não são congruentes.
+
+\begin{center}
+  \includegraphics[width=0.22\linewidth]{figuras/Bernoulli-06-2020-q149-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: https://reidarmas.com. Acesso em: 24 jun. 2020.\end{flushright}
+
+O formato do contorno principal, sem a coroa, do modelo da lisonja apresentada na figura, é o de uma figura geométrica denominada
+
+\begin{enumerate}[label=\Alph*)]
+  \item losango.
+  \item quadrado.
+  \item prisma quadrangular.
+  \item triângulo escaleno.
+  \item trapézio isósceles.
+\end{enumerate}
+\label{qe9}
+\end{blocoquestao}
+% ===== Questão 10 - [Bernoulli/Extra I/2020] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q180/Extra I/2020]}}\label{qs10}
+Uma pessoa preparou uma gelatina para uma forma quadrada de base 15 cm $\times$ 15 cm. Para uma nova receita, ela usará uma forma com a mesma altura da quadrada, porém a base tem um formato de um trapézio retângulo, cuja medida da base menor e da altura desse trapézio possui a mesma medida do lado quadrado da primeira forma.
+
+Para calcular a quantidade de gelatina a mais que ela deveria fazer na segunda receita, ela mediu o perímetro da base da forma, que é igual a 90 cm.
+
+Sabendo que a diferença entre a medida da base maior e a medida do lado, que não é perpendicular às bases do trapézio, é igual a 10 cm, a medida desse lado é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 15 cm.
+  \item 20 cm.
+  \item 25 cm.
+  \item 35 cm.
+  \item 45 cm.
+\end{enumerate}
+\label{qe10}
+\end{blocoquestao}
+% ===== Questão 11 - [Bernoulli/Extra II/2020] - Questão 152 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q152/Extra II/2020]}}\label{qs11}
+A geometria é muito utilizada nas obras de arte. Construções com linhas paralelas e transversais permitem, por exemplo, a visualização de um efeito tridimensional em um quadro de duas dimensões. A figura a seguir apresenta um quadro de 1983 do artista Luiz Sacilotto.
+
+\begin{center}
+  \includegraphics[width=0.4\linewidth]{figuras/Bernoulli-Extra-II-2020-q152-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: www.leilaodearte.com. Acesso em: 25 maio 2020 (Adaptação).\end{flushright}
+
+Para a obtenção do efeito de profundidade no quadro, o artista Luiz Sacilotto utilizou, além de quadrados, quais figuras geométricas?
+
+\begin{enumerate}[label=\Alph*)]
+  \item Prismas.
+  \item Losangos.
+  \item Trapézios.
+  \item Pirâmides.
+  \item Triângulos.
+\end{enumerate}
+\label{qe11}
+\end{blocoquestao}
+% ===== Questão 12 - [Bernoulli/Extra II/2020] - Questão 157 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q157/Extra II/2020]}}\label{qs12}
+O denominado triângulo 3D é um desenho de ilusão de ótica. Um desenhista gráfico, ao ilustrar um desses triângulos, inseriu três linhas tracejadas para auxiliá-lo nos cálculos de área e de perímetro de cada parte da figura. Na divisão da imagem, foram formados alguns quadriláteros, conforme figura a seguir.
+
+\begin{center}
+  \includegraphics[width=0.55\linewidth]{figuras/Bernoulli-Extra-II-2020-q157-enunciado.png}
+\end{center}
+
+Após a divisão, o desenhista constatou que foram formados quantos paralelogramos na figura?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2
+  \item 3
+  \item 4
+  \item 5
+  \item 6
+\end{enumerate}
+\label{qe12}
+\end{blocoquestao}
+% ===== Questão 13 - [Poliedro/Digital 01/2020] - Questão 47 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q47/Digital 01/2020]}}\label{qs13}
+No projeto elaborado para a construção do telhado de uma residência, a vista frontal dessa estrutura tem o formato do trapézio isósceles ABCD, cujas bases medem 6 m e 14 m, conforme mostrado na figura a seguir. Além disso, a engenheira responsável pelo projeto determinou que seria necessário instalar sob o telhado duas vigas de sustentação, $\overline{EF}$ e $\overline{GH}$, respectivamente posicionadas sobre as bases médias dos trapézios ABCD e CDEF.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/Poliedro-Digital-01-2020-q47-enunciado.png}
+\end{center}
+
+Sabendo que essas vigas serão construídas aproveitando-se um único tronco de eucalipto, qual a menor medida, em metro, que esse tronco precisa ter?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 8
+  \item 10
+  \item 18
+  \item 20
+  \item 38
+\end{enumerate}
+\label{qe13}
+\end{blocoquestao}
+% ===== Questão 14 - [SAS/01/2020] - Questão 156 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q156/01/2020]}}\label{qs14}
+Para a construção de um mosaico, triângulos equiláteros foram justapostos às quatro faces de um quadrado. Em seguida, várias cópias da imagem gerada pela junção desses elementos são dispostas de modo que os espaços vazios entre elas resultem em losangos, conforme mostra a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=0.35\linewidth]{figuras/SAS-01-2020-q156-enunciado.png}
+\end{center}
+
+O menor ângulo interno de cada um desses losangos mede
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10°.
+  \item 15°.
+  \item 30°.
+  \item 45°.
+  \item 60°.
+\end{enumerate}
+\label{qe14}
+\end{blocoquestao}
+% ===== Questão 15 - [Bernoulli/03/2019] - Questão 138 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q138/03/2019]}}\label{qs15}
+Larissa decidiu construir sua própria pipa e, após assistir a alguns tutoriais na Internet, escolheu o modelo de um losango, cuja medida do ângulo maior é igual a 3 vezes a medida do ângulo menor.
+
+A diferença, em graus, entre a medida do maior e do menor ângulo é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 90.
+  \item 75.
+  \item 60.
+  \item 45.
+  \item 30.
+\end{enumerate}
+\label{qe15}
+\end{blocoquestao}
+% ===== Questão 16 - [Poliedro/01/2019] - Questão 81 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q81/01/2019]}}\label{qs16}
+Produzidos em diversos tamanhos, os blocos de concreto são bastante utilizados na demarcação de vias e na delimitação de áreas de circulação de veículos, auxiliando na organização e na segurança do trânsito.
+
+Um bloco de concreto com 30 cm de espessura e em forma de trapézio isósceles, cujas bases medem 2{,}1 m e 1{,}6 m, recebeu uma pintura especial para facilitar a sua visualização em um estacionamento. Para tanto, em uma de suas faces trapezoidais, foi pintado um triângulo isósceles preto, cujos lados congruentes correspondem às bissetrizes dos ângulos da base do trapézio, conforme mostrado a seguir.
+
+\begin{center}
+  \includegraphics[width=0.45\linewidth]{figuras/Poliedro-01-2019-q81-enunciado.png}
+\end{center}
+
+Além disso, as faces retangulares desse bloco de concreto foram pintadas de branco, com exceção da maior delas, que não recebeu pintura por estar em contato direto com o solo.
+
+A área do bloco de concreto que foi pintada de branco é de, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}5 m$^2$.
+  \item 0{,}7 m$^2$.
+  \item 1{,}0 m$^2$.
+  \item 1{,}6 m$^2$.
+  \item 1{,}8 m$^2$.
+\end{enumerate}
+\label{qe16}
+\end{blocoquestao}
+% ===== Questão 17 - [SAS/04/2019] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q155/04/2019]}}\label{qs17}
+Na Geometria Plana, losangos congruentes entre si, quando encaixados, podem criar a ilusão de ótica de vários cubos de mesmo tamanho juntos, como na figura a seguir. Tal composição é utilizada constantemente na arte e no artesanato.
+
+\begin{center}
+  \includegraphics[width=0.4\linewidth]{figuras/SAS-04-2019-q155-enunciado.png}
+\end{center}
+
+Qual deve ser a medida do menor ângulo interno do losango para que essa construção seja possível?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 30°
+  \item 40°
+  \item 60°
+  \item 70°
+  \item 90°
+\end{enumerate}
+\label{qe17}
+\end{blocoquestao}
+% ===== Questão 18 - [Poliedro/04/2018] - Questão 83 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q83/04/2018]}}\label{qs18}
+A prefeitura de uma cidade utilizou um terreno em forma de um quadrilátero, cujos lados são tangentes à circunferência inscrita nele, para a construção de uma praça, onde serão instalados vários aparelhos de ginástica específicos para idosos. Deseja-se cercar esta área, conforme mostra a figura:
+
+\begin{center}
+  \includegraphics[width=0.35\linewidth]{figuras/Poliedro-04-2018-q83-enunciado.png}
+\end{center}
+
+Assumindo que as medidas estão em metros, o perímetro do terreno é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 20 m.
+  \item 28 m.
+  \item 38 m.
+  \item 80 m.
+  \item 108 m.
+\end{enumerate}
+\label{qe18}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Quadriláteros}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & B & 2 & D & 3 & C & 4 & C & 5 & A \\ \cline{1-10}
+6 & B & 7 & D & 8 & C & 9 & A & 10 & C \\ \cline{1-10}
+11 & C & 12 & B & 13 & C & 14 & C & 15 & A \\ \cline{1-10}
+16 & C & 17 & C & 18 & D \\ \cline{1-6}
+\end{longtable}
+
+
+\end{document}

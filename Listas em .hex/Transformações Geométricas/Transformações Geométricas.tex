@@ -1,0 +1,1122 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{noto}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Transformações Geométricas - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Poliedro/01/2026] - Questão 149 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q149/01/2026]}}\label{qs1}
+A figura a seguir representa uma borboleta sobre um plano com dois eixos perpendiculares, $x$ e $y$.
+
+\begin{center}
+  \includegraphics[width=5.3cm]{figuras/Poliedro-01-2026-q149-enunciado.png}
+\end{center}
+
+A figura da borboleta tem centro no ponto C e sofrerá uma série de transformações isométricas sucessivas, indicadas a seguir:
+\begin{enumerate}[label=\Roman*.]
+  \item Reflexão em torno do eixo horizontal ($x$);
+  \item Reflexão em torno do eixo vertical ($y$);
+  \item Rotação de 90° no sentido anti-horário, com centro de rotação no ponto C' (centro da figura da borboleta após as transformações I e II).
+\end{enumerate}
+
+Qual imagem melhor representa a posição final da borboleta após as três transformações?
+
+% Alternativas em figura (A a E)
+\begin{center}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/Poliedro-01-2026-q149-alternativaA.png}} \hfill
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/Poliedro-01-2026-q149-alternativaB.png}} \hfill
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/Poliedro-01-2026-q149-alternativaC.png}} \hfill
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/Poliedro-01-2026-q149-alternativaD.png}} \hfill
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/Poliedro-01-2026-q149-alternativaE.png}}
+\end{center}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [SAS/01/2026] - Questão 176 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q176/01/2026]}}\label{qs2}
+No desenvolvimento de um novo sistema de design gráfico para uma plataforma educacional interativa, a equipe responsável ficou encarregada de testar a aplicação de transformações geométricas básicas em elementos gráficos no plano cartesiano. Para isso, definiu-se a modelagem de um triângulo simples, denominado triângulo T, conforme ilustra a figura a seguir, com as coordenadas A(2, 1), B(4, 1) e C(2, 3).
+
+\begin{center}
+  \includegraphics[width=5.7cm]{figuras/SAS-01-2026-q176-enunciado.png}
+\end{center}
+
+A proposta do projeto é permitir que o usuário movimente, gire e reflita figuras geometricamente, simulando transformações isométricas sem alterar as dimensões da figura original. A equipe de desenvolvimento deve analisar, após cada teste, se a forma e o tamanho da figura foram preservados, como é característico das isometrias. No primeiro teste, o triângulo T foi submetido às seguintes transformações isométricas, nesta ordem:
+
+\begin{enumerate}
+  \item reflexão em relação ao eixo y;
+  \item translação de 2 unidades para a direita;
+  \item rotação de 90° no sentido anti-horário em torno da origem.
+\end{enumerate}
+
+Considerando que o primeiro teste foi bem sucedido, a figura que a equipe de desenvolvimento deveria observar ao final dele era
+
+% Alternativas em figura (A a E)
+\begin{center}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/SAS-01-2026-q176-alternativaA.png}} \hfill
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/SAS-01-2026-q176-alternativaB.png}} \hfill
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/SAS-01-2026-q176-alternativaC.png}} \hfill
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=2.8cm]{figuras/SAS-01-2026-q176-alternativaD.png}} \hfill
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/SAS-01-2026-q176-alternativaE.png}}
+\end{center}
+\label{qe2}
+\end{blocoquestao}
+
+% ===== Questão 3 - [SAS/02/2026] - Questão 179 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q179/02/2026]}}\label{qs3}
+Durante o desenvolvimento de um projeto de design, a equipe responsável construiu a figura a seguir, formada pela justaposição de um quadrado e dois semicírculos idênticos.
+
+\begin{center}
+  \includegraphics[width=4.0cm]{figuras/SAS-02-2026-q179-enunciado.png}
+\end{center}
+
+Essa equipe deseja criar diferentes harmonizações utilizando a figura em impressões que destaquem sua simetria. Com base na figura apresentada e em suas propriedades geométricas, quantos eixos de simetria tem a figura?
+
+\begin{enumerate}[label=\Alph*)]
+  \item Apenas um eixo de simetria vertical.
+  \item Apenas um eixo de simetria horizontal.
+  \item Dois eixos de simetria, sendo um vertical e um horizontal.
+  \item Quatro eixos de simetria, sendo um vertical, um horizontal e dois que passam pelas diagonais do quadrado.
+  \item Infinitos eixos de simetria.
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+
+% ===== Questão 4 - [SAS/06/2026] - Questão 142 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q142/06/2026]}}\label{qs4}
+Uma estudante de design está desenvolvendo um padrão decorativo em papel para um projeto artístico, utilizando técnicas de dobradura e recorte para obter figuras com simetria.
+
+Inicialmente, ela considera uma folha de papel em formato quadrado. Essa folha é dobrada duas vezes: a primeira dobra é realizada ao longo da mediatriz vertical do quadrado e, em seguida, a segunda dobra é realizada ao longo da mediatriz horizontal, de modo que os quatro quadrantes do quadrado original fiquem sobrepostos, formando uma única região quadrada com quatro camadas.
+
+No papel dobrado, realiza-se um recorte em forma de um quarto de circunferência com centro em P, removendo-se a região interna a esse arco.
+
+Observe o procedimento da estudante nas figuras a seguir.
+
+\begin{center}
+  \includegraphics[width=8.2cm]{figuras/SAS-06-2026-q142-enunciado.png}
+\end{center}
+
+Considere que o padrão final é obtido após o desdobramento completo do papel e que P é o ponto correspondente à interseção das duas linhas de dobra, que coincide com o centro do quadrado original.
+
+Qual é a figura plana que representa o resultado desse procedimento?
+
+% Alternativas em figura (A a E)
+\begin{center}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=2.8cm]{figuras/SAS-06-2026-q142-alternativaA.png}} \hfill
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=2.8cm]{figuras/SAS-06-2026-q142-alternativaB.png}} \hfill
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=2.8cm]{figuras/SAS-06-2026-q142-alternativaC.png}} \hfill
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=2.8cm]{figuras/SAS-06-2026-q142-alternativaD.png}} \hfill
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=2.8cm]{figuras/SAS-06-2026-q142-alternativaE.png}}
+\end{center}
+\label{qe4}
+\end{blocoquestao}
+
+% ===== Questão 5 - [Evolucional/02/2025] - Questão 169 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q169/02/2025]}}\label{qs5}
+A Receita Federal é um órgão associado ao Ministério da Fazenda, que trabalha principalmente pela gestão e fiscalização de tributos federais. A imagem abaixo representa o logo comumente utilizado para simbolizar essa instituição.
+
+\begin{center}
+  \includegraphics[width=4cm]{figuras/Evolucional-02-2025-q169-enunciado1.png}
+\end{center}
+
+Um estudante, a fim de compreender as propriedades de rotação da figura que forma esse logo, numera de 1 a 4 todos os quatro trapézios retângulos que o compõe e, além disso, marca uma flecha no círculo em direção ao trapézio 1, conforme a imagem.
+
+\begin{center}
+  \includegraphics[width=3.5cm]{figuras/Evolucional-02-2025-q169-enunciado2.png}
+\end{center}
+
+Após essas marcações, ele decide rotacionar o logotipo inteiro em 90° no sentido horário.
+
+Qual é a figura que melhor representa a nova imagem obtida pelo estudante?
+
+\begin{center}
+\textbf{A)} \includegraphics[height=2.3cm]{figuras/Evolucional-02-2025-q169-alternativaA.png} \hspace{0.3cm}
+\textbf{B)} \includegraphics[height=2.3cm]{figuras/Evolucional-02-2025-q169-alternativaB.png} \hspace{0.3cm}
+\textbf{C)} \includegraphics[height=2.3cm]{figuras/Evolucional-02-2025-q169-alternativaC.png} \hspace{0.3cm}
+\textbf{D)} \includegraphics[height=2.3cm]{figuras/Evolucional-02-2025-q169-alternativaD.png} \hspace{0.3cm}
+\textbf{E)} \includegraphics[height=2.3cm]{figuras/Evolucional-02-2025-q169-alternativaE.png}
+\end{center}
+\label{qe5}
+\end{blocoquestao}
+% ===== Questão 6 - [Evolucional/04/2025] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q145/04/2025]}}\label{qs6}
+O campo de visão de um indivíduo pode ser determinado por um setor circular, no qual o raio é a distância máxima, tal que um ponto possa ser visto, e sua angulação é a abertura de sua visão periférica. Considere que uma pessoa localizada no centro $P$ e de frente para o sentido norte (N) tenha um campo de visão delimitado pelo setor circular hachurado na figura. Os pontos $A$, $B$, $C$, $D$ e $E$ estão todos localizados em uma circunferência de mesmo raio do campo de visão, isto é, são visíveis a $P$.
+
+\begin{center}
+  \includegraphics[width=7.5cm]{figuras/Evolucional-04-2025-q145-enunciado.png}
+\end{center}
+
+Se essa pessoa realizar uma rotação de 90° no sentido anti-horário, quais serão todos os pontos visíveis por ela?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $A$ e $B$.
+  \item $C$ e $D$.
+  \item $D$ e $E$.
+  \item $A$, $B$ e $C$.
+  \item $A$, $B$ e $E$.
+\end{enumerate}
+\label{qe6}
+\end{blocoquestao}
+% ===== Questão 7 - [Poliedro/01/2025] - Questão 171 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q171/01/2025]}}\label{qs7}
+Na mesa de um restaurante, há um guardanapo de pano quadrado que foi dobrado duas vezes, conforme as figuras ilustradas a seguir.
+
+\begin{center}
+  \includegraphics[width=14.9cm]{figuras/Poliedro-01-2025-q171-enunciado1.png}
+\end{center}
+
+A primeira dobra foi feita sobre a linha tracejada horizontal da Figura 1, deixando o guardanapo com formato retangular, e a segunda dobra foi feita sobre a linha tracejada vertical da Figura 2, deixando o guardanapo com formato quadrado novamente, conforme a Figura 3. Na Figura 1, o ponto O indica o centro do guardanapo aberto e, nas figuras 2 e 3, os pontos indicados com a mesma letra mostram a posição ocupada pelo centro do guardanapo após cada dobra.
+
+Um copo de base circular com centro em C foi parcialmente colocado sobre o guardanapo dobrado, interceptando os lados do quadrado em pontos equidistantes em relação ao vértice O e de modo que o comprimento do segmento CO ficou com metade do raio da base do copo, como mostra a Figura 4.
+
+\begin{center}
+  \includegraphics[width=5.2cm]{figuras/Poliedro-01-2025-q171-enunciado2.png}
+\end{center}
+
+Por estar molhada, a base circular do copo marcou as quatro camadas de tecido do guardanapo dobrado no formato exato da região em contato entre os dois objetos.
+
+Após o copo ser retirado e o guardanapo ser desdobrado, a figura plana observada será:
+
+% Alternativas em figura (A a E)
+\begin{center}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/Poliedro-01-2025-q171-alternativaA.png}} \hfill
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/Poliedro-01-2025-q171-alternativaB.png}} \hfill
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/Poliedro-01-2025-q171-alternativaC.png}} \hfill
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/Poliedro-01-2025-q171-alternativaD.png}} \hfill
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/Poliedro-01-2025-q171-alternativaE.png}}
+\end{center}
+\label{qe7}
+\end{blocoquestao}
+
+% ===== Questão 8 - [SAS/04/2025] - Questão 164 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q164/04/2025]}}\label{qs8}
+Uma pessoa utilizou uma folha de papel quadrada ABCD para criar um padrão geométrico simétrico. Inicialmente, ela dobrou a folha pela diagonal $\overline{BD}$, formando o triângulo BCD da figura a seguir, sobreposto ao triângulo BAD. Em seguida, traçou semicírculos sobre os lados desse triângulo, sendo o diâmetro deles igual a um terço do lado sobre o qual estão apoiados.
+
+\begin{center}
+  \includegraphics[width=9.0cm]{figuras/SAS-04-2025-q164-enunciado.png}
+\end{center}
+
+Ao desdobrar a folha, o resultado obtido é
+
+% Alternativas em figura (A a E)
+\begin{center}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=2.7cm]{figuras/SAS-04-2025-q164-alternativaA.png}} \hfill
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=2.7cm]{figuras/SAS-04-2025-q164-alternativaB.png}} \hfill
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=2.7cm]{figuras/SAS-04-2025-q164-alternativaC.png}} \hfill
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=2.7cm]{figuras/SAS-04-2025-q164-alternativaD.png}} \hfill
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=2.7cm]{figuras/SAS-04-2025-q164-alternativaE.png}}
+\end{center}
+\label{qe8}
+\end{blocoquestao}
+
+% ===== Questão 9 - [SAS/01/2025] - Questão 144 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q144/01/2025]}}\label{qs9}
+Com o objetivo de estimular a imaginação e explorar a construção de figuras simétricas, uma professora propôs a realização de uma oficina guiada pelo uso do quebra-cabeça Tangram. A oficina foi dividida em dois momentos. O primeiro momento foi direcionado à representação de objetos do mundo real por meio de combinações das peças do quebra-cabeça. Já o segundo foi direcionado ao estabelecimento de um eixo de simetria e ao reposicionamento das peças do quebra-cabeça de modo a se obter uma representação simétrica do mesmo objeto representado anteriormente em relação ao eixo de simetria estabelecido.
+
+Um dos participantes dessa oficina construiu a representação de um gato no primeiro momento (Figura 1). No segundo momento, ele estabeleceu a reta r como o eixo de simetria (Figura 2).
+
+\begin{center}
+  \includegraphics[width=10.3cm]{figuras/SAS-01-2025-q144-enunciado.png}
+\end{center}
+
+Para que o segundo momento seja finalizado de forma adequada, a representação que esse participante deve apresentar do gato é
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-01-2025-q144-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-01-2025-q144-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-01-2025-q144-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-01-2025-q144-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-01-2025-q144-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe9}
+\end{blocoquestao}
+
+% ===== Questão 10 - [SAS/01/2025] - Questão 172 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q172/01/2025]}}\label{qs10}
+Durante uma oficina de dobraduras, um professor pediu que os alunos cortassem um quadrado de papel ABCD, com centro no ponto O. Em seguida, eles deveriam marcar, com uma dobra, a diagonal $\overline{AC}$ desse quadrado (Figura 1) e unir os vértices B e D ao centro O (Figura 2), gerando quatro novos pontos -- E, F, G e H. Por fim, os alunos deveriam desfazer a dobradura que formou o triângulo OGH e, então, unir o ponto C ao ponto F, de modo que os segmentos $\overline{FG}$ e $\overline{CD}$ passem a ser coincidentes e paralelos à nova dobra realizada.
+
+\begin{center}
+  \includegraphics[width=8.9cm]{figuras/SAS-01-2025-q172-enunciado.png}
+\end{center}
+
+Qual figura melhor representa as marcações obtidas no papel após desfeitas as dobraduras?
+
+% Alternativas em figura (A a E)
+\begin{center}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/SAS-01-2025-q172-alternativaA.png}} \hfill
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/SAS-01-2025-q172-alternativaB.png}} \hfill
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/SAS-01-2025-q172-alternativaC.png}} \hfill
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/SAS-01-2025-q172-alternativaD.png}} \hfill
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/SAS-01-2025-q172-alternativaE.png}}
+\end{center}
+\label{qe10}
+\end{blocoquestao}
+
+% ===== Questão 11 - [SAS/01/2025] - Questão 177 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q177/01/2025]}}\label{qs11}
+Durante o processo de construção do logotipo de uma empresa, foi elaborado o símbolo a seguir, representado em um \textit{software} que utiliza os eixos cartesianos para a orientação.
+
+\begin{center}
+  \includegraphics[width=4.4cm]{figuras/SAS-01-2025-q177-enunciado.png}
+\end{center}
+
+Depois de conversar com o idealizador da marca, a equipe de \textit{design} optou por modificar o símbolo utilizando algumas transformações isométricas, as quais preservam as distâncias entre os pontos. Assim, a figura passou por uma sequência de quatro transformações, na seguinte ordem:
+
+\begin{itemize}
+  \item {}[1ª)] reflexão em torno do eixo $y$;
+  \item {}[2ª)] rotação de $90^\circ$ no sentido horário, com centro de rotação no ponto P;
+  \item {}[3ª)] reflexão em torno do eixo $x$;
+  \item {}[4ª)] rotação de $45^\circ$ no sentido anti-horário, com centro de rotação no ponto P.
+\end{itemize}
+
+Ao final da sequência, o logotipo obtido para a empresa foi
+
+% Alternativas em figura (A a E)
+\begin{center}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/SAS-01-2025-q177-alternativaA.png}} \hfill
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=2.7cm]{figuras/SAS-01-2025-q177-alternativaB.png}} \hfill
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=2.6cm]{figuras/SAS-01-2025-q177-alternativaC.png}} \hfill
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=2.4cm]{figuras/SAS-01-2025-q177-alternativaD.png}} \hfill
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/SAS-01-2025-q177-alternativaE.png}}
+\end{center}
+\label{qe11}
+\end{blocoquestao}
+
+% ===== Questão 12 - [Poliedro/04/2024] - Questão 169 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q169/04/2024]}}\label{qs12}
+A imagem a seguir mostra um totem iluminado com o nome de uma empresa, o qual é formado pelas letras y (duas vezes), u e n. Tanto o par de letras centrais como o par de letras nas extremidades do totem estão simetricamente dispostas.
+
+\begin{center}
+  \includegraphics[width=7.8cm]{figuras/Poliedro-04-2024-q169-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: www.yuny.com.br. Acesso em: 24 mar. 2024.\end{flushright}
+
+As relações de simetria entre as duas letras y e entre as letras u e n são, respectivamente, de
+
+\begin{enumerate}[label=\Alph*)]
+  \item reflexão e translação.
+  \item translação e reflexão.
+  \item translação e rotação.
+  \item rotação e reflexão.
+  \item reflexão e rotação.
+\end{enumerate}
+\label{qe12}
+\end{blocoquestao}
+
+% ===== Questão 13 - [Poliedro/02/2024] - Questão 154 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q154/02/2024]}}\label{qs13}
+Em um plano cartesiano, um círculo de centro C foi desenhado no primeiro quadrante com um ponto P sobre a sua fronteira, como mostra a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=5.4cm]{figuras/Poliedro-02-2024-q154-enunciado.png}
+\end{center}
+
+Em seguida, três transformações isométricas foram realizadas no círculo, de acordo com a sequência indicada a seguir.
+
+I. Rotação de 180° no sentido anti-horário e com centro de rotação no ponto C.
+
+II. Reflexão em relação ao eixo dado pela reta que representa o gráfico da função $f(x) = -x$.
+
+III. Reflexão em relação ao eixo x.
+
+Qual é a posição final do círculo e do ponto P?
+
+% Alternativas em figura (A a E)
+\begin{center}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/Poliedro-02-2024-q154-alternativaA.png}} \hfill
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/Poliedro-02-2024-q154-alternativaB.png}} \hfill
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/Poliedro-02-2024-q154-alternativaC.png}} \hfill
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/Poliedro-02-2024-q154-alternativaD.png}} \hfill
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/Poliedro-02-2024-q154-alternativaE.png}}
+\end{center}
+\label{qe13}
+\end{blocoquestao}
+
+% ===== Questão 14 - [SAS/04/2024] - Questão 153 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q153/04/2024]}}\label{qs14}
+Os três primeiros passos para fazer determinada arte em origami estão descritos a seguir.
+
+\begin{itemize}
+\item \textbf{Passo 1:} dobrar uma folha retangular ABCD ao meio, fazendo coincidir os pontos A e D e os pontos B e C;
+\item \textbf{Passo 2:} dobrar a folha novamente, desta vez fazendo coincidir os pontos E e B = C;
+\item \textbf{Passo 3:} desdobrar a folha de modo que ela retorne à sua forma original.
+\end{itemize}
+
+A figura a seguir ilustra a execução dos dois primeiros passos, em que os segmentos tracejados indicam onde as dobras devem ser realizadas.
+
+\begin{center}
+  \includegraphics[width=10.3cm]{figuras/SAS-04-2024-q153-enunciado.png}
+\end{center}
+
+A figura que melhor representa a folha após a execução do terceiro passo, com os vincos indicados, é
+
+% Alternativas em figura (A a E)
+\begin{center}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/SAS-04-2024-q153-alternativaA.png}} \hfill
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/SAS-04-2024-q153-alternativaB.png}} \hfill
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/SAS-04-2024-q153-alternativaC.png}} \hfill
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/SAS-04-2024-q153-alternativaD.png}} \hfill
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/SAS-04-2024-q153-alternativaE.png}}
+\end{center}
+\label{qe14}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 15 - [Bernoulli/00/2023] - Questão 176 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q176/00/2023]}}\label{qs15}
+TEXTO I
+
+O Calçadão de Copacabana é um dos símbolos mais famosos do Rio de Janeiro, com 4{,}15 km de ondas paralelas ao mar, construído com pedras importadas de Portugal (calcita branca e basalto negro). Essa famosa estampa é utilizada em vestuários, objetos decorativos e cartões postais. Observe, a seguir, uma ilustração do Calçadão de Copacabana.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://diariodorio.com/\textgreater{}. Acesso em: 07 ago. 2019 (Adaptação).\end{flushright}
+
+\begin{center}
+  \includegraphics[width=9.7cm]{figuras/Bernoulli-00-2023-q176-enunciado1.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.americascopacabanahotel.com.br\textgreater{}. Acesso em: 07 ago. 2019 (Adaptação).\end{flushright}
+
+Durante uma viagem ao Rio de Janeiro, um turista comprou uma ilustração do Calçadão de Copacabana, representada pelo recorte retangular da imagem anterior. Após ser emoldurado, o quadro foi colocado na parede de sua casa, conforme a imagem a seguir:
+
+\begin{center}
+  \includegraphics[width=5.1cm]{figuras/Bernoulli-00-2023-q176-enunciado2.png}
+\end{center}
+
+Para retornar o quadro para a mesma posição do recorte, ele o girou
+
+\begin{enumerate}[label=\Alph*)]
+  \item 90° no sentido anti-horário.
+  \item 90° no sentido horário.
+  \item 180° no sentido anti-horário.
+  \item 180° no sentido horário.
+  \item 270° no sentido horário.
+\end{enumerate}
+\label{qe15}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 16 - [Bernoulli/01/2023] - Questão 151 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q151/01/2023]}}\label{qs16}
+O xadrez é um jogo que já passou por diversas modificações com o passar do tempo. Por exemplo, o elefante (antecessor do moderno bispo) somente podia mover-se em duas casas na diagonal por jogada. Por sua vez, o vizir (antecessor da dama) podia mover-se somente uma casa na diagonal por jogada.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.soxadrez.com.br\textgreater{}. Acesso em: 9 ago. 2022 (Adaptação).\end{flushright}
+
+Na imagem a seguir, está apresentado um trecho de um tabuleiro de xadrez com um elefante (E) e um vizir (V), cada peça de um jogador oponente:
+
+\begin{center}
+  \includegraphics[width=5.1cm]{figuras/Bernoulli-01-2023-q151-enunciado1.png}
+\end{center}
+
+Sabe-se que, para capturar uma peça, a peça atacante deve ser movimentada para a mesma casa da peça do jogador oponente. O quadro a seguir apresenta cinco disposições distintas dessas peças após um movimento do vizir, no jogo anterior:
+
+\begin{center}
+  \includegraphics[width=17.0cm]{figuras/Bernoulli-01-2023-q151-enunciado2.png}
+\end{center}
+
+Sabendo-se que, após o movimento do vizir, ele passou a ocupar uma posição em que poderia ser capturado pelo elefante, a configuração do tabuleiro após esse movimento está melhor representada pela possibilidade:
+
+\begin{enumerate}[label=\Alph*)]
+  \item I
+  \item II
+  \item III
+  \item IV
+  \item V
+\end{enumerate}
+\label{qe16}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 17 - [Bernoulli/02/2023] - Questão 141 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q141/02/2023]}}\label{qs17}
+Um mágico, de posse de um baralho cuja disposição das cartas era conhecida por ele, chamou seus filhos e seus sobrinhos para lhes apresentar o seguinte truque:
+
+O mágico embaralhava, sem rotações, as cartas. Em seguida, com as faces das cartas voltadas para baixo e para a horizontal, pedia que alguém escolhesse uma delas, retirasse a carta do baralho, observasse qual delas era e a retornasse ao baralho na mesma posição. O segredo do truque dava-se quando o mágico, disfarçadamente, rotacionava o baralho horizontalmente em 180°, em torno do seu centro, para então colocar a carta tirada pelo participante, e embaralhava, sem rotações, as cartas novamente.
+
+Feito isso, o mágico conseguia, ao olhar as cartas do baralho, “adivinhar” qual era aquela escolhida pelo participante, uma vez que a disposição dela, após a rotação das demais cartas, era diferente da inicialmente determinada por ele.
+
+De acordo com essas informações, qual das cartas a seguir deve estar fora desse baralho para que o truque funcione?
+
+% Alternativas em figura (A a E)
+\begin{center}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=2.8cm]{figuras/Bernoulli-02-2023-q141-alternativaA.png}} \hfill
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=2.8cm]{figuras/Bernoulli-02-2023-q141-alternativaB.png}} \hfill
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=2.8cm]{figuras/Bernoulli-02-2023-q141-alternativaC.png}} \hfill
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=2.8cm]{figuras/Bernoulli-02-2023-q141-alternativaD.png}} \hfill
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=2.8cm]{figuras/Bernoulli-02-2023-q141-alternativaE.png}}
+\end{center}
+\label{qe17}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 18 - [Poliedro/01/2023] - Questão 138 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q138/01/2023]}}\label{qs18}
+Durante uma aula sobre transformações geométricas no plano, uma professora desenhou um emoji centralizado sobre dois eixos ortogonais, x e y (Figura 1). Em seguida, ela desenhou a Figura 2, que representa a posição final do emoji na Figura 1 após passar por pelo menos uma transformação geométrica no plano.
+
+\begin{center}
+  \includegraphics[width=7.9cm]{figuras/Poliedro-01-2023-q138-enunciado.png}
+\end{center}
+
+Como atividade, a professora solicitou que cada estudante escrevesse no caderno uma única transformação ou duas transformações sucessivas pelas quais o emoji da Figura 1 poderia ter passado para terminar na posição da Figura 2. Cinco alunos escreveram as respostas a seguir em seus cadernos.
+
+\begin{center}
+{\small\setlength{\tabcolsep}{3pt}\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+\hline
+\textbf{Estudante} & \textbf{Resposta dada} \\ \hline
+Alice & Rotação de 90° no sentido horário. \\ \hline
+Bruno & Rotação de 90° no sentido anti-horário. \\ \hline
+Carla & Reflexão em torno do eixo x, seguida de rotação de 90° no sentido horário. \\ \hline
+Diego & Reflexão em torno do eixo y, seguida de rotação de 90° no sentido anti-horário. \\ \hline
+Elisa & Rotação de 90° no sentido anti-horário, seguida de reflexão em torno do eixo y. \\ \hline
+\end{tabularx}}
+\end{center}
+
+Entre as respostas dadas pelos alunos, a única que representa uma possibilidade correta é a de
+
+\begin{enumerate}[label=\Alph*)]
+  \item Alice.
+  \item Bruno.
+  \item Carla.
+  \item Diego.
+  \item Elisa.
+\end{enumerate}
+\label{qe18}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 19 - [Poliedro/02/2023] - Questão 141 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q141/02/2023]}}\label{qs19}
+A estampa de um papel de parede apresenta o padrão geométrico mostrado a seguir, formado por pentágonos congruentes que, apesar de não serem equiângulos, encaixam-se perfeitamente uns nos outros, o que faz aparecer, nesse padrão, hexágonos irregulares com lados opostos paralelos.
+
+\begin{center}
+  \includegraphics[width=6.0cm]{figuras/Poliedro-02-2023-q141-enunciado.png}
+\end{center}
+
+Sabe-se que, quando uma figura apresenta um ou mais eixos de simetria, ela é invariante por rotações de um ângulo $\theta$ em torno de seu centro, de modo que $\theta = \dfrac{2\pi}{n}$, em que n corresponde à quantidade de eixos de simetria dessa figura.
+
+Nessas condições, o padrão geométrico desse papel de parede é invariante por rotações de qual medida angular expressa em radiano?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\pi$
+  \item $\dfrac{\pi}{2}$
+  \item $\dfrac{2\pi}{5}$
+  \item $\dfrac{\pi}{3}$
+  \item $\dfrac{\pi}{4}$
+\end{enumerate}
+\label{qe19}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 20 - [Poliedro/02/2023] - Questão 175 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q175/02/2023]}}\label{qs20}
+Ao elaborar o projeto urbanístico da nova região central de uma cidade, um arquiteto representou a área a ser revitalizada em um plano cartesiano, cuja origem corresponde ao marco-zero da cidade e cujos eixos x e y variam positivamente nos sentidos Leste e Norte, respectivamente. A primeira estrutura inserida nesse sistema de coordenadas foi a nova sede da prefeitura, cujo formato futurista é representado pelo quadrilátero ABCD na figura a seguir.
+
+\begin{center}
+  \includegraphics[width=6.9cm]{figuras/Poliedro-02-2023-q175-enunciado.png}
+\end{center}
+
+Porém, ao verificar o projeto elaborado pelo arquiteto, o prefeito da cidade sugeriu a realocação da planta da prefeitura no plano cartesiano, de modo que a seguinte sequência de transformações isométricas fosse aplicada ao quadrilátero ABCD:
+
+I. Rotação de 90° no sentido anti-horário em torno do ponto A;
+
+II. Reflexão em torno do eixo y;
+
+III. Reflexão em torno do eixo x.
+
+Com base nessas informações, a nova posição da prefeitura de acordo com a sugestão do prefeito está corretamente representada por:
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-02-2023-q175-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-02-2023-q175-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-02-2023-q175-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-02-2023-q175-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-02-2023-q175-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe20}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 21 - [Poliedro/03/2023] - Questão 162 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q162/03/2023]}}\label{qs21}
+Um web designer estudou diferentes possibilidades de layout para a reformulação de uma página especializada em conteúdos para estudantes que se preparam para o Enem. Em um desses estudos, ele prototipou a arte de um banner em que as letras que formam o nome ENEM aparecem isometricamente transformadas, como mostrado a seguir.
+
+\begin{center}
+  \includegraphics[width=9.6cm]{figuras/Poliedro-03-2023-q162-enunciado.png}
+\end{center}
+
+As transformações isométricas alteram a posição ou a orientação de figuras sem alterar as suas proporções e o seu tamanho. Na disposição das letras pensada pelo web designer, apenas as seguintes transformações isométricas foram utilizadas (isoladamente e não necessariamente nesta ordem):
+
+\begin{itemize}
+  \item Rotação de 90° no sentido horário.
+  \item Rotação de 90° no sentido anti-horário.
+  \item Reflexão em relação a um eixo vertical.
+  \item Reflexão em relação a um eixo horizontal.
+\end{itemize}
+
+Para finalizar a arte desse banner, ele pretende realizar com os números de 2023 a mesma sequência de transformações isométricas utilizada com a palavra ENEM. Qual disposição dos números 2, 0, 2 e 3 representa corretamente a sequência pretendida pelo \textit{web designer}?
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-03-2023-q162-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-03-2023-q162-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-03-2023-q162-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-03-2023-q162-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-03-2023-q162-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe21}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 22 - [Poliedro/04/2023] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q180/04/2023]}}\label{qs22}
+Para fazer o revestimento da parede em uma construção, um azulejista utiliza peças de cerâmica idênticas. Em certo momento do trabalho, um dos azulejos foi assentado na posição mostrada na figura a seguir.
+
+\begin{center}
+  \includegraphics[width=4.0cm]{figuras/Poliedro-04-2023-q180-enunciado.png}
+\end{center}
+
+Ao notar que o azulejo da figura anterior estava na posição errada, o azulejista removeu a peça e, a partir da posição ilustrada, realizou uma rotação de 90° no sentido anti-horário a fim de assentá-la na posição correta.
+
+Qual é a melhor representação do azulejo após a rotação?
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-04-2023-q180-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-04-2023-q180-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-04-2023-q180-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-04-2023-q180-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-04-2023-q180-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe22}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 23 - [Somos/01/2023] - Questão 156 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q156/01/2023]}}\label{qs23}
+Na busca de formas naturais para compor sua nova obra, um artista plástico fotografou a folha de uma árvore (à esquerda) e, em seguida, representou-a esquematicamente (à direita):
+
+\begin{center}
+  \includegraphics[width=9.8cm]{figuras/Somos-01-2023-q156-enunciado1.png}
+\end{center}
+
+Com base nesse esquema, ele vai construir sua colagem sobrepondo diversas imagens da mesma folha em posições diferentes, utilizando as transformações isométricas de rotação (com centro de rotação na extremidade do pecíolo da folha) e reflexão. Em determinado ponto da obra, o artista decide replicar uma fileira de folhas na posição original, em que foi fotografada.
+
+Os símbolos a seguir
+
+\begin{center}
+  \includegraphics[width=4.0cm]{figuras/Somos-01-2023-q156-enunciado2.png}
+\end{center}
+
+indicam, respectivamente, reflexão no eixo y, reflexão no eixo x, rotação no sentido anti-horário e rotação no sentido horário.
+
+Para poder criar a fileira de folhas replicadas, a sequência de transformações isométricas utilizada pelo artista foi
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-01-2023-q156-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-01-2023-q156-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-01-2023-q156-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-01-2023-q156-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-01-2023-q156-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe23}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 24 - [Poliedro/02/2022] - Questão 153 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q153/02/2022]}}\label{qs24}
+Um designer criou a logomarca de uma empresa de forma que seu desenho tivesse eixos de simetria na vertical e na horizontal. Além disso, ele projetou essa logo para que ela pudesse ser facilmente construída apenas com alguns recortes em uma folha quadrada. Para construir a logomarca, deve-se inicialmente dobrar a folha quadrada duas vezes seguidas, de modo a obter um quadrado com $\dfrac{1}{4}$ da área original. A posição central da folha quadrada, após a realização das dobras, é representada pelo ponto O da figura, e as partes em cinza representam as porções que devem ser recortadas da folha dobrada para a obtenção do desenho da logomarca, correspondente à parte em branco.
+
+\begin{center}
+  \includegraphics[width=7.8cm]{figuras/Poliedro-02-2022-q153-enunciado.png}
+\end{center}
+
+Nessas condições, ao desdobrar a folha após a realização dos recortes, o desenho da logomarca revela-se como:
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-02-2022-q153-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-02-2022-q153-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-02-2022-q153-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-02-2022-q153-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-02-2022-q153-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe24}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 25 - [SAS/01/2022] - Questão 138 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q138/01/2022]}}\label{qs25}
+A figura a seguir representa uma borboleta, que é a logomarca de uma loja, sobre um plano com dois eixos perpendiculares, x e y.
+
+\begin{center}
+  \includegraphics[width=5.6cm]{figuras/SAS-01-2022-q138-enunciado.png}
+\end{center}
+
+A figura da borboleta tem centro no ponto C e sofrerá uma série de transformações isométricas sucessivas, sendo elas:
+
+1. Reflexão em torno do eixo horizontal (x);
+
+2. Reflexão em torno do eixo vertical (y);
+
+3. Rotação de 90° no sentido anti-horário, com centro de rotação no ponto C' (centro da figura da borboleta após as transformações 1 e 2).
+
+A imagem que representa a posição final da borboleta após essa série de transformações é:
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-01-2022-q138-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-01-2022-q138-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-01-2022-q138-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-01-2022-q138-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-01-2022-q138-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe25}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 26 - [SAS/01/2022] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q142/01/2022]}}\label{qs26}
+Para a decoração de uma festa de aniversário, algumas folhas quadrangulares serão cortadas em um formato específico. A figura a seguir apresenta, em cinza, as partes que serão retiradas das folhas, de modo que os destaques das pontas são triângulos congruentes entre si e o destaque central é um quadrado. A parte que restar de cada folha, após os cortes, será utilizada na decoração.
+
+\begin{center}
+  \includegraphics[width=9.9cm]{figuras/SAS-01-2022-q142-enunciado.png}
+\end{center}
+
+Como esse processo de corte deverá ser feito em muitas folhas, a equipe de organização da festa percebeu que precisará de uma maneira mais rápida de realizá-lo. Usando a simetria da figura obtida, a equipe identificou que conseguirá obtê-la dobrando cada folha em quatro partes iguais – dobrando-a ao meio duas vezes – e retirando duas partes.
+
+Considerando o ponto O como o centro de cada folha, a figura que melhor representa a solução encontrada pela equipe de organização para agilizar o processo de corte é
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-01-2022-q142-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-01-2022-q142-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-01-2022-q142-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-01-2022-q142-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-01-2022-q142-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe26}
+\end{blocoquestao}
+
+% ===== Questão 27 - [Poliedro/04/2021] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q180/04/2021]}}\label{qs27}
+Um tipógrafo produziu um tipo móvel da letra ``E'' em um cubo de metal, de modo que o sólido gerado apresenta seis lados capazes de gerar impressões em superfícies planas: um formado por três retângulos congruentes e paralelos; dois formados pela letra ``E''; e três formados pelo quadrado correspondente às faces do cubo metálico original.
+
+Considere que esse tipo móvel tenha sido mergulhado em nanquim e, após todo o excesso de tinta ter escorrido, posicionado sobre uma folha de papel apoiada em uma mesa plana, conforme a figura. Em seguida, sem tirar o tipo móvel da folha ou deslizá-lo, o tipógrafo realizou 4 rotações de 90° seguidas do objeto, de modo que o sólido ocupou, nessa ordem, as regiões 1, 2, 3 e 4 indicadas na imagem. Essas rotações foram feitas ao redor de eixos representados pelas linhas mais grossas no papel.
+
+\begin{center}
+  \includegraphics[width=10cm]{figuras/Poliedro-04-2021-q180-enunciado.png}
+\end{center}
+
+Ao remover o tipo móvel do papel, a vista superior das quatro regiões impressas, na orientação $\begin{smallmatrix}1&4\\2&3\end{smallmatrix}$, revela a imagem:
+
+\begin{center}
+\begin{tabular}{ccc}
+\textbf{A)} \includegraphics[height=2.6cm]{figuras/Poliedro-04-2021-q180-alternativaA.png} & \textbf{B)} \includegraphics[height=2.6cm]{figuras/Poliedro-04-2021-q180-alternativaB.png} & \textbf{C)} \includegraphics[height=2.6cm]{figuras/Poliedro-04-2021-q180-alternativaC.png} \\[1.2em]
+\textbf{D)} \includegraphics[height=2.6cm]{figuras/Poliedro-04-2021-q180-alternativaD.png} & \textbf{E)} \includegraphics[height=2.6cm]{figuras/Poliedro-04-2021-q180-alternativaE.png} & 
+\end{tabular}
+\end{center}
+\label{qe27}
+\end{blocoquestao}
+% ===== Questão 28 - [SAS/01/2021] - Questão 167 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q167/01/2021]}}\label{qs28}
+Uma figura no plano sofre uma transformação isométrica quando a sua forma e o seu tamanho são preservados, ou seja, a figura original e a transformada são congruentes, ocorrendo apenas uma mudança de posição ou de orientação. A reflexão em relação a um eixo (reta) e a rotação em torno de um centro (ponto) são exemplos de transformações isométricas.
+
+Considere que, em uma aula sobre transformações isométricas, um professor projetou no quadro o número 5,821, escrito com algarismos digitais, conforme a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=6cm]{figuras/SAS-01-2021-q167-enunciado.png}
+\end{center}
+
+Na sequência, o professor solicitou aos estudantes que assistiam à aula que executassem duas transformações. A primeira se referia à reflexão do número 5,821 em relação à reta que passa pelos pontos B e C, e a segunda, à rotação do número 5,821 em 180º no sentido horário em torno do ponto A.
+
+A diferença, em módulo, entre os números obtidos nas duas transformações é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0.
+  \item 297.
+  \item 1,566.
+  \item 4,239.
+  \item 4,536.
+\end{enumerate}
+\label{qe28}
+\end{blocoquestao}
+% ===== Questão 29 - [SAS/03/2021] - Questão 139 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q139/03/2021]}}\label{qs29}
+Uma fábrica de tecidos possui um centro de distribuição e pretende construir um novo, de modo que a distância desse novo centro à fábrica seja equivalente à distância da fábrica ao atual centro de distribuição. Para planejar a localização do novo centro, um sistema de coordenadas cartesianas foi posicionado sobre o mapa da região de construção, de modo que a fábrica coincidisse com a origem desse sistema. No sistema de coordenadas posicionado, o atual centro de distribuição está localizado no ponto A(300, 100), e o novo centro será construído a 150° no sentido anti-horário em relação ao atual.
+
+Sabe-se que a rotação de um ponto P(x, y) em um ângulo $\theta$, no sentido anti-horário e em torno da origem, possui coordenadas $P'(x\cdot\cos\theta-y\cdot\text{sen}\,\theta,\ x\cdot\text{sen}\,\theta+y\cdot\cos\theta)$.
+
+Nessas condições, o ponto de localização do novo centro de distribuição possui coordenadas
+
+\begin{enumerate}[label=\Alph*)]
+  \item $(-150\sqrt{3}-50,\,-50\sqrt{3}+150)$
+  \item $(150\sqrt{3}-50,\,50\sqrt{3}+150)$
+  \item $(-150\sqrt{3}+50,\,-50\sqrt{3}-150)$
+  \item $(-50\sqrt{3}-150,\,150\sqrt{3}-50)$
+  \item $(-150\sqrt{2}-50,\,-50\sqrt{2}+150)$
+\end{enumerate}
+\label{qe29}
+\end{blocoquestao}
+% ===== Questão 30 - [SAS/05/2020] - Questão 139 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q139/05/2020]}}\label{qs30}
+Para que uma pessoa possa brincar em um determinado brinquedo de um parque de diversões, por meio de um cinto de segurança, ela deve ser afixada sobre uma superfície em formato de triângulo equilátero e perpendicularmente à base desta.
+
+Quando o brinquedo é ligado, essa superfície desliza em torno de uma estrutura central, com o formato de um quadrado, cujo lado é congruente ao lado da superfície em formato de triângulo equilátero. A imagem a seguir ilustra o funcionamento do brinquedo.
+
+\begin{center}
+  \includegraphics[width=0.4\linewidth]{figuras/SAS-05-2020-q139-enunciado.png}
+\end{center}
+
+Considere que uma pessoa brincou nesse brinquedo realizando três voltas em torno da estrutura central dele.
+
+A quantidade de voltas que essa pessoa realizou em torno de si mesma foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2.
+  \item 3.
+  \item 6.
+  \item 7.
+  \item 8.
+\end{enumerate}
+\label{qe30}
+\end{blocoquestao}
+% ===== Questão 31 - [SAS/06/2020] - Questão 146 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q146/06/2020]}}\label{qs31}
+Na simetria reflexiva, também conhecida como simetria do espelho ou axial, uma linha passa sobre a figura ou objeto de tal maneira que as duas partes ficam exatamente iguais, como se uma fosse o reflexo da outra.
+
+\begin{flushright}\footnotesize Disponível em: https://www.vivadecora.com.br. Acesso em: 18 abr. 2020.\end{flushright}
+
+Algumas das 26 letras do alfabeto da língua portuguesa são simétricas, por exemplo, a letra Y, que possui um eixo de simetria vertical.
+
+\begin{center}
+  \includegraphics[width=0.08\linewidth]{figuras/SAS-06-2020-q146-enunciado.png}
+\end{center}
+
+Desconsiderando a acentuação, quantas letras, não necessariamente distintas, da palavra MATEMÁTICA são simétricas em relação ao eixo vertical?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3
+  \item 4
+  \item 7
+  \item 8
+  \item 10
+\end{enumerate}
+\label{qe31}
+\end{blocoquestao}
+% ===== Questão 32 - [SAS/03/2019] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q155/03/2019]}}\label{qs32}
+Uma caixa em formato de paralelepípedo retangular estava situada no chão de um depósito. Se representada no plano cartesiano, os vértices dessa caixa ocupam os pontos (3, 2), (6, 2), (3, 6) e (6, 6). Para mudar a caixa de lugar, um funcionário decidiu empurrá-la, o que representou, em relação ao plano cartesiano, uma translação de 8 unidades para a direita. Após mudar a caixa, ele percebeu que, devido ao deslocamento, o chão ficou danificado.
+
+Considere que a área danificada corresponde aos locais por onde a caixa passou, inclusive a posição inicial, e que o funcionário não terá como restaurar o piso na região onde a caixa está atualmente.
+
+A área a ser restaurada corresponde, em unidades de medida, a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 16.
+  \item 20.
+  \item 22.
+  \item 32.
+  \item 44.
+\end{enumerate}
+\label{qe32}
+\end{blocoquestao}
+% ===== Questão 33 - [SAS/06/2019] - Questão 144 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q144/06/2019]}}\label{qs33}
+Uma pessoa iniciante na arte do \textit{origami}, técnica japonesa de dobradura de papel, consultou um tutorial para aprender a criar determinada forma. Os primeiros passos para criar a tal forma estão indicados na imagem a seguir, em que a linha pontilhada indica onde o papel deverá ser dobrado e as setas indicam a direção em que a pessoa deverá dobrar o papel.
+
+\begin{center}
+  \includegraphics[width=0.55\linewidth]{figuras/SAS-06-2019-q144-enunciado.png}
+\end{center}
+
+Considerando que o centro de rotação dos movimentos fica no centro do quadrado e analisando as diversas dobraduras realizadas até a imagem do Resultado, pode-se afirmar que o ponto P percorreu quantos arcos de 180°?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1
+  \item 2
+  \item 3
+  \item 4
+  \item 5
+\end{enumerate}
+\label{qe33}
+\end{blocoquestao}
+% ===== Questão 34 - [Poliedro/02/2018] - Questão 54 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q54/02/2018]}}\label{qs34}
+Para fazer um trabalho, Fábio decidiu editar a seguinte imagem no computador:
+
+\textbf{Figura 1}
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/Poliedro-02-2018-q54-enunciado1.png}
+\end{center}
+\begin{flushright}\footnotesize CALIXTO, Benedito. \textbf{Praia do Consulado, Porto de Santos}, 1882. Óleo sobre tela. Coleção Pinacoteca Benedito Calixto, Santos, Brasil.\end{flushright}
+
+A ideia do estudante era, a partir de duas imagens idênticas à figura 1, uma sobreposta à outra, reposicionar uma delas utilizando comandos do aplicativo de edição de imagens, de modo que esta ficasse simétrica à outra em relação ao ponto P, conforme mostrado a seguir:
+
+\textbf{Figura 2}
+
+\begin{center}
+  \includegraphics[width=0.55\linewidth]{figuras/Poliedro-02-2018-q54-enunciado2.png}
+\end{center}
+
+Contudo, o aplicativo não possuía um comando que realizasse diretamente a simetria; as únicas funções disponíveis no software para cumprir essa tarefa eram girar 90° para a direita, girar 90° para a esquerda, girar 180°, inverter verticalmente e inverter horizontalmente. Todos os comandos de giro movem a imagem em torno de seu vértice inferior direito, ao passo que os comandos de inversão invertem o sentido da imagem em relação aos seus eixos centrais vertical ou horizontal.
+
+Desse modo, para que a imagem a ser reposicionada ficasse disposta conforme aparece na figura 2, seria necessário
+
+\begin{enumerate}[label=\Alph*)]
+  \item girar 90° para a direita, aplicando-se esse comando uma única vez.
+  \item girar 90° para a esquerda, aplicando-se esse comando uma única vez.
+  \item inverter verticalmente, aplicando esse comando exatamente duas vezes.
+  \item inverter horizontalmente, aplicando esse comando exatamente uma vez.
+  \item girar 180° uma única vez.
+\end{enumerate}
+\label{qe34}
+\end{blocoquestao}
+% ===== Questão 35 - [Poliedro/03/2018] - Questão 72 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q72/03/2018]}}\label{qs35}
+Em um programa de edição de imagens, é possível alterar a posição de uma figura de diversas maneiras. João resolveu movimentar a imagem a seguir.
+
+\begin{center}
+  \includegraphics[width=0.25\linewidth]{figuras/Poliedro-03-2018-q72-enunciado1.png}
+\end{center}
+
+Após a edição, a figura ficou da seguinte maneira:
+
+\begin{center}
+  \includegraphics[width=0.24\linewidth]{figuras/Poliedro-03-2018-q72-enunciado2.png}
+\end{center}
+
+Uma opção possível para o comando utilizado por João para transformar a figura original na figura editada é
+
+\begin{enumerate}[label=\Alph*)]
+  \item girar a figura, em torno do centro da circunferência, aproximadamente 135° no sentido anti-horário.
+  \item girar a figura, em torno do centro da circunferência, aproximadamente 135° no sentido horário.
+  \item girar a figura, em torno do centro da circunferência, aproximadamente 90° no sentido anti-horário.
+  \item girar a figura, em torno do centro da circunferência, aproximadamente 45° no sentido horário.
+  \item girar a figura, em torno do centro da circunferência, aproximadamente 45° no sentido anti-horário.
+\end{enumerate}
+\label{qe35}
+\end{blocoquestao}
+% ===== Questão 36 - [SAS/01/2017] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q155/01/2017]}}\label{qs36}
+Cinco amigos brincam de um jogo que consiste em identificar simetrias, rotações e translações de figuras geométricas. No jogo, sorteia-se uma ficha com uma figura e o nome da transformação que ela deve sofrer. No verso da ficha, existem cinco figuras, das quais apenas uma corresponde à transformação correta.
+
+Arthur, Bernardo, Carlos, Daniel e Eduardo sortearam a ficha mostrada a seguir.
+
+\begin{center}
+  \includegraphics[width=0.25\linewidth]{figuras/SAS-01-2017-q155-enunciado1.png}
+\end{center}
+\begin{center}\vspace{-0.6em}\textbf{\small Simetria central em relação a P}\end{center}
+
+No verso, estavam as seguintes figuras:
+
+\begin{center}
+  \includegraphics[width=0.6\linewidth]{figuras/SAS-01-2017-q155-enunciado2.png}
+\end{center}
+
+Arthur, Bernardo, Carlos, Daniel e Eduardo escolheram, respectivamente, as figuras I, II, III, IV e V. Quem acertou?
+
+\begin{enumerate}[label=\Alph*)]
+  \item Arthur.
+  \item Bernardo.
+  \item Carlos.
+  \item Daniel.
+  \item Eduardo.
+\end{enumerate}
+\label{qe36}
+\end{blocoquestao}
+% ===== Questão 37 - [SAS/02/2017] - Questão 111 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q111/02/2017]}}\label{qs37}
+O artista holandês M. C. Escher (1898-1972) tem uma obra única. Suas representações de construções impossíveis e metamorfoses -- padrões que se transformam, gradualmente, em formas completamente diferentes -- tornaram-se clássicos, e reproduções delas estão espalhadas pelo mundo.
+
+\begin{center}
+  \includegraphics[width=0.35\linewidth]{figuras/SAS-02-2017-q111-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize ESCHER, M. C. \textit{Estudo para Verbum}. 1942.\end{flushright}
+
+Na obra apresentada, a conservação de direção e sentido e a pavimentação com paralelogramos são características relevantes na construção do conceito de
+
+\begin{enumerate}[label=\Alph*)]
+  \item deformação.
+  \item homotetia.
+  \item rotação.
+  \item simetria.
+  \item translação.
+\end{enumerate}
+\label{qe37}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Transformações Geométricas}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & E & 2 & A & 3 & C & 4 & A & 5 & D \\ \cline{1-10}
+6 & E & 7 & A & 8 & C & 9 & A & 10 & D \\ \cline{1-10}
+11 & E & 12 & E & 13 & C & 14 & E & 15 & B \\ \cline{1-10}
+16 & C & 17 & E & 18 & E & 19 & A & 20 & D \\ \cline{1-10}
+21 & A & 22 & E & 23 & E & 24 & E & 25 & E \\ \cline{1-10}
+26 & C & 27 & A & 28 & B & 29 & A & 30 & D \\ \cline{1-10}
+31 & D & 32 & D & 33 & A & 34 & E & 35 & A \\ \cline{1-10}
+36 & E & 37 & E \\ \cline{1-4}
+\end{longtable}
+
+
+\end{document}

@@ -1,0 +1,2102 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{noto}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Semelhança de Triângulos - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Bernoulli/00/2026] - Questão 147 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q147/00/2026]}}\label{qs1}
+Uma loja de tecnologia vende um apoio ergonômico para \textit{notebook} que pode alterar a altura para três posições de acordo com o usuário, sendo que a vista lateral forma um triângulo retângulo e, quando a altura é máxima, essa vista lateral pode ser representada pela imagem a seguir, fora de escala.
+
+\begin{center}
+  \includegraphics[width=12.1cm]{figuras/Bernoulli-00-2026-q147-enunciado.png}
+\end{center}
+
+Nesse apoio, o gancho cinza pode se movimentar se encaixando em três espaços, sendo fixo na parte em que o \textit{notebook} é apoiado. Na posição da imagem, quando a altura é máxima, o gancho se encaixa perpendicularmente à base do apoio.
+
+Considerando a posição do gancho vista na imagem, o comprimento máximo do gancho é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}5 cm.
+  \item 2{,}0 cm.
+  \item 4{,}0 cm.
+  \item 6{,}0 cm.
+  \item 8{,}0 cm.
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [Bernoulli/04/2026] - Questão 155 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q155/04/2026]}}\label{qs2}
+Uma grande parcela de casas no Brasil possui seus telhados com inclinação que impede que a água se acumule, conforme o modelo da figura 1.
+
+O telhado de uma dessas casas foi representado na figura 2, em que as medidas dos comprimentos das vigas de madeira $\overline{BC}$ e $\overline{AC}$ do telhado são, respectivamente, 24 m e 13 m.
+
+\begin{center}
+  \includegraphics[width=9.4cm]{figuras/Bernoulli-04-2026-q155-enunciado1.png}
+\end{center}
+
+\begin{center}
+  \includegraphics[width=8.7cm]{figuras/Bernoulli-04-2026-q155-enunciado2.png}
+\end{center}
+
+Se nesse telhado $AB = AC$, $AH = \dfrac{13}{3}$ m e os ângulos $A\hat{D}C$ e $A\hat{E}H$ são retos, a medida da viga de madeira $\overline{EH}$ é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}7 m.
+  \item 2{,}0 m.
+  \item 2{,}3 m.
+  \item 3{,}0 m.
+  \item 4{,}0 m.
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+
+% ===== Questão 3 - [Bernoulli/04/2026] - Questão 156 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q156/04/2026]}}\label{qs3}
+Uma empresa de telecomunicações planeja instalar um cabo de fibra óptica que atravessará uma área de preservação ambiental. O trajeto desse cabo deverá ligar os pontos D e E por meio de um segmento de reta com o menor comprimento possível, mantendo-se paralelo ao cabo $\overline{BC}$, que já está instalado na região.
+
+Todos os pontos que representam as extremidades dos cabos estão localizados em estradas da região. O esquema a seguir ilustra o triângulo formado pelas estradas e pelos cabos de fibra óptica dessa localidade.
+
+\begin{center}
+  \includegraphics[width=9.7cm]{figuras/Bernoulli-04-2026-q156-enunciado.png}
+\end{center}
+
+O custo de instalação do cabo especial utilizado em trechos de áreas preservadas é de R\$ 500{,}00 por quilômetro. Nesse caso, o cabo a ser instalado terá comprimento igual à distância entre os pontos D e E.
+
+O custo total, em real, da instalação do cabo será de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 17\,500.
+  \item 22\,500.
+  \item 30\,000.
+  \item 60\,000.
+  \item 67\,000.
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+
+% ===== Questão 4 - [Bernoulli/04/2026] - Questão 159 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q159/04/2026]}}\label{qs4}
+Certo terreno dedicado à agricultura tem formato de uma região triangular ABC, que será dividida para o plantio de diferentes culturas pelos segmentos $\overline{MN}$ e $\overline{PQ}$, paralelos à base $\overline{BC}$, sendo P o ponto médio de $\overline{AB}$ e M o ponto médio de $\overline{AP}$. A região triangular AMN será destinada ao plantio de feijão, a região PMNQ será destinada ao plantio de arroz e a região BPQC será destinada ao plantio de café.
+
+\begin{center}
+  \includegraphics[width=7.9cm]{figuras/Bernoulli-04-2026-q159-enunciado.png}
+\end{center}
+
+Sendo a área destinada ao plantio de feijão igual a 20 m$^2$, a área total do terreno, em metro quadrado, é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 40.
+  \item 80.
+  \item 160.
+  \item 240.
+  \item 320.
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+
+% ===== Questão 5 - [Bernoulli/05/2026] - Questão 143 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q143/05/2026]}}\label{qs5}
+Em uma jogada de futebol americano, é comum que os jogadores sigam trajetórias que se cruzam para confundir a defesa adversária. A figura a seguir representa uma estratégia elaborada por um treinador, indicando o percurso de dois atletas: a linha contínua corresponde ao trajeto do jogador 1, enquanto a linha tracejada representa o trajeto do jogador 2.
+
+\begin{center}
+  \includegraphics[width=4.9cm]{figuras/Bernoulli-05-2026-q143-enunciado.png}
+\end{center}
+
+O jogador 1 parte do ponto A e segue em linha reta até o ponto F, onde finaliza a jogada, percorrendo um total de 27 metros. Sabe-se que o segmento $\overline{CF}$ mede o dobro do segmento $\overline{AC}$. O jogador 2 sai do ponto A e percorre 15 metros até o ponto B. Em seguida, muda de direção e corre 20 metros até o ponto D, cruzando perpendicularmente à trajetória do jogador 1. Depois, altera novamente sua direção e percorre mais 10 metros até o ponto E, localizado sobre a trajetória do jogador 1, onde finaliza a jogada.
+
+Ao final dos percursos, qual será a distância total, em metro, entre os dois jogadores?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6
+  \item 8
+  \item 12
+  \item 15
+  \item 21
+\end{enumerate}
+\label{qe5}
+\end{blocoquestao}
+
+% ===== Questão 6 - [Bernoulli/06/2026] - Questão 149 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q149/06/2026]}}\label{qs6}
+Um colecionador de skates e rampas de skates em miniaturas decidiu produzir uma rampa para compor sua coleção, baseada na rampa original ilustrada a seguir, em que ABC é uma face triangular dessa rampa.
+
+\begin{center}
+  \includegraphics[width=9.8cm]{figuras/Bernoulli-06-2026-q149-enunciado1.png}
+\end{center}
+
+Sabe-se que, ao confeccionar a rampa, ele seguiu a seguinte disposição:
+
+\begin{center}
+  \includegraphics[width=6.2cm]{figuras/Bernoulli-06-2026-q149-enunciado2.png}
+\end{center}
+
+Para que a face triangular MNP da miniatura seja semelhante à face ABC da rampa original, as medidas MN e NP, em centímetro, devem ser, respectivamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 8{,}0 e 9{,}0.
+  \item 9{,}0 e 8{,}0.
+  \item 14{,}0 e 18{,}0.
+  \item 14{,}0 e 16{,}5.
+  \item 18{,}0 e 14{,}0.
+\end{enumerate}
+\label{qe6}
+\end{blocoquestao}
+
+% ===== Questão 7 - [Bernoulli/08/2026] - Questão 175 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q175/08/2026]}}\label{qs7}
+Na organização das fiações em um galpão industrial, será usado um sistema de bandejamento. Com o intuito de reaproveitar os materiais de outro setor, todas as bandejas centrais (que são paralelas) e parte das bandejas laterais foram adquiridas, restando uma parte das laterais que tem o custo de R\$ 50{,}00 por metro instalado. As medidas dos trechos instalados estão indicadas e o trecho ainda a ser adquirido foi identificado por um segmento tracejado como representado na figura:
+
+\begin{center}
+  \includegraphics[width=6.8cm]{figuras/Bernoulli-08-2026-q175-enunciado.png}
+\end{center}
+
+Ao optar pela reutilização dos materiais para a instalação de parte da estrutura, o valor, em real, para a aquisição do restante foi de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1\,425.
+  \item 1\,050.
+  \item 825.
+  \item 675.
+  \item 600.
+\end{enumerate}
+\label{qe7}
+\end{blocoquestao}
+
+% ===== Questão 8 - [Bernoulli/Extra I/2026] - Questão 161 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q161/Extra I/2026]}}\label{qs8}
+Um determinado terreno, após a terraplanagem, tem a área disponível para construção com o formato de um triângulo retângulo. Nesse terreno será construído um prédio que ocupará um espaço retangular, com a área delimitada pelo retângulo DECF no esboço a seguir:
+
+\begin{center}
+  \includegraphics[width=9.8cm]{figuras/Bernoulli-Extra-I-2026-q161-enunciado.png}
+\end{center}
+
+Os lados do terreno que formam o ângulo reto, representados no esboço por $\overline{BC}$ e $\overline{AC}$, medem, respectivamente, 70 m e 50 m. A frente do prédio, representada por $\overline{EC}$, mede 28 m.
+
+A equipe de arquitetura e decoração responsável pelo projeto pretende colocar, em uma das paredes internas do terreno e externas ao prédio, vasos de flores que, enfileirados lado a lado, ocuparão um espaço de 2 metros cada vaso. As paredes que podem ser escolhidas estão representadas no esboço por $\overline{AF}$ e $\overline{DE}$. Será escolhida a parede que comporta o maior número de vasos colocados lado a lado, sem espaço entre um vaso e outro.
+
+Seguindo esse critério, o maior número de vasos que podem ser colocados na parede escolhida será igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5.
+  \item 10.
+  \item 15.
+  \item 20.
+  \item 30.
+\end{enumerate}
+\label{qe8}
+\end{blocoquestao}
+
+% ===== Questão 9 - [Poliedro/02/2026] - Questão 178 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q178/02/2026]}}\label{qs9}
+Durante a realização de um trabalho para a aula de Artes, um estudante recortou um pedaço de cartolina no formato de um triângulo retângulo ABC, com medidas dos catetos expressas por $AB = \dfrac{L}{2}$ e $BC = L$. Em seguida, com uma dobra, o estudante fez o vértice A da cartolina sobrepor um ponto A' que pertencia à hipotenusa do triângulo ABC antes de a folha ser dobrada. Com isso, a cartolina (dobrada) adquiriu o formato do triângulo retângulo BCO. A figura a seguir ilustra a dobradura feita pelo estudante.
+
+\begin{center}
+  \includegraphics[width=8.8cm]{figuras/Poliedro-02-2026-q178-enunciado.png}
+\end{center}
+
+No novo formato adquirido pela folha dobrada, o comprimento, em função de $L$, do segmento OA' é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{L}{2}$
+  \item $\dfrac{L\sqrt{5}}{10}$
+  \item $\dfrac{L\sqrt{5}}{5}$
+  \item $\dfrac{2L\sqrt{5}}{5}$
+  \item $\dfrac{L\sqrt{5}}{2}$
+\end{enumerate}
+\label{qe9}
+\end{blocoquestao}
+
+% ===== Questão 10 - [Somos/03/2026] - Questão 146 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q146/03/2026]}}\label{qs10}
+Uma casa conta com telhado triangular e seu andar superior (sótão) tem altura e comprimento esquematizados na figura:
+
+\begin{center}
+  \includegraphics[width=9.2cm]{figuras/Somos-03-2026-q146-enunciado.png}
+\end{center}
+
+Logo ao centro do andar superior, os proprietários desejam colocar um guarda-roupa com formato de paralelepípedo reto, de forma que suas extremidades fiquem encostadas ao teto, conforme ilustra o esquema, que traz a visão frontal do móvel a ser posicionado no interior do andar superior.
+
+A tabela traz as dimensões de alguns modelos de guarda-roupas com formato de paralelepípedo reto disponíveis em uma loja:
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Modelo} & \textbf{Comprimento (m)} & \textbf{Altura (m)} \\ \hline
+I & 9{,}0 & 4{,}0 \\ \hline
+II & 5{,}0 & 2{,}5 \\ \hline
+III & 4{,}8 & 2{,}4 \\ \hline
+IV & 3{,}3 & 2{,}5 \\ \hline
+V & 3{,}0 & 2{,}0 \\ \hline
+\end{tabular}
+\end{center}
+
+A partir das especificações do proprietário e das dimensões da casa, o modelo de guarda-roupa adequado é o
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe10}
+\end{blocoquestao}
+
+% ===== Questão 11 - [Somos/03/2026] - Questão 174 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q174/03/2026]}}\label{qs11}
+Uma pessoa apaixonada por instrumentos antigos possui uma ampulheta. Certo dia, ela virou a parte cheia com areia para cima e observou todo o volume descer para a outra parte. Em determinado momento, ela tirou uma foto da ampulheta e com a ajuda de um programa realizou algumas medições, conforme pode ser observado na imagem.
+
+\begin{center}
+  \includegraphics[width=9.9cm]{figuras/Somos-03-2026-q174-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: www.commons.wikimedia.org. Acesso em: 29 nov. 2022 (adaptado).\end{flushright}
+
+No momento em que a foto foi tirada, a altura da areia do lado de cima da ampulheta era de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 7{,}0 cm.
+  \item 8{,}0 cm.
+  \item 11{,}0 cm.
+  \item 21{,}0 cm.
+  \item 28{,}0 cm.
+\end{enumerate}
+\label{qe11}
+\end{blocoquestao}
+
+% ===== Questão 12 - [SAS/01/2026] - Questão 177 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q177/01/2026]}}\label{qs12}
+Um reservatório em formato de prisma triangular reto está representado na figura a seguir pelo sólido ABCFGH. Para facilitar o monitoramento do nível de água no reservatório, será pintada uma faixa ao longo do segmento ED, paralelo ao segmento BC e localizado na face ABC do reservatório. Essa faixa indica o nível de água correspondente à altura h, que, ao ser atingida, aciona o sistema de bombeamento automático.
+
+\begin{center}
+  \includegraphics[width=8.2cm]{figuras/SAS-01-2026-q177-enunciado.png}
+\end{center}
+
+Considere que os pontos E, D, I e J formam um polígono paralelo ao BCHG e que o triângulo AED possui área igual a 2{,}16 m$^{2}$. O comprimento, em metro, da faixa que indica o nível de acionamento do sistema de bombeamento automático, quando desprezada sua espessura, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}2.
+  \item 1{,}5.
+  \item 2{,}9.
+  \item 3{,}6.
+  \item 5{,}6.
+\end{enumerate}
+\label{qe12}
+\end{blocoquestao}
+
+% ===== Questão 13 - [SAS/03/2026] - Questão 175 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q175/03/2026]}}\label{qs13}
+Durante uma queda de energia, um ambiente ficou iluminado apenas pela luz de uma vela colocada sobre um castiçal em cima de uma mesa. A alguns centímetros dessa vela, havia um vaso decorativo que permaneceu posicionado no mesmo plano da mesa. A luminosidade da chama da vela projetava a sombra desse vaso sobre a superfície, conforme o esboço a seguir.
+
+\begin{center}
+  \includegraphics[width=10.8cm]{figuras/SAS-03-2026-q175-enunciado.png}
+\end{center}
+
+À medida que a vela queimava, sua altura diminuía, fazendo com que a extremidade da sombra projetada pelo vaso se distanciasse dele. Em determinado momento, observou-se que o comprimento dessa sombra passou a ser igual à altura do próprio vaso. Considere que a chama da vela mantenha a mesma altura durante todo o processo e que a base do vaso está a 10 cm da base do castiçal em que está a vela.
+
+Quantos centímetros a vela derreteu até que esse fenômeno fosse observado?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1
+  \item 2
+  \item 3
+  \item 4
+  \item 5
+\end{enumerate}
+\label{qe13}
+\end{blocoquestao}
+
+% ===== Questão 14 - [SAS/05/2026] - Questão 165 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q165/05/2026]}}\label{qs14}
+Um projeto de engenharia industrial planeja dispor três tanques cilíndricos alinhados horizontalmente sobre uma base retilínea, de modo que uma tubulação de abastecimento seja instalada passando exatamente pelo topo desses tanques, tangenciando-os nos pontos S, R e Q, conforme o esquema representativo.
+
+Por razões de equilíbrio estrutural, a distância entre os pontos de tangência S e Q deve ser de 14{,}4 metros e a distância entre o ponto de tangência Q e o ponto terminal da tubulação P deve ser de 3{,}6 metros.
+
+\begin{center}
+  \includegraphics[width=9.5cm]{figuras/SAS-05-2026-q165-enunciado.png}
+\end{center}
+
+O engenheiro responsável pelo projeto deve determinar a distância entre os centros $C_{1}$, $C_{2}$ e $C_{3}$ das bases superiores desses tanques cilíndricos para a finalização do pedido dos materiais necessários. Considere que o raio do tanque 1 mede 4 metros, que a tubulação instalada será retilínea, interligando os pontos S e P, e que os pontos $C_{1}$, $C_{2}$, $C_{3}$ e P estão alinhados.
+
+Use 9{,}2 como aproximação para $\sqrt{85}$.
+
+A distância entre os centros das bases superiores dos tanques cilíndricos 1 e 3 deve ser, em metro, mais próxima de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 11{,}20.
+  \item 14{,}09.
+  \item 14{,}72.
+  \item 14{,}95.
+  \item 23{,}00.
+\end{enumerate}
+\label{qe14}
+\end{blocoquestao}
+
+% ===== Questão 15 - [Bernoulli/00/2025] - Questão 170 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q170/00/2025]}}\label{qs15}
+O Pyraminx é um quebra-cabeça que segue a mesma ideia do cubo mágico, mas seu formato é de pirâmide. Ele foi inventado e patenteado por Uwe Meffert, e lançado pela Tomy Toys no Japão (a 3ª maior fabricante de brinquedos do mundo) em 1981.
+
+\begin{center}
+  \includegraphics[width=7.5cm]{figuras/Bernoulli-00-2025-q170-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.montarcubomagico.com.br\textgreater{}. Acesso em: 24 ago. 2022. [Fragmento]\end{flushright}
+
+Sabe-se que cada uma das quatro faces do Pyraminx é composta por 9 pequenos triângulos equiláteros congruentes. Desconsiderando o espaço entre cada um dos pequenos triângulos de uma face do Pyraminx, a razão entre a medida do lado de um dos pequenos triângulos e a medida do lado de uma face do Pyraminx, nessa ordem, é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{1}{3}$
+  \item $\dfrac{1}{6}$
+  \item $\dfrac{1}{9}$
+  \item 3
+  \item 9
+\end{enumerate}
+\label{qe15}
+\end{blocoquestao}
+
+% ===== Questão 16 - [Bernoulli/04/2025] - Questão 149 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q149/04/2025]}}\label{qs16}
+O Tangram é um quebra-cabeça chinês formado por sete peças geométricas, geradas a partir de um quadrado de madeira, dentre elas, 5 triângulos retângulos isósceles, 1 quadrado e 1 paralelogramo. A intenção do jogo é rearranjar todas essas peças, sem sobreposição, a fim de formar diversas figuras, respeitando a regra de que duas peças vizinhas estejam unidas por, pelo menos, um vértice. A seguir, estão ilustradas as peças do Tangram:
+
+\begin{center}
+  \includegraphics[width=6.3cm]{figuras/Bernoulli-04-2025-q149-enunciado.png}
+\end{center}
+
+Em uma atividade matemática, os alunos tinham que formar pares com triângulos semelhantes e de tamanhos distintos, usando as peças de um Tangram. Nessa atividade, são levadas em conta também as cores dos triângulos para diferenciar os pares formados.
+
+De acordo com a condição apresentada, o total de pares que poderão ser formados será igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 3.
+  \item 5.
+  \item 7.
+  \item 8.
+\end{enumerate}
+\label{qe16}
+\end{blocoquestao}
+
+% ===== Questão 17 - [Bernoulli/04/2025] - Questão 157 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q157/04/2025]}}\label{qs17}
+Na intenção de construir um telhado em estilo colonial, um telhadista esboça um projeto semelhante à ilustração a seguir, na qual A indica o ponto mais alto de um telhado construído sobre uma base BC:
+
+\begin{center}
+  \includegraphics[width=16.8cm]{figuras/Bernoulli-04-2025-q157-enunciado.png}
+\end{center}
+
+Nesse esboço, os segmentos PQ, AT e RS são paralelos, sendo PQ e RS congruentes, e representam vigas de madeira a serem instaladas perpendicularmente à base BC. Sabe-se que T, Q e S são pontos médios de BC, BT e CT, respectivamente. Para garantir as proporções corretas, o telhadista deverá definir o ângulo $\alpha$ em função de $\beta$, o qual indica o ângulo de inclinação do telhado.
+
+O ângulo definido pelo telhadista pode ser escrito como:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2$\beta$
+  \item 3$\beta$
+  \item 90° – $\beta$
+  \item 90° + $\beta$
+  \item 180° – 2$\beta$
+\end{enumerate}
+\label{qe17}
+\end{blocoquestao}
+
+% ===== Questão 18 - [Bernoulli/04/2025] - Questão 174 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q174/04/2025]}}\label{qs18}
+As antenas $A_{1}$, $A_{2}$, $A_{3}$ e $A_{4}$ serão instaladas nas proximidades de uma torre de transmissão (T), formando um paralelogramo semelhante ao mostrado na figura a seguir. Em relação à torre, $A_{2}$ dista 50 metros a mais que $A_{1}$. Além disso, a distância entre a torre e a antena $A_{3}$ equivale a dois terços da distância entre a torre e a antena $A_{4}$. Após a instalação das antenas, elas serão conectadas entre si através de cabos de fibra ótica, para que consigam se comunicar de uma maneira mais rápida.
+
+\begin{center}
+  \includegraphics[width=9.8cm]{figuras/Bernoulli-04-2025-q174-enunciado.png}
+\end{center}
+
+O comprimento, em metro, do maior fio que unirá duas torres não adjacentes é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 100.
+  \item 150.
+  \item 200.
+  \item 250.
+  \item 300.
+\end{enumerate}
+\label{qe18}
+\end{blocoquestao}
+
+% ===== Questão 19 - [Bernoulli/05/2025] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q137/05/2025]}}\label{qs19}
+Carlos estava curioso para saber a medida da sua sombra no chão enquanto estava em pé em uma determinada hora do dia, mas não conseguia medi-la, pois, sempre que abaixava, a forma da sombra mudava. Para solucionar o problema, ele decidiu usar seus conhecimentos de proporcionalidade. Ele mediu a sombra de um poste que estava ao seu lado, que foi igual a 3{,}60 m e, como ele sabia que sua altura era igual a 1{,}60 m e a altura do poste era igual a 3{,}00 m, conseguiu calcular o tamanho da sua sombra. Naquela hora do dia, a medida da sombra de Carlos era igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}00 m.
+  \item 1{,}33 m.
+  \item 1{,}92 m.
+  \item 2{,}20 m.
+  \item 2{,}56 m.
+\end{enumerate}
+\label{qe19}
+\end{blocoquestao}
+
+% ===== Questão 20 - [Bernoulli/06/2025] - Questão 147 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q147/06/2025]}}\label{qs20}
+A estrutura de determinado campo de obras conta com uma “gaiola” para os funcionários alcançarem níveis mais altos. Essa gaiola é levantada com a ajuda de um apoio, representado na figura a seguir pelo triângulo equilátero ABC, formando uma alavanca. Nele, a estrutura representada por AC mede 2 m.
+
+\begin{center}
+  \includegraphics[width=9.8cm]{figuras/Bernoulli-06-2025-q147-enunciado.png}
+\end{center}
+
+A altura máxima H alcançada por essa gaiola, em metro, é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $8\sqrt{3}$
+  \item $5\sqrt{3}$
+  \item $3\sqrt{3}$
+  \item $\dfrac{8\sqrt{3}}{3}$
+  \item $\dfrac{5\sqrt{3}}{3}$
+\end{enumerate}
+\label{qe20}
+\end{blocoquestao}
+
+% ===== Questão 21 - [Bernoulli/06/2025] - Questão 165 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q165/06/2025]}}\label{qs21}
+Com o objetivo de utilizar para limpeza de áreas externas, a proprietária de um haras optou por instalar uma cisterna em sua propriedade para captação da água da chuva. O reservatório, no formato de um prisma de base retangular, conta com 10 m de profundidade, 4 m de largura e 5 m de comprimento e foi instalado subterraneamente, porém, devido às limitações do terreno, foi necessário fazer a instalação da cisterna de maneira inclinada, de modo que o reservatório ficou apoiado sobre a aresta menor, ocupando uma área de 25 m$^{2}$ da superfície como mostra a imagem a seguir.
+
+\begin{center}
+  \includegraphics[width=8.2cm]{figuras/Bernoulli-06-2025-q165-enunciado.png}
+\end{center}
+
+Nessas condições, apenas 81{,}25\% da capacidade do reservatório é realmente utilizada para captação da água da chuva.
+
+A altura do desnível do reservatório, em metro, é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}300.
+  \item 1{,}500.
+  \item 1{,}875.
+  \item 3{,}000.
+  \item 3{,}750.
+\end{enumerate}
+\label{qe21}
+\end{blocoquestao}
+
+% ===== Questão 22 - [Poliedro/04/2025] - Questão 164 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q164/04/2025]}}\label{qs22}
+Um castelo de cartas foi construído com sete cartas de mesmo tamanho. Os perfis das cartas nesse castelo formam a figura a seguir, em que A representa o ponto mais alto do castelo, D e E representam os pontos de contato que a carta disposta na horizontal mantém com as outras seis cartas e B, F e C representam os pontos de contato do castelo com a superfície plana e horizontal sobre a qual foi construído.
+
+\begin{center}
+  \includegraphics[width=7.0cm]{figuras/Poliedro-04-2025-q164-enunciado.png}
+\end{center}
+
+Nessa construção, os três ângulos destacados têm a mesma medida e o perímetro do triângulo ABC mede 62 cm. Além disso, os pontos D e E distam 1 cm cada em relação à extremidade mais próxima da carta disposta horizontalmente.
+
+Qual é o comprimento, em centímetro, do perfil de uma dessas cartas?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 9
+  \item 10
+  \item 11
+  \item 13
+  \item 15
+\end{enumerate}
+\label{qe22}
+\end{blocoquestao}
+
+% ===== Questão 23 - [Somos/05/2025] - Questão 173 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q173/05/2025]}}\label{qs23}
+João é um produtor de eucalipto que utiliza um drone para fazer fotografias aéreas de sua plantação. Em um de seus registros, João capturou uma foto de uma região triangular que tinha uma área de 5\,400 m$^{2}$. Entretanto, na fotografia que ele registrou, os lados dessa mesma região saíram com 9, 12 e 15 centímetros.
+
+Precisando cercar essa área com fita zebrada para identificação dos trabalhadores da área, João foi até uma loja e observou que os rolos da fita eram vendidos em pacotes de 50 metros cada.
+
+Quantos pacotes desse rolo João precisará comprar, no mínimo, para cercar a área?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1
+  \item 3
+  \item 6
+  \item 7
+  \item 8
+\end{enumerate}
+\label{qe23}
+\end{blocoquestao}
+
+% ===== Questão 24 - [Somos/04/2025] - Questão 136 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q136/04/2025]}}\label{qs24}
+Um engenheiro alertou a prefeitura que, em uma construção turística em sua cidade, consistindo de duas torres perpendiculares ao chão com extremidades conectadas por cabos de aço, há risco de desabamento caso o ponto de intersecção E entre os cabos de aço esteja a uma altura superior a 34 m e, neste caso, sugeriu a construção de uma haste de sustentação vertical, EF, paralela às duas torres. Para ajudar a prefeitura, o engenheiro mensurou as alturas das torres chegando aos valores de 80 m e 60 m, e, então, encaminhou o seguinte desenho.
+
+\begin{center}
+  \includegraphics[width=9.2cm]{figuras/Somos-04-2025-q136-enunciado.png}
+\end{center}
+
+Diante das informações, se a decisão da prefeitura seguir a sugestão do engenheiro,
+
+\begin{enumerate}[label=\Alph*)]
+  \item será construída a haste de fixação com altura superior ou igual a 35 metros.
+  \item será construída a haste de fixação com altura superior a 34 metros e inferior a 35 metros.
+  \item não haverá necessidade de construir a haste, pois a altura seria de exatos 34 metros.
+  \item não haverá necessidade de construir a haste, pois a altura seria igual ou inferior a 30 metros.
+  \item não haverá necessidade de construir a haste, pois a altura seria maior do que 30 metros e menor do que 34 metros.
+\end{enumerate}
+\label{qe24}
+\end{blocoquestao}
+
+% ===== Questão 25 - [SAS/03/2025] - Questão 166 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q166/03/2025]}}\label{qs25}
+Uma pessoa solicitou a construção de uma estante de formato triangular com 2{,}4 metros de altura e 2{,}0 metros de base. No modelo inicial, a estante teria apenas a base e suas laterais, isto é, sem prateleiras intermediárias. No entanto, após a montagem, a pessoa decidiu incluir uma prateleira. Para isso, consultou as possibilidades com o marceneiro, que lhe apresentou cinco opções, identificadas como $P_{1}$, $P_{2}$, $P_{3}$, $P_{4}$ e $P_{5}$ na figura a seguir. Todas as prateleiras disponíveis possuem a mesma espessura e largura, mas diferem pelo comprimento.
+
+\begin{center}
+  \includegraphics[width=7.3cm]{figuras/SAS-03-2025-q166-enunciado.png}
+\end{center}
+
+O custo de uma prateleira é calculado proporcionalmente ao seu comprimento, com o valor de R\$ 70{,}00 por metro linear de material utilizado. A pessoa deseja encomendar a maior prateleira possível, sem que o custo exceda R\$ 66{,}50.
+
+Qual das prateleiras disponíveis ela deve escolher?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $P_{1}$
+  \item $P_{2}$
+  \item $P_{3}$
+  \item $P_{4}$
+  \item $P_{5}$
+\end{enumerate}
+\label{qe25}
+\end{blocoquestao}
+
+% ===== Questão 26 - [Bernoulli/04/2024] - Questão 143 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q143/04/2024]}}\label{qs26}
+Segundo normas de certa cidade, a área construída e a área verde devem ser iguais nos terrenos administrados pela prefeitura. Nesses termos, um lote em formato triangular será dividido conforme mostra a figura a seguir, na qual a divisão entre a parte construída e a área verde está representada pela reta r, paralela à reta s, que contém o fundo do lote.
+
+\begin{center}
+  \includegraphics[width=13.8cm]{figuras/Bernoulli-04-2024-q143-enunciado.png}
+\end{center}
+
+Sabe-se que, obedecidas as normas municipais, a reta r dividirá as laterais do lote em segmentos de reta que são adjacentes à área construída e à área verde.
+
+A razão entre a medida da lateral da área construída e a medida da lateral da área verde, nessa ordem, ambas localizadas na Avenida Beta, é igual a:
+
+1
+
+A.
+
+2
+
+2
+
+B.
+
+2
+
+C. 2
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{1}{2}$
+  \item $\dfrac{\sqrt{2}}{2}$
+  \item $\sqrt{2}$
+  \item $\sqrt{2} - 1$
+  \item $\sqrt{2} + 1$
+\end{enumerate}
+\label{qe26}
+\end{blocoquestao}
+
+% ===== Questão 27 - [Bernoulli/04/2024] - Questão 144 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q144/04/2024]}}\label{qs27}
+Um desenhista estava fazendo o projeto de um barco a vela em que as duas velas têm formatos de triângulos e fez o desenho visto na imagem a seguir:
+
+\begin{center}
+  \includegraphics[width=9.4cm]{figuras/Bernoulli-04-2024-q144-enunciado.png}
+\end{center}
+
+No desenho, ele já incluiu algumas medidas reais das velas e pintou os ângulos congruentes da mesma cor.
+
+Dessa maneira, a medida real do lado AB da vela menor é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}80 m.
+  \item 1{,}00 m.
+  \item 1{,}30 m.
+  \item 1{,}96 m.
+  \item 2{,}00 m.
+\end{enumerate}
+\label{qe27}
+\end{blocoquestao}
+
+% ===== Questão 28 - [Poliedro/04/2024] - Questão 141 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q141/04/2024]}}\label{qs28}
+Durante um jogo de futebol entre amigos no quintal da casa de um deles, a bola foi chutada por cima do muro e caiu na rua. O morador da casa saiu para buscar a bola; porém, em vez de levar a bola consigo para o interior da residência, ele preferiu chutá-la por cima do mesmo muro em direção ao quintal em que seus amigos estavam. Ao fazê-lo, a bola descreveu, a partir do chão, uma trajetória parabólica cujo ponto mais alto se deu exatamente sobre o muro, como ilustra a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=10.6cm]{figuras/Poliedro-04-2024-q141-enunciado.png}
+\end{center}
+
+Considere que, em um plano cartesiano xOy com eixos cotados em metro e origem O sobre a posição da bola no momento do chute, a trajetória descrita pelo objeto pode ser modelada pela função y = f(x) = –0{,}01x$^{2}$ + 0{,}3x, em que x representa valores de abscissas e y representa valores de ordenadas nesse plano. Despreze a largura do muro. Nessas condições, a distância, em metro, que a bola mantinha em relação ao muro no momento em que foi chutada era igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12{,}75.
+  \item 15{,}00.
+  \item 17{,}25.
+  \item 22{,}50.
+  \item 30{,}00.
+\end{enumerate}
+\label{qe28}
+\end{blocoquestao}
+
+% ===== Questão 29 - [Poliedro/01/2024] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q145/01/2024]}}\label{qs29}
+Em uma empresa de usinagem de peças, uma chapa de alumínio com o formato de um triângulo retângulo ABC foi cortada a fim de se obter a chapa retangular ADEF, como mostra a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=8.2cm]{figuras/Poliedro-01-2024-q145-enunciado.png}
+\end{center}
+
+Sabe-se que BE = 30 cm e EC = 20 cm. Além disso, a área do triângulo ABC é igual a 600 cm$^{2}$.
+
+A área, em cm$^{2}$, da chapa retangular obtida é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 144.
+  \item 200.
+  \item 240.
+  \item 288.
+  \item 300.
+\end{enumerate}
+\label{qe29}
+\end{blocoquestao}
+
+% ===== Questão 30 - [Bernoulli/07/2024] - Questão 140 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q140/07/2024]}}\label{qs30}
+Em um aparelho de som, o volume é indicado por um triângulo retângulo luminoso, com o comprimento dividido em 100 partes iguais com 1 milímetro cada parte. Essas partes são as bases das barras que indicam cada volume. Na imagem, o conjunto das barras representado em cinza indica o volume atual, que está em 39, podendo chegar até 100.
+
+\begin{center}
+  \includegraphics[width=7.9cm]{figuras/Bernoulli-07-2024-q140-enunciado.png}
+\end{center}
+
+Sabe-se que a altura da maior barra, quando o volume é 100, é de 45 milímetros.
+
+Dessa maneira, a altura da maior barra quando o volume está em 39 é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3{,}90 mm.
+  \item 8{,}66 mm.
+  \item 11{,}54 mm.
+  \item 17{,}55 mm.
+  \item 18{,}00 mm.
+\end{enumerate}
+\label{qe30}
+\end{blocoquestao}
+
+% ===== Questão 31 - [Somos/01/2024] - Questão 172 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q172/01/2024]}}\label{qs31}
+\begin{center}
+  \includegraphics[width=10.5cm]{figuras/Somos-01-2024-q172-enunciado.png}
+\end{center}
+
+Um palco, no formato de um bloco retangular de altura 1{,}5 m e largura GH, foi preparado para uma apresentação de um musical. Para esses preparativos, foi necessário montar uma rampa AB, por onde, a partir do ponto A, a 7{,}5 m de altura em relação ao solo do teatro, um dos artistas iniciaria a sua apresentação descendo por essa rampa. Uma das extremidades dessa rampa precisava ficar afastada 3 m de uma das laterais do palco, conforme indica o segmento FB, assim, os artistas teriam um espaço melhor para se movimentarem. Para garantir a segurança de todos os envolvidos nessa apresentação, foi necessário colocar uma pilastra de sustentação de 2{,}1 m de altura abaixo dessa rampa, representada pelo segmento DE. Exatamente no ponto D e a 3{,}5 m de terminar de descer a rampa, tal como indica o segmento BD, o artista irá parar para fazer uma performance do musical. A figura a seguir ilustra um esquema de como ficará esse palco.
+
+Qual é a medida da largura do palco?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 8 m.
+  \item 9 m.
+  \item 10 m.
+  \item 11 m.
+  \item 12 m.
+\end{enumerate}
+\label{qe31}
+\end{blocoquestao}
+
+% ===== Questão 32 - [Somos/02/2024] - Questão 142 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q142/02/2024]}}\label{qs32}
+Um agricultor separou uma área para o plantio de hortaliças em seu sítio. Por conta de dois córregos que passam em suas terras, sua horta ficou com um formato pouco convencional. Por isso, ele solicitou ao engenheiro agrônomo que presta assistência à sua comunidade para fazer um desenho do terreno, de modo que pudesse calcular a área de plantio e, assim, determinar as quantidades de adubo e sementes de que iria necessitar. O desenho feito pelo agrônomo está mostrado na figura a seguir, em que a região colorida representa a área a ser plantada.
+
+\begin{center}
+  \includegraphics[width=8.7cm]{figuras/Somos-02-2024-q142-enunciado.png}
+\end{center}
+
+Nesse desenho, os triângulos ABE e CFG são semelhantes e a área de ABE é 4 vezes a área de CFG. A área, em metro quadrado, dessa horta é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2\,000.
+  \item 2\,800.
+  \item 3\,000.
+  \item 3\,100.
+  \item 3\,200.
+\end{enumerate}
+\label{qe32}
+\end{blocoquestao}
+
+% ===== Questão 33 - [Somos/02/2024] - Questão 155 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q155/02/2024]}}\label{qs33}
+O telhado de um galpão está cedendo e, para evitar que desabe, será colocada uma escora vertical, apoiada no chão, sustentando sua viga central, no ponto C. A figura a seguir mostra um esquema desse reparo.
+
+\begin{center}
+  \includegraphics[width=7.5cm]{figuras/Somos-02-2024-q155-enunciado.png}
+\end{center}
+
+Sabendo que as paredes do galpão têm 5 metros de altura, o comprimento da escora e a distância que ela deve ficar da lateral que contém o vértice A na figura, em metros, são, respectivamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2{,}4 e 5{,}0.
+  \item 2{,}4 e 1{,}8.
+  \item 7{,}4 e 1{,}8.
+  \item 7{,}4 e 3{,}0.
+  \item 10{,}0 e 3{,}0.
+\end{enumerate}
+\label{qe33}
+\end{blocoquestao}
+
+% ===== Questão 34 - [Somos/05/2024] - Questão 153 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q153/05/2024]}}\label{qs34}
+A casa de Mário está situada em uma rua que possui um ipê em uma de suas calçadas. Certa vez, ao final do dia, ele quis descobrir a altura do ipê e, para isso, mediu o comprimento da sombra da árvore no chão, obtendo o valor de 10 m. Para efeito de comparação, ele mediu o comprimento da sombra de uma régua de 30 cm posicionada verticalmente sobre o chão, obtendo 80 cm. Qual a altura, em metros, do ipê?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 26{,}7
+  \item 24{,}5
+  \item 24{,}0
+  \item 3{,}75
+  \item 3{,}45
+\end{enumerate}
+\label{qe34}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 35 - [Bernoulli/03/2023] - Questão 158 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q158/03/2023]}}\label{qs35}
+A bandeira do estado de Rondônia, na Região Norte do Brasil, tem o formato retangular e possui 15 módulos de largura por 20 módulos de comprimento, sendo que, abaixo da estrela, há um campo em formato de triângulo na cor verde, conforme ilustrado a seguir:
+
+\begin{center}
+  \includegraphics[width=8.6cm]{figuras/Bernoulli-03-2023-q158-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.cfmv.gov.br\textgreater{}. Acesso em: 27 dez. 2022 (Adaptação).\end{flushright}
+
+Sabe-se que a base do triângulo verde está sobre a maior dimensão da bandeira e que o triângulo é isósceles. Além disso, a altura desse triângulo é igual à metade da largura da bandeira.
+
+Dessa maneira, sendo a largura da bandeira de 3 m, esse triângulo deve ter um perímetro, em metro, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5{,}0.
+  \item 6{,}0.
+  \item 9{,}0.
+  \item 10{,}5.
+  \item 14{,}0.
+\end{enumerate}
+\label{qe35}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 36 - [Bernoulli/03/2023] - Questão 160 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q160/03/2023]}}\label{qs36}
+No processo de fabricação de peças, são utilizadas pastilhas de corte. Em alguns casos, são usados revestimentos especiais que aumentam a eficiência do corte, no entanto, como estes são mais caros, só são feitos nas extremidades das pastilhas. Na figura a seguir, é apresentada uma pastilha de corte em formato de triângulo regular com um revestimento especial , também em formato triangular, em um dos vértices.
+
+\begin{center}
+  \includegraphics[width=6.0cm]{figuras/Bernoulli-03-2023-q160-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.directindustry.com\textgreater{}. Acesso em: 30 dez. 2022 (Adaptação).\end{flushright}
+
+Sabe-se que a base do triângulo da face superior e a base do triângulo do revestimento são paralelas.
+
+Assim, considerando a face superior, observa-se semelhança entre o triângulo da face e o triângulo do revestimento devido ao fato de que os
+
+\begin{enumerate}[label=\Alph*)]
+  \item ângulos internos são iguais.
+  \item ângulos internos são agudos.
+  \item lados opostos são proporcionais.
+  \item lados paralelos são congruentes.
+  \item ângulos internos são suplementares.
+\end{enumerate}
+\label{qe36}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 37 - [Bernoulli/04/2023] - Questão 140 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q140/04/2023]}}\label{qs37}
+Em um determinado shopping center, devem ser realizadas intervenções para anunciar dois filmes que estão em cartaz: um de super-herói e o outro de carro de corrida. O departamento de marketing desse shopping decidiu dividir a superfície lateral de uma das escadas rolantes em duas partes de mesma área para inserir painéis representando tanto o super-herói quanto o carro de corrida.
+
+A lateral dessa escada rolante é um triângulo retângulo, e a divisão feita para a inserção dos painéis está apresentada na imagem, na qual H representa a altura da lateral da escada rolante e h representa a altura do painel do carro de corrida:
+
+\begin{center}
+  \includegraphics[width=7.1cm]{figuras/Bernoulli-04-2023-q140-enunciado.png}
+\end{center}
+
+Dessa maneira, a razão entre a altura da lateral da escada rolante e a altura do painel do carro de corrida é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{1}{4}$
+  \item $\dfrac{1}{2}$
+  \item $\dfrac{\sqrt{2}}{2}$
+  \item $\sqrt{2}$
+  \item 2
+\end{enumerate}
+\label{qe37}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 38 - [Bernoulli/07/2023] - Questão 158 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q158/07/2023]}}\label{qs38}
+Geralmente bem privativos, com 10 metros de altura, sendo o primeiro pavimento com altura de 4 metros, como na imagem a seguir, chalés e cabanas têm também uma ótima infraestrutura.
+
+\begin{center}
+  \includegraphics[width=7.2cm]{figuras/Bernoulli-07-2023-q158-enunciado1.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.blogvambora.com.br\textgreater{}. Acesso em: 3 jul. 2023 (Adaptação).\end{flushright}
+
+Em um projeto, foi feita a seguinte representação simplificada de um dos lados da vista frontal do chalé apresentado:
+
+\begin{center}
+  \includegraphics[width=6.8cm]{figuras/Bernoulli-07-2023-q158-enunciado2.png}
+\end{center}
+
+As telhas que serão utilizadas nos telhados de comprimentos x e y são diferentes.
+
+A diferença entre as medidas x e y, nessa ordem, em metro, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}0.
+  \item 2{,}5.
+  \item 5{,}0.
+  \item 7{,}5.
+  \item 10{,}0.
+\end{enumerate}
+\label{qe38}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 39 - [Poliedro/01/2023] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q148/01/2023]}}\label{qs39}
+Para realizar um reparo na calha do telhado de sua casa, um homem apoiou uma escada com 1{,}2 m de comprimento em uma parede. Essa escada apresenta quatro níveis em que é possível colocar os pés. O esquema a seguir ilustra a situação descrita vista lateralmente, em que os quatro níveis são representados pelos pontos de $A_{1}$ a $A_{4}$, e a escada, por uma reta.
+
+\begin{center}
+  \includegraphics[width=6.0cm]{figuras/Poliedro-01-2023-q148-enunciado.png}
+\end{center}
+
+Sabe-se que a parede representada na figura é totalmente revestida com pequenos ladrilhos quadrados congruentes, todos inteiros e dispostos lado a lado, de modo que as divisórias entre eles formam uma malha quadriculada cujas linhas e colunas são, respectivamente, paralelas e perpendiculares ao chão plano e horizontal.
+
+Considere que, em uma linha vertical de ladrilhos que se inicia no chão e sobe até os pontos em que as retas paralelas ao chão que passam por $A_{1}$, $A_{2}$, $A_{3}$ e $A_{4}$ intersetam a parede, existem, respectivamente, 10, 30, 45 e 55 ladrilhos. Considere ainda que essa linha vertical de ladrilhos totaliza 60 peças do chão até o ponto P em que a escada toca a parede.
+
+Com base nessas informações, qual é a distância, em centímetro, que separa os pontos $A_{2}$ e $A_{3}$?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10
+  \item 15
+  \item 20
+  \item 30
+  \item 40
+\end{enumerate}
+\label{qe39}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 40 - [Poliedro/01/2023] - Questão 173 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q173/01/2023]}}\label{qs40}
+O instrutor de um acampamento para crianças deseja encontrar o comprimento do lago utilizado nas atividades do acampamento. Para isso, ele desenhou um mapa simplificado da região e produziu o esboço mostrado a seguir, em que AE corresponde ao comprimento do lago.
+
+\begin{center}
+  \includegraphics[width=5.4cm]{figuras/Poliedro-01-2023-q173-enunciado.png}
+\end{center}
+
+As distâncias reais representadas, no esboço, pelos segmentos AB, BE, BD e CD medem 900 m, 600 m, 300 m e 400 m, respectivamente. Além disso, os ângulos $A\hat{E}B$ e $B\hat{D}C$ têm a mesma medida, sendo B o ponto de interseção dos segmentos AC e DE.
+
+O comprimento, em metro, do lago é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 700.
+  \item 750.
+  \item 800.
+  \item 1\,200.
+  \item 1\,800.
+\end{enumerate}
+\label{qe40}
+\end{blocoquestao}
+
+% ===== Questão 41 - [Poliedro/03/2023] - Questão 154 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q154/03/2023]}}\label{qs41}
+Um homem vai visitar dois parentes que moram em casas distintas de uma ladeira retilínea com inclinação constante. Do ponto mais baixo da ladeira até a casa do primeiro parente, a diferença de altura vale 12 m. Após a primeira visita, ele percorre mais 150 m ladeira acima e chega à casa do segundo parente, que, verticalmente, dista 18 m da casa do primeiro parente. Por fim, após a segunda visita, o homem anda os últimos 50 m de ladeira para chegar ao seu ponto mais alto, de onde ele aproveita a bela vista da cidade para tirar algumas fotos.
+
+A altura, em metro, dessa ladeira é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 30.
+  \item 36.
+  \item 42.
+  \item 48.
+  \item 54.
+\end{enumerate}
+\label{qe41}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 42 - [Poliedro/04/2023] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q150/04/2023]}}\label{qs42}
+Duas estruturas triangulares foram usadas como molde para a fabricação de treliças, que são peças usadas na construção civil. O responsável por essa fabricação usou, inicialmente, um molde triangular cujo comprimento do maior lado é 13 cm e cujo perímetro é 30 cm. Em seguida, usou um molde triangular em que o comprimento de cada um dos seus lados tem medida proporcional aos comprimentos dos lados do primeiro molde usado, sendo a razão de proporcionalidade a mesma para cada lado. Além disso, ele verificou que o perímetro do segundo molde tem medida 45 cm.
+
+Qual é o comprimento do maior lado do segundo molde triangular que foi usado?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 13{,}65 cm
+  \item 14{,}50 cm
+  \item 19{,}50 cm
+  \item 28{,}00 cm
+  \item 45{,}00 cm
+\end{enumerate}
+\label{qe42}
+\end{blocoquestao}
+
+% ===== Questão 43 - [Somos/03/2023] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q168/03/2023]}}\label{qs43}
+Estais, ou tirantes, são cabos usados na sustentação de estruturas tais como postes e pontes.
+
+Durante a construção de uma ponte estaiada, foi estabelecido, como norma de segurança, que os estais não poderiam ficar com a parte curva mais de um metro e meio abaixo do nível dos pontos de fixação. Ao instalar o primeiro estai, como mostra a figura, os engenheiros verificaram que ele estava fora da especificação.
+
+\begin{center}
+  \includegraphics[width=10.2cm]{figuras/Somos-03-2023-q168-enunciado.png}
+\end{center}
+
+Para corrigir o problema, eles modelaram matematicamente a curva feita pelo cabo, encontrando a função y = - , em que y indica a altura de um ponto da
+
+18 18
+
+curva em relação ao ponto de fixação e x indica a distância horizontal, medida a partir do ponto fixo da esquerda. Em quantos metros, na horizontal, essa ponte está fora da especificação?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3
+  \item 6
+  \item 9
+  \item 12
+  \item 18
+\end{enumerate}
+\label{qe43}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 44 - [Somos/04/2023] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q148/04/2023]}}\label{qs44}
+Para que um trator tenha acesso ao segundo piso de uma obra, situado a três metros do chão, os operários construíram uma rampa de aço que se estende por 4{,}5 metros na horizontal. Para sustentar essa rampa foram colocadas duas escoras, que distam igualmente dos extremos da rampa e entre si, conforme indicado na figura.
+
+\begin{center}
+  \includegraphics[width=5.5cm]{figuras/Somos-04-2023-q148-enunciado.png}
+\end{center}
+
+As escoras utilizadas nessa rampa têm medidas, em metro, iguais a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}0 e 1{,}5.
+  \item 1{,}0 e 2{,}0.
+  \item 1{,}0 e 2{,}5.
+  \item 1{,}5 e 2{,}0.
+  \item 1{,}5 e 2{,}5.
+\end{enumerate}
+\label{qe44}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 45 - [SAS/01/2023] - Questão 152 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q152/01/2023]}}\label{qs45}
+Um equipamento muito utilizado nas academias de musculação para treinar membros inferiores é o leg press 45° (figura 1). Esse equipamento possui uma plataforma com pesos que deve ser empurrada pelo usuário com a movimentação das pernas. A figura 2 apresenta um diagrama simplificado da vista lateral dessa máquina.
+
+\begin{center}
+  \includegraphics[width=8.4cm]{figuras/SAS-01-2023-q152-enunciado1.png}
+\end{center}
+
+\begin{center}
+  \includegraphics[width=9.7cm]{figuras/SAS-01-2023-q152-enunciado2.png}
+\end{center}
+
+Nesse diagrama, o triângulo ABC é isósceles e retângulo em C. O ponto B está a uma altura de 1{,}2 m em relação à horizontal. No ponto D, na altura de 40 cm, encontra-se uma trava de segurança que impede que a plataforma deslize para além desse ponto. Além disso, o ponto E é o máximo que a plataforma pode atingir ao ser empurrada pelo usuário e está a uma altura de 1{,}10 m em relação à horizontal. Considere 1{,}41 como aproximação para $\sqrt{2}$.
+
+O deslocamento máximo da plataforma, em cm, é mais próximo de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 56.
+  \item 99.
+  \item 113.
+  \item 155.
+  \item 169.
+\end{enumerate}
+\label{qe45}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 46 - [SAS/03/2023] - Questão 154 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q154/03/2023]}}\label{qs46}
+Antes de realizar o planejamento da construção de um prédio, um engenheiro fez alguns esboços da obra, representados nas figuras a seguir. A figura 1 é composta pela sobreposição de dois triângulos retângulos e destaca as formas planejadas para o edifício. Já a figura 2 representa um corte vertical do prédio e destaca algumas estruturas de sustentação da obra.
+
+\begin{center}
+  \includegraphics[width=4.9cm]{figuras/SAS-03-2023-q154-enunciado1.png}
+\end{center}
+
+\begin{center}
+  \includegraphics[width=4.9cm]{figuras/SAS-03-2023-q154-enunciado2.png}
+\end{center}
+
+Sabe-se que a altura do lado esquerdo do prédio, correspondente ao comprimento do segmento AB da figura 2, é igual a 20 m e a altura do lado direito, correspondente ao comprimento do segmento CD, a 30 m. A altura, em metro, da coluna de sustentação representada pelo segmento XY é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5.
+  \item 10.
+  \item 12.
+  \item 15.
+  \item 18.
+\end{enumerate}
+\label{qe46}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 47 - [SAS/03/2023] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q163/03/2023]}}\label{qs47}
+Dois irmãos compraram, juntos, um terreno de formato triangular, representado a seguir pelo triângulo ABC. Esse terreno corresponde à metade de outro de formato retangular, representado a seguir pelo retângulo ABCD.
+
+Após a compra, os irmãos construíram, em todo o terreno comprado, um prédio com uma parede divisória BE perpendicular à parede AC com o intuito de montar uma loja de equipamentos eletrônicos na região maior e uma assistência técnica na região menor.
+
+\begin{center}
+  \includegraphics[width=4.6cm]{figuras/SAS-03-2023-q163-enunciado.png}
+\end{center}
+
+O fundo AE da assistência técnica mede 4{,}5 m, já o fundo CE da loja mede 8 m.
+
+Nessas condições, qual o comprimento, em metro, da parede construída para dividir o terreno?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6{,}00
+  \item 6{,}25
+  \item 6{,}60
+  \item 12{,}50
+  \item 36{,}00
+\end{enumerate}
+\label{qe47}
+\end{blocoquestao}
+
+% ===== Questão 48 - [SAS/04/2023] - Questão 178 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q178/04/2023]}}\label{qs48}
+Para fazer o projeto de construção de sua casa de 80 m$^{2}$, uma pessoa pesquisou algumas empresas de arquitetura que realizavam em conjunto o serviço de topografia e o desenho de planta baixa. O quadro a seguir mostra o orçamento fornecido pelas cinco empresas contactadas.
+
+\begin{center}
+{\small\setlength{\tabcolsep}{3pt}\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+\hline
+\textbf{Empresa} & \textbf{Custo do m2 para planta baixa} & \textbf{Valor do projeto topográfico} & \textbf{Desconto por pagamento à vista} \\ \hline
+I & R\$ 35{,}00 & R\$ 1\,095{,}00 & 5\% \\ \hline
+II & R\$ 30{,}00 & R\$ 1\,500{,}00 & - \\ \hline
+III & R\$ 32{,}00 & R\$ 1\,000{,}00 & - \\ \hline
+IV & R\$ 38{,}00 & R\$ 900{,}00 & 5\% \\ \hline
+\end{tabularx}}
+\end{center}
+
+Após avaliar as propostas, a pessoa decidiu contratar a empresa que oferecia o menor preço à vista.
+
+Sendo assim, a empresa escolhida foi a
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe48}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 49 - [Bernoulli/05/2022] - Questão 141 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q141/05/2022]}}\label{qs49}
+O esquadro universal pode ser regulado a fim de permitir que se tracem ângulos com medidas diferentes.
+
+\begin{center}
+  \includegraphics[width=10.8cm]{figuras/Bernoulli-05-2022-q141-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://produto.mercadolivre.com.br\textgreater{}. Acesso em: 18 abr. 2022 (Adaptação).\end{flushright}
+
+Um professor posicionou dois esquadros universais de tamanhos distintos, mas com a mesma abertura angular $\alpha$, sobre uma mesa, conforme a imagem. Após traçar as linhas AC e DF, ele perguntou aos seus alunos se aquelas informações já eram suficientes para indicar a semelhança entre os triângulos ABC e DEF.
+
+Um aluno respondeu corretamente que esses triângulos serão semelhantes se os lados EF e BC forem proporcionais com constante de proporcionalidade igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}3.
+  \item 0{,}6.
+  \item 0{,}8.
+  \item 20{,}0.
+  \item 80{,}0.
+\end{enumerate}
+\label{qe49}
+\end{blocoquestao}
+
+% ===== Questão 50 - [Bernoulli/Extra/2022] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q145/Extra/2022]}}\label{qs50}
+Dois amigos queriam medir o tamanho de um prédio e, para tal, resolveram medir às 15h de um dia ensolarado as sombras de um deles e do prédio que representava um paralelepípedo reto retângulo. O amigo que teria sua sombra aferida tinha altura de 180 cm e sua sombra tinha 260 cm, já o prédio tinha uma sombra de 650 cm.
+
+Com base nesses dados, o prédio tinha uma altura aproximada, em metro, de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 13{,}80.
+  \item 7{,}20.
+  \item 6{,}50.
+  \item 4{,}50.
+  \item 3{,}00.
+\end{enumerate}
+\label{qe50}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 51 - [Poliedro/05/2022] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q137/05/2022]}}\label{qs51}
+Um holofote foi colocado no chão de uma sala com formato de paralelepípedo reto-retângulo. Um homem, que tem 1{,}70 m de altura, posicionou-se a 2 m de distância do holofote ligado, e sua sombra foi projetada em uma das paredes da sala, 3 m à frente de si, conforme ilustra a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/Poliedro-05-2022-q137-enunciado.png}
+\end{center}
+
+A altura, em metro, da sombra projetada na parede é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2{,}55.
+  \item 3{,}40.
+  \item 3{,}70.
+  \item 4{,}25.
+  \item 4{,}70.
+\end{enumerate}
+\label{qe51}
+\end{blocoquestao}
+% ===== Questão 52 - [SAS/03/2022] - Questão 173 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q173/03/2022]}}\label{qs52}
+Um holofote foi colocado no chão de uma sala a 5 m de distância de uma das paredes. Em seguida, um homem de 1{,}70 m de altura se posicionou a 2 m de distância do holofote e teve sua sombra projetada nessa parede, conforme ilustra a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=9.2cm]{figuras/SAS-03-2022-q173-enunciado.png}
+\end{center}
+
+A altura, em metro, da sombra projetada na parede é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2{,}55.
+  \item 3{,}40.
+  \item 3{,}70.
+  \item 4{,}25.
+  \item 4{,}70.
+\end{enumerate}
+\label{qe52}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 53 - [SAS/05/2022] - Questão 174 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q174/05/2022]}}\label{qs53}
+A prefeitura de uma cidade deseja construir uma praça circular cujo raio mede 5 m. Inicialmente, o projeto contava com quatro caminhos retilíneos, $\overline{AC}$, $\overline{AD}$, $\overline{AE}$ e $\overline{DE}$, sendo $\overline{AC}$ um diâmetro da circunferência que delimita a praça. Após uma revisão do projeto, percebeu-se a necessidade de construir outros dois caminhos retilíneos, $\overline{BF}$ e $\overline{BG}$, conforme a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=6.3cm]{figuras/SAS-05-2022-q174-enunciado.png}
+\end{center}
+
+Sabe-se que os caminhos $\overline{AD}$ e $\overline{AE}$ medem 6 m cada e que $B\hat{F}A = B\hat{G}A = 90°$.
+
+A soma entre os comprimentos, em metro, dos dois caminhos acrescentados após a revisão do projeto é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2{,}88.
+  \item 3{,}60.
+  \item 4{,}80.
+  \item 5{,}76.
+  \item 9{,}60.
+\end{enumerate}
+\label{qe53}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 54 - [Bernoulli/03/2021] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q163/03/2021]}}\label{qs54}
+Ao observar a tábua de passar roupas de sua casa, João fez um desenho dessa tábua na posição aberta em uma altura 2 h em relação ao solo e com uma distância d entre os pés dela. O desenho feito por ele está representado a seguir:
+
+\begin{center}
+  \includegraphics[width=4cm]{figuras/Bernoulli-03-2021-q163-enunciado.png}
+\end{center}
+
+Sabe-se que João também fez um desenho dessa tábua depois que a altura dela foi regulada para uma posição mais alta, havendo também um ajuste na distância entre os pés do utensílio, sendo que o ponto de fixação P é o ponto médio das pernas da tábua.
+
+Dessa maneira, o segundo desenho feito por João está mais bem representado em:
+
+\begin{center}
+\begin{tabular}{ccc}
+\textbf{A)} \includegraphics[height=2.6cm]{figuras/Bernoulli-03-2021-q163-alternativaA.png} & \textbf{B)} \includegraphics[height=2.6cm]{figuras/Bernoulli-03-2021-q163-alternativaB.png} & \textbf{C)} \includegraphics[height=2.6cm]{figuras/Bernoulli-03-2021-q163-alternativaC.png} \\[1.2em]
+\textbf{D)} \includegraphics[height=2.6cm]{figuras/Bernoulli-03-2021-q163-alternativaD.png} & \textbf{E)} \includegraphics[height=2.6cm]{figuras/Bernoulli-03-2021-q163-alternativaE.png} & 
+\end{tabular}
+\end{center}
+\label{qe54}
+\end{blocoquestao}
+% ===== Questão 55 - [Bernoulli/04/2021] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q150/04/2021]}}\label{qs55}
+Uma pessoa estava organizando o seu escritório e, para aproveitar o espaço embaixo da escada, colocou três caixas nessa área. As faces laterais das caixas são quadradas, sendo que o lado da caixa maior mede 12 dm e o lado da caixa menor mede 3 dm. Sabe-se que a escada toca em uma aresta de cada caixa de maneira que, na visão lateral, são formados dois triângulos A e B semelhantes, como mostra a imagem a seguir fora de escala.
+
+\begin{center}
+  \includegraphics[width=8cm]{figuras/Bernoulli-04-2021-q150-enunciado.png}
+\end{center}
+
+De acordo com as informações, a medida x do lado da caixa média é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4 dm.
+  \item 6 dm.
+  \item 7 dm.
+  \item 9 dm.
+  \item 10 dm.
+\end{enumerate}
+\label{qe55}
+\end{blocoquestao}
+% ===== Questão 56 - [Bernoulli/05/2021] - Questão 154 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q154/05/2021]}}\label{qs56}
+Um empreiteiro, que realiza revestimento em madeira na fachada de casas, cobra por esse trabalho um valor diretamente proporcional à área revestida. João contratou esse empreiteiro para o revestimento de uma área triangular, e pagou R\$ 3,000{,}00. Por ter gostado do serviço realizado pelo empreiteiro, João o indicou ao seu amigo Carlos, que desejava revestir uma área triangular semelhante à sua, porém com altura três vezes maior.
+
+De acordo com as informações, caso Carlos queira realizar o trabalho com esse empreiteiro, ele irá pagar a mais que João um valor igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 6,000{,}00.
+  \item R\$ 9,000{,}00.
+  \item R\$ 18,000{,}00.
+  \item R\$ 24,000{,}00.
+  \item R\$ 27,000{,}00.
+\end{enumerate}
+\label{qe56}
+\end{blocoquestao}
+% ===== Questão 57 - [Bernoulli/07/2021] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q142/07/2021]}}\label{qs57}
+Ao elaborar um projeto, um engenheiro construiu um quadrado ABCD e, nos lados CD e AD, marcou os pontos médios M e N, respectivamente.
+
+Ligando o ponto B ao N e o ponto A ao M, observa-se que a distância de A até o ponto de intersecção de BN com AM é igual a 2 cm, conforme a figura a seguir:
+
+\begin{center}
+  \includegraphics[width=6.5cm]{figuras/Bernoulli-07-2021-q142-enunciado.png}
+\end{center}
+
+A distância do ponto de intersecção P até R, em centímetros, é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{8\sqrt{5}}{5}$
+  \item $\dfrac{7\sqrt{5}}{5}$
+  \item $\dfrac{6\sqrt{5}}{5}$
+  \item $\sqrt{5}$
+  \item $\sqrt{3}$
+\end{enumerate}
+\label{qe57}
+\end{blocoquestao}
+% ===== Questão 58 - [Bernoulli/07/2021] - Questão 152 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q152/07/2021]}}\label{qs58}
+Na casa de Letícia, há uma piscina rente ao muro, conforme o modelo da vista lateral a seguir:
+
+\begin{center}
+  \includegraphics[width=7cm]{figuras/Bernoulli-07-2021-q152-enunciado.png}
+\end{center}
+
+Ela quer aumentar o muro para que, com a mesma incidência do Sol da figura, a sombra do muro fique exatamente no meio do espelho-d'água da piscina.
+
+Para realizar o desejado, ela deve aumentar o muro em
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3{,}25 m.
+  \item 2{,}50 m.
+  \item 1{,}75 m.
+  \item 1{,}05 m.
+  \item 0{,}45 m.
+\end{enumerate}
+\label{qe58}
+\end{blocoquestao}
+% ===== Questão 59 - [Poliedro/01/2021] - Questão 52 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q52/01/2021]}}\label{qs59}
+A figura representa a estrutura simplificada de parte da armação metálica de um andaime, muito utilizado por operários na construção civil. A estrutura é composta de barras de aço, de modo que as barras $\overline{AD}$ e $\overline{BC}$ dão sustentação à armação e se interceptam no ponto E, e as duas barras verticais que contêm os pontos A e B e os pontos C e D são paralelas.
+
+\begin{center}
+  \includegraphics[width=6cm]{figuras/Poliedro-01-2021-q52-enunciado.png}
+\end{center}
+
+A altura do ponto de interseção das barras $\overline{AD}$ e $\overline{BC}$, em relação ao chão, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 7 m.
+  \item 8 m.
+  \item 9 m.
+  \item 10 m.
+  \item 11 m.
+\end{enumerate}
+\label{qe59}
+\end{blocoquestao}
+% ===== Questão 60 - [Poliedro/01/2021] - Questão 60 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q60/01/2021]}}\label{qs60}
+Um engenheiro civil utiliza um instrumento para a medição indireta de distâncias até objetos que são pouco acessíveis. O instrumento é constituído por uma placa de madeira com o formato do quadrado ABCD a seguir, cujo lado mede 1 m, e por uma régua graduada colocada no prolongamento do lado $\overline{AB}$ e dotada de uma mira móvel, representada na figura por M.
+
+\begin{center}
+  \includegraphics[width=6cm]{figuras/Poliedro-01-2021-q60-enunciado1.png}
+\end{center}
+
+O uso correto desse instrumento é feito em três etapas:
+
+\begin{enumerate}[label=\Roman*.]
+  \item Posicionar o instrumento de modo que o objeto do qual se deseja obter a distância esteja no prolongamento do lado $\overline{AD}$.
+  \item Mover a mira M de modo que o objeto esteja na reta suporte do segmento $\overline{MC}$.
+  \item Medir a distância, em metro, do segmento $\overline{BM}$.
+\end{enumerate}
+
+Seguindo essas três etapas, constrói-se o seguinte modelo:
+
+\begin{center}
+  \includegraphics[width=6cm]{figuras/Poliedro-01-2021-q60-enunciado2.png}
+\end{center}
+
+A relação entre as distâncias $x$ e $d$, dadas em metro, é expressa por
+
+\begin{enumerate}[label=\Alph*)]
+  \item $xd = 1$
+  \item $(x + 1)d = 1$
+  \item $(x + 1)(d + 1) = 1$
+  \item $(x - 1)d = 1$
+  \item $x(d - 1) = 1$
+\end{enumerate}
+\label{qe60}
+\end{blocoquestao}
+% ===== Questão 61 - [Poliedro/02/2021] - Questão 172 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q172/02/2021]}}\label{qs61}
+Uma placa de sinalização de alerta geral, como a figura a seguir, apresenta dois triângulos semelhantes com bases iguais a 40 cm e 50 cm.
+
+\begin{center}
+  \includegraphics[width=4cm]{figuras/Poliedro-02-2021-q172-enunciado.png}
+\end{center}
+
+A qual fração da área total da placa corresponde a área externa de cor preta e formato triangular?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{1}{5}$
+  \item $\dfrac{2}{5}$
+  \item $\dfrac{4}{5}$
+  \item $\dfrac{9}{25}$
+  \item $\dfrac{16}{25}$
+\end{enumerate}
+\label{qe61}
+\end{blocoquestao}
+% ===== Questão 62 - [Poliedro/02/2021] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q180/02/2021]}}\label{qs62}
+Durante a montagem de uma árvore de Natal, uma fita de LED foi disposta de modo a circundar a copa de formato cônico a certa altura de sua base, que apresenta 1{,}8 m de diâmetro. Além disso, sabe-se que qualquer ponto dessa fita dista 1 m tanto em relação à ponta da árvore como em relação à borda da base de sua copa. O esquema a seguir apresenta a vista frontal dessa árvore em duas dimensões, em que o segmento $\overline{MN}$ representa a fita em questão.
+
+\begin{center}
+  \includegraphics[width=5cm]{figuras/Poliedro-02-2021-q180-enunciado.png}
+\end{center}
+
+A medida, em metro, do segmento $\overline{MN}$ é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}5.
+  \item 0{,}6.
+  \item 0{,}9.
+  \item 1{,}0.
+  \item 1{,}2.
+\end{enumerate}
+\label{qe62}
+\end{blocoquestao}
+% ===== Questão 63 - [Poliedro/04/2021] - Questão 153 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q153/04/2021]}}\label{qs63}
+A estrutura lateral de sustentação de uma ponte é formada por vários módulos com formato de quadrado, conforme o polígono ABCD mostrado na figura.
+
+\begin{center}
+  \includegraphics[width=5cm]{figuras/Poliedro-04-2021-q153-enunciado.png}
+\end{center}
+
+Os cabos representados pelos segmentos $\overline{AC}$, $\overline{AE}$, $\overline{DB}$ e $\overline{DF}$ auxiliam na sustentação da ponte. O lado do quadrado ABCD mede 6 m, e os pontos E e F dividem o lado $\overline{BC}$ em três partes iguais.
+
+Qual é, em metro quadrado, a medida da área destacada?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3
+  \item 6
+  \item 8
+  \item 9
+  \item 12
+\end{enumerate}
+\label{qe63}
+\end{blocoquestao}
+% ===== Questão 64 - [Somos/01/2021] - Questão 154 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q154/01/2021]}}\label{qs64}
+Os engenheiros de uma construtora compraram um terreno na beira de uma praia e estão decidindo a altura do prédio que irão construir, preocupando-se com a sombra que será projetada na praia durante a manhã. Primeiramente, eles verificaram que o Sol nasce exatamente atrás de onde será a entrada do prédio e se põe no mar, exatamente à frente de onde será a entrada. Além disso, eles observaram que a distância entre a futura frente do prédio e a praia é de exatamente 150 metros. Analisando um poste de 6 metros de altura na rua em que o prédio será construído, os engenheiros montaram uma tabela que relaciona a variação do comprimento da sombra ao tempo.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Horário do dia} & \textbf{Tamanho da sombra do poste (em metros)} \\ \hline
+06:00 & 25{,}0 \\ \hline
+07:00 & 12{,}5 \\ \hline
+08:00 & 7{,}5 \\ \hline
+09:00 & 5{,}0 \\ \hline
+10:00 & 3{,}0 \\ \hline
+11:00 & 1{,}5 \\ \hline
+12:00 & 0{,}1 \\ \hline
+\end{tabular}
+\end{center}
+
+Considere que cada andar do prédio terá três metros de altura e que a distância entre o poste e o terreno é desprezível.
+
+Os engenheiros concluíram que um prédio de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12 andares gerará sombra na praia até as 10:00.
+  \item 17 andares gerará sombra na praia até as 07:00.
+  \item 30 andares gerará sombra na praia até as 12:00.
+  \item 36 andares gerará sombra na praia até as 06:00.
+  \item 40 andares gerará sombra na praia até as 08:00.
+\end{enumerate}
+\label{qe64}
+\end{blocoquestao}
+% ===== Questão 65 - [SAS/04/2021] - Questão 157 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q157/04/2021]}}\label{qs65}
+Uma pessoa possui um terreno no formato do triângulo retângulo ABC apresentado a seguir, com ângulo reto em B.
+
+\begin{center}
+  \includegraphics[width=7cm]{figuras/SAS-04-2021-q157-enunciado.png}
+\end{center}
+
+Essa pessoa deseja construir nesse terreno um galpão no formato do retângulo BDEF, em que D e E pertencem, respectivamente, aos lados $\overline{AB}$ e $\overline{AC}$, de tal forma que a medida do segmento que une os pontos A e E seja equivalente ao dobro da medida do segmento que une os pontos E e C.
+
+Sabendo que a área do terreno é de 216 m$^2$, a área do galpão que essa pessoa deseja construir, em m$^2$, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 72.
+  \item 96.
+  \item 108.
+  \item 120.
+  \item 144.
+\end{enumerate}
+\label{qe65}
+\end{blocoquestao}
+% ===== Questão 66 - [SAS/06/2021] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q148/06/2021]}}\label{qs66}
+O percentual da área de um imóvel rural que deve ser registrado como Reserva Legal varia de acordo com o bioma e a região onde o imóvel está localizado, sendo 80\% em propriedades rurais localizadas em área de floresta na Amazônia Legal, 35\% em propriedades situadas em áreas de Cerrado na Amazônia Legal e 20\% nas propriedades situadas em área de floresta, outras formas de vegetação nativa, ou em área de campos gerais em qualquer região do país.
+
+\begin{flushright}\footnotesize Disponível em: https://www.oeco.org.br. Acesso em: 21 jun. 2021. (adaptado)\end{flushright}
+
+O proprietário de um terreno rural triangular, representado em planta baixa pelo triângulo ABC da figura a seguir, pretende dividi-lo com uma cerca ($\overline{MN}$) de modo que a região trapezoidal ABMN seja destinada à construção de uma casa e o restante do terreno seja registrado como Reserva Legal.
+
+\begin{center}
+  \includegraphics[width=7cm]{figuras/SAS-06-2021-q148-enunciado.png}
+\end{center}
+
+Sabe-se que o terreno está localizado em área de Cerrado na Amazônia Legal.
+
+A razão entre as medidas da cerca ($\overline{MN}$) e da fachada do terreno ($\overline{AB}$) deve ser de, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}35.
+  \item 0{,}45.
+  \item 0{,}59.
+  \item 0{,}65.
+  \item 0{,}89.
+\end{enumerate}
+\label{qe66}
+\end{blocoquestao}
+% ===== Questão 67 - [Bernoulli/03/2020] - Questão 160 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q160/03/2020]}}\label{qs67}
+O circuito das águas do Parque Serra Azul tem como atrações principais cinco cachoeiras: Anjos, Mar Velho, Dionísio, Cangaceiro e Namorados. Ao chegar ao parque, os visitantes recebem um mapa informando o comprimento das trilhas seguras, que são caminhos retos que ligam as cachoeiras, conforme a imagem. As cachoeiras Anjos, Mar Velho e Dionísio estão alinhadas, e as cachoeiras Anjos, Namorados e Cangaceiro também.
+
+\begin{center}
+  \includegraphics[width=0.8\linewidth]{figuras/Bernoulli-03-2020-q160-enunciado.png}
+\end{center}
+
+Durante as férias, uma família visitou, em um dia, três cachoeiras do Parque Serra Azul. Seguindo as trilhas seguras, a família iniciou a visita pela Cachoeira dos Anjos, seguindo para a Cachoeira Mar Velho e finalizando o passeio na Cachoeira dos Namorados.
+
+Com base nas informações do mapa fornecido pelo parque, a distância percorrida pela família na trilha segura que liga diretamente a Cachoeira Mar Velho à Cachoeira dos Namorados foi de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6 km.
+  \item 7 km.
+  \item 9 km.
+  \item 10 km.
+  \item 19 km.
+\end{enumerate}
+\label{qe67}
+\end{blocoquestao}
+% ===== Questão 68 - [Bernoulli/03/2020] - Questão 166 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q166/03/2020]}}\label{qs68}
+Em um estacionamento há vagas para carros e motos, sendo que a área reservada para as motos é separada da área reservada para os carros por uma faixa cinza, conforme mostra a figura do estacionamento visto de cima, com algumas dimensões.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/Bernoulli-03-2020-q166-enunciado.png}
+\end{center}
+
+Sabe-se que o espaço total do estacionamento tem o formato de um triângulo isósceles.
+
+Dessa maneira, a faixa cinza que separa as vagas para os carros das vagas para as motos tem o comprimento, em metros, de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3.
+  \item 4.
+  \item 5.
+  \item 6.
+  \item 9.
+\end{enumerate}
+\label{qe68}
+\end{blocoquestao}
+% ===== Questão 69 - [Bernoulli/04/2020] - Questão 178 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q178/04/2020]}}\label{qs69}
+De um ponto A situado a 1,952 m de altura em relação ao solo (PQ), uma fonte luminosa emite um raio de luz que chega até um ponto B, num espelho plano, sendo refletido até um ponto C, que está situado a 48 m de altura em relação ao solo (PQ), conforme a figura fora de escala a seguir.
+
+\begin{center}
+  \includegraphics[width=0.35\linewidth]{figuras/Bernoulli-04-2020-q178-enunciado.png}
+\end{center}
+
+Sabendo que nessa reflexão o ângulo de incidência é igual ao ângulo de reflexão, $\overline{AP}$ e $\overline{CQ}$ são perpendiculares ao segmento $\overline{PQ}$, então qual será a distância entre os pontos B e Q, dado que a distância entre P e Q é igual a 2,500 m?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 30 m
+  \item 40 m
+  \item 50 m
+  \item 60 m
+  \item 70 m
+\end{enumerate}
+\label{qe69}
+\end{blocoquestao}
+% ===== Questão 70 - [Bernoulli/07/2020] - Questão 162 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q162/07/2020]}}\label{qs70}
+Um grupo de amigos resolveu abrir uma empresa e a logomarca escolhida foi um triângulo grande com dois triângulos menores iguais dentro, todos isósceles, sendo que a logomarca completa tem a altura quatro vezes maior do que a altura dos triângulos pequenos, conforme ilustrado a seguir:
+
+\begin{center}
+  \includegraphics[width=0.25\linewidth]{figuras/Bernoulli-07-2020-q162-enunciado.png}
+\end{center}
+
+Sabe-se que foram gastos 3 litros de tinta para pintar os triângulos menores em uma parede da empresa, porém a tinta de outra cor, a ser utilizada para preencher o restante da logomarca, será aquela cujo galão tiver o volume mais próximo do necessário para completar a pintura, a fim de diminuir os custos. As marcas e os volumes disponíveis estão apresentados a seguir:
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Marca} & \textbf{A} & \textbf{B} & \textbf{C} & \textbf{D} & \textbf{E} \\ \hline
+\textbf{Volume (litros)} & 12 & 15 & 18 & 21 & 24 \\ \hline
+\end{tabular}
+\end{center}
+
+Qual das marcas listadas na tabela foi escolhida para pintar o restante da logomarca?
+
+\begin{enumerate}[label=\Alph*)]
+  \item Marca A.
+  \item Marca B.
+  \item Marca C.
+  \item Marca D.
+  \item Marca E.
+\end{enumerate}
+\label{qe70}
+\end{blocoquestao}
+% ===== Questão 71 - [Bernoulli/08/2020] - Questão 144 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q144/08/2020]}}\label{qs71}
+Um mestre de obras está analisando a altura de um prédio que precisará ser revestido por vitrais. Ele está a uma distância de 34 m da base do prédio e sua altura é de 1{,}80 m. Mais distante do prédio e na mesma linha do prédio e do mestre de obras, há um poste de luz que dista um metro e meio do mestre de obras. Naquele momento do dia a sombra do prédio e a sombra do mestre de obras chegaram até a base do poste sem ultrapassá-lo.
+
+Dessa maneira, ele encontrou que a altura do prédio é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 28{,}33 m.
+  \item 29{,}83 m.
+  \item 40{,}80 m.
+  \item 42{,}60 m.
+  \item 63{,}90 m.
+\end{enumerate}
+\label{qe71}
+\end{blocoquestao}
+% ===== Questão 72 - [Bernoulli/Extra II/2020] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q180/Extra II/2020]}}\label{qs72}
+Uma empresa de engenharia civil foi contratada pela prefeitura de uma cidade para a construção de uma ponte que ligaria duas regiões. No projeto apresentado pela empresa, foi incluída a imagem a seguir, com algumas medidas fora de escala, que mostra a estrutura lateral da ponte em formato triangular composta por cinco hastes verticais de ferro perpendiculares à base.
+
+\begin{center}
+  \includegraphics[width=0.55\linewidth]{figuras/Bernoulli-Extra-II-2020-q180-enunciado.png}
+\end{center}
+
+Sabe-se que a ponte terá duas estruturas laterais idênticas, uma de cada lado da ponte, conforme o projeto. Essas estruturas serão simétricas em relação à haste central. Além disso, foi informado no projeto que a distância entre a haste AB e o ponto final E da estrutura será o dobro da distância da haste CD ao ponto final E da estrutura.
+
+Para determinar a quantidade de material necessária para a construção das estruturas laterais, a empresa de engenharia incluiu no projeto a soma dos comprimentos das hastes que serão utilizadas nas estruturas laterais, que é, em metro,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 24.
+  \item 36.
+  \item 48.
+  \item 72.
+  \item 96.
+\end{enumerate}
+\label{qe72}
+\end{blocoquestao}
+% ===== Questão 73 - [Poliedro/Digital 01/2020] - Questão 31 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q31/Digital 01/2020]}}\label{qs73}
+Tanto em construções civis quanto em obras artísticas, a busca pela semelhança é um recurso de harmonização e estética. A figura a seguir representa uma pintura criada com base nesse recurso.
+
+Nessa obra, os dois triângulos têm um ponto em comum, e as respectivas bases opostas a esse vértice são paralelas entre si. Além disso, os demais lados desses polígonos estão contidos em duas retas concorrentes.
+
+\begin{center}
+  \includegraphics[width=0.4\linewidth]{figuras/Poliedro-Digital-01-2020-q31-enunciado.png}
+\end{center}
+
+Sabendo que a área do triângulo inferior é igual a 600 cm$^2$, a área, em cm$^2$, do triângulo superior é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 150.
+  \item 225.
+  \item 300.
+  \item 400.
+  \item 450.
+\end{enumerate}
+\label{qe73}
+\end{blocoquestao}
+% ===== Questão 74 - [Poliedro/Digital 01/2020] - Questão 60 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q60/Digital 01/2020]}}\label{qs74}
+A imagem a seguir mostra um nicho triangular de parede utilizado para decoração, em que todas as divisórias estão perpendicularmente dispostas em relação à parede na qual o objeto está fixado. Sabe-se que $\overline{AB}$ e $\overline{MN}$ são paralelos entre si e que M é ponto médio de $\overline{BC}$.
+
+\begin{center}
+  \includegraphics[width=0.3\linewidth]{figuras/Poliedro-Digital-01-2020-q60-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: www.blommadecor.com.br. Acesso em: 9 jan. 2020 (Adaptado).\end{flushright}
+
+Deseja-se pintar de verde a área da parede delimitada pelas divisórias que formam o triângulo CMN e de azul a área da parede delimitada pelas divisórias que formam o quadrilátero ABMN.
+
+Sabendo que as duas tintas têm mesma capacidade de absorção, a quantidade de tinta azul usada corresponderá
+
+\begin{enumerate}[label=\Alph*)]
+  \item à mesma quantidade de tinta verde usada.
+  \item à metade da quantidade de tinta verde usada.
+  \item ao dobro da quantidade de tinta verde usada.
+  \item a um terço da quantidade de tinta verde usada.
+  \item ao triplo da quantidade de tinta verde usada.
+\end{enumerate}
+\label{qe74}
+\end{blocoquestao}
+% ===== Questão 75 - [SAS/01/2020] - Questão 151 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q151/01/2020]}}\label{qs75}
+Uma luminária de teto é composta por uma bolha de vidro esférica e opaca de raio igual a 15 cm, um fio de 35 cm que a suspende e uma lâmpada puntiforme no centro dela. Na bolha esférica, há uma abertura circular e horizontal que permite a saída de luz a 12 cm abaixo da lâmpada. A figura a seguir representa uma visão lateral dessa luminária, colocada no teto de uma sala com 2{,}5 metros de altura, e da região iluminada pela lâmpada.
+
+\begin{center}
+  \includegraphics[width=0.55\linewidth]{figuras/SAS-01-2020-q151-enunciado.png}
+\end{center}
+
+Utilize 3{,}0 como aproximação para $\pi$.
+
+Considerando que a luz não se projeta nas paredes, a área, em metro quadrado, da região do piso que fica iluminada é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4{,}5.
+  \item 6{,}75.
+  \item 7{,}68.
+  \item 9{,}0.
+  \item 27{,}0.
+\end{enumerate}
+\label{qe75}
+\end{blocoquestao}
+% ===== Questão 76 - [SAS/03/2020] - Questão 154 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q154/03/2020]}}\label{qs76}
+Para evitar que duas árvores verticais vizinhas caiam sobre uma pista e causem acidentes, a Autarquia de Manutenção e Limpeza Urbana de uma determinada cidade utilizará cabos de sustentação de uma árvore a outra, conforme indicado na figura a seguir.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/SAS-03-2020-q154-enunciado.png}
+\end{center}
+
+Sabe-se que as alturas de instalação dos cabos indicadas na figura foram especificadas seguindo as recomendações previstas pela prefeitura da cidade.
+
+Se os cabos forem instalados conforme as alturas especificadas, a altura, em metro, do ponto de interseção dos cabos em relação ao solo, será de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2{,}50.
+  \item 3{,}50.
+  \item 4{,}00.
+  \item 4{,}50.
+  \item 5{,}00.
+\end{enumerate}
+\label{qe76}
+\end{blocoquestao}
+% ===== Questão 77 - [SAS/07/2020] - Questão 158 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q158/07/2020]}}\label{qs77}
+O telhado da varanda de uma casa prevê a existência de três colunas de sustentação. A figura a seguir apresenta a vista lateral desse telhado.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/SAS-07-2020-q158-enunciado.png}
+\end{center}
+
+Considere que a altura da menor coluna é de 3{,}50 m, que a da maior é de 5{,}50 m e que a distância entre a menor coluna e a coluna central mede 4{,}00 m, enquanto a distância entre a coluna central e a maior coluna mede 6{,}00 m.
+
+Desconsiderando a espessura das colunas, a altura, em metro, da coluna central de sustentação desse telhado é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4{,}25.
+  \item 4{,}30.
+  \item 4{,}50.
+  \item 4{,}70.
+  \item 4{,}75.
+\end{enumerate}
+\label{qe77}
+\end{blocoquestao}
+% ===== Questão 78 - [Bernoulli/03/2019] - Questão 141 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q141/03/2019]}}\label{qs78}
+Laura estava cavando um buraco em seu terreno para a instalação de uma piscina. Afastando-se 2 metros do buraco, ela conseguia visualizar a borda e o fundo, sob o mesmo ângulo, conforme a figura a seguir:
+
+\begin{center}
+  \includegraphics[width=0.43\linewidth]{figuras/Bernoulli-03-2019-q141-enunciado.png}
+\end{center}
+
+A profundidade aproximada do buraco, em metros, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}70.
+  \item 1{,}92.
+  \item 2{,}65.
+  \item 3{,}23.
+  \item 3{,}97.
+\end{enumerate}
+\label{qe78}
+\end{blocoquestao}
+% ===== Questão 79 - [Bernoulli/03/2019] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q179/03/2019]}}\label{qs79}
+O saque é o primeiro ataque em uma partida de tênis e, para obter êxito nesse fundamento, é necessário bastante treino. A figura a seguir ilustra um jogador efetuando um saque em uma quadra de tênis.
+
+\begin{center}
+  \includegraphics[width=0.45\linewidth]{figuras/Bernoulli-03-2019-q179-enunciado.png}
+\end{center}
+
+Com base nos dados fornecidos e considerando a trajetória retilínea da bola, a altura da rede é, em centímetros, aproximadamente, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 45.
+  \item 55.
+  \item 65.
+  \item 75.
+  \item 85.
+\end{enumerate}
+\label{qe79}
+\end{blocoquestao}
+% ===== Questão 80 - [Poliedro/02/2019] - Questão 50 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q50/02/2019]}}\label{qs80}
+Uma estrutura formada por uma haste de madeira e um apoio foi construída para a instalação de um pêndulo, conforme a figura a seguir, em que $\overline{AD}$ e $\overline{BC}$ representam a haste e o apoio, respectivamente.
+
+\begin{center}
+  \includegraphics[width=0.75\linewidth]{figuras/Poliedro-02-2019-q50-enunciado.png}
+\end{center}
+
+Com base na figura, tem-se que AD = 1{,}44 m, AB = 0{,}70 m, AC = 0{,}90 m e BC = 0{,}50 m. Além disso, logo abaixo do pêndulo e pertencente ao piso horizontal, está o ponto E, do qual deseja-se saber a distância até a extremidade A da haste, que se mantém em contato com o piso. Considere que o segmento $\overline{DE}$ é perpendicular ao piso horizontal.
+
+Qual é a distância, em metros, entre os pontos A e E?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}12
+  \item 1{,}20
+  \item 1{,}44
+  \item 1{,}73
+  \item 1{,}85
+\end{enumerate}
+\label{qe80}
+\end{blocoquestao}
+% ===== Questão 81 - [SAS/01/2019] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q145/01/2019]}}\label{qs81}
+Um parque possui uma bela cachoeira com visitação aberta para os moradores e turistas. A atual estrutura de visitação possui duas passarelas, AB e AC, para chegar mais próximo da cachoeira, além de outra, DE, para visualizar a cachoeira de frente, conforme demonstrado na imagem a seguir.
+
+\begin{center}
+  \includegraphics[width=0.22\linewidth]{figuras/SAS-01-2019-q145-enunciado.png}
+\end{center}
+
+Um projeto ousado propõe a construção de uma nova passarela BC, paralela à já existente DE, passando pelo espaço atrás da cachoeira.
+
+Considerando as medidas das passarelas já existentes, a nova passarela medirá
+
+\begin{enumerate}[label=\Alph*)]
+  \item 180 metros.
+  \item 240 metros.
+  \item 300 metros.
+  \item 420 metros.
+  \item 720 metros.
+\end{enumerate}
+\label{qe81}
+\end{blocoquestao}
+% ===== Questão 82 - [SAS/04/2019] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q163/04/2019]}}\label{qs82}
+Uma ginasta deseja instalar duas barras de aço na estrutura do sótão de sua casa para praticar acrobacias. O esquema a seguir representa a localização das barras $\overline{DE}$ e $\overline{EF}$, que devem possuir a mesma medida no sótão.
+
+\begin{center}
+  \includegraphics[width=0.25\linewidth]{figuras/SAS-04-2019-q163-enunciado.png}
+\end{center}
+
+As barras $\overline{DE}$ e $\overline{EF}$ são, respectivamente, paralela e perpendicular ao piso $\overline{BC}$, que mede 4 m, e a altura máxima da estrutura do sótão mede 4 m.
+
+Quantos metros de barra de aço, no mínimo, a ginasta deverá comprar para realizar a instalação?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1
+  \item 2
+  \item 4
+  \item 5
+  \item 8
+\end{enumerate}
+\label{qe82}
+\end{blocoquestao}
+% ===== Questão 83 - [Poliedro/03/2018] - Questão 60 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q60/03/2018]}}\label{qs83}
+João comprou um terreno em forma de um triângulo ABC, em que AB = 56 m e BC = 70 m. Visando aproveitar melhor o terreno para uma produção de verduras, João irá dividi-lo em duas partes. Para isso, ele vai utilizar uma cerca que sairá de um ponto D pertencente ao lado $\overline{AB}$, a 14 m do vértice A, e chegará a um ponto E do lado $\overline{AC}$. Considere que a cerca terá 5 fios de arame paralelos entre si e será retilínea e paralela ao lado $\overline{BC}$.
+
+Desse modo, considerando que o arame será fixado usando um método que dispensa sobras, o comprimento mínimo de arame necessário para construir a cerca de João é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 19{,}0 m.
+  \item 23{,}3 m.
+  \item 56{,}0 m.
+  \item 87{,}5 m.
+  \item 116{,}6 m.
+\end{enumerate}
+\label{qe83}
+\end{blocoquestao}
+% ===== Questão 84 - [Poliedro/04/2018] - Questão 50 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q50/04/2018]}}\label{qs84}
+Uma empreiteira dividiu uma área em diversos lotes para serem vendidos e reservou um lote para a construção de um salão comunitário em forma de um quadrado.
+
+\begin{center}
+  \includegraphics[width=0.4\linewidth]{figuras/Poliedro-04-2018-q50-enunciado.png}
+\end{center}
+
+Sabendo que b mede 20 m e c mede 60 m, a medida do lado do salão é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 20 m.
+  \item 25 m.
+  \item 5 m.
+  \item 15 m.
+  \item 12 m.
+\end{enumerate}
+\label{qe84}
+\end{blocoquestao}
+% ===== Questão 85 - [SAS/02/2017] - Questão 114 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q114/02/2017]}}\label{qs85}
+Em um terreno, foi construída uma área circular destinada à criação de galinhas. A cerca que delimita essa área tangencia três muros do terreno, que tem o formato do quadrilátero convexo representado a seguir. Os lados $\overline{BC}$ e $\overline{AD}$ do terreno são paralelos, e $\overline{AB}$, $\overline{BC}$, $\overline{CD}$ e $\overline{DA}$ medem, respectivamente, 33{,}15 m, 5{,}55 m, 44{,}2 m e 37 m.
+
+\begin{center}
+  \includegraphics[width=0.25\linewidth]{figuras/SAS-02-2017-q114-enunciado.png}
+\end{center}
+
+Nessas condições, o diâmetro da área do terreno destinada à criação de galinhas mede
+
+\begin{enumerate}[label=\Alph*)]
+  \item 11{,}2 m.
+  \item 22{,}5 m.
+  \item 30 m.
+  \item 32 m.
+  \item 64 m.
+\end{enumerate}
+\label{qe85}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Semelhança de Triângulos}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & E & 2 & E & 3 & C & 4 & E & 5 & C \\ \cline{1-10}
+6 & C & 7 & B & 8 & C & 9 & B & 10 & B \\ \cline{1-10}
+11 & D & 12 & D & 13 & C & 14 & C & 15 & A \\ \cline{1-10}
+16 & E & 17 & N & 18 & E & 19 & C & 20 & D \\ \cline{1-10}
+21 & D & 22 & C & 23 & E & 24 & B & 25 & B \\ \cline{1-10}
+26 & D & 27 & C & 28 & B & 29 & D & 30 & D \\ \cline{1-10}
+31 & D & 32 & D & 33 & C & 34 & D & 35 & C \\ \cline{1-10}
+36 & A & 37 & D & 38 & B & 39 & D & 40 & C \\ \cline{1-10}
+41 & B & 42 & C & 43 & B & 44 & B & 45 & B \\ \cline{1-10}
+46 & C & 47 & A & 48 & C & 49 & B & 50 & D \\ \cline{1-10}
+51 & D & 52 & D & 53 & D & 54 & C & 55 & B \\ \cline{1-10}
+56 & D & 57 & A & 58 & D & 59 & B & 60 & A \\ \cline{1-10}
+61 & D & 62 & C & 63 & B & 64 & E & 65 & B \\ \cline{1-10}
+66 & C & 67 & C & 68 & B & 69 & D & 70 & D \\ \cline{1-10}
+71 & D & 72 & E & 73 & A & 74 & E & 75 & B \\ \cline{1-10}
+76 & C & 77 & B & 78 & D & 79 & C & 80 & B \\ \cline{1-10}
+81 & B & 82 & C & 83 & D & 84 & D & 85 & B \\ \cline{1-10}
+\end{longtable}
+
+
+\end{document}

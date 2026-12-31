@@ -1,0 +1,1313 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{noto}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Sistemas de Numeração - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Bernoulli/04/2026] - Questão 141 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q141/04/2026]}}\label{qs1}
+No sistema de numeração romano, para números indo-arábicos a partir de 4\,000, foi estabelecido um símbolo convencional chamado \textit{vinculum} (plural \textit{vincula}): trata-se de um traço horizontal que, quando colocado sobre um ou mais símbolos, indica que o valor numérico do(s) símbolo(s) abaixo dele será multiplicado por 1\,000. Desse modo, utiliza-se $\overline{\text{IV}}$ para representar 4\,000, $\overline{\text{XX}}$ para 20\,000 e assim por diante. Para números na casa dos milhões, o símbolo receberá tantos \textit{vincula} quantos forem necessários. Por exemplo, como M já equivale a 1\,000, ele receberá apenas um \textit{vinculum} para representar 1\,000\,000, enquanto V receberá dois \textit{vincula} para indicar 5\,000\,000 (ou seja, $\overline{\overline{\text{V}}}$) e assim sucessivamente.
+
+\begin{flushright}\footnotesize Disponível em: https://clubes.obmep.org.br. Acesso em: 15 jul. 2024 (adaptado).\end{flushright}
+
+Atualmente a Itália, país cuja capital é Roma e de onde vem o sistema de numeração apresentado, contém uma população de 58{,}9 milhões de pessoas.
+
+Caso essa população atual desse país fosse expressa usando o sistema de numeração romano, a forma mais adequada deveria ser:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\overline{\overline{\text{LVIII}}}\,\overline{\text{MC}}$
+  \item $\overline{\overline{\text{LVIII}}}\,\overline{\text{CM}}$
+  \item $\overline{\overline{\text{LVIII}}}\,\overline{\text{CIX}}$
+  \item $\overline{\overline{\text{DVIII}}}\,\overline{\text{CM}}$
+  \item $\overline{\overline{\text{DVIII}}}\,\overline{\text{CIX}}$
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [Poliedro/05/2026] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q137/05/2026]}}\label{qs2}
+No sistema de numeração asteca, uma unidade era representada por um ponto; para 20 unidades, utilizava-se o símbolo de uma bandeira; para 400 unidades, uma pluma; e, para 8\,000 unidades, uma bolsa. Esse sistema era vigesimal, pois $400 = 20^2$ e $8\,000 = 20^3$.
+
+\begin{flushright}\footnotesize Sistemas de numeração maia, inca e asteca: um pouco de Matemática das civilizações pré-colombianas. Disponível em: https://rsdjournal.org. Acesso em: 12 jan. 2026 (adaptado).\end{flushright}
+
+Durante um congresso sobre sistemas de numeração antigos, um palestrante que discursava a respeito do sistema asteca propôs o seguinte desafio à plateia: utilizando apenas os símbolos de bandeira e de pluma, compor o maior número possível que seja menor do que o valor representado por uma bolsa.
+
+O número obtido pelo vencedor do desafio equivale a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 7\,580.
+  \item 7\,600.
+  \item 7\,979.
+  \item 7\,980.
+  \item 7\,999.
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+
+% ===== Questão 3 - [Somos/02/2026] - Questão 165 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q165/02/2026]}}\label{qs3}
+O filósofo inglês Francis Bacon inventou um código criptográfico bastante interessante: usam-se dois tipos de caracteres diferentes para a produção de um texto suporte. Cada grupo de 5 letras desse texto representa uma letra do alfabeto, e, para a decodificação, o tipo de caractere utilizado é substituído por 0 ou 1, gerando um código binário. Em sequência, utiliza-se uma tabela de correlação entre o código binário gerado e a letra representada. A seguir, temos um exemplo dessa decodificação, em que letras maiúsculas valem 1, e letras minúsculas valem 0:
+
+\begin{center}
+\small
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+A 11000 & B 10011 & C 01110 & D 10010 & E 10000 & F 10110 & G 01011 \\ \hline
+H 00101 & I 01100 & J 11010 & K 11110 & L 01001 & M 00111 & N 00110 \\ \hline
+O 00011 & P 01101 & Q 11101 & R 01010 & S 10100 & T 00001 & U 11100 \\ \hline
+V 01111 & W 11001 & X 10111 & Y 10101 & Z 10001 & & \\ \hline
+\end{tabular}
+\end{center}
+
+Usando a tabela, a palavra ``gato'' pode ser decodificado pelo texto suporte ``uM paSSarinho na GaioLA'':
+
+\begin{center}
+\begin{tabular}{cccc}
+uMpAS & SArin & honaG & aioLA \\
+01011 & 11000 & 00001 & 00011 \\
+G & A & T & O \\
+\end{tabular}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: www.mat.ufpb.br. Acesso em: 28 fev. 2021 (adaptado).\end{flushright}
+
+Uma frase suporte que, após a aplicação adequada de dois tipos de caracteres, pode ser utilizada para a decodificação da palavra ``mar'' é
+
+\begin{enumerate}[label=\Alph*)]
+  \item ``amor mareado''.
+  \item ``viajei pelo mar''.
+  \item ``morri de amores''.
+  \item ``acho flores belas''.
+  \item ``o oceano é imenso''.
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+
+% ===== Questão 4 - [Bernoulli/00/2025] - Questão 140 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q140/00/2025]}}\label{qs4}
+Um byte, na linguagem computacional, corresponde a 8 bits. A figura mostra uma representação para um byte, em que cada retângulo corresponde a um bit numerado de 0 a 7. Em relação à base decimal, o dígito na posição 0 tem valor $2^{0} = 1$, o dígito na posição 1 tem valor $2^{1} = 2$, o dígito na posição 2 tem valor $2^{2} = 4$, e assim sucessivamente. Se todos os bits são identificados com status 1, então eles representam o número 255, mas se todos os bits são identificados com status 0, eles representam o número 0. Assim, um conjunto de 8 bits de memória, ou seja, um byte, pode conter qualquer número de 0 a 255. Na figura pode-se ver a representação do número 219:
+
+\begin{center}
+  \includegraphics[width=13.5cm]{figuras/Bernoulli-00-2025-q140-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://ecomputernotes.com\textgreater{}. Acesso em: 22 ago. 2022. [Fragmento adaptado]\end{flushright}
+
+De acordo com o texto, se o status de todos os bits nos retângulos numerados por pares, incluindo o 0, for 1 e o status de todos os bits nos retângulos numerados por ímpares for 0, qual número na base decimal esse byte representa?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 84
+  \item 85
+  \item 86
+  \item 170
+  \item 171
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+
+% ===== Questão 5 - [Bernoulli/01/2025] - Questão 142 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q142/01/2025]}}\label{qs5}
+Uma escavação arqueológica em Damietta, no Egito, trouxe à luz 63 tumbas de mais de 2\,500 anos, junto às quais estavam 38 moedas de bronze dentro de um vaso de cerâmica, datadas da era ptolomaica (323 a 30 a.C.).
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://oantagonista.com.br\textgreater{}. Acesso em: 14 nov. 2024 [Fragmento adaptado].\end{flushright}
+
+O sistema numérico egípcio é baseado na base 10, mas é um sistema não posicional e aditivo. Isso significa que, para determinar o valor numérico, basta somar os símbolos apresentados, independentemente de sua ordem. Os egípcios criaram sete símbolos distintos para representar diferentes valores numéricos, e esses símbolos são repetidos para compor números maiores.
+
+\begin{center}
+  \includegraphics[width=5.7cm]{figuras/Bernoulli-01-2025-q142-enunciado.png}
+\end{center}
+
+Considerando o sistema de numeração egípcio, a duração da era datada das moedas de bronze encontradas em Damietta foi de:
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-01-2025-q142-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-01-2025-q142-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-01-2025-q142-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-01-2025-q142-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-01-2025-q142-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe5}
+\end{blocoquestao}
+
+% ===== Questão 6 - [Bernoulli/01/2025] - Questão 156 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q156/01/2025]}}\label{qs6}
+\begin{center}\textbf{Tabela ASCII}\end{center}
+
+A Tabela ASCII (American Standard Code for Information Interchange) é usada pela maior parte da indústria de computadores para a troca de informações. A tabela ASCII original possui 128 caracteres, cujos códigos variam de 0 a 127, que são escritos no sistema binário. A tabela a seguir mostra a correspondência entre caractere e código:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{A} & \textbf{1000001} & \textbf{N} & \textbf{1001110} \\ \hline
+B & 1000010 & O & 1001111 \\ \hline
+C & 1000011 & P & 1010000 \\ \hline
+D & 1000100 & Q & 1010001 \\ \hline
+E & 1000101 & R & 1010010 \\ \hline
+F & 1000110 & S & 1010011 \\ \hline
+G & 1000111 & T & 1010100 \\ \hline
+H & 1001000 & U & 1010101 \\ \hline
+I & 1001001 & V & 1010110 \\ \hline
+J & 1001010 & W & 1010111 \\ \hline
+K & 1001011 & X & 1011000 \\ \hline
+L & 1001100 & Y & 1011001 \\ \hline
+M & 1001101 & Z & 1011010 \\ \hline
+\end{tabular}
+\end{center}
+
+Existem várias extensões da tabela ASCII utilizando também os números negativos de –1 a –128. Normalmente, essas tabelas estendidas incluem os caracteres acentuados.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.ime.usp.br\textgreater{}. Acesso em: 1 nov. 2024. [Fragmento adaptado]\end{flushright}
+
+Programadores, estudando a tabela ASCII, desejam converter os códigos, inicialmente em sistema binário, para a base decimal. Para isso, a conversão é feita por meio de multiplicações, com potências de 2. Por exemplo, o número em sistema binário 11001, com 5 dígitos, é convertido para a base decimal da seguinte maneira:
+
+2$^{4}$ . 1 + 2$^{3}$ . 1 + 2$^{2}$ . 0 + 2$^{1}$ . 0 + 2$^{0}$ . 1= 16 + 8 + 0 + 0 + 1 = 25.
+
+Utilizando esse procedimento, os programadores querem codificar as letras da palavra CODE para o sistema binário por meio da tabela ASCII e, em seguida, converter os números obtidos para o sistema decimal. Os números decimais serão, então, utilizados como título do estudo que estão realizando.
+
+As letras da palavra CODE, nessa ordem, podem ser decodificadas no sistema decimal como
+
+\begin{enumerate}[label=\Alph*)]
+  \item 33, 47, 34 e 35.
+  \item 67, 68, 69 e 79.
+  \item 67, 79, 68 e 69.
+  \item 69, 68, 79 e 67.
+  \item 97, 121, 98, 99.
+\end{enumerate}
+\label{qe6}
+\end{blocoquestao}
+
+% ===== Questão 7 - [Bernoulli/02/2025] - Questão 143 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q143/02/2025]}}\label{qs7}
+Para não esquecer as senhas que usa para acessar seus documentos, uma pessoa anota todas em um caderno. Entretanto, para evitar que alguém tenha acesso a seus documentos através do caderno de senhas, escreve todas elas na base 2 ao invés da base 10.
+
+Sabe-se que um número em uma base b pode ser convertido para a base 10 conforme a expressão:
+
+$$(a_{n}a_{n-1}\ldots a_{1}a_{0})_{b} = (a_{n} \cdot b^{n} + a_{n-1} \cdot b^{n-1} + \ldots + a_{1} \cdot b^{1} + a_{0} \cdot b^{0})_{10}$$
+
+Se uma das senhas escritas no caderno da pessoa é (1101101)$_{2}$, então essa senha na base 10 corresponde ao número
+
+\begin{enumerate}[label=\Alph*)]
+  \item 144.
+  \item 123.
+  \item 109.
+  \item 96.
+  \item 81.
+\end{enumerate}
+\label{qe7}
+\end{blocoquestao}
+
+% ===== Questão 8 - [Bernoulli/06/2025] - Questão 142 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q142/06/2025]}}\label{qs8}
+O sistema numérico babilônico utilizava, essencialmente, dois símbolos: um “cravo” vertical, que representava a unidade, e uma “asna”, associada ao número 10. Assim, os números de 1 a 59 eram representados de maneira aditiva, repetindo cada um desses dois símbolos tantas vezes quanto fosse necessário, como mostra a lista a seguir, que apresenta os valores de 1 a 10.
+
+\begin{center}
+  \includegraphics[width=1.8cm]{figuras/Bernoulli-06-2025-q142-enunciado1.png}
+\end{center}
+
+No entanto, a partir de 60, a escrita desse sistema numérico assumia um caráter posicional, de base 60, em que o número 60 é representado pelo mesmo símbolo do 1, mas posicionado à esquerda, seguido de um espaço, o qual indica nenhuma unidade na posição seguinte (como o zero). Assim, no sistema babilônico, o 75 é representado como:
+
+\begin{center}
+  \includegraphics[width=3.3cm]{figuras/Bernoulli-06-2025-q142-enunciado2.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://periodicorease.pro.br\textgreater{}. Acesso em: abr. 2025. [Fragmento adaptado]\end{flushright}
+
+Considerando essas informações, qual é a representação do número 80 no sistema de numeração babilônico?
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=3.8cm,keepaspectratio]{figuras/Bernoulli-06-2025-q142-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=3.8cm,keepaspectratio]{figuras/Bernoulli-06-2025-q142-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=3.8cm,keepaspectratio]{figuras/Bernoulli-06-2025-q142-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=3.8cm,keepaspectratio]{figuras/Bernoulli-06-2025-q142-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=3.8cm,keepaspectratio]{figuras/Bernoulli-06-2025-q142-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe8}
+\end{blocoquestao}
+
+% ===== Questão 9 - [Evolucional/01/2025] - Questão 170 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q170/01/2025]}}\label{qs9}
+No final do século IV a.C., os matemáticos gregos sentiram a necessidade de simplificar sua escrita dos números. Para tanto, eles contaram com as 24 letras do alfabeto grego, acrescentando três signos de origem fenícia: o \textit{digamo}, o \textit{san} e o \textit{qoppa}. Em seguida, eles dividiram esses vinte e sete símbolos em três classes de unidades segundo uma base decimal, sendo que nove símbolos representavam as unidades, outros nove representavam as dezenas e os últimos nove representavam as centenas, assim como apresentado na tabela.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\multicolumn{2}{|c|}{\textbf{Unidade}} & \multicolumn{2}{c|}{\textbf{Dezena}} & \multicolumn{2}{c|}{\textbf{Centena}} \\ \hline
+1 & alfa & 10 & iota & 100 & rô \\ \hline
+2 & beta & 20 & capa & 200 & sigma \\ \hline
+3 & gama & 30 & lambda & 300 & tau \\ \hline
+4 & delta & 40 & mi & 400 & ípsilon \\ \hline
+5 & épsilon & 50 & ni & 500 & phi \\ \hline
+6 & \textit{digamo} & 60 & csi & 600 & khi \\ \hline
+7 & dzeta & 70 & ômicron & 700 & psi \\ \hline
+8 & eta & 80 & pi & 800 & ômega \\ \hline
+9 & teta & 90 & \textit{qoppa} & 900 & \textit{san} \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{flushright}\footnotesize PEDROZA, P. Sistemas de Numeração Antigos. Disponível em: https://www.mat.ufpb.br. Acesso em: 02 mar. 2023 (adaptado).\end{flushright}
+
+Sem utilizar os símbolos de origem fenícia e apenas com os símbolos do alfabeto grego, o maior número de três algarismos que pode ser representado é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 885.
+  \item 889.
+  \item 899.
+  \item 996.
+  \item 999.
+\end{enumerate}
+\label{qe9}
+\end{blocoquestao}
+% ===== Questão 10 - [Evolucional/03/2025] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q168/03/2025]}}\label{qs10}
+No decorrer da história, existem relatos de vários sistemas de numeração elaborados pelas grandes civilizações. O sistema de numeração dos povos Maias, por exemplo, foi adotado pela civilização pré-colombiana e consiste num sistema de numeração vigesimal, isto é, de base vinte. Os símbolos utilizados são o ponto, a barra horizontal e, no caso do zero, uma forma oval parecida com uma concha.
+
+\begin{center}
+  \includegraphics[width=5cm]{figuras/Evolucional-03-2025-q168-enunciado1.png}
+\end{center}
+
+De maneira geral, os Maias escreviam seus números na vertical, seguindo potências de vinte em notação posicional. Os números 33 e 47, por exemplo, podem ser representados da seguinte forma:
+
+\begin{center}
+  \includegraphics[width=11cm]{figuras/Evolucional-03-2025-q168-enunciado2.png}
+\end{center}
+\begin{flushright}\footnotesize O Sistema de Numeração Maia. Disponível em: https://www.mundoeducacao.uol.com.br. Acesso em: 01 nov. 2022 (adaptado).\end{flushright}
+
+Com base nas informações apresentadas, a representação do número 70 no sistema de numeração Maia é
+
+\begin{center}
+\textbf{A)} \includegraphics[height=1.8cm]{figuras/Evolucional-03-2025-q168-alternativaA.png} \hspace{0.3cm}
+\textbf{B)} \includegraphics[height=1.8cm]{figuras/Evolucional-03-2025-q168-alternativaB.png} \hspace{0.3cm}
+\textbf{C)} \includegraphics[height=1.8cm]{figuras/Evolucional-03-2025-q168-alternativaC.png} \hspace{0.3cm}
+\textbf{D)} \includegraphics[height=1.8cm]{figuras/Evolucional-03-2025-q168-alternativaD.png} \hspace{0.3cm}
+\textbf{E)} \includegraphics[height=1.8cm]{figuras/Evolucional-03-2025-q168-alternativaE.png}
+\end{center}
+\label{qe10}
+\end{blocoquestao}
+% ===== Questão 11 - [Evolucional/05/2025] - Questão 143 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q143/05/2025]}}\label{qs11}
+No sistema de numeração ático, os algarismos que representam os números 1, 5 e 10 são apresentados na figura abaixo:
+
+\begin{center}
+\begin{tabular}{ccc}
+\Large I & \Large $\Pi$ & \Large $\Delta$ \\
+1 & 5 & 10 \\
+\end{tabular}
+\end{center}
+
+Para representar os números de 1 a 49, utiliza-se um sistema aditivo, isto é, uma sequência desses algarismos é escrita da esquerda para a direita e em ordem decrescente de valor, de modo que a soma dos valores representados seja igual ao número que se quer representar.
+
+Além disso, como diferentes sequências podem representar um mesmo número, a sequência escolhida para representá-lo deve ser a que contém a menor quantidade possível de algarismos. Por exemplo, o número 14 poderia ser representado por qualquer um dos símbolos abaixo:
+
+\begin{center}
+\begin{tabular}{ccc}
+\Large $\Delta$IIII & \hspace{1.5cm} & \Large $\Pi\Pi$IIII \\
+$A$ & & $B$ \\
+\end{tabular}
+\end{center}
+
+Porém, a sequência escolhida deve ser a primeira, chamada de sequência $A$, pois contém 5 algarismos, enquanto a sequência $B$ possui 6 algarismos.
+
+\begin{flushright}\footnotesize PEDROZA, P. \textbf{Sistemas de Numeração Antigos}. Disponível em: https://www.mat.ufpb.br. Acesso em: 20 mar. 2024 (adaptado).\end{flushright}
+
+Considerando as informações apresentadas, o número 29 é representado pelo símbolo
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\Delta\Delta\Pi$IIII.
+  \item $\Delta\Delta$I$\Delta$.
+  \item II$\Delta\Pi$IIII.
+  \item $\Pi\Pi\Delta$IIII.
+  \item $\Pi\Pi\Pi\Pi\Pi$IIII.
+\end{enumerate}
+\label{qe11}
+\end{blocoquestao}
+% ===== Questão 12 - [Evolucional/06/2025] - Questão 149 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q149/06/2025]}}\label{qs12}
+Um dos sistemas mais antigos de numeração desenvolvido é chamado de sistema de agrupamento simples. Nessa modalidade, escolhe-se um número como base e adotam-se alguns símbolos para números específicos. Dessa maneira, qualquer número se expressa pela adição desses símbolos, repetindo-se cada um deles quantas vezes forem necessárias.
+
+Os hieroglíficos egípcios, cujo emprego remonta a cerca do ano de 3400 a.C., apresenta um sistema de agrupamento simples de base 10. A representação de alguns números nesse sistema se encontra na imagem abaixo.
+
+\begin{center}
+  \includegraphics[width=3.8cm]{figuras/Evolucional-06-2025-q149-enunciado.png}
+\end{center}
+
+Em um sítio arqueológico, foram encontrados todos os números de 1 a 100 escritos uma única vez em uma parede.
+
+\begin{flushright}\footnotesize EVES, H. Sistemas de agrupamento simples. \textbf{Introdução à história da Matemática}. Campinas: Editora da Unicamp, ed. 05, 2011, p. 30--33 (adaptado).\end{flushright}
+
+Quantas vezes, no sistema numérico egípcio, o símbolo que representa o número 10 apareceu nessa parede?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 45
+  \item 90
+  \item 100
+  \item 405
+  \item 450
+\end{enumerate}
+\label{qe12}
+\end{blocoquestao}
+% ===== Questão 13 - [Evolucional/08/2025] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q145/08/2025]}}\label{qs13}
+O sistema binário de numeração utiliza apenas dois algarismos: 0 e 1, e funciona com potências de 2, em que cada posição corresponde a um múltiplo de dois.
+
+Para realizar a conversão de um número do sistema decimal para o binário, divide-se o número sucessivamente por 2, registrando os restos obtidos, que sempre serão 0 ou 1. O quociente obtido a cada divisão também é dividido por 2, repetindo-se o processo até que o quociente seja igual a 1. O número binário final será formado pela leitura do último quociente, seguido dos restos, ordenados do último resto obtido até o primeiro. Por exemplo, ao converter o número 57 do sistema decimal para o binário, obtém-se o valor 111001, conforme o seguinte processo:
+
+\begin{center}
+  \includegraphics[width=5cm]{figuras/Evolucional-08-2025-q145-enunciado.png}
+\end{center}
+
+A representação do número 327 no sistema binário é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 101000110.
+  \item 111000101.
+  \item 111000100.
+  \item 101000111.
+  \item 101000101.
+\end{enumerate}
+\label{qe13}
+\end{blocoquestao}
+% ===== Questão 14 - [Poliedro/01/2025] - Questão 147 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q147/01/2025]}}\label{qs14}
+Em uma prova de programação de computadores, os candidatos tiveram que indicar a primeira letra de seus nomes com base no código da tabela ASCII (American Standard Code for Information Interchange). Esse código utiliza os números de 0 a 127 para representar caracteres (letras, algarismos, símbolos e sinais) no computador, que faz a conversão desses números para o sistema de numeração binário para processar e armazenar essas informações. Por exemplo, a letra B é representada pelo número 66 na tabela ASCII, cuja interpretação pelo computador é feita na forma do número binário 1000010, pois 1 ⋅ 2$^{6}$ + 0 ⋅ 2$^{5}$ + 0 ⋅ 2$^{4}$ + + 0 ⋅ 2$^{3}$ + 0 ⋅ 2$^{2}$ + 1 ⋅ 2$^{1}$ + 0 ⋅ 2$^{0}$ = 64 + 2 = 66.
+
+A inicial do nome de certo candidato dessa prova é processada pelo computador como o binário 1010011. Com relação à inicial do nome desse candidato, o número da tabela ASCII que ele deveria informar na prova é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 15.
+  \item 30.
+  \item 75.
+  \item 83.
+  \item 101.
+\end{enumerate}
+\label{qe14}
+\end{blocoquestao}
+
+% ===== Questão 15 - [Poliedro/01/2025] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q150/01/2025]}}\label{qs15}
+O sistema de numeração romano utiliza letras do alfabeto latino para representar valores numéricos. As sete letras utilizadas nesse sistema e os valores representados por elas são: I (1), V (5), X (10), L (50), C (100), D (500) e M (1\,000). Os números são formados pela combinação dessas letras e devem ser lidos da esquerda para a direita. Quando uma letra de menor valor sucede outra de maior valor ou quando duas ou três letras iguais se repetem em sequência, seus valores são adicionados para compor o número (ou parte dele). Porém, quando uma letra de menor valor precede outra de maior valor, deve-se fazer primeiro a subtração do maior valor pelo menor para somente então somar o resultado dessa diferença à composição do número. Por exemplo, o número romano CLXXVIV equivale ao número arábico 179, pois 179 = 100 (C) + 50 (L) + 10 (X) + 10 (X) + 5 (V) + + (5 – 1) (IV).
+
+Determinada página de um livro está identificada, no sistema de numeração romano, pelo menor número que pode ser formado com quatro letras distintas.
+
+A qual número arábico corresponde a numeração da página mencionada?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 34
+  \item 44
+  \item 46
+  \item 64
+  \item 66
+\end{enumerate}
+\label{qe15}
+\end{blocoquestao}
+
+% ===== Questão 16 - [SAS/02/2025] - Questão 174 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q174/02/2025]}}\label{qs16}
+No filme \textit{Perdido em Marte} (no original em inglês \textit{The Martian}), o astronauta Mark Watney, isolado em Marte, luta para sobreviver em um ambiente hostil. O modo de comunicação com a Nasa, no planeta Terra, ocorre de modo simplificado, utilizando o sistema hexadecimal baseado em 16 símbolos: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, A, B, C, D, E e F, em que as letras de A a F representam, nessa ordem, os números naturais de 10 a 15.
+
+Na trama, uma das problemáticas enfrentadas pelo astronauta é a duração dos seus suprimentos. Após conseguir plantar batatas, ele informa o feito à Nasa utilizando o sistema hexadecimal.
+
+Dentro desse sistema, o algoritmo da subtração ocorre como apresentado no exemplo a seguir.
+
+\begin{center}
+$\begin{array}{r}
+5\;4\;8 \\
+-\;2\;4\;\text{A} \\ \hline
+2\;\text{F}\;\text{E}
+\end{array}$
+\end{center}
+
+Nota-se que, como 8 é menor do que A -- que equivale a 10 no sistema de numeração decimal --, é necessário retirar um valor da ordem imediatamente maior, vizinha à esquerda, e somá-lo à que está sendo subtraída, isto é, retirar 1 do número 4 e acrescentar 16 unidades ao número 8, devendo-se repetir a ação sempre que for necessário.
+
+Suponha que os suprimentos do astronauta no filme duraram 390 dias e que a agência espacial informou que os suprimentos chegariam em 364 dias, ambos os números no sistema hexadecimal.
+
+Considerando essas informações, o resultado da subtração $390 - 364$ será representado, no sistema hexadecimal, por
+
+\begin{enumerate}[label=\Alph*)]
+  \item 26.
+  \item 2C.
+  \item 44.
+  \item 912.
+  \item 5AE.
+\end{enumerate}
+\label{qe16}
+\end{blocoquestao}
+
+% ===== Questão 17 - [SAS/01/2025] - Questão 178 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q178/01/2025]}}\label{qs17}
+O sistema de numeração mais utilizado pelos chineses ao longo da história -- e que ainda é usado em algumas ocasiões -- é formado por treze símbolos fundamentais:
+
+\begin{center}
+  \includegraphics[width=11.3cm]{figuras/SAS-01-2025-q178-enunciado.png}
+\end{center}
+
+Nesse sistema, dezenas, centenas, milhares e dezenas de milhares são expressos de acordo com o princípio multiplicativo. Isso significa que, para representar o número 20, por exemplo, devem-se escrever, lado a lado, os símbolos do 2 e do 10, que multiplicados resultam em 20. Observe, no exemplo a seguir, como as multiplicações se aplicam na escrita dos números chineses.
+
+\begin{center}
+  \includegraphics[width=11.3cm]{figuras/SAS-01-2025-q178-enunciado2.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https://www.invivo.fiocruz.br. Acesso em: 14 set. 2024 (adaptado).\end{flushright}
+
+Admita que os fatores das multiplicações presentes na escrita dos números chineses representam, respectivamente, quantas unidades dos grupos de ordem superior são necessárias e as unidades dessas ordens.
+
+Com base nessas informações, a representação do número 84\,672 no sistema de numeração chinês é
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-01-2025-q178-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-01-2025-q178-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-01-2025-q178-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-01-2025-q178-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-01-2025-q178-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe17}
+\end{blocoquestao}
+
+% ===== Questão 18 - [SAS/05/2025] - Questão 147 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q147/05/2025]}}\label{qs18}
+Em sistemas Unix e Linux, as permissões de arquivos são tradicionalmente representadas em base 8 (octal), pois facilita a manipulação de bits em blocos. No sistema octal, utilizam-se os algarismos de 0 a 7 para representar os números, diferentemente do sistema decimal, que utiliza os algarismos de 0 a 9.
+
+Durante a configuração de um servidor, um administrador precisa combinar dois grupos de permissões representados pelos números 324$_{8}$ e 573$_{8}$, utilizando a operação de adição na base octal, para determinar o nível total de acesso de um grupo de usuários.
+
+Considere que, para adicionar números na base octal, somam-se os algarismos de uma mesma ordem, como na base decimal. Se o resultado for maior que 7, subtraem-se 8 unidades dele e soma-se 1 ao algarismo à esquerda da ordem adicionada.
+
+Com base nessas informações, o número que representa o nível total de acesso desse grupo de usuários é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 897$_{8}$.
+  \item 917$_{8}$.
+  \item 1\,017$_{8}$.
+  \item 1\,117$_{8}$.
+  \item 1\,127$_{8}$.
+\end{enumerate}
+\label{qe18}
+\end{blocoquestao}
+
+% ===== Questão 19 - [Bernoulli/01/2024] - Questão 166 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q166/01/2024]}}\label{qs19}
+Da mesma forma que as palavras, os numerais japoneses podem ser escritos usando o \textit{hiragana}, um alfabeto fonético, e o \textit{kanji}, um alfabeto de ideogramas de origem chinesa. Os \textit{kanjis} utilizados para indicar os números inteiros de 0 a 10 estão indicados na tabela a seguir:
+
+\begin{center}
+  \includegraphics[width=10.8cm]{figuras/Bernoulli-01-2024-q166-enunciado1.png}
+\end{center}
+
+\begin{center}
+  \includegraphics[width=15.3cm]{figuras/Bernoulli-01-2024-q166-enunciado2.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.kumon.com.br\textgreater{}. Acesso em: 9 nov. 2023 (Adaptação).\end{flushright}
+
+De acordo com o sistema apresentado, o número 2\,024 é representado como:
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.1cm,keepaspectratio]{figuras/Bernoulli-01-2024-q166-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.1cm,keepaspectratio]{figuras/Bernoulli-01-2024-q166-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.1cm,keepaspectratio]{figuras/Bernoulli-01-2024-q166-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.1cm,keepaspectratio]{figuras/Bernoulli-01-2024-q166-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.1cm,keepaspectratio]{figuras/Bernoulli-01-2024-q166-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe19}
+\end{blocoquestao}
+
+% ===== Questão 20 - [Bernoulli/02/2024] - Questão 176 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q176/02/2024]}}\label{qs20}
+Os números romanos ainda são usados, por exemplo, para a identificação do tamanho de peças de roupas, como abordado na tirinha a seguir:
+
+\begin{center}
+  \includegraphics[width=12.7cm]{figuras/Bernoulli-02-2024-q176-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://adamsdecio.blogspot.com\textgreater{}. Acesso em: 6 nov. 2023 (Adaptação).\end{flushright}
+
+Essa tirinha utiliza, para efeito de humor, uma etiqueta para tamanho de roupa americano XL (extra large), que significa extragrande em português. Nessa situação, a cliente ficou feliz quando achou que o preço da roupa era o valor indicado na etiqueta, na unidade monetária da tirinha. Porém, o vendedor informou que o preço da roupa era outro valor.
+
+De acordo com as informações apresentadas, a diferença entre o valor informado pelo vendedor e o valor indicado na etiqueta, na unidade monetária da tirinha, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 40.
+  \item 60.
+  \item 200.
+  \item 220.
+  \item 260.
+\end{enumerate}
+\label{qe20}
+\end{blocoquestao}
+
+% ===== Questão 21 - [Poliedro/04/2024] - Questão 156 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q156/04/2024]}}\label{qs21}
+No sistema de numeração egípcio, o número 1 era representado por uma barra vertical, o 10 por uma alça, o 100 por uma espiral, o 1\,000 por uma flor de lótus, o 10\,000 por um dedo, o 100\,000 por um sapo e o 1\,000\,000 por um deus com as mãos levantadas, como mostram as figuras a seguir.
+
+\begin{center}
+  \includegraphics[width=4.0cm]{figuras/Poliedro-04-2024-q156-enunciado1.png}
+\end{center}
+
+Para escrever um número nesse sistema, basta dispor os números maiores antes dos menores e nas quantidades exatas para que a soma dos valores atribuídos aos símbolos escritos resulte no número pretendido, como mostra o exemplo a seguir.
+
+\begin{center}
+  \includegraphics[width=4.0cm]{figuras/Poliedro-04-2024-q156-enunciado2.png}
+\end{center}
+
+\begin{flushright}\footnotesize ROQUE, T. História da matemática: uma visão crítica, desfazendo mitos e lendas. Rio de Janeiro: Zahar, 2012 (adaptado).\end{flushright}
+
+Com base nas informações do texto, a diferença entre a quantidade de símbolos utilizados para escrever o número 2\,015\,288 e o número 2\,015\,305 no sistema egípcio é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10.
+  \item 12.
+  \item 16.
+  \item 17.
+  \item 26.
+\end{enumerate}
+\label{qe21}
+\end{blocoquestao}
+
+% ===== Questão 22 - [Poliedro/05/2024] - Questão 139 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q139/05/2024]}}\label{qs22}
+Um desenvolvedor de jogos eletrônicos projetou um jogo de quebra-cabeça que utiliza o sistema de numeração binário para identificar cada peça. Como o jogo ainda está em fase de testes, o desenvolvedor mantém com ele um controle que identifica as peças no sistema de numeração decimal, para que não precise calcular a conversão das bases quando for necessário. Porém, se por algum motivo não for possível consultar esse controle, o desenvolvedor sabe que, para obter o equivalente binário de um número, ele deve dividi-lo por dois, anotar o resto da divisão – que será 0, se o número dividido for par, ou 1, se o número dividido for ímpar – e repetir novamente esse processo com o quociente inteiro obtido. Isso é feito seguidamente até que se obtenha o quociente 1. Assim, o número binário buscado corresponderá à sequência de algarismos iniciada por esse quociente 1 e seguida por todos os restos anotados, na ordem que vai da última para a primeira divisão realizada. Por exemplo, na lógica binária da linguagem empregada no jogo, a identificação da peça 9 é 1001, como mostram as etapas de conversão a seguir.
+
+I. 1$^{a}$ divisão $\to$ 9 $\div$ 2 = 4 (deixa resto 1);
+
+II. 2$^{a}$ divisão $\to$ 4 $\div$ 2 = 2 (deixa resto 0);
+
+III. 3$^{a}$ divisão $\to$ 2 $\div$ 2 = 1 (deixa resto 0);
+
+IV. Assim, a representação binária do número 9 é formada pela sequência 1 (último quociente), 0 (resto da terceira divisão), 0 (resto da segunda divisão) e 1 (resto da primeira divisão), ou seja, 1001.
+
+Com base nessas informações, como é feita, pelo jogo, a identificação da peça 19?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 111
+  \item 100
+  \item 1100
+  \item 10011
+  \item 11001
+\end{enumerate}
+\label{qe22}
+\end{blocoquestao}
+
+% ===== Questão 23 - [Poliedro/02/2024] - Questão 176 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q176/02/2024]}}\label{qs23}
+Muito empregado na programação de microprocessadores, o sistema de numeração hexadecimal utiliza, além dos algarismos de 0 a 9, as letras A, B, C, D, E e F como representantes dos valores dez, onze, doze, treze, catorze e quinze, respectivamente. Nesse sistema, os algarismos de 0 a F são fatores de alguma potência de 16, de acordo com a posição que ocupam no número. Por exemplo, o número hexadecimal 2A1 corresponde, no sistema de numeração decimal, ao número (2A1)$_{16}$ = 2 ⋅ 16$^{2}$ + 10 ⋅ 16$^{1}$ + 1 ⋅ 16$^{0}$ = 512 + 160 + 1 = 673.
+
+O cliente de um banco precisou criar uma senha numérica de quatro dígitos para o seu novo cartão de crédito. No intuito de obter uma senha segura, mas que fosse fácil de lembrar, ele baseou a criação dessa senha no aniversário de sua cidade natal, cuja data é 10 de julho (10/7). Nesse sentido, o cliente do banco adotou como senha do cartão o número na base decimal correspondente a (1\,007)$_{16}$.
+
+Qual foi a senha criada por esse cliente?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2167
+  \item 2230
+  \item 4096
+  \item 4103
+  \item 6042
+\end{enumerate}
+\label{qe23}
+\end{blocoquestao}
+
+% ===== Questão 24 - [Somos/02/2024] - Questão 146 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q146/02/2024]}}\label{qs24}
+O sistema sexagesimal, também conhecido como sistema de numeração babilônico, necessita de 60 algarismos diferentes de 0 a 59. Para compor esses números, eles usam a base 10 (utilizada no sistema de numeração decimal, o utilizado atualmente) para associar símbolos que correspondiam aos 60 “algarismos” necessários.
+
+\begin{center}
+  \includegraphics[width=16.5cm]{figuras/Somos-02-2024-q146-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https:/\allowbreak{}/\allowbreak{}mundoeducacao.\allowbreak{}uol.\allowbreak{}com.\allowbreak{}br/\allowbreak{}matematica/\allowbreak{}sistema-numeracao-babilonico.\allowbreak{}htm.\allowbreak{} Acesso em: 19 set. 2020.\end{flushright}
+
+Um exemplo de grandeza do Sistema Internacional (SI) que utiliza o sistema sexagesimal para medir sua unidade é
+
+\begin{enumerate}[label=\Alph*)]
+  \item comprimento.
+  \item corrente elétrica.
+  \item massa.
+  \item temperatura
+  \item tempo.
+\end{enumerate}
+\label{qe24}
+\end{blocoquestao}
+
+% ===== Questão 25 - [SAS/02/2024] - Questão 136 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q136/02/2024]}}\label{qs25}
+A base hexadecimal é formada por 16 símbolos: os algarismos de 0 a 9 e as letras de A a F, em que A e B representam 10 e 11, respectivamente, e assim por diante. Essa base é fundamental para a computação e para a programação, pois facilita a representação de grandes valores de maneira mais compacta e legível.
+
+Por exemplo, a representação do número decimal 45\,317 na base hexadecimal é B105. A conversão de um número da base hexadecimal para a decimal pode ser feita conforme o algoritmo mostrado no quadro a seguir, em que os coeficientes das potências são obtidos com base nos restos obtidos após divisões sucessivas por 16.
+
+\begin{center}
+  \includegraphics[width=7.8cm]{figuras/SAS-02-2024-q136-enunciado.png}
+\end{center}
+
+Considerando as informações do texto, a representação do número hexadecimal 5C08 na base decimal é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 20\,744.
+  \item 23\,304.
+  \item 23\,560.
+  \item 23\,576.
+  \item 32\,965.
+\end{enumerate}
+\label{qe25}
+\end{blocoquestao}
+
+% ===== Questão 26 - [SAS/03/2024] - Questão 137 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q137/03/2024]}}\label{qs26}
+De origem remota e desconhecida, o sistema de numeração maia foi descoberto pelas expedições espanholas a Yucatán, estado mexicano, no início do século XVI. Esse sistema é essencialmente vigesimal. Escreviam-se os vinte números do grupo básico de maneira muito simples, por meio de pontos e traços, em que o ponto representa o 1 e o traço, o 5.
+
+\begin{flushright}\footnotesize EVES, Howard. Introdução à história da matemática. 5. ed. Campinas: Editora da Unicamp, 2011. (adaptado)\end{flushright}
+
+Nesse sistema, há um símbolo (concha) para o número 0, e, após um ciclo vigesimal, o ponto passa a representar também o número 20. A figura a seguir apresenta a correspondência entre alguns números no sistema maia e no sistema indo-arábico.
+
+\begin{center}
+  \includegraphics[width=10.9cm]{figuras/SAS-03-2024-q137-enunciado.png}
+\end{center}
+
+A representação do numeral 85 nesse sistema é
+
+% Alternativas em figura (A a E)
+\begin{center}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=2.0cm]{figuras/SAS-03-2024-q137-alternativaA.png}} \hfill
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=1.4cm]{figuras/SAS-03-2024-q137-alternativaB.png}} \hfill
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=1.4cm]{figuras/SAS-03-2024-q137-alternativaC.png}} \hfill
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=1.4cm]{figuras/SAS-03-2024-q137-alternativaD.png}} \hfill
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=1.4cm]{figuras/SAS-03-2024-q137-alternativaE.png}}
+\end{center}
+\label{qe26}
+\end{blocoquestao}
+
+% ===== Questão 27 - [SAS/01/2024] - Questão 137 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q137/01/2024]}}\label{qs27}
+O sistema jônico de numeração era um método usado na Grécia Antiga para representar os números por meio de letras do alfabeto grego. Esse sistema usava vinte e sete letras do alfabeto: nove para os inteiros menores que 10, nove para os múltiplos de 10 inferiores a 100 e nove para os múltiplos de 100 inferiores a 1\,000. Observe, a seguir, a correspondência entre essas letras e as respectivas quantidades que elas representavam.
+
+\begin{center}
+  \includegraphics[width=10.7cm]{figuras/SAS-01-2024-q137-enunciado.png}
+\end{center}
+
+Para os primeiros nove múltiplos de mil, repetiam-se as nove primeiras letras do sistema precedidas por um tipo de risco ou acento (${}_{,}$) – um uso parcial do sistema posicional. Assim, no sistema jônico, qualquer número inferior a 10\,000 podia ser escrito facilmente com quatro símbolos. O número 8\,888, por exemplo, era escrito como ${}_{,}\eta\omega\pi\eta$.
+
+\begin{flushright}\footnotesize BOYER, Carl Benjamin. História da matemática. São Paulo: Edgard Blucher Ltda., 1974.\end{flushright}
+
+Com base no sistema descrito, as representações jônicas para os números 283 e 4\,731 são, respectivamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item ${}_{,}\beta\eta\gamma$ e ${}_{,}\delta\zeta\gamma\alpha$.
+  \item $\sigma\pi\gamma$ e ${}_{,}\delta\psi\lambda\alpha$.
+  \item $\sigma\pi\gamma$ e ${}_{,}\upsilon\psi\lambda\alpha$.
+  \item ${}_{,}\sigma\pi\gamma$ e ${}_{,}\delta\psi\lambda\alpha$.
+  \item $\beta\eta\gamma$ e ${}_{,}\delta\zeta\gamma\alpha$.
+\end{enumerate}
+\label{qe27}
+\end{blocoquestao}
+
+% ===== Questão 28 - [SAS/05/2024] - Questão 169 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q169/05/2024]}}\label{qs28}
+Determinado sistema numérico utiliza 26 símbolos, sendo eles as letras do alfabeto latino (de A a Z). Assim como o sistema numérico decimal, o sistema apresentado também sofre modificações de padrão periódicas, porém a cada 26 números, em vez de 10. Ele funciona da seguinte maneira:
+
+\begin{itemize}
+\item os 26 primeiros números desse sistema correspondem às 26 letras em ordem alfabética;
+\item os números seguintes são formados por dois símbolos (AA, AB, AC, ..., AZ, BA, BB, ..., ZZ);
+\item os números posteriores apresentam três símbolos (AAA, AAB, AAC, ..., ZZZ), e assim sucessivamente.
+\end{itemize}
+
+Nesse sistema numérico, o centésimo primeiro número é
+
+\begin{enumerate}[label=\Alph*)]
+  \item DW.
+  \item CW.
+  \item ACZ.
+  \item ADW.
+  \item BAB.
+\end{enumerate}
+\label{qe28}
+\end{blocoquestao}
+
+% ===== Questão 29 - [SAS/06/2024] - Questão 136 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q136/06/2024]}}\label{qs29}
+Os Guarani contam principalmente de maneira a constituir grupos de 5 elementos. Para eles, há dois motivos pelos quais 5 é a principal base de contagem: o número de dedos de uma mão e o caule da mandioca. No que concerne ao caule da mandioca, os Guarani encontraram um padrão de organização: os caroços que o compõe se alinham a cada grupo de 5.
+
+O quadro a seguir apresenta a leitura dos 5 primeiros números naturais na língua guarani.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Número} & \textbf{Leitura na língua guarani} \\ \hline
+1 & peteĩ \\ \hline
+2 & mokoĩ \\ \hline
+3 & mboapy \\ \hline
+4 & irundy \\ \hline
+5 & peteĩ niruĩ \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https://repositorio.ufsc.br. Acesso em: 25 jun. 2024. (adaptado)\end{flushright}
+
+A leitura dos múltiplos de 5 na língua guarani corresponde à da quantidade de grupos de cinco elementos em que eles podem ser divididos seguida da palavra niruĩ. Assim, 10 e 15 são lidos como mokoĩ niruĩ e mboapy niruĩ. Já a leitura dos demais números corresponde à do múltiplo de 5 inferior mais próximo seguida da leitura da parte que o ultrapassa.
+
+Com base nessas informações, a leitura do número 8 na língua guarani é
+
+\begin{enumerate}[label=\Alph*)]
+  \item irundy irundy.
+  \item peteĩ niruĩ mboapy.
+  \item peteĩ niruĩ peteĩ mokoĩ.
+  \item mokoĩ mokoĩ mokoĩ mokoĩ.
+  \item peteĩ niruĩ peteĩ peteĩ peteĩ.
+\end{enumerate}
+\label{qe29}
+\end{blocoquestao}
+
+% ===== Questão 30 - [SAS/06/2024] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q180/06/2024]}}\label{qs30}
+A base octal surgiu com o intuito de facilitar o armazenamento e a manipulação de informações em meio digital. Utilizando os algarismos de 0 a 7, essa base permite compactar números binários, agrupando os bits que os compõem em grupos de três.
+
+Um usuário digitou, em uma calculadora de conversão de bases, o número octal 337 e obteve o seguinte algoritmo de conversão para a base decimal:
+
+337 = 3 $\times$ 8$^{2}$ + 3 $\times$ 8$^{1}$ + 7 $\times$ 8$^{0}$
+
+Em seguida, digitou o número binário 11001 e obteve o algoritmo a seguir, também de conversão para a base decimal.
+
+11001 = 1 $\times$ 2$^{4}$ + 1 $\times$ 2$^{3}$ + 0 $\times$ 2$^{2}$ + 0 $\times$ 2$^{1}$ + 1 $\times$ 2$^{0}$
+
+Por fim, ele realizou a soma desses dois números, configurando a calculadora para exibir o resultado na base decimal.
+
+Sendo assim, o resultado da última operação realizada pelo usuário foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item 11\,338.
+  \item 4\,832.
+  \item 362.
+  \item 248.
+  \item 16.
+\end{enumerate}
+\label{qe30}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 31 - [Bernoulli/03/2023] - Questão 149 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q149/03/2023]}}\label{qs31}
+No sistema hexadecimal (base 16), os algarismos podem variar de 0 até 15 e são representados de forma alfanumérica como: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, A, B, C, D, E e F, nessa ordem. Assim como no sistema decimal, deve-se multiplicar o valor de cada algarismo pela sua base elevada à potência relativa à sua posição no número (a partir do expoente zero, da direita para a esquerda) e somar os resultados de todos os algarismos. Por exemplo, o número 9AB, na base 16, será (9 . 16$^{2}$) + (10 . 16$^{1}$) + (11 . 16$^{0}$) = (9 . 256) + (10 . 16) + (11 . 1) = 2\,304 + 160 + 11 = 2\,475.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://www.tecnolog.ind.br\textgreater{}. Acesso em: 3 ago. 2022 (Adaptação).\end{flushright}
+
+Em uma aula de Informática, os alunos deveriam apresentar o valor da soma dos hexadecimais ABB e BAA usando o sistema decimal.
+
+O resultado correto para a operação apresentada é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2\,331
+  \item 2\,553
+  \item 5\,733
+  \item 5\,883
+  \item 6\,279
+\end{enumerate}
+\label{qe31}
+\end{blocoquestao}
+
+% ===== Questão 32 - [Poliedro/01/2023] - Questão 178 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q178/01/2023]}}\label{qs32}
+Diferentemente do sistema de numeração decimal, o sistema de numeração binário é composto apenas de algarismos 0 e 1, os quais representam potências de base 2, em vez de potências de base 10. Por exemplo, enquanto o número (100)$_{10}$, que está na base decimal, corresponde a 1 $\cdot$ 10$^{2}$ + 0 $\cdot$ 10$^{1}$ + 0 $\cdot$ 10$^{0}$ = 100, o número (100)$_{2}$, que está na base binária, corresponde a 1 $\cdot$ 2$^{2}$ + 0 $\cdot$ 2$^{1}$ + 0 $\cdot$ 2$^{0}$ = 4 no sistema decimal.
+
+Considere um jogo de computador em que um jogador ganha certa quantidade de moedas em uma fase desse jogo. Nesse sentido, o novo número de moedas é processado pelo computador pela adição de (11011)$_{2}$ com (1010)$_{2}$.
+
+Qual é, no sistema de numeração decimal, o novo número de moedas do jogador?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 37
+  \item 36
+  \item 18
+  \item 17
+  \item 16
+\end{enumerate}
+\label{qe32}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 33 - [Poliedro/04/2023] - Questão 171 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q171/04/2023]}}\label{qs33}
+Você sabia que o numeral romano mais longo escrito em uma construção tem 13 caracteres?
+
+O número em questão pode ser visto na entrada da Suprema Corte de New South Wales, em Sydney, na Austrália, e o motivo de ele estar ali é porque, naquela época, o ano de criação geralmente era escrito em algarismos romanos, e MDCCCLXXXVIII é o ano de criação desse edifício.
+
+A imagem a seguir mostra a parte da construção em que o número está registrado. A sigla A.D. significa “anno Domini”, que, em latim, quer dizer “ano do Senhor” e é equivalente, em português, à expressão “depois de Cristo”.
+
+\begin{center}
+  \includegraphics[width=12.3cm]{figuras/Poliedro-04-2023-q171-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://www.gaussianos.com\textgreater{}. Acesso em: 19 mar. 2023. (Adaptado)\end{flushright}
+
+Sabe-se que o registro numérico em algarismos romanos utiliza as letras I, V, X, L, C, D e M do alfabeto como símbolos para expressar os valores 1, 5, 10, 50, 100, 500 e 1\,000, respectivamente. Não há representação para o zero. Os símbolos fundamentais são I, X, C e M. Já os símbolos secundários são V, L e D.
+
+Ao escrever numerais romanos, consideram-se as regras descritas a seguir.
+
+1. Cada símbolo fundamental pode ser repetido até três vezes em sequência, e os seus valores são somados.
+
+Por exemplo, III = 1 + 1 + 1 = 3 e CC = 100 + 100 = 200;
+
+2. Cada par de símbolos não repetidos em que o símbolo da esquerda tem menor valor do que o da direita indica a
+
+subtração de seus respectivos valores. Por exemplo, IV = 5 – 1 = 4 e XC = 100 – 10 = 90;
+
+3. Cada símbolo ou conjunto de símbolos fundamentais (no caso da regra 1) colocado à direita de um símbolo
+
+de maior valor indica a soma de seus respectivos valores. Por exemplo, MC = 1\,000 + 100 = 1\,100 e
+
+LXXI = 50 + 20 + 1 = 71.
+
+Em 2000, ano em que os Jogos Olímpicos de Verão foram realizados em Sidney, quantos anos de idade tinha o edifício da Suprema Corte de New South Wales?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 100
+  \item 112
+  \item 115
+  \item 118
+  \item 135
+\end{enumerate}
+\label{qe33}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 34 - [SAS/01/2023] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q136/01/2023]}}\label{qs34}
+Atualmente, a base decimal é a mais utilizada para representar números, embora não seja a única. Há as bases binária, ternária, pentagonal, duodecimal, vigesimal, entre outras. Uma forma de escrever um número (n) em determinada base (b) é usando o método das divisões sucessivas, em que n é dividido por b sucessivas vezes. Por exemplo, para escrever o número n = 1\,984 na base pentagonal (b = 5), basta dividir 1\,984 por 5, sucessivamente, até se obter quociente zero, como mostrado a seguir.
+
+\begin{center}
+  \includegraphics[width=4.9cm]{figuras/SAS-01-2023-q136-enunciado.png}
+\end{center}
+
+Em seguida, consideram-se os restos obtidos na ordem contrária, ou seja, o primeiro dígito é o último resto, o segundo dígito é o penúltimo resto, e assim sucessivamente, até o último dígito ser o primeiro resto. Dessa forma, 1\,984 escrito na base 5 equivale a (30\,414)$_{5}$. Considerando o método apresentado, o número 23 é escrito na base ternária como
+
+\begin{enumerate}[label=\Alph*)]
+  \item (13)$_{3}$.
+  \item (43)$_{3}$.
+  \item (111)$_{3}$.
+  \item (212)$_{3}$.
+  \item (10\,111)$_{3}$.
+\end{enumerate}
+\label{qe34}
+\end{blocoquestao}
+
+% ===== Questão 35 - [SAS/05/2023] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q136/05/2023]}}\label{qs35}
+Embora o sistema decimal seja amplamente utilizado por diversas civilizações, o utilizado por computadores e máquinas é o binário, ou de base 2. O motivo para essa escolha é simples: para um computador, é muito mais fácil processar os dados em um sistema com dois símbolos (binário) do que em um que possui 10 (decimal).
+
+O sistema binário permite decodificar qualquer informação a partir de uma combinação única dos símbolos 0 e 1, facilitando, assim, o processamento. Por exemplo, o número decimal 20 é representado, na base binária, por 10100. A indicação dessa mudança de base é 20$_{(10)}$ = 10100$_{(2)}$.
+
+Para realizar essa conversão, realizam-se divisões sucessivas por 2 até que isso não seja mais possível no conjunto dos números inteiros, ou seja, quando o dividendo for menor que 2. Em seguida, forma-se o número na base binária, encadeando-se o último quociente e os restos obtidos, do último ao primeiro.
+
+\begin{center}
+  \includegraphics[width=5.4cm]{figuras/SAS-05-2023-q136-enunciado.png}
+\end{center}
+
+A representação do número decimal 11 na base binária é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1011.
+  \item 1101.
+  \item 1110.
+  \item 10100.
+  \item 11010.
+\end{enumerate}
+\label{qe35}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 36 - [SAS/06/2023] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q142/06/2023]}}\label{qs36}
+No sistema de numeração babilônico, desenvolvido entre os séculos XVIII a.C. e VI a.C., qualquer número é representado utilizando apenas dois símbolos: o cravo e a asna . O cravo é utilizado para designar a unidade. Esse sinal é repetido para formar os números maiores que 1, como (2), (3), e assim por diante, até chegar a 10, que é representado pela asna . Em seguida, continua-se a acrescentar cravos às asnas, até chegar a 20, que é simbolizado por duas asnas: . Esse processo aditivo segue até o número 60, quando se volta a empregar o cravo. O número 83, por exemplo, é expresso nesse sistema por um cravo, um espaço maior, duas asnas e três cravos. Dessa forma, pode-se dizer que o sistema dos antigos babilônios usava uma notação posicional de base 60, isto é, um sistema sexagesimal, ao passo que o nosso é decimal. Na verdade, eles usavam uma combinação de base 60 e de base 10, pois os sinais até 59 mudam de 10 em 10.
+
+\begin{flushright}\footnotesize ROQUE, Tatiana. História da matemática: uma visão crítica, desfazendo lendas. São Paulo: Zahar, 2012. (adaptado)\end{flushright}
+
+De acordo com o texto apresentado, no sistema de numeração babilônico, os símbolos
+
+\begin{center}
+  \includegraphics[width=4.0cm]{figuras/SAS-06-2023-q142-enunciado1.png}
+\end{center}
+
+e
+
+\begin{center}
+  \includegraphics[width=4.0cm]{figuras/SAS-06-2023-q142-enunciado2.png}
+\end{center}
+
+representam, respectivamente, os números
+
+\begin{enumerate}[label=\Alph*)]
+  \item 7 e 21.
+  \item 11 e 33.
+  \item 20 e 33.
+  \item 11 e 183.
+  \item 61 e 183.
+\end{enumerate}
+\label{qe36}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 37 - [SAS/06/2023] - Questão 149 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q149/06/2023]}}\label{qs37}
+Alguns dos sistemas de numeração utilizam partes do corpo humano como referência para a contagem. O mais conhecido e utilizado é o sistema de numeração decimal, que pode utilizar os dez dedos das mãos. No entanto, o sistema de numeração sexagesimal (base 60) também oferece a possibilidade de se utilizar os dedos das mãos para a contagem. Para isso, basta colocar os múltiplos de 12 nos cinco dedos da mão esquerda para a representação das dúzias e os números de 1 a 12 nos quatro dedos da mão direita para a representação das unidades. O polegar da mão direita é utilizado apenas para a indicação das unidades consideradas. Por exemplo, para se formar o número 41, deve-se baixar o dedo médio da mão esquerda, o qual representa o número 36, e indicar, com o polegar da mão direita, o número 5, que se localiza na parte do meio do dedo anelar.
+
+\begin{center}
+  \includegraphics[width=5.8cm]{figuras/SAS-06-2023-q149-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https://geniodamatematica.com.br. Acesso em: 28 jun. 2023. (adaptado)\end{flushright}
+
+Considerando a forma de contagem apresentada, o maior número que pode ser representado usando os dedos anelares das duas mãos é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 24.
+  \item 27.
+  \item 28.
+  \item 30.
+  \item 36.
+\end{enumerate}
+\label{qe37}
+\end{blocoquestao}
+
+% ===== Questão 38 - [Bernoulli/03/2022] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q163/03/2022]}}\label{qs38}
+Devido a um erro de programação na impressora de senhas de uma agência bancária, os algarismos ímpares em ordem crescente foram substituídos pelas vogais do alfabeto, A, E, I, O, U, nessa ordem. Por exemplo, o número 57 passou a ser IO. Sabe-se que a última senha correta, antes da falha, foi a de número 29 e que o sistema voltou ao normal apenas na senha 121.
+
+Dessa maneira, a quantidade de senhas impressas apenas usando letras, nesse intervalo, foi exatamente igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 20.
+  \item 25.
+  \item 32.
+  \item 45.
+  \item 55.
+\end{enumerate}
+\label{qe38}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 39 - [Bernoulli/05/2022] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q155/05/2022]}}\label{qs39}
+Duas pessoas que trabalhavam como corretoras no mercado de ações precisavam trocar mensagens sobre os valores que queriam comprar ou vender ações. Como as mensagens podiam ser vistas por outros corretores, elas decidiram usar um código binário para criptografar suas mensagens. Assim, passaram a negociar os valores de compra e venda usando a base dois.
+
+Em uma troca de mensagens, um dos corretores enviou o seguinte comando: “Comprei cada lote de ações por 110\,110 reais e vamos vender cada um por 111\,100 reais”.
+
+Após a conversão para a base decimal, o lucro, em real, por lote de ações, que esse corretor terá após a venda das ações será igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6.
+  \item 10.
+  \item 54.
+  \item 60.
+  \item 990.
+\end{enumerate}
+\label{qe39}
+\end{blocoquestao}
+
+% ===== Questão 40 - [Poliedro/04/2022] - Questão 174 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q174/04/2022]}}\label{qs40}
+Para entender melhor os aspectos da civilização maia, os estudiosos recorrem a escassos registros conservados até os dias atuais, como os códices maias, que são manuscritos pré-colombianos reunidos na forma de um tipo de livro desdobrável. Diversas informações numéricas foram inseridas nesses códices, por meio de um sistema de numeração que utilizava apenas três símbolos para representar os algarismos em uma base vigesimal.
+
+Os símbolos do sistema de numeração maia são um disco, utilizado para representar o número zero; uma bolinha, utilizada para representar o número um; e um risco horizontal, utilizado para representar o número cinco. Os demais algarismos são representados por agrupamentos de bolinhas, discos e riscos, conforme a tabela a seguir.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/Poliedro-04-2022-q174-enunciado.png}
+\end{center}
+
+Na tabela, nota-se que os números 6 e 25 são ambos representados por uma bolinha acima de um risco horizontal; porém, o que diferencia um número do outro é o tamanho do espaço existente entre a bolinha e o risco. Na representação do número 6, os símbolos estão bem próximos, de modo a compor um único algarismo de valor igual a $1+5=6$. Já na representação do número 25, os símbolos estão afastados e, assim, devem ser entendidos como dois algarismos distintos, em que a bolinha, em vez de 1, vale 20.
+
+Com base nessas informações, para escrever os números 39, 40 e 41 no sistema de numeração maia, são utilizados
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1 disco, 3 riscos e 10 bolinhas.
+  \item 1 disco, 3 riscos e 9 bolinhas.
+  \item 1 disco, 5 riscos e 7 bolinhas.
+  \item 2 discos, 5 riscos e 10 bolinhas.
+  \item 2 discos, 9 riscos e 9 bolinhas.
+\end{enumerate}
+\label{qe40}
+\end{blocoquestao}
+% ===== Questão 41 - [Bernoulli/02/2020] - Questão 139 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q139/02/2020]}}\label{qs41}
+O sistema binário é usado pelos computadores e é constituído de dois dígitos: o 0 e o 1. A combinação desses dígitos leva o computador a criar várias informações: letras, palavras, textos, cálculos. A criação do sistema de numeração binária é atribuída ao matemático alemão Leibniz.
+
+\begin{flushright}\footnotesize Disponível em: http://brasilescola.uol.com.br. Acesso em: 12 out. 2017 (Adaptação).\end{flushright}
+
+O número binário é formado por sucessivas divisões por 2, assim como um número decimal é formado por sucessivas divisões por 10. Observe que $52_{(\text{base }10)}$ equivale a $110100_{(\text{base }2)}$, como mostra o diagrama de divisões sucessivas a seguir. Perceba que o número formado na base 2 foi escrito agrupando o último quociente das divisões, seguido dos restos das divisões anteriores, transformando um número decimal em binário, ou seja, o número foi escrito de baixo para cima.
+
+\begin{center}
+  \includegraphics[width=0.45\linewidth]{figuras/Bernoulli-02-2020-q139-enunciado.png}
+\end{center}
+
+Se uma pessoa digitasse em seu teclado o número 129 e o computador o convertesse em binário, a seguinte representação numérica seria mostrada:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 00000001.
+  \item 10000001.
+  \item 10000000.
+  \item 1000001.
+  \item 1100001.
+\end{enumerate}
+\label{qe41}
+\end{blocoquestao}
+% ===== Questão 42 - [SAS/04/2019] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q136/04/2019]}}\label{qs42}
+Nós os chamamos de ``computadores'' porque eles computam. Fundamentalmente, é tudo o que eles fazem. Todo o complexo e sofisticado mundo dos computadores é construído sobre a aritmética de 0s e 1s.
+
+O primeiro passo na redução de tudo a 0s e 1s é exprimir todos os números desse modo no sistema binário posicional, que é análogo ao sistema decimal indo-arábico, mas usa 2 como base em vez de 10. Isto é, os algarismos de um numeral da direita para a esquerda representam potências sucessivas de 2.
+
+\begin{flushright}\footnotesize BERLINGHOFF, W. P.; GOUVÊA, F. Q. \textit{A Matemática através dos tempos}: um guia fácil e prático para professores e entusiastas. São Paulo: Blucher, 2008.\end{flushright}
+
+Na representação posicional, o número binário 101100 é escrito como:
+\[1\cdot 2^5+0\cdot 2^4+1\cdot 2^3+1\cdot 2^2+0\cdot 2^1+0\cdot 2^0\]
+Considerando as informações anteriores, o número 100101 representa, no sistema binário posicional, a quantidade
+
+\begin{enumerate}[label=\Alph*)]
+  \item 74.
+  \item 44.
+  \item 37.
+  \item 20.
+  \item 14.
+\end{enumerate}
+\label{qe42}
+\end{blocoquestao}
+% ===== Questão 43 - [SAS/02/2018] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q136/02/2018]}}\label{qs43}
+O sistema de numeração binário é usado para representar os números na base 2, sendo constituído por dois algarismos: 0 e 1. Já o sistema de numeração hexadecimal representa os números na base 16 e é composto por 16 dígitos: os algarismos de 0 a 9 e as letras de A a F. Cada dígito no sistema hexadecimal representa quatro dígitos binários, conforme a tabela de conversão a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c||c|c|}
+\hline
+\textbf{Hexadecimal} & \textbf{Binário} & \textbf{Hexadecimal} & \textbf{Binário} \\ \hline
+0 & 0000 & 8 & 1000 \\ \hline
+1 & 0001 & 9 & 1001 \\ \hline
+2 & 0010 & A & 1010 \\ \hline
+3 & 0011 & B & 1011 \\ \hline
+4 & 0100 & C & 1100 \\ \hline
+5 & 0101 & D & 1101 \\ \hline
+6 & 0110 & E & 1110 \\ \hline
+7 & 0111 & F & 1111 \\ \hline
+\end{tabular}
+\end{center}
+
+Assim, o número hexadecimal B25 é representado como 101100100101 em binário, já que B = 1011, 2 = 0010 e 5 = 0101. Para realizar a conversão de um número binário em hexadecimal, basta fazer o processo inverso.
+
+\begin{flushright}\footnotesize FREITAS, Marcelo. Como converter hexadecimal para binário e hexadecimal para decimal. \textit{Blog da TSI -- Tecnologia e Segurança da Informação}, 24 ago. 2016. Disponível em: <https://blog.tecnologiaesi.com.br>. Acesso em: 8 fev. 2018. (adaptado)\end{flushright}
+
+A representação do número binário 100111101011 no sistema hexadecimal é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 9EB.
+  \item 9FB.
+  \item BE9.
+  \item D79.
+  \item DF9.
+\end{enumerate}
+\label{qe43}
+\end{blocoquestao}
+% ===== Questão 44 - [SAS/05/2018] - Questão 140 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q140/05/2018]}}\label{qs44}
+O sistema de numeração romano utiliza sete símbolos (algarismos) para indicar todos os numerais.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+\textbf{Símbolo} & I & V & X & L & C & D & M \\ \hline
+\textbf{Valor} & 1 & 5 & 10 & 50 & 100 & 500 & 1,000 \\ \hline
+\end{tabular}
+\end{center}
+
+Os algarismos romanos possuem regras específicas de agrupamento. Por exemplo, símbolos colocados à direita de outros iguais ou de maior valor são somados entre si (princípio aditivo). Já símbolos colocados à esquerda de outros que tenham maior valor têm seu valor subtraído (princípio subtrativo). Algumas regras particulares de subtração são:
+\begin{itemize}
+  \item Os símbolos M e D só admitem subtração do valor de C.
+  \item Os símbolos C e L só admitem subtração do valor de X.
+  \item Os símbolos X e V só admitem subtração do valor de I.
+\end{itemize}
+O menor número que pode ser escrito com os algarismos romanos I, X, L, C e D vale
+
+\begin{enumerate}[label=\Alph*)]
+  \item 659.
+  \item 641.
+  \item 461.
+  \item 459.
+  \item 441.
+\end{enumerate}
+\label{qe44}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Sistemas de Numeração}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & B & 2 & D & 3 & D & 4 & B & 5 & E \\ \cline{1-10}
+6 & C & 7 & C & 8 & C & 9 & B & 10 & A \\ \cline{1-10}
+11 & A & 12 & E & 13 & D & 14 & D & 15 & B \\ \cline{1-10}
+16 & B & 17 & B & 18 & D & 19 & C & 20 & D \\ \cline{1-10}
+21 & A & 22 & D & 23 & D & 24 & E & 25 & C \\ \cline{1-10}
+26 & B & 27 & B & 28 & B & 29 & B & 30 & D \\ \cline{1-10}
+31 & C & 32 & A & 33 & B & 34 & D & 35 & A \\ \cline{1-10}
+36 & B & 37 & D & 38 & B & 39 & A & 40 & A \\ \cline{1-10}
+41 & B & 42 & C & 43 & A & 44 & E \\ \cline{1-8}
+\end{longtable}
+
+
+\end{document}

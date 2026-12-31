@@ -1,0 +1,1488 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{noto}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Triângulos - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Bernoulli/05/2026] - Questão 147 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q147/05/2026]}}\label{qs1}
+Os pontos de Lagrange, nomeados em homenagem ao matemático Joseph Lagrange que os descreveu em 1772, representam posições orbitais estáveis entre dois corpos no sistema solar. Três dos cinco pontos de Lagrange são colineares (L1, L2, L3) e os outros dois (L4 e L5), conhecidos como zonas estáveis naturais, formam triângulos equiláteros com os dois corpos envolvidos. Os pontos de Lagrange referentes ao Sol e à Terra estão apresentados na figura.
+
+\begin{center}
+  \includegraphics[width=7.0cm]{figuras/Bernoulli-05-2026-q147-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https://astronoo.com. Acesso em: 9 abr. 2026 (adaptado).\end{flushright}
+
+Sabe-se que a distância média entre a Terra e o Sol corresponde a 1 UA (unidade astronômica) e mede 1{,}5 milhões de quilômetros. Considere 1{,}4 como valor aproximado para $\sqrt{2}$ e 1{,}7 como valor aproximado para $\sqrt{3}$.
+
+Na configuração apresentada, a menor distância entre as zonas estáveis naturais tem uma medida, em milhões de quilômetros, de, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}05.
+  \item 1{,}28.
+  \item 2{,}10.
+  \item 2{,}55.
+  \item 3{,}00.
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [Bernoulli/07/2026] - Questão 167 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q167/07/2026]}}\label{qs2}
+Os mosaicos são comumente utilizados para o revestimento de paredes em diversos tipos de ambientes. A imagem a seguir apresenta um mosaico composto por triângulos e quadrados:
+
+\begin{center}
+  \includegraphics[width=5.2cm]{figuras/Bernoulli-07-2026-q167-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https://clerkzdecor.com.br. Acesso em: 20 out. 2023.\end{flushright}
+
+Os triângulos presentes nesse mosaico podem ser classificados como
+
+\begin{enumerate}[label=\Alph*)]
+  \item retângulos isósceles.
+  \item retângulos escalenos.
+  \item acutângulos isósceles.
+  \item acutângulos escalenos.
+  \item obtusângulos escalenos.
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+
+% ===== Questão 3 - [Bernoulli/Extra I/2026] - Questão 157 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q157/Extra I/2026]}}\label{qs3}
+Para ensinar sobre triângulos, um professor de Matemática pediu que seus alunos construíssem aviões de papel, conforme a imagem, e determinassem as características dos triângulos da vista de cima do brinquedo.
+
+\begin{center}
+  \includegraphics[width=9.3cm]{figuras/Bernoulli-Extra-I-2026-q157-enunciado.png}
+\end{center}
+
+Sabe-se que o triângulo ABC é isósceles com $AB = AC$ e $\overline{AH}$ é a altura do triângulo ABC.
+
+Desse modo, o ângulo $A\hat{C}H$ é necessariamente igual ao ângulo
+
+\begin{enumerate}[label=\Alph*)]
+  \item $A\hat{B}H$.
+  \item $B\hat{A}H$.
+  \item $B\hat{A}C$.
+  \item $C\hat{H}A$.
+  \item $C\hat{A}H$.
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+
+% ===== Questão 4 - [Poliedro/02/2026] - Questão 140 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q140/02/2026]}}\label{qs4}
+Uma arquiteta foi encarregada de projetar uma praça retangular em um condomínio residencial. Para atender às necessidades dos moradores, o espaço foi dividido em quatro setores distintos, como mostra a figura a seguir, em que o retângulo ACFD representa a área da praça.
+
+\begin{center}
+  \includegraphics[width=9.7cm]{figuras/Poliedro-02-2026-q140-enunciado.png}
+\end{center}
+
+Os quatro setores que compõem o projeto dessa praça são:
+\begin{itemize}
+  \item Horta comunitária: corresponde ao triângulo ABC, cujo lado AB definiu-se a partir de um segmento, coincidente a AC, que foi rotacionado 45° no sentido anti-horário sobre o ponto A.
+  \item Academia ao ar livre: corresponde ao triângulo DEF, em que o ângulo F\^ED mede 60°.
+  \item Playground: corresponde ao triângulo DEG, que apresenta os lados DG e DE congruentes.
+  \item Passeio: corresponde ao restante da praça, ou seja, toda a região não incluída nos triângulos anteriores.
+\end{itemize}
+
+No projeto dessa praça, os triângulos que delimitam os setores de horta comunitária, academia ao ar livre e playground são classificados, respectivamente, como
+
+\begin{enumerate}[label=\Alph*)]
+  \item isósceles, retângulo escaleno e equilátero.
+  \item isósceles, retângulo escaleno e escaleno.
+  \item equilátero, retângulo escaleno e isósceles.
+  \item equilátero, retângulo isósceles e equilátero.
+  \item retângulo isósceles, retângulo isósceles e isósceles.
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+
+% ===== Questão 5 - [Poliedro/04/2026] - Questão 158 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q158/04/2026]}}\label{qs5}
+Na imagem a seguir, que mostra uma das janelas de uma casa, destacam-se o trapézio ACDE, o triângulo ABE e o quadrilátero BCDE, além das medidas em graus de todos os ângulos internos dessas figuras.
+
+\begin{center}
+  \includegraphics[width=9.0cm]{figuras/Poliedro-04-2026-q158-enunciado.png}
+\end{center}
+
+Considere os triângulos $\Delta_1$ e $\Delta_2$ obtidos pelos prolongamentos de dois lados opostos do quadrilátero BCDE, de modo que:
+\begin{itemize}
+  \item $\Delta_1$ resulta dos prolongamentos de BC e ED, mantendo os pontos B e E como vértices;
+  \item $\Delta_2$ resulta dos prolongamentos de EB e DC, mantendo os pontos D e E como vértices.
+\end{itemize}
+
+Os triângulos $\Delta_1$ e $\Delta_2$ são, respectivamente, classificados como
+
+\begin{enumerate}[label=\Alph*)]
+  \item obtusângulo e retângulo.
+  \item retângulo e retângulo.
+  \item acutângulo e isósceles.
+  \item obtusângulo e isósceles.
+  \item isósceles e retângulo.
+\end{enumerate}
+\label{qe5}
+\end{blocoquestao}
+
+% ===== Questão 6 - [Bernoulli/05/2025] - Questão 142 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q142/05/2025]}}\label{qs6}
+O Tangram é um quebra-cabeça chinês composto de sete peças com formas geométricas distintas. Cabe ao jogador combinar as peças e criar figuras. Uma possível figura montada com as sete peças do Tangram é o quadrado a seguir:
+
+\begin{center}
+  \includegraphics[width=6.9cm]{figuras/Bernoulli-05-2025-q142-enunciado.png}
+\end{center}
+
+Para que as duas maiores peças do Tangram sejam iguais e formem exatamente a metade do quadrado montado na figura, elas devem ser triângulos
+
+\begin{enumerate}[label=\Alph*)]
+  \item equiláteros e acutângulos.
+  \item escalenos e acutângulos.
+  \item escalenos e retângulos.
+  \item isósceles e acutângulos.
+  \item isósceles e retângulos.
+\end{enumerate}
+\label{qe6}
+\end{blocoquestao}
+
+% ===== Questão 7 - [Bernoulli/08/2025] - Questão 167 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q167/08/2025]}}\label{qs7}
+As cadeiras-elevador são utilizadas para melhorar a acessibilidade de cadeirantes a espaços nos quais há escadas e não é possível a instalação de rampas, como em algumas residências. Nas imagens a seguir são apresentados uma cadeira-elevador instalada e um diagrama que indica a vista lateral do conjunto. Nesse diagrama, a região adequada para a instalação da cadeira-elevador corresponde ao triângulo MPQ limitado pelas inclinações, em relação ao solo, mínima (25°) e máxima (52°) da escada na qual a cadeira será instalada, sendo que o lado QN indica a altura da escada mais inclinada:
+
+\begin{center}
+  \includegraphics[width=17.0cm]{figuras/Bernoulli-08-2025-q167-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize DDisponível em: \textless{}https://www.sulacessibilidade.com.br\textgreater{} Acesso em 20 jun. 2025 (Adaptado).\end{flushright}
+
+O triângulo que representa a área adequada no diagrama é classificado, quanto aos lados e ângulos, respectivamente, como:
+
+\begin{enumerate}[label=\Alph*)]
+  \item escaleno e retângulo.
+  \item escaleno e acutângulo.
+  \item isósceles e acutângulo.
+  \item escaleno e obtusângulo.
+  \item isósceles e obtusângulo.
+\end{enumerate}
+\label{qe7}
+\end{blocoquestao}
+
+% ===== Questão 8 - [Evolucional/03/2025] - Questão 157 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q157/03/2025]}}\label{qs8}
+O cavalo com alças, conhecido entre os vários movimentos da ginástica artística, é realizado a partir de uma flexibilização entre as pernas e os braços. Um atleta está realizando um movimento em que suas pernas não abrem em um ângulo maior ou igual a 90 graus. O ponto $Q$, na figura que ilustra um determinado momento do movimento, representa o quadril do atleta e, além disso, as pontas dos pés do atleta, equidistantes de $Q$, estão escritas como pontos $P_1$ e $P_2$.
+
+\begin{center}
+  \includegraphics[width=5.5cm]{figuras/Evolucional-03-2025-q157-enunciado.png}
+\end{center}
+
+Nesse momento do movimento, quais são as especificações do triângulo formado pelos pontos $P_1$, $P_2$ e $Q$?
+
+\begin{enumerate}[label=\Alph*)]
+  \item Escaleno e acutângulo.
+  \item Escaleno e obtusângulo.
+  \item Isósceles e retângulo.
+  \item Isósceles e acutângulo.
+  \item Isósceles e obtusângulo.
+\end{enumerate}
+\label{qe8}
+\end{blocoquestao}
+% ===== Questão 9 - [Evolucional/04/2025] - Questão 153 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q153/04/2025]}}\label{qs9}
+Durante uma noite de observação astronômica, um grupo de amigos observa três estrelas, $A$, $B$ e $C$, não colineares, que formam um triângulo no céu.
+
+\begin{center}
+  \includegraphics[width=7cm]{figuras/Evolucional-04-2025-q153-enunciado.png}
+\end{center}
+
+O grupo utilizou um teodolito para medir os ângulos formados pelas estrelas, registrando-os em um papel. No entanto, o papel em que as anotações foram feitas se molhou, e quase todas as informações se perderam, exceto a medida do ângulo $A$, que era de 44°. Um dos amigos se lembrava que a medida do ângulo $B$ era aproximadamente igual a de $A$, porém um pouco menor. Já a medida do ângulo no vértice $C$ foi totalmente perdida.
+
+Qual é a classificação do triângulo formado pelas estrelas $A$, $B$ e $C$?
+
+\begin{enumerate}[label=\Alph*)]
+  \item Retângulo e escaleno.
+  \item Acutângulo e isósceles.
+  \item Acutângulo e escaleno.
+  \item Obtusângulo e isósceles.
+  \item Obtusângulo e escaleno.
+\end{enumerate}
+\label{qe9}
+\end{blocoquestao}
+% ===== Questão 10 - [Evolucional/06/2025] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q142/06/2025]}}\label{qs10}
+Os aviões possuem diferentes tipos de asas. A mais comum para aviões comerciais é a asa enflechada. Nessa configuração, as asas são simétricas, possuem tamanhos iguais e o ângulo de enflechamento, ou seja, o ângulo formado pelos segmentos $BA$ e $AD$, deve ser igual a 50°. Além disso, a distância entre os pontos $B$ e $C$ deve ser maior do que o comprimento de cada asa do avião. A figura a seguir ilustra um avião com asa enflechada:
+
+\begin{center}
+  \includegraphics[width=5cm]{figuras/Evolucional-06-2025-q142-enunciado.png}
+\end{center}
+
+O triângulo formado pelas asas do avião com vértices em $A$, $B$ e $C$ é
+
+\begin{enumerate}[label=\Alph*)]
+  \item equilátero.
+  \item escaleno obtusângulo.
+  \item isósceles obtusângulo.
+  \item escaleno acutângulo.
+  \item isósceles acutângulo.
+\end{enumerate}
+\label{qe10}
+\end{blocoquestao}
+% ===== Questão 11 - [Evolucional/06/2025] - Questão 166 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q166/06/2025]}}\label{qs11}
+Um profissional é contratado para produzir um objeto de decoração. Segundo as especificações do cliente, o objeto deve possuir uma moldura quadrada e exatamente 4 peças em formatos específicos.
+
+A figura ilustra um esboço encaminhado pelo cliente, com as peças a serem produzidas destacadas em cinza. Na descrição do pedido, o cliente informa que $A$, $B$, $C$ e $D$ são os pontos médios das laterais da moldura, e $E$, $F$, $G$ e $H$ são os pontos médios dos lados do quadrilátero $ABCD$.
+
+\begin{center}
+  \includegraphics[width=5cm]{figuras/Evolucional-06-2025-q166-enunciado.png}
+\end{center}
+
+Para produzir as peças, o profissional dispõe dos seguintes formatos de molde:
+
+\begin{enumerate}
+  \item Quadrado
+  \item Triângulo escaleno
+  \item Triângulo equilátero
+  \item Triângulo retângulo isósceles
+\end{enumerate}
+
+De modo a garantir a qualidade do produto, as formas geradas pelos moldes não serão repartidas nem unidas na composição de cada peça.
+
+Para compor adequadamente as quatro peças, o profissional poderá usar os moldes do(s) formato(s)
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 4.
+  \item 1 e 2.
+  \item 1 e 4.
+  \item 3 e 4.
+\end{enumerate}
+\label{qe11}
+\end{blocoquestao}
+% ===== Questão 12 - [Evolucional/07/2025] - Questão 160 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q160/07/2025]}}\label{qs12}
+Um designer foi contratado para criar o logotipo de uma empresa. Durante a fase de criação, ele elaborou um esboço do logotipo, formado por um triângulo e dois arcos de circunferência. A imagem a seguir representa o esboço feito pelo designer:
+
+\begin{center}
+  \includegraphics[width=4cm]{figuras/Evolucional-07-2025-q160-enunciado.png}
+\end{center}
+
+No esboço, o ponto $O$ é o centro da circunferência que descreve o arco menor; o ponto $A$ é o centro da circunferência do arco maior, que contém os pontos $B$ e $C$; e o ângulo $B\hat{A}C$ do triângulo mede 100°.
+
+O triângulo $ABC$, presente no esboço, é classificado como
+
+\begin{enumerate}[label=\Alph*)]
+  \item isósceles e retângulo.
+  \item escaleno e retângulo.
+  \item isósceles e acutângulo.
+  \item escaleno e acutângulo.
+  \item isósceles e obtusângulo.
+\end{enumerate}
+\label{qe12}
+\end{blocoquestao}
+% ===== Questão 13 - [Poliedro/04/2025] - Questão 140 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q140/04/2025]}}\label{qs13}
+Em sua horta particular, um fazendeiro cultiva as hortaliças consumidas em sua propriedade. Ele pretende aumentar a área destinada a esse plantio e, para isso, irá modificar a configuração das cercas que delimitam a horta, como mostram as figuras a seguir.
+
+\begin{center}
+  \includegraphics[width=10.2cm]{figuras/Poliedro-04-2025-q140-enunciado.png}
+\end{center}
+
+Na configuração 1, que ilustra o formato atual da horta, o triângulo ABC tem lados AB e AC perpendiculares entre si, ambos com 4 m de comprimento cada.
+
+Na configuração 2, que ilustra a horta após a modificação das cercas, o triângulo ADE tem lados com medidas AD = 5 m, AE = 7 m e DE = 11 m. Além disso, o ângulo interno entre as cercas que formam o vértice A deve ser ampliado na mudança para a configuração 2. Os triângulos que representam as configurações 1 e 2 são classificados, respectivamente, como
+
+\begin{enumerate}[label=\Alph*)]
+  \item retângulo isósceles e acutângulo escaleno.
+  \item retângulo escaleno e obtusângulo escaleno.
+  \item retângulo isósceles e obtusângulo escaleno.
+  \item acutângulo equilátero e acutângulo escaleno.
+  \item acutângulo isósceles e obtusângulo escaleno.
+\end{enumerate}
+\label{qe13}
+\end{blocoquestao}
+
+% ===== Questão 14 - [SAS/02/2025] - Questão 166 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q166/02/2025]}}\label{qs14}
+A paralaxe é um método usado para medir distâncias entre objetos astronômicos, tomando como base o deslocamento aparente na direção do objeto observado devido à mudança de posição do observador. Por exemplo, para calcular a distância entre a Terra e uma estrela por meio desse método, observa-se a estrela em duas datas diferentes, de modo que, na data da segunda observação, a Terra esteja diametralmente oposta à posição que estava na data da primeira. A figura a seguir ilustra essa situação, em que a estrela (ponto A) é vista da Terra em dois momentos: o primeiro em janeiro (ponto B) e o segundo em julho (ponto C). Com base nessas duas observações, é possível calcular o ângulo de deslocamento aparente na direção da estrela ($2\theta$) e, a partir dele e do diâmetro da órbita da Terra, calcular a distância (d) entre a Terra e a estrela.
+
+\begin{center}
+  \includegraphics[width=9.3cm]{figuras/SAS-02-2025-q166-enunciado.png}
+\end{center}
+
+Sendo o ângulo de deslocamento aparente muito pequeno, o triângulo ABC formado é classificado como
+
+\begin{enumerate}[label=\Alph*)]
+  \item retângulo escaleno.
+  \item acutângulo isósceles.
+  \item acutângulo escaleno.
+  \item obtusângulo isósceles.
+  \item obtusângulo escaleno.
+\end{enumerate}
+\label{qe14}
+\end{blocoquestao}
+
+% ===== Questão 15 - [Bernoulli/03/2024] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q180/03/2024]}}\label{qs15}
+Uma bióloga está estudando a disseminação de uma doença transmitida por um vetor em determinada região. Para isso, ela usou como referência a faculdade onde leciona e que possui uma área de preservação, o centro de pesquisas da universidade onde faz doutorado e os parques da região em que há áreas de mata, habitat do inseto que transmite a doença. A distância entre a faculdade e a universidade, em linha reta, é de 7 km. Para os estudos e o dimensionamento da área de pesquisa, considerando que a cidade onde estão essas localidades é totalmente plana, a bióloga indicou que essa região deveria ter o formato triangular tendo como vértices: a universidade, a faculdade e um dos parques da região. Sabe-se que a universidade, a faculdade e os parques apresentados na tabela não são colineares. A tabela a seguir apresenta as principais distâncias entre esses locais:
+
+\begin{center}
+{\small\setlength{\tabcolsep}{3pt}\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+\hline
+\textbf{Parque} & \textbf{Distância entre a faculdade e o parque} & \textbf{Distância entre a universidade e o parque} \\ \hline
+I & 1 km & 11 km \\ \hline
+II & 2 km & 10 km \\ \hline
+III & 3 km & 9 km \\ \hline
+IV & 4 km & 8 km \\ \hline
+V & 5 km & 7 km \\ \hline
+VI & 6 km & 6 km \\ \hline
+\end{tabularx}}
+\end{center}
+
+A quantidade de parques que permitem a configuração prevista para a região da pesquisa é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 2.
+  \item 3.
+  \item 4.
+  \item 6.
+\end{enumerate}
+\label{qe15}
+\end{blocoquestao}
+
+% ===== Questão 16 - [Bernoulli/05/2024] - Questão 142 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q142/05/2024]}}\label{qs16}
+No mapa a seguir, estão apresentadas oito localidades de início e término de quatro minerodutos de escoamento de minério de ferro de Minas Gerais para os estados do Espírito Santo e do Rio de Janeiro.
+
+\begin{center}
+  \includegraphics[width=17.0cm]{figuras/Bernoulli-05-2024-q142-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.hojeemdia.com.br\textgreater{}. Acesso em: 12 ago. 2022. (Adaptação).\end{flushright}
+
+Um estudante decidiu traçar um triângulo unindo três dessas localidades: Conceição do Mato Dentro, Morro do Pilar e Mariana. No entanto, ao tentar unir essas três localidades, isso não foi possível. Um motivo provável foi o de que
+
+\begin{enumerate}[label=\Alph*)]
+  \item a distância entre duas delas era maior do que a diferença das demais distâncias.
+  \item a distância entre duas delas era menor do que a soma das demais distâncias.
+  \item as três localidades se encontravam sobre um mesmo segmento de reta.
+  \item as distâncias entre as localidades eram iguais.
+  \item as três localidades eram coincidentes.
+\end{enumerate}
+\label{qe16}
+\end{blocoquestao}
+
+% ===== Questão 17 - [Poliedro/02/2024] - Questão 150 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q150/02/2024]}}\label{qs17}
+A área de um espaço gourmet de uma casa em construção será coberta por um telhado duas águas, que consiste em um tipo de cobertura cuja vista frontal tem formato triangular. A figura a seguir representa a estrutura de sustentação desse telhado, que utilizará as vigas de madeira AB, DC e CE.
+
+\begin{center}
+  \includegraphics[width=9.7cm]{figuras/Poliedro-02-2024-q150-enunciado.png}
+\end{center}
+
+Sabe-se que AB = 2{,}5 m e que CD = DE = CE. Além disso, med($A\hat{C}D$) = med($B\hat{C}E$) = 32°.
+
+Antes de encaminhar o projeto dessa estrutura para o empreiteiro, o engenheiro responsável pela obra precisa especificar o menor ângulo de inclinação do telhado em relação à horizontal.
+
+Qual é o ângulo de inclinação do telhado que o engenheiro deve informar no projeto?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 18°
+  \item 28°
+  \item 32°
+  \item 56°
+  \item 60°
+\end{enumerate}
+\label{qe17}
+\end{blocoquestao}
+
+% ===== Questão 18 - [Somos/01/2024] - Questão 142 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q142/01/2024]}}\label{qs18}
+Um cavalete de madeira possui quatro pernas idênticas de mesmo comprimento, todas em contato com o piso horizontal e unidas em pares por dobradiças localizadas em pontos de apoio, conforme a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=5.3cm]{figuras/Somos-01-2024-q142-enunciado.png}
+\end{center}
+
+Na imagem, as dobradiças mantêm as pernas do cavalete afastadas por certo ângulo uma da outra, de modo que cada par de pernas unidas pela dobradiça, juntamente com o solo, forme um triângulo
+
+\begin{enumerate}[label=\Alph*)]
+  \item retângulo.
+  \item escaleno.
+  \item isósceles.
+  \item equilátero.
+  \item obtusângulo.
+\end{enumerate}
+\label{qe18}
+\end{blocoquestao}
+
+% ===== Questão 19 - [SAS/02/2024] - Questão 162 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q162/02/2024]}}\label{qs19}
+O Esquadrão de Demonstração Aérea (EDA) da Força Aérea Brasileira é uma equipe composta de pilotos de aeronaves especiais que realizam manobras deixando rastros de fumaça pelo céu.
+
+Uma de suas acrobacias mais famosas é o break, manobra em que os jatos partem juntos e percorrem a mesma distância em direções distintas, de modo a formar um desenho semelhante a um leque. A figura a seguir ilustra a realização da manobra com oito aeronaves.
+
+\begin{center}
+  \includegraphics[width=7.4cm]{figuras/SAS-02-2024-q162-enunciado1.png}
+\end{center}
+
+Considere que os jatos partem de um mesmo ponto (C) e que a distância entre duas aeronaves consecutivas é sempre a mesma.
+
+Ao traçar segmentos que unem as pontas dianteiras de jatos vizinhos, os sete triângulos formados por esses segmentos e pelas trajetórias de fumaça serão, necessariamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item equiláteros.
+  \item retângulos isósceles.
+  \item acutângulos isósceles.
+  \item acutângulos escalenos.
+  \item obtusângulos escalenos.
+\end{enumerate}
+\label{qe19}
+\end{blocoquestao}
+
+% ===== Questão 20 - [SAS/03/2024] - Questão 159 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q159/03/2024]}}\label{qs20}
+Um arquiteto está projetando uma escultura triangular para uma praça pública. Essa escultura consiste em três triângulos equiláteros, empilhados verticalmente, com tamanhos decrescentes, conforme ilustrado na figura 1. O maior triângulo tem um lado medindo 10 metros, e os triângulos subsequentes são proporcionais ao anterior, com uma redução de 20\% no lado, como representado na figura 2.
+
+\begin{center}
+  \includegraphics[width=8.7cm]{figuras/SAS-03-2024-q159-enunciado.png}
+\end{center}
+
+Use 1{,}7 como aproximação para $\sqrt{3}$.
+
+Nessas condições, a altura total, em metro, da escultura é de, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 41{,}48.
+  \item 24{,}40.
+  \item 12{,}20.
+  \item 20{,}74.
+  \item 87{,}10.
+\end{enumerate}
+\label{qe20}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 21 - [Bernoulli/03/2023] - Questão 141 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q141/03/2023]}}\label{qs21}
+As etiquetas utilizadas em peças de roupas possuem símbolos que indicam como a peça deve ser lavada ou passada. Um dos símbolos utilizados para indicar que não deve ser utilizado alvejante na peça está apresentado a seguir:
+
+\begin{center}
+  \includegraphics[width=7.6cm]{figuras/Bernoulli-03-2023-q141-enunciado.png}
+\end{center}
+
+Sobre esse símbolo, foram destacados os triângulos ACD e ABC. Sabe-se que o triângulo ACD é isósceles, e o ponto B, que se encontra sobre a altura desse triângulo, é seu incentro.
+
+Dessa maneira, o triângulo ABC pode ser classificado como
+
+\begin{enumerate}[label=\Alph*)]
+  \item acutângulo escaleno.
+  \item acutângulo isósceles.
+  \item obtusângulo escaleno.
+  \item obtusângulo isósceles.
+  \item retângulo isósceles.
+\end{enumerate}
+\label{qe21}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 22 - [Poliedro/02/2023] - Questão 159 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q159/02/2023]}}\label{qs22}
+O funcionário de uma marcenaria precisou cortar placas de madeira no formato de dois triângulos congruentes. As figuras a seguir mostram o formato final das placas que ele obteve após os cortes.
+
+\begin{center}
+  \includegraphics[width=9.4cm]{figuras/Poliedro-02-2023-q159-enunciado.png}
+\end{center}
+
+Sabe-se que BC < AB < AC e que DF < EF < DE. Despreze a espessura das placas.
+
+Para que as placas triangulares cortadas pelo marceneiro sejam congruentes, é necessário e suficiente que
+
+\begin{enumerate}[label=\Alph*)]
+  \item $med(A\hat{B}C) = med(D\hat{F}E)$ e $med(B\hat{A}C) = med(D\hat{E}F)$.
+  \item $\dfrac{AC}{DE} = \dfrac{BC}{DF} = \dfrac{AB}{EF} = k$, $k \in \mathbb{Z}_{+}^{*}$.
+  \item AB = EF e BC = DF.
+  \item AC = DE, AB = EF e $med(A\hat{B}C) = med(D\hat{F}E)$.
+  \item AC = DE, BC = DF e $med(A\hat{C}B) = med(E\hat{D}F)$.
+\end{enumerate}
+\label{qe22}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 23 - [SAS/01/2023] - Questão 157 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q157/01/2023]}}\label{qs23}
+Em partidas de futebol, é comum que os jogadores se estruturem em formações conhecidas como esquemas táticos, que são planejadas pelos treinadores para organizar o ataque, a defesa e o equilíbrio do time em campo.
+
+Durante uma partida de futebol, três jogadores – A, B e C – executaram um esquema tático que consistia em uma formação triangular alinhada à borda da grande área. Nessa formação, os jogadores B e C se posicionaram em vértices do retângulo que representa a grande área, enquanto o jogador A ficou mais distante, próximo ao meio-campo, conforme indicado no esquema a seguir.
+
+\begin{center}
+  \includegraphics[width=8.6cm]{figuras/SAS-01-2023-q157-enunciado1.png}
+\end{center}
+
+Sabe-se que o triângulo formado pelos jogadores A, B e C é equilátero, que as dimensões da grande área, no campo de futebol dessa partida, são de 40 m $\times$ 16 m e que a marca de pênalti indicada no esquema é equidistante das laterais da grande área.
+
+Considere 1{,}7 como valor aproximado para $\sqrt{3}$. A distância, em metro, do jogador A à marca do pênalti, indicada pelo círculo branco dentro da grande área, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 34.
+  \item 39.
+  \item 40.
+  \item 52.
+  \item 73.
+\end{enumerate}
+\label{qe23}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 24 - [Bernoulli/04/2022] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q150/04/2022]}}\label{qs24}
+A bandeira do estado do Acre, localizado na Região Norte do Brasil, possui o formato retangular e é formada pela união de dois triângulos, conforme ilustrado a seguir:
+
+\begin{center}
+  \includegraphics[width=6.0cm]{figuras/Bernoulli-04-2022-q150-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}http://www.bandeira.ind.br\textgreater{}. Acesso em: 16 mar. 2022.\end{flushright}
+
+Se a mediana relativa à hipotenusa de qualquer um dos dois triângulos de uma bandeira do Acre, em tamanho real, mede 63 cm, a medida da hipotenusa desses triângulos tem medida igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 126{,}0 cm.
+  \item 94{,}5 cm.
+  \item 65{,}0 cm.
+  \item 63{,}0 cm.
+  \item 31{,}5 cm.
+\end{enumerate}
+\label{qe24}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 25 - [Bernoulli/07/2022] - Questão 157 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q157/07/2022]}}\label{qs25}
+Para acessar um andar mais elevado de um prédio, o corpo de bombeiros precisou utilizar a disposição de duas escadas vista na imagem, em que a extremidade da inferior está conectada à extremidade da superior e elas se apoiam em cada um dos prédios.
+
+\begin{center}
+  \includegraphics[width=8.4cm]{figuras/Bernoulli-07-2022-q157-enunciado.png}
+\end{center}
+
+De acordo com as informações, o ângulo $\alpha$ entre a escada superior e a parede do prédio, em grau, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 38.
+  \item 42.
+  \item 48.
+  \item 52.
+  \item 58.
+\end{enumerate}
+\label{qe25}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 26 - [Poliedro/03/2022] - Questão 157 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q157/03/2022]}}\label{qs26}
+Uma cadeira de madeira do tipo abre e fecha apresenta um mecanismo de sustentação triangular regulável, conforme indicado na figura por meio dos pontos A, B e C.
+
+\begin{center}
+  \includegraphics[width=0.35\linewidth]{figuras/Poliedro-03-2022-q157-enunciado.png}
+\end{center}
+
+Sabe-se que, para garantir a segurança estrutural da cadeira, o ângulo interno do triângulo ABC com vértice B não pode ultrapassar 68°.
+
+Suponha uma situação de abertura dessa cadeira em que o ângulo interno do triângulo ABC com vértice A seja igual a 42°.
+
+Nessas condições, a fim de manter a segurança estrutural da cadeira, a medida $x$, em grau, do ângulo interno do triângulo ABC com vértice C deve ser tal que
+
+\begin{enumerate}[label=\Alph*)]
+  \item $x\leq68$.
+  \item $x\leq70$.
+  \item $x\geq70$.
+  \item $x\leq80$.
+  \item $x\geq80$.
+\end{enumerate}
+\label{qe26}
+\end{blocoquestao}
+% ===== Questão 27 - [SAS/02/2022] - Questão 175 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q175/02/2022]}}\label{qs27}
+No futebol, os esquemas táticos são formações e estratégias de jogo extremamente importantes, tanto ofensiva como defensivamente. Esses esquemas são desenhados pelo treinador do time, a fim de desestruturar a estratégia dos adversários e conduzir a equipe à vitória. A figura a seguir mostra uma das variações do esquema tático conhecido como 4-3-3, o qual é composto por 4 jogadores na zona defensiva do time, 3 no meio-campo e outros 3 na zona de ataque.
+
+\begin{center}
+  \includegraphics[width=6.3cm]{figuras/SAS-02-2022-q175-enunciado.png}
+\end{center}
+
+Nessa representação, os jogadores nas posições 10 e 11 encontram-se à mesma distância do centroavante, que ocupa a posição 9, no centro da linha de ataque e pouco mais à frente dos outros dois.
+
+Com base na figura e nessas informações, o triângulo formado pelo trio de atacantes, que ocupam as posições 9, 10 e 11, é classificado como
+
+\begin{enumerate}[label=\Alph*)]
+  \item acutângulo escaleno.
+  \item acutângulo isósceles.
+  \item obtusângulo escaleno.
+  \item obtusângulo isósceles.
+  \item obtusângulo equilátero.
+\end{enumerate}
+\label{qe27}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 28 - [SAS/03/2022] - Questão 138 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q138/03/2022]}}\label{qs28}
+No basquetebol, um dos tipos de marcação por zona é chamado Zona Triangle, em que se tem a formação de um triângulo tradicional na marcação da área restritiva. Ele é utilizado quando mais de um jogador ofensivo requer uma atenção defensiva especial, e, para isso, dois bons defensores são incumbidos de marcá-los, conforme ilustra a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=6.7cm]{figuras/SAS-03-2022-q138-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https://www.efdeportes.com. Acesso em: 21 jan. 2022. (adaptado)\end{flushright}
+
+Suponha que os jogadores A, B e C, indicados na figura, representam os vértices de um triângulo com ângulos internos menores que 90° e que o jogador A esteja equidistante dos jogadores B e C.
+
+Nesse caso, o triângulo formado por esses jogadores pode ser classificado como
+
+\begin{enumerate}[label=\Alph*)]
+  \item obtusângulo e isósceles.
+  \item acutângulo e isósceles.
+  \item retângulo e equilátero.
+  \item acutângulo e escaleno.
+  \item obtusângulo e equilátero.
+\end{enumerate}
+\label{qe28}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 29 - [SAS/04/2022] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q137/04/2022]}}\label{qs29}
+Em uma partida de futebol, a posição inicial dos jogadores é predefinida, mas, ao longo do jogo, pode variar de acordo com as situações que surgem. Uma dessas variações é chamada de triangulação, que consiste na troca de passes entre três jogadores com o objetivo de garantir a posse da bola e abrir espaço na defesa adversária. A figura a seguir apresenta um exemplo da triangulação.
+
+\begin{center}
+  \includegraphics[width=8.7cm]{figuras/SAS-04-2022-q137-enunciado.png}
+\end{center}
+
+Suponha que, na triangulação indicada na figura, as distâncias entre quaisquer dois dos três jogadores sejam diferentes entre si e que o triângulo com vértices em suas posições atuais tenha ângulos internos de medidas menores que 90°.
+
+Nesse caso, o triângulo formado a partir dessa triangulação pode ser classificado como
+
+\begin{enumerate}[label=\Alph*)]
+  \item escaleno e retângulo.
+  \item escaleno e acutângulo.
+  \item isósceles e acutângulo.
+  \item isósceles e obtusângulo.
+  \item equilátero e obtusângulo.
+\end{enumerate}
+\label{qe29}
+\end{blocoquestao}
+
+% ===== Questão 30 - [Bernoulli/03/2021] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q168/03/2021]}}\label{qs30}
+O jogo Leopardo e Caçadores é um jogo de estratégia no qual um jogador controla o deslocamento do leopardo e o outro jogador controla o deslocamento dos caçadores. Esse jogo possui uma de suas variações praticada em um tabuleiro no formato de um triângulo isósceles. Nessa variação, o leopardo começa o jogo no vértice oposto à base do triângulo isósceles, e os caçadores, no máximo sete, vão sendo acrescentados a cada rodada. O objetivo dos caçadores é deixar o leopardo sem movimento, enquanto este tem por objetivo capturar três caçadores. A imagem a seguir mostra o tabuleiro triangular desse jogo.
+
+\begin{center}
+  \includegraphics[width=7cm]{figuras/Bernoulli-03-2021-q168-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: https://www.inf.ufrgs.br. Acesso em: 20 nov. 2020 (Adaptação).\end{flushright}
+
+Em uma aula de Educação Física, o professor deseja confeccionar um tabuleiro gigante desse jogo para que os alunos sejam os personagens. Primeiramente, ele deverá construir o contorno externo do tabuleiro, o qual também é um triângulo isósceles.
+
+Sabendo que o professor confeccionará o contorno externo do tabuleiro de maneira que o lado menor desse triângulo tenha medida de 8 metros, a medida M de cada um dos outros dois lados deve satisfazer necessariamente:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $0<M<1$
+  \item $1\le M<2$
+  \item $2\le M<3$
+  \item $3\le M<4$
+  \item $M>4$
+\end{enumerate}
+\label{qe30}
+\end{blocoquestao}
+% ===== Questão 31 - [Bernoulli/05/2021] - Questão 176 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q176/05/2021]}}\label{qs31}
+Considere a figura a seguir, fora de escala, que representa um terreno em formato de um trapézio, em que MN = MQ = a.
+
+\begin{center}
+  \includegraphics[width=7cm]{figuras/Bernoulli-05-2021-q176-enunciado.png}
+\end{center}
+
+Os segmentos paralelos $\overline{MN}$ e $\overline{PQ}$ do terreno receberão uma cerca viva e, para determinar a quantidade de material que deverá ser comprada, o proprietário necessitou calcular as medidas dos lados $\overline{MN}$ e $\overline{PQ}$ de seu terreno.
+
+Considerando a figura, a soma dos comprimentos dos segmentos $\overline{MN}$ e $\overline{PQ}$, em função de a, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}0a.
+  \item 1{,}5a.
+  \item 2{,}0a.
+  \item 2{,}5a.
+  \item 3{,}0a.
+\end{enumerate}
+\label{qe31}
+\end{blocoquestao}
+% ===== Questão 32 - [Bernoulli/Extra/2021] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q168/Extra/2021]}}\label{qs32}
+Para realizar um trabalho de recortes e colagens, um artesão contava com os seguintes moldes de papel, em que b é o maior lado do segundo molde:
+
+\begin{center}
+  \includegraphics[width=9cm]{figuras/Bernoulli-Extra-2021-q168-enunciado.png}
+\end{center}
+
+Sabendo que esses moldes formam um par de triângulos congruentes, os valores de b e $\beta$ são, respectivamente, iguais a
+
+\begin{enumerate}[label=\Alph*)]
+  \item a e 30°.
+  \item a e 120°.
+  \item 2a e 120°.
+  \item $a\sqrt{3}$ e 30°.
+  \item $a\sqrt{3}$ e 120°.
+\end{enumerate}
+\label{qe32}
+\end{blocoquestao}
+% ===== Questão 33 - [Poliedro/04/2021] - Questão 165 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q165/04/2021]}}\label{qs33}
+O triângulo isósceles ABC (de base $\overline{AB}$) representa parte da estrutura metálica de uma luminária de chão, em que a lâmpada fica situada no vértice C.
+
+\begin{center}
+  \includegraphics[width=3.6cm]{figuras/Poliedro-04-2021-q165-enunciado.png}
+\end{center}
+
+Os segmentos congruentes $\overline{BD}$, $\overline{DE}$ e $\overline{EF}$ representam hastes de madeira que têm função decorativa e, também, de sustentação da estrutura. Além disso, o comprimento dessas hastes é igual ao comprimento das partes metálicas da estrutura correspondentes aos segmentos $\overline{AB}$ e $\overline{CF}$.
+
+Quantos graus mede o ângulo $\beta$?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 9°
+  \item 15°
+  \item 20°
+  \item 30°
+  \item 40°
+\end{enumerate}
+\label{qe33}
+\end{blocoquestao}
+% ===== Questão 34 - [SAS/02/2021] - Questão 140 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q140/02/2021]}}\label{qs34}
+Em uma aula de Geometria, uma professora aplicou um jogo educativo semelhante ao jogo da memória. O jogo apresentado pela professora é formado por oito cartas, indicadas a seguir, cada uma contendo a imagem de um triângulo (não necessariamente em escala).
+
+\begin{center}
+  \includegraphics[width=10cm]{figuras/SAS-02-2021-q140-enunciado.png}
+\end{center}
+
+Para a aplicação do jogo, a professora disponibilizou um minuto para que os estudantes observassem o conjunto de cartas, até então desviradas. Em seguida, as cartas foram postas para baixo, de modo que as imagens ficaram ocultadas. O objetivo de cada participante era desvirar duas cartas que formassem um par de triângulos congruentes entre si.
+
+Sabendo que a ordem das cartas de um mesmo par é irrelevante, a quantidade mínima de opções distintas que cada estudante possuía inicialmente para atingir o objetivo era
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4.
+  \item 6.
+  \item 8.
+  \item 10.
+  \item 28.
+\end{enumerate}
+\label{qe34}
+\end{blocoquestao}
+% ===== Questão 35 - [SAS/02/2021] - Questão 167 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q167/02/2021]}}\label{qs35}
+Um arquiteto está projetando uma fachada de \textit{design} moderno para uma loja. Um dos elementos da fachada será um vitral fixado em uma moldura triangular de alumínio. Os lados dessa moldura serão feitos com três peças retas de alumínio soldadas, sendo os comprimentos de duas delas 40 cm e 30 cm.
+
+O arquiteto decidiu que o comprimento da terceira peça, medido em centímetro, deverá ser um número inteiro.
+
+Desconsiderando possíveis variações de tamanho dos lados da moldura devido à soldagem das peças, a terceira peça da moldura poderá ter comprimento de, no máximo, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 35 cm.
+  \item 50 cm.
+  \item 69 cm.
+  \item 70 cm.
+  \item 71 cm.
+\end{enumerate}
+\label{qe35}
+\end{blocoquestao}
+% ===== Questão 36 - [Bernoulli/03/2020] - Questão 157 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q157/03/2020]}}\label{qs36}
+Na região hospitalar de uma cidade, três clínicas estão localizadas nos pontos A, B e C de modo que os caminhos para a farmácia de distribuição gratuita em P mais próxima delas são as bissetrizes dos ângulos formados pelo triângulo ABC. Uma pessoa saiu da clínica em B e caminhou pela bissetriz do ângulo $A\hat{B}C$ até a farmácia em P, e outra pessoa saiu da clínica em C e caminhou pela bissetriz do ângulo $A\hat{C}B$ até a farmácia em P, conforme a imagem.
+
+\begin{center}
+  \includegraphics[width=0.3\linewidth]{figuras/Bernoulli-03-2020-q157-enunciado.png}
+\end{center}
+
+Se a medida do ângulo $B\hat{A}C$ é 80°, então a medida do menor ângulo formado pelas trajetórias dessas pessoas até a farmácia é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 110°
+  \item 120°
+  \item 130°
+  \item 140°
+  \item 150°
+\end{enumerate}
+\label{qe36}
+\end{blocoquestao}
+% ===== Questão 37 - [Bernoulli/04/2020] - Questão 166 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q166/04/2020]}}\label{qs37}
+Para um trabalho de Artes, Luiz pegou dois palitos, um de 3 cm e outro de 4 cm. Ele foi instruído pela professora a escolher o maior tamanho inteiro do terceiro palito, conforme a figura a seguir, para que fosse possível construir um triângulo escaleno.
+
+\begin{center}
+  \includegraphics[width=0.25\linewidth]{figuras/Bernoulli-04-2020-q166-enunciado.png}
+\end{center}
+
+Para construir esse triângulo, a medida x, em centímetro, será:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 8
+  \item 7
+  \item 6
+  \item 5
+  \item 4
+\end{enumerate}
+\label{qe37}
+\end{blocoquestao}
+% ===== Questão 38 - [Bernoulli/Extra I/2020] - Questão 146 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q146/Extra I/2020]}}\label{qs38}
+Dois vizinhos compraram juntos 86 m de uma cerca para cercar suas propriedades. Porém, a cerca comprada não foi suficiente e ficaram faltando dois trechos, um em comum aos dois terrenos e outro no terreno de um dos vizinhos, sendo que o trecho em comum aos vizinhos mede o dobro do trecho de um deles que faltou cercar, conforme a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=0.4\linewidth]{figuras/Bernoulli-Extra-I-2020-q146-enunciado.png}
+\end{center}
+
+Sabe-se que o material usado para cercar os terrenos é vendido em unidades de 1 m e não pode ser fracionado.
+
+Com base na condição de existência dos triângulos, em relação aos lados, em que $b - c < a < b + c$, a quantidade de cerca a ser comprada por eles para terminar o processo, em metro, é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 39.
+  \item 42.
+  \item 45.
+  \item 48.
+  \item 51.
+\end{enumerate}
+\label{qe38}
+\end{blocoquestao}
+% ===== Questão 39 - [Bernoulli/Extra II/2020] - Questão 161 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q161/Extra II/2020]}}\label{qs39}
+Uma praça em formato de um triângulo retângulo será reformada em uma cidade. Para que toda a praça não fosse interditada durante a reforma, a prefeitura solicitou que a equipe encarregada da reforma cercasse uma região da praça com tela e fizesse as melhorias necessárias nessa área. Em seguida, a equipe liberaria a região reformada e cercaria a área que ainda não havia sido reformada para os reparos necessários. A figura a seguir mostra a praça ABC e a região da praça delimitada pelo triângulo de vértices A, M e C para a primeira reforma.
+
+\begin{center}
+  \includegraphics[width=0.35\linewidth]{figuras/Bernoulli-Extra-II-2020-q161-enunciado.png}
+\end{center}
+
+Para cercar a região triangular AMC, a equipe instalou estacas nos vértices A, M e C e a cercou com tela de modo que o ângulo $A\hat{M}B$ medisse $75^{\circ}$.
+
+Sabendo que M é o ponto médio do lado BC da praça, o ângulo $x$ que a tela fez com os lados AC e CB da praça mede
+
+\begin{enumerate}[label=\Alph*)]
+  \item 37{,}5°.
+  \item 45{,}0°.
+  \item 52{,}5°.
+  \item 60{,}0°.
+  \item 75{,}0°.
+\end{enumerate}
+\label{qe39}
+\end{blocoquestao}
+% ===== Questão 40 - [Poliedro/Digital 01/2020] - Questão 54 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q54/Digital 01/2020]}}\label{qs40}
+Um terreno com formato de triângulo retângulo será dividido entre dois irmãos. O lado do terreno correspondente à hipotenusa mede 13 m, e o lado correspondente ao maior cateto mede 12 m. Os irmãos decidiram que o terreno será dividido por meio de um muro que será construído sobre a bissetriz relativa ao cateto de menor tamanho. Além disso, eles acordaram que aquele que ficar com o terreno de maior área deverá pagar ao outro irmão o valor correspondente à área adquirida além da divisão equitativa do terreno, a um preço de R\$ 400{,}00/m$^2$.
+
+Qual o valor, em real, do pagamento a ser recebido pelo irmão que ficar com a menor parte do terreno?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 240
+  \item 480
+  \item 960
+  \item 1,040
+  \item 2,000
+\end{enumerate}
+\label{qe40}
+\end{blocoquestao}
+% ===== Questão 41 - [Poliedro/Digital 02/2020] - Questão 52 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q52/Digital 02/2020]}}\label{qs41}
+Uma forma tridimensional foi construída com pedaços de madeira, conforme ilustra a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=0.3\linewidth]{figuras/Poliedro-Digital-02-2020-q52-enunciado.png}
+\end{center}
+
+Todos os pedaços de madeira, que se comportam como arestas da figura espacial, têm medidas iguais.
+
+Nessas condições, cada forma triangular dessa figura tridimensional se assemelha a um triângulo
+
+\begin{enumerate}[label=\Alph*)]
+  \item acutângulo e escaleno.
+  \item acutângulo e isósceles.
+  \item obtusângulo e escaleno.
+  \item obtusângulo e isósceles.
+  \item retângulo e isósceles.
+\end{enumerate}
+\label{qe41}
+\end{blocoquestao}
+% ===== Questão 42 - [SAS/01/2020] - Questão 149 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q149/01/2020]}}\label{qs42}
+As formas triangulares são amplamente utilizadas na Arquitetura por fornecerem resistência e estabilidade. Por esse motivo, uma arquiteta projetou um galpão cuja fachada de telhado tem formato triangular. Os três lados dessa fachada serão feitos com ripas de madeira, as quais medirão 12, 16 e \textit{x} metros.
+
+Sabendo que a medida, em metro, da terceira ripa deverá ser um número inteiro, o comprimento máximo que ela poderá ter é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10 m.
+  \item 14 m.
+  \item 20 m.
+  \item 27 m.
+  \item 28 m.
+\end{enumerate}
+\label{qe42}
+\end{blocoquestao}
+% ===== Questão 43 - [SAS/02/2020] - Questão 174 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q174/02/2020]}}\label{qs43}
+A figura representa uma equilibrista sobre o ponto M de uma corda. Na situação, a corda está presa a duas paredes paralelas, nos pontos A e B, e os triângulos MPB e MP'A são congruentes. Além disso, o segmento P'P é perpendicular às paredes.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/SAS-02-2020-q174-enunciado.png}
+\end{center}
+
+No momento em que a equilibrista está nessa posição, os pontos M, A e B formam um triângulo classificado como
+
+\begin{enumerate}[label=\Alph*)]
+  \item obtusângulo isósceles.
+  \item obtusângulo escaleno.
+  \item acutângulo isósceles.
+  \item retângulo isósceles.
+  \item retângulo escaleno.
+\end{enumerate}
+\label{qe43}
+\end{blocoquestao}
+% ===== Questão 44 - [SAS/03/2020] - Questão 149 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q149/03/2020]}}\label{qs44}
+O arco é um instrumento que possibilita atirar flechas mais longe e com mais força do que com as mãos. Em sua forma mais básica, um arco é uma peça de madeira longa, fina e encurvada, devido a uma corda presa firmemente às suas duas extremidades.
+
+\begin{flushright}\footnotesize Disponível em: https://escola.britannica.com.br. Acesso em: 19 dez. 2019.\end{flushright}
+
+Na imagem a seguir, a corda do arco foi indicada pelo segmento de reta $\overline{AC}$.
+
+\begin{center}
+  \includegraphics[width=0.07\linewidth]{figuras/SAS-03-2020-q149-enunciado1.png}
+\end{center}
+
+Considere que, para efetuar o disparo de uma flecha, um atleta olímpico estica a corda a partir do ponto B, inicialmente ponto médio do segmento $\overline{AC}$, de modo que o ângulo meça 165°, conforme a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=0.12\linewidth]{figuras/SAS-03-2020-q149-enunciado2.png}
+\end{center}
+
+Considere o triângulo formado pelos pontos A, B e C. No momento em que o atleta estica a corda, esse triângulo é
+
+\begin{enumerate}[label=\Alph*)]
+  \item retângulo escaleno.
+  \item acutângulo escaleno.
+  \item acutângulo isósceles.
+  \item obtusângulo escaleno.
+  \item obtusângulo isósceles.
+\end{enumerate}
+\label{qe44}
+\end{blocoquestao}
+% ===== Questão 45 - [Bernoulli/02/2019] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q179/02/2019]}}\label{qs45}
+Uma pessoa precisava subir uma rampa, representada pelo triângulo EBD a seguir. Para facilitar o seu trabalho na subida, colocou uma tábua, representada por AC, de tal forma que AB = BC.
+
+\begin{center}
+  \includegraphics[width=0.35\linewidth]{figuras/Bernoulli-02-2019-q179-enunciado.png}
+\end{center}
+
+Sabendo-se que as inclinações $\alpha$ e $\beta$ são complementares, o módulo da diferença, em graus, entre elas é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 15.
+  \item 20.
+  \item 25.
+  \item 30.
+  \item 35.
+\end{enumerate}
+\label{qe45}
+\end{blocoquestao}
+% ===== Questão 46 - [Bernoulli/03/2019] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q142/03/2019]}}\label{qs46}
+Para a construção de uma forma triangular, um marceneiro juntou, primeiramente, duas barras de madeira cujas medidas lineares são de 4 e 6 centímetros, para compor duas laterais da forma. Para a escolha da terceira barra, viu que dispunha de peças com 8, 10, 12, 13 e 14 cm.
+
+Para que a forma possa ser feita, a barra de madeira escolhida, na terceira lateral, deve ser a que possui medida, em centímetros, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 8.
+  \item 10.
+  \item 12.
+  \item 13.
+  \item 14.
+\end{enumerate}
+\label{qe46}
+\end{blocoquestao}
+% ===== Questão 47 - [Poliedro/02/2019] - Questão 49 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q49/02/2019]}}\label{qs47}
+O projeto de um molde utilizado para a produção de um brinquedo de plástico está em fase final de desenvolvimento, restando apenas calcular o ângulo $A\hat{D}B$, indicado por $\alpha$, conforme a figura a seguir. Sabe-se que os segmentos $\overline{AD}$ e $\overline{BD}$ são bissetrizes, respectivamente, dos ângulos $C\hat{A}B$ e $C\hat{B}A$.
+
+\begin{center}
+  \includegraphics[width=0.6\linewidth]{figuras/Poliedro-02-2019-q49-enunciado.png}
+\end{center}
+
+O ângulo $\alpha$, indicado na figura, mede
+
+\begin{enumerate}[label=\Alph*)]
+  \item 95°.
+  \item 100°.
+  \item 120°.
+  \item 130°.
+  \item 140°.
+\end{enumerate}
+\label{qe47}
+\end{blocoquestao}
+% ===== Questão 48 - [SAS/01/2019] - Questão 172 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q172/01/2019]}}\label{qs48}
+Um ateliê fabrica molduras em formatos diversos. Uma dessas molduras possui formato de triângulo equilátero com 48 cm de lado. Para auxiliar no suporte da tela que vai na moldura, três varetas partem de um ponto P interno ao triângulo em direção aos lados, conforme a imagem a seguir.
+
+\begin{center}
+  \includegraphics[width=0.4\linewidth]{figuras/SAS-01-2019-q172-enunciado.png}
+\end{center}
+
+A soma dos comprimentos das varetas, em cm, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 16.
+  \item $12\sqrt{3}$.
+  \item 24.
+  \item $24\sqrt{3}$.
+  \item 72.
+\end{enumerate}
+\label{qe48}
+\end{blocoquestao}
+% ===== Questão 49 - [SAS/05/2019] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q177/05/2019]}}\label{qs49}
+O teodolito é um instrumento de precisão óptico que mensura ângulos verticais e horizontais e é muito utilizado na construção civil.
+
+Ao fazer o levantamento de um terreno para a construção de uma piscina com formato triangular, um engenheiro fincou estacas nos pontos A, B, C e D, como esquematizado a seguir.
+
+\begin{center}
+  \includegraphics[width=0.35\linewidth]{figuras/SAS-05-2019-q177-enunciado.png}
+\end{center}
+
+Usando um teodolito digital na estaca A, o engenheiro mediu o ângulo $B\hat{A}C = 20°$, mas, quando se dirigia para a estaca C, o teodolito ficou sem bateria, impossibilitando a medição do ângulo $A\hat{C}D$.
+
+O engenheiro decidiu usar seus conhecimentos de geometria para suprir a falta do teodolito e calcular a medida de $x$, em grau, do ângulo $A\hat{C}D$, que é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 80°.
+  \item 70°.
+  \item 50°.
+  \item 40°.
+  \item 30°.
+\end{enumerate}
+\label{qe49}
+\end{blocoquestao}
+% ===== Questão 50 - [Poliedro/01/2018] - Questão 73 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q73/01/2018]}}\label{qs50}
+Um terreno plano destinado à construção de um condomínio é cercado por seis lados, conforme ilustrado a seguir.
+
+\begin{center}
+  \includegraphics[width=0.45\linewidth]{figuras/Poliedro-01-2018-q73-enunciado.png}
+\end{center}
+
+O topógrafo Luiz foi enviado ao local para efetuar as medidas necessárias na descrição do formato do terreno, as quais deveriam constar na escritura a ser registrada em cartório. Para isso, Luiz deveria anotar os comprimentos de todos os lados e as medidas de todos os ângulos do polígono irregular que dá forma ao terreno. Porém, quando chegou ao local, ele verificou que a bateria de seu teodolito -- utilizado para medir as inclinações angulares -- estava descarregada. Por isso, Luiz pôde registrar apenas os comprimentos dos lados do terreno, obtendo: AB = 52 m, BC = 115 m, CD = 108 m, DE = 212 m, EF = 196 m, AF = 251 m. Para não precisar voltar ao local, ele resolveu medir o comprimento de algumas diagonais e, posteriormente, em seu escritório, usar seus conhecimentos em geometria para determinar as medidas necessárias.
+
+De acordo com a teoria da geometria euclidiana plana, qual coleção de diagonais é suficiente para que Luiz termine o trabalho em seu escritório?
+
+\begin{enumerate}[label=\Alph*)]
+  \item AC e AE.
+  \item BF e AD.
+  \item BD, BF e DF.
+  \item AC, BD e AD.
+  \item CE, CF e DF.
+\end{enumerate}
+\label{qe50}
+\end{blocoquestao}
+% ===== Questão 51 - [Poliedro/02/2018] - Questão 51 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q51/02/2018]}}\label{qs51}
+Um instrumento de percussão tem a forma de um triângulo ABC cuja extremidade M da altura $\overline{AM}$, relativa ao vértice A, é o ponto médio do lado $\overline{BC}$. Além disso, a extremidade N da altura $\overline{BN}$, relativa ao vértice B, divide o lado $\overline{AC}$ em dois segmentos, $\overline{AN}$ e $\overline{NC}$, tais que $AN = 3{,}5NC$.
+
+Se o perímetro do triângulo ABC mede 60 cm e o menor lado mede 15 cm, a medida do segmento $\overline{NC}$ é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{10}{3}$ cm.
+  \item 5 cm.
+  \item $\dfrac{47}{7}$ cm.
+  \item $\dfrac{35}{3}$ cm.
+  \item 17{,}5 cm.
+\end{enumerate}
+\label{qe51}
+\end{blocoquestao}
+% ===== Questão 52 - [Poliedro/02/2018] - Questão 59 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q59/02/2018]}}\label{qs52}
+O decâmetro, cujo símbolo é dam, é uma unidade de comprimento múltipla do metro (1 dam = 10 m).
+
+José tem um terreno e pretende cercá-lo com uma tela de 8 dam de comprimento, de modo que a forma final do cercado seja a de um triângulo com lados de medidas expressas por números inteiros de decâmetros.
+
+Para isso, o triângulo que o cercado formará deve ser
+
+\begin{enumerate}[label=\Alph*)]
+  \item isósceles, com a medida da base igual a 2 dam.
+  \item isósceles, com a medida da base igual a 6 dam.
+  \item retângulo, com a hipotenusa medindo 2 dam.
+  \item retângulo, com a hipotenusa medindo 3 dam.
+  \item escaleno, com a medida do maior lado igual a 3 dam.
+\end{enumerate}
+\label{qe52}
+\end{blocoquestao}
+% ===== Questão 53 - [Poliedro/02/2018] - Questão 63 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q63/02/2018]}}\label{qs53}
+Na figura a seguir, tem-se a imagem do logotipo de uma empresa, do qual as letras A, B, C, D e E não fazem parte.
+
+\begin{center}
+  \includegraphics[width=0.45\linewidth]{figuras/Poliedro-02-2018-q63-enunciado.png}
+\end{center}
+
+O dono da empresa exige que, nesse logotipo, o triângulo ADE seja equilátero, que o triângulo ABC seja isósceles de base $\overline{BC}$, e que os ângulos $A\hat{B}C$ e $A\hat{C}B$ meçam 25° cada um.
+
+Depois que o logotipo estiver pronto, a diferença de medida entre os dois ângulos menores do triângulo ABD será igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0°.
+  \item 5°.
+  \item 10°.
+  \item 25°.
+  \item 35°.
+\end{enumerate}
+\label{qe53}
+\end{blocoquestao}
+% ===== Questão 54 - [Poliedro/02/2018] - Questão 73 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q73/02/2018]}}\label{qs54}
+Certo jogo pedagógico é formado por nove varetas de comprimentos inteiros e diferentes, que variam de 1 a 9 cm e com as quais é possível realizar a construção de algumas figuras. Em uma aula, uma professora apresentou o jogo à turma e fez uma série de atividades. Uma delas consistia em construir todos os triângulos cujos lados fossem, cada um deles, compostos de uma única vareta.
+
+Construindo todos esses triângulos e ordenando seus perímetros em ordem crescente, os três primeiros perímetros são, respectivamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6 cm, 7 cm e 8 cm.
+  \item 8 cm, 10 cm e 11 cm.
+  \item 8 cm, 11 cm e 12 cm.
+  \item 9 cm, 10 cm e 12 cm.
+  \item 9 cm, 11 cm e 12 cm.
+\end{enumerate}
+\label{qe54}
+\end{blocoquestao}
+% ===== Questão 55 - [Poliedro/02/2018] - Questão 82 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q82/02/2018]}}\label{qs55}
+\begin{center}\textbf{Saiba o que é GPS e como ele funciona}\end{center}
+
+GPS é a sigla para \textit{Global Positioning System}: sistema de posicionamento global [...]. O GPS funciona a partir de uma rede de 24 satélites na órbita próxima da Terra. Estes, por sua vez, trocam sinais com o seu dispositivo e, a partir disso, são capazes de dizer onde você está na superfície da Terra. Não apenas isso, mas a sua velocidade, sentido da sua rota, altitude em relação ao mar e estimativas sobre tempo e velocidades médias para você concluir seu percurso [...].
+
+Três satélites são necessários para apontar a sua posição -- e mais um para a altitude em relação ao nível do mar. Vamos supor que você esteja em São Paulo, no Vale do Anhangabaú. Existem três satélites que estão no horizonte visível. Um deles está em trânsito sobre o sul do Brasil, outro no Atlântico, e um terceiro sobre o nordeste do país. Cada um deles se comunica com seu receptor, mapeando os tempos de reposta. Os tempos anotados em cada satélite dão a sua posição exata.
+
+\begin{flushright}\footnotesize GARRETT, Filipe. Portal TechTudo. 20 jun. 2014. Disponível em: https://goo.gl/aRgs7A. Acesso em: 22 jan. 2018.\end{flushright}
+
+A figura a seguir ilustra a técnica da triangulação. Nela, os satélites A, B e C, idênticos e com tempos de resposta iguais, determinam a posição de uma certa pessoa situada no ponto P:
+
+\begin{center}
+  \includegraphics[width=0.33\linewidth]{figuras/Poliedro-02-2018-q82-enunciado.png}
+\end{center}
+
+Nessa vista superior e planificada da triangulação, se $AB = BC = AC$, verifica-se corretamente que
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\Delta APC \equiv \Delta BPC$.
+  \item $\Delta ABC \equiv \Delta ABP$.
+  \item $PA \neq PB$.
+  \item $AC > 2AP$.
+  \item $AB > 2PC$.
+\end{enumerate}
+\label{qe55}
+\end{blocoquestao}
+% ===== Questão 56 - [Poliedro/02/2018] - Questão 85 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q85/02/2018]}}\label{qs56}
+Pedrinho pôs-se a praticar a milenar arte do \textit{origami}. Ele partiu de um pedaço de papel em formato quadrado com 10 cm de lado e executou a primeira dobra em torno do eixo formado por um dos vértices e pela mediana do lado oposto, como mostrado a seguir:
+
+\begin{center}
+  \includegraphics[width=0.4\linewidth]{figuras/Poliedro-02-2018-q85-enunciado.png}
+\end{center}
+
+Entusiasta pela Matemática que era, Pedrinho pôs-se a calcular as medidas das arestas e dos ângulos do triângulo que se formou com essa primeira dobradura, concluindo corretamente que o ângulo oposto à menor aresta desse triângulo era de 26{,}6° e que
+
+\begin{enumerate}[label=\Alph*)]
+  \item o segundo menor ângulo era igual a 63° 24'.
+  \item nenhum dos ângulos do triângulo era reto.
+  \item uma aresta do triângulo era maior que 15 cm.
+  \item as menores arestas eram iguais a 5 e 8 cm.
+  \item a menor aresta era igual a 10 cm.
+\end{enumerate}
+\label{qe56}
+\end{blocoquestao}
+% ===== Questão 57 - [Poliedro/03/2018] - Questão 66 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q66/03/2018]}}\label{qs57}
+Carlos é um arquiteto que foi contratado para reconfigurar uma loja, cujo espaço interno é triangular. Ele decidiu dividir o local em duas partes de áreas iguais, uma para roupas infantis e outra para roupas adultas. A fim de fazer essa divisão, Carlos desenhou um triângulo ABC para representar a loja, traçou a mediana relativa ao lado BC e, assim, criou os departamentos infantil e adulto, respectivamente, ABM e ACM, ambos em forma de triângulo e com as áreas idênticas.
+
+Ao medir alguns dos lados e dos ângulos internos dos triângulos formados, para fazer o planejamento da reforma, o proprietário percebeu que $\text{med}(\overline{AM}) = \text{med}(\overline{BM}) = \text{med}(\overline{CM})$, e que $\text{med}(A\hat{B}M) = 2\,\text{med}(A\hat{C}M)$. Assim, Carlos concluiu corretamente que a medida do ângulo $(C\hat{A}M)$ é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 30°.
+  \item 45°.
+  \item 60°.
+  \item 90°.
+  \item 120°.
+\end{enumerate}
+\label{qe57}
+\end{blocoquestao}
+% ===== Questão 58 - [Poliedro/03/2018] - Questão 87 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q87/03/2018]}}\label{qs58}
+Uma barraca que vende lanches na praia é montada com duas tendas alinhadas: uma forma um triângulo equilátero e a outra, um triângulo retângulo, como mostra a figura a seguir (que representa uma vista superior das tendas).
+
+\begin{center}
+  \includegraphics[width=0.4\linewidth]{figuras/Poliedro-03-2018-q87-enunciado.png}
+\end{center}
+
+Para aumentar o conforto dos clientes, o proprietário quer cobrir o vão entre as duas tendas com uma terceira tenda triangular. Poucas horas depois de encomendar a confecção da nova tenda, ele recebe uma ligação com uma dúvida sobre o pedido: ele havia informado o comprimento de duas laterais (os lados que coincidem com os lados das duas primeiras tendas), mas não havia indicado qual o ângulo $\alpha$ entre as duas laterais.
+
+O ângulo $\alpha$ mede
+
+\begin{enumerate}[label=\Alph*)]
+  \item 30°.
+  \item 50°.
+  \item 60°.
+  \item 70°.
+  \item 80°.
+\end{enumerate}
+\label{qe58}
+\end{blocoquestao}
+% ===== Questão 59 - [Poliedro/04/2018] - Questão 87 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q87/04/2018]}}\label{qs59}
+Um serralheiro dispõe de uma barra de alumínio com 1{,}2 m de comprimento, a qual deve ser utilizada para montar uma estrutura metálica triangular. Para isso, ele irá escolher duas barras de zinco dentre as disponíveis em seu estoque, soldá-las uma à outra e, depois, soldá-las à barra de alumínio inicial. As tabelas a seguir mostram as quantidades de barras de zinco disponíveis no estoque, de acordo com seus comprimentos.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\multicolumn{2}{|c|}{\textbf{Curtas}} \\ \hline
+\textbf{Comprimento} & \textbf{Quantidade} \\ \hline
+40 cm & 1 \\ \hline
+50 cm & 2 \\ \hline
+60 cm & 1 \\ \hline
+75 cm & 1 \\ \hline
+80 cm & 3 \\ \hline
+\end{tabular}
+\hspace{1cm}
+\begin{tabular}{|c|c|}
+\hline
+\multicolumn{2}{|c|}{\textbf{Longas}} \\ \hline
+\textbf{Comprimento} & \textbf{Quantidade} \\ \hline
+1{,}50 m & 8 \\ \hline
+1{,}55 m & 5 \\ \hline
+1{,}60 m & 1 \\ \hline
+1{,}65 m & 2 \\ \hline
+1{,}70 m & 1 \\ \hline
+\end{tabular}
+\end{center}
+
+As soldas devem ser feitas de modo a prender as barras uma à outra pelas suas extremidades, aproveitando-se ao máximo os seus comprimentos. Além disso, nenhuma das barras deve ser cortada.
+
+Considerando as informações apresentadas, dentre as alternativas a seguir, as duas barras escolhidas pelo serralheiro devem possuir medidas respectivamente iguais a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 50 cm e 1{,}70 m.
+  \item 60 cm e 1{,}50 m.
+  \item 50 cm e 50 cm.
+  \item 40 cm e 75 cm.
+  \item 1{,}60 m e 1{,}60 m.
+\end{enumerate}
+\label{qe59}
+\end{blocoquestao}
+% ===== Questão 60 - [SAS/01/2017] - Questão 156 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q156/01/2017]}}\label{qs60}
+Três amigos, entre eles, Pitágoras, andam de um ponto B em direção a um ponto A, conforme mostrado a seguir. Os outros dois resolveram seguir o caminho de B para C e, em seguida, de C para A. Porém, Pitágoras tomou um percurso diferente, seguindo de B direto para A, pois entendeu ser este o menor caminho entre os pontos B e A.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/SAS-01-2017-q156-enunciado.png}
+\end{center}
+
+A justificativa de Pitágoras ter seguido esse outro caminho está no fato de que a
+
+\begin{enumerate}[label=\Alph*)]
+  \item mediana relativa a um lado de um triângulo divide esse lado ao meio.
+  \item bissetriz relativa a um ângulo de um triângulo divide esse ângulo ao meio.
+  \item medida de qualquer lado de um triângulo é igual à soma das medidas dos outros dois.
+  \item medida de qualquer lado de um triângulo é menor que a soma das medidas dos outros dois.
+  \item altura relativa a um lado de um triângulo é a menor distância entre esse lado e o vértice oposto.
+\end{enumerate}
+\label{qe60}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Triângulos}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & D & 2 & B & 3 & A & 4 & A & 5 & A \\ \cline{1-10}
+6 & E & 7 & D & 8 & D & 9 & E & 10 & C \\ \cline{1-10}
+11 & D & 12 & E & 13 & C & 14 & B & 15 & D \\ \cline{1-10}
+16 & C & 17 & B & 18 & C & 19 & C & 20 & D \\ \cline{1-10}
+21 & D & 22 & E & 23 & B & 24 & A & 25 & C \\ \cline{1-10}
+26 & C & 27 & D & 28 & B & 29 & B & 30 & E \\ \cline{1-10}
+31 & E & 32 & E & 33 & C & 34 & A & 35 & C \\ \cline{1-10}
+36 & C & 37 & C & 38 & E & 39 & A & 40 & A \\ \cline{1-10}
+41 & B & 42 & D & 43 & A & 44 & E & 45 & D \\ \cline{1-10}
+46 & A & 47 & E & 48 & D & 49 & E & 50 & C \\ \cline{1-10}
+51 & B & 52 & A & 53 & C & 54 & E & 55 & A \\ \cline{1-10}
+56 & A & 57 & A & 58 & C & 59 & B & 60 & D \\ \cline{1-10}
+\end{longtable}
+
+
+\end{document}

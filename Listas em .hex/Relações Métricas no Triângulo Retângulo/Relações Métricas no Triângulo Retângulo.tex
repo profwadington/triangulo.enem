@@ -1,0 +1,463 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{noto}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Relações Métricas no Triângulo Retângulo - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Bernoulli/07/2026] - Questão 159 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q159/07/2026]}}\label{qs1}
+Três satélites de geolocalização, $S_1$, $S_2$ e $S_3$, foram lançados sobre a órbita terrestre para funcionarem por meio de um sistema de triangulação. Esse sistema de triangulação foi elaborado de tal forma que esses três satélites sempre formam um triângulo retângulo e a Terra fica localizada no interior desse triângulo.
+
+Em determinado momento, observa-se uma pane no medidor de distância do satélite $S_1$, gerando o desconhecimento sobre sua distância em relação à Terra, representada pelo ponto T, e ao satélite $S_2$, o que impossibilita seu pleno funcionamento no serviço de geolocalização, como representado no esquema a seguir.
+
+\begin{center}
+  \includegraphics[width=7.1cm]{figuras/Bernoulli-07-2026-q159-enunciado.png}
+\end{center}
+
+Dado o posicionamento dos satélites de geolocalização em questão, a distância do satélite $S_1$ em relação à Terra é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 15\,000 km.
+  \item 14\,000 km.
+  \item 12\,000 km.
+  \item 6\,000 km.
+  \item 5\,000 km.
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [SAS/03/2026] - Questão 177 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q177/03/2026]}}\label{qs2}
+Um domo geodésico é uma estrutura arquitetônica tridimensional construída a partir da montagem de vários triângulos, geralmente feitos de materiais leves, como madeira ou bambu, conforme a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=9.1cm]{figuras/SAS-03-2026-q177-enunciado1.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https://villelastay.com.br. Acesso em: 6 dez. 2025 (adaptado).\end{flushright}
+
+Em um domo em forma de semiesfera, será instalada uma tela no lado oposto à entrada da estrutura. A figura a seguir apresenta a vista lateral do domo e algumas dimensões do local destinado à instalação dessa tela, cujo ponto superior é indicado por T.
+
+\begin{center}
+  \includegraphics[width=10.8cm]{figuras/SAS-03-2026-q177-enunciado2.png}
+\end{center}
+
+A distância, em linha reta, entre o solo e o ponto T corresponde à altura do local previsto para a fixação da tela.
+
+Considere 1{,}73 como valor aproximado para $\sqrt{3}$.
+
+Desse modo, qual é a medida, em metro, dessa distância?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2{,}83
+  \item 3{,}46
+  \item 4{,}00
+  \item 4{,}47
+  \item 6{,}93
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+
+% ===== Questão 3 - [Bernoulli/00/2024] - Questão 142 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q142/00/2024]}}\label{qs3}
+Uma criança recebe como tarefa de casa fazer um desenho de figuras geométricas muito semelhante com a bandeira do Brasil. Como ela já estudou as figuras geométricas que compõem a bandeira, desenha primeiro um retângulo de comprimento de 24 cm e altura de 10 cm. Logo em seguida, desenha um losango inscrito nesse retângulo, conforme a figura 1, e pretende desenhar uma circunferência inscrita no losango, conforme a figura 2.
+
+\begin{center}
+  \includegraphics[width=9.9cm]{figuras/Bernoulli-00-2024-q142-enunciado.png}
+\end{center}
+
+Qual é a medida do raio da circunferência, em centímetros, que a criança irá desenhar?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{13}{2}$
+  \item $\dfrac{12}{2}$
+  \item $\dfrac{65}{12}$
+  \item $\dfrac{60}{13}$
+  \item $\dfrac{12}{5}$
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+
+% ===== Questão 4 - [Bernoulli/05/2024] - Questão 166 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q166/05/2024]}}\label{qs4}
+A bandeira do estado do Acre, localizado na Região Norte do Brasil, possui o formato retangular e é formada pela união de dois triângulos, conforme ilustrado a seguir:
+
+\begin{center}
+  \includegraphics[width=7.1cm]{figuras/Bernoulli-05-2024-q166-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}http://www.bandeira.ind.br\textgreater{}. Acesso em: 16 mar. 2022.\end{flushright}
+
+Se a mediana relativa à hipotenusa de qualquer um dos dois triângulos de uma bandeira do Acre, em tamanho real, mede 63 cm, a medida da hipotenusa desses triângulos tem medida igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 126{,}0 cm.
+  \item 94{,}5 cm.
+  \item 65{,}0 cm.
+  \item 63{,}0 cm.
+  \item 31{,}5 cm.
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+
+% ===== Questão 5 - [Somos/02/2024] - Questão 145 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q145/02/2024]}}\label{qs5}
+Um bombeiro hidráulico foi contratado para consertar um problema de vazamento de água em uma piscina de formato circular. A figura representa a vista superior da circunferência de centro no ponto O e diâmetro AB = 10 m, o qual representa o contorno do fundo dessa piscina. Para realizar o serviço, foi preciso quebrar parte do fundo dessa piscina e instalar um cano, segmento CR, perpendicular ao diâmetro da circunferência. Esse cano ligará a borda da piscina, exatamente no ponto C, ao ralo, indicado pelo ponto R.
+
+\begin{center}
+  \includegraphics[width=10.0cm]{figuras/Somos-02-2024-q145-enunciado.png}
+\end{center}
+
+Se a distância desse ralo à outra borda da piscina, indicado pelo ponto B, é de 2 m, qual é o comprimento do cano que o bombeiro hidráulico deverá usar para concluir o serviço para o qual foi contratado?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\sqrt{6}$ m
+  \item $\sqrt{10}$ m
+  \item 4 m
+  \item $\dfrac{5\sqrt{3}}{2}$ m
+  \item 5 m
+\end{enumerate}
+\label{qe5}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 6 - [SAS/02/2023] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q177/02/2023]}}\label{qs6}
+Em certo momento de uma partida de futebol, o atacante de um dos times estava de frente para a linha do gol do time adversário e havia apenas o goleiro entre ele e a trave. Ao perceber o goleiro adiantado em relação à linha do gol, o atacante decidiu tentar fazer um gol por cobertura, em que o goleiro é encoberto pela bola, conforme indicado na figura a seguir.
+
+\begin{center}
+  \includegraphics[width=9.8cm]{figuras/SAS-02-2023-q177-enunciado.png}
+\end{center}
+
+Nesse momento, para encobrir o goleiro e fazer o gol, o atacante deveria passar a bola sobre o goleiro a exatamente 3{,}2 m de altura do solo, a fim de evitar um possível bloqueio e que a bola ultrapassasse a trave.
+
+Considere que o atacante fez o gol com a bola seguindo uma trajetória descrita por uma semicircunferência e que a distância entre a posição inicial do goleiro e o ponto em que a bola tocou o solo foi de 2 m.
+
+A execução do gol só foi possível porque a distância entre o atacante e o goleiro no momento do lance era, em metro, de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 8{,}24.
+  \item 5{,}12.
+  \item 4{,}70.
+  \item 3{,}20.
+  \item 1{,}60.
+\end{enumerate}
+\label{qe6}
+\end{blocoquestao}
+
+% ===== Questão 7 - [Poliedro/04/2022] - Questão 169 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q169/04/2022]}}\label{qs7}
+O esquema a seguir ilustra o perfil de uma escada rolante representada pelo segmento $\overline{BC}$, além de três estruturas de sustentação representadas pelos segmentos $\overline{AC}$, $\overline{AD}$ e $\overline{AB}$, de modo que $\overline{AC}$ e $\overline{AB}$ são perpendiculares entre si e $\overline{AD}$ é perpendicular a $\overline{BC}$.
+
+\begin{center}
+  \includegraphics[width=0.35\linewidth]{figuras/Poliedro-04-2022-q169-enunciado.png}
+\end{center}
+
+Além disso, na figura, AE = 6 m e AF = 8 m são, respectivamente, catetos dos triângulos retângulos ADE e ADF, que compartilham a mesma hipotenusa $\overline{AD}$.
+
+O comprimento, em metro, dessa escada rolante é de, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 14.
+  \item 20.
+  \item 21.
+  \item 24.
+  \item 42.
+\end{enumerate}
+\label{qe7}
+\end{blocoquestao}
+% ===== Questão 8 - [Bernoulli/05/2021] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q168/05/2021]}}\label{qs8}
+A companhia responsável pelo abastecimento de água de uma cidade foi chamada para verificar o vazamento em um bairro. De posse do mapa das instalações hidráulicas daquela região e constatando o vazamento, o engenheiro responsável verificou que seria necessário trocar um cano conectado ao cano principal, representado por AC.
+
+A figura a seguir é uma representação do mapa na área do vazamento.
+
+\begin{center}
+  \includegraphics[width=5cm]{figuras/Bernoulli-05-2021-q168-enunciado.png}
+\end{center}
+
+Sabe-se que os canos $\overline{AB}$ e $\overline{BC}$ são perpendiculares entre si, e que o cano principal $\overline{AC}$ tem 15 m de comprimento.
+
+Sendo M o ponto médio de $\overline{AC}$, o comprimento do cano $\overline{BM}$ que deve ser trocado é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4{,}5 m.
+  \item 6{,}0 m.
+  \item 7{,}5 m.
+  \item 9{,}0 m.
+  \item 12{,}0 m.
+\end{enumerate}
+\label{qe8}
+\end{blocoquestao}
+% ===== Questão 9 - [Bernoulli/06/2021] - Questão 153 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q153/06/2021]}}\label{qs9}
+Em um parque com uma área destinada à prática de \textit{skate} e patins, uma das rampas sofreu avarias e precisa ser trocada por uma rampa idêntica. O profissional responsável pela construção da nova rampa verificou que a vista lateral da rampa antiga formava junto com o solo um triângulo retângulo de lados de medidas 3 m, 4 m e 5 m, conforme imagem a seguir.
+
+\begin{center}
+  \includegraphics[width=6.5cm]{figuras/Bernoulli-06-2021-q153-enunciado.png}
+\end{center}
+
+Para a construção da nova rampa, idêntica à antiga, o profissional calculou sua altura h, encontrando o valor correto de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}33 m.
+  \item 2{,}00 m.
+  \item 2{,}40 m.
+  \item 3{,}75 m.
+  \item 6{,}67 m.
+\end{enumerate}
+\label{qe9}
+\end{blocoquestao}
+% ===== Questão 10 - [Somos/06/2021] - Questão 159 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q159/06/2021]}}\label{qs10}
+Nas cidades, quando ocorrem intersecções entre três ruas ou avenidas, uma ótima opção para auxiliar a travessia de pedestres é a construção de um canteiro triangular.
+
+Em determinada cidade, numa certa área, foi projetado um canteiro triangular com área igual a 4{,}5 m$^2$. Porém, ao iniciar sua implantação, os responsáveis perceberam que houve um erro de cálculo e que, na verdade, a área ocupada pelo canteiro deve ser igual à raiz quadrada do valor determinado anteriormente. Com isso, chegaram ao seguinte projeto final:
+
+\begin{center}
+  \includegraphics[width=7cm]{figuras/Somos-06-2021-q159-enunciado.png}
+\end{center}
+
+De acordo com o projeto final e sabendo que o canteiro novo ocupa exatamente a área corretamente calculada, qual o valor, em metro, do comprimento do maior lado desse canteiro?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2
+  \item 3
+  \item 4
+  \item 5
+  \item 6
+\end{enumerate}
+\label{qe10}
+\end{blocoquestao}
+% ===== Questão 11 - [Bernoulli/03/2020] - Questão 146 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q146/03/2020]}}\label{qs11}
+Um terreno retangular será dividido em três canteiros triangulares onde serão plantadas hortaliças. Para isso, serão construídos dois pequenos muros de cimento AK e KD, que formam ângulo reto entre si.
+
+\begin{center}
+  \includegraphics[width=0.4\linewidth]{figuras/Bernoulli-03-2020-q146-enunciado.png}
+\end{center}
+
+Sabe-se que BK < KC e que os lados do terreno medem 4 m e 10 m.
+
+O comprimento total do muro, dado pela soma das medidas de AK e KD, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item $12\sqrt{5}$ m.
+  \item $10\sqrt{5}$ m.
+  \item $9\sqrt{5}$ m.
+  \item $8\sqrt{5}$ m.
+  \item $6\sqrt{5}$ m
+\end{enumerate}
+\label{qe11}
+\end{blocoquestao}
+% ===== Questão 12 - [Bernoulli/07/2020] - Questão 169 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q169/07/2020]}}\label{qs12}
+A figura a seguir é a planta da galeria de esgoto subterrânea de um condomínio.
+
+\begin{center}
+  \includegraphics[width=0.3\linewidth]{figuras/Bernoulli-07-2020-q169-enunciado.png}
+\end{center}
+
+O quadrilátero ABCD é um retângulo e a diagonal $\overline{BC}$ representa a tubulação principal, enquanto $\overline{AE}$ e $\overline{DF}$ descrevem duas tubulações secundárias que desaguam no duto principal de forma perpendicular.
+
+O zelador verificou que havia um grande vazamento e contatou a empresa responsável pela manutenção da galeria. Após analisar a situação, o engenheiro responsável verificou que seria necessário substituir a parte representada na figura pelo segmento $\overline{EF}$.
+
+Após os cálculos, o engenheiro descobriu que a medida da tubulação a ser substituída, em metro, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 120.
+  \item 126.
+  \item 130.
+  \item 132.
+  \item 134.
+\end{enumerate}
+\label{qe12}
+\end{blocoquestao}
+% ===== Questão 13 - [Bernoulli/Extra II/2020] - Questão 178 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q178/Extra II/2020]}}\label{qs13}
+Uma galeria comercial de uma cidade tem o formato de um triângulo retângulo de medidas 10 m, 8 m e 6 m. Nessa galeria, há apenas um piso, conforme a imagem, sendo que o ponto H é a única entrada da galeria e os caminhos HB, HM e HN, perpendiculares aos lados do triângulo ABC, dão acesso às lojas dentro da galeria.
+
+\begin{center}
+  \includegraphics[width=0.35\linewidth]{figuras/Bernoulli-Extra-II-2020-q178-enunciado.png}
+\end{center}
+
+Uma pessoa entrou na galeria e se dirigiu à loja Q, situada no ortocentro da galeria.
+
+Desconsiderando as dimensões das lojas, a menor distância que a pessoa percorreu da entrada da galeria até a loja Q foi, em metro, de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2{,}00.
+  \item 2{,}40.
+  \item 3{,}96.
+  \item 4{,}80.
+  \item 5{,}00.
+\end{enumerate}
+\label{qe13}
+\end{blocoquestao}
+% ===== Questão 14 - [SAS/04/2020] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q177/04/2020]}}\label{qs14}
+Três jogadores, A, B e C, estão jogando golfe em um campo plano circular de 15 m de raio. Em um determinado momento da partida, os três jogadores estão localizados na borda do campo, conforme indicado na figura a seguir, de tal forma que a distância entre os jogadores A e B é de 24 m.
+
+\begin{center}
+  \includegraphics[width=0.4\linewidth]{figuras/SAS-04-2020-q177-enunciado.png}
+\end{center}
+
+Sabe-se que a distância entre os jogadores A e C é a maior possível, e que o buraco em jogo, ou seja, o buraco em que a bola deverá ser colocada, representa a projeção do ponto B sobre o segmento AC.
+
+A próxima tacada será realizada pelo jogador A, e, a fim de estimar a força necessária a ser aplicada ao taco, ele calculou a distância, em linha reta, que a bola percorrerá até atingir o buraco em jogo.
+
+Considerando que o jogador A calculou corretamente a distância, em linha reta, percorrida pela bola, a distância obtida por ele foi de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10{,}8 m.
+  \item 14{,}4 m.
+  \item 15{,}0 m.
+  \item 19{,}2 m.
+  \item 38{,}4 m.
+\end{enumerate}
+\label{qe14}
+\end{blocoquestao}
+% ===== Questão 15 - [SAS/06/2020] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q137/06/2020]}}\label{qs15}
+A figura a seguir representa um pássaro (P) pousado sobre um muro, de onde ele observa duas frutas, F$_1$ e F$_2$, que estão no chão, em lados opostos do muro. A distância entre o pássaro e a fruta F$_1$ é de $4\sqrt{5}$ metros, e entre o muro e a fruta F$_2$ é de 2 metros.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/SAS-06-2020-q137-enunciado.png}
+\end{center}
+
+Sabendo que os segmentos $\overline{\text{PF}_1}$ e $\overline{\text{PF}_2}$ são perpendiculares, a altura, em metro, do muro sobre o qual o pássaro repousa é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4
+  \item 5
+  \item $2\sqrt{3}$
+  \item $2\sqrt{5}$
+  \item $2\sqrt{19}$
+\end{enumerate}
+\label{qe15}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Relações Métricas no Triângulo Retângulo}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & C & 2 & B & 3 & D & 4 & A & 5 & C \\ \cline{1-10}
+6 & B & 7 & C & 8 & C & 9 & C & 10 & B \\ \cline{1-10}
+11 & E & 12 & B & 13 & D & 14 & D & 15 & A \\ \cline{1-10}
+\end{longtable}
+
+
+\end{document}

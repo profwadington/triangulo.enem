@@ -1,0 +1,1122 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{noto}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Pontos Notáveis do Triângulo - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Bernoulli/04/2026] - Questão 172 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q172/04/2026]}}\label{qs1}
+Uma pessoa construiu um \textit{box} em seu banheiro com o formato de um prisma reto de base triangular, conforme a ilustração a seguir:
+
+\begin{center}
+  \includegraphics[width=4.0cm]{figuras/Bernoulli-04-2026-q172-enunciado.png}
+\end{center}
+
+Para finalizar o projeto, ela solicitou ao seu pedreiro que instalasse o ralo em um ponto equidistante das quinas da base do \textit{box} (pontos A, B e C).
+
+Para atender o pedido do cliente, esse pedreiro deve instalar o ralo no
+
+\begin{enumerate}[label=\Alph*)]
+  \item incentro de ABC.
+  \item excentro de ABC.
+  \item circuncentro de ABC.
+  \item baricentro de ABC.
+  \item ortocentro de ABC.
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [SAS/06/2026] - Questão 141 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q141/06/2026]}}\label{qs2}
+Balalaica é um instrumento musical de origem russa, geralmente composto de três cordas e com corpo de formato triangular, cuja face frontal apresenta a forma de um triângulo isósceles.
+
+Em um projeto de construção desse instrumento, um artesão decidiu que a abertura circular da balalaica deveria ter seu centro no ponto P que está à mesma distância dos três lados do triângulo.
+
+As medidas necessárias para a construção estão indicadas na figura a seguir.
+
+\begin{center}
+  \includegraphics[width=10.2cm]{figuras/SAS-06-2026-q141-enunciado.png}
+\end{center}
+
+Sabe-se que, ao final da construção, será aplicada uma fita de acabamento ao longo de todo o perímetro dessa face.
+
+De acordo com as especificações do projeto, o comprimento total dessa fita de acabamento será, em centímetro, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 112.
+  \item 120.
+  \item 128.
+  \item 136.
+  \item 144.
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+
+% ===== Questão 3 - [Bernoulli/04/2025] - Questão 138 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q138/04/2025]}}\label{qs3}
+As etiquetas utilizadas em peças de roupas possuem símbolos que indicam como a peça deve ser lavada ou passada. Um dos símbolos utilizados para indicar que não deve ser utilizado alvejante na peça está apresentado a seguir:
+
+\begin{center}
+  \includegraphics[width=7.8cm]{figuras/Bernoulli-04-2025-q138-enunciado.png}
+\end{center}
+
+Sobre esse símbolo, foram destacados os triângulos ACD e ABC. Sabe-se que o triângulo ACD é isósceles, e o ponto B, que se encontra sobre a altura desse triângulo, é seu incentro.
+
+Dessa maneira, o triângulo ABC pode ser classificado como
+
+\begin{enumerate}[label=\Alph*)]
+  \item acutângulo escaleno.
+  \item acutângulo isósceles.
+  \item obtusângulo escaleno.
+  \item obtusângulo isósceles.
+  \item retângulo isósceles.
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+
+% ===== Questão 4 - [Bernoulli/07/2025] - Questão 144 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q144/07/2025]}}\label{qs4}
+Três moradores vizinhos, em uma região rural plana, decidiram construir e compartilhar um mesmo poço artesiano para as suas residências, mas tiveram um impasse quanto à localização desse poço. As três residências ficam situadas de modo similar ao esquema apresentado na figura 1.
+
+Para decidirem onde o poço seria construído, os moradores solicitaram a ajuda de um projetista, que representou as três casas como vértices do triângulo ABC contido no plano cartesiano, como mostrado na figura 2. Os eixos desse plano, graduados em quilômetro, representam as duas rodovias próximas das residências.
+
+\begin{center}
+  \includegraphics[width=9.8cm]{figuras/Bernoulli-07-2025-q144-enunciado.png}
+\end{center}
+
+Depois de analisarem o plano e discutirem um pouco, foi decidido que o poço artesiano seria construído no baricentro do triângulo ABC.
+
+As coordenadas do poço artesiano no plano cartesiano devem ser iguais a
+
+\begin{enumerate}[label=\Alph*)]
+  \item (1, 1).
+  \item (1, 4).
+  \item (2, 3).
+  \item (3, 2).
+  \item (4, 4).
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+
+% ===== Questão 5 - [Bernoulli/07/2025] - Questão 164 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q164/07/2025]}}\label{qs5}
+Uma torre de celular é um local onde antenas e equipamentos de comunicação eletrônica são colocados, normalmente, em um mastro de rádio, torre ou outra estrutura elevada para criar uma rede de sinal de celulares no seu entorno. Uma dessas torres precisa ser colocada em um ponto equidistante a três locais, representados na figura a seguir pelos pontos A, B e C.
+
+\begin{center}
+  \includegraphics[width=8.6cm]{figuras/Bernoulli-07-2025-q164-enunciado.png}
+\end{center}
+
+
+
+Considerando-se o triângulo escaleno ABC formado pelos pontos representados na figura, o ponto P, que representa o local em que a torre será instalada, representa o seu
+
+\begin{enumerate}[label=\Alph*)]
+  \item baricentro.
+  \item circuncentro.
+  \item excentro.
+  \item incentro.
+  \item ortocentro.
+\end{enumerate}
+\label{qe5}
+\end{blocoquestao}
+
+% ===== Questão 6 - [Evolucional/04/2025] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q177/04/2025]}}\label{qs6}
+Uma das técnicas utilizadas na fotografia é a regra dos terços, que sugere a divisão de uma imagem em uma grade com duas linhas horizontais e duas linhas verticais, criando nove partes iguais. Essa regra é utilizada para posicionar elementos importantes nos pontos de interseção da grade, equilibrando a composição da foto.
+
+Uma pessoa deseja fotografar um objeto utilizando a regra dos terços, de modo que esse objeto fique totalmente enquadrado na foto, que tem 1,800 pixels de largura por 1,800 pixels de comprimento. O objeto, com formato de um triângulo equilátero de 300 pixels de lado, será posicionado com seu baricentro sobre o ponto de encontro da linha horizontal superior e da linha vertical à direita, com sua base paralela às linhas horizontais e o vértice oposto à base mais próximo da borda superior.
+
+Utilize 1{,}7 como aproximação para $\sqrt{3}$.
+
+Qual será a distância, em pixel, entre o vértice oposto à base do triângulo e a borda superior da foto?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 255
+  \item 345
+  \item 430
+  \item 515
+  \item 685
+\end{enumerate}
+\label{qe6}
+\end{blocoquestao}
+% ===== Questão 7 - [Poliedro/01/2025] - Questão 141 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q141/01/2025]}}\label{qs7}
+Um técnico de segurança do trabalho foi contratado para averiguar as instalações de uma fábrica e listar as melhorias necessárias para a prevenção de acidentes. Entre as medidas apontadas por ele, foi solicitada a colocação de uma placa triangular na entrada de um depósito a fim de indicar a existência de produtos inflamáveis no local. Essa placa tem o formato de um triângulo equilátero com 42 cm de lado e apresenta a palavra “INFLAMÁVEL” escrita na parte inferior, como mostra a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=4.1cm]{figuras/Poliedro-01-2025-q141-enunciado.png}
+\end{center}
+
+As letras utilizadas na placa têm 5 cm de altura, e a base da palavra dista 1 cm da borda inferior da placa. Além disso, o técnico recomendou que o ponto de fixação da placa fique no seu centro de gravidade, cuja distância para cada borda equivale a $\dfrac{1}{3}$ da altura do triângulo.
+
+Qual é a menor distância, em centímetro, entre o centro de gravidade da placa e a parte superior da palavra escrita nela?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $7\sqrt{3} - 6$
+  \item $7\sqrt{3} - 5$
+  \item $14\sqrt{3} - 6$
+  \item $14\sqrt{3} - 5$
+  \item $21\sqrt{3} - 6$
+\end{enumerate}
+\label{qe7}
+\end{blocoquestao}
+
+% ===== Questão 8 - [Somos/01/2025] - Questão 147 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q147/01/2025]}}\label{qs8}
+As formas geométricas que tanto fazem parte das aulas de Matemática estão sempre presentes nas tendências de design e de decoração. Duas escolas de arte do começo do século 20 retomaram a geometria: o art déco e a Bauhaus.
+
+Pensando nisso, um designer está planejando uma luminária em forma de triângulo equilátero, com 30 cm de lado, como mostra a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=4.9cm]{figuras/Somos-01-2025-q147-enunciado.png}
+\end{center}
+
+As lâmpadas dessa luminária serão fixadas nos vértices A, B e C e a sustentação será feita por cabos indicados por k, l e m, que se unem no ponto P, centro de gravidade do triângulo.
+
+Considere 1{,}7 como valor aproximado para $\sqrt{3}$.
+
+Qual é o comprimento total desses cabos de sustentação, em cm?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 17{,}00
+  \item 25{,}50
+  \item 38{,}25
+  \item 51{,}00
+  \item 76{,}50
+\end{enumerate}
+\label{qe8}
+\end{blocoquestao}
+
+% ===== Questão 9 - [Bernoulli/02/2024] - Questão 168 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q168/02/2024]}}\label{qs9}
+Para a construção de um quiosque no quintal de casa, uma pessoa utilizará um telhado com o formato representado de acordo com a vista lateral a seguir:
+
+\begin{center}
+  \includegraphics[width=6.2cm]{figuras/Bernoulli-02-2024-q168-enunciado.png}
+\end{center}
+
+O telhado será sustentado por uma única pilastra BS e, no ponto P, será instalado um interruptor de tal forma que este seja equidistante de cada um dos vértices do triângulo ABC.
+
+De acordo com as informações apresentadas, o interruptor será instalado em qual ponto notável do triângulo ABC?
+
+\begin{enumerate}[label=\Alph*)]
+  \item Baricentro.
+  \item Circuncentro.
+  \item Excentro.
+  \item Incentro.
+  \item Ortocentro.
+\end{enumerate}
+\label{qe9}
+\end{blocoquestao}
+
+% ===== Questão 10 - [Bernoulli/03/2024] - Questão 156 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q156/03/2024]}}\label{qs10}
+Um decorador entregou a um pintor uma foto com um esquema de triângulos para serem pintados em uma parede de uma casa, conforme mostra a figura a seguir:
+
+\begin{center}
+  \includegraphics[width=8.1cm]{figuras/Bernoulli-03-2024-q156-enunciado.png}
+\end{center}
+
+Ao analisar a imagem, o pintor mediu os lados dos triângulos e verificou que todos os triângulos eram iguais e que todos os lados de um triângulo também eram iguais. Ele constatou também que os vértices que ficam dentro de outro triângulo estão sobre o ortocentro desse triângulo. Sendo assim, a distância entre dois vértices consecutivos e internos a outros triângulos corresponde a quanto da altura de um desses triângulos?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{1}{4}$
+  \item $\dfrac{1}{3}$
+  \item $\dfrac{1}{2}$
+  \item $\dfrac{2}{3}$
+  \item $\dfrac{3}{2}$
+\end{enumerate}
+\label{qe10}
+\end{blocoquestao}
+
+% ===== Questão 11 - [Bernoulli/04/2024] - Questão 150 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q150/04/2024]}}\label{qs11}
+Três irmãos compartilham um terreno triangular e planejam construir uma área de lazer dentro da propriedade. Para determinar a melhor localização, eles fizeram um desenho do terreno, visto como o triângulo APB na figura a seguir:
+
+\begin{center}
+  \includegraphics[width=8.6cm]{figuras/Bernoulli-04-2024-q150-enunciado.png}
+\end{center}
+
+Após analisar o terreno, os irmãos decidiram que a área de lazer seria delimitada pelo triângulo AHP, sendo H o ortocentro do triângulo APB. Para determinar a posição correta dessa área, eles traçaram as alturas relativas aos lados AB e BP, e encontraram as medidas dos ângulos $\alpha$ e $\beta$.
+
+Se, no desenho do terreno, PA = PB e o ângulo $\beta$ = 55°, a medida do ângulo $\alpha$ encontrada pelos irmãos é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 15°.
+  \item 20°.
+  \item 25°.
+  \item 30°.
+  \item 35°.
+\end{enumerate}
+\label{qe11}
+\end{blocoquestao}
+
+% ===== Questão 12 - [Bernoulli/04/2024] - Questão 165 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q165/04/2024]}}\label{qs12}
+A Residência Rubem Mendonça, conhecida como Casa dos Triângulos, localiza-se na cidade de São Paulo e é uma obra do final dos anos 1950 que leva esse nome por ter a pintura de um painel composto por triângulos retângulos de diversos tamanhos e disposições. Em um detalhamento do projeto de restauração, foram marcados alguns desses triângulos (I, II, III e IV), como mostrado a seguir:
+
+\begin{center}
+  \includegraphics[width=14.1cm]{figuras/Bernoulli-04-2024-q165-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.nelsonkon.com.br\textgreater{}. Acesso em: 6 fev. 2024 (Adaptação).\end{flushright}
+
+O ponto notável dos triângulos II, III e IV que coincide com cada um dos vértices do triângulo I é o
+
+\begin{enumerate}[label=\Alph*)]
+  \item baricentro.
+  \item circuncentro.
+  \item excentro.
+  \item incentro.
+  \item ortocentro.
+\end{enumerate}
+\label{qe12}
+\end{blocoquestao}
+
+% ===== Questão 13 - [Bernoulli/05/2024] - Questão 139 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q139/05/2024]}}\label{qs13}
+Para aumentar a dificuldade de uma competição de tiro ao alvo com arco e flecha, o centro do alvo circular foi coberto por um triângulo de papel. Sabe-se que esse triângulo é escaleno, estando seus vértices exatamente sobre a circunferência do contorno do alvo, como apresentado na figura a seguir.
+
+\begin{center}
+  \includegraphics[width=5.1cm]{figuras/Bernoulli-05-2024-q139-enunciado.png}
+\end{center}
+
+Sabe-se que um dos competidores acertou a flecha exatamente no centro desse alvo e identificou o local como ponto P.
+
+Com relação ao triângulo de papel, P representaria o ponto notável denominado
+
+\begin{enumerate}[label=\Alph*)]
+  \item vértice.
+  \item incentro.
+  \item ortocentro.
+  \item baricentro.
+  \item circuncentro.
+\end{enumerate}
+\label{qe13}
+\end{blocoquestao}
+
+% ===== Questão 14 - [Bernoulli/06/2024] - Questão 161 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q161/06/2024]}}\label{qs14}
+Em uma partida de \textit{paintball}, um jogo de combate em que se atira bolas com tinta colorida contra os adversários, três amigos traçaram a estratégia de se posicionarem em determinados locais, considerados como bases, de modo que todos ficassem posicionados à mesma distância do ponto de recarga de tinta colorida.
+
+No esquema a seguir, os pontos A, B e C indicam a localização planejada pelos amigos em torno do ponto de recarga, representado pelo ponto E.
+
+\begin{center}
+  \includegraphics[width=7.1cm]{figuras/Bernoulli-06-2024-q161-enunciado.png}
+\end{center}
+
+Considerando que o triângulo ABC formado pelos três amigos no esquema é escaleno, o ponto E é dado pelo seu
+
+\begin{enumerate}[label=\Alph*)]
+  \item circuncentro.
+  \item ortocentro.
+  \item baricentro.
+  \item incentro.
+  \item vértice.
+\end{enumerate}
+\label{qe14}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 15 - [Bernoulli/06/2023] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q145/06/2023]}}\label{qs15}
+Um vidraceiro vai instalar um vitral em forma de triângulo escaleno inscrito em uma janela circular. A maçaneta que vai abrir e fechar a janela será instalada diretamente nesse vitral, e o profissional utilizou o seguinte procedimento para determinar a posição de instalação da maçaneta representada pelo ponto P no vitral ABC:
+
+\begin{itemize}
+  \item Tomou os pontos médios M e N de AB e BC, respectivamente;
+  \item Traçou as perpendiculares a AB e BC passando por M e N, respectivamente;
+  \item Marcou o ponto P, intersecção das duas retas traçadas anteriormente.
+\end{itemize}
+
+De acordo com o processo descrito, a maçaneta representada pelo ponto P será instalada no
+
+\begin{enumerate}[label=\Alph*)]
+  \item incentro de ABC.
+  \item excentro de ABC.
+  \item baricentro de ABC.
+  \item ortocentro de ABC.
+  \item circuncentro de ABC.
+\end{enumerate}
+\label{qe15}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 16 - [Bernoulli/06/2023] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q155/06/2023]}}\label{qs16}
+Uma rede de lojas de departamento possui três unidades em uma determinada região. O proprietário da rede deseja instalar um galpão em um ponto que seja equidistante das três lojas para servir como estoque para a empresa e facilitar a logística do grupo. Para tanto, ele organizou um esquema com as localizações dos três estabelecimentos, formando o triângulo equilátero ilustrado a seguir:
+
+\begin{center}
+  \includegraphics[width=5.4cm]{figuras/Bernoulli-06-2023-q155-enunciado.png}
+\end{center}
+
+Considerando o desejo do proprietário, a distância, em quilômetro, entre o ponto onde o galpão deverá ser instalado e cada uma das lojas será de
+
+\begin{enumerate}[label=\Alph*)]
+  \item $5\sqrt{3}$.
+  \item 10.
+  \item $10\sqrt{3}$.
+  \item 20.
+  \item $15\sqrt{3}$.
+\end{enumerate}
+\label{qe16}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 17 - [Bernoulli/07/2023] - Questão 175 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q175/07/2023]}}\label{qs17}
+Na computação gráfica, a triangulação consiste na divisão de uma determinada região em triângulos menores de modo que consiga ser transmitida a noção de profundidade de acordo com a disposição dos triângulos. O gráfico a seguir apresenta um triângulo usado para isolar um ponto que se encontra no baricentro desse triângulo.
+
+\begin{center}
+  \includegraphics[width=15.4cm]{figuras/Bernoulli-07-2023-q175-enunciado.png}
+\end{center}
+
+De acordo com as informações apresentadas, as coordenadas desse ponto são
+
+\begin{enumerate}[label=\Alph*)]
+  \item (0, 4).
+  \item (1, 2).
+  \item (6, 0).
+  \item (–1, 3).
+  \item (–2, 2).
+\end{enumerate}
+\label{qe17}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 18 - [Bernoulli/03/2022] - Questão 154 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q154/03/2022]}}\label{qs18}
+O Brihat Samrat Yantra é um grande instrumento astronômico localizado na cidade de Jaipur, na Índia. Ele tem três funções astronômicas básicas: dizer o horário durante o dia ou a noite, medir o ângulo horário e determinar a declinação de um objeto celeste. A imagem a seguir mostra uma foto do Brihat Samrat Yantra e o desenho do seu projeto, cujo contorno forma um triângulo retângulo.
+
+\begin{center}
+  \includegraphics[width=16.0cm]{figuras/Bernoulli-03-2022-q154-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}http://cienciaviva.org.br\textgreater{}. Acesso em: 2 jan. 2022 (Adaptação).\end{flushright}
+
+Considerando que, no projeto do Brihat Samrat Yantra, uma das informações é de que um dos pontos notáveis do triângulo formado pelo seu contorno toca o solo, a que ponto notável esse projeto se refere?
+
+\begin{enumerate}[label=\Alph*)]
+  \item Incentro.
+  \item Excentro.
+  \item Baricentro.
+  \item Ortocentro.
+  \item Circuncentro.
+\end{enumerate}
+\label{qe18}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 19 - [Bernoulli/03/2022] - Questão 161 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q161/03/2022]}}\label{qs19}
+Uma luminária triangular de teto tem o seu suporte fixado no ponto de encontro das medianas da estrutura triangular, permitindo que essa estrutura fique em equilíbrio, como visto na imagem.
+
+\begin{center}
+  \includegraphics[width=8.9cm]{figuras/Bernoulli-03-2022-q161-enunciado.png}
+\end{center}
+
+Matematicamente, o ponto em que o suporte foi fixado nessa luminária é chamado de
+
+\begin{enumerate}[label=\Alph*)]
+  \item incentro.
+  \item excentro.
+  \item baricentro.
+  \item ortocentro.
+  \item circuncentro.
+\end{enumerate}
+\label{qe19}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 20 - [Bernoulli/04/2022] - Questão 170 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q170/04/2022]}}\label{qs20}
+O triângulo da cozinha é a disposição dos três elementos mais importantes desse ambiente, que é a pia, a geladeira e o fogão. Primeiramente, se esses elementos não são dispostos de uma forma pensada, cria-se um fluxo mais complicado e, às vezes, até dificulta a circulação e o trabalho na cozinha. Veja algumas disposições possíveis:
+
+Cozinha em U Cozinha paralela Cozinha linear com ilha Cozinha em L
+
+\begin{center}
+  \includegraphics[width=16.3cm]{figuras/Bernoulli-04-2022-q170-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://folhago.com.br\textgreater{}. Acesso em: 19 abr. 2022 (Adaptação).\end{flushright}
+
+Um designer de interiores estava analisando as disposições apresentadas no texto para a reforma de uma cozinha e verificou que, diferentemente das disposições apresentadas, o triângulo da cozinha que precisava reformar tinha dois dos seus pontos notáveis externos ao triângulo.
+
+Desse modo, o triângulo da cozinha que será reformada é necessariamente
+
+\begin{enumerate}[label=\Alph*)]
+  \item isósceles.
+  \item equilátero.
+  \item retângulo.
+  \item acutângulo.
+  \item obtusângulo.
+\end{enumerate}
+\label{qe20}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 21 - [Bernoulli/05/2022] - Questão 157 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q157/05/2022]}}\label{qs21}
+Três amigos estavam em um evento e combinaram de caminhar até o cruzamento de duas avenidas para, então, cada um chamar um táxi para ir para sua casa. O mapa a seguir mostra as duas avenidas, r e s, o ponto P em que os amigos esperarão os táxis, e as localizações A, B e C, da casa de cada um deles.
+
+\begin{center}
+  \includegraphics[width=9.5cm]{figuras/Bernoulli-05-2022-q157-enunciado.png}
+\end{center}
+
+A reta r passa pelo ponto médio de BC e a reta s passa pelo ponto médio de AC.
+
+A relação entre as distâncias BP, AP e CP do ponto P até a casa dos amigos é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item BP < AP < CP
+  \item BP > AP > CP
+  \item BP > AP = CP
+  \item BP < AP = CP
+  \item BP = AP = CP
+\end{enumerate}
+\label{qe21}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 22 - [Bernoulli/07/2022] - Questão 152 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q152/07/2022]}}\label{qs22}
+Uma propriedade triangular foi dividida em seis partes, de modo que as linhas divisórias dos terrenos se encontrem em um ponto G, que é o baricentro desse triângulo. O projeto apresentado ao dono do local está descrito a seguir:
+
+\begin{center}
+  \includegraphics[width=6.5cm]{figuras/Bernoulli-07-2022-q152-enunciado.png}
+\end{center}
+
+Sabe-se que as medidas reais das linhas divisórias são $AM_{1} = 12$ m, $BM_{2} = 21$ m, $CM_{3} = 18$ m.
+
+A soma das medidas do ponto G aos pontos $M_{1}$, $M_{2}$ e $M_{3}$ é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 17{,}0 m.
+  \item 25{,}5 m.
+  \item 34{,}0 m.
+  \item 51{,}0 m.
+  \item 102{,}0 m.
+\end{enumerate}
+\label{qe22}
+\end{blocoquestao}
+
+% ===== Questão 23 - [Bernoulli/Extra/2022] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q163/Extra/2022]}}\label{qs23}
+Em uma feira escolar, os alunos do 3º ano do Ensino Médio estão apresentando os braços robóticos que construíram em uma disciplina optativa. O professor de Matemática desafiou os grupos a programarem o braço robótico para que ele desenhasse um triângulo, logo em seguida, deveriam posicioná-lo em um dos pontos notáveis desse triângulo que estivesse totalmente fora da imagem desenhada.
+
+O quadro a seguir apresenta as propostas apresentadas pelos grupos:
+
+\begin{center}
+{\small\setlength{\tabcolsep}{3pt}\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+\hline
+\textbf{Grupo} & \textbf{Alfa} & \textbf{Beta} & \textbf{Gama} & \textbf{Delta} & \textbf{Zeta} \\ \hline
+Tipo de triângulo desenhado & Retângulo & Retângulo & Retângulo & Obtusângulo & Obtusângulo \\ \hline
+Ponto notável em que o braço robótico foi posicionado & Ortocentro & Incentro & Baricentro & Circuncentro & Baricentro \\ \hline
+\end{tabularx}}
+\end{center}
+
+Dessa maneira, o grupo cujo braço robótico estava posicionado no local pedido foi o
+
+\begin{enumerate}[label=\Alph*)]
+  \item Alfa.
+  \item Beta.
+  \item Gama.
+  \item Delta.
+  \item Zeta.
+\end{enumerate}
+\label{qe23}
+\end{blocoquestao}
+
+% ===== Questão 24 - [Bernoulli/03/2021] - Questão 149 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q149/03/2021]}}\label{qs24}
+O sistema de abastecimento de água de um condomínio é composto por quatro tanques circulares, sendo três pequenos e um grande. Sabe-se que os tanques pequenos se localizam nos vértices de um triângulo. O tanque grande, por sua vez, é conectado aos demais por canos de mesmo comprimento, e o seu centro se localiza no incentro desse triângulo.
+
+\begin{center}
+  \includegraphics[width=6cm]{figuras/Bernoulli-03-2021-q149-enunciado.png}
+\end{center}
+
+Dessa maneira, a configuração do sistema de abastecimento desse condomínio está mais bem representada em:
+
+\begin{center}
+\textbf{A)} \includegraphics[height=2.5cm]{figuras/Bernoulli-03-2021-q149-alternativaA.png} \hspace{0.3cm}
+\textbf{B)} \includegraphics[height=2.5cm]{figuras/Bernoulli-03-2021-q149-alternativaB.png} \hspace{0.3cm}
+\textbf{C)} \includegraphics[height=2.5cm]{figuras/Bernoulli-03-2021-q149-alternativaC.png} \hspace{0.3cm}
+\textbf{D)} \includegraphics[height=2.5cm]{figuras/Bernoulli-03-2021-q149-alternativaD.png} \hspace{0.3cm}
+\textbf{E)} \includegraphics[height=2.5cm]{figuras/Bernoulli-03-2021-q149-alternativaE.png}
+\end{center}
+\label{qe24}
+\end{blocoquestao}
+% ===== Questão 25 - [Bernoulli/05/2021] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q145/05/2021]}}\label{qs25}
+Ramon possui uma plantação em formato triangular com 30 metros de lado, sendo que em cada área é cultivado um tipo diferente de leguminosa. Para facilitar o deslocamento, Ramon colocou três tábuas de madeira de comprimentos iguais entre as áreas de plantio, partindo dos vértices do triângulo, de modo que essa plantação fosse dividida em três áreas iguais, conforme ilustrado a seguir:
+
+\begin{center}
+  \includegraphics[width=5cm]{figuras/Bernoulli-05-2021-q145-enunciado.png}
+\end{center}
+
+Com base nessas informações, o comprimento total das tábuas utilizadas, em função da altura H do triângulo que forma a região de sua plantação, é igual a:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{3H}{2}$
+  \item $\dfrac{2H}{3}$
+  \item H
+  \item 2H
+  \item 3H
+\end{enumerate}
+\label{qe25}
+\end{blocoquestao}
+% ===== Questão 26 - [Bernoulli/07/2021] - Questão 146 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q146/07/2021]}}\label{qs26}
+Na feira cultural de uma determinada escola, em uma das palestras, os alunos foram convidados a construir triângulos que mostrassem a importância que estavam dando para três aspectos em suas vidas: a família, o estudo e a saúde. Um triângulo equilátero, por exemplo, representava uma situação de equilíbrio.
+
+No outro dia, o professor de Matemática pediu aos alunos que pensassem em uma maneira de encontrar um ponto interior a cada triângulo, independentemente do tipo de triângulo construído por cada um, utilizando para isso um dos pontos notáveis dessas figuras geométricas. A seguir, estão apresentadas as propostas de cinco alunos:
+
+\begin{center}
+{\small
+\begin{tabular}{|c|>{\centering\arraybackslash}p{14cm}|}
+\hline
+\textbf{Aluno} & \textbf{Proposta} \\ \hline
+I & Traçar as alturas relativas a cada um dos lados e marcar o ponto de encontro delas. \\ \hline
+II & Traçar as mediatrizes e marcar o ponto de encontro delas. \\ \hline
+III & Construir a circunferência circunscrita e marcar o ponto central chamado circuncentro. \\ \hline
+IV & Traçar as bissetrizes internas e marcar o ponto de encontro delas. \\ \hline
+V & Traçar uma linha perpendicular a cada lado em qualquer posição e marcar o ponto de encontro delas. \\ \hline
+\end{tabular}}
+\end{center}
+
+Dessa forma, quem apresentou a proposta mais adequada foi o aluno
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe26}
+\end{blocoquestao}
+% ===== Questão 27 - [Bernoulli/Extra/2021] - Questão 159 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q159/Extra/2021]}}\label{qs27}
+O Radiotelescópio de Arecibo foi o maior radiotelescópio fixo do mundo e localizava-se em Arecibo, Porto Rico. Sua antena parabólica tinha 305 metros de diâmetro e foi construída originalmente em 1963, na cratera de um vulcão extinto, para estudar a ionosfera terrestre.
+
+\begin{center}
+  \includegraphics[width=8cm]{figuras/Bernoulli-Extra-2021-q159-enunciado1.png}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: <https://pt.wikipedia.org>. Acesso em: 26 abr. 2021.\end{flushright}
+
+As torres de sustentação dos cabos do Radiotelescópio de Arecibo estavam posicionadas de tal forma que o topo de cada uma era o vértice de um triângulo equilátero imaginário de lado x metros. Na vista superior desse conjunto, antena e torres, era possível perceber que o centro da antena parabólica coincidia com o incentro desse triângulo imaginário, sendo o raio da circunferência inscrita a esse triângulo igual a 150 metros, conforme representação a seguir.
+
+\begin{center}
+  \includegraphics[width=8.5cm]{figuras/Bernoulli-Extra-2021-q159-enunciado2.png}
+\end{center}
+
+De acordo com as informações, a medida x do lado do triângulo equilátero formado pelo topo das torres de sustentação era, em metro, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 300.
+  \item $300\sqrt{2}$.
+  \item $300\sqrt{3}$.
+  \item $400\sqrt{3}$.
+  \item $200\sqrt{30}$.
+\end{enumerate}
+\label{qe27}
+\end{blocoquestao}
+% ===== Questão 28 - [Bernoulli/Extra/2021] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q177/Extra/2021]}}\label{qs28}
+Uma pessoa deseja fazer alguns ajustes na estrutura ABC de seu varal de chão, como o do modelo ilustrado a seguir, de maneira que essa estrutura fique fixa e mais reforçada.
+
+\begin{center}
+  \includegraphics[width=5.5cm]{figuras/Bernoulli-Extra-2021-q177-enunciado.png}
+\end{center}
+
+Para fazer esses ajustes, ela vai instalar duas hastes metálicas. Uma haste partirá de A até encontrar perpendicularmente o lado $\overline{BC}$, e a outra haste partirá de B até encontrar perpendicularmente o lado $\overline{AC}$.
+
+Essa pessoa fixará as duas hastes com um parafuso, que será colocado no ponto de encontro das hastes.
+
+Dessa forma, o parafuso será instalado no
+
+\begin{enumerate}[label=\Alph*)]
+  \item baricentro de ABC.
+  \item incentro de ABC.
+  \item excentro de ABC.
+  \item ortocentro de ABC.
+  \item circuncentro de ABC.
+\end{enumerate}
+\label{qe28}
+\end{blocoquestao}
+% ===== Questão 29 - [Somos/03/2021] - Questão 138 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q138/03/2021]}}\label{qs29}
+Os organizadores de um \textit{show} musical decidiram confeccionar uma bandeira retangular que cobrirá toda a parede do fundo do palco. A figura representa o projeto dessa bandeira, em que E e F são pontos médios dos lados CG e DG, respectivamente.
+
+\begin{center}
+  \includegraphics[width=6cm]{figuras/Somos-03-2021-q138-enunciado.png}
+\end{center}
+
+Na parte destacada pelo triângulo DFH, será aplicado um tecido cinza cujo metro quadrado custa R\$ 12{,}80. Após a análise desse projeto, os organizadores do evento decidiram comprar 20\% a mais da área desse tecido para garantir uma sobra para possíveis perdas.
+
+Nessas condições, quanto será gasto na compra desse tecido cinza?
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 32{,}00
+  \item R\$ 38{,}40
+  \item R\$ 48{,}00
+  \item R\$ 57{,}60
+  \item R\$ 192{,}00
+\end{enumerate}
+\label{qe29}
+\end{blocoquestao}
+% ===== Questão 30 - [SAS/03/2021] - Questão 173 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q173/03/2021]}}\label{qs30}
+O triângulo ABC, apresentado na figura a seguir, representa uma praça. A associação de moradores do bairro onde se localiza essa praça pretende enviar um projeto à prefeitura da cidade para solicitar a construção de um parquinho infantil, que terá formato circular e será centrado no ponto P, indicado na figura.
+
+\begin{center}
+  \includegraphics[width=8cm]{figuras/SAS-03-2021-q173-enunciado.png}
+\end{center}
+
+A fim de que o restante da praça possa ser usado pela população para caminhada, o projeto prevê que o círculo que dará forma ao parquinho deverá estar inscrito em uma região triangular DEF, cujas medidas estão indicadas na figura.
+
+Nessas condições, a medida, em metro, do raio do parquinho que atende às especificações do projeto é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 20
+  \item 40
+  \item $5\sqrt{3}$
+  \item $10\sqrt{3}$
+  \item $20\sqrt{3}$
+\end{enumerate}
+\label{qe30}
+\end{blocoquestao}
+% ===== Questão 31 - [Bernoulli/04/2020] - Questão 153 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q153/04/2020]}}\label{qs31}
+Um cachorro foi comprado para proteger um terreno triangular, conforme a figura a seguir. Contudo, o dono precisa amarrá-lo de modo que ele não ataque os vizinhos que margeiam seu lote.
+
+\begin{center}
+  \includegraphics[width=0.45\linewidth]{figuras/Bernoulli-04-2020-q153-enunciado.png}
+\end{center}
+
+Considerando um tamanho de corrente que permita ao cachorro ficar somente dentro do lote, percorrendo a maior área possível, mas sem atingir o terreno dos vizinhos, em que ponto do lote triangular o proprietário deve fincar a estaca que prenderá a coleira do cachorro?
+
+\begin{enumerate}[label=\Alph*)]
+  \item No vértice.
+  \item No incentro.
+  \item No baricentro.
+  \item No ortocentro.
+  \item No circuncentro.
+\end{enumerate}
+\label{qe31}
+\end{blocoquestao}
+% ===== Questão 32 - [Bernoulli/06/2020] - Questão 172 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q172/06/2020]}}\label{qs32}
+Para a comemoração do aniversário de uma cidade, a prefeitura contratou uma banda para tocar na praça principal. Para preservar a estrutura da praça, foi pedido que o palco não fosse montado dentro dela, mas nas ruas de seu entorno. A tabela a seguir apresenta o nome e o formato das cinco praças dessa cidade.
+\begin{center}
+\begin{tabular}{|c|*{5}{>{\centering\arraybackslash}p{2.4cm}|}}
+\hline
+\textbf{Nome} & Alfa & Beta & Gama & Delta & Zeta \\ \hline
+\textbf{Formato} & Triângulo equilátero & Retângulo & Triângulo retângulo & Trapézio & Triângulo obtusângulo \\ \hline
+\end{tabular}
+\end{center}
+
+Sabe-se que, para uma melhor visualização do \textit{show}, o palco foi montado em uma rua lateral à praça de tal maneira que o centro desse palco ficasse à mesma distância de todos os vértices da praça.
+
+Dessa maneira, a praça principal dessa cidade é a
+
+\begin{enumerate}[label=\Alph*)]
+  \item Alfa.
+  \item Beta.
+  \item Gama.
+  \item Delta.
+  \item Zeta.
+\end{enumerate}
+\label{qe32}
+\end{blocoquestao}
+% ===== Questão 33 - [Bernoulli/08/2020] - Questão 166 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q166/08/2020]}}\label{qs33}
+Em uma competição de tiro ao alvo, um dos alvos tem o formato da figura a seguir, em que os triângulos são escalenos.
+
+\begin{center}
+  \includegraphics[width=0.4\linewidth]{figuras/Bernoulli-08-2020-q166-enunciado.png}
+\end{center}
+
+A parte interna ao triângulo ABC é onde as pontuações são mais altas, sendo que a pontuação máxima ocorre quando o atirador acerta dentro do triângulo ABC de tal forma que o furo do tiro equidiste dos três vértices do triângulo ABC.
+
+Para que um atirador tire a pontuação máxima, ele deve acertar o(a)
+
+\begin{enumerate}[label=\Alph*)]
+  \item baricentro do triângulo ABC.
+  \item incentro do triângulo ABC.
+  \item circuncentro do triângulo ABC.
+  \item ortocentro do triângulo ABC.
+  \item bissetriz do ângulo interno ABC.
+\end{enumerate}
+\label{qe33}
+\end{blocoquestao}
+% ===== Questão 34 - [Bernoulli/09/2020] - Questão 159 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q159/09/2020]}}\label{qs34}
+Um pintor de quadros desenhou em uma tela um triângulo isósceles ABC. Ele planejou traçar a mediana, a mediatriz, a altura e a bissetriz desse triângulo, em relação ao lado AC, que é congruente ao lado AB. O esboço que ele planejou do quadro ficou conforme a ilustração a seguir.
+
+\begin{center}
+  \includegraphics[width=0.25\linewidth]{figuras/Bernoulli-09-2020-q159-enunciado.png}
+\end{center}
+
+No momento de executar a pintura, o artista resolveu traçar os segmentos em relação à base BC, acreditando que teria o mesmo desenho que ele havia planejado, contudo percebeu que a figura ficou diferente do que ele desejava.
+
+Ao desenhar os segmentos em relação à base BC, a figura encontrada pelo pintor, traçando-se a mediana, a mediatriz, a altura e a bissetriz, pode ser representada por:
+
+\begin{center}
+\textbf{A)} \includegraphics[height=3.2cm]{figuras/Bernoulli-09-2020-q159-alternativaA.png} \hspace{0.3cm}
+\textbf{B)} \includegraphics[height=3.2cm]{figuras/Bernoulli-09-2020-q159-alternativaB.png} \hspace{0.3cm}
+\textbf{C)} \includegraphics[height=3.2cm]{figuras/Bernoulli-09-2020-q159-alternativaC.png} \hspace{0.3cm}
+\textbf{D)} \includegraphics[height=3.2cm]{figuras/Bernoulli-09-2020-q159-alternativaD.png} \hspace{0.3cm}
+\textbf{E)} \includegraphics[height=3.2cm]{figuras/Bernoulli-09-2020-q159-alternativaE.png}
+\end{center}
+\label{qe34}
+\end{blocoquestao}
+% ===== Questão 35 - [Bernoulli/Extra I/2020] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q163/Extra I/2020]}}\label{qs35}
+Paulo comprou um terreno na forma de um triângulo retângulo cujos lados medem 14 m, 48 m e 50 m, no qual pretende construir uma chácara para a sua família. A fim de melhor prover o abastecimento de água, Paulo decide que o poço de captação de água deve se localizar num ponto equidistante dos três vértices do triângulo. Assim, a distância entre o poço e os vértices do triângulo que representa o terreno vale, em metros:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12
+  \item 16
+  \item 20
+  \item 25
+  \item 30
+\end{enumerate}
+\label{qe35}
+\end{blocoquestao}
+% ===== Questão 36 - [Bernoulli/Extra II/2020] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q163/Extra II/2020]}}\label{qs36}
+Uma \textit{designer} de interiores adquiriu um tapete triangular para a sala de um cliente. Nesse tapete, ela planeja bordar quatro fios dourados, baseados nos segmentos de retas que definem os pontos notáveis de um triângulo. O desenho base enviado para a costureira está ilustrado a seguir.
+
+\begin{center}
+  \includegraphics[width=0.4\linewidth]{figuras/Bernoulli-Extra-II-2020-q163-enunciado.png}
+\end{center}
+
+Ao analisar a figura, a costureira compreendeu que as quatro linhas indicadas por A, B, C e D para a realização do bordado são, respectivamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item altura, bissetriz, mediana e mediatriz.
+  \item altura, bissetriz, mediatriz e mediana.
+  \item altura, mediana, bissetriz e mediatriz.
+  \item mediatriz, bissetriz, mediana e altura.
+  \item mediatriz, mediana, bissetriz e altura.
+\end{enumerate}
+\label{qe36}
+\end{blocoquestao}
+% ===== Questão 37 - [SAS/02/2020] - Questão 154 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q154/02/2020]}}\label{qs37}
+Para redecorar sua sala de jantar gastando pouco, um carpinteiro trocará apenas o tampo da mesa por um tampo triangular regular com 60 cm de aresta. Um furo deverá ser feito no centro de gravidade, ou baricentro, desse tampo para fixá-lo e mantê-lo estável.
+
+Considere 1{,}7 como aproximação para o valor de $\sqrt{3}$.
+
+Nessas condições, o tampo deve ser perfurado a uma distância dos seus lados igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 17{,}0 cm.
+  \item 20{,}0 cm.
+  \item 25{,}5 cm.
+  \item 30{,}0 cm.
+  \item 34{,}0 cm.
+\end{enumerate}
+\label{qe37}
+\end{blocoquestao}
+% ===== Questão 38 - [SAS/02/2020] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q168/02/2020]}}\label{qs38}
+Três amigos confeccionaram uma cápsula do tempo, uma pequena caixa onde guardaram textos, fotos e outras lembranças de sua amizade, e decidiram enterrá-la para abri-la, novamente, após 15 anos.
+
+Para decidir em que local a caixa seria depositada, um deles utilizou o mapa do bairro onde moram e representou a residência atual de cada um pelos pontos A, B e C, como mostra a figura.
+
+\begin{center}
+  \includegraphics[width=0.55\linewidth]{figuras/SAS-02-2020-q168-enunciado.png}
+\end{center}
+
+Por fim, os amigos decidiram que o local em que a cápsula do tempo seria enterrada deveria ser equidistante dos pontos A, B e C no mapa.
+
+O local do mapa que deverá ser escolhido corresponde ao ponto notável do triângulo ABC denominado
+
+\begin{enumerate}[label=\Alph*)]
+  \item baricentro.
+  \item circuncentro.
+  \item ex-incentro.
+  \item incentro.
+  \item ortocentro.
+\end{enumerate}
+\label{qe38}
+\end{blocoquestao}
+% ===== Questão 39 - [Bernoulli/02/2019] - Questão 167 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q167/02/2019]}}\label{qs39}
+Fátima está terminando seus enfeites de Natal e, para isso, decidiu iluminar algumas partes do telhado de sua casa. O esquema a seguir representa a vista lateral do telhado:
+
+\begin{center}
+  \includegraphics[width=0.55\linewidth]{figuras/Bernoulli-02-2019-q167-enunciado.png}
+\end{center}
+
+Ela irá esticar um fio retilíneo, saindo do ponto A até o segmento BC, de tal forma que as lâmpadas constantes no fio fiquem equidistantes dos lados AB e AC.
+
+Para realizar tal tarefa, esse fio deve estar sob a
+
+\begin{enumerate}[label=\Alph*)]
+  \item mediatriz do segmento BC.
+  \item mediana relativa ao vértice A.
+  \item bissetriz do ângulo $B\hat{A}C$.
+  \item altura relativa ao lado BC.
+  \item altura relativa ao lado AB.
+\end{enumerate}
+\label{qe39}
+\end{blocoquestao}
+% ===== Questão 40 - [Poliedro/01/2019] - Questão 51 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q51/01/2019]}}\label{qs40}
+As localizações de três cidades, A, B e C, na planície do interior de um estado brasileiro correspondem aos vértices de um triângulo escaleno e acutângulo cujo ortocentro encontra-se em um lago bastante frequentado pelos moradores das três cidades, em especial pelos moradores da cidade A, que fica mais próxima do lago. Essas três cidades já são ligadas por estradas retilíneas pavimentadas e devidamente sinalizadas, mas, por conta do grande número de visitantes do lago, o prefeito da cidade A decidiu abrir uma nova estrada, também retilínea, para ligar sua cidade ao lago.
+
+Nas condições apresentadas, a nova estrada deve ser construída sobre
+
+\begin{enumerate}[label=\Alph*)]
+  \item a reta bissetriz do ângulo formado pelas estradas que partem da cidade A para as cidades B e C.
+  \item uma reta perpendicular à estrada que liga as cidades B e C.
+  \item uma reta que parte da localização da cidade A em direção ao ponto médio da estrada que liga as cidades B e C.
+  \item uma reta paralela à estrada que liga as cidades B e C.
+  \item uma reta perpendicular à bissetriz do ângulo formado pelas estradas que partem da cidade B para as cidades A e C.
+\end{enumerate}
+\label{qe40}
+\end{blocoquestao}
+% ===== Questão 41 - [SAS/04/2019] - Questão 164 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q164/04/2019]}}\label{qs41}
+Na saga de livros e filmes do bruxo Harry Potter, a história final chama-se ``Harry Potter e as Relíquias da Morte''. Nessa história revela-se que o símbolo a seguir é utilizado para representar tais relíquias. O desenho é composto por um triângulo equilátero, uma de suas alturas e uma circunferência inscrita no triângulo.
+
+\begin{center}
+  \includegraphics[width=0.28\linewidth]{figuras/SAS-04-2019-q164-enunciado.png}
+\end{center}
+
+Um fã da saga desenhou o símbolo da imagem anterior utilizando um triângulo equilátero com 10 cm de lado. Considere 3 como aproximação para o valor de $\pi$ e 1{,}7 como valor aproximado para a $\sqrt{3}$.
+
+O comprimento, em centímetro, da circunferência inscrita é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 17.
+  \item 20.
+  \item 25.
+  \item 34.
+  \item 85.
+\end{enumerate}
+\label{qe41}
+\end{blocoquestao}
+% ===== Questão 42 - [Poliedro/03/2018] - Questão 54 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q54/03/2018]}}\label{qs42}
+Marcos deve pendurar uma tela de estrutura triangular na parede por meio de um único ponto de seu interior, de forma que ela se equilibre e não se mova. Para isso, ele decide usar um ponto do triângulo conhecido como centro de massa, que é o ponto de intersecção dos segmentos tracejados do triângulo esquematizado a seguir.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/Poliedro-03-2018-q54-enunciado.png}
+\end{center}
+
+O ponto P, que é o centro de massa do triângulo, também é conhecido como
+
+\begin{enumerate}[label=\Alph*)]
+  \item ponto médio.
+  \item circuncentro.
+  \item baricentro.
+  \item ortocentro.
+  \item incentro.
+\end{enumerate}
+\label{qe42}
+\end{blocoquestao}
+% ===== Questão 43 - [Poliedro/03/2018] - Questão 78 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q78/03/2018]}}\label{qs43}
+Antônio deseja equilibrar, com apenas um de seus dedos, uma bandeja de alumínio em formato de triângulo retângulo isósceles, com catetos medindo 2 dm, conforme ilustrado a seguir.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/Poliedro-03-2018-q78-enunciado.png}
+\end{center}
+
+Para que a bandeja se mantenha em equilíbrio, as distâncias entre o dedo de Antônio e os vértices A, B e C, devem ser, em dm, respectivamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{2\sqrt{5}}{3}$, $\dfrac{2\sqrt{2}}{3}$ e $\dfrac{2\sqrt{5}}{3}$.
+  \item $\dfrac{2\sqrt{2}}{3}$, $\dfrac{2\sqrt{5}}{3}$ e $\dfrac{2\sqrt{2}}{3}$.
+  \item $\dfrac{\sqrt{5}}{3}$, $\dfrac{\sqrt{2}}{3}$ e $\dfrac{\sqrt{5}}{3}$.
+  \item $\dfrac{\sqrt{2}}{3}$, $\dfrac{\sqrt{5}}{3}$ e $\dfrac{\sqrt{2}}{3}$.
+  \item $\sqrt{2}$, $\sqrt{5}$ e $\sqrt{2}$.
+\end{enumerate}
+\label{qe43}
+\end{blocoquestao}
+% ===== Questão 44 - [Poliedro/03/2018] - Questão 84 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q84/03/2018]}}\label{qs44}
+Uma empresa de telecomunicação deseja instalar uma antena de telefonia celular que consiga atingir simultaneamente três cidades, de modo que a antena fique localizada em um ponto equidistante dos marcos centrais dessas três cidades.
+
+Assim, o ponto mais indicado para a instalação dessa antena é o
+
+\begin{enumerate}[label=\Alph*)]
+  \item baricentro do triângulo formado pelos marcos centrais das cidades.
+  \item circuncentro do triângulo formado pelos marcos centrais das cidades.
+  \item incentro do triângulo formado pelos marcos centrais das cidades.
+  \item ortocentro do triângulo formado pelos marcos centrais das cidades.
+  \item centro de uma das cidades.
+\end{enumerate}
+\label{qe44}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Pontos Notáveis do Triângulo}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & C & 2 & C & 3 & D & 4 & C & 5 & B \\ \cline{1-10}
+6 & C & 7 & A & 8 & D & 9 & B & 10 & D \\ \cline{1-10}
+11 & B & 12 & E & 13 & E & 14 & A & 15 & E \\ \cline{1-10}
+16 & C & 17 & D & 18 & D & 19 & C & 20 & E \\ \cline{1-10}
+21 & E & 22 & A & 23 & D & 24 & A & 25 & D \\ \cline{1-10}
+26 & D & 27 & C & 28 & D & 29 & B & 30 & D \\ \cline{1-10}
+31 & B & 32 & E & 33 & C & 34 & E & 35 & D \\ \cline{1-10}
+36 & A & 37 & A & 38 & B & 39 & C & 40 & B \\ \cline{1-10}
+41 & A & 42 & C & 43 & A & 44 & B \\ \cline{1-8}
+\end{longtable}
+
+
+\end{document}
