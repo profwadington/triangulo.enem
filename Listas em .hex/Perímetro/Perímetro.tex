@@ -1,0 +1,1038 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{noto}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Perímetro - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Bernoulli/04/2026] - Questão 139 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q139/04/2026]}}\label{qs1}
+Um artesão está confeccionando modelos bidimensionais de árvores de Natal, em formato triangular, para comercialização. Para isso, ele produziu cinco peças distintas (I, II, III, IV e V), cujas medidas dos lados e respectivos preços de venda estão apresentados no quadro.
+
+\begin{center}
+{\small\setlength{\tabcolsep}{3pt}\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+\hline
+\textbf{Peça} & \textbf{Medida lado 1 (em cm)} & \textbf{Medida lado 2 (em cm)} & \textbf{Medida lado 3 (em cm)} & \textbf{Preço de venda (em real)} \\ \hline
+I & 6 & 7 & 7 & 7{,}40 \\ \hline
+II & 5 & 8 & 11 & 9{,}15 \\ \hline
+III & 8 & 8 & 4 & 6{,}00 \\ \hline
+IV & 9 & 6 & 5 & 10{,}00 \\ \hline
+V & 4 & 4 & 5 & 8{,}00 \\ \hline
+\end{tabularx}}
+\end{center}
+
+O artesão utilizará fitas decorativas de 20 cm de comprimento para decorar o contorno das peças. Para otimizar a produção e evitar desperdícios ou emendas, ele estabeleceu que serão decorados somente os modelos cujo perímetro seja igual ao comprimento de uma única fita.
+
+Um cliente solicitou um \textit{kit} com cinco unidades de cada modelo que atendia a esse critério, sendo o preço desse conjunto correspondente à soma dos valores de todas as árvores incluídas.
+
+O valor total de venda desse \textit{kit}, em real, será de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 37{,}00.
+  \item 85{,}75.
+  \item 97{,}00.
+  \item 117{,}00.
+  \item 202{,}75.
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [Bernoulli/04/2026] - Questão 146 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q146/04/2026]}}\label{qs2}
+Uma criança construiu 7 retângulos iguais de papel e os empilhou formando um quadrado, como mostra a figura.
+
+\begin{center}
+  \includegraphics[width=4.0cm]{figuras/Bernoulli-04-2026-q146-enunciado.png}
+\end{center}
+
+Se o perímetro de cada retângulo é 48 cm, o valor do perímetro do quadrado, em centímetro, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 21.
+  \item 42.
+  \item 63.
+  \item 84.
+  \item 105.
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+
+% ===== Questão 3 - [Bernoulli/05/2026] - Questão 154 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q154/05/2026]}}\label{qs3}
+Rafael pratica atividades físicas em uma praça que tem o formato quadrado e 180 metros de perímetro, representada pelo polígono GHIJ na imagem a seguir. Como rotina, ele faz o aquecimento no percurso dado por DCBAFED e depois segue seu treino dando voltas nessa praça, no trajeto GHIJ.
+
+\begin{center}
+  \includegraphics[width=6.2cm]{figuras/Bernoulli-05-2026-q154-enunciado.png}
+\end{center}
+
+Sabe-se que a razão entre as medidas dos lados de GHIJ e de JDCB e a razão entre as medidas dos lados de JDCB e de JEFA são iguais a 1{,}5.
+
+Com base nessas informações, a distância percorrida em uma volta completa no percurso de aquecimento, em metro, é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 20.
+  \item 80.
+  \item 100.
+  \item 120.
+  \item 150.
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+
+% ===== Questão 4 - [Poliedro/04/2026] - Questão 178 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q178/04/2026]}}\label{qs4}
+No Brasil, o Dia Nacional do Trânsito é comemorado em 25 de setembro. Por ocasião dessa data, muitas escolas promovem ações para conscientizar os estudantes sobre a importância das leis de trânsito para garantir a segurança de todos, motoristas e pedestres. A professora de Matemática de uma escola aproveitou uma dessas ações para propor um exercício de Geometria. Para isso, ela utilizou as placas de trânsito I, II, III, IV e V, mostradas a seguir.
+
+\begin{center}
+  \includegraphics[width=7.4cm]{figuras/Poliedro-04-2026-q178-enunciado.png}
+\end{center}
+
+Em seguida, a professora realizou com os estudantes um trabalho conjunto de identificação e medição dos formatos geométricos representados por essas sinalizações, cujos resultados foram:
+\begin{enumerate}[label=\Roman*.]
+  \item Círculo com diâmetro de 40 cm;
+  \item Retângulo com dimensões de 25 cm por 40 cm;
+  \item Triângulo equilátero com lados de 40 cm;
+  \item Quadrado com diagonais de 40 cm;
+  \item Octógono regular com lados de 17 cm.
+\end{enumerate}
+
+Por fim, utilizando as aproximações $\pi \cong 3{,}14$ e $\sqrt{2} \cong 1{,}4$, a professora solicitou que a turma determinasse a placa de maior perímetro entre as cinco analisadas.
+
+Após efetuarem os cálculos, os estudantes concluíram corretamente que o maior perímetro corresponde à placa
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+
+% ===== Questão 5 - [SAS/01/2026] - Questão 160 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q160/01/2026]}}\label{qs5}
+Mesmo o Brasil, signatário da Convenção do Metro de 1875, tem suas unidades mais informais. Durante muito tempo, medíamos distâncias em varas – unidade que equivale a 1{,}1 m.
+
+\begin{flushright}\footnotesize Disponível em: https://super.abril.com.br. Acesso em: 24 ago. 2025 (adaptado).\end{flushright}
+
+O proprietário de um terreno retangular plano encontrou um documento antigo informando que sua propriedade mede 50 varas de comprimento por 30 varas de largura.
+
+Com base nessas informações, quantos metros tem o perímetro do terreno desse proprietário?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 132
+  \item 160
+  \item 165
+  \item 176
+  \item 220
+\end{enumerate}
+\label{qe5}
+\end{blocoquestao}
+
+% ===== Questão 6 - [SAS/01/2026] - Questão 164 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q164/01/2026]}}\label{qs6}
+Uma organização sem fins lucrativos administra um abrigo de animais e pretende construir novos cercados para acomodar os animais resgatados. Cinco modelos de cercado foram selecionados para análise preliminar, com os formatos e as dimensões a seguir:
+
+\begin{itemize}
+  \item Modelo I: quadrado com lados medindo 40 m;
+  \item Modelo II: retângulo com lados medindo 25 m e 45 m;
+  \item Modelo III: trapézio isósceles com bases medindo 30 m e 50 m e lados oblíquos medindo 30 m;
+  \item Modelo IV: losango com lados medindo 42 m;
+  \item Modelo V: paralelogramo com lados medindo 38 m e 28 m.
+\end{itemize}
+
+Para reduzir os custos com a compra de tela, a coordenação escolheu o modelo de menor perímetro, considerando-se que as áreas cercadas por cada modelo eram próximas.
+
+Nessas condições, o modelo de cercado escolhido foi o
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe6}
+\end{blocoquestao}
+
+% ===== Questão 7 - [SAS/03/2026] - Questão 141 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q141/03/2026]}}\label{qs7}
+O proprietário de um salão comercial, cuja planta baixa está representada a seguir, planeja reformar o rodapé do ambiente.
+
+\begin{center}
+  \includegraphics[width=10.7cm]{figuras/SAS-03-2026-q141-enunciado.png}
+\end{center}
+
+Para fazer a reforma, o proprietário contatou cinco profissionais, os quais indicaram cada um o comprimento de rodapé que precisaria para o serviço, conforme indicado a seguir.
+
+\begin{itemize}
+  \item Profissional 1: 77 m;
+  \item Profissional 2: 80 m;
+  \item Profissional 3: 83 m;
+  \item Profissional 4: 87 m;
+  \item Profissional 5: 90 m.
+\end{itemize}
+
+Para reduzir os custos, o proprietário pretende contratar o profissional que indicou precisar da menor quantidade de rodapé, considerando que o revestimento percorrerá todo o contorno do salão, com exceção do espaço destinado à porta, que mede 1{,}20 m de largura.
+
+Nessas condições, o profissional que deverá ser contratado é o
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 2.
+  \item 3.
+  \item 4.
+  \item 5.
+\end{enumerate}
+\label{qe7}
+\end{blocoquestao}
+
+% ===== Questão 8 - [Bernoulli/01/2025] - Questão 149 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q149/01/2025]}}\label{qs8}
+O esquema a seguir ilustra parte do projeto de uma cerca de madeira que será usada para separar uma região retilínea de 58 metros de comprimento de outra parte da propriedade. Nesse projeto, a cerca é composta por estacas de madeira de 1{,}2 m de altura e 30 cm de largura separadas por uma distância de 52 cm. A única exceção é o último espaçamento, que pode ser reduzido, de forma que a cerca comece e termine com uma estaca vertical. As estacas de madeira são unidas por duas faixas horizontais de madeira paralelas de mesma largura e comprimentos iguais ao comprimento total da cerca.
+
+\begin{center}
+  \includegraphics[width=8.3cm]{figuras/Bernoulli-01-2025-q149-enunciado.png}
+\end{center}
+
+O dono da propriedade pretende definir o quanto vai gastar com as madeiras da cerca. Estas são vendidas pelo comprimento, no valor de R\$ 46{,}00 o metro linear. Caso haja necessidade de alguma madeira com comprimento menor que 1 m, será cobrado um valor proporcional ao do metro linear, de acordo com o comprimento desejado.
+
+O valor que o dono desse terreno deverá reservar para a compra dessas ripas de madeira é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 6\,587{,}20.
+  \item R\$ 6\,642{,}40.
+  \item R\$ 9\,200{,}00.
+  \item R\$ 9\,255{,}20.
+  \item R\$ 9\,310{,}40.
+\end{enumerate}
+\label{qe8}
+\end{blocoquestao}
+
+% ===== Questão 9 - [Bernoulli/01/2025] - Questão 155 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q155/01/2025]}}\label{qs9}
+No stand de vendas de uma construtora estão apresentadas a maquete do prédio e a planta dos diversos tipos de apartamentos. No interior dos dois dormitórios, com formato retangular, de um desses modelos, será colocado um rodapé de madeira em todo o seu entorno, com exceção das regiões abertas, onde serão instaladas as portas, ambas com 80 cm de largura, conforme apresentado na figura a seguir, na qual todas as medidas estão indicadas em metro:
+
+\begin{center}
+  \includegraphics[width=8.4cm]{figuras/Bernoulli-01-2025-q155-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://br.pinterest.com\textgreater{}. Acesso em: 14 out. 2024.\end{flushright}
+
+Sabe-se que, para a instalação dos rodapés, o responsável pela obra, prevendo eventuais desperdícios, pretende comprar um comprimento de madeira 10\% maior que o comprimento total da região em que esse rodapé será instalado. Com base nessas informações, o comprimento total, em metro, de madeira que deverá ser comprado é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 18{,}93.
+  \item 23{,}00.
+  \item 24{,}60.
+  \item 25{,}30.
+  \item 27{,}06.
+\end{enumerate}
+\label{qe9}
+\end{blocoquestao}
+
+% ===== Questão 10 - [Bernoulli/01/2025] - Questão 174 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q174/01/2025]}}\label{qs10}
+Uma fazenda está construindo um espaço de confinamento para a pecuária, composto por 6 espaços retangulares. Em cada um desses retângulos idênticos, a razão entre a medida do menor lado e a medida do maior lado é de 1 : 5. Além disso, cada um deles comporta 5\,000 cabeças de gado. Sabe-se que, no confinamento, cada um desses animais necessita de 10 m$^{2}$ de espaço. O responsável pela obra quer cercar, inteiramente, todos os lados de cada uma das 6 áreas com arame, e precisa saber qual será o comprimento total do material a ser utilizado.
+
+A imagem a seguir representa uma imagem simplificada do projeto do cercamento completo de cada uma das áreas de confinamento, feito pelo responsável da obra:
+
+\begin{center}
+  \includegraphics[width=11.0cm]{figuras/Bernoulli-01-2025-q174-enunciado.png}
+\end{center}
+
+Qual será o comprimento total, em metro, para a instalação das seis cercas?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1\,200
+  \item 2\,200
+  \item 3\,600
+  \item 6\,000
+  \item 7\,200
+\end{enumerate}
+\label{qe10}
+\end{blocoquestao}
+
+% ===== Questão 11 - [Bernoulli/05/2025] - Questão 146 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q146/05/2025]}}\label{qs11}
+Um grupo de cinco amigos decidiu iniciar a prática da caminhada diária percorrendo locais próximos às suas residências. O local e a quantidade de voltas que cada um deles escolheu para realizar o treino diário estão apresentados na tabela a seguir:
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Amigo} & \textbf{Local} & \textbf{Quantidade de voltas} \\ \hline
+I & Pista circular com 25 m de raio & 6 \\ \hline
+II & Praça em formato de um quarto de círculo com 60 m de raio & 4 \\ \hline
+III & Jardim semicircular com 50 m de raio & 3 \\ \hline
+IV & Quadra retangular de 40 m $\times$ 20 m & 8 \\ \hline
+V & Estacionamento quadrado com 200 m de lado & 1 \\ \hline
+\end{tabular}
+\end{center}
+
+Considerando $\pi = 3$, a menor distância total no treino diário será percorrida pelo amigo
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe11}
+\end{blocoquestao}
+
+% ===== Questão 12 - [Evolucional/07/2025] - Questão 166 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q166/07/2025]}}\label{qs12}
+Uma criança confeccionará uma pipa em formato de quadrilátero, utilizando linha e duas varas de madeira. Ela possui um total de 100 cm de linha disponível para fazer o contorno da pipa. Já as duas varas serão utilizadas para a sustentação da pipa, sendo posicionadas nas diagonais. Ao pesquisar os formatos de pipa, a criança encontrou cinco modelos e escolherá aquele que desperdiçar a menor quantidade de linha, cortando as suas varas em um mesmo tamanho. A imagem abaixo apresenta os cinco modelos encontrados e suas respectivas medidas.
+
+\begin{center}
+  \includegraphics[width=8cm]{figuras/Evolucional-07-2025-q166-enunciado.png}
+\end{center}
+
+Qual é o modelo que a criança deve escolher para confeccionar a pipa?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1
+  \item 2
+  \item 3
+  \item 4
+  \item 5
+\end{enumerate}
+\label{qe12}
+\end{blocoquestao}
+% ===== Questão 13 - [Evolucional/08/2025] - Questão 140 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q140/08/2025]}}\label{qs13}
+Um jardineiro deseja construir uma horta em formato retangular, com 4{,}0 m de largura e 2{,}5 m de comprimento para plantar mudas de alface, que necessitam de uma área em formato quadrangular, com área igual a 0{,}25 m$^2$. As mudas são separadas por uma cerca, representada na imagem por uma linha tracejada; além disso, o contorno da horta está representado na imagem por uma linha contínua.
+
+\begin{center}
+  \includegraphics[width=6.5cm]{figuras/Evolucional-08-2025-q140-enunciado.png}
+\end{center}
+
+Para cercar o contorno da horta, o jardineiro utilizará apenas cercas do tipo I e, para cercar as áreas dos pés de alface adjacentes, ele utilizará cercas do tipo II, de modo que áreas adjacentes compartilharão a mesma cerca.
+
+As cercas do tipo I são vendidas em pacotes de 1 m de comprimento e as cercas do tipo II são vendidas em pacotes de 0{,}5 m. Para evitar desperdício, ele quer comprar a quantidade de pacotes de cada tipo de cerca, de modo que o desperdício de material seja mínimo.
+
+A quantidade de pacotes comprados deve ser
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10 do tipo I e 40 do tipo II.
+  \item 10 do tipo I e 67 do tipo II.
+  \item 13 do tipo I e 40 do tipo II.
+  \item 13 do tipo I e 67 do tipo II.
+  \item 13 do tipo I e 93 do tipo II.
+\end{enumerate}
+\label{qe13}
+\end{blocoquestao}
+% ===== Questão 14 - [Evolucional/08/2025] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q180/08/2025]}}\label{qs14}
+Para tornar uma pista de automobilismo mais segura, foram solicitadas intervenções em seu traçado. Os engenheiros contratados elaboraram um projeto com cinco possíveis modificações, destacadas nos setores (I), (II), (III), (IV) e (V) pelas linhas tracejadas, como mostra a figura. No entanto, na temporada atual, só é permitido que se façam duas dessas alterações.
+
+Todos os trechos passíveis de modificação, tanto no traçado original quanto no novo traçado, são semicircunferências ou segmentos de reta.
+
+\begin{center}
+  \includegraphics[width=8cm]{figuras/Evolucional-08-2025-q180-enunciado.png}
+\end{center}
+
+Pretende-se que a nova pista tenha extensão mais próxima que a da original após duas modificações. Os trechos em comum da pista original e da nova pista não serão alterados.
+
+Utilize 3 como aproximação para $\pi$.
+
+Para atender às condições apresentadas, quais setores deverão ser modificados?
+
+\begin{enumerate}[label=\Alph*)]
+  \item I e V
+  \item II e III
+  \item II e V
+  \item III e IV
+  \item IV e V
+\end{enumerate}
+\label{qe14}
+\end{blocoquestao}
+% ===== Questão 15 - [SAS/02/2025] - Questão 167 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q167/02/2025]}}\label{qs15}
+Para compor a iluminação de um pequeno evento, um organizador de festas utilizará um cordão de luzes de 40 metros. O ambiente, com vista superior de formato quadrado de 12 metros de lado, tem, ao longo das paredes, alguns ganchos que as dividem em partes iguais. Tais ganchos foram fixados a uma mesma altura do chão e serão utilizados para sustentar o cordão de luzes. A figura a seguir representa a vista superior do ambiente, com os círculos pretos simbolizando os ganchos.
+
+\begin{center}
+  \includegraphics[width=4.1cm]{figuras/SAS-02-2025-q167-enunciado.png}
+\end{center}
+
+O organizador tem três possibilidades para fixar o cordão nos ganchos e garantir uma boa iluminação, mas vai decidir por aquela que utiliza o máximo possível do comprimento do cordão de luzes. Tais possibilidades estão ilustradas e enumeradas a seguir.
+
+\begin{center}
+  \includegraphics[width=12.1cm]{figuras/SAS-02-2025-q167-enunciado2.png}
+\end{center}
+
+A possibilidade a ser escolhida pelo organizador é a
+
+\begin{enumerate}[label=\Alph*)]
+  \item I, que utiliza 20 metros do cordão.
+  \item II, que utiliza 40 metros do cordão.
+  \item III, que utiliza 27 metros do cordão.
+  \item III, que utiliza 30 metros do cordão.
+  \item III, que utiliza 36 metros do cordão.
+\end{enumerate}
+\label{qe15}
+\end{blocoquestao}
+
+% ===== Questão 16 - [SAS/03/2025] - Questão 176 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q176/03/2025]}}\label{qs16}
+Um pecuarista deseja cercar uma área retangular de 48 metros de comprimento por 32 metros de largura. Para isso, ele solicitou um orçamento e obteve duas opções, a saber:
+
+\begin{itemize}
+  \item Opção 1: arame galvanizado com postes de madeira;
+  \item Opção 2: cerca viva formada por arbustos.
+\end{itemize}
+
+Caso opte por cercar a área com arame e postes, cada metro linear de arame custará R\$ 3{,}50, e os postes, que devem ser instalados a cada 4 metros, custarão R\$ 15{,}00 cada. Caso opte pela cerca viva, cada metro linear custará R\$ 6{,}00, porém haverá uma manutenção anual de R\$ 2{,}00 por metro linear de cerca.
+
+Considere que a opção 1 prevê apenas uma volta de arame galvanizado e que o pecuarista escolherá a opção mais econômica no primeiro ano de instalação.
+
+A escolha do pecuarista deverá ser a opção
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1, pois é R\$ 120{,}00 mais econômica.
+  \item 1, pois é R\$ 340{,}00 mais econômica.
+  \item 1, pois é R\$ 720{,}00 mais econômica.
+  \item 2, pois é R\$ 200{,}00 mais econômica.
+  \item 2, pois é R\$ 240{,}00 mais econômica.
+\end{enumerate}
+\label{qe16}
+\end{blocoquestao}
+
+% ===== Questão 17 - [Bernoulli/05/2024] - Questão 172 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q172/05/2024]}}\label{qs17}
+A logomarca de uma empresa é dada pelo trapézio ABCD, isósceles, e os pontos E e F são os pontos médios de seus lados não paralelos. O segmento CD mede 4 cm, o segmento AB mede 10 cm e o segmento GH tem metade do comprimento dos segmentos EG e HF. Para confeccionar determinado lote de uniformes dessa empresa, a logomarca será bordada em cores, sendo que os triângulos serão bordados de vermelho, o trapézio CDGH será bordado de amarelo e o trapézio ABFE será bordado de azul, conforme representado na imagem a seguir.
+
+\begin{center}
+  \includegraphics[width=14.3cm]{figuras/Bernoulli-05-2024-q172-enunciado.png}
+\end{center}
+
+Sabe-se que a relação entre a quantidade de linha utilizada e a área bordada é linear, sendo as arestas bordadas em linha preta. Adicionalmente, os carretéis de todas as cores têm a mesma quantidade de linha. Sabe-se também que um carretel de linha amarela é a quantidade exata de linha amarela utilizada para produzir esse lote de uniformes da empresa. Sendo assim, para que sejam bordadas as logomarcas de todos os uniformes desse lote, a quantidade mínima de carretéis de linha azul a serem utilizados, total ou parcialmente, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2.
+  \item 3.
+  \item 4.
+  \item 7.
+  \item 8.
+\end{enumerate}
+\label{qe17}
+\end{blocoquestao}
+
+% ===== Questão 18 - [Bernoulli/07/2024] - Questão 176 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q176/07/2024]}}\label{qs18}
+Em um projeto imobiliário, um terreno retangular de 80 metros de comprimento por 60 metros de largura será dividido de tal modo que metade da área seja usada para construção. A outra parte do terreno será dividida por um segmento que vai de um vértice do terreno até o ponto médio da sua diagonal. Nessa metade do terreno, uma parte será destinada à área de lazer e, a outra, para um estacionamento, como ilustrado a seguir:
+
+\begin{center}
+  \includegraphics[width=9.6cm]{figuras/Bernoulli-07-2024-q176-enunciado.png}
+\end{center}
+
+O perímetro da área destinada ao estacionamento, nesse projeto, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 140 m.
+  \item 160 m.
+  \item 180 m.
+  \item 240 m.
+  \item 280 m.
+\end{enumerate}
+\label{qe18}
+\end{blocoquestao}
+
+% ===== Questão 19 - [Somos/05/2024] - Questão 150 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q150/05/2024]}}\label{qs19}
+Paulo tem um terreno do formato de um paralelogramo, com altura de 80 m e lado de 100 m.
+
+\begin{center}
+  \includegraphics[width=10.6cm]{figuras/Somos-05-2024-q150-enunciado.png}
+\end{center}
+
+Por motivos de erro na divisão do seu terreno, Paulo terá de diminuir o perímetro em pelo menos 15\%, mantendo o seu formato de paralelogramo. Para isso, seus vizinhos sugeriram algumas opções:
+
+I. diminuir a largura em 15\%.
+
+II. diminuir o comprimento em 15\%.
+
+III. diminuir o comprimento e a largura em 15\%.
+
+IV. aumentar o menor ângulo entre os lados em 15º.
+
+V. aumentar o menor ângulo entre os lados em 30º. A opção que pode ajudar Paulo a diminuir o perímetro do seu terreno na quantidade indicada de modo que ele perca o mínimo de terra é a
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe19}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 20 - [Bernoulli/02/2023] - Questão 157 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q157/02/2023]}}\label{qs20}
+Arame de concertina é uma barreira de segurança laminada de forma espiralada que possui lâminas pontiagudas, cortantes e penetrantes. É vendido pelo seu metro linear, sendo que o preço pode variar de acordo com a dificuldade da instalação.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://pt.wikipedia.org\textgreater{}. Acesso em: 4 dez. 2020 (Adaptação).\end{flushright}
+
+Uma empresária, com a intenção de melhorar a segurança de seus funcionários e clientes, decidiu colocar uma cerca com arame de concertina sobre o muro em torno do terreno da empresa. Após a instalação, em todo o comprimento do muro, verificou-se que a distância entre um ciclo completo do arame é de 25 cm e o comprimento linear do arame utilizado para um ciclo é 6{,}5 dm, conforme a ilustração a seguir:
+
+\begin{center}
+  \includegraphics[width=5.0cm]{figuras/Bernoulli-02-2023-q157-enunciado.png}
+\end{center}
+
+Sabe-se que o comprimento total do muro em torno do terreno é de 22 m e que o preço do metro linear do arame comprado foi R\$ 8{,}50.
+
+Se a empresária comprou a quantidade exata de arame necessária para a instalação da cerca e pagou R\$ 120{,}00 pela mão de obra, qual o valor total pago por ela com a compra e instalação da cerca?
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 168{,}62
+  \item R\$ 486{,}20
+  \item R\$ 606{,}20
+  \item R\$ 1\,215{,}50
+  \item R\$ 1\,335{,}50
+\end{enumerate}
+\label{qe20}
+\end{blocoquestao}
+
+% ===== Questão 21 - [Bernoulli/05/2023] - Questão 158 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q158/05/2023]}}\label{qs21}
+O proprietário de um clube comprou o terreno ao lado de seu empreendimento e pretende aumentar as áreas de lazer construindo, no novo terreno, um espaço infantil, um espaço para piscina e um espaço para um bar ao lado da piscina. Um esboço, fora de escala, da planta do novo terreno com as dimensões reais pode ser visto na figura 1, em que o terreno tem formato trapezoidal.
+
+Segundo o engenheiro contratado para realizar essa construção, a melhor disposição para as áreas de lazer nesse terreno seria construir o espaço infantil no trapézio ABNM, em que M e N são os pontos médios dos lados AD e BC do terreno, respectivamente, construir o espaço da piscina no paralelogramo MNQD, e construir o espaço do bar no triângulo NCQ, conforme a figura 2.
+
+\begin{center}
+  \includegraphics[width=17.0cm]{figuras/Bernoulli-05-2023-q158-enunciado.png}
+\end{center}
+
+De acordo com o esboço do engenheiro, o perímetro do espaço destinado ao bar da piscina é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 13 m.
+  \item 14 m.
+  \item 15 m.
+  \item 16 m.
+  \item 17 m.
+\end{enumerate}
+\label{qe21}
+\end{blocoquestao}
+
+% ===== Questão 22 - [Bernoulli/06/2023] - Questão 139 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q139/06/2023]}}\label{qs22}
+Um terreno tem a forma de um trapézio isósceles, cuja medida da base menor é igual a 16 m. A projeção ortogonal de cada um dos lados não paralelos sobre a base maior é igual a 4 m. O proprietário pretende construir um muro em apenas um dos lados não paralelos, pois os outros lados já se encontram murados.
+
+Sabendo que o perímetro do terreno é igual a 100 m, o comprimento do muro a ser construído pelo proprietário do terreno é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 16 m.
+  \item 26 m.
+  \item 30 m.
+  \item 36 m.
+  \item 42 m.
+\end{enumerate}
+\label{qe22}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 23 - [Poliedro/02/2023] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q177/02/2023]}}\label{qs23}
+Como parte de uma exposição cultural sobre arte urbana, um grafiteiro foi convidado para pintar um painel em uma das paredes do espaço que receberá o evento. Nesse sentido, o artista decidiu ampliar um desenho que já estava pronto e cujas dimensões são proporcionais às da parede destinada ao painel, que tem 7{,}56 m de largura por 7{,}20 m de altura. Para fazer a ampliação, o grafiteiro escolheu a técnica do grid, que consiste na utilização de duas malhas quadriculadas com o mesmo número de linhas e de colunas: uma traçada sobre o desenho a ser ampliado e a outra traçada sobre a tela em que a ampliação será feita. A figura a seguir mostra o resultado de uma ampliação feita com auxílio do grid.
+
+\begin{center}
+  \includegraphics[width=14.1cm]{figuras/Poliedro-02-2023-q177-enunciado.png}
+\end{center}
+
+Para facilitar o processo de transferência do desenho da malha menor para a malha maior, o artista optou por traçá-las com o menor número possível de linhas e colunas. Considere que a interseção de uma linha com uma coluna na malha quadriculada corresponde a um quadrado.
+
+Nessas condições, o produto dos algarismos que representam o perímetro, em centímetro, de um quadriculado da malha traçada sobre a parede do painel vale
+
+\begin{enumerate}[label=\Alph*)]
+  \item 16.
+  \item 20.
+  \item 21.
+  \item 108.
+  \item 180.
+\end{enumerate}
+\label{qe23}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 24 - [Somos/02/2023] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q150/02/2023]}}\label{qs24}
+A prefeitura de uma cidade vai plantar flores em canteiros de uma praça pública. Esses canteiros têm dois formatos: retangular e circular de centro O, cujas dimensões estão expressas nas figuras. Para proteger as flores, será colada uma tela em todo o contorno de cada canteiro.
+
+\begin{center}
+  \includegraphics[width=9.7cm]{figuras/Somos-02-2023-q150-enunciado.png}
+\end{center}
+
+Ao fazer o orçamento em cinco lojas diferentes para saber o gasto com cada tipo de canteiro, o setor financeiro da prefeitura percebeu algumas incoerências nos valores, apresentados na tabela.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+ & \textbf{Preço por metro de tela} & \textbf{Canteiro retangular} & \textbf{Canteiro circular} \\ \hline
+Loja 1 & R\$ 11{,}00 & R\$ 103{,}62 & R\$ 207{,}24 \\ \hline
+Loja 2 & R\$ 10{,}00 & R\$ 216{,}80 & R\$ 188{,}40 \\ \hline
+Loja 3 & R\$ 12{,}00 & R\$ 226{,}08 & R\$ 452{,}16 \\ \hline
+Loja 4 & R\$ 9{,}00 & R\$ 169{,}56 & R\$ 254{,}34 \\ \hline
+Loja 5 & R\$ 11{,}00 & R\$ 207{,}24 & R\$ 207{,}24 \\ \hline
+\end{tabular}
+\end{center}
+
+Foi decidido comprar a tela na loja que calculou corretamente o orçamento do mínimo de material necessário para realizar o serviço.
+
+Considere 3{,}14 como aproximação para $\pi$.
+
+Considerando a decisão do setor financeiro, em qual loja a prefeitura vai realizar a compra da tela?
+
+\begin{enumerate}[label=\Alph*)]
+  \item Loja 1
+  \item Loja 2
+  \item Loja 3
+  \item Loja 4
+  \item Loja 5
+\end{enumerate}
+\label{qe24}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 25 - [SAS/01/2023] - Questão 161 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q161/01/2023]}}\label{qs25}
+Um tipo de marcação bastante utilizado no futsal é a marcação losango, cujo sistema tático consiste em ter quatro jogadores posicionados de modo semelhante a essa figura geométrica.
+
+Para apresentar essa marcação ao seu time, um treinador de futsal planeja utilizar fita plástica e dividir a quadra para, então, posicionar os jogadores em zonas. A quadra de futsal utilizada para os treinos possui 42 m de comprimento por 21 m de largura, e o treinador pretende realizar a divisão da seguinte forma.
+
+1. Inicialmente, reduzir as dimensões da quadra em
+
+3 m, em cada lateral e linha de fundo, produzindo
+
+um novo retângulo;
+
+2. Em seguida, demarcar o perímetro e as diagonais
+
+do retângulo formado, dividindo-o em quatro partes.
+
+Cada parte contará com um jogador do time. A quantidade mínima de fita plástica, em metro, necessária para a divisão da quadra e para a apresentação da marcação é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 102.
+  \item 126.
+  \item 141.
+  \item 180.
+  \item 220.
+\end{enumerate}
+\label{qe25}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 26 - [Bernoulli/03/2022] - Questão 171 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q171/03/2022]}}\label{qs26}
+O responsável pela reforma de um banheiro preencheu uma determinada área retangular com azulejos iguais, sendo que, para completar a área, foi necessário cortar 6 azulejos na metade de sua largura, rotacionando os azulejos da base, como mostra a imagem.
+
+\begin{center}
+  \includegraphics[width=8.5cm]{figuras/Bernoulli-03-2022-q171-enunciado.png}
+\end{center}
+
+Sabe-se que os azulejos foram fixados sem espaçamento entre eles e o perímetro da área indicada na imagem é 138 cm. Nessas condições, o perímetro de um azulejo sem corte que foi fixado nessa área é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 16 cm.
+  \item 24 cm.
+  \item 34 cm.
+  \item 44 cm.
+  \item 66 cm.
+\end{enumerate}
+\label{qe26}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 27 - [Bernoulli/04/2022] - Questão 171 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q171/04/2022]}}\label{qs27}
+No estacionamento de um supermercado, há três áreas distintas, uma para estacionamento prioritário com identificação (trapézio ABDC), outra para motos (trapézio CDFE) e a última para carros sem identificação de prioridade (trapézio EFGH). A figura a seguir, fora de escala, mostra a configuração desse estacionamento, em que todos os trapézios são isósceles.
+
+\begin{center}
+  \includegraphics[width=10.8cm]{figuras/Bernoulli-04-2022-q171-enunciado.png}
+\end{center}
+
+Para demarcar essas áreas, serão pintadas duas faixas representadas pelos segmentos $\overline{EF}$ e $\overline{CD}$ com uma tinta especial, além de todo o contorno do estacionamento. Sabe-se que os segmentos EF e CD são as bases médias dos trapézios ABGH e ABFE, respectivamente, e que o custo, com mão de obra e material, para pintar um metro com essa tinta é de R\$ 16{,}00. Além disso, BG = 12 m e BD = 3 m.
+
+Desconsiderando a espessura das faixas e do contorno do estacionamento, o valor gasto para pintar as duas faixas e o contorno do estacionamento é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 864{,}00.
+  \item R\$ 888{,}00.
+  \item R\$ 1\,080{,}00.
+  \item R\$ 1\,128{,}00.
+  \item R\$ 1\,272{,}00.
+\end{enumerate}
+\label{qe27}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 28 - [Bernoulli/05/2022] - Questão 156 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q156/05/2022]}}\label{qs28}
+Em um bairro de uma cidade, uma praça retangular ocupa toda uma quadra, como mostra a imagem a seguir:
+
+\begin{center}
+  \includegraphics[width=6.3cm]{figuras/Bernoulli-05-2022-q156-enunciado.png}
+\end{center}
+
+Um morador desse bairro caminha pelo perímetro dessa praça todos os dias começando do ponto D, passando por A e B, e finalizando em C, percorrendo exatamente 40 m. Outro morador desse bairro também caminha pelo perímetro dessa praça todos os dias, mas seu percurso começa no ponto A, passa por B e C, e finaliza no ponto D, totalizando exatamente 44 m.
+
+De acordo com o exposto, o perímetro dessa praça é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 47 m.
+  \item 48 m.
+  \item 56 m.
+  \item 57 m.
+  \item 59 m.
+\end{enumerate}
+\label{qe28}
+\end{blocoquestao}
+
+% ===== Questão 29 - [Bernoulli/06/2020] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q163/06/2020]}}\label{qs29}
+Em uma determinada pizzaria, as caixas que acomodam as \textit{pizzas} têm formato quadrangular, sendo que a maior e a menor caixas disponíveis possuem o perímetro de 160 cm e de 100 cm, respectivamente. Sabe-se que, para cada diâmetro da \textit{pizza} vendida, a caixa tangencia a \textit{pizza}, conforme representado a seguir.
+
+\begin{center}
+  \includegraphics[width=0.3\linewidth]{figuras/Bernoulli-06-2020-q163-enunciado.png}
+\end{center}
+
+Dessa maneira, a diferença entre os diâmetros da maior \textit{pizza} e da menor \textit{pizza} vendidas nesse estabelecimento, em centímetro, é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10.
+  \item 15.
+  \item 20.
+  \item 25.
+  \item 30.
+\end{enumerate}
+\label{qe29}
+\end{blocoquestao}
+% ===== Questão 30 - [Bernoulli/09/2020] - Questão 147 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q147/09/2020]}}\label{qs30}
+Um serralheiro está fabricando uma mesa redonda de vidro. Ele fará uma armação de ferro paralela ao solo que servirá como suporte do vidro, formada por uma circunferência de diâmetro 2 m e por triângulos equiláteros congruentes, conforme mostra a imagem. Posteriormente, o serralheiro fará a estrutura que manterá a mesa em pé.
+
+\begin{center}
+  \includegraphics[width=0.3\linewidth]{figuras/Bernoulli-09-2020-q147-enunciado.png}
+\end{center}
+
+Desconsiderando a junção entre as partes da armação, o comprimento total exato de ferro que o serralheiro utilizará para construir o suporte de ferro que ficará em contato com a parte de vidro da mesa será, em metro:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $8\sqrt{3}$
+  \item $16\sqrt{3}$
+  \item $8\sqrt{3} + 2\pi$
+  \item $12\sqrt{3} + 2\pi$
+  \item $16\sqrt{3} + 2\pi$
+\end{enumerate}
+\label{qe30}
+\end{blocoquestao}
+% ===== Questão 31 - [SAS/01/2020] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q137/01/2020]}}\label{qs31}
+Um alambrado é um tipo de cerca composto por mourões de concreto, esticadores, escoras e tela metálica. Os mourões de concreto retos têm altura de 2{,}50 m e devem ser enterrados a uma profundidade de 0{,}50 m no solo, com um espaçamento de 2{,}50 m entre eles, conforme a imagem a seguir.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/SAS-01-2020-q137-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize COMO cercar um terreno. \textit{Artefatos Delta}. Disponível em: http://www.artefatosdelta.com.br. Acesso em: 25 ago. 2019. (adaptado)\end{flushright}
+
+Uma empresária comprou um terreno em forma de quadrado, cujo lado mede 100 metros, e decidiu cercar todo o perímetro do terreno com mourões de concreto respeitando a regra de espaçamento entre eles. Cada mourão foi comprado pelo valor de R\$ 45{,}00.
+
+Desprezando a espessura dos mourões, o valor total investido pela empresária na compra deles foi de
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 1,800{,}00.
+  \item R\$ 7,200{,}00.
+  \item R\$ 36,000{,}00.
+  \item R\$ 45,000{,}00.
+  \item R\$ 180,000{,}00.
+\end{enumerate}
+\label{qe31}
+\end{blocoquestao}
+% ===== Questão 32 - [SAS/03/2020] - Questão 151 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q151/03/2020]}}\label{qs32}
+Um corredor em preparação para uma maratona deseja correr 15 km diariamente, sendo 10 km de corrida leve e 5 km de corrida moderada. O local escolhido para a realização desse treino foi um terreno trapezoidal próximo à sua residência, cujas dimensões estão indicadas na imagem a seguir.
+
+\begin{center}
+  \includegraphics[width=0.36\linewidth]{figuras/SAS-03-2020-q151-enunciado.png}
+\end{center}
+
+Considerando que o corredor percorre todo o trajeto sobre a borda do terreno, o número mínimo de voltas que deverão ser realizadas para cumprir a distância desejada é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12.
+  \item 30.
+  \item 34.
+  \item 90.
+  \item 98.
+\end{enumerate}
+\label{qe32}
+\end{blocoquestao}
+% ===== Questão 33 - [SAS/06/2020] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q179/06/2020]}}\label{qs33}
+Um pintor foi contratado para realizar a pintura de um muro que cerca um terreno que tem o formato e as medidas representadas na figura a seguir.
+
+\begin{center}
+  \includegraphics[width=0.35\linewidth]{figuras/SAS-06-2020-q179-enunciado.png}
+\end{center}
+
+Cada uma das paredes do muro tem 5 metros de altura, sem desníveis. Para realizar o serviço, o pintor utilizará latas de tinta iguais cujo rendimento máximo, por lata, é de 25 m$^2$ por demão. Ele aplicará apenas uma demão de tinta por parede, e apenas o lado exterior do muro será pintado.
+
+Utilize 1{,}4 como aproximação para $\sqrt{2}$.
+
+A quantidade mínima de latas de tinta necessárias para que o pintor realize o serviço é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 9.
+  \item 8.
+  \item 4.
+  \item 3.
+  \item 2.
+\end{enumerate}
+\label{qe33}
+\end{blocoquestao}
+% ===== Questão 34 - [Bernoulli/04/2019] - Questão 173 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q173/04/2019]}}\label{qs34}
+A representação em meio físico de projetos de arquitetura ou engenharia é feita por meio da utilização de papéis padronizados em formatos retangulares, cujos tamanhos são proporcionais entre si. A NBR 10068/87 define formatos de papel que são nomeados série ``A'', que tem como base o formato A0, sendo que os demais são obtidos pela subdivisão deste, em que o lado menor da folha A6 tem medida igual à metade do lado maior da folha A5, e assim por diante, conforme a figura a seguir:
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/Bernoulli-04-2019-q173-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. NBR 10068: \textit{Folha de desenho} -- Leiaute e dimensões. Rio de Janeiro, 1987 (Adaptação).\end{flushright}
+
+Conhecendo-se as dimensões do formato A0, o perímetro de uma folha formato A3, em mm, é aproximadamente igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 717.
+  \item 1,014.
+  \item 1,352.
+  \item 1,434.
+  \item 2,028.
+\end{enumerate}
+\label{qe34}
+\end{blocoquestao}
+% ===== Questão 35 - [SAS/04/2019] - Questão 146 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q146/04/2019]}}\label{qs35}
+Para ter melhor acesso à internet em um computador, o ideal é que este seja ligado diretamente ao modem da provedora de internet. A imagem a seguir representa a planta baixa de uma casa.
+
+\begin{center}
+  \includegraphics[width=0.55\linewidth]{figuras/SAS-04-2019-q146-enunciado.png}
+\end{center}
+
+Deseja-se passar um cabo de rede do modem (localizado no salão, no centro da parede comum a este e ao quarto) até o computador (que fica no quarto, no centro da parede oeste deste).
+
+Sabe-se que as entradas para o cabo, no modem e no computador, estão a 1 m do chão. Além disso, o cabo deve ser passado pelo rodapé das paredes estando sempre paralelo ou, quando necessário, perpendicular ao chão.
+
+Desprezando-se a espessura das paredes, o comprimento, em centímetro, do cabo a ser utilizado é, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 690.
+  \item 745.
+  \item 890.
+  \item 1,035.
+  \item 1,060.
+\end{enumerate}
+\label{qe35}
+\end{blocoquestao}
+% ===== Questão 36 - [SAS/05/2019] - Questão 149 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q149/05/2019]}}\label{qs36}
+Entre os 43 gramados analisados no Brasil, apenas um precisou aumentar [\dots]. Outros 14 vão encolher. O Serra Dourada, a Ilha do Retiro e o Castelão de São Luís do Maranhão são os casos mais marcantes -- eles tinham 110 por 75 metros e vão perder cinco metros de comprimento por sete de largura.
+
+\begin{flushright}\footnotesize FERNANDEZ, Martín. Tudo igual dentro das 4 linhas: CBF padroniza gramados das Séries A e B. \textit{Globo Esporte}, 12 jan. 2016.\\ Disponível em: http://globoesporte.globo.com. Acesso em: 17 abr. 2019.\end{flushright}
+
+Depois da padronização, o perímetro, em metro, delimitado pelo gramado do Serra Dourada diminuirá em
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12.
+  \item 24.
+  \item 37.
+  \item 346.
+  \item 370.
+\end{enumerate}
+\label{qe36}
+\end{blocoquestao}
+% ===== Questão 37 - [SAS/01/2017] - Questão 161 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q161/01/2017]}}\label{qs37}
+O sítio da casa de André é um terreno de perímetro 200 m e possui, no seu interior, uma área destinada à criação de galinhas, representada na figura a seguir.
+
+\begin{center}
+  \includegraphics[width=0.35\linewidth]{figuras/SAS-01-2017-q161-enunciado.png}
+\end{center}
+
+André deseja cercar a parte destinada à criação, ao longo de toda a sua extensão, com uma tela de 1{,}5 m de altura, incluindo o portão de entrada, de largura 1{,}5 m, que também será revestido com essa tela.
+
+Qual o comprimento total da tela utilizada para fazer essa cerca?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 27 m
+  \item 54 m
+  \item 81 m
+  \item 130 m
+  \item 180 m
+\end{enumerate}
+\label{qe37}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Perímetro}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & D & 2 & D & 3 & D & 4 & E & 5 & D \\ \cline{1-10}
+6 & E & 7 & D & 8 & E & 9 & D & 10 & E \\ \cline{1-10}
+11 & C & 12 & D & 13 & D & 14 & C & 15 & E \\ \cline{1-10}
+16 & A & 17 & C & 18 & C & 19 & C & 20 & C \\ \cline{1-10}
+21 & B & 22 & C & 23 & A & 24 & E & 25 & D \\ \cline{1-10}
+26 & C & 27 & E & 28 & C & 29 & B & 30 & C \\ \cline{1-10}
+31 & B & 32 & D & 33 & A & 34 & D & 35 & C \\ \cline{1-10}
+36 & B & 37 & B \\ \cline{1-4}
+\end{longtable}
+
+
+\end{document}

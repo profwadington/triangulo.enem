@@ -1,0 +1,1309 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Cone - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Poliedro/05/2026] - Questão 175 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q175/05/2026]}}\label{qs1}
+Uma empresa de usinagem fabrica brocas cônicas maciças com revestimento prateado ou dourado, dependendo do material utilizado. A broca prateada apresenta base com 10 mm de diâmetro e 30 mm de comprimento, como mostra a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=9.1cm]{figuras/Poliedro-05-2026-q175-enunciado.png}
+\end{center}
+
+Em relação à broca prateada, a broca dourada utiliza um revestimento que amplia o diâmetro da base em 5 mm e o volume da peça em 80\%. Utilize 3 como aproximação para $\pi$.
+
+O comprimento, em milímetro, da broca dourada mede, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 15.
+  \item 18.
+  \item 24.
+  \item 36.
+  \item 54.
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [Somos/03/2026] - Questão 159 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q159/03/2026]}}\label{qs2}
+\begin{center}\textbf{Ícone da arquitetura brutalista brasileira, Catedral de Maringá completa 45 anos}\end{center}
+
+O projeto da Catedral foi desenvolvido pelo arquiteto José Augusto Belucci e levou 13 anos para ficar pronto. De acordo com a Diretoria de Turismo e Entretenimento da Prefeitura de Maringá, o edifício tem 114 metros de altura e capacidade de 3500 lugares [\ldots] Muitas vezes comparada ao foguete russo Sputnik II, a forma de cone da construção nada tem a ver com a corrida espacial, que estava em seu auge na época da edificação.
+
+\begin{flushright}\footnotesize WERNECK, C. Disponível em: www.gazetadopovo.com.br. Acesso em: 1º dez. 2020.\end{flushright}
+
+De acordo com o trecho da reportagem, em função da medida do raio da base R, o volume da Catedral de Maringá é calculado por (use $\pi = 3{,}14$)
+
+\begin{enumerate}[label=\Alph*)]
+  \item 119{,}32R$^2$.
+  \item 178{,}98R$^2$.
+  \item 357{,}96R$^2$.
+  \item 477{,}28R$^2$.
+  \item 1\,077{,}88R$^2$.
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+
+% ===== Questão 3 - [SAS/03/2026] - Questão 166 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q166/03/2026]}}\label{qs3}
+Um artesão fabrica um jogo de tabuleiro com peças em madeira. Atualmente, uma das peças tem formato de paralelepípedo reto retângulo com 40 mm de altura, 12 mm de largura e 15 mm de comprimento. Ele quer criar uma versão do jogo, modificando apenas o formato das peças, e pretende que essa peça, especificamente, tenha o formato de um cone reto com 50 mm de altura.
+
+Para manter o gasto com material, o artesão conservará o volume original das peças, mesmo após a modificação do formato.
+
+Utilize 3 como valor aproximado para $\pi$.
+
+Nessas condições, o raio da nova peça será, em milímetro, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12.
+  \item 15.
+  \item 20.
+  \item 24.
+  \item 27.
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+
+% ===== Questão 4 - [SAS/05/2026] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q137/05/2026]}}\label{qs4}
+Uma empresa fabrica luminárias em formato de cone circular reto de 12 cm de altura e 10 cm de diâmetro da base. Devido à necessidade de reduzir os custos com material, a empresa decidiu fabricar uma nova luminária com volume $\dfrac{5}{9}$ menor do que o do modelo original, de modo que o formato e a altura permaneçam inalterados.
+
+Nessas condições, o raio da base dessa nova luminária será, em centímetro, mais próximo de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2{,}2.
+  \item 2{,}8.
+  \item 3{,}3.
+  \item 3{,}7.
+  \item 3{,}8.
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+
+% ===== Questão 5 - [Bernoulli/00/2025] - Questão 148 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q148/00/2025]}}\label{qs5}
+Nos sistemas de exaustão de gases, é utilizado um terminal de carga, conhecido popularmente como chapéu chinês, com o intuito de evitar que os gases retornem para o espaço de onde vieram, por exemplo, uma cozinha industrial, direcionando-os para o ambiente externo. O nome chapéu chinês se deve ao formato cônico similar aos chapéus utilizados pelos asiáticos na colheita de arroz. Na imagem a seguir, tem-se um chapéu chinês com apoios montado sobre uma chaminé cilíndrica:
+
+\begin{center}
+  \includegraphics[width=7.5cm]{figuras/Bernoulli-00-2025-q148-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.exaustor.com.br\textgreater{}. Acesso em: 23 jun. 2021 (Adaptação).\end{flushright}
+
+No processo de produção desse objeto, é feito um cordão de solda reto unindo o vértice do chapéu chinês a um ponto da circunferência da base desse cone.
+
+Do ponto de vista geométrico, esse segmento de reta é conhecido como
+
+\begin{enumerate}[label=\Alph*)]
+  \item eixo do cone.
+  \item altura do cone.
+  \item geratriz do cone.
+  \item raio da base do cone.
+  \item seção meridiana do cone.
+\end{enumerate}
+\label{qe5}
+\end{blocoquestao}
+
+% ===== Questão 6 - [Bernoulli/00/2025] - Questão 166 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q166/00/2025]}}\label{qs6}
+Uma empresa produz funis de papel, no formato de cones circulares retos, cuja altura mede 9 cm e cuja base tem 6 cm de raio. Atendendo a demandas de mercado, essa empresa pretende aumentar em, pelo menos, 60\% a capacidade do funil, ajustando a altura para 10 cm e alterando o valor do raio, mas mantendo-o como algum número inteiro, dado em centímetro, para facilitar o processo de produção.
+
+Considerando-se $\pi \cong$ 3, o novo valor do raio do cone deve ser, no mínimo, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 7 cm.
+  \item 8 cm.
+  \item 9 cm.
+  \item 10 cm.
+  \item 14 cm.
+\end{enumerate}
+\label{qe6}
+\end{blocoquestao}
+
+% ===== Questão 7 - [Evolucional/04/2025] - Questão 154 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q154/04/2025]}}\label{qs7}
+Uma empresa de arquitetura foi inicialmente contratada para decorar um parque com oito esculturas em formato de cone, que serão preenchidas por espuma, a fim de representar árvores natalinas, cada uma com volume de 12 m$^3$ e 5 m de altura.
+
+No entanto, para adaptar o projeto ao orçamento disponível, decidiu-se reduzir a quantidade total de esculturas para seis, mantendo a altura inicial. Assim, o volume de cada escultura precisará ser aumentado para que o volume total de espuma no interior delas continue sendo o mesmo planejado inicialmente.
+
+Considere 3 como aproximação para $\pi$.
+
+Com a redução das esculturas e o volume total mantido, qual deve ser, em metro, o novo raio da base de cada escultura?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{4\sqrt{15}}{15}$
+  \item $\dfrac{3\sqrt{30}}{15}$
+  \item $\dfrac{3\sqrt{5}}{5}$
+  \item $\dfrac{4\sqrt{5}}{5}$
+  \item $\dfrac{3\sqrt{10}}{5}$
+\end{enumerate}
+\label{qe7}
+\end{blocoquestao}
+% ===== Questão 8 - [Evolucional/05/2025] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q148/05/2025]}}\label{qs8}
+Um sorveteiro utiliza casquinhas no formato de cones retos para servir seus sorvetes, sendo que cada cone possui medidas internas iguais a 10 cm de altura e 5 cm de diâmetro da base. Em determinado mês, ele realiza uma compra de 50,000 cm$^3$ de sorvete e preenche a casquinha, de modo que exatamente todo o volume interno seja preenchido com sorvete, e apenas isso.
+
+\begin{center}
+  \includegraphics[width=3.5cm]{figuras/Evolucional-05-2025-q148-enunciado.png}
+\end{center}
+
+Utilize 3 como aproximação para $\pi$.
+
+Quantas casquinhas totalmente preenchidas podem ser feitas com a quantidade de sorvete comprada nesse mês?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 200
+  \item 267
+  \item 500
+  \item 800
+  \item 1,000
+\end{enumerate}
+\label{qe8}
+\end{blocoquestao}
+% ===== Questão 9 - [Evolucional/06/2025] - Questão 156 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q156/06/2025]}}\label{qs9}
+Para um evento, a equipe responsável pelo buffet decide servir uma bebida em taças no formato de cone, de altura igual a 15 cm e diâmetro igual a 12 cm. Porém, a altura padrão da bebida é igual a 10 cm, como mostra a imagem a seguir:
+
+\begin{center}
+  \includegraphics[width=4cm]{figuras/Evolucional-06-2025-q156-enunciado.png}
+\end{center}
+
+A bebida é comercializada em garrafas que contêm 1,000 cm$^3$ cada, e a equipe decide comprar a quantidade exata para servir 200 taças.
+
+Se necessário, utilize 3 como aproximação para $\pi$.
+
+O número de garrafas que a equipe deve comprar é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 16.
+  \item 32.
+  \item 72.
+  \item 96.
+  \item 128.
+\end{enumerate}
+\label{qe9}
+\end{blocoquestao}
+% ===== Questão 10 - [SAS/04/2025] - Questão 138 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q138/04/2025]}}\label{qs10}
+Uma sorveteria disponibiliza diversos tamanhos de casquinha aos seus clientes. Todos têm formato de cone, e o maior deles apresenta as seguintes medidas.
+
+\begin{center}
+  \includegraphics[width=5.1cm]{figuras/SAS-04-2025-q138-enunciado.png}
+\end{center}
+
+A sorveteria decidiu disponibilizar um novo tamanho, mantendo o formato e a altura do maior disponível, mas ampliando a capacidade em 21\%.
+
+Utilize 3 como aproximação para $\pi$.
+
+O raio da base desse novo tamanho de casquinha deve ser, em centímetro, de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3{,}21.
+  \item 3{,}30.
+  \item 3{,}63.
+  \item 6{,}60.
+  \item 7{,}26.
+\end{enumerate}
+\label{qe10}
+\end{blocoquestao}
+
+% ===== Questão 11 - [Somos/01/2025] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q177/01/2025]}}\label{qs11}
+Um restaurante pretende oferecer, gratuitamente, 240 L de suco a seus clientes sempre que o valor do prato ultrapassar R\$ 20{,}00. Para servir esse suco, o proprietário vai mandar recipientes personalizados com a logomarca do estabelecimento.
+
+Procurando uma empresa especializada, ele encontra três opções que lhe agradam, com os seguintes formatos:
+
+\begin{enumerate}
+  \item copo paralelepípedo reto-retângulo, com 15 cm de altura, 5 cm de comprimento e 3 cm de largura;
+  \item copo cilíndrico, com 3 cm de raio e 10 cm de altura;
+  \item taça em formato de cone, com 3 cm de raio de base e 13 cm de altura.
+\end{enumerate}
+
+O(s) modelo(s) que suportam a quantidade de líquido necessário para servir a quantidade de suco é(são)
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 2.
+  \item 3.
+  \item 1 ou 2.
+  \item 2 ou 3.
+\end{enumerate}
+\label{qe11}
+\end{blocoquestao}
+
+% ===== Questão 12 - [SAS/02/2025] - Questão 143 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q143/02/2025]}}\label{qs12}
+Uma indústria de porcelana produz cinco modelos de copos em formato de tronco de cone. Para garantir a variedade de produtos, cada modelo tem uma altura diferente, porém o raio interno da base menor e o da base maior se mantêm e medem 5 cm e 8 cm, respectivamente.
+
+Os modelos de copos produzidos por essa indústria têm as seguintes medidas de altura:
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Modelo} & \textbf{Altura interna do copo (cm)} \\ \hline
+1 & 5 \\ \hline
+2 & 7 \\ \hline
+3 & 8 \\ \hline
+4 & 10 \\ \hline
+5 & 15 \\ \hline
+\end{tabular}
+\end{center}
+
+O dono de uma rede de restaurantes ofertará em seu cardápio uma bebida que deve ser servida em copos de porcelana e, por isso, solicitou para a indústria citada a fabricação de 500 unidades de um mesmo modelo com volume de 1\,290 cm$^{3}$ para distribuir entre as filiais de seus restaurantes.
+
+Use 3 como aproximação para $\pi$.
+
+O modelo que será produzido pela indústria de porcelana para a rede de restaurantes é o
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 2.
+  \item 3.
+  \item 4.
+  \item 5.
+\end{enumerate}
+\label{qe12}
+\end{blocoquestao}
+
+% ===== Questão 13 - [SAS/03/2025] - Questão 140 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q140/03/2025]}}\label{qs13}
+Uma fábrica produz velas aromáticas em diversos formatos. A campeã de vendas dessa fábrica são as velas em formato de cone, as quais têm 12 cm de diâmetro e 20 cm de altura.
+
+Com o objetivo de reduzir o custo de produção, a fábrica está avaliando a possibilidade de diminuir o volume de cera utilizado nessas velas em 44 cm$^{3}$. Para obter essa redução, as velas passariam a ter altura igual a 16 cm, mantendo o formato.
+
+Considere 3 como aproximação para $\pi$.
+
+Para atingir esse objetivo, a medida do raio das velas deverá passar a ser, em centímetro, de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4{,}8.
+  \item 6{,}5.
+  \item 9{,}6.
+  \item 13{,}3.
+  \item 14{,}4.
+\end{enumerate}
+\label{qe13}
+\end{blocoquestao}
+
+% ===== Questão 14 - [SAS/05/2025] - Questão 139 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q139/05/2025]}}\label{qs14}
+Uma fazenda produtora de grãos necessita de um novo reservatório para o armazenamento de sua produção. Considerando o espaço disponível, o novo reservatório foi projetado no formato de um cilindro de 10 m de altura e 3 m de raio justaposto a um cone de mesmo raio e 6 m de altura. No entanto, ao perceber que a necessidade de armazenamento da fazenda é 10\% maior que a capacidade do reservatório projetado, o espaço de instalação foi reformado de modo a permitir que a altura da parte cônica do reservatório fosse aumentada.
+
+Em quantos metros, no mínimo, a altura da parte cônica do reservatório deve ser aumentada para que a necessidade de armazenamento da fazenda seja atingida?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 9{,}6
+  \item 6{,}6
+  \item 6{,}1
+  \item 3{,}6
+  \item 3{,}3
+\end{enumerate}
+\label{qe14}
+\end{blocoquestao}
+
+% ===== Questão 15 - [SAS/06/2025] - Questão 175 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q175/06/2025]}}\label{qs15}
+Durante a revitalização de uma praça, foi projetada a instalação de duas estruturas arquitetônicas em formato de cone circular reto, ambas completamente preenchidas por concreto e com as bases fixadas ao solo. A primeira delas foi construída com altura e raio da base medindo, respectivamente, 4 m e 2 m.
+
+Devido a pendências orçamentárias no projeto, a equipe responsável deseja reduzir os custos com os materiais utilizados para a construção da segunda estrutura, projetando-a de modo que o volume total de concreto usado para o preenchimento seja 20\% menor que o usado na primeira construção, mas mantendo, para fins estéticos, a medida do primeiro raio.
+
+Considere 3 como aproximação para $\pi$.
+
+Para que as condições envolvidas na redução de custos sejam satisfeitas, a altura da segunda estrutura deve ser, em metro, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}8.
+  \item 2{,}4.
+  \item 2{,}8.
+  \item 3{,}2.
+  \item 4{,}8.
+\end{enumerate}
+\label{qe15}
+\end{blocoquestao}
+
+% ===== Questão 16 - [Poliedro/03/2024] - Questão 146 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q146/03/2024]}}\label{qs16}
+O jingasa é um capacete militar japonês utilizado por soldados de infantaria e samurais na época do Japão feudal. Fabricado com diferentes materiais ao longo da história, como madeira, couro, ferro e aço, algumas versões dessa peça tinham a forma cônica como característica mais evidente.
+
+Considere um jingasa cônico com 48 cm de diâmetro da base e 26 cm de geratriz, como mostra a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=9.5cm]{figuras/Poliedro-03-2024-q146-enunciado.png}
+\end{center}
+
+Qual é a altura, em centímetro, desse jingasa?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10
+  \item 13
+  \item 35
+  \item 40
+  \item 55
+\end{enumerate}
+\label{qe16}
+\end{blocoquestao}
+
+% ===== Questão 17 - [Somos/01/2024] - Questão 146 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q146/01/2024]}}\label{qs17}
+As tendas teepees (ou tipis) eram originalmente uma espécie de cabana feita com peles de animais e troncos finos de madeira. Seu formato de cone reto é extremamente funcional (ver figura), garantindo firmeza, espaço e um caminho para a exaustão da fumaça de fogueiras internas. Associadas aos povos indígenas norte-americanos das grandes planícies, a versão da teepee com pele de animais era mais usada em regiões frias, onde o isolamento era essencial. Na atualidade, as tendas teepees já não são mais feitas de peles de animais, sendo substituídas por materiais de borracha, lona e outros, o que as fez ganhar ainda mais durabilidade e resistência aos fenômenos naturais.
+
+\begin{center}
+  \includegraphics[width=8.3cm]{figuras/Somos-01-2024-q146-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Tenda teepee: o estilo centenário que inspira chalés. Disponível em: https://chaledemadeira.com/chale/teepee/. Acesso em: 25 set. 2023 (adaptado).\end{flushright}
+
+Considere a construção de uma tenda no estilo teepee em que a lona será utilizada somente na lateral. Ainda, considere que a tenda deve ter 6{,}0 metros de diâmetro da base e 4{,}0 metros de altura.
+
+A quantidade de lona requerida para construir uma tenda com as dimensões citadas é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12$\pi$ m$^{2}$
+  \item 15$\pi$ m$^{2}$
+  \item 20$\pi$ m$^{2}$
+  \item 24$\pi$ m$^{2}$
+  \item 30$\pi$ m$^{2}$
+\end{enumerate}
+\label{qe17}
+\end{blocoquestao}
+
+% ===== Questão 18 - [Somos/02/2024] - Questão 144 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q144/02/2024]}}\label{qs18}
+No laboratório de Química, um estudante está preparando um experimento no qual ele diluirá um reagente em água. Para isso, ele colocou certa quantidade do reagente em um recipiente em forma de cone reto de raio de base r e altura h, como mostra a figura, e vai adicionar água até enchê-lo totalmente.
+
+\begin{center}
+  \includegraphics[width=5.2cm]{figuras/Somos-02-2024-q144-enunciado.png}
+\end{center}
+
+A expressão que corresponde ao volume de água que esse estudante colocará no recipiente é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{\pi r^{2}h}{24}$
+  \item $\dfrac{7\pi r^{2}h}{24}$
+  \item $\dfrac{\pi r^{2}h}{12}$
+  \item $\dfrac{\pi r^{2}h}{6}$
+  \item $\dfrac{\pi r^{2}h}{4}$
+\end{enumerate}
+\label{qe18}
+\end{blocoquestao}
+
+% ===== Questão 19 - [SAS/03/2024] - Questão 175 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q175/03/2024]}}\label{qs19}
+Uma fábrica confecciona velas em formato cônico utilizando fôrmas cuja altura padrão é de 15 cm e cujo diâmetro interno é variável, escolhido de acordo com a demanda do cliente.
+
+O setor de produção dessa fábrica recebeu uma encomenda de 540 velas com as mesmas dimensões. No estoque, estão disponíveis 729 kg de uma parafina que possui densidade de 0{,}90 g/cm$^{3}$ e que será utilizada na produção do pedido.
+
+Utilize 3 como aproximação para $\pi$ e considere que a densidade de uma substância é definida pela razão entre o volume e a massa dela.
+
+Nas condições apresentadas, o diâmetro máximo das velas, em centímetro, deve ser de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 20
+  \item $\dfrac{10\sqrt{3}}{3}$
+  \item 5
+  \item 10
+  \item $\dfrac{20\sqrt{3}}{3}$
+\end{enumerate}
+\label{qe19}
+\end{blocoquestao}
+
+% ===== Questão 20 - [SAS/01/2024] - Questão 177 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q177/01/2024]}}\label{qs20}
+Os decantadores são dispositivos utilizados para separação de sólidos em suspensão. É comum que algumas máquinas industriais, como equipamentos de tratamento de água, utilizem esses dispositivos para auxiliar no processo de purificação da substância manipulada. Um dos formatos mais comuns de serem observados em decantadores se assemelha a um cone reto.
+
+Uma estação de tratamento de água (ETA) possui quatro decantadores cônicos, com dimensões especificadas a seguir. A capacidade diária dessa estação corresponde à quantidade máxima de litros de água que é possível acomodar nos quatro decantadores.
+
+\begin{center}
+  \includegraphics[width=9.2cm]{figuras/SAS-01-2024-q177-enunciado.png}
+\end{center}
+
+Devido a um crescimento na demanda da ETA, será necessário aumentar a capacidade diária para 960 L. Para tanto, os quatro decantadores atuais serão substituídos por quatro novos, que deverão possuir um formato semelhante e a mesma altura em relação aos anteriores, a fim de evitar problemas com encaixes do maquinário.
+
+Considere $\pi$ = 3.
+
+Para atender à proposta de aumento na capacidade diária da ETA, os novos decantadores devem ser construídos de modo que a medida individual de seus raios, em centímetro, seja igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 200.
+  \item 80.
+  \item 20.
+  \item 40.
+  \item 400.
+\end{enumerate}
+\label{qe20}
+\end{blocoquestao}
+
+% ===== Questão 21 - [SAS/04/2024] - Questão 169 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q169/04/2024]}}\label{qs21}
+Uma galeria de arte utiliza um sistema de segurança personalizado para proteger os artefatos mais valiosos em exposição. Nesse sistema, um dispositivo fica suspenso acima da peça a ser protegida e emite raios que funcionam como sensores a laser, com determinada inclinação em relação ao solo, criando uma região cônica de segurança em torno do artefato. A figura a seguir ilustra uma obra de arte dessa galeria, protegida com um dispositivo posicionado a 2{,}5 metros do solo.
+
+\begin{center}
+  \includegraphics[width=6.6cm]{figuras/SAS-04-2024-q169-enunciado.png}
+\end{center}
+
+Após uma mudança dos objetos em exposição, verificou-se que o dispositivo indicado deverá ser utilizado para proteger uma pequena coleção de artefatos artesanais históricos, os quais demandarão uma região cônica de segurança com volume equivalente a 225\% do atual. Para evitar que o dispositivo seja reposicionado, deseja-se ajustar somente o raio de projeção dos sensores, a fim de ampliar a região conforme os parâmetros necessários.
+
+Considere 3 como aproximação para $\pi$.
+
+Para que a nova região cônica de segurança atenda às condições necessárias, o raio de projeção dos sensores deverá ser ajustado para, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4{,}0 m.
+  \item 5{,}2 m.
+  \item 4{,}5 m.
+  \item 3{,}0 m.
+  \item 3{,}6 m.
+\end{enumerate}
+\label{qe21}
+\end{blocoquestao}
+
+% ===== Questão 22 - [SAS/05/2024] - Questão 171 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q171/05/2024]}}\label{qs22}
+Um novo modelo de cone maciço de chocolate foi desenvolvido para ser lançado no mercado. O cone tinha 16 cm de altura e 3 cm de raio da base e seria acomodado em uma embalagem cilíndrica. No entanto, ao serem realizados testes com as embalagens disponíveis em estoque, identificou-se um problema: embora os chocolates se encaixem perfeitamente em relação à altura, havia um espaço vazio, equivalente a 1 cm, entre a base do chocolate e toda a borda da embalagem, conforme mostra a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=7.8cm]{figuras/SAS-05-2024-q171-enunciado.png}
+\end{center}
+
+Para garantir o uso das embalagens disponíveis, mas evitar espaços vazios entre a base do cone e a lateral da embalagem, decidiu-se ajustar as medidas do cone de acordo com as seguintes condições:
+
+\begin{itemize}
+\item manter a altura e alterar a medida do raio da base do cone, garantindo que a base do cone ocupe a maior área possível da base do cilindro da embalagem;
+\item considerar que o custo de produção de cada centímetro cúbico de chocolate é de R\$ 0{,}10 e que o gasto extra com chocolate será limitado a R\$ 8{,}10 para cada unidade produzida.
+\end{itemize}
+
+Utilize 3 como aproximação para $\pi$.
+
+Considerando as condições estabelecidas, o aumento máximo no raio dos cones de chocolate poderá ser de até
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}20 cm.
+  \item 0{,}75 cm.
+  \item 0{,}81 cm.
+  \item 1{,}00 cm.
+  \item 2{,}00 cm.
+\end{enumerate}
+\label{qe22}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 23 - [Bernoulli/02/2023] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q177/02/2023]}}\label{qs23}
+Uma confeitaria utiliza dois tipos de recipientes para servir suas sobremesas mais populares. Para a sobremesa de chocolate, é utilizado um pote de formato piramidal; e, para servir a sobremesa de framboesa, um pote com formato de tronco de cone. Para a sobremesa de chocolate, que é a mais vendida, a confeitaria possui 147 potes. Para a de framboesa, possui 31 potes.
+
+A razão entre as vendas da sobremesa menos vendida e a mais vendida, nessa ordem, é de 1 : 6.
+
+Para a gerência da confeitaria alcançar essa mesma razão para os potes com formato de tronco de cone e com formato piramidal, nessa ordem, ela deve adquirir uma quantidade de potes para a sobremesa de chocolate igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 21.
+  \item 39.
+  \item 70.
+  \item 178.
+  \item 186.
+\end{enumerate}
+\label{qe23}
+\end{blocoquestao}
+
+% ===== Questão 24 - [Bernoulli/08/2023] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q142/08/2023]}}\label{qs24}
+Visitar Roma e arredores, além do Vaticano, é uma ótima oportunidade para poder conhecer o trabalho de um dos mais importantes escultores italianos dos nossos tempos: Arnaldo Pomodoro. Pomodoro ficou famoso pelas suas “esferas de bronze” espalhadas pelo mundo, como a da sede da ONU, em Nova Iorque.
+
+\begin{center}
+  \includegraphics[width=6.8cm]{figuras/Bernoulli-08-2023-q142-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.romapravoce.com\textgreater{}. Acesso em: 9 ago. 2023.\end{flushright}
+
+Sabe-se que o diâmetro de uma dessas esferas feitas pelo artista mede 4 m e que essa esfera é completamente maciça e feita exclusivamente de bronze, o qual possui densidade igual a 8\,700 kg/m$^{3}$.
+
+Considerando-se $\pi$ $\cong$ 3, a massa dessa esfera é um valor
+
+\begin{enumerate}[label=\Alph*)]
+  \item abaixo de 50\,000 kg.
+  \item entre 50\,000 e 100\,000 kg.
+  \item entre 100\,000 e 200\,000 kg.
+  \item entre 200\,000 e 300\,000 kg.
+  \item superior a 300\,000 kg.
+\end{enumerate}
+\label{qe24}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 25 - [Poliedro/01/2023] - Questão 146 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q146/01/2023]}}\label{qs25}
+Nos locais em que se realiza extração de minérios, os profissionais utilizam lanternas acopladas em seus capacetes para compensar a baixa luminosidade do ambiente. A Figura I mostra um modelo de lanterna utilizado por mineiros, o qual projeta feixes cônicos de luz
+
+\begin{center}
+  \includegraphics[width=4.3cm]{figuras/Poliedro-01-2023-q146-enunciado1.png}
+\end{center}
+
+A Figura II ilustra um mineiro no interior de uma mina escura com esse modelo de lanterna acoplado ao seu capacete, de modo que, para iluminar um anteparo plano com inclinação de 70°, ele posiciona o eixo central do feixe cônico de luz em uma direção que forma 20° com a superfície plana e horizontal do solo.
+
+\begin{center}
+  \includegraphics[width=8.3cm]{figuras/Poliedro-01-2023-q146-enunciado2.png}
+\end{center}
+
+Nessas condições, qual a figura que melhor representa, em branco, a visão desse mineiro ao observar a região do anteparo iluminada pela lanterna?
+
+% Alternativas em figura (A a E)
+\begin{center}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=2.7cm]{figuras/Poliedro-01-2023-q146-alternativaA.png}} \hfill
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=2.7cm]{figuras/Poliedro-01-2023-q146-alternativaB.png}} \hfill
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=2.7cm]{figuras/Poliedro-01-2023-q146-alternativaC.png}} \hfill
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=2.7cm]{figuras/Poliedro-01-2023-q146-alternativaD.png}} \hfill
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=2.7cm]{figuras/Poliedro-01-2023-q146-alternativaE.png}}
+\end{center}
+\label{qe25}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 26 - [Poliedro/03/2023] - Questão 146 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q146/03/2023]}}\label{qs26}
+A figura a seguir representa um reservatório de água com a forma de tronco de cone reto, cujas bases, centradas nos pontos A e B, têm raios iguais a 12 m e 8 m, respectivamente. Além disso, a distância entre esses dois pontos mede 5 m.
+
+\begin{center}
+  \includegraphics[width=4.0cm]{figuras/Poliedro-03-2023-q146-enunciado.png}
+\end{center}
+
+Figura fora de escala
+
+Com o reservatório totalmente vazio, inicia-se o abastecimento por meio de um fluxo de água constante e com vazão igual a 80 m$^{3}$/h. Adote a aproximação $\pi = 3$. Nessas condições, o tempo mínimo, em hora, necessário para encher o reservatório completamente é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 8{,}0.
+  \item 9{,}0.
+  \item 19{,}0.
+  \item 27{,}0.
+  \item 28{,}5.
+\end{enumerate}
+\label{qe26}
+\end{blocoquestao}
+
+% ===== Questão 27 - [Poliedro/05/2023] - Questão 161 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q161/05/2023]}}\label{qs27}
+O tipo de funil mostrado a seguir é uma vidraria de laboratório utilizada para despejar produtos químicos no interior de um recipiente de modo seguro para o operador.
+
+\begin{center}
+  \includegraphics[width=3.6cm]{figuras/Poliedro-05-2023-q161-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://www.interjet.com.br\textgreater{}. Acesso em: 18 maio 2023.\end{flushright}
+
+Considere que um funil de laboratório foi fabricado com um cone com 12 cm de altura e cujo raio da base tem 4 cm. Durante um teste, esse cone foi completamente preenchido com um líquido corrosivo para verificar a adequação do material que compõe o funil. Adote a aproximação $\pi \cong 3$.
+
+O volume, em mililitro, de líquido corrosivo colocado nesse cone pode ser estimado em
+
+\begin{enumerate}[label=\Alph*)]
+  \item 48.
+  \item 96.
+  \item 144.
+  \item 192.
+  \item 576.
+\end{enumerate}
+\label{qe27}
+\end{blocoquestao}
+
+% ===== Questão 28 - [Somos/01/2023] - Questão 151 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q151/01/2023]}}\label{qs28}
+O micrômetro é um instrumento utilizado na produção de peças cuja tolerância no erro de medidas é muito pequena. Para facilitar na medição, os micrômetros são divididos de acordo com o tamanho do que é medido, como se pode ver no quadro.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Micrômetro} & \textbf{Intervalo de medição} \\ \hline
+I & 0 – 30 mm \\ \hline
+II & 30 mm – 60 mm \\ \hline
+III & 60 mm – 80 mm \\ \hline
+IV & 80 mm – 100 mm \\ \hline
+V & 100 mm – 250 mm \\ \hline
+\end{tabular}
+\end{center}
+
+Na produção de um cone reto de volume 145{,}8 cm$^{3}$ e raio da base 45 mm, foi necessário medir a geratriz.
+
+Considere 3 como aproximação para $\pi$.
+
+O micrômetro que deve ser selecionado para fazer essa medição é o
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe28}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 29 - [Somos/04/2023] - Questão 151 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q151/04/2023]}}\label{qs29}
+Antes do Natal, Daniele decidiu cortar um pinheiro que está no seu lote e transformá-lo em uma árvore de natal. Considere que o pinheiro é um cone perfeito e que $\pi$ = 3{,}1. Para ver se a árvore caberia na sua casa, ela mediu a geratriz do cone e o perímetro da base. Os valores encontrados foram, respectivamente, 2{,}80 m e 3{,}72 m.
+
+O jeito mais fácil e desejável de entrar com a árvore, sem que os galhos do pinheiro sejam danificados no processo, é pela porta, de dimensões 1{,}0 m por 2{,}5 m. O segundo jeito possível é por uma janela quadrada, de lado 1{,}2 m. Finalmente, caso não conseguisse entrar com a árvore de nenhum dos outros jeitos, ela poderia usar outra janela retangular, de dimensões 1{,}4 m por 1{,}8 m. O teto de sua casa tem 2{,}82 m de altura, e a área do piso da casa reservado para a árvore será um quadrado de lado 1{,}5.
+
+Após avaliar as medidas da árvore e as possibilidades de entrada, ela percebeu que a árvore
+
+\begin{enumerate}[label=\Alph*)]
+  \item não caberia na casa, pois encostaria no teto.
+  \item não caberia na casa, pois não caberia no espaço reser- vado no piso.
+  \item caberia na casa, e deveria ser colocada através da porta.
+  \item caberia na casa, e deveria ser colocada através da janela quadrada.
+  \item caberia na casa, e deveria ser colocada através da janela retangular.
+\end{enumerate}
+\label{qe29}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 30 - [Somos/04/2023] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q163/04/2023]}}\label{qs30}
+Todo final de ano, uma lanchonete oferece a seus clientes um presente, que é um copo plástico personalizado. No ano passado, os copos oferecidos tinham o formato e as dimensões internas mostrados na figura a seguir.
+
+\begin{center}
+  \includegraphics[width=4.2cm]{figuras/Somos-04-2023-q163-enunciado.png}
+\end{center}
+
+Para este ano, a lanchonete solicitou ao fabricante de brindes que mudasse o formato dos copos, fazendo-os de forma cilíndrica, com 8 cm de diâmetro interno, mas mantendo a capacidade do copo anterior.
+
+Para atender ao pedido da lanchonete, o fabricante deve confeccionar um copo com altura, em centímetro, aproximada de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3{,}5.
+  \item 5{,}0.
+  \item 7{,}0.
+  \item 13{,}2.
+  \item 52{,}9.
+\end{enumerate}
+\label{qe30}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 31 - [SAS/01/2023] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q155/01/2023]}}\label{qs31}
+Uma loja de jardinagem comercializa mudas de plantas em vasos de cerâmica com formato de tronco de cone reto, com dimensões internas expressas na figura a seguir.
+
+\begin{center}
+  \includegraphics[width=4.4cm]{figuras/SAS-01-2023-q155-enunciado1.png}
+\end{center}
+
+Em uma promoção realizada pela loja, o cliente que adquire uma dessas mudas leva consigo uma porção de adubo cujo volume corresponde a 30\% da capacidade do vaso. Sabe-se que a densidade do adubo fornecido é de 3 g/cm$^{3}$, ou seja, cada 3 g do adubo ocupa um volume de 1 cm$^{3}$.
+
+Considere 3 como valor aproximado para $\pi$.
+
+A massa, em quilograma, da porção de adubo fornecida pela loja é de, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}25.
+  \item 0{,}73.
+  \item 1{,}08.
+  \item 3{,}60.
+  \item 4{,}32.
+\end{enumerate}
+\label{qe31}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 32 - [SAS/01/2023] - Questão 170 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q170/01/2023]}}\label{qs32}
+Para um evento de acampamento, será construída uma tenda de lona em formato cônico de 4 m de altura e de 3 m de raio da base, conforme indicado na figura a seguir.
+
+\begin{center}
+  \includegraphics[width=8.2cm]{figuras/SAS-01-2023-q170-enunciado.png}
+\end{center}
+
+Para facilitar a logística, a lona necessária para confeccionar a lateral da tenda deverá ser comprada em um dos três fornecedores disponíveis nas proximidades do evento. Cada fornecedor disponibiliza o material em rolos com medidas específicas de superfície, conforme registrado na tabela a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+ & \textbf{Superfície de lona por rolo} \\ \hline
+Fornecedor I & 12 m$^{2}$ \\ \hline
+Fornecedor II & 15 m$^{2}$ \\ \hline
+Fornecedor III & 17 m$^{2}$ \\ \hline
+\end{tabular}
+\end{center}
+
+Sabe-se que todos os fornecedores comercializam apenas rolos inteiros e que o comitê de organização do evento deseja realizar a compra com menos desperdício gerado em relação à quantidade mínima de lona necessária para a confecção da superfície lateral da tenda.
+
+Utilize 3 como aproximação para $\pi$.
+
+Com base nessas informações, devem ser adquiridos
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2 rolos no fornecedor I.
+  \item 3 rolos no fornecedor I.
+  \item 2 rolos no fornecedor II.
+  \item 3 rolos no fornecedor II.
+  \item 3 rolos no fornecedor III.
+\end{enumerate}
+\label{qe32}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 33 - [SAS/05/2023] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q155/05/2023]}}\label{qs33}
+O reservatório de água de um condomínio com 9 apartamentos possui a forma de um tronco de cone reto e, após algumas solicitações, será substituído por outro de formato cilíndrico, o qual terá a mesma altura e o mesmo diâmetro da maior base do atual.
+
+O engenheiro responsável pela execução da obra verificou que o formato do atual reservatório foi obtido a partir da revolução de um trapézio retângulo em torno de um eixo vertical, conforme se observa na figura a seguir.
+
+\begin{center}
+  \includegraphics[width=9.2cm]{figuras/SAS-05-2023-q155-enunciado.png}
+\end{center}
+
+O objetivo da substituição é garantir que, em caso de falta de água, o volume armazenado no novo reservatório será suficiente para abastecer, durante cinco dias, cada apartamento com o equivalente a três vezes o volume de água que uma pessoa necessita diariamente segundo a Organização das Nações Unidas (ONU).
+
+Considere que, de acordo com a ONU, cada pessoa necessita de 110 L de água por dia para atender às necessidades de consumo e higiene e que em cada apartamento mora apenas uma pessoa.
+
+Utilize 3 como aproximação para $\pi$ e a relação $\dfrac{\pi h}{3} \cdot (R^{2} + Rr + r^{2})$ para calcular o volume do tronco de cone.
+
+Após a substituição do reservatório, o objetivo
+
+\begin{enumerate}[label=\Alph*)]
+  \item será atingido, e, ainda, sobrarão 9\,150 L.
+  \item será atingido, e, ainda, sobrarão 22\,650 L.
+  \item não será atingido, pois ainda faltarão 1\,350 L.
+  \item não será atingido, pois ainda faltarão 5\,350 L.
+  \item não será atingido, pois ainda faltarão 8\,850 L.
+\end{enumerate}
+\label{qe33}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 34 - [SAS/06/2023] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q155/06/2023]}}\label{qs34}
+O projeto hidráulico de uma casa prevê que a caixa-d’água será acomodada em um espaço cúbico de 8 m$^{3}$. Antes da criação do projeto, o proprietário da residência solicitou ao responsável que a caixa-d’água tivesse capacidade de 1\,500 L, no mínimo. Este, então, realizou uma pesquisa acerca dos tamanhos de caixas-d’água disponíveis no mercado para identificar uma que fosse compatível com o espaço e que atendesse à demanda mínima solicitada pelo cliente. O quadro a seguir apresenta a capacidade e as dimensões dos cinco modelos encontrados por ele nessa pesquisa, todos em formato de tronco de cone reto.
+
+\begin{center}
+{\small\setlength{\tabcolsep}{3pt}\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+\hline
+\textbf{Modelo} & \textbf{Capacidade (em L)} & \textbf{Diâmetro sem a tampa (em m)} & \textbf{Diâmetro com a tampa (em m)} & \textbf{Diâmetro da base (em m)} & \textbf{Altura (em m)} & \textbf{Altura com a tampa (em m)} \\ \hline
+I & 1\,000 & 1{,}50 & 1{,}55 & 1{,}20 & 0{,}70 & 0{,}95 \\ \hline
+II & 1\,500 & 1{,}75 & 1{,}80 & 1{,}45 & 0{,}85 & 1{,}05 \\ \hline
+III & 2\,000 & 1{,}90 & 1{,}95 & 1{,}55 & 0{,}90 & 1{,}10 \\ \hline
+IV & 3\,000 & 2{,}00 & 2{,}05 & 1{,}70 & 1{,}20 & 1{,}40 \\ \hline
+V & 5\,000 & 2{,}40 & 2{,}45 & 1{,}85 & 1{,}65 & 2{,}00 \\ \hline
+\end{tabularx}}
+\end{center}
+
+Nessas condições, quais modelos podem ser utilizados no projeto hidráulico dessa residência?
+
+\begin{enumerate}[label=\Alph*)]
+  \item I e II.
+  \item II e III.
+  \item I, II e III.
+  \item I, IV e V.
+  \item II, III e IV.
+\end{enumerate}
+\label{qe34}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 35 - [Poliedro/02/2022] - Questão 178 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q178/02/2022]}}\label{qs35}
+Uma engenheira mecânica desenvolveu o projeto de uma peça utilizada na montagem de um motor a combustão. De acordo com esse projeto, a peça, que será fabricada em aço maciço, tem a forma de um cilindro circular reto vazado por dois troncos de cone congruentes, conforme mostra a figura.
+
+\begin{center}
+  \includegraphics[width=9.4cm]{figuras/Poliedro-02-2022-q178-enunciado.png}
+\end{center}
+
+Dado que os troncos de cone citados são retos e dotados de bases circulares, o volume, em cm$^{3}$, de aço presente na peça após a sua fabricação será igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1\,520$\pi$.
+  \item 1\,920$\pi$.
+  \item 2\,320$\pi$.
+  \item 3\,080$\pi$.
+  \item 3\,840$\pi$.
+\end{enumerate}
+\label{qe35}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 36 - [SAS/02/2022] - Questão 151 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q151/02/2022]}}\label{qs36}
+Um fazendeiro deseja aumentar a capacidade de armazenamento de sua produção de grãos. Para isso, ele pretende adquirir um silo entre os dois modelos apresentados a seguir. O modelo 1 tem a forma de um cilindro de 3 m de raio da base e de 12 m de altura justaposto a um cone de 1{,}5 m de altura, enquanto o modelo 2 tem a forma de um cilindro de 3 m de raio da base e de 10 m de altura justaposto a dois cones, um de 2 m de altura e outro de 3 m de altura. As figuras sem escala a seguir apresentam o formato dos silos dos modelos 1 e 2.
+
+\begin{center}
+  \includegraphics[width=8.5cm]{figuras/SAS-02-2022-q151-enunciado.png}
+\end{center}
+
+O modelo de silo escolhido pelo produtor será aquele que possuir a maior capacidade de armazenamento. Utilize 3 como aproximação para $\pi$.
+
+O modelo de silo escolhido será o 1 porque a diferença entre as capacidades de armazenamento dos modelos 1 e 2, nessa ordem, é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 54{,}0 m$^{3}$.
+  \item 45{,}0 m$^{3}$.
+  \item 31{,}5 m$^{3}$.
+  \item 22{,}5 m$^{3}$.
+  \item 13{,}5 m$^{3}$.
+\end{enumerate}
+\label{qe36}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 37 - [SAS/02/2022] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q163/02/2022]}}\label{qs37}
+A figura a seguir apresenta o formato de um reservatório de água cuja estrutura tem a forma de um cilindro acoplado a um cone.
+
+\begin{center}
+  \includegraphics[width=4.7cm]{figuras/SAS-02-2022-q163-enunciado.png}
+\end{center}
+
+Considere que esse reservatório, inicialmente vazio, será enchido e que a água será despejada dentro dele em um fluxo constante.
+
+O gráfico que expressa o nível da água no reservatório em função do tempo é
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-02-2022-q163-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-02-2022-q163-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-02-2022-q163-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-02-2022-q163-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-02-2022-q163-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe37}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 38 - [SAS/04/2022] - Questão 173 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q173/04/2022]}}\label{qs38}
+Uma pessoa possui um balde com capacidade de 57 L no formato de um tronco de cone, conforme ilustrado na figura a seguir, com raios das bases medindo 20 cm e 30 cm.
+
+\begin{center}
+  \includegraphics[width=4.0cm]{figuras/SAS-04-2022-q173-enunciado.png}
+\end{center}
+
+Em um dia chuvoso, essa pessoa utilizou esse balde para coletar água da chuva e utilizá-la em algumas atividades domésticas. A água coletada atingiu a altura de 15 cm dentro do balde. Utilize 3 como aproximação para $\pi$.
+
+Dessa forma, o volume coletado de água foi, em cm$^{3}$, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 18\,000.
+  \item 22\,875.
+  \item 28\,125.
+  \item 28\,500.
+  \item 36\,000.
+\end{enumerate}
+\label{qe38}
+\end{blocoquestao}
+
+% ===== Questão 39 - [Somos/01/2022] - Questão 140 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q140/01/2022]}}\label{qs39}
+Para fazer chapéus em forma de cones retos, uma criança obtém círculos de papelão de mesmo raio R e retira de cada um deles um setor circular. Os setores retirados têm diferentes ângulos e, com isso, a criança percebe que, após a dobradura, um chapéu pode ficar mais baixo e largo ou mais alto e fino, conforme ilustra o esquema:
+
+\begin{center}
+  \includegraphics[width=6.7cm]{figuras/Somos-01-2022-q140-enunciado.png}
+\end{center}
+
+Isso ocorre porque, nesses cones,
+
+\begin{enumerate}[label=\Alph*)]
+  \item a área lateral é constante e equivalente a $\pi$R$^{2}$.
+  \item a soma entre a altura e o raio da base é constante e igual a R.
+  \item o volume, obtido a partir da altura e do raio da base, é constante.
+  \item a área lateral é constante e equivalente a $\pi$rR, em que r é o raio das bases.
+  \item a soma entre os quadrados da altura e do raio da base é constante e igual a R$^{2}$.
+\end{enumerate}
+\label{qe39}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 40 - [Somos/02/2022] - Questão 175 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q175/02/2022]}}\label{qs40}
+Um confeiteiro vende cones recheados que medem 8 cm de altura e diâmetro da base igual a 4 cm. Ele deseja aumentar o volume de seu cone em 44\%, devido à demanda de clientes. Para isso, sua sócia apresentou-lhe 5 opções de alterações que podem realizar no seu produto:
+
+\begin{itemize}
+  \item Opção 1: aumentar a altura em 20\%, mantendo o raio da base constante;
+  \item Opção 2: aumentar a altura em 44\%, mantendo o raio da base constante;
+  \item Opção 3: aumentar o raio da base em 20\%, mantendo a altura constante;
+  \item Opção 4: aumentar o raio da base em 44\%, mantendo a altura constante;
+  \item Opção 5: aumentar o raio da base em 50\% e reduzir a altura em 36\%.
+\end{itemize}
+
+Como o preço da casca cônica utilizada é proporcional à sua área lateral, o confeiteiro deseja que ela seja a menor possível entre as opções.
+
+Pode-se considerar a casca como um cone reto e que $\pi$ = 3.
+
+Qual opção permite ao confeiteiro atingir todos os requisitos?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1
+  \item 2
+  \item 3
+  \item 4
+  \item 5
+\end{enumerate}
+\label{qe40}
+\end{blocoquestao}
+
+% ===== Questão 41 - [SAS/02/2021] - Questão 158 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q158/02/2021]}}\label{qs41}
+Uma luminária no formato de um tronco de cone reto, com 24 cm de altura e com raios das bases medindo 16 cm e 34 cm, terá a sua superfície lateral interna revestida com um material refletivo. Para esse revestimento, há à disposição dois tipos de materiais, A e B. O material refletivo do tipo A custa R\$ 3{,}00 cada peça com 500 cm$^2$, enquanto o material refletivo do tipo B custa R\$ 3{,}50 cada peça com 600 cm$^2$.
+
+Sabe-se que são vendidas apenas peças completas dos materiais reflexivos.
+
+Utilize 3 como aproximação para $\pi$.
+
+Dessa forma, a quantidade mínima de peças e o tipo de material refletivo que proporcionam o menor custo de revestimento são
+
+\begin{enumerate}[label=\Alph*)]
+  \item 7; tipo B.
+  \item 8; tipo B.
+  \item 11; tipo B.
+  \item 8; tipo A.
+  \item 9; tipo A.
+\end{enumerate}
+\label{qe41}
+\end{blocoquestao}
+% ===== Questão 42 - [SAS/03/2021] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q179/03/2021]}}\label{qs42}
+Uma editora de livros de História deseja realizar a reformulação de seu logotipo e, para isso, contratou uma empresa de \textit{designer} gráfico. A empresa contratada enviou um projeto de logotipo no formato de uma clepsidra, conforme ilustra a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=3.2cm]{figuras/SAS-03-2021-q179-enunciado.png}
+\end{center}
+
+O formato do projeto do logotipo enviado pela empresa objetiva remeter ao formato das ampulhetas de areia, um dos objetos mais antigos utilizados para medir o tempo.
+
+A clepsidra é uma figura espacial composta por
+
+\begin{enumerate}[label=\Alph*)]
+  \item duas pirâmides retas.
+  \item dois cones retos.
+  \item um cilindro reto.
+  \item duas semiesferas.
+  \item um tronco de cone reto.
+\end{enumerate}
+\label{qe42}
+\end{blocoquestao}
+% ===== Questão 43 - [SAS/04/2021] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q177/04/2021]}}\label{qs43}
+Uma vendedora de doces decidiu produzir e vender cones trufados. De acordo com a receita, ela precisa preencher completamente casquinhas em formato de cone reto de 10 cm de altura e 6 cm de diâmetro da base com recheio de chocolate e, em seguida, polvilhar 5 g de chocolate granulado sobre esse recheio. Para calcular o preço de venda dos cones trufados, ela montou a seguinte tabela com o custo de cada ingrediente utilizado.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Ingrediente} & \textbf{Custo (R\$)} \\ \hline
+Casquinha (1 unidade) & 0{,}30 \\ \hline
+Recheio de chocolate (1 mL) & 0{,}02 \\ \hline
+Granulado (1 g) & 0{,}01 \\ \hline
+\end{tabular}
+\end{center}
+
+Considere 3 como aproximação para $\pi$.
+
+Se o preço de venda dos doces dessa vendedora equivale ao dobro do custo de produção, por quanto será vendido cada cone trufado?
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 1{,}80
+  \item R\$ 3{,}60
+  \item R\$ 4{,}30
+  \item R\$ 5{,}75
+  \item R\$ 7{,}55
+\end{enumerate}
+\label{qe43}
+\end{blocoquestao}
+% ===== Questão 44 - [SAS/03/2020] - Questão 176 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q176/03/2020]}}\label{qs44}
+Uma pessoa decidiu reformar um antigo abajur trocando o tecido da cúpula. Esta pode ser interpretada geometricamente como a superfície lateral de um tronco de cone, cujos raios medem 6 cm e 12 cm e a altura mede 8 cm, como na figura a seguir.
+
+\begin{center}
+  \includegraphics[width=0.37\linewidth]{figuras/SAS-03-2020-q176-enunciado.png}
+\end{center}
+
+Considere que a área lateral do tronco do cone é $A_L=\pi(R+r)\cdot g_t$, em que R, \textit{r} e $g_t$ são, respectivamente, o raio maior, o raio menor e a geratriz do tronco.
+
+Utilize 3 como aproximação para $\pi$.
+
+A quantidade de tecido, em centímetro quadrado, necessária para cobrir a cúpula do abajur será de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 777{,}6.
+  \item 723{,}6.
+  \item 540{,}0.
+  \item 432{,}0.
+  \item 324{,}0.
+\end{enumerate}
+\label{qe44}
+\end{blocoquestao}
+% ===== Questão 45 - [SAS/06/2020] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q168/06/2020]}}\label{qs45}
+Durante a execução de uma aula sobre formas e volumes de sólidos geométricos, uma professora apresentou aos seus alunos um cone e um cilindro, ambos de mesma altura e de bases idênticas. Os sólidos foram feitos de madeira maciça de mesma densidade.
+
+\begin{center}
+  \includegraphics[width=0.3\linewidth]{figuras/SAS-06-2020-q168-enunciado.png}
+\end{center}
+
+Para ilustrar a relação existente entre o volume dos dois corpos, a professora colocou o cilindro em uma balança de precisão, que indicou que este sólido possui 12 gramas.
+
+Ao colocar o cone em outra balança idêntica, a massa, em grama, indicada deverá ser
+
+\begin{enumerate}[label=\Alph*)]
+  \item 9.
+  \item 8.
+  \item 6.
+  \item 4.
+  \item 3.
+\end{enumerate}
+\label{qe45}
+\end{blocoquestao}
+% ===== Questão 46 - [SAS/04/2019] - Questão 158 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q158/04/2019]}}\label{qs46}
+O material de que é feito o guarda-sol é o item mais importante que deve guiar a compra. Os modelos mais comuns nas praias brasileiras são feitos de náilon, por serem mais baratos e leves.
+
+\begin{flushright}\footnotesize Disponível em: http://anoticia.clicrbs.com.br. Acesso em: 26 fev. 2019.\end{flushright}
+
+Uma pessoa utilizou a planificação da área lateral de um cone, cuja geratriz é igual a 1{,}5 m, como molde para cortar um tecido de náilon e produzir um guarda-sol como o do modelo a seguir.
+
+\begin{center}
+  \includegraphics[width=0.22\linewidth]{figuras/SAS-04-2019-q158-enunciado.png}
+\end{center}
+
+Ao meio-dia, com o Sol perfeitamente alinhado à haste do objeto na vertical, a sombra abaixo do guarda-sol ocupou uma área circular de 3 m$^2$.
+
+Considere 3 como aproximação para o valor de $\pi$.
+
+A área do tecido, em m$^2$, utilizado no guarda-sol é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}5.
+  \item 3{,}4.
+  \item 4{,}5.
+  \item 9.
+  \item 12.
+\end{enumerate}
+\label{qe46}
+\end{blocoquestao}
+% ===== Questão 47 - [SAS/04/2019] - Questão 159 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q159/04/2019]}}\label{qs47}
+Uma doceira prepara doces em tachos grandes para depois distribuí-los em pequenos potes. Certo doce será preparado em um tacho no formato de tronco de cone, cujos raios das bases medem 20 e 30 cm e a altura mede 24 cm. O doce ocupará 90\% do volume do tacho e será distribuído em potes cilíndricos com 4 cm de raio e 12 cm de altura depois do preparo. Sabe-se que, durante o preparo e durante a transferência do tacho para os potes, nenhuma parte do doce foi derramada.
+
+Considere que o volume do tronco do cone é:
+\[V=\dfrac{\pi h}{3}\cdot\left(R^2+Rr+r^2\right)\]
+Nessa fórmula, $V$ é igual ao volume do tronco, $h$ é a medida da altura do tronco, e $R$ e $r$ são, respectivamente, o raio da base maior e o raio da base menor do tronco do cone.
+
+A quantidade de potes que podem ser completamente preenchidos pelo doce produzido é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 7.
+  \item 45.
+  \item 71.
+  \item 79.
+  \item 101.
+\end{enumerate}
+\label{qe47}
+\end{blocoquestao}
+% ===== Questão 48 - [SAS/05/2019] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q148/05/2019]}}\label{qs48}
+Uma \textit{designer} de iluminação de interiores projetou um abajur com o formato de um cone circular reto. A iluminação desse abajur será feita por uma lâmpada de formato esférico com diâmetro de maior medida possível. A lâmpada deverá ficar totalmente inserida no cone, cujas medidas internas do diâmetro da base e da altura são, respectivamente, 32 cm e 63 cm, e a medida da geratriz é igual a 65 cm.
+
+A medida, em centímetro, do diâmetro dessa lâmpada é, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 20{,}5.
+  \item 21{,}4.
+  \item 24{,}8.
+  \item 25{,}4.
+  \item 26{,}2.
+\end{enumerate}
+\label{qe48}
+\end{blocoquestao}
+% ===== Questão 49 - [SAS/02/2017] - Questão 117 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q117/02/2017]}}\label{qs49}
+Em uma competição amadora de atletismo, o tempo foi medido com uma ampulheta de areia formada por dois cones circulares retos.
+
+\begin{center}
+  \includegraphics[width=0.45\linewidth]{figuras/SAS-02-2017-q117-enunciado.png}
+\end{center}
+
+No início da competição, toda a areia na parte de cima da ampulheta estava à altura de 16 cm em relação ao vértice central (figura 1). Em determinado instante, a altura da areia passou a 8 cm (figura 2).
+
+Nesse instante, do volume total de areia, a fração que restava para escoar correspondia a
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{1}{8}$
+  \item $\dfrac{1}{4}$
+  \item $\dfrac{1}{3}$
+  \item $\dfrac{1}{2}$
+  \item $\dfrac{7}{8}$
+\end{enumerate}
+\label{qe49}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Cone}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & C & 2 & A & 3 & A & 4 & C & 5 & C \\ \cline{1-10}
+6 & B & 7 & D & 8 & D & 9 & B & 10 & B \\ \cline{1-10}
+11 & B & 12 & D & 13 & B & 14 & D & 15 & D \\ \cline{1-10}
+16 & A & 17 & B & 18 & B & 19 & A & 20 & D \\ \cline{1-10}
+21 & D & 22 & B & 23 & B & 24 & D & 25 & A \\ \cline{1-10}
+26 & C & 27 & D & 28 & D & 29 & A & 30 & D \\ \cline{1-10}
+31 & C & 32 & D & 33 & C & 34 & B & 35 & C \\ \cline{1-10}
+36 & D & 37 & A & 38 & B & 39 & E & 40 & E \\ \cline{1-10}
+41 & E & 42 & B & 43 & C & 44 & C & 45 & D \\ \cline{1-10}
+46 & C & 47 & C & 48 & C & 49 & A \\ \cline{1-8}
+\end{longtable}
+
+
+\end{document}

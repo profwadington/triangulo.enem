@@ -1,0 +1,430 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{noto}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Lei dos Senos - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Poliedro/05/2026] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q148/05/2026]}}\label{qs1}
+Uma pessoa realiza treinos de corrida dando voltas em um parque com formato triangular. Antes, porém, ela faz um aquecimento, percorrendo, sem pausas e de ponta a ponta, o menor lado do parque em um trajeto de ida e volta, o que totaliza 960 m percorridos em 24 minutos. A figura a seguir apresenta o mapa do parque e as medidas de seus ângulos internos.
+
+\begin{center}
+  \includegraphics[width=7.3cm]{figuras/Poliedro-05-2026-q148-enunciado.png}
+\end{center}
+
+Sabe-se que, após o aquecimento, o treino principal dessa pessoa consiste em cinco voltas completas pelo perímetro do parque, realizadas com o dobro da velocidade média desenvolvida durante o aquecimento. Considere $\operatorname{sen}(40°) = 0{,}64$, $\operatorname{sen}(65°) = 0{,}90$ e $\operatorname{sen}(75°) = 0{,}96$.
+
+Nessas condições, ao longo do treino principal, essa pessoa percorre, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4{,}8 km em 1 hora.
+  \item 4{,}8 km em 2 horas.
+  \item 9{,}4 km em 1 hora e 57 minutos.
+  \item 9{,}4 km em 3 horas e 55 minutos.
+  \item 10{,}3 km em 2 horas e 21 minutos.
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [Bernoulli/05/2025] - Questão 179 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q179/05/2025]}}\label{qs2}
+Uma empresa de exploração petrolífera tem uma plataforma (representada pelo ponto P) distante 240 km, em linha reta, da sede em terra firme (representada pelo ponto S). Para acessar a plataforma a partir da terra firme é necessário, primeiro, ir de helicóptero até o porto de embarque (representado pelo ponto A) para, em seguida, viajar de barco até o ponto P, conforme apresentado na imagem a seguir:
+
+\begin{center}
+  \includegraphics[width=8.5cm]{figuras/Bernoulli-05-2025-q179-enunciado.png}
+\end{center}
+
+Uma vez que o custo da viagem de barco é de R\$ 1{,}15/km, enquanto a viagem de helicóptero tem custo de R\$ 1{,}80/km, a empresa criou uma nova rota para acessar a plataforma a partir da terra firme: ir de helicóptero até o novo porto (representado pelo ponto B), onde se pega um barco até a plataforma. Assim, foram feitos os cálculos do custo dessa nova rota, considerando $\sqrt{2} = 1{,}4$ e $\sqrt{3} = 1{,}7$, para calcular o valor economizado com transporte por viagem.
+
+Com a modificação citada, o valor economizado, em real, com transporte por viagem será igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10.
+  \item 12.
+  \item 45.
+  \item 63.
+  \item 84.
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+
+% ===== Questão 3 - [Poliedro/04/2024] - Questão 144 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q144/04/2024]}}\label{qs3}
+A geodésia é uma estrutura formada por uma malha de polígonos que, apesar de terem lados e vértices em comum, situam-se em planos distintos. Isso faz com que essa malha gere superfícies tridimensionais que, no caso das cúpulas geodésicas, distribuem o peso da estrutura uniformemente. Essa característica trouxe diversas vantagens no campo da Arquitetura.
+
+A imagem a seguir mostra uma claraboia na parte mais alta de uma estrutura geodésica utilizada como cobertura, com destaque para o triângulo isósceles ABC.
+
+\begin{center}
+  \includegraphics[width=10.4cm]{figuras/Poliedro-04-2024-q144-enunciado.png}
+\end{center}
+
+Sabe-se que AB = AC = 81 cm e que med($B\hat{A}C$) = 72°.
+
+Adote as aproximações sen(72°) ≅ 0{,}95 e sen(54°) ≅ 0{,}81.
+
+A melhor estimativa do comprimento, em centímetro, do lado $\overline{BC}$ dessa claraboia é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 69.
+  \item 85.
+  \item 95.
+  \item 105.
+  \item 108.
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 4 - [Bernoulli/07/2023] - Questão 160 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q160/07/2023]}}\label{qs4}
+Um fazendeiro deseja construir uma ponte sobre um córrego que passa pela sua fazenda. A partir de uma imagem de satélite, esboçou um desenho dessa ponte, que deve ser retilínea e ligar os pontos A e B. Para medir o comprimento que a ponte deverá possuir, o topógrafo responsável pela instalação da ponte localizou o ponto C, distante 2 m do ponto A, na mesma margem do córrego.
+
+No esboço do desenho, mostrado a seguir, o especialista destacou o triângulo ABC, indicando dois ângulos internos dessa figura: um de 30° e o outro de 45°.
+
+\begin{center}
+  \includegraphics[width=9.9cm]{figuras/Bernoulli-07-2023-q160-enunciado.png}
+\end{center}
+
+tem-se que o comprimento da ponte é de, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}4 m.
+  \item 2{,}0 m.
+  \item 2{,}8 m.
+  \item 3{,}4 m.
+  \item 5{,}6 m.
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 5 - [Poliedro/02/2023] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q150/02/2023]}}\label{qs5}
+Na figura a seguir, fora de escala, os pontos A, B e C representam os “marcos zero” de três cidades de um determinado estado brasileiro.
+
+\begin{center}
+  \includegraphics[width=6.1cm]{figuras/Poliedro-02-2023-q150-enunciado.png}
+\end{center}
+
+Sabe-se que a distância entre os marcos de A e de B é 1{,}2 vez maior do que a distância entre os marcos de A e de C.
+
+Nessas condições, o ângulo de medida $\theta$ no interior do triângulo ABC tem seno igual a:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{5}{6}$
+  \item $\dfrac{6}{5}$
+  \item $\dfrac{5\sqrt{61}}{61}$
+  \item $\dfrac{6\sqrt{61}}{61}$
+  \item $\dfrac{\sqrt{61}}{6}$
+\end{enumerate}
+\label{qe5}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 6 - [SAS/03/2023] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q148/03/2023]}}\label{qs6}
+A figura a seguir representa o esboço de um mapa, construído na escala 1 : 100\,000, que mostra a localização de três cidades, A, B e C, e destaca as estradas que as interligam.
+
+\begin{center}
+  \includegraphics[width=6.3cm]{figuras/SAS-03-2023-q148-enunciado.png}
+\end{center}
+
+Uma pessoa planeja realizar uma viagem percorrendo o perímetro do triângulo destacado no mapa. Antes de iniciar a viagem, ela decidiu calcular a distância total a ser percorrida e, nos cálculos, considerou que sen (45°) = 0{,}70, sen (75°) = 0{,}96 e sen (60°) = 0{,}86. Nesse caso, a distância aproximada a ser percorrida na viagem é, em km, de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 135.
+  \item 145.
+  \item 155.
+  \item 165.
+  \item 195.
+\end{enumerate}
+\label{qe6}
+\end{blocoquestao}
+
+% ===== Questão 7 - [Bernoulli/06/2022] - Questão 164 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q164/06/2022]}}\label{qs7}
+Um evento gastronômico foi programado para acontecer em uma praça circular, no interior da qual foram acomodados diversos estandes. Para auxiliar os visitantes, foram instalados três pontos de apoio A, B e C, localizados exatamente no limite da praça, de maneira que o triângulo ABC se encontra perfeitamente inscrito na circunferência que limita o evento.
+
+Sabe-se que, de cada ponto de apoio ao centro da praça, há um caminho reto para facilitar a locomoção dos visitantes. Além disso, BC = 40 m e $B\hat{A}C = 30°$.
+
+Nessas condições, a distância que um visitante percorre de um ponto de apoio ao centro dessa praça, seguindo o caminho reto, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 80 m.
+  \item 60 m.
+  \item 50 m.
+  \item 40 m.
+  \item 30 m.
+\end{enumerate}
+\label{qe7}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 8 - [SAS/03/2022] - Questão 157 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q157/03/2022]}}\label{qs8}
+Dois faróis A e B foram construídos em alto-mar a 600 m de distância um do outro. Um dos objetivos desses faróis é localizar navios cujos tripulantes pedem ajuda para que seja enviada uma embarcação de resgate. Quando os responsáveis por um dos faróis localizam um navio com pedido de ajuda, calculam o ângulo formado entre o segmento que liga o farol ao navio e o segmento que liga os dois faróis. Com isso, é possível determinar as distâncias de cada um dos faróis ao navio e decidir de qual dos dois será enviada a embarcação de resgate.
+
+Um navio localizado em um ponto C próximo a esses faróis precisou de ajuda. Ao serem determinados os ângulos entre eles, descobriu-se que BÂC = 75° e $A\hat{B}C = 45°$.
+
+Caso seja necessário, utilize 1{,}4 como aproximação para $\sqrt{2}$ e 1{,}7 como aproximação para $\sqrt{3}$.
+
+A embarcação de resgate será enviada a esse navio pelo farol mais próximo, que está a uma distância de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 476 m.
+  \item 510 m.
+  \item 680 m.
+  \item 714 m.
+  \item 840 m.
+\end{enumerate}
+\label{qe8}
+\end{blocoquestao}
+
+% ===== Questão 9 - [Bernoulli/06/2021] - Questão 158 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q158/06/2021]}}\label{qs9}
+No projeto de construção de uma ponte, foi apresentada a imagem a seguir, em que as estruturas laterais ABC e A'B'C' são triângulos congruentes.
+
+\begin{center}
+  \includegraphics[width=8cm]{figuras/Bernoulli-06-2021-q158-enunciado.png}
+\end{center}
+
+No projeto, foi especificado que o ângulo $B\hat{A}C$ será de 30°, o ângulo $A\hat{C}B$ será de 45° e o segmento $\overline{BC}$ terá medida igual a 10 m. Além disso, foi sugerida a inclusão de estruturas circulares circunscritas às estruturas laterais triangulares.
+
+Considerando que as estruturas circulares sejam incluídas na construção com as especificações sugeridas, o raio de uma dessas estruturas circulares será igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3 m.
+  \item 5 m.
+  \item 6 m.
+  \item 10 m.
+  \item 20 m.
+\end{enumerate}
+\label{qe9}
+\end{blocoquestao}
+% ===== Questão 10 - [Poliedro/05/2021] - Questão 164 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q164/05/2021]}}\label{qs10}
+Semanas após o casamento do filho caçula, um casal se mudou para um apartamento novo, menor e equidistante das casas dos dois filhos mais velhos, que também não moram mais com eles, e do filho recém-casado. A figura ilustra essa situação, em que o ponto P representa o novo apartamento, e os pontos A, B e C, as casas dos três filhos do casal.
+
+\begin{center}
+  \includegraphics[width=6cm]{figuras/Poliedro-05-2021-q164-enunciado.png}
+\end{center}
+
+Considere $\sqrt{3}=1{,}7$.
+
+A distância, em metro, do novo apartamento até a casa de cada um dos três filhos do casal é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1,500.
+  \item 2,000.
+  \item 3,000.
+  \item 4,500.
+  \item 6,000.
+\end{enumerate}
+\label{qe10}
+\end{blocoquestao}
+% ===== Questão 11 - [Somos/03/2021] - Questão 167 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q167/03/2021]}}\label{qs11}
+Amanda, uma nadadora iniciante, resolveu atravessar um rio perto da fazenda do seu tio. O trecho do rio, visto de cima, possui uma das margens horizontal e a outra inclinada em 30º, como mostra a figura. Como a correnteza estava muito forte, ela acabou não conseguindo atravessar o rio na direção correta, nadando em um ângulo de 60º.
+
+\begin{center}
+  \includegraphics[width=7.5cm]{figuras/Somos-03-2021-q167-enunciado.png}
+\end{center}
+
+Considere 1{,}7 como aproximação para $\sqrt{3}$.
+
+Sabendo que a largura do rio no ponto em que Amanda começou a travessia é de 20 metros, qual o trecho total que ela nadou?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 34{,}00 metros
+  \item 23{,}50 metros
+  \item 17{,}00 metros
+  \item 11{,}75 metros
+  \item 10{,}00 metros
+\end{enumerate}
+\label{qe11}
+\end{blocoquestao}
+% ===== Questão 12 - [Bernoulli/09/2020] - Questão 152 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q152/09/2020]}}\label{qs12}
+A imagem a seguir representa o mapa de uma região de um bairro formada por duas avenidas e duas ruas que ligam essas avenidas, antes e depois do cruzamento entre elas.
+
+\begin{center}
+  \includegraphics[width=0.4\linewidth]{figuras/Bernoulli-09-2020-q152-enunciado.png}
+\end{center}
+
+Uma pessoa sai do ponto A em direção ao ponto E sem parar, realizando o percurso ABCDE dos pontos no mapa sem que haja desvios dessa rota.
+
+Considerando $\sqrt{3} \cong 1{,}7$, a distância total aproximada percorrida por essa pessoa foi de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 793 m.
+  \item 831 m.
+  \item 852 m.
+  \item 876 m.
+  \item 940 m.
+\end{enumerate}
+\label{qe12}
+\end{blocoquestao}
+% ===== Questão 13 - [Poliedro/Digital 05/2020] - Questão 178 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q178/Digital 05/2020]}}\label{qs13}
+O trajeto de carro entre as cidades A e B pode ser feito por um motorista de duas maneiras distintas: por uma estrada retilínea que liga diretamente as duas cidades ou por um caminho mais longo, que passa pela cidade C e tem duas partes retilíneas, conforme o esquema a seguir.
+
+\begin{center}
+  \includegraphics[width=0.17\linewidth]{figuras/Poliedro-Digital-05-2020-q178-enunciado.png}
+\end{center}
+
+Como a estrada que liga A até B estava bloqueada para um reparo na pista, um motorista decidiu ir pelo trajeto mais longo; porém, quando estava na metade da primeira parte desse trajeto, ele precisou interromper a viagem e voltar para a cidade A, por conta de uma demanda urgente. Quando pôde retomar a viagem, ele soube, por meio de um aplicativo de transporte, que a pista que liga diretamente as cidades A e B havia sido reaberta, e, por isso, fez o trajeto até B pelo caminho mais curto. Se necessário, use $\text{sen}(15^\circ)=0{,}26$, $\text{sen}(45^\circ)=0{,}7$ e $\text{sen}(60^\circ)=0{,}87$.
+
+Considerando todos os deslocamentos, qual foi a distância, em quilômetro, percorrida por esse motorista?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 174
+  \item 227
+  \item 244
+  \item 314
+  \item 366
+\end{enumerate}
+\label{qe13}
+\end{blocoquestao}
+% ===== Questão 14 - [SAS/07/2020] - Questão 159 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q159/07/2020]}}\label{qs14}
+De forma simplificada, astrônomos buscam determinar a distância de uma estrela até o Sol a partir da construção de um triângulo, conforme ilustra a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=0.4\linewidth]{figuras/SAS-07-2020-q159-enunciado.png}
+\end{center}
+
+A medida do segmento $\overline{AB}$ ($d$) representa o diâmetro da órbita da Terra ao redor do Sol e, por se tratar de uma medida conhecida, é utilizada como linha de base. A partir de várias observações precisas, determinam-se as medidas angulares $\alpha$ e $\beta$.
+
+Desconsiderando as dimensões solares, a distância estrela-Sol pode ser expressa por
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{d \cdot \operatorname{sen}\alpha \cdot \operatorname{sen}\beta}{\cos(\alpha-\beta)}$
+  \item $\dfrac{d \cdot \cos\alpha \cdot \cos\beta}{\operatorname{sen}(\alpha+\beta)}$
+  \item $\dfrac{d \cdot \cos\alpha \cdot \cos\beta}{\cos(\alpha+\beta)}$
+  \item $\dfrac{d \cdot \operatorname{sen}\alpha \cdot \operatorname{sen}\beta}{\operatorname{sen}(\alpha+\beta)}$
+  \item $\dfrac{d \cdot \operatorname{sen}\alpha \cdot \operatorname{sen}\beta}{\operatorname{sen}(\alpha-\beta)}$
+\end{enumerate}
+\label{qe14}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Lei dos Senos}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & C & 2 & C & 3 & C & 4 & C & 5 & D \\ \cline{1-10}
+6 & B & 7 & D & 8 & A & 9 & D & 10 & C \\ \cline{1-10}
+11 & A & 12 & B & 13 & D & 14 & D \\ \cline{1-8}
+\end{longtable}
+
+
+\end{document}

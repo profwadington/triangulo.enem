@@ -1,0 +1,334 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{noto}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Geometria de Posição - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Bernoulli/00/2026] - Questão 164 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q164/00/2026]}}\label{qs1}
+Um marceneiro está construindo um caixote para armazenar alimentos. A figura mostra o momento em que ele anexa a peça P na estrutura.
+
+\begin{center}
+  \includegraphics[width=15.0cm]{figuras/Bernoulli-00-2026-q164-enunciado.png}
+\end{center}
+
+Considerando que a peça P, após anexada à estrutura, é representada pela reta $r$ e a peça Q, vista na imagem, é representada pela reta $s$, as retas $r$ e $s$, da maneira que são representadas no caixote, são
+
+\begin{enumerate}[label=\Alph*)]
+  \item concorrentes.
+  \item coincidentes.
+  \item coplanares.
+  \item paralelas.
+  \item reversas.
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [Somos/05/2025] - Questão 164 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q164/05/2025]}}\label{qs2}
+\begin{center}
+  \includegraphics[width=9.9cm]{figuras/Somos-05-2025-q164-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: www.shutterstock.com. Acesso em: 6 dez. 2020.\end{flushright}
+
+A imagem traz uma cobertura formada por vigas de madeira paralelas entre si, de largura desprezível. Com a luz do Sol, a sombra delas se projeta no chão em formato de segmentos de reta.
+
+Com a mudança na iluminação solar ao longo do dia, e desconsiderando os pilares de madeira perpendiculares que as sustentam, as sombras dessas vigas projetadas no chão também se alteram
+
+\begin{enumerate}[label=\Alph*)]
+  \item e, a cada ângulo de iluminação, têm formato de segmento de retas paralelas.
+  \item e, a cada ângulo de iluminação, têm formato de segmento de retas coincidentes.
+  \item e, a cada ângulo de iluminação, têm formato de segmento de retas concorrentes oblíquas.
+  \item e, a cada ângulo de iluminação, podem ter formato de segmento de retas paralelas ou concorrentes oblíquas.
+  \item e, a cada ângulo de iluminação, podem ter formato de segmento de retas paralelas ou concorrentes sob qualquer ângulo.
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+
+% ===== Questão 3 - [SAS/06/2024] - Questão 137 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q137/06/2024]}}\label{qs3}
+Em uma oficina de Geometria, foram construídos alguns origamis para facilitar a compreensão das posições relativas entre retas, como o paralelismo e o perpendicularismo. Um dos origamis construídos na oficina foi o do panda, cuja sequência de dobras está indicada a seguir.
+
+\begin{center}
+  \includegraphics[width=10.5cm]{figuras/SAS-06-2024-q137-enunciado1.png}
+\end{center}
+
+Após a realização do quarto passo, os participantes da oficina foram orientados a desdobrar totalmente a folha utilizada para, assim, identificar segmentos paralelos e perpendiculares.
+
+Nessa etapa, quantos segmentos paralelos entre si foram formados a partir das dobraduras?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2
+  \item 3
+  \item 5
+  \item 6
+  \item 7
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+
+% ===== Questão 4 - [Poliedro/03/2023] - Questão 171 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q171/03/2023]}}\label{qs4}
+Ao lado de um prédio em construção, um guindaste eleva verticalmente uma caixa-d’água cúbica, por meio de um cabo de aço preso ao objeto. Durante esse processo, que é realizado de maneira bem lenta para evitar acidentes, a caixa-d’água permanece sempre equilibrada, sem rotacionar ou pender para os lados. Além disso, enquanto o objeto é içado, os raios solares incidem perpendicularmente em relação ao solo plano e horizontal.
+
+Nessas condições, para que a sombra projetada pela caixa-d’água sobre o solo tenha formato quadrado, é necessário e suficiente que
+
+\begin{enumerate}[label=\Alph*)]
+  \item quatro arestas da caixa sejam paralelas ao solo.
+  \item uma das diagonais da caixa seja perpendicular ao solo.
+  \item seis vértices da caixa determinem dois planos distintos paralelos ao solo.
+  \item três vértices distintos da mesma face determinem um plano paralelo ao solo.
+  \item dois planos determinados por faces distintas da caixa sejam perpendiculares ao solo.
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 5 - [Somos/02/2022] - Questão 159 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q159/02/2022]}}\label{qs5}
+Em uma partida de futebol, cada equipe inicia com 11 jogadores titulares e mais uma quantidade de substitutos, que podem entrar em campo no decorrer do jogo, desde que trocados com os titulares. Veja a regra de como um jogador substituído (em condições normais) deve sair da partida:
+
+O jogador a ser substituído, exceto se já houver saído, deve receber autorização do árbitro para sair do campo de jogo e deve sair pelo ponto mais próximo da linha delimitadora do campo.
+
+\begin{flushright}\footnotesize Disponível em: www.conteudo.cbf.com.br. Acesso em: 31 out. 2021 (adaptado).\end{flushright}
+
+Os jogadores P, Q, R, S e T não estão jogando bem e, por isso, algum deles será substituído. No momento da substituição, a localização deles em campo era a seguinte:
+
+\begin{center}
+  \includegraphics[width=10.9cm]{figuras/Somos-02-2022-q159-enunciado.png}
+\end{center}
+
+Sabendo que a linha delimitadora de um campo de futebol forma um retângulo e o substituído saiu por algum ponto do segmento a, ele pode ser o jogador
+
+\begin{enumerate}[label=\Alph*)]
+  \item P, apenas.
+  \item P e Q, apenas.
+  \item P, Q e R, apenas.
+  \item P, Q, R e S, apenas.
+  \item P, Q, R, S e T.
+\end{enumerate}
+\label{qe5}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 6 - [Somos/03/2022] - Questão 143 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q143/03/2022]}}\label{qs6}
+Thayná fez uma caminhada em um parque e, ao analisar o trajeto percorrido, percebeu que andou em linha reta até fazer uma curva, de alguns metros, e retornou por outro caminho, também em linha reta e sem curvas, chegando no ponto de partida.
+
+Qual das figuras representa o trajeto que Thayná fez?
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-03-2022-q143-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-03-2022-q143-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-03-2022-q143-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-03-2022-q143-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-03-2022-q143-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe6}
+\end{blocoquestao}
+
+% ===== Questão 7 - [SAS/03/2020] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q137/03/2020]}}\label{qs7}
+Em busca de inovação e apelo estético, arquitetos e projetistas de objetos exploram as formas geométricas de diversos sólidos. A imagem a seguir ilustra um abajur cujo sólido de referência utilizado em sua criação foi um prisma reto de base quadrada.
+
+\begin{center}
+  \includegraphics[width=0.3\linewidth]{figuras/SAS-03-2020-q137-enunciado.png}
+\end{center}
+
+Segundo a posição dos pontos na imagem, as retas suportes dos segmentos CD e EF são, entre si,
+
+\begin{enumerate}[label=\Alph*)]
+  \item reversas.
+  \item paralelas.
+  \item ortogonais.
+  \item concorrentes.
+  \item perpendiculares.
+\end{enumerate}
+\label{qe7}
+\end{blocoquestao}
+% ===== Questão 8 - [Poliedro/01/2019] - Questão 71 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q71/01/2019]}}\label{qs8}
+Uma placa de alumínio foi cortada em forma de losango para a confecção de um suporte lateral para livros. A figura a seguir apresenta algumas especificações desse corte.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/Poliedro-01-2019-q71-enunciado.png}
+\end{center}
+
+Depois de cortada, a placa será dobrada sobre a linha pontilhada $\overline{BD}$ de modo que os triângulos ABD e CBD fiquem perpendiculares um ao outro, formando um diedro reto.
+
+Considerando que $\sqrt{2} \cong 1{,}4$ e $\sqrt{3} \cong 1{,}7$, após a placa ser dobrada, a distância entre os vértices A e C será igual a, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 14 cm.
+  \item 17 cm.
+  \item 20 cm.
+  \item 24 cm.
+  \item 34 cm.
+\end{enumerate}
+\label{qe8}
+\end{blocoquestao}
+% ===== Questão 9 - [SAS/03/2019] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q148/03/2019]}}\label{qs9}
+Ponto de fuga é um conceito utilizado na geometria perspectiva no qual a imagem a ser visualizada direciona suas paralelas para um ponto em comum, ou seja, é o ponto que representa a interseção de duas ou mais retas paralelas.
+
+As imagens a seguir representam prismas de base quadrada em diferentes perspectivas.
+
+\begin{center}
+  \includegraphics[width=0.9\linewidth]{figuras/SAS-03-2019-q148-enunciado.png}
+\end{center}
+
+Os prismas das imagens possuem arestas paralelas que deixam a impressão de que irão se encontrar em um ponto, este ponto é o ponto de fuga. As figuras 1, 2 e 3 possuem, respectivamente, um, dois e três pontos de fuga.
+
+Dentre as imagens a seguir, aquela que possui o maior número de pontos de fuga é:
+
+\begin{center}
+\textbf{A)} \includegraphics[height=2.3cm]{figuras/SAS-03-2019-q148-alternativaA.png} \hspace{0.3cm}
+\textbf{B)} \includegraphics[height=2.3cm]{figuras/SAS-03-2019-q148-alternativaB.png} \hspace{0.3cm}
+\textbf{C)} \includegraphics[height=2.3cm]{figuras/SAS-03-2019-q148-alternativaC.png} \hspace{0.3cm}
+\textbf{D)} \includegraphics[height=2.3cm]{figuras/SAS-03-2019-q148-alternativaD.png} \hspace{0.3cm}
+\textbf{E)} \includegraphics[height=2.3cm]{figuras/SAS-03-2019-q148-alternativaE.png}
+\end{center}
+\label{qe9}
+\end{blocoquestao}
+% ===== Questão 10 - [Poliedro/01/2018] - Questão 66 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q66/01/2018]}}\label{qs10}
+A figura a seguir representa uma grande escultura metálica em forma de octaedro regular cuja aresta $\overline{AB}$ está presa a uma base de concreto. Essa escultura está instalada em uma praça pública no centro da cidade onde mora o artista plástico criador da obra.
+
+\begin{center}
+  \includegraphics[width=0.32\linewidth]{figuras/Poliedro-01-2018-q66-enunciado.png}
+\end{center}
+
+Com o passar dos anos, algumas arestas enferrujaram, sendo necessário substituí-las. Após uma verificação técnica, foi constatado que apenas as arestas reversas à aresta $\overline{AB}$ deveriam ser trocadas.
+
+Assim, o número de arestas originais que permanecerão na escultura será igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2.
+  \item 4.
+  \item 6.
+  \item 8.
+  \item 10.
+\end{enumerate}
+\label{qe10}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Geometria de Posição}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & E & 2 & A & 3 & E & 4 & D & 5 & B \\ \cline{1-10}
+6 & D & 7 & A & 8 & D & 9 & E & 10 & D \\ \cline{1-10}
+\end{longtable}
+
+
+\end{document}

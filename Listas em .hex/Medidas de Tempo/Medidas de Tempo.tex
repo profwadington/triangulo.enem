@@ -1,0 +1,1274 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{noto}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Medidas de Tempo - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Somos/04/2026] - Questão 140 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q140/04/2026]}}\label{qs1}
+A Maratona do Rio 2023 tem um novo rei e uma nova rainha. O queniano Josphat Kiprotich e a etíope Zinash Debebe foram os grandes vencedores da prova de 42{,}195 km, sendo que Kiprotich ainda bateu o recorde da competição, concluindo o percurso em 2h13min29s -- dois segundos mais rápido do que a marca anterior. [\ldots]
+
+Na prova feminina, Zinash Debebe cruzou a linha de chegada com 2 h 36 min, mas o recorde permanece com a também etíope Kebebush Yisma Zewode Mariam, que no ano passado terminou a prova em 2h34min33s.
+
+\begin{flushright}\footnotesize Disponível em: https:/\allowbreak{}/\allowbreak{}ge.\allowbreak{}globo.\allowbreak{}com/\allowbreak{}eu-atleta/\allowbreak{}corridas-e-eventos/\allowbreak{}noticia/\allowbreak{}2023/\allowbreak{}06/\allowbreak{}11/\allowbreak{}maratona-do-rio-2023-queniano-bate-recorde-da-prova.\allowbreak{}ghtml.\allowbreak{} Acesso em: 26 set. 2023.\end{flushright}
+
+A diferença de tempo entre o vencedor da prova masculina e a primeira colocada na prova feminina na Maratona Rio 2023 foi de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 22min11s.
+  \item 22min31s.
+  \item 23min11s.
+  \item 23min29s.
+  \item 23min31s.
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [Bernoulli/01/2025] - Questão 140 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q140/01/2025]}}\label{qs2}
+A ginasta brasileira Rebeca Andrade, que conquistou 4 medalhas nos Jogos Olímpicos de Paris, em 2024, precisou se dedicar diariamente para conquistar esses títulos. Em conversa com o jornalista da Olympics.com, o treinador de Rebeca, Chico Porath, contou como é a rotina de treinos do time brasileiro:
+
+\begin{center}
+  \includegraphics[width=9.9cm]{figuras/Bernoulli-01-2025-q140-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://olympics.com\textgreater{}. Acesso em: 10 out. 2024. [Fragmento adaptado]\end{flushright}
+
+Sabe-se que essa rotina se repete durante seis dias por semana, totalizando 313 dias por ano, e que as Olimpíadas ocorrem de 4 em 4 anos, sendo que a preparação para o evento acontece nesse intervalo.
+
+Considerando essa rotina, quantas horas de treino, sem incluir as fisioterapias e a preparação física, a seleção brasileira realiza durante os quatro anos de preparação para as Olimpíadas?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1\,565
+  \item 1\,878
+  \item 4\,382
+  \item 5\,634
+  \item 6\,260
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+
+% ===== Questão 3 - [Bernoulli/03/2025] - Questão 175 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q175/03/2025]}}\label{qs3}
+Em uma certa lavanderia, os clientes podem escolher entre três tipos de ciclos de lavagem: rápido para roupas pouco sujas, normal para roupas de uso diário ou pesado para roupas muito sujas. Cada ciclo é dividido em duas partes: lavagem e secagem, que são executadas em sequência, sem intervalos. Os tipos de ciclo e os tempos necessários para cada uma de suas partes estão apresentados na tabela a seguir:
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Ciclo} & \textbf{Tempo de lavagem (min)} & \textbf{Tempo de secagem (min)} \\ \hline
+Rápido & 30 & 40 \\ \hline
+Normal & 60 & 80 \\ \hline
+Pesado & 90 & 120 \\ \hline
+\end{tabular}
+\end{center}
+
+Em um teste de manutenção, três máquinas, cada uma operando em cada tipo de ciclo, começaram a operar no mesmo horário e foram mantidas ligadas, alternando entre lavagem e secagem, até que todas as três iniciassem o ciclo de lavagem conjuntamente e fosse finalizado o teste.
+
+O tempo total, em hora, necessário para a realização desse teste foi de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2.
+  \item 3.
+  \item 4.
+  \item 5.
+  \item 7.
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+
+% ===== Questão 4 - [Bernoulli/04/2025] - Questão 143 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q143/04/2025]}}\label{qs4}
+\begin{center}\textbf{O que é aniversário da poupança?}\end{center}
+
+\begin{center}\textbf{Como calcular a rentabilidade?}\end{center}
+
+A poupança é uma das aplicações mais conhecidas entre os brasileiros. Porém, a maioria não sabe como funciona a rentabilidade da poupança, sendo que o aniversário da poupança é um dos aspectos principais na forma de retorno. Em resumo, o aniversário da poupança é uma data mensal em que a aplicação rende. Desse modo, cada depósito que você faz na poupança tem como data de aniversário o dia em que você colocou o dinheiro lá. Por exemplo, se você fizer um depósito no dia 10 de março, essa aplicação irá render sempre no dia 10. Se você fizer uma aplicação no dia 11 e outra no dia 12, cada um dos depósitos irá render nos respectivos dias 11 e 12.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://investidorsardinha.r7.com\textgreater{}. Acesso em: 10 ago. 2023. [Fragmento]\end{flushright}
+
+Marcos fez um investimento na poupança no dia 5 de abril, uma quarta-feira. Como o mês de abril possui 30 dias, o primeiro aniversário desse investimento será em uma
+
+\begin{enumerate}[label=\Alph*)]
+  \item segunda-feira.
+  \item terça-feira.
+  \item quarta-feira.
+  \item quinta-feira.
+  \item sexta-feira.
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+
+% ===== Questão 5 - [Evolucional/01/2025] - Questão 174 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q174/01/2025]}}\label{qs5}
+Em um restaurante fast-food os pedidos são feitos por meio de cinco máquinas, em que os próprios clientes escolhem o pedido e realizam o pagamento, para depois aguardarem o pedido ser feito e, então, receberem o pedido. Em um dado instante, o tempo gasto para cada pedido na primeira máquina é igual a 3 minutos e 25 segundos, as demais máquinas seguem, sequencialmente, com um aumento de 30 segundos da máquina anterior e têm quantidade de clientes nas filas como mostrado na tabela.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Máquina} & 1 & 2 & 3 & 4 & 5 \\ \hline
+\textbf{Clientes na fila} & 6 & 5 & 5 & 5 & 4 \\ \hline
+\end{tabular}
+\end{center}
+
+Um cliente, ao chegar ao restaurante no instante indicado, visando esperar o menor tempo possível, deverá se dirigir à máquina
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 2.
+  \item 3.
+  \item 4.
+  \item 5.
+\end{enumerate}
+\label{qe5}
+\end{blocoquestao}
+% ===== Questão 6 - [Evolucional/08/2025] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q179/08/2025]}}\label{qs6}
+A coleta de lixo de um bairro segue um cronograma semanal, em que alguns dias são coletados lixos orgânicos (O), lixos recicláveis (R) e lixos eletrônicos (E), no mesmo horário, como indica a tabela abaixo.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+\textbf{Dia} & Segunda & Terça & Quarta & Quinta & Sexta & Sábado & Domingo \\ \hline
+\textbf{Tipos} & O, R & R & O, E & O & O, R & X & O \\ \hline
+\end{tabular}
+\end{center}
+
+Um morador desse bairro viajará no próximo mês, que se inicia em uma quarta-feira, partindo de sua casa antes da coleta de lixo do dia 20 e retornando no dia 22 do mesmo mês, antes da coleta. Para que o lixo não acumule em sua casa, ele deseja saber quais tipos de lixo serão coletados enquanto estiver viajando.
+
+Durante a ausência do morador, a coleta recolherá lixos
+
+\begin{enumerate}[label=\Alph*)]
+  \item orgânicos, recicláveis e eletrônicos.
+  \item orgânicos e recicláveis, apenas.
+  \item orgânicos e eletrônicos, apenas.
+  \item orgânicos, apenas.
+  \item recicláveis, apenas.
+\end{enumerate}
+\label{qe6}
+\end{blocoquestao}
+% ===== Questão 7 - [Somos/06/2025] - Questão 176 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q176/06/2025]}}\label{qs7}
+O quadro a seguir apresenta os tempos de prova dos três primeiros colocados no Grande Prêmio Brasil de Fórmula 1 2024.
+
+\begin{center}
+  \includegraphics[width=10.4cm]{figuras/Somos-06-2025-q176-enunciado.png}
+\end{center}
+
+No quadro é informado o tempo completo do 1$^{o}$ colocado, M. Verstappen, que foi de 2 horas, 6 minutos e 54{,}430 segundos, e quanto tempo, depois dele, chegou cada um dos demais.
+
+Com base nesse quadro, conclui-se que o tempo de prova do 3$^{o}$ colocado, P. Gasly, foi de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2 h 06 min 57{,}485 s.
+  \item 2 h 07 min 16{,}962 s.
+  \item 2 h 07 min 17{,}362 s.
+  \item 2 h 07 min 36{,}239 s.
+  \item 2 h 07 min 36{,}439 s.
+\end{enumerate}
+\label{qe7}
+\end{blocoquestao}
+
+% ===== Questão 8 - [Somos/03/2025] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q177/03/2025]}}\label{qs8}
+Você sabia que, dependendo do país, existem diferentes modos de escrever as datas? [...] Por exemplo, no Brasil escreve-se dia/mês/ano. [...] Por outro lado, no Japão escreve-se ano/mês/dia.
+
+\begin{flushright}\footnotesize CASTELLI, I. Disponível em: www.megacurioso.com.br/historia-e- geografia/71532-veja-como-as-pessoas-escrevem-as-datas-em- diferentes-paises-do-mundo.htm. Acesso em: 9 nov. 2021.\end{flushright}
+
+Ao visitar uma loja de produtos orientais no Brasil, uma senhora consulta a data de validade dos alimentos e encontra na embalagem de um produto japonês a inscrição 20220212 sem as barras ou pontos separando dia, mês e ano. Confusa, ela acredita que o alimento é próprio para consumo até o dia 20 do mês em que está, janeiro de 2022.
+
+Levando em conta o padrão de representação das datas no país de origem do produto, quantos dias a mais, em relação à data que a senhora acredita estar marcada, o alimento ainda estará próprio para o consumo?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 22
+  \item 23
+  \item 33
+  \item 312
+  \item 316
+\end{enumerate}
+\label{qe8}
+\end{blocoquestao}
+
+% ===== Questão 9 - [SAS/01/2025] - Questão 164 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q164/01/2025]}}\label{qs9}
+A Etiópia é um país no extremo leste africano, localizado na região conhecida como Chifre Africano. A nação tem um calendário próprio, que começa no dia 11 de setembro do calendário gregoriano. O calendário etíope tem doze meses de 30 dias e um mês com apenas 6 ou 5 dias, dependendo se é ou não é ano bissexto.
+
+O ano de 2016 do calendário gregoriano corresponde ao ano 2008 do calendário etíope.
+
+\begin{flushright}\footnotesize Disponível em: https://revistagalileu.globo.com. Acesso em: 2 out. 2024 (adaptado).\end{flushright}
+
+Uma pessoa que nasceu no primeiro dia de 2008 do calendário etíope calculou corretamente a data correspondente, no calendário gregoriano, ao dia do seu 13º aniversário no calendário etíope. O calendário gregoriano é adotado em diversos países ao redor do mundo, inclusive no Brasil.
+
+Considere que os calendários etíope e gregoriano têm anos bissextos a cada 4 anos.
+
+A data do calendário gregoriano obtida por essa pessoa foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10 de setembro de 2021.
+  \item 12 de setembro de 2021.
+  \item 10 de setembro de 2029.
+  \item 11 de setembro de 2029.
+  \item 12 de setembro de 2029.
+\end{enumerate}
+\label{qe9}
+\end{blocoquestao}
+
+% ===== Questão 10 - [Bernoulli/01/2024] - Questão 165 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q165/01/2024]}}\label{qs10}
+A maior escadaria do mundo fica ao lado do plano inclinado da Montanha Niesen, na Suíça, e possui 11\,673 degraus. Essa escadaria só fica aberta ao público uma vez por ano, apenas para uma competição. Nos outros dias, somente o pessoal da manutenção do plano inclinado tem acesso à escada.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.estadosecapitaisdobrasil.com\textgreater{}. Acesso em: 19 out. 2023.\end{flushright}
+
+Um atleta planejou subir a maior escadaria do mundo a um ritmo de 3 degraus por segundo.
+
+Dessa maneira, no ritmo proposto, o tempo necessário, em minuto, para subir essa escadaria será de, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 20.
+  \item 65.
+  \item 162.
+  \item 195.
+  \item 486.
+\end{enumerate}
+\label{qe10}
+\end{blocoquestao}
+
+% ===== Questão 11 - [Bernoulli/03/2024] - Questão 167 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q167/03/2024]}}\label{qs11}
+O ideal é que o aluno reserve 5 minutos de descanso a cada 30 minutos de estudo, para realizar atividades secundárias que o auxiliem a assimilar o conteúdo e recuperar suas energias.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https:/\allowbreak{}/\allowbreak{}vestibular.\allowbreak{}mundoeducacao.\allowbreak{}uol.\allowbreak{}com.\allowbreak{}br\textgreater{}.\allowbreak{} Acesso em: 3 jan. 2024 (Adaptação).\end{flushright}
+
+Uma estudante, preparando-se para um concurso, adotou uma rotina de estudos seguindo essa recomendação de descanso com a realização de atividades secundárias intercaladas com o tempo de estudo. Ela seguiu essa rotina por 40 dias, estudando, em todos os dias da semana, uma média de 7 horas por dia, intercaladas pelo período de descanso proposto, que não engloba o período de sono nem o de lazer.
+
+Considerando essa rotina de estudo, ao longo dos 40 dias, o tempo dedicado por essa estudante ao descanso, com a realização de atividades secundárias, foi de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 46 h e 40 min.
+  \item 23 h e 20 min.
+  \item 6 h e 40 min.
+  \item 4 h e 12 min.
+  \item 1 h e 10 min.
+\end{enumerate}
+\label{qe11}
+\end{blocoquestao}
+
+% ===== Questão 12 - [Bernoulli/04/2024] - Questão 174 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q174/04/2024]}}\label{qs12}
+Em 1582, o papa Gregório reorganizou as datas e mudou o dia bissexto, que era 24 de fevereiro, para o dia 29 de fevereiro. Com o apoio do astrônomo Christopher Clavius, o papa ainda determinou que o dia posterior a 4 de outubro de 1582 fosse 15 de outubro daquele mesmo ano, para diminuir a diferença de 11 dias que havia sido gerada desde o período juliano (no qual o ano bissexto ocorria de 3 em 3 anos). Alguns chamam os dias adicionados entre essas datas de “dias que nunca existiram”.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://www.ufmg.br\textgreater{}. Acesso em: 2 fev. 2024.\end{flushright}
+
+Sabe-se que o dia 4 de outubro de 1582 ocorreu em uma quinta-feira e que o calendário gregoriano trata-se do mesmo vigente no Brasil atualmente.
+
+Em que dia da semana ocorreu o 1º de janeiro de 1583 no calendário gregoriano?
+
+\begin{enumerate}[label=\Alph*)]
+  \item Segunda-feira.
+  \item Terça-feira.
+  \item Sexta-feira.
+  \item Sábado.
+  \item Domingo.
+\end{enumerate}
+\label{qe12}
+\end{blocoquestao}
+
+% ===== Questão 13 - [Bernoulli/04/2024] - Questão 176 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q176/04/2024]}}\label{qs13}
+Para manter uma rotina de exercícios físicos, uma pessoa planejou se exercitar caminhando nos dias pares de cada mês, descansando nos dias ímpares e nos domingos. Assim, para se exercitar, ela não caminhava no primeiro dia do mês, caminhava no segundo dia do mês, não caminhava no terceiro dia do mês, caminhava no quarto dia do mês, e seguia esse processo só o interrompendo se o dia da sua caminhada fosse domingo.
+
+Sabendo que o último mês se iniciou em um sábado e teve trinta dias, quantos dias essa pessoa se exercitou caminhando nesse mês?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 18
+  \item 15
+  \item 12
+  \item 10
+  \item 8
+\end{enumerate}
+\label{qe13}
+\end{blocoquestao}
+
+% ===== Questão 14 - [Bernoulli/05/2024] - Questão 173 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q173/05/2024]}}\label{qs14}
+\begin{center}\textbf{Método Pomodoro de estudo}\end{center}
+
+O Método Pomodoro é um método de gerenciamento de tempo baseado em períodos de 25 minutos de estudo ou trabalho focado, interrompidos por intervalos curtos de 5 minutos. Após quatro períodos de trabalho focado consecutivos, são geralmente feitos intervalos mais longos, que podem variar de 15 a 30 minutos. Cada bloco de 25 minutos de estudo é chamado de pomodoro, palavra italiana que significa “tomate”.
+
+\begin{flushright}\footnotesize PUC MINAS. Método Pomodoro de estudo: saiba como essa técnica ajuda estudantes a criar rotina de estudos. Disponível em: \textless{}https://conexao.pucminas.br\textgreater{}. Acesso em: 11 mar. 2024.\end{flushright}
+
+Samanta e Alice se reuniram para estudarem juntas para o vestibular usando o Método Pomodoro, com algumas
+
+3
+
+adaptações. Samanta decidiu que faria intervalos longos com do tempo de trabalho focado, o qual, por sua vez, teria a
+
+5
+
+duração regular. Alice, por sua vez, decidiu adaptar tanto o tempo de trabalho focado quanto o intervalo curto do método,
+
+6 7
+
+multiplicando as suas durações usuais por . O intervalo longo, por sua vez, teria do tempo dos intervalos curtos adotados
+
+5 3
+
+por ela (tempo após a adaptação).
+
+Colocando o método em prática, com as adaptações determinadas, certo dia elas decidiram começar a estudar às 13h, combinando que a última a terminar os estudos trancaria a sala assim que finalizasse as tarefas.
+
+Sabendo que cada uma delas encerrou as tarefas ao final do oitavo tempo de trabalho focado, a hora em que a sala foi trancada foi às
+
+\begin{enumerate}[label=\Alph*)]
+  \item 16h05min.
+  \item 16h50min.
+  \item 17h05min.
+  \item 17h20min.
+  \item 17h50min.
+\end{enumerate}
+\label{qe14}
+\end{blocoquestao}
+
+% ===== Questão 15 - [Poliedro/04/2024] - Questão 164 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q164/04/2024]}}\label{qs15}
+Um paciente deu entrada em um hospital com náusea e vômito e, após a consulta com um médico, foi acomodado em um quarto para receber soro intravenoso. Ao lado de seu leito, há um aparelho que controla o volume de soro ministrado em função do tempo. Na tela do dispositivo, além do horário atual (10:59), são informados também o volume total inicial de soro (VTI = 400 mL) receitado ao paciente, a vazão com que o soro é liberado (64 mL/h) e o tempo restante para a administração do soro ser concluída (1h40min), como mostra a imagem a seguir.
+
+\begin{center}
+  \includegraphics[width=10.6cm]{figuras/Poliedro-04-2024-q164-enunciado.png}
+\end{center}
+
+As informações do aparelho permitem estimar o horário em que o soro começou a ser ministrado nesse paciente. Esse horário é mais próximo de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2:15.
+  \item 4:30.
+  \item 4:45.
+  \item 6:15.
+  \item 6:30.
+\end{enumerate}
+\label{qe15}
+\end{blocoquestao}
+
+% ===== Questão 16 - [Somos/05/2024] - Questão 171 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q171/05/2024]}}\label{qs16}
+É comum que os valores de determinadas ações sofram alterações durante o período de um dia. A tabela a seguir apresenta as variações de duas ações no período de 8 h até 12 h. Um comprador analisou o comportamento dos valores dessas ações a fim de decidir em qual delas seria mais vantajoso investir. Caso a ação 2 ficasse com o valor acima do valor da ação 1 durante três horas, no máximo. Diante disso, após analisar a tabela, ele decidiu comprar a ação 2 ao meio-dia.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Horário} & \textbf{Ação 1} & \textbf{Ação 2} \\ \hline
+8 h & R\$ 80{,}00 & R\$ 85{,}00 \\ \hline
+8 h 32 min & R\$ 83{,}48 & R\$ 83{,}02 \\ \hline
+9 h 12 min & R\$ 79{,}50 & R\$ 79{,}48 \\ \hline
+10 h 4 min & R\$ 98{,}35 & R\$ 99{,}10 \\ \hline
+11 h 37 min & R\$ 98{,}70 & R\$ 98{,}65 \\ \hline
+12 h & R\$ 96{,}11 & R\$ 97{,}01 \\ \hline
+\end{tabular}
+\end{center}
+
+A partir da compra, quantos minutos faltariam para que o comprador desistisse da ação 2?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 32
+  \item 55
+  \item 115
+  \item 125
+  \item 148
+\end{enumerate}
+\label{qe16}
+\end{blocoquestao}
+
+% ===== Questão 17 - [SAS/05/2024] - Questão 138 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q138/05/2024]}}\label{qs17}
+Para estudar um bioma marinho, um oceanógrafo está planejando realizar 45 mergulhos, um em cada maré alta, pois muitos peixes se deslocam para áreas costeiras nesse momento. Sabendo que as marés altas ocorrem, aproximadamente, a cada 12{,}5 horas, o estudioso escolheu um período em que a primeira maré alta ocorrerá às 01h00 da manhã e planeja mergulhar de forma sucessiva em todas as marés altas a partir desse horário durante o estudo.
+
+Considere que cada mergulho tem duração de 30 minutos.
+
+Se seguir como planejado, quantos dias consecutivos de mergulho esse estudo terá?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 21
+  \item 22
+  \item 23
+  \item 24
+  \item 25
+\end{enumerate}
+\label{qe17}
+\end{blocoquestao}
+
+% ===== Questão 18 - [Bernoulli/00/2023] - Questão 158 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q158/00/2023]}}\label{qs18}
+Como converter as semanas de gravidez em meses?
+
+Hoje em dia a gravidez é contada em semanas, mas nem sempre foi assim. Antigamente não eram semanas de gravidez, e sim meses de gravidez. As semanas de gravidez podem sim ser contadas em meses, basta seguir um raciocínio.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Meses} & \textbf{Semanas} \\ \hline
+1º mês & 1 a 4 semanas \\ \hline
+2º mês & 5 a 8 semanas \\ \hline
+3º mês & 9 a 12 semanas \\ \hline
+4º mês & 13 a 16 semanas \\ \hline
+5º mês & 17 a 21 semanas \\ \hline
+6º mês & 22 a 26 semanas \\ \hline
+7º mês & 27 a 30 semanas \\ \hline
+8º mês & 31 a 35 semanas \\ \hline
+9º mês & 36 a 40 semanas \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://www.trocandofraldas.com.br\textgreater{}. Acesso em: 26 jul. 2019 (Adaptação).\end{flushright}
+
+Sabe-se, também, que há uma outra organização do tempo de gestação: em trimestres.
+
+De acordo com a organização de tempo da tabela, o intervalo de semanas referente ao segundo trimestre de gravidez ocorre da
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1ª à 3ª semana.
+  \item 1ª à 12ª semana.
+  \item 4ª à 6ª semana.
+  \item 13ª à 26ª semana.
+  \item 27ª à 40ª semana.
+\end{enumerate}
+\label{qe18}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 19 - [Bernoulli/01/2023] - Questão 164 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q164/01/2023]}}\label{qs19}
+Para se deslocar de sua casa até a escola, um estudante calcula que leva menos de duas horas indo de carro contratado por um aplicativo de transporte, contabilizando o tempo para percorrer o caminho até o instante em que desembarca em frente a sua escola.
+
+Em um dia atípico, houve um acidente no caminho que ele costuma realizar, que deixou o trânsito mais lento que o habitual, de maneira que ele levou 150 minutos para percorrer o mesmo caminho e desembarcar em frente a sua escola. Qual é o número racional que correspondente ao tempo, em hora, que o estudante gastou para chegar à escola nesse dia?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}6
+  \item 1{,}2
+  \item 1{,}5
+  \item 2{,}2
+  \item 2{,}5
+\end{enumerate}
+\label{qe19}
+\end{blocoquestao}
+
+% ===== Questão 20 - [Bernoulli/01/2023] - Questão 167 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q167/01/2023]}}\label{qs20}
+Uma influenciadora digital usa a seguinte estratégia de criação de vídeos: para vídeos curtos, de 1 minuto, nos primeiros 20 segundos ela faz uma chamada que tem como objetivo despertar a curiosidade do seu público; nos 30 segundos restantes, ela explica o tema e, nos segundos finais, ela conclui sua fala.
+
+Para vídeos longos, de 15 minutos, ela segue a mesma estratégia, dividindo o seu roteiro em três partes, seguindo a mesma proporção de tempo dos vídeos curtos.
+
+Sendo assim, o tempo de conclusão nos vídeos longos dessa influenciadora digital será de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5’ 00’’.
+  \item 2’ 50’’.
+  \item 2’ 30’’.
+  \item 2’ 05’’.
+  \item 0’ 10’’.
+\end{enumerate}
+\label{qe20}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 21 - [Somos/01/2023] - Questão 164 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q164/01/2023]}}\label{qs21}
+Um programa de TV tem início às 20 h e, em seu formato original, tem três blocos, de 22 minutos cada, separados por intervalos para propagandas de 2 minutos e 30 segundos cada um. O patrocinador desse programa resolveu aumentar o investimento nesse entretenimento e, para isso, pediu ao seu diretor que reformulasse o tempo de duração do programa. O diretor decidiu reduzir os intervalos em 30 segundos cada e aumentar os blocos em 5 minutos e 30 segundos cada um, pois assim a visibilidade do patrocinador seria maior.
+
+Se o horário de início do programa não sofreu alteração, em qual horário ele terminará após as mudanças realizadas?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 21 h 6 min
+  \item 21 h 12 min
+  \item 21 h 22 min 30 s
+  \item 21 h 26 min 30 s
+  \item 21 h 28 min 30 s
+\end{enumerate}
+\label{qe21}
+\end{blocoquestao}
+
+% ===== Questão 22 - [Somos/04/2023] - Questão 161 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q161/04/2023]}}\label{qs22}
+Uma vendedora trabalha de segunda a sexta-feira, das 9 h às 18 h, com uma hora de intervalo para o almoço, e, aos sábados, das 8 h às 13 h. Em certo mês de setembro, iniciado em um sábado, o salário dessa vendedora foi de R\$ 1\,665{,}00.
+
+Nesse mês, qual foi, aproximadamente, seu rendimento por hora trabalhada?
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 8{,}12
+  \item R\$ 8{,}33
+  \item R\$ 8{,}63
+  \item R\$ 9{,}00
+  \item R\$ 9{,}25
+\end{enumerate}
+\label{qe22}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 23 - [SAS/03/2023] - Questão 140 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q140/03/2023]}}\label{qs23}
+Uma agência responsável pelo monitoramento espacial de corpos celestes em determinada região está planejando a observação de um evento astronômico raro: três cometas – Alpha, Beta e Gama – passarão no céu terrestre em um mesmo dia. Sabe-se que a passagem do cometa Alpha ocorre a cada 45 anos, do cometa Beta, a cada 120 anos, e do cometa Gama, a cada 90 anos. A última aparição conjunta desses corpos ocorreu no ano de 1675.
+
+Para garantir uma infraestrutura adequada ao porte do evento, essa agência planeja encomendar a construção de um grande telescópio, que deverá ser entregue até, no máximo, dois anos antes da passagem dos cometas, em tempo hábil para ser testado. Cinco empresas de engenharia enviaram suas propostas à agência, conforme listado no quadro a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Empresa} & \textbf{Data de entrega do telescópio} \\ \hline
+I & 1 de setembro de 2031 \\ \hline
+II & 10 de janeiro de 2032 \\ \hline
+III & 5 de março de 2035 \\ \hline
+IV & 16 de novembro de 2037 \\ \hline
+V & 21 de julho de 2038 \\ \hline
+\end{tabular}
+\end{center}
+
+A agência escolherá a proposta cuja entrega mais se aproxime da data limite de aquisição, sem ultrapassá-la. A proposta escolhida deve ser a da empresa
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe23}
+\end{blocoquestao}
+
+% ===== Questão 24 - [Bernoulli/02/2022] - Questão 172 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q172/02/2022]}}\label{qs24}
+Para um melhor atendimento dos clientes e distribuição dos vendedores, uma empresa organizou seu showroom de maneira que ele comportasse, no máximo, um cliente a cada 15 m$^{2}$. Sabe-se que esse showroom tem 60 m$^{2}$ e funciona das 9h às 18h em dias úteis, tendo um controle na entrada para que não entrem clientes além do limite máximo estabelecido. Além disso, os clientes só entram no showroom em grupos cuja quantidade de clientes é a máxima possível.
+
+Nessas condições, se cada grupo de clientes permanece, em média, 12 minutos nessa área, o número máximo de clientes que essa empresa consegue atender no showroom, em um dia útil, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 160.
+  \item 180.
+  \item 200.
+  \item 208.
+  \item 225.
+\end{enumerate}
+\label{qe24}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 25 - [Poliedro/04/2022] - Questão 140 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q140/04/2022]}}\label{qs25}
+Um jovem foi recém-contratado para auxiliar em serviços diversos na cozinha de um restaurante. A primeira tarefa dele no novo trabalho foi descascar 100 batatas e foi concluída em um tempo total de 1 hora e 20 minutos.
+
+Nessas condições, o tempo médio que o jovem teve para descascar cada batata foi de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 48 segundos.
+  \item 50 segundos.
+  \item 1 minuto e 15 segundos.
+  \item 1 minuto e 20 segundos.
+  \item 1 minuto e 25 segundos.
+\end{enumerate}
+\label{qe25}
+\end{blocoquestao}
+% ===== Questão 26 - [Poliedro/04/2022] - Questão 176 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q176/04/2022]}}\label{qs26}
+A cerimônia de formatura de uma universitária será realizada em um auditório situado a 180 km da casa de seus pais, que também estarão presentes no evento. Como são esperados muitos convidados para a cerimônia, a formanda recomendou a seus pais que chegassem com meia hora de antecedência em relação ao início do evento, programado para as 19h, a fim de conseguirem assentos mais próximos do palco.
+
+Sabe-se que o casal demora 45 minutos para se arrumar e sair de casa, que a velocidade média do carro em que trafegam até o local da cerimônia é de 72 km/h e que o tempo que eles levam para estacionar o carro e adentrar o auditório é de 25 minutos.
+
+Com base nessas informações, o horário em que os pais dessa universitária devem começar a se arrumar para chegarem na cerimônia no horário recomendado é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 14h50min.
+  \item 15h00min.
+  \item 15h20min.
+  \item 16h00min.
+  \item 16h30min.
+\end{enumerate}
+\label{qe26}
+\end{blocoquestao}
+% ===== Questão 27 - [Somos/01/2022] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q150/01/2022]}}\label{qs27}
+Depois de sua festa de aniversário, Juliana precisa lavar todos os utensílios de sua cozinha, como pratos, talheres, panelas e copos, antes de dormir. Ela tem uma máquina de lavar louça cujo ciclo mais rápido leva 57 minutos para realizar cada lavagem. Para lavar tudo que foi utilizado na festa, ela observou que vai precisar de três ciclos do tipo mais rápido.
+
+Ela constatou que leva 5 minutos para encher e 9 minutos para esvaziar a lava-louças. Assim que colocar o último ciclo para lavar, ela pode ir para cama.
+
+Se Juliana começou a encher a primeira máquina de louças às 19 h 32 min, ela estará liberada para dormir às
+
+\begin{enumerate}[label=\Alph*)]
+  \item 21 h 03 min.
+  \item 21 h 41 min.
+  \item 21 h 54 min.
+  \item 21 h 59 min.
+  \item 22 h 03 min.
+\end{enumerate}
+\label{qe27}
+\end{blocoquestao}
+
+% ===== Questão 28 - [Somos/04/2022] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q155/04/2022]}}\label{qs28}
+Os ônibus de certa empresa possuem dois pontos de partida, um na rodoviária da cidade A e outro na rodoviária da cidade B. A viagem entre as duas cidades leva 2{,}5 horas em condições normais, independentemente da rodoviária da qual partem. Sessenta minutos após um dos ônibus sair da rodoviária da cidade A, ele cruza com outro ônibus que partiu da rodoviária da cidade B, ambos com a mesma velocidade média.
+
+Considerando as viagens em condições normais, quanto tempo antes o ônibus que saiu da cidade B iniciou sua viagem em relação ao outro ônibus com que cruzou na estrada?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 150
+  \item 120
+  \item 90
+  \item 60
+  \item 30
+\end{enumerate}
+\label{qe28}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 29 - [Somos/05/2022] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q136/05/2022]}}\label{qs29}
+Em corridas de rua, mais comum do que utilizar a velocidade em km/h de cada atleta, é utilizar o ritmo, ou pace, para expressar o tempo necessário para que cada atleta percorra 1 km.
+
+Considerando um atleta amador correndo a um ritmo de 6 minutos por quilômetro e um profissional a 20 km/h, qual a diferença de tempo entre os dois para completar uma prova de 10 km?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 30 minutos
+  \item 40 minutos
+  \item 1 hora e 10 minutos
+  \item 1 hora e 40 minutos
+  \item 2 horas e 20 minutos
+\end{enumerate}
+\label{qe29}
+\end{blocoquestao}
+
+% ===== Questão 30 - [Bernoulli/01/2021] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q163/01/2021]}}\label{qs30}
+Em uma escola de natação, existem torneios semanais entre os atletas para comparação de desempenhos. O nadador cuja soma dos tempos obtidos nas semanas de um mês for a menor será o melhor classificado daquele mês.
+
+A tabela a seguir mostra o tempo obtido por cinco atletas nas quatro semanas de um mês.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\multirow{2}{*}{\textbf{Atleta}} & \multicolumn{4}{c|}{\textbf{Tempo em minuto}} \\ \cline{2-5}
+ & \textbf{Semana 1} & \textbf{Semana 2} & \textbf{Semana 3} & \textbf{Semana 4} \\ \hline
+A & 02:33 & 03:01 & 02:45 & 02:28 \\ \hline
+B & 04:01 & 03:23 & 02:33 & 03:54 \\ \hline
+C & 05:00 & 03:50 & 04:38 & 04:32 \\ \hline
+D & 03:45 & 03:50 & 03:35 & 03:28 \\ \hline
+E & 05:00 & 03:00 & 05:10 & 04:48 \\ \hline
+\end{tabular}
+\end{center}
+
+A partir dos dados da tabela, o atleta melhor classificado nesse mês é o
+
+\begin{enumerate}[label=\Alph*)]
+  \item A.
+  \item B.
+  \item C.
+  \item D.
+  \item E.
+\end{enumerate}
+\label{qe30}
+\end{blocoquestao}
+% ===== Questão 31 - [Bernoulli/03/2021] - Questão 154 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q154/03/2021]}}\label{qs31}
+No trajeto entre as cidades A e B há três trechos distintos: 10 km de via urbana, 20 km de estrada de terra e 120 km de rodovia. A figura a seguir, fora de escala, ilustra essas distâncias e também a velocidade média desenvolvida em cada um desses trechos por um determinado veículo:
+
+\begin{center}
+  \includegraphics[width=12cm]{figuras/Bernoulli-03-2021-q154-enunciado.png}
+\end{center}
+
+O tempo total, em minuto, gasto por esse veículo no deslocamento entre as cidades A e B, segundo as condições dadas, foi igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 80.
+  \item 90.
+  \item 130.
+  \item 150.
+  \item 180.
+\end{enumerate}
+\label{qe31}
+\end{blocoquestao}
+% ===== Questão 32 - [Poliedro/05/2021] - Questão 162 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q162/05/2021]}}\label{qs32}
+Geralmente, quando se inicia o uso de um antibiótico, o paciente apresenta sintomas como dor e febre. Com as primeiras doses do medicamento, as bactérias mais frágeis começam a ser eliminadas, e os sintomas melhoram. Porém, se o paciente suspende o uso do antibiótico nesse momento, as bactérias mais fortes que continuam vivas começam a se multiplicar novamente, e os sintomas reaparecem. Além disso, como as novas bactérias provêm de microrganismos mais resistentes, é possível que o mesmo medicamento não tenha mais eficácia contra a infecção.
+
+\begin{flushright}\footnotesize Disponível em: https://bvsms.saude.gov.br. Acesso em: 9 maio 2021.\end{flushright}
+
+Como parte do tratamento contra uma infecção bacteriana, um médico prescreveu ao seu paciente o uso de um antibiótico vendido apenas em caixas com 32 doses. Além disso, em relação à dosagem, ficou definido que uma dose do medicamento deveria ser tomada a cada período de 7 horas, até que se esgotassem as doses de duas caixas inteiras.
+
+Com base nessas informações, se o paciente tomar a primeira dose do antibiótico às 11 h da manhã de uma segunda-feira e seguir rigorosamente o tratamento, de acordo com a prescrição médica, a última dose do medicamento será tomada em um(a)
+
+\begin{enumerate}[label=\Alph*)]
+  \item segunda-feira, ao meio-dia.
+  \item terça-feira, às 7 h da noite.
+  \item quarta-feira, às 8 h da noite.
+  \item sexta-feira, às 8 h da noite.
+  \item sábado, às 3 h da manhã.
+\end{enumerate}
+\label{qe32}
+\end{blocoquestao}
+% ===== Questão 33 - [SAS/01/2021] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q145/01/2021]}}\label{qs33}
+Existem dois tipos principais de plataformas de petróleo no mar: as de perfuração e as de produção. As do primeiro grupo servem para encontrar o óleo em poços ainda não explorados, uma tarefa nada fácil. As plataformas de produção, por sua vez, entram em cena quando um poço já foi descoberto e está pronto para ser explorado. Sempre há cerca de 150 funcionários trabalhando na plataforma. Eles passam 14 dias no mar e depois ganham 21 dias de folga em terra firme.
+
+\begin{flushright}\footnotesize Disponível em: https://www.super.abril.com.br. Acesso em: 25 set. 2020.\end{flushright}
+
+Considere que um novo funcionário de uma plataforma de petróleo iniciou seu trabalho no dia 1º de agosto de 2018 e entrou de férias, pela primeira vez, no dia 1º de abril 2020.
+
+Durante esse período, a quantidade de dias que esse funcionário passou no mar foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item 238.
+  \item 243.
+  \item 252.
+  \item 357.
+  \item 358.
+\end{enumerate}
+\label{qe33}
+\end{blocoquestao}
+% ===== Questão 34 - [SAS/01/2021] - Questão 147 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q147/01/2021]}}\label{qs34}
+Nesta quarta-feira (27 de maio), a SpaceX e a NASA lançarão a Demo-2, primeira missão tripulada desenvolvida por uma empresa privada, com os astronautas Bob Behnken e Doug Hurley a bordo da cápsula Crew Dragon, rumo à Estação Espacial Internacional (ISS). Hurley e Behnken sabem quando irão decolar, mas não sabem quando retornarão para casa. A duração da Demo-2, originalmente prevista para uma ou duas semanas, está em aberto e será decidida pela NASA quando os astronautas estiverem a bordo da ISS. Entre as possibilidades está uma missão de 30 a até 120 dias.
+
+\begin{flushright}\footnotesize RIGUES, Rafael. SpaceX lança astronautas ao espaço nesta semana; saiba como assistir. Olhar Digital, 25 maio 2020. Disponível em: https://www.olhardigital.com.br. Acesso em: 22 set. 2020. (adaptado)\end{flushright}
+
+Considerando o tempo máximo da missão e que os astronautas retornariam no dia imediatamente após a conclusão, qual seria a data de retorno da Demo-2?
+
+\begin{enumerate}[label=\Alph*)]
+  \item Sábado, 27 de junho de 2020.
+  \item Sexta-feira, 26 de junho de 2020.
+  \item Sexta-feira, 27 de setembro de 2020.
+  \item Sexta-feira, 25 de setembro de 2020.
+  \item Quinta-feira, 24 de setembro de 2020.
+\end{enumerate}
+\label{qe34}
+\end{blocoquestao}
+% ===== Questão 35 - [SAS/04/2021] - Questão 174 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q174/04/2021]}}\label{qs35}
+Marta e Paulo treinam em uma academia de musculação diariamente. Em certo dia, ambos iniciaram as suas atividades ao mesmo tempo e cada um seguiu sua respectiva ficha de treinamento. As fichas estão apresentadas a seguir.
+
+\begin{center}
+{\small Aluno(a): Marta \quad Objetivo: Hipertrofia \quad Ergometria: Elíptico \quad Tempo: 20 min}
+
+\begin{center}
+{\small
+\begin{tabular}{|c|c|>{\centering\arraybackslash}p{3cm}|>{\centering\arraybackslash}p{3cm}|}
+\hline
+\textbf{Exercício} & \textbf{Número de séries} & \textbf{Número de repetições por série} & \textbf{Descanso após cada série (em s)} \\ \hline
+Agachamento livre & 4 & 12 & 40 \\ \hline
+Extensora & 4 & 12 & 40 \\ \hline
+\textit{Leg press} 45° & 4 & 12 & 40 \\ \hline
+\textit{Hack} 45° & 4 & 12 & 40 \\ \hline
+Adutora & 3 & 20 & 40 \\ \hline
+Panturrilha & 3 & 20 & 40 \\ \hline
+\end{tabular}}
+\end{center}
+
+{\small Aluno(a): Paulo \quad Objetivo: Hipertrofia \quad Ergometria: Esteira \quad Tempo: 15 min}
+
+\begin{center}
+{\small
+\begin{tabular}{|c|c|>{\centering\arraybackslash}p{3cm}|>{\centering\arraybackslash}p{3cm}|}
+\hline
+\textbf{Exercício} & \textbf{Número de séries} & \textbf{Número de repetições por série} & \textbf{Descanso após cada série (em s)} \\ \hline
+Supino reto & 3 & 15 & 45 \\ \hline
+Supino inclinado & 3 & 15 & 45 \\ \hline
+\textit{Peck deck} & 3 & 15 & 45 \\ \hline
+Abdução de ombro & 3 & 15 & 45 \\ \hline
+Flexão de ombro & 3 & 15 & 45 \\ \hline
+Tríceps \textit{pulley} & 3 & 15 & 45 \\ \hline
+Tríceps corda & 3 & 15 & 45 \\ \hline
+\end{tabular}}
+\end{center}
+\end{center}
+
+Considere que cada repetição leva 1 s para ser concluída, que não houve perdas consideráveis de tempo entre os exercícios, que, após a última série do treino, não há descanso e que aquele que finalizar primeiro o seu treino irá aguardar o outro.
+
+Em relação à conclusão do treino, pode-se afirmar que
+
+\begin{enumerate}[label=\Alph*)]
+  \item Paulo finalizou o treino primeiro e ficou esperando Marta por um tempo superior a 4 min.
+  \item Marta finalizou o treino primeiro e ficou esperando Paulo por, aproximadamente, 1 min.
+  \item Paulo finalizou o treino primeiro e ficou esperando Marta por cerca de 4 min.
+  \item Marta finalizou o treino em exatos 39 min e 52 s.
+  \item Paulo finalizou o treino em exatos 36 min.
+\end{enumerate}
+\label{qe35}
+\end{blocoquestao}
+% ===== Questão 36 - [Poliedro/Digital 05/2020] - Questão 146 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q146/Digital 05/2020]}}\label{qs36}
+O diretor de uma empresa fez uma viagem de negócios de São Paulo para Bangcoc, na Tailândia; contudo, devido à longa distância entre as duas cidades, a viagem foi dividida em dois trechos: São Paulo-Paris e Paris-Bangcoc. No primeiro trecho, o diretor saiu de São Paulo às 17 h (hora local), voou 11 horas e chegou em Paris às 8 h (hora local). Em seguida, ele fez uma conexão de 6 horas antes de deixar Paris e voar mais 11 horas para Bangcoc.
+
+Sabe-se que a diferença entre os fusos horários de Bangcoc e São Paulo é de 10 horas, bem como que Bangcoc está a leste de Paris, que, por sua vez, está a leste de São Paulo.
+
+Em qual horário local o diretor chegou em Bangcoc?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1 h
+  \item 5 h
+  \item 7 h
+  \item 8 h
+  \item 11 h
+\end{enumerate}
+\label{qe36}
+\end{blocoquestao}
+% ===== Questão 37 - [SAS/02/2020] - Questão 138 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q138/02/2020]}}\label{qs37}
+O Instituto Brasileiro de Geografia e Estatística (IBGE) disponibiliza, em seu \textit{site}, um aplicativo que informa a projeção da população do Brasil em tempo real. A imagem mostra a projeção exibida no \textit{site} às 6h12min20s do dia 28 de setembro de 2019.
+
+{\small Projeção da população do Brasil e das Unidades da Federação}
+
+\begin{center}
+  \includegraphics[width=0.6\linewidth]{figuras/SAS-02-2020-q138-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: https://www.ibge.gov.br. Acesso em: 28 set. 2019.\end{flushright}
+
+Considere que a população brasileira aumenta, em média, em um indivíduo a cada vinte segundos.
+
+Do instante exibido no aplicativo até as 6h12min20s do dia 29 de setembro de 2019, quantas pessoas foram acrescidas à população do Brasil?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1,728,000
+  \item 86,400
+  \item 4,320
+  \item 1,440
+  \item 72
+\end{enumerate}
+\label{qe37}
+\end{blocoquestao}
+% ===== Questão 38 - [SAS/03/2020] - Questão 146 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q146/03/2020]}}\label{qs38}
+Com a chegada do verão, um jovem decidiu se matricular em uma academia e treinar todos os dias após sair do trabalho. Ao conversar com o instrutor, definiu seu objetivo e um plano de treinamento diário, constituído por alongamento, corrida e musculação.
+
+O instrutor propôs 10 minutos de alongamento, 15 minutos de corrida e séries de 9 exercícios de musculação. Cada exercício tem duração de 3 minutos e, entre um exercício e outro, há um intervalo de 30 segundos. Além disso, entre uma série e outra, há um intervalo de 1 minuto.
+
+Sabendo que serão realizadas três séries de exercícios, o tempo de treino, em minuto, proposto pelo instrutor para esse jovem é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 52.
+  \item 95.
+  \item 106.
+  \item 120.
+  \item 136.
+\end{enumerate}
+\label{qe38}
+\end{blocoquestao}
+% ===== Questão 39 - [SAS/03/2020] - Questão 171 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q171/03/2020]}}\label{qs39}
+Em algumas artes marciais, existem graduações por faixas de cores distintas. O jiu-jítsu, por exemplo, possui graduações que vão da faixa branca (primeira) à vermelha (última), podendo haver, dentro de cada faixa, graduações internas, chamadas de divisas, que são aplicadas somente para alunos da categoria a partir de 16 anos. As faixas dos alunos dessa categoria seguem esta ordem: branca, azul, roxa, marrom, preta, preta/vermelha, branca/vermelha e vermelha. A partir do início do treino, as exigências de tempo mínimo para a graduação da faixa branca até a faixa preta são descritas no esquema a seguir.
+
+\begin{center}
+  \includegraphics[width=0.4\linewidth]{figuras/SAS-03-2020-q171-enunciado.png}
+\end{center}
+
+A faixa preta ainda possui uma ponteira vermelha na qual são colocadas as divisas de acordo com o tempo de faixa preta, com um máximo de seis divisas: uma a uma, as três primeiras são obtidas a cada 3 anos, e as três seguintes, a cada 5 anos. A próxima graduação, para a faixa preta/vermelha, ocorre após 7 anos, com graduação para a branca/vermelha após mais 7 anos, e, por fim, após 10 anos, obtém-se a faixa vermelha.
+
+Considere que um aluno que nasceu em outubro de 1996 e que começou a praticar jiu-jítsu em julho de 2013 treine sem interrupção, obtendo as graduações de faixa nas margens mínimas de tempo estipuladas.
+
+Nessas condições, esse aluno receberá a faixa vermelha aos
+
+\begin{enumerate}[label=\Alph*)]
+  \item 72 anos.
+  \item 71 anos.
+  \item 70 anos.
+  \item 69 anos.
+  \item 54 anos.
+\end{enumerate}
+\label{qe39}
+\end{blocoquestao}
+% ===== Questão 40 - [SAS/05/2020] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q155/05/2020]}}\label{qs40}
+O FPS -- fator de proteção solar -- é o índice que determina por quanto tempo um indivíduo pode expor-se ao sol sem que a pele fique bronzeada. Em outras palavras, é o número que indica o nível de proteção que um determinado produto oferece contra os raios ultravioletas. Por exemplo, um indivíduo que usa um filtro solar com FPS 15 levará 15 vezes mais tempo para ficar com a pele bronzeada do que se estivesse com a pele sem proteção exposta ao sol.
+
+O quadro a seguir apresenta, respectivo para cada tipo de pele, o tempo máximo (t), em minuto, durante o qual um indivíduo pode expor-se sem proteção ao sol contra os raios solares e sem que a pele dele fique bronzeada.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Tipo de pele do indivíduo} & \textbf{Tempo (t)} \\ \hline
+Branco & 24 \\ \hline
+Amarelo & 31 \\ \hline
+Pardo & 48 \\ \hline
+Preto & 66 \\ \hline
+\end{tabular}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: http://www.ufrrj.br. Acesso em: 18 mar. 2020. (adaptado)\end{flushright}
+
+Considere que um indivíduo com o tipo de pele amarelo utiliza um filtro solar com FPS 8.
+
+O intervalo máximo entre uma aplicação e outra de filtro solar que esse indivíduo precisará fazer é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3 h e 2 min.
+  \item 4 h e 8 min.
+  \item 4 h e 13 min.
+  \item 6 h e 24 min.
+  \item 8 h e 48 min.
+\end{enumerate}
+\label{qe40}
+\end{blocoquestao}
+% ===== Questão 41 - [Bernoulli/01/2019] - Questão 172 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q172/01/2019]}}\label{qs41}
+O povo inca possuía dois calendários: o calendário lunar, que determinava as festas religiosas, e o calendário solar, que determinava os períodos de plantio e de colheita.
+
+Em um desses calendários, o ano era subdividido em 12 meses, de 27 dias cada um, mais quatro dias. No nosso calendário, os meses de janeiro, março, maio, julho, agosto, outubro e dezembro possuem 31 dias cada e os demais meses possuem 30 dias, com exceção do mês de fevereiro, que pode ter 28 ou 29 dias.
+
+Se considerarmos que ambos os calendários têm o mesmo dia de início do ano e que o mês de fevereiro possui 28 dias, o último dia do calendário inca corresponderia, no nosso calendário, ao dia
+
+\begin{enumerate}[label=\Alph*)]
+  \item 28 de outubro.
+  \item 12 de novembro.
+  \item 24 de novembro.
+  \item 02 de dezembro.
+  \item 15 de dezembro.
+\end{enumerate}
+\label{qe41}
+\end{blocoquestao}
+% ===== Questão 42 - [Bernoulli/01/2019] - Questão 178 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q178/01/2019]}}\label{qs42}
+Renata irá comprar as passagens aéreas para uma viagem de férias. No \textit{site} da companhia há várias opções de voos. Renata tem problema de circulação sanguínea e por isso segue a recomendação médica de não ultrapassar 360 minutos de voo. Além disso, ela optará pelo melhor preço da passagem.
+
+As opções oferecidas pela companhia estão no quadro a seguir:
+
+\begin{center}
+{\small
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Voo} & \textbf{Partida: Belo Horizonte – Confins (CNF)} & \textbf{Chegada: Fortaleza (FOR)} & \textbf{Duração} & \textbf{Preço} \\ \hline
+2181 & 06:45 & 10:35 & 4:50 (1 Conexão) & R\$ 1,304{,}05 \\ \hline
+1321 & 07:40 & 14:55 & 8:15 (1 Conexão) & R\$ 1,239{,}05 \\ \hline
+1305 & 10:00 & 16:45 & 7:45 (1 Conexão) & R\$ 1,212{,}05 \\ \hline
+1705 & 18:50 & 22:25 & 5:35 (1 Conexão) & R\$ 1,584{,}05 \\ \hline
+2183 & 19:25 & 23:59 & 5:34 (1 Conexão) & R\$ 1,419{,}05 \\ \hline
+\end{tabular}}
+\end{center}
+
+O número do voo escolhido por ela foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2181.
+  \item 1321.
+  \item 1305.
+  \item 1705.
+  \item 2183.
+\end{enumerate}
+\label{qe42}
+\end{blocoquestao}
+% ===== Questão 43 - [Bernoulli/03/2019] - Questão 149 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q149/03/2019]}}\label{qs43}
+No \textit{Guinnes World Records}, existe a descrição de uma lâmpada centenária que fica na unidade dos bombeiros da cidade de Livermore, na California (EUA). A lâmpada foi confeccionada em 1897 pela Shelby Eletronic Company, e o fundador da empresa, Adolphe Chaillet, era um dos concorrentes de Thomas Edson. No dia 18 de junho de 2018, ela completou 117 anos de funcionamento ininterruptos. Atualmente, as lâmpadas de LED duram em média 40,000 horas, as fluorescentes 6,000 horas, e as incandescentes, como a centenária, 1,200 horas.
+
+\begin{flushright}\footnotesize Disponível em: <https://www.bbc.com/>. Acesso em: 26 dez. 2018 (Adaptação).\end{flushright}
+
+Considerando-se o ano com 360 dias, a lâmpada centenária possui um número de horas várias vezes maior que as demais, sendo, portanto, equivalente a, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 35 lâmpadas de LED.
+  \item 84 lâmpadas incandescentes.
+  \item 168 lâmpadas fluorescentes.
+  \item 269 lâmpadas incandescentes.
+  \item 842 lâmpadas fluorescentes.
+\end{enumerate}
+\label{qe43}
+\end{blocoquestao}
+% ===== Questão 44 - [Bernoulli/04/2019] - Questão 154 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q154/04/2019]}}\label{qs44}
+Mônica começou a ler um livro de 360 páginas numa segunda-feira às 10h da manhã. No primeiro dia de leitura, ela leu 3 páginas a cada dois minutos, por um período de 2 horas. Como ela se interessou muito pelo livro, resolveu, a partir do segundo dia, passar a ler 3 horas por dia, todos os dias, sempre iniciando às 10h e, para aumentar sua absorção da leitura, ela decidiu se concentrar mais e passou seu ritmo para 2 páginas a cada 3 minutos.
+
+Ela terminou de ler o livro em uma
+
+\begin{enumerate}[label=\Alph*)]
+  \item terça-feira, às 11h30min.
+  \item terça-feira, às 12h00min.
+  \item terça-feira, às 13h30min.
+  \item quarta-feira, às 11h30min.
+  \item quarta-feira, às 12h00min.
+\end{enumerate}
+\label{qe44}
+\end{blocoquestao}
+% ===== Questão 45 - [SAS/03/2019] - Questão 162 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q162/03/2019]}}\label{qs45}
+Devido ao fuso horário, uma pessoa que sai da cidade de São Paulo às 8h40 da terça-feira aterrissa em Tóquio às 18h05 da quarta-feira, mas, após acertar seu relógio, observa que já são 6h05 da quinta-feira, no horário do Japão.
+
+Um empresário que mora em Tóquio possui negócios em São Paulo. Em sua agenda, está prevista uma viagem de trabalho até a capital paulista, por isso, ele pegará um voo com duração de 44 horas e 25 minutos.
+
+Se o voo desse empresário sai de Tóquio às 13h50 do domingo, considerando o horário local de São Paulo, ele irá aterrissar às
+
+\begin{enumerate}[label=\Alph*)]
+  \item 11:15 da segunda-feira.
+  \item 22:15 da segunda-feira.
+  \item 23:15 da segunda-feira.
+  \item 10:15 da terça-feira.
+  \item 22:15 da terça-feira.
+\end{enumerate}
+\label{qe45}
+\end{blocoquestao}
+% ===== Questão 46 - [SAS/06/2019] - Questão 156 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q156/06/2019]}}\label{qs46}
+O 17º Campeonato Mundial de Atletismo foi planejado para ter dez dias de duração, com a maratona feminina como primeira atração, que teve a largada programada para as 23h59, no horário de Doha (no Brasil são seis horas mais cedo). O campeonato termina no dia 6 de outubro e, de acordo com a tradição, com a disputa dos revezamentos masculino e feminino de $4 \times 400$ m.
+
+\begin{flushright}\footnotesize Disponível em: https://www.contrarelogio.com.br. Acesso em: 12 fev. 2019. (adaptado)\end{flushright}
+
+Considere que uma emissora brasileira exibe, depois de cada 30 minutos de transmissão do evento, intervalos de 2 minutos com propagandas comerciais.
+
+Para não perder nenhum detalhe do evento, um fã de atletismo calculou que o momento ideal para pegar comida na cozinha é, exatamente, no começo do segundo intervalo comercial, que, no Brasil, ocorreu às
+
+\begin{enumerate}[label=\Alph*)]
+  \item 17h59.
+  \item 18h29.
+  \item 18h31.
+  \item 18h59.
+  \item 19h01.
+\end{enumerate}
+\label{qe46}
+\end{blocoquestao}
+% ===== Questão 47 - [SAS/01/2018] - Questão 166 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q166/01/2018]}}\label{qs47}
+Neste domingo (15/10/2017), à 0h, os ponteiros dos relógios deverão ser adiantados em uma hora. Tradição desde 1985, o horário de verão vai vigorar até a 0h de 18 de fevereiro de 2018 nas regiões Sul, Sudeste e Centro-Oeste. No ano passado, o horário de verão durou um total de 126 dias e gerou, devido à redução no consumo de energia elétrica, uma economia de R\$ 159{,}5 milhões.
+
+\begin{flushright}\footnotesize BRASIL. Tradição há 32 anos, horário de verão 2017/18 começa neste domingo. 13 out. 2017. Disponível em: http://www.brasil.gov.br. Acesso em: 12 nov. 2017. (adaptado)\end{flushright}
+
+A notícia informa sobre o início do horário de verão de 2017 e a economia gerada no horário de verão de 2016. Suponha que, anualmente, a economia estimada seja proporcional ao número de dias do horário de verão.
+
+Nessas condições, em relação ao ano anterior, a economia gerada no horário de verão de 2017 foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item menor, pois a quantidade de dias foi menor.
+  \item menor, pois a quantidade de dias foi maior.
+  \item igual, pois a quantidade de dias foi igual.
+  \item maior, pois a quantidade de dias foi menor.
+  \item maior, pois a quantidade de dias foi maior.
+\end{enumerate}
+\label{qe47}
+\end{blocoquestao}
+% ===== Questão 48 - [SAS/05/2018] - Questão 164 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q164/05/2018]}}\label{qs48}
+Um DJ está criando \textit{playlists} com várias músicas mixadas em seu computador. Ele precisa converter 90 arquivos de áudio para o formato MP3, e o programa que utiliza para realizar esse processo leva 12 segundos para converter cada arquivo.
+
+O tempo necessário para que o programa converta todos os arquivos de áudio é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3 minutos.
+  \item 18 minutos.
+  \item 30 minutos.
+  \item 1{,}8 hora.
+  \item 3 horas.
+\end{enumerate}
+\label{qe48}
+\end{blocoquestao}
+% ===== Questão 49 - [SAS/01/2017] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q136/01/2017]}}\label{qs49}
+Uma das formas de fazer contagem de dias é, por exemplo, traçar segmentos em uma parede ou em outra superfície qualquer. Suponha que uma pessoa se perdeu em uma região montanhosa e que, ao longo do tempo, enquanto aguardava o resgate, marcou traços em uma rocha, conforme a figura a seguir, sendo que cada traço corresponde a dois dias.
+
+\begin{center}
+  \includegraphics[width=0.6\linewidth]{figuras/SAS-01-2017-q136-enunciado.png}
+\end{center}
+
+Após o período de tempo representado na imagem, o resgate conseguiu encontrar a pessoa desaparecida. Considerando que um mês tem 30 dias, quanto tempo essa pessoa ficou perdida?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1 mês e 24 dias.
+  \item 2 meses e 12 dias.
+  \item 3 meses e 6 dias.
+  \item 3 meses e 10 dias.
+  \item 3 meses e 18 dias.
+\end{enumerate}
+\label{qe49}
+\end{blocoquestao}
+% ===== Questão 50 - [SAS/01/2017] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q163/01/2017]}}\label{qs50}
+O jogo final de um campeonato de futebol foi muito disputado, durando 48 minutos e 10 segundos no primeiro tempo e 49 minutos e 23 segundos no segundo tempo. Como nenhum dos times conseguiu marcar gol, o jogo foi para a prorrogação. A prorrogação, composta por dois tempos de 15 minutos cada, teve acréscimos de 36 segundos no primeiro tempo e de 45 segundos no segundo tempo. Ainda sem gols, o jogo foi para a decisão por pênaltis, sendo 14 minutos e 20 segundos o tempo total gasto nas cobranças.
+
+Dessa forma, a duração de tempo total desse jogo corresponde a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2 horas, 8 minutos e 14 segundos.
+  \item 2 horas, 21 minutos e 53 segundos.
+  \item 2 horas, 22 minutos e 41 segundos.
+  \item 2 horas, 22 minutos e 54 segundos.
+  \item 2 horas, 23 minutos e 14 segundos.
+\end{enumerate}
+\label{qe50}
+\end{blocoquestao}
+% ===== Questão 51 - [SAS/02/2017] - Questão 124 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q124/02/2017]}}\label{qs51}
+A esperança de vida ao nascer das mulheres foi mais do que 7 anos maior do que a dos homens. Enquanto a esperança de vida masculina era de 69{,}73 anos em 2010, a das mulheres foi de 77{,}32 anos.
+
+\begin{flushright}\footnotesize AMORIM, Daniela; WERNECK, Felipe. Expectativa de vida do brasileiro aumenta para 73{,}5 anos. \textit{O Estado de S. Paulo}, 1\textsuperscript{o} dez. 2011. Disponível em: http://www.estadao.com.br. Acesso em: 8 mar. 2017.\end{flushright}
+
+De acordo com a notícia, a expectativa de vida das mulheres, em 2010, era maior do que a dos homens em, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 7 anos, 3 meses e 25 dias.
+  \item 7 anos, 5 meses e 9 dias.
+  \item 7 anos, 7 meses e 2 dias.
+  \item 7 anos, 7 meses e 8 dias.
+  \item 7 anos, 8 meses e 23 dias.
+\end{enumerate}
+\label{qe51}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Medidas de Tempo}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & B & 2 & E & 3 & E & 4 & E & 5 & B \\ \cline{1-10}
+6 & B & 7 & B & 8 & B & 9 & C & 10 & B \\ \cline{1-10}
+11 & A & 12 & D & 13 & C & 14 & E & 15 & E \\ \cline{1-10}
+16 & B & 17 & C & 18 & D & 19 & E & 20 & C \\ \cline{1-10}
+21 & D & 22 & D & 23 & B & 24 & B & 25 & A \\ \cline{1-10}
+26 & A & 27 & D & 28 & E & 29 & A & 30 & A \\ \cline{1-10}
+31 & C & 32 & D & 33 & C & 34 & D & 35 & C \\ \cline{1-10}
+36 & C & 37 & C & 38 & D & 39 & C & 40 & B \\ \cline{1-10}
+41 & C & 42 & A & 43 & C & 44 & D & 45 & B \\ \cline{1-10}
+46 & E & 47 & C & 48 & B & 49 & E & 50 & E \\ \cline{1-10}
+51 & C \\ \cline{1-2}
+\end{longtable}
+
+
+\end{document}

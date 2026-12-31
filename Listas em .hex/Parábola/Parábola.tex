@@ -1,0 +1,221 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{noto}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Parábola - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Somos/02/2026] - Questão 158 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q158/02/2026]}}\label{qs1}
+Um banco tem seu cofre principal localizado em um ponto que fica próximo a um corredor retilíneo pelo qual circulam funcionários. Nas tubulações das proximidades, são instalados três sensores de calor, E, F e G cada um dos quais equidistante do cofre e do corredor. O plano cartesiano representa a visão de cima dessa localidade, com a posição do cofre, do corredor e dos sensores:
+
+\begin{center}
+  \includegraphics[width=11.0cm]{figuras/Somos-02-2026-q158-enunciado.png}
+\end{center}
+
+O técnico de segurança desse banco pretende instalar o quarto sensor, seguindo a mesma condição de posicionamento dos demais. Para isso, ele pretende definir o padrão da curva formada pelos pontos E, F e G, e analisa as opções representadas na tabela:
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Padrão} & \textbf{Formato da curva} \\ \hline
+A & Reta \\ \hline
+B & Circunferência \\ \hline
+C & Parábola \\ \hline
+D & Hipérbole \\ \hline
+E & Elipse \\ \hline
+\end{tabular}
+\end{center}
+
+O padrão a ser definido pelo técnico é o
+
+\begin{enumerate}[label=\Alph*)]
+  \item A.
+  \item B.
+  \item C.
+  \item D.
+  \item E.
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [Poliedro/04/2024] - Questão 178 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q178/04/2024]}}\label{qs2}
+O tiro com arco é uma prática ancestral que, muito antes de se tornar esporte olímpico a partir dos Jogos de Paris em 1900, serviu para fins de caça e sobrevivência nas civilizações pré-históricas e, mais tarde, teve importante aplicação bélica, graças às grandes distâncias alcançadas pelas flechas. No Brasil atual, há povos nativos que ainda utilizam o arco e flecha para caça, pesca e rituais que reforçam a identidade cultural desses grupos.
+
+Na figura a seguir, considere um modelo de arco esportivo que, ao ser representado com sua concavidade voltada para cima em um plano cartesiano com eixos cotados em centímetro e origem no ponto do arco situado mais abaixo, fica com a curvatura descrita pela equação $y = \dfrac{x^{2}}{180}$. Considere ainda que, na situação ilustrada, a reta y representa um eixo de simetria do arco e que a corda que conecta suas extremidades permanece totalmente esticada.
+
+\begin{center}
+  \includegraphics[width=9.0cm]{figuras/Poliedro-04-2024-q178-enunciado.png}
+\end{center}
+
+O comprimento, em metro, da corda esticada é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}6.
+  \item 1{,}2.
+  \item 1{,}5
+  \item 2{,}2.
+  \item 3{,}0.
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 3 - [Somos/05/2023] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q145/05/2023]}}\label{qs3}
+Para o projeto urbanístico de uma cidade, com o intuito de facilitar os acessos a sua região central, um engenheiro de tráfego está estudando a possível implantação de uma avenida entre a rodovia principal e a praça central.
+
+\begin{center}
+  \includegraphics[width=9.8cm]{figuras/Somos-05-2023-q145-enunciado.png}
+\end{center}
+
+A ideia da construção dessa nova avenida é criar uma via que seja equidistante, por toda a sua extensão, da rodovia e da praça, para que futuramente sejam construídas ruas de conexão entre as três.
+
+Para que esse projeto atenda à proposta idealizada pelo engenheiro, ele deve desenvolver o projeto de uma avenida no formato de uma
+
+\begin{enumerate}[label=\Alph*)]
+  \item elipse.
+  \item parábola.
+  \item circunferência.
+  \item reta paralela à rodovia principal.
+  \item reta perpendicular à rodovia principal.
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 4 - [Bernoulli/05/2022] - Questão 170 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q170/05/2022]}}\label{qs4}
+A figura a seguir representa o projeto de um molde para vaso de plantas de uma olaria, em formato de parábola, cuja equação é f(x) = x$^{2}$ – 144, sendo x dado em centímetro e o vértice da parábola localizado sobre o eixo y.
+
+\begin{center}
+  \includegraphics[width=8.0cm]{figuras/Bernoulli-05-2022-q170-enunciado1.png}
+\end{center}
+
+Para a confecção desse molde, foi realizada uma rotação da figura anterior em torno do eixo y para a formação do paraboloide, gerando o formato exibido a seguir:
+
+\begin{center}
+  \includegraphics[width=6.2cm]{figuras/Bernoulli-05-2022-q170-enunciado2.png}
+\end{center}
+
+De acordo com as informações, a distância d indicada para a abertura máxima do molde é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6 cm.
+  \item 12 cm.
+  \item 24 cm.
+  \item 48 cm.
+  \item 144 cm.
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Parábola}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & C & 2 & B & 3 & B & 4 & C \\ \cline{1-8}
+\end{longtable}
+
+
+\end{document}

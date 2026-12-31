@@ -1,0 +1,1972 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{noto}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Função Definida por Partes - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Bernoulli/00/2026] - Questão 151 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q151/00/2026]}}\label{qs1}
+Em uma \textit{lan house}, estabelecimento comercial onde as pessoas pagam para utilizar um computador com acesso à internet, o valor cobrado por esse serviço segue as seguintes regras:
+
+\begin{center}
+\fbox{\begin{minipage}{0.85\linewidth}
+Valor para entrar no estabelecimento: R\$ 2{,}00\\
+Acesso à internet:
+\begin{itemize}
+  \item Até 20 minutos: R\$ 10{,}00
+  \item Entre 20 minutos e uma hora: R\$ 18{,}00
+  \item A partir de 60 minutos: R\$ 0{,}30 por minuto (desde o início da utilização).
+\end{itemize}
+\end{minipage}}
+\end{center}
+
+Considere $t$ o tempo em que um cliente utiliza a internet nesse estabelecimento, em minuto, e $P(t)$ o valor total que esse cliente paga por esse serviço, em reais.
+
+A expressão algébrica que descreve $P$ em função de $t$ é dada por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $P(t) = 2 + 0{,}3t$
+  \item $P(t) = 28 + 0{,}3t$
+  \item $P(t) = \begin{cases} 10, & \text{se } t \leq 20 \\ 18, & \text{se } 20 < t < 60 \\ 0{,}3t, & \text{se } t \geq 60 \end{cases}$
+  \item $P(t) = \begin{cases} 12, & \text{se } t \leq 20 \\ 20, & \text{se } 20 < t < 60 \\ 0{,}3t, & \text{se } t \geq 60 \end{cases}$
+  \item $P(t) = \begin{cases} 12, & \text{se } t \leq 20 \\ 20, & \text{se } 20 < t < 60 \\ 2 + 0{,}3t, & \text{se } t \geq 60 \end{cases}$
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [Bernoulli/02/2026] - Questão 151 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q151/02/2026]}}\label{qs2}
+Um motorista particular cobra uma taxa fixa de R\$ 50{,}00 por viagem e, em algumas situações, um valor adicional por quilômetro percorrido, que varia de acordo com o destino do passageiro. Se o passageiro realizar uma viagem em um raio de até 15 km do ponto de partida, é cobrado somente o valor da taxa fixa. Acima de 15 km de distância e até 50 km, além da taxa fixa, é cobrado um valor de R\$ 3{,}00 por quilômetro percorrido. Já para distâncias acima de 50 km, além da taxa fixa, o adicional por quilômetro é de R\$ 5{,}00.
+
+A expressão algébrica da função que descreve o valor a ser pago pela viagem, $V(q)$ em função da quantidade $q$ de quilômetros percorridos em uma viagem com esse motorista é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $V(q) = 50 + 5q$
+  \item $V(q) = 50 + 8q$
+  \item $V(q) = \begin{cases} 50, & \text{se } q \leq 15 \\ 3q, & \text{se } 15 < q \leq 50 \\ 5q, & \text{se } q > 50 \end{cases}$
+  \item $V(q) = \begin{cases} 50, & \text{se } q \leq 15 \\ 53q, & \text{se } 15 < q \leq 50 \\ 55q, & \text{se } q > 50 \end{cases}$
+  \item $V(q) = \begin{cases} 50, & \text{se } q \leq 15 \\ 50 + 3q, & \text{se } 15 < q \leq 50 \\ 50 + 5q, & \text{se } q > 50 \end{cases}$
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+
+% ===== Questão 3 - [Bernoulli/05/2026] - Questão 151 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q151/05/2026]}}\label{qs3}
+Em um espaço de festas, o valor cobrado pelo aluguel varia de acordo com a duração do evento. Para festas com duração inferior a 4 horas, cobra-se um valor fixo de 6\,000 reais. Já para eventos com duração igual ou superior a 4 horas e inferior a 7 horas, o custo é de 35 reais por minuto de utilização do salão, acrescido de uma taxa de limpeza no valor de 500 reais. Para eventos com duração máxima permitida, que é de 7 horas, o valor cobrado passa a ser de 40 reais por minuto.
+
+Considerando $x$ como o tempo, em minuto, da duração de um evento, uma função que representa o valor em real $f(x)$ que deverá ser pago no aluguel desse espaço é determinada por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $f(x) = \begin{cases} 6\,000, & \text{se } x < 240 \\ 35x + 500, & \text{se } 240 \leq x < 420 \\ 16\,800, & \text{se } x = 420 \end{cases}$
+  \item $f(x) = \begin{cases} 25x, & \text{se } x \leq 240 \\ 35x + 500, & \text{se } 240 < x < 420 \\ 16\,800, & \text{se } x = 420 \end{cases}$
+  \item $f(x) = \begin{cases} 6\,000, & \text{se } x < 240 \\ 35x + 2\,100, & \text{se } 240 \leq x \leq 420 \end{cases}$
+  \item $f(x) = \begin{cases} 6\,000, & \text{se } x < 240 \\ 40x - 1\,600, & \text{se } 240 \leq x \leq 420 \end{cases}$
+  \item $f(x) = \begin{cases} 6\,000, & \text{se } x \leq 240 \\ 35x + 500, & \text{se } 240 < x < 420 \\ 40x, & \text{se } x \geq 420 \end{cases}$
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+
+% ===== Questão 4 - [Bernoulli/06/2026] - Questão 173 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q173/06/2026]}}\label{qs4}
+No estacionamento de um centro comercial, a tarifa cobrada pelo uso das vagas é determinada em função do tempo de permanência do veículo. Para períodos de até 1 hora, é cobrado um valor fixo. Após esse intervalo, o custo passa a crescer proporcionalmente ao tempo excedente de utilização. A relação entre o valor total pago pelo cliente $V$, em reais, e o tempo de permanência no estacionamento, em hora, pode ser descrita por uma função.
+
+O gráfico que representa essa função é
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-06-2026-q173-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-06-2026-q173-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-06-2026-q173-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-06-2026-q173-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-06-2026-q173-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe4}
+\end{blocoquestao}
+
+% ===== Questão 5 - [Bernoulli/07/2026] - Questão 180 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q180/07/2026]}}\label{qs5}
+A atmosfera terrestre é composta por camadas, entre elas a troposfera (altitude de 0 a 10 km) e a estratosfera (altitude de 10 a 50 km). Além disso, na troposfera, a temperatura diminui em 5 °C a cada quilômetro de altitude e, na estratosfera, a temperatura aumenta em 2{,}5 °C a cada quilômetro, a partir do valor atingido no limite entre as camadas.
+
+Em um simulador, foi adotado um modelo simplificado que relaciona a temperatura do ar ($T$, em °C) com a altitude ($h$, em km), medida a partir do nível do mar ($h = 0$) em determinada região. Sabe-se que nessa região a temperatura ao nível do mar é de 30 °C.
+
+Nessas condições, qual dos gráficos representa a relação entre temperatura do ar, em graus Celsius, e a altitude, de 0 a 50 km, de acordo com esse modelo?
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-07-2026-q180-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-07-2026-q180-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-07-2026-q180-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-07-2026-q180-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-07-2026-q180-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe5}
+\end{blocoquestao}
+
+% ===== Questão 6 - [Bernoulli/08/2026] - Questão 170 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q170/08/2026]}}\label{qs6}
+Em um aplicativo de passagens aéreas, o usuário acumula pontos de recompensa de acordo com a quantidade de milhas viajadas. A pontuação é calculada de forma progressiva, isto é, cada faixa de milhas vale apenas para a parte que nela se enquadra. Assim:
+\begin{itemize}
+  \item As primeiras 1\,000 milhas valem 2 pontos por milha;
+  \item Da 1\,001ª até a 5\,000ª milha, cada milha adicional vale 3 pontos;
+  \item Acima de 5\,000 milhas, cada milha vale 5 pontos.
+\end{itemize}
+
+Nessas condições, a pontuação acumulada $P(n)$ em função da quantidade $n$ de milhas viajadas é definida por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $P(n) = \begin{cases} 2n, & \text{se } n \leq 1\,000 \\ 3n, & \text{se } 1\,000 < n \leq 5\,000 \\ 5n, & \text{se } n > 5\,000 \end{cases}$
+  \item $P(n) = \begin{cases} 2n, & \text{se } n \leq 1\,000 \\ 2\,000 + 3n, & \text{se } 1\,000 < n \leq 5\,000 \\ 14\,000 + 5n, & \text{se } n > 5\,000 \end{cases}$
+  \item $P(n) = \begin{cases} 2n, & \text{se } n \leq 1\,000 \\ 3(n - 1\,000), & \text{se } 1\,000 < n \leq 5\,000 \\ 5(n - 5\,000), & \text{se } n > 5\,000 \end{cases}$
+  \item $P(n) = \begin{cases} 2n, & \text{se } n \leq 1\,000 \\ 2\,000 + 3(n - 1\,000), & \text{se } 1\,000 < n \leq 5\,000 \\ 12\,000 + 5(n - 5\,000), & \text{se } n > 5\,000 \end{cases}$
+  \item $P(n) = \begin{cases} 2n, & \text{se } n \leq 1\,000 \\ 2\,000 + 3(n - 1\,000), & \text{se } 1\,000 < n \leq 5\,000 \\ 14\,000 + 5(n - 5\,000), & \text{se } n > 5\,000 \end{cases}$
+\end{enumerate}
+\label{qe6}
+\end{blocoquestao}
+
+% ===== Questão 7 - [Poliedro/02/2026] - Questão 158 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q158/02/2026]}}\label{qs7}
+No departamento de Botânica de uma universidade, um grupo de pesquisadores acompanha o desenvolvimento de um enxerto por meio das grandezas A, H e F, descritas a seguir:
+\begin{itemize}
+  \item A: quantidade de adubo aplicado no solo ao redor da planta hospedeira (em kg/m$^2$);
+  \item H: altura média do enxerto (em cm);
+  \item F: número de folhas presentes no enxerto.
+\end{itemize}
+
+Os gráficos a seguir, formados por segmentos de retas, representam as relações observadas pelos pesquisadores entre essas grandezas.
+
+\begin{center}
+  \includegraphics[width=5.3cm]{figuras/Poliedro-02-2026-q158-enunciado.png}
+\end{center}
+
+Com base nos gráficos apresentados, qual é o número máximo de folhas presentes no enxerto quando a quantidade de adubo aplicado no solo ao redor da planta-hospedeira varia de 2 a 4 kg/m$^2$?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4
+  \item 6
+  \item 7
+  \item 9
+  \item 10
+\end{enumerate}
+\label{qe7}
+\end{blocoquestao}
+
+% ===== Questão 8 - [Somos/02/2026] - Questão 171 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q171/02/2026]}}\label{qs8}
+Um ginasta realiza uma apresentação no cavalo com alças, e o gráfico representa a distância horizontal que separa seus pés ao longo do tempo do exercício.
+
+\begin{center}
+  \includegraphics[width=10.2cm]{figuras/Somos-02-2026-q171-enunciado.png}
+\end{center}
+
+O intervalo completo pelo qual o ginasta fica com seus pés com o máximo de afastamento é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item {}[0; 1{,}2]
+  \item {}[0; 4]
+  \item {}[0; 12]
+  \item {}[4; 8]
+  \item {}[8; 12]
+\end{enumerate}
+\label{qe8}
+\end{blocoquestao}
+
+% ===== Questão 9 - [SAS/01/2026] - Questão 156 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q156/01/2026]}}\label{qs9}
+Determinada companhia de tratamento de água e esgoto estabelece o valor cobrado ao usuário por meio de faixas de consumo. Na 1ª faixa, o usuário que consome até 10 m$^{3}$ paga um valor fixo de R\$ 20{,}00, independentemente da quantidade consumida. As demais faixas estão apresentadas no quadro a seguir, no qual o valor pago, em real, é definido em função da quantidade c de metros cúbicos consumidos.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Faixa} & \textbf{Valor pago (em R\$)} & \textbf{Intervalo de consumo (em m$^3$)} \\ \hline
+2ª & $3c - 10$ & $10 < c \leq 20$ \\ \hline
+3ª & $7c - 90$ & $20 < c \leq 30$ \\ \hline
+4ª & $10c - 180$ & $c > 30$ \\ \hline
+\end{tabular}
+\end{center}
+
+O gráfico que melhor representa o valor pago, em real, por um usuário em função da quantidade de metros cúbicos consumidos é
+
+% Alternativas em figura (A a E)
+\begin{center}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=2.7cm]{figuras/SAS-01-2026-q156-alternativaA.png}} \hfill
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=2.7cm]{figuras/SAS-01-2026-q156-alternativaB.png}} \hfill
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=2.7cm]{figuras/SAS-01-2026-q156-alternativaC.png}} \hfill
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=2.7cm]{figuras/SAS-01-2026-q156-alternativaD.png}} \hfill
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=2.7cm]{figuras/SAS-01-2026-q156-alternativaE.png}}
+\end{center}
+\label{qe9}
+\end{blocoquestao}
+
+% ===== Questão 10 - [SAS/04/2026] - Questão 146 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q146/04/2026]}}\label{qs10}
+Com o objetivo de evidenciar a diferença no comportamento térmico da água destilada em seus diferentes estados físicos, um professor propôs um experimento em laboratório. Inicialmente, um bloco de gelo a −10 °C foi colocado em um recipiente idealmente isolado, passando a receber calor de uma fonte de potência constante.
+
+Observou-se que, nos primeiros 5 minutos, a temperatura aumentou de maneira uniforme, à razão de 2 °C por minuto, até atingir 0 °C. Nos 4 minutos seguintes, a temperatura permaneceu constante em 0 °C, caracterizando o processo de fusão. Após a completa mudança de fase, a água no estado líquido voltou a aquecer, agora a uma taxa constante de 1 °C por minuto, até alcançar 10 °C.
+
+O gráfico que melhor representa a temperatura da água (T), em grau Celsius, em função do tempo (t), em minuto, nesse experimento é
+
+% Alternativas em figura (A a E)
+\begin{center}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/SAS-04-2026-q146-alternativaA.png}} \hfill
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/SAS-04-2026-q146-alternativaB.png}} \hfill
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/SAS-04-2026-q146-alternativaC.png}} \hfill
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/SAS-04-2026-q146-alternativaD.png}} \hfill
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/SAS-04-2026-q146-alternativaE.png}}
+\end{center}
+\label{qe10}
+\end{blocoquestao}
+
+% ===== Questão 11 - [Bernoulli/05/2025] - Questão 164 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q164/05/2025]}}\label{qs11}
+Uma empresa de entregas cobra um valor adicional (em real) pelo serviço de acordo com o tempo de deslocamento t (em minuto). Para facilitar os cálculos, um funcionário dessa empresa modelou o custo adicional em função do tempo de entrega usando duas expressões:
+
+$$C(t) = \begin{cases} 0{,}5t, & \text{se } t \leq 30 \\ 0{,}5t + 0{,}8(t - 30), & \text{se } t > 30 \end{cases}$$
+
+Sabe-se que, de acordo com o tempo de deslocamento calculado, a taxa adicional da entrega seguinte foi orçada em R\$ 132{,}00.
+
+Nessas condições, o tempo de deslocamento total, em minuto, foi de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 66.
+  \item 90.
+  \item 100.
+  \item 120.
+  \item 195.
+\end{enumerate}
+\label{qe11}
+\end{blocoquestao}
+
+% ===== Questão 12 - [Bernoulli/08/2025] - Questão 154 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q154/08/2025]}}\label{qs12}
+Em uma cidade, a taxa mensal de coleta de lixo residencial é calculada com base na área construída do imóvel. Para os imóveis com área construída menor ou igual a 50 m$^{2}$, é cobrada uma taxa fixa de R\$ 6{,}00. Para os imóveis com área construída acima de 50 m$^{2}$, há uma taxa-base de R\$ 8{,}00, sendo acrescidos R\$ 0{,}50 a cada metro quadrado que superar os 50 m$^{2}$.
+
+A expressão algébrica que descreve o valor da taxa mensal de coleta de lixo (V), em real, em função da área construída (q), em metro quadrado, é dada por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $V(q) = \begin{cases} 6, & \text{se } q \leq 50 \\ 0{,}5q, & \text{se } q > 50 \end{cases}$
+  \item $V(q) = \begin{cases} 6q, & \text{se } q \leq 50 \\ 8{,}5q, & \text{se } q > 50 \end{cases}$
+  \item $V(q) = \begin{cases} 6, & \text{se } q \leq 50 \\ 8 + 0{,}5q, & \text{se } q > 50 \end{cases}$
+  \item $V(q) = \begin{cases} 6, & \text{se } q \leq 50 \\ 8 + 0{,}5(q - 50), & \text{se } q > 50 \end{cases}$
+  \item $V(q) = \begin{cases} 6q, & \text{se } q \leq 50 \\ 8q + 0{,}5(50 - q), & \text{se } q > 50 \end{cases}$
+\end{enumerate}
+\label{qe12}
+\end{blocoquestao}
+
+% ===== Questão 13 - [Evolucional/01/2025] - Questão 162 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q162/01/2025]}}\label{qs13}
+Para uma melhor análise da movimentação dentro de campo dos atletas em jogos de futebol, alguns jogadores usam um acessório em seu corpo. Em um determinado momento de uma partida, um jogador se movimenta em campo e, com o auxílio do acessório, foi possível visualizar as distâncias percorridas por ele.
+
+Na análise do gráfico que organiza as informações obtidas, é possível perceber que, nos mesmos intervalos de tempo e com velocidades constantes, primeiro, o atleta percorreu uma determinada distância, em seguida, ele percorreu a metade da distância anterior e, por fim, percorreu o dobro da distância imediatamente anterior.
+
+O gráfico que melhor descreve a distância $D$ percorrida pelo atleta, em função do tempo $t$, no momento citado, é
+
+\begin{center}
+\begin{tabular}{ccc}
+\textbf{A)} \includegraphics[height=3.5cm]{figuras/Evolucional-01-2025-q162-alternativaA.png} &
+\textbf{B)} \includegraphics[height=3.5cm]{figuras/Evolucional-01-2025-q162-alternativaB.png} &
+\textbf{C)} \includegraphics[height=3.5cm]{figuras/Evolucional-01-2025-q162-alternativaC.png} \\[1.2em]
+\textbf{D)} \includegraphics[height=3.5cm]{figuras/Evolucional-01-2025-q162-alternativaD.png} &
+\textbf{E)} \includegraphics[height=3.5cm]{figuras/Evolucional-01-2025-q162-alternativaE.png} &
+\end{tabular}
+\end{center}
+\label{qe13}
+\end{blocoquestao}
+% ===== Questão 14 - [Evolucional/04/2025] - Questão 146 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q146/04/2025]}}\label{qs14}
+Uma pessoa colocou um dispositivo, que estava completamente descarregado, para carregar às 23 h, deixando-o conectado à tomada até às 6 h do dia seguinte. Durante a madrugada, entre 2 h e 4 h, houve uma interrupção no fornecimento de energia elétrica, o que interrompeu o carregamento do dispositivo. A pessoa não utilizou o aparelho durante todo o período em que esteve conectado à tomada, o que permitiu que ele carregasse a uma taxa constante até atingir sua carga máxima de 100\%. Para atingir essa carga máxima, o aparelho leva 4 h, desde que conectado à eletricidade.
+
+O gráfico que melhor descreve a variação da carga do dispositivo no período em que esteve conectado à eletricidade é
+
+\begin{center}
+\begin{tabular}{ccc}
+\textbf{A)} \includegraphics[height=2.6cm]{figuras/Evolucional-04-2025-q146-alternativaA.png} & \textbf{B)} \includegraphics[height=2.6cm]{figuras/Evolucional-04-2025-q146-alternativaB.png} & \textbf{C)} \includegraphics[height=2.6cm]{figuras/Evolucional-04-2025-q146-alternativaC.png} \\[1.2em]
+\textbf{D)} \includegraphics[height=2.6cm]{figuras/Evolucional-04-2025-q146-alternativaD.png} & \textbf{E)} \includegraphics[height=2.6cm]{figuras/Evolucional-04-2025-q146-alternativaE.png} & 
+\end{tabular}
+\end{center}
+\label{qe14}
+\end{blocoquestao}
+% ===== Questão 15 - [Evolucional/05/2025] - Questão 152 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q152/05/2025]}}\label{qs15}
+Um aquário é formado pela junção de dois sólidos geométricos: um prisma e um tronco de pirâmide quadrangular, sendo que a base do prisma e a base maior do tronco possuem mesma medida, de modo que a base maior do tronco fique sobre o prisma. Além disso, o sólido é oco por dentro. Para que uma pessoa possa utilizá-lo, ela deve encher todo esse recipiente, de altura $H$, com água. Para realizar essa tarefa em um tempo total $t$, a água é colocada com vazão constante a partir da base menor da parte do tronco de pirâmide.
+
+\begin{center}
+  \includegraphics[width=4cm]{figuras/Evolucional-05-2025-q152-enunciado.png}
+\end{center}
+
+Qual é o esboço de gráfico que melhor representa a variação da altura da água conforme o enchimento desse aquário é realizado?
+
+\begin{center}
+\begin{tabular}{ccc}
+\textbf{A)} \includegraphics[height=3cm]{figuras/Evolucional-05-2025-q152-alternativaA.png} & \textbf{B)} \includegraphics[height=3cm]{figuras/Evolucional-05-2025-q152-alternativaB.png} & \textbf{C)} \includegraphics[height=3cm]{figuras/Evolucional-05-2025-q152-alternativaC.png} \\[1.2em]
+\textbf{D)} \includegraphics[height=3cm]{figuras/Evolucional-05-2025-q152-alternativaD.png} & \textbf{E)} \includegraphics[height=3cm]{figuras/Evolucional-05-2025-q152-alternativaE.png} & 
+\end{tabular}
+\end{center}
+\label{qe15}
+\end{blocoquestao}
+% ===== Questão 16 - [Evolucional/07/2025] - Questão 165 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q165/07/2025]}}\label{qs16}
+Um grupo de pessoas percorre uma trilha de 120 minutos, conduzido por um guia turístico local, a uma velocidade constante. A trilha, composta por duas partes de subida e uma de descida, começa com um trecho de inclinação constante a partir do nível do mar. O segundo trecho, de inclinação constante e maior do que a inclinação do primeiro trecho, leva ao topo da trilha, completando a primeira hora da viagem.
+
+Ao atingir o topo, o grupo faz um intervalo de 20 minutos, permanecendo na mesma altitude, para então iniciar o trecho final de inclinação constante e retornar ao nível do mar.
+
+Qual é o gráfico que melhor representa a relação entre o tempo decorrido, em minuto, e a altitude atingida pelo grupo?
+
+\begin{center}
+\begin{tabular}{ccc}
+\textbf{A)} \includegraphics[height=1.9cm]{figuras/Evolucional-07-2025-q165-alternativaA.png} & \textbf{B)} \includegraphics[height=1.9cm]{figuras/Evolucional-07-2025-q165-alternativaB.png} & \textbf{C)} \includegraphics[height=1.9cm]{figuras/Evolucional-07-2025-q165-alternativaC.png} \\[1.2em]
+\textbf{D)} \includegraphics[height=1.9cm]{figuras/Evolucional-07-2025-q165-alternativaD.png} & \textbf{E)} \includegraphics[height=1.9cm]{figuras/Evolucional-07-2025-q165-alternativaE.png} & 
+\end{tabular}
+\end{center}
+\label{qe16}
+\end{blocoquestao}
+% ===== Questão 17 - [Poliedro/01/2025] - Questão 166 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q166/01/2025]}}\label{qs17}
+Uma rede atacadista de alimentos precifica as unidades de certa marca de chocolate em função da quantidade de barras compradas pelo cliente. Para compras de até 100 barras, cada unidade é vendida por R\$ 0{,}90. Para quantidades acima de 100 barras, apenas as barras contadas a partir da 101$^{a}$ unidade são vendidas por R\$ 0{,}81 cada. As 100 primeiras barras mantêm o preço unitário de R\$ 0{,}90.
+
+A expressão algébrica que descreve o valor V(x), em real, cobrado pela venda de x barras nessa rede atacadista é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $V(x) = \begin{cases} 0{,}90x, & \text{se } x \leq 100 \\ 9 + 0{,}81x, & \text{se } x > 100 \end{cases}$
+  \item $V(x) = \begin{cases} 0{,}90x, & \text{se } x \leq 100 \\ 90 + 0{,}81x, & \text{se } x > 100 \end{cases}$
+  \item $V(x) = \begin{cases} 0{,}81x, & \text{se } x \leq 100 \\ -9 + 0{,}90x, & \text{se } x > 100 \end{cases}$
+  \item $V(x) = \begin{cases} 0{,}90x, & \text{se } x \leq 100 \\ 0{,}81x, & \text{se } x > 100 \end{cases}$
+  \item $V(x) = \begin{cases} 0{,}81x, & \text{se } x \leq 100 \\ 0{,}90x, & \text{se } x > 100 \end{cases}$
+\end{enumerate}
+\label{qe17}
+\end{blocoquestao}
+
+% ===== Questão 18 - [Poliedro/01/2025] - Questão 176 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q176/01/2025]}}\label{qs18}
+Em uma indústria metalúrgica, o custo de produção, em real, para peças de até 5 kg varia conforme o Gráfico I.
+
+\begin{center}
+  \includegraphics[width=6.6cm]{figuras/Poliedro-01-2025-q176-enunciado1.png}
+\end{center}
+
+Um funcionário do setor financeiro deseja elaborar um gráfico baseado no gráfico anterior, mas que também indique o custo de produção para peças com mais de 5 kg. Para tanto, ele dispõe do Gráfico II, que apresenta o custo de produção, em real, para cada quilograma adicional que ultrapassa o quinto quilograma de uma peça.
+
+\begin{center}
+  \includegraphics[width=6.6cm]{figuras/Poliedro-01-2025-q176-enunciado2.png}
+\end{center}
+
+O gráfico que o funcionário deve elaborar está melhor representado em:
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=3.3cm,keepaspectratio]{figuras/Poliedro-01-2025-q176-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=3.3cm,keepaspectratio]{figuras/Poliedro-01-2025-q176-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=3.3cm,keepaspectratio]{figuras/Poliedro-01-2025-q176-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=3.3cm,keepaspectratio]{figuras/Poliedro-01-2025-q176-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=3.3cm,keepaspectratio]{figuras/Poliedro-01-2025-q176-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe18}
+\end{blocoquestao}
+
+% ===== Questão 19 - [Poliedro/01/2025] - Questão 177 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q177/01/2025]}}\label{qs19}
+Em uma loja on-line, o cliente seleciona os itens que deseja comprar clicando no botão “adicionar ao carrinho” que aparece sob a foto de cada produto. Ao final da compra, o sistema soma os preços dos itens adicionados ao carrinho. Dependendo da soma dos preços desses itens, o cliente pode obter redução no valor do frete ou até mesmo ganhar frete grátis. O quadro a seguir mostra como se dá a relação entre o valor total V, em real, dos produtos adicionados ao carrinho e o frete F, em real, cobrado pela entrega das compras na casa do cliente.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Valor total (V, em R\$)} & \textbf{Frete (F, em R\$)} \\ \hline
+0 < V < 200 & F = 60 \\ \hline
+200 $\leq$ V < 300 & F = 0{,}2 ⋅ (500 – V) \\ \hline
+300 $\leq$ V < 500 & F = 0{,}1 ⋅ (500 – V) \\ \hline
+V $\geq$ 500 & F = 0 \\ \hline
+\end{tabular}
+\end{center}
+
+O gráfico que melhor representa essa relação é:
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-01-2025-q177-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-01-2025-q177-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-01-2025-q177-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-01-2025-q177-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-01-2025-q177-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe19}
+\end{blocoquestao}
+
+% ===== Questão 20 - [Poliedro/01/2025] - Questão 179 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q179/01/2025]}}\label{qs20}
+Os agitadores são utilizados nos tanques industriais para homogeneizar misturas. A velocidade de agitação pode ser configurada por meio da programação desses equipamentos, o que contribui para a economia de energia. O gráfico a seguir mostra a velocidade de agitação em função do tempo para determinado agitador instalado em um tanque industrial.
+
+\begin{center}
+  \includegraphics[width=10.7cm]{figuras/Poliedro-01-2025-q179-enunciado.png}
+\end{center}
+
+Com base nos dados do gráfico, sejam v e t, respectivamente, a velocidade de agitação, em m/s, do agitador e o tempo, em minuto, desde o início de seu funcionamento.
+
+O conjunto de funções que melhor descreve a velocidade de agitação nesse processo é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\begin{cases} v(t) = 2t, & \text{se } 0 \leq t \leq 5 \\ v(t) = 10, & \text{se } 5 < t \leq 25 \\ v(t) = 35 - t, & \text{se } 25 < t \leq 35 \end{cases}$
+  \item $\begin{cases} v(t) = 2t, & \text{se } 0 \leq t \leq 5 \\ v(t) = 10, & \text{se } 5 < t \leq 25 \\ v(t) = 10 - t, & \text{se } 25 < t \leq 35 \end{cases}$
+  \item $\begin{cases} v(t) = 2t, & \text{se } 0 \leq t \leq 5 \\ v(t) = 10t, & \text{se } 5 < t \leq 25 \\ v(t) = 1 - t, & \text{se } 25 < t \leq 35 \end{cases}$
+  \item $\begin{cases} v(t) = 0{,}5t, & \text{se } 0 \leq t \leq 5 \\ v(t) = 10, & \text{se } 5 < t \leq 25 \\ v(t) = 35 - t, & \text{se } 25 < t \leq 35 \end{cases}$
+  \item $\begin{cases} v(t) = 0{,}5t, & \text{se } 0 \leq t \leq 5 \\ v(t) = 10t, & \text{se } 5 < t \leq 25 \\ v(t) = 10 - t, & \text{se } 25 < t \leq 35 \end{cases}$
+\end{enumerate}
+\label{qe20}
+\end{blocoquestao}
+
+% ===== Questão 21 - [Somos/01/2025] - Questão 155 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q155/01/2025]}}\label{qs21}
+Uma locadora de carros tem a seguinte política de preços: o cliente paga R\$ 350{,}00 pelo aluguel do carro e uma taxa de R\$ 2{,}00 por quilômetro rodado. Além disso, caso o usuário percorra mais que 400 km, ele paga uma taxa extra de R\$ 100{,}00.
+
+O gráfico que melhor representa o valor pago pelo cliente em função do número de quilômetros rodados é:
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-01-2025-q155-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-01-2025-q155-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-01-2025-q155-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-01-2025-q155-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-01-2025-q155-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe21}
+\end{blocoquestao}
+
+% ===== Questão 22 - [SAS/02/2025] - Questão 154 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q154/02/2025]}}\label{qs22}
+Em uma gráfica, o preço total da impressão é calculado segundo os seguintes critérios:
+
+\begin{itemize}
+  \item \textbf{Critério A:} R\$ 0{,}90 por página para pedidos com até 60 páginas.
+  \item \textbf{Critério B:} Valor fixo de R\$ 51{,}00, acrescido de R\$ 0{,}05 por página, para pedidos com mais de 60 páginas.
+\end{itemize}
+
+Nessa gráfica, a relação entre o preço total da impressão e o número total de páginas impressas é melhor representada pelo gráfico
+
+% Alternativas em figura (A a E)
+\begin{center}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/SAS-02-2025-q154-alternativaA.png}} \hfill
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/SAS-02-2025-q154-alternativaB.png}} \hfill
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/SAS-02-2025-q154-alternativaC.png}} \hfill
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/SAS-02-2025-q154-alternativaD.png}} \hfill
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/SAS-02-2025-q154-alternativaE.png}}
+\end{center}
+\label{qe22}
+\end{blocoquestao}
+
+% ===== Questão 23 - [Somos/03/2025] - Questão 153 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q153/03/2025]}}\label{qs23}
+Um modelo para a taxa de crescimento de microrganismos em função da variação da temperatura é y = f(x), em que y é a taxa de crescimento e x é a variação da temperatura. Esse modelo apresenta um comportamento curioso: seu perfil é linear no intervalo x $\in$] – $\infty$, – 5[ e parabólico no intervalo x $\in$[ – 5, + $\infty$[.
+
+O gráfico obtido com o modelo em questão é apresentado a seguir e mostra os dois perfis possíveis, bem como a descontinuidade em x = – 5.
+
+\begin{center}
+  \includegraphics[width=9.8cm]{figuras/Somos-03-2025-q153-enunciado.png}
+\end{center}
+
+Qual destas sentenças compõem o modelo?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $f(x) = \begin{cases} -x + 1, \text{ se } x \leq -5 \\ x^{2} + 3x - 9, \text{ se } x > -5 \end{cases}$
+  \item $f(x) = \begin{cases} -(x + 1), \text{ se } x \leq -5 \\ x^{2} + 3x - 4, \text{ se } x > -5 \end{cases}$
+  \item $f(x) = \begin{cases} -(x + 1), \text{ se } x < -5 \\ x^{2} + 3x - 4, \text{ se } x \geq -5 \end{cases}$
+  \item $f(x) = \begin{cases} -x + 1, \text{ se } x < -5 \\ x^{2} + 4x - 3, \text{ se } x \geq -5 \end{cases}$
+  \item $f(x) = \begin{cases} x - 1, \text{ se } x < -5 \\ x^{2} + 4x - 3, \text{ se } x \geq -5 \end{cases}$
+\end{enumerate}
+\label{qe23}
+\end{blocoquestao}
+
+% ===== Questão 24 - [SAS/01/2025] - Questão 180 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q180/01/2025]}}\label{qs24}
+Em um condomínio que adota práticas sustentáveis, há uma política de incentivo ao consumo consciente de energia elétrica. Nela, ficou estabelecido que o tempo de uso de aparelhos de alto consumo, como o ar-condicionado, deve ser monitorado por meio de um aplicativo e que qualquer uso acima de 8 horas por dia deve resultar em uma cobrança adicional de energia. O objetivo é promover o uso racional da energia, incentivando os moradores a limitarem o tempo de uso de aparelhos de alto consumo, especialmente nos períodos de pico de demanda.
+
+Um morador desse condomínio possui um ar-condicionado de 2 kW de potência. Considerando essa política, o consumo diário de energia elétrica desse eletrodoméstico, para o cálculo da cobrança adicional, é computado por meio do aplicativo da seguinte maneira:
+
+\begin{itemize}
+  \item Para um tempo de uso igual ou inferior a 8 horas, é considerado o consumo real do aparelho, que é de 2 kWh a cada hora;
+  \item Para um tempo de uso superior a 8 horas e igual ou inferior a 16 horas, é considerado o consumo real do aparelho acrescido de 20\% para o tempo que ultrapassa 8 horas, isto é, o consumo é calculado simulando-se um aparelho de maior consumo;
+  \item Por fim, para um tempo de uso superior a 16 horas, é considerado o consumo real do aparelho acrescido de 25\% para o tempo que ultrapassa 16 horas.
+\end{itemize}
+
+O gráfico que melhor relaciona o consumo de energia elétrica, em kWh, computado pelo aplicativo e o tempo de uso diário, em hora, desse ar-condicionado é
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-01-2025-q180-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-01-2025-q180-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-01-2025-q180-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-01-2025-q180-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-01-2025-q180-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe24}
+\end{blocoquestao}
+
+% ===== Questão 25 - [SAS/03/2025] - Questão 156 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q156/03/2025]}}\label{qs25}
+Uma empresa realiza o transporte de determinadas cargas e cobra pelo frete um valor, em real, que depende da distância percorrida, em quilômetro. A cobrança é feita do seguinte modo:
+
+\begin{itemize}
+  \item Para distâncias de até 100 km, é cobrado o valor fixo de R\$ 200{,}00;
+  \item Para distâncias acima de 100 km até 200 km, é cobrado o valor fixo de R\$ 200{,}00 mais uma taxa de R\$ 2{,}00 por quilômetro excedente a 100 km;
+  \item Para distâncias superiores a 200 km, é cobrado o valor dos primeiros 200 km adicionado de uma taxa de R\$ 3{,}00 por quilômetro excedente a 200 km.
+\end{itemize}
+
+O gráfico que melhor relaciona o valor cobrado pelo frete e a distância percorrida é
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-03-2025-q156-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-03-2025-q156-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-03-2025-q156-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-03-2025-q156-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-03-2025-q156-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe25}
+\end{blocoquestao}
+
+% ===== Questão 26 - [SAS/05/2025] - Questão 140 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q140/05/2025]}}\label{qs26}
+O preço cobrado por uma empresa que oferece serviços de dedetização para residências é composto de uma parte fixa, que cobre imóveis com área de até 90 metros quadrados, e uma parte variável, aplicada somente à área que exceder esse limite. Sabe-se que o valor fixo cobrado é de R\$ 150{,}00 e que a parte variável corresponde a R\$ 2{,}50 por metro quadrado excedente.
+
+Nesse contexto, a expressão que descreve o preço (P) da dedetização, em real, em função da área (m) do imóvel, em metro quadrado, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $P(m) = 150m$
+  \item $P(m) = 150 - 2{,}5m$
+  \item $P(m) = 150 + 2{,}5m$
+  \item $P(m) = \begin{cases} 150, \text{ se } m \leq 90 \\ 2{,}5m - 75, \text{ se } m > 90 \end{cases}$
+  \item $P(m) = \begin{cases} 150, \text{ se } m \leq 90 \\ 150 + 2{,}5m, \text{ se } m > 90 \end{cases}$
+\end{enumerate}
+\label{qe26}
+\end{blocoquestao}
+
+% ===== Questão 27 - [Bernoulli/00/2024] - Questão 150 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q150/00/2024]}}\label{qs27}
+A necessidade hídrica de crianças varia de acordo com a faixa etária e a massa corpórea, devendo ainda ser ajustada para as suas condições clínicas. A quantidade de água diária vai depender também do estado de hidratação e das perdas de líquido, podendo ser calculada inicialmente com base na fórmula de Holliday Segar, apresentada no quadro a seguir:
+
+\begin{center}\textbf{Fórmula prática para cálculo de necessidade hídrica -- por Holliday Segar}\end{center}
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Quantidade de água diária} & \textbf{Massa corpórea da criança} \\ \hline
+100 mL/kg & 3 a 10 kg \\ \hline
+1\,000 mL + 50 mL/kg para cada kg acima de 10 kg & 10 a 20 kg \\ \hline
+1\,500 mL + 20 mL/kg para cada kg acima de 20 kg & Acima de 20 kg \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}http://rmmg.org\textgreater{}. Acesso em: 6 out. 2020 (Adaptação).\end{flushright}
+
+Com base na fórmula de Holliday Segar, o gráfico que melhor expressa a relação entre a quantidade de água diária e a massa corpórea de uma criança é o:
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-00-2024-q150-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-00-2024-q150-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-00-2024-q150-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-00-2024-q150-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-00-2024-q150-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe27}
+\end{blocoquestao}
+
+% ===== Questão 28 - [Bernoulli/05/2024] - Questão 163 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q163/05/2024]}}\label{qs28}
+Para controlar o consumo de energia, determinados notebooks têm um sistema que é programado para operar em três diferentes modos: modo de espera, modo de economia de energia e modo de desempenho. Em cada um desses modos, os usos do processador, das memórias, do brilho da tela e de algumas outras configurações são ajustados para melhor se adequarem às necessidades de cada perfil de usuário.
+
+O gráfico a seguir mostra o consumo de energia por segundo de um notebook desse tipo em função do modo de energia escolhido, ao longo de um período de 12 segundos, em que os três modos foram ativados sucessivamente.
+
+\begin{center}
+  \includegraphics[width=12.7cm]{figuras/Bernoulli-05-2024-q163-enunciado.png}
+\end{center}
+
+O conjunto dos valores de consumo de energia desse notebook, durante o período apresentado no gráfico, é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\{f(x) \in \mathbb{R} \mid f(x) = 10 \text{ ou } 30 \leq f(x) < 40 \text{ ou } 50 \leq f(x) \leq 70\}$
+  \item $\{f(x) \in \mathbb{R} \mid f(x) = 10 \text{ ou } 30 < f(x) \leq 40 \text{ ou } 50 < f(x) < 70\}$
+  \item $\{f(x) \in \mathbb{R} \mid f(x) = 10 \text{ ou } 30 \leq f(x) \leq 70\}$
+  \item $\{f(x) \in \mathbb{R} \mid f(x) = 10 \text{ ou } 30 < f(x) < 70\}$
+  \item $\{f(x) \in \mathbb{R} \mid 10 < f(x) < 70\}$
+\end{enumerate}
+\label{qe28}
+\end{blocoquestao}
+
+% ===== Questão 29 - [Poliedro/03/2024] - Questão 167 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q167/03/2024]}}\label{qs29}
+Os preços de um estacionamento na região central de uma cidade são indicados em um cartaz pendurado na entrada do local, como mostra a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=8.8cm]{figuras/Poliedro-03-2024-q167-enunciado.png}
+\end{center}
+
+Sabe-se que, durante as duas primeiras horas de utilização do estacionamento, os valores descritos no cartaz são cobrados para “horas cheias” (inteiras) ou não. Acima de duas horas, apenas a cobrança para as horas adicionais é feita de maneira proporcional ao tempo utilizado.
+
+A expressão f(x) que fornece o preço, em real, cobrado pelo estacionamento de um cliente que deixa o carro estacionado no local por um número x de horas é dada por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $f(x) = \begin{cases} 15x, \text{ se } 0 < x \leq 2 \\ 14 + 8x, \text{ se } x > 2 \end{cases}$
+  \item $f(x) = \begin{cases} 15x, \text{ se } 0 < x \leq 2 \\ 30 + 8x, \text{ se } x > 2 \end{cases}$
+  \item $f(x) = \begin{cases} 15, \text{ se } 0 < x \leq 1 \\ 30, \text{ se } 1 < x \leq 2 \\ 14 + 8x, \text{ se } x > 2 \end{cases}$
+  \item $f(x) = \begin{cases} 15, \text{ se } 0 < x \leq 1 \\ 45, \text{ se } 1 < x \leq 2 \\ 29 + 8x, \text{ se } x > 2 \end{cases}$
+  \item $f(x) = \begin{cases} 15, \text{ se } 0 < x \leq 1 \\ 45, \text{ se } 1 < x \leq 2 \\ 45 + 8x, \text{ se } x > 2 \end{cases}$
+\end{enumerate}
+\label{qe29}
+\end{blocoquestao}
+
+% ===== Questão 30 - [Poliedro/01/2024] - Questão 142 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q142/01/2024]}}\label{qs30}
+Uma cooperativa de reciclagem de alumínio paga aos funcionários um salário dividido em duas partes: uma parte fixa de R\$ 300{,}00 e uma parte variável definida pela quantidade de alumínio reciclado. Até o centésimo quilograma de alumínio reciclado, recebe-se R\$ 6{,}00 por quilograma. A partir do centésimo primeiro quilograma reciclado, recebe-se R\$ 8{,}00 por quilograma. Considere que, para definir o salário de um funcionário, a cooperativa utiliza apenas a parte inteira do valor que expressa a quantidade de alumínio reciclado por ele.
+
+Qual é a expressão algébrica que descreve o salário S, em real, de um funcionário em função da massa m, em quilograma, de alumínio reciclado?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $S(m) = \begin{cases} 300 + 6m, \text{ se } m \leq 100 \\ -500 + 8m, \text{ se } m > 100 \end{cases}$
+  \item $S(m) = \begin{cases} 300 + 6m, \text{ se } m \leq 100 \\ 100 + 8m, \text{ se } m > 100 \end{cases}$
+  \item $S(m) = \begin{cases} 300 + 8m, \text{ se } m \leq 100 \\ -300 + 6m, \text{ se } m > 100 \end{cases}$
+  \item $S(m) = \begin{cases} 300 + 8m, \text{ se } m \leq 100 \\ 500 + 6m, \text{ se } m > 100 \end{cases}$
+  \item $S(m) = \begin{cases} 300 + 6m, \text{ se } m \leq 100 \\ 300 + 8m, \text{ se } m > 100 \end{cases}$
+\end{enumerate}
+\label{qe30}
+\end{blocoquestao}
+
+% ===== Questão 31 - [Somos/02/2024] - Questão 138 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q138/02/2024]}}\label{qs31}
+O gerente de marketing de uma clínica odontológica tem seu salário composto de uma parte fixa mais uma comissão variável, de acordo com a porcentagem da meta de faturamento obtida pela clínica no mês anterior ao pagamento. A parte fixa é estabelecida em R\$ 2\,000{,}00, e a parte variável se comporta segundo a tabela.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Faturamento mensal da clínica} & \textbf{Comissão do gerente de marketing} \\ \hline
+Menor ou igual a 80\% da meta & 0{,}25\% do faturamento \\ \hline
+Maior que 80\% e menor que 100\% da meta & 0{,}50\% do faturamento \\ \hline
+Maior ou igual a 100\% da meta & 1{,}00\% do faturamento \\ \hline
+\end{tabular}
+\end{center}
+
+O gráfico que representa a relação entre o faturamento mensal da clínica, em porcentagem da meta, e o salário do gerente de \textit{marketing} é:
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-02-2024-q138-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-02-2024-q138-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-02-2024-q138-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-02-2024-q138-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-02-2024-q138-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe31}
+\end{blocoquestao}
+
+% ===== Questão 32 - [Somos/04/2024] - Questão 144 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q144/04/2024]}}\label{qs32}
+Uma loja de rações, a fim de aumentar suas vendas, decide iniciar uma política de preços que consiste em diminuir o preço por quilograma de determinado produto conforme o seu cliente compre quantidades maiores. Ela cobra um valor pela entrega, que depende do peso de ração comprado, mais um valor por quilograma, que varia de acordo com o peso adquirido. Sendo p o peso, em kg, da compra efetuada e V o valor final da compra, em reais, tem-se que o valor é dado por:
+
+\[V(p)=\begin{cases} 20+50p, & \text{se } 0<p<100\\ 30+30p, & \text{se } 100\leq p<200\\ 40+20p, & \text{se } 200\leq p \end{cases}\]
+
+Em um dia, essa loja recebeu três pedidos para serem entregues, o primeiro de 30 kg, o segundo de 120 kg e o terceiro de 200 kg.
+
+Qual foi o valor total arrecadado, em reais, pela loja de rações com essas três entregas?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 7\,040
+  \item 9\,190
+  \item 10\,530
+  \item 12\,050
+  \item 17\,520
+\end{enumerate}
+\label{qe32}
+\end{blocoquestao}
+
+% ===== Questão 33 - [Somos/04/2024] - Questão 149 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q149/04/2024]}}\label{qs33}
+Em uma indústria química, uma substância líquida utilizada como matéria-prima no processo produtivo encontra-se inicialmente armazenada em um tanque cilíndrico com 30 m$^{3}$ de volume. Para satisfazer à primeira demanda, o líquido é bombeado a partir do tanque para o processo a uma vazão de 30{,}0 litros por minuto, o que ocorre durante 5 horas continuamente. Uma vez que essa primeira demanda tenha sido satisfeita, o bombeamento cessa durante 3 horas, quando surge a segunda demanda e a bomba é acionada novamente, dessa vez fornecendo uma vazão de 87{,}5 litros por minuto, até que o tanque seja completamente esvaziado.
+
+O gráfico que descreve a variação do volume de líquido no tanque em função do tempo é:
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-04-2024-q149-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-04-2024-q149-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-04-2024-q149-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-04-2024-q149-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-04-2024-q149-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe33}
+\end{blocoquestao}
+
+% ===== Questão 34 - [SAS/03/2024] - Questão 142 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q142/03/2024]}}\label{qs34}
+Ao procurar uma gráfica para imprimir os exemplares de seu livro, um escritor percebeu que o preço orçado, por unidade de exemplar impresso, pode variar de acordo com a quantidade total do pedido e com a cor da impressão, que pode ser colorida ou em preto e branco. A gráfica fixou um valor inicial para as primeiras mil cópias encomendadas e determinou que, a partir de cada nova tiragem de 1\,000 cópias, o valor seria reduzido, como mostrado no quadro a seguir.
+
+\begin{center}
+{\small\setlength{\tabcolsep}{3pt}\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+\hline
+\textbf{Tiragem de 1\,000 cópias} & \textbf{Preço por exemplar preto e branco (R\$)} & \textbf{Preço por exemplar colorido (R\$)} \\ \hline
+1ª & 8 & 11 \\ \hline
+2ª & 7 & 9 \\ \hline
+3ª & 5 & 7 \\ \hline
+4ª & 4 & 5 \\ \hline
+\end{tabularx}}
+\end{center}
+
+Qual é o gráfico que melhor representa o valor unitário de impressão de cada nova encomenda em função da quantidade total de livros coloridos impressos?
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-03-2024-q142-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-03-2024-q142-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-03-2024-q142-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-03-2024-q142-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-03-2024-q142-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe34}
+\end{blocoquestao}
+
+% ===== Questão 35 - [SAS/01/2024] - Questão 156 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q156/01/2024]}}\label{qs35}
+Em determinada empresa, para que o oferecimento de frete grátis seja uma estratégia vantajosa, é necessário que o valor mínimo da compra supere o ticket médio (T) em, ao menos, 50\%. Caso contrário, o valor do frete (F) corresponderá a 10\% do valor da compra (C).
+
+A expressão que permite calcular o valor do frete cobrado por essa empresa em função do valor da compra é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $F=\begin{cases} 0{,}5\cdot C, & \text{se } C<1{,}1\cdot T\\ 0, & \text{se } C\geq 1{,}1\cdot T \end{cases}$
+  \item $F=\begin{cases} 0{,}5\cdot C, & \text{se } C<0{,}1\cdot T\\ 0, & \text{se } C\geq 0{,}5\cdot T \end{cases}$
+  \item $F=\begin{cases} 0{,}1\cdot C, & \text{se } C<0{,}5\cdot T\\ 0, & \text{se } C\geq 0{,}5\cdot T \end{cases}$
+  \item $F=\begin{cases} 0{,}1\cdot C, & \text{se } C<1{,}5\cdot T\\ 0, & \text{se } C\geq 1{,}5\cdot T \end{cases}$
+  \item $F=\begin{cases} 0{,}5\cdot C, & \text{se } C<0{,}1\cdot T\\ 0, & \text{se } C\geq 0{,}1\cdot T \end{cases}$
+\end{enumerate}
+\label{qe35}
+\end{blocoquestao}
+
+% ===== Questão 36 - [SAS/01/2024] - Questão 178 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q178/01/2024]}}\label{qs36}
+O analista financeiro de uma companhia de transporte coletivo modelou o lucro mensal, em real, obtido pela empresa de acordo com a quantidade de passagens vendidas mensalmente.
+
+O quadro a seguir apresenta a relação entre o lucro (L) e a quantidade de passagens vendidas (p).
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Lucro (L)} & \textbf{Quantidade de passagens vendidas (p)} \\ \hline
+$-p^{2}+40p-400$ & 0 $\leq$ p < 20 \\ \hline
+0 & 20 $\leq$ p $\leq$ 30 \\ \hline
+$p^{2}-60p+900$ & p > 30 \\ \hline
+\end{tabular}
+\end{center}
+
+O gráfico que melhor representa o lucro mensal obtido pela empresa em função da quantidade de passagens vendidas mensalmente é
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-01-2024-q178-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-01-2024-q178-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-01-2024-q178-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-01-2024-q178-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-01-2024-q178-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe36}
+\end{blocoquestao}
+
+% ===== Questão 37 - [SAS/05/2024] - Questão 141 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q141/05/2024]}}\label{qs37}
+Na bula de um remédio para alívio dos sintomas da febre destinado a recém-nascidos e crianças, a dosagem, em mililitro, é definida de acordo com a massa do indivíduo, em quilograma. O quadro a seguir indica a relação entre a dosagem e a massa para esse medicamento.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Massa (kg)} & \textbf{Dose (mL)} \\ \hline
+6 & 0{,}8 \\ \hline
+7 & 0{,}9 \\ \hline
+8 & 1{,}0 \\ \hline
+9 & 1{,}1 \\ \hline
+10 & 1{,}3 \\ \hline
+11 & 1{,}4 \\ \hline
+12 & 1{,}5 \\ \hline
+13 & 1{,}6 \\ \hline
+\end{tabular}
+\end{center}
+
+Considere que a massa $m$ é dada sempre por um número inteiro positivo e está contida no intervalo [6, 13].
+
+A expressão algébrica que descreve a dose D(m), em mililitro, em função da massa $m$, em quilograma, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $D(m)=\begin{cases} 0{,}1m+0{,}2, & \text{se } 6\leq m\leq 9\\ 0{,}1m+0{,}3, & \text{se } 10\leq m\leq 13 \end{cases}$
+  \item $D(m)=\begin{cases} 0{,}1m-0{,}2, & \text{se } 6\leq m\leq 9\\ 0{,}1m-0{,}3, & \text{se } 10\leq m\leq 13 \end{cases}$
+  \item $D(m)=\begin{cases} 0{,}2m+0{,}1, & \text{se } 6\leq m\leq 9\\ 0{,}3m+0{,}1, & \text{se } 10\leq m\leq 13 \end{cases}$
+  \item $D(m)=0{,}1m-0{,}1$
+  \item $D(m)=0{,}2m+0{,}5$
+\end{enumerate}
+\label{qe37}
+\end{blocoquestao}
+
+% ===== Questão 38 - [SAS/06/2024] - Questão 139 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q139/06/2024]}}\label{qs38}
+A maioria das pessoas acredita que 1 ano felino equivale a 7 anos humanos, mas isso não é real. O que acontece é que os gatos envelhecem muito rapidamente nos primeiros anos de vida, mas, depois disso, esse envelhecimento tende a ser mais lento. Para se ter uma ideia, o primeiro ano de um gato equivale a 15 anos humanos. Com 2 anos de idade, o animal terá o equivalente a 24 anos humanos. A partir disso, cada ano felino equivale a cerca de 4 anos humanos.
+
+\begin{flushright}\footnotesize Disponível em: https://www.megacurioso.com.br. Acesso em: 22 jun. 2024. (adaptado)\end{flushright}
+
+Considere que, em cada fase de vida de um gato, a idade humana equivalente dele varie em função de sua idade real de forma constante.
+
+O gráfico que melhor representa a relação entre a idade humana equivalente de um gato e a sua idade real é
+
+% Alternativas em figura (A a E)
+\begin{center}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/SAS-06-2024-q139-alternativaA.png}} \hfill
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/SAS-06-2024-q139-alternativaB.png}} \hfill
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/SAS-06-2024-q139-alternativaC.png}} \hfill
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/SAS-06-2024-q139-alternativaD.png}} \hfill
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/SAS-06-2024-q139-alternativaE.png}}
+\end{center}
+\label{qe38}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 39 - [Bernoulli/00/2023] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q163/00/2023]}}\label{qs39}
+Em uma cooperativa de leite, quatro vasilhames vazios de 10 kg cada estão posicionados sobre uma única balança para serem abastecidos. O abastecimento é feito a uma vazão constante em todos os vasilhames ao mesmo tempo. Após certo período, os recipientes se encontram cheios de leite, pesando 50 kg cada. Em seguida, os vasilhames são retirados instantaneamente da balança, um por vez, até que não haja mais nenhum sobre ela.
+
+O gráfico que representa a variação do peso total sobre a balança em função do tempo do processo de abastecimento e retirada, nessa ordem, é:
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-00-2023-q163-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-00-2023-q163-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-00-2023-q163-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-00-2023-q163-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-00-2023-q163-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe39}
+\end{blocoquestao}
+
+% ===== Questão 40 - [Bernoulli/01/2023] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q179/01/2023]}}\label{qs40}
+O imposto de importação é uma taxa cobrada pela Receita Federal no momento em que uma mercadoria é recebida no Brasil e passa pela fiscalização no centro de distribuição. A alíquota do imposto de importação é de 0{,}6 do valor do produto acrescido de frete e seguro. No entanto, o valor da tributação não pode ultrapassar 3\,000 dólares (US\$).
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.promobit.com.br\textgreater{}. Acesso em: 7 nov. 2022 (Adaptação).\end{flushright}
+
+Sabe-se que determinado grupo de mercadorias com valores entre 2\,000 e 4\,000 dólares não teve o frete nem o seguro cobrados.
+
+De acordo com as informações apresentadas, o gráfico que melhor representa os valores dos impostos de importação para essas mercadorias é:
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-01-2023-q179-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-01-2023-q179-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-01-2023-q179-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-01-2023-q179-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-01-2023-q179-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe40}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 41 - [Poliedro/01/2023] - Questão 149 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q149/01/2023]}}\label{qs41}
+O quadro representa a relação entre o tempo de permanência t (em hora) de um veículo no estacionamento de um shopping, durante as sete primeiras horas de uso da vaga, e o respectivo valor de sua tarifa T (em real).
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Tempo de permanência} & \textbf{Valor da tarifa (T)} \\ \hline
+$t \leq 1$ & Isento \\ \hline
+$1 < t \leq 3$ & 3 $\cdot$ (t – 1) \\ \hline
+$3 < t \leq 5$ & 6 + 6 $\cdot$ (t – 3) \\ \hline
+$5 < t \leq 7$ & 18 + 9 $\cdot$ (t – 5) \\ \hline
+\end{tabular}
+\end{center}
+
+O gráfico que melhor representa essa relação é:
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-01-2023-q149-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-01-2023-q149-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-01-2023-q149-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-01-2023-q149-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-01-2023-q149-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe41}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 42 - [Poliedro/03/2023] - Questão 170 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q170/03/2023]}}\label{qs42}
+Em uma rede de lanchonetes, o refrigerante é servido em copos semelhantes ao da figura a seguir, cujo abastecimento é feito por meio de uma máquina que, após o acionamento de um botão, libera a bebida com vazão constante no interior do copo até atingir o nível máximo de preenchimento.
+
+\begin{center}
+  \includegraphics[width=6.0cm]{figuras/Poliedro-03-2023-q170-enunciado.png}
+\end{center}
+
+Qual esboço de gráfico melhor representa a variação da altura do líquido em função do tempo no copo indicado na figura?
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-03-2023-q170-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-03-2023-q170-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-03-2023-q170-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-03-2023-q170-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-03-2023-q170-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe42}
+\end{blocoquestao}
+
+% ===== Questão 43 - [Poliedro/05/2023] - Questão 153 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q153/05/2023]}}\label{qs43}
+Em uma empresa que realiza pesquisas de mercado com consumidores, o salário de uma funcionária varia de acordo com o número mensal de entrevistas realizadas, como mostra o quadro a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Número $n$ de entrevistas realizadas (por mês)} & \textbf{Salário $S$ (em real)} \\
+\hline
+$n \leq 100$ & 2,000 \\
+$100 < n < 150$ & $30n - 1,000$ \\
+$n \geq 150$ & $40n - 2,000$ \\
+\hline
+\end{tabular}
+\end{center}
+
+Considere a possibilidade de uma entrevista ser interrompida antes de sua conclusão e, mesmo assim, a funcionária receber pelo tempo decorrido até a interrupção.
+
+O gráfico que expressa o salário $S$, em real, em função do número $n$ de entrevistas mensais é mais bem representado por:
+
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\textbf{A)}\ \includegraphics[width=4.3cm]{figuras/Poliedro-05-2023-q153-alternativaA.png} &
+\textbf{B)}\ \includegraphics[width=4.3cm]{figuras/Poliedro-05-2023-q153-alternativaB.png} &
+\textbf{C)}\ \includegraphics[width=4.3cm]{figuras/Poliedro-05-2023-q153-alternativaC.png} \\[8pt]
+\textbf{D)}\ \includegraphics[width=4.3cm]{figuras/Poliedro-05-2023-q153-alternativaD.png} &
+\textbf{E)}\ \includegraphics[width=4.3cm]{figuras/Poliedro-05-2023-q153-alternativaE.png} & \\
+\end{tabular}
+\end{center}
+\label{qe43}
+\end{blocoquestao}
+
+% ===== Questão 44 - [Somos/05/2023] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q180/05/2023]}}\label{qs44}
+Uma loja de discos antigos fez um levantamento, ao final de determinado dia de vendas, da quantidade de discos vendidos nesse dia. O gráfico a seguir traz o resultado desse levantamento e a tabela, o preço de vendas conforme a quantidade x de discos vendidos.
+
+\begin{center}
+  \includegraphics[width=17.0cm]{figuras/Somos-05-2023-q180-enunciado.png}
+\end{center}
+
+Ao final desse dia, com as vendas desses discos, o proprietário dessa loja faturou
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 600{,}00.
+  \item R\$ 770{,}00.
+  \item R\$ 2\,135{,}00.
+  \item R\$ 2\,310{,}00.
+  \item R\$ 2\,430{,}00.
+\end{enumerate}
+\label{qe44}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 45 - [SAS/01/2023] - Questão 139 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q139/01/2023]}}\label{qs45}
+Uma gráfica disponibiliza aos seus clientes o seguinte quadro, em que estão indicados os preços unitários cobrados para impressões de folders de acordo com a quantidade que for impressa.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Quantidade de impressões} & \textbf{Preço unitário da impressão} \\ \hline
+Até a 100a impressão & R\$ 1{,}50 \\ \hline
+A partir da 101a impressão & R\$ 1{,}30 \\ \hline
+\end{tabular}
+\end{center}
+
+Qual é o gráfico que melhor representa o valor a ser pago pelo cliente em função da quantidade de folders impressos?
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-01-2023-q139-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-01-2023-q139-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-01-2023-q139-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-01-2023-q139-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-01-2023-q139-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe45}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 46 - [SAS/03/2023] - Questão 153 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q153/03/2023]}}\label{qs46}
+Foi enviado à Câmara Municipal de Fortaleza o projeto que institui a taxa do lixo. O valor mínimo será de R\$ 254{,}80, e o valor máximo, de R\$ 1\,601{,}60 por ano. O critério escolhido para definir o valor é a área edificada do imóvel.
+
+A taxa-base para cobrança é de R\$ 3{,}64 por metro quadrado construído. O valor cobrado anualmente será determinado do seguinte modo.
+
+\begin{itemize}
+  \item Para imóveis de até 70 m$^{2}$, será cobrado o valor mínimo.
+  \item Para imóveis que possuem área entre 70 m$^{2}$ e 440 m$^{2}$, será considerada a taxa-base.
+  \item Para imóveis de área a partir de 440 m$^{2}$, será cobrado o valor máximo.
+\end{itemize}
+
+\begin{flushright}\footnotesize Disponível em: https://www.opovo.com.br. Acesso em: 1 jan. 2022. (adaptado)\end{flushright}
+
+O gráfico que melhor representa a relação entre o valor anual (V) cobrado de taxa do lixo e a área (A) do imóvel é
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-03-2023-q153-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-03-2023-q153-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-03-2023-q153-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-03-2023-q153-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-03-2023-q153-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe46}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 47 - [SAS/05/2023] - Questão 164 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q164/05/2023]}}\label{qs47}
+Ao prestar serviço em condomínios residenciais, uma dedetizadora estabelece o valor a ser cobrado de acordo com a quantidade de apartamentos que serão dedetizados. Se o serviço for realizado em até 50 apartamentos, cobra-se um valor de R\$ 70{,}00 por cada um mais uma taxa de deslocamento de R\$ 5{,}00 por cada quilômetro a ser percorrido até o condomínio. Caso a quantidade de apartamentos seja superior a 50, o valor de serviço por apartamento sofre uma dedução de 10\%, e a taxa de deslocamento não é cobrada.
+
+Suponha que determinado condomínio residencial, localizado a uma distância de d quilômetros dessa dedetizadora, contratou-a para realizar a dedetização de x apartamentos e pagou um valor (V) pelo serviço. A lei de formação da função que relaciona as grandezas V, d e x é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $V(x) = \begin{cases} 70x + 5d, & \text{se } x \leq 50 \\ 7x, & \text{se } x > 50 \end{cases}$
+  \item $V(x) = \begin{cases} 70x + 5d, & \text{se } x \leq 50 \\ 63x, & \text{se } x > 50 \end{cases}$
+  \item $V(x) = \begin{cases} 70x + 5d, & \text{se } x \leq 50 \\ 70x, & \text{se } x > 50 \end{cases}$
+  \item $V(x) = \begin{cases} 70x + 5d, & \text{se } x \leq 50 \\ 63x + 4{,}5d, & \text{se } x > 50 \end{cases}$
+  \item $V(x) = \begin{cases} 70x + 5d, & \text{se } x \leq 50 \\ 63x + 5d, & \text{se } x > 50 \end{cases}$
+\end{enumerate}
+\label{qe47}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 48 - [SAS/06/2023] - Questão 147 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q147/06/2023]}}\label{qs48}
+O gráfico a seguir foi construído em um estudo a respeito da variação do preço de determinado produto. Nele, o preço (P) do produto é dado em função do número (n) de períodos de operação. A etapa I do gráfico contempla o período de ideação, precificação e lançamento do produto; já a etapa II descreve o período de depreciação do produto, ocasionada pela obsolescência dele e pelas alterações no mercado.
+
+\begin{center}
+  \includegraphics[width=7.0cm]{figuras/SAS-06-2023-q147-enunciado.png}
+\end{center}
+
+A expressão algébrica que melhor relaciona as grandezas P e n é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\begin{cases} P_{\text{Etapa I}} = 50n \\ P_{\text{Etapa II}} = 100 - 10n \end{cases}$
+  \item $\begin{cases} P_{\text{Etapa I}} = 50n \\ P_{\text{Etapa II}} = 110 - 10n \end{cases}$
+  \item $\begin{cases} P_{\text{Etapa I}} = 100n \\ P_{\text{Etapa II}} = 100 - 10n \end{cases}$
+  \item $\begin{cases} P_{\text{Etapa I}} = 100n \\ P_{\text{Etapa II}} = 100 - 11n \end{cases}$
+  \item $\begin{cases} P_{\text{Etapa I}} = 100n \\ P_{\text{Etapa II}} = 110 - 10n \end{cases}$
+\end{enumerate}
+\label{qe48}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 49 - [Bernoulli/05/2022] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q179/05/2022]}}\label{qs49}
+Uma empresa de festas disponibiliza o serviço de buffet completo para, no máximo, 300 pessoas. Pelos seus serviços, essa empresa cobra um valor fixo de R\$ 1\,000{,}00 para servir um número de até 100 pessoas. Caso esse número aumente, são cobrados novos valores, conforme apresentado a seguir:
+
+\begin{center}
+\begin{tabular}{|c|p{6cm}|}
+\hline
+\textbf{Quantidade de pessoas} & \textbf{Valor cobrado} \\ \hline
+Entre 100 e 150 & Valor fixo de R\$ 1\,000{,}00 + taxa de R\$ 5{,}00 por pessoa \\ \hline
+Acima de 150 & Valor fixo de R\$ 1\,250{,}00 + taxa de R\$ 10{,}00 por pessoa \\ \hline
+\end{tabular}
+\end{center}
+
+O gráfico que melhor descreve o valor, em real, a ser pago na contratação dessa empresa em função do número de pessoas é:
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-05-2022-q179-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-05-2022-q179-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-05-2022-q179-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-05-2022-q179-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-05-2022-q179-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe49}
+\end{blocoquestao}
+
+% ===== Questão 50 - [Bernoulli/06/2022] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q137/06/2022]}}\label{qs50}
+A companhia de energia elétrica de uma cidade realiza a cobrança do fornecimento de energia da seguinte maneira: pelos primeiros 60 quilowatts fornecidos, é cobrado R\$ 1{,}00 por quilowatt; pelos 140 quilowatts seguintes, é cobrado R\$ 1{,}80 por quilowatt; e pelo que ultrapassar 200 quilowatts, são cobrados R\$ 3{,}00 por quilowatt.
+
+Se V(x) é o valor mensal, em real, a ser pago por um consumidor que consome x quilowatts por mês, com x > 200, então:
+
+\begin{enumerate}[label=\Alph*)]
+  \item V(x) = 3x – 288
+  \item V(x) = 3x + 312
+  \item V(x) = 3x + 252
+  \item V(x) = 3x – 52
+  \item V(x) = 3x + 52
+\end{enumerate}
+\label{qe50}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 51 - [Bernoulli/Extra/2022] - Questão 158 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q158/Extra/2022]}}\label{qs51}
+Em determinado ano, o imposto de renda que o contribuinte deveria pagar foi calculado conforme expressão a seguir, em que x era o salário bruto mensal do contribuinte:
+
+$$I(x) = \begin{cases} 0, & 0 < x \leq 1\,900 \\ 0{,}075x - 143, & 1\,900 < x \leq 2\,800 \\ 0{,}15x - 360, & 2\,800 < x \leq 3\,700 \\ 0{,}225x - 640, & 3\,700 < x \leq 4\,600 \\ 0{,}275x - 870, & x > 4\,600 \end{cases}$$
+
+Sabe-se que, nesse ano, dois contribuintes tinham salário bruto mensal de R\$ 5\,000{,}00 e R\$ 2\,000{,}00.
+
+Desse modo, a diferença, em módulo, dos valores de imposto de renda pagos por esses contribuintes nesse ano foi de
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 505{,}00.
+  \item R\$ 500{,}00.
+  \item R\$ 498{,}00.
+  \item R\$ 440{,}00.
+  \item R\$ 415{,}00.
+\end{enumerate}
+\label{qe51}
+\end{blocoquestao}
+
+% ===== Questão 52 - [Poliedro/05/2022] - Questão 159 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q159/05/2022]}}\label{qs52}
+Em uma indústria, havia um reservatório com 4,000 L de água armazenada. Em determinado instante inicial, uma torneira com vazão de 40 L/min começou a despejar água no interior desse reservatório, a fim de abastecê-lo completamente. Decorridos 175 minutos a partir do instante inicial, uma mangueira com vazão de 50 L/min foi incluída no processo de abastecimento junto à torneira, que permaneceu aberta, a fim de reduzir o tempo faltante para que o volume do reservatório igualasse sua capacidade máxima. Assim, 100 minutos depois da inclusão da mangueira, o reservatório ficou totalmente abastecido.
+
+Com base nessas informações, qual é o gráfico que representa o volume, em litro, do reservatório em função do tempo, em minuto, contado a partir da abertura da torneira?
+
+\begin{center}
+\begin{tabular}{ccc}
+\textbf{A)} \includegraphics[height=3.2cm]{figuras/Poliedro-05-2022-q159-alternativaA.png} & \textbf{B)} \includegraphics[height=3.2cm]{figuras/Poliedro-05-2022-q159-alternativaB.png} & \textbf{C)} \includegraphics[height=3.2cm]{figuras/Poliedro-05-2022-q159-alternativaC.png} \\[1.2em]
+\textbf{D)} \includegraphics[height=3.2cm]{figuras/Poliedro-05-2022-q159-alternativaD.png} & \textbf{E)} \includegraphics[height=3.2cm]{figuras/Poliedro-05-2022-q159-alternativaE.png} & 
+\end{tabular}
+\end{center}
+\label{qe52}
+\end{blocoquestao}
+% ===== Questão 53 - [SAS/03/2022] - Questão 140 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q140/03/2022]}}\label{qs53}
+O síndico de um condomínio analisou, ao longo de um dia, o volume de água presente na caixa-d'água da propriedade, cuja capacidade é de 100 m$^{3}$, a fim de levantar dados sobre o consumo dos moradores e obteve as seguintes informações.
+
+\begin{itemize}
+  \item Da 0h às 2h da madrugada, a caixa-d'água, inicialmente vazia, passa a ser cheia a uma vazão constante;
+  \item Entre 2h e 6h da manhã, a caixa-d'água se mantém cheia;
+  \item Das 6h às 12h, o volume de água reduz em média 10 m$^{3}$ por hora;
+  \item Entre 12h e 20h, o volume de água reduz em média 4 m$^{3}$ por hora;
+  \item Das 20h às 0h do dia seguinte, o volume reduz em média 2 m$^{3}$ por hora.
+\end{itemize}
+
+Qual dos gráficos a seguir melhor descreve a variação do volume de água na caixa-d'água nesse dia?
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-03-2022-q140-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-03-2022-q140-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-03-2022-q140-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-03-2022-q140-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-03-2022-q140-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe53}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 54 - [SAS/03/2022] - Questão 153 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q153/03/2022]}}\label{qs54}
+Em uma gráfica, o preço por impressão varia de acordo com o número de folhas impressas. O preço unitário por impressão, até 200 folhas, equivale a R\$ 0{,}30. Caso o cliente imprima de 201 a 400 folhas, o preço unitário cai para R\$ 0{,}15 a partir da 201$^{a}$ folha. Por fim, se o cliente imprimir mais de 400 folhas, o preço de cada impressão passa a ser de R\$ 0{,}06 a partir da 401$^{a}$ folha.
+
+Dos gráficos a seguir, o que melhor representa a relação entre o preço pago pelas impressões e o número de folhas impressas é
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-03-2022-q153-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-03-2022-q153-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-03-2022-q153-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-03-2022-q153-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-03-2022-q153-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe54}
+\end{blocoquestao}
+
+% ===== Questão 55 - [SAS/04/2022] - Questão 153 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q153/04/2022]}}\label{qs55}
+Um comerciante oferece descontos aos seus clientes com base no valor total das compras efetuadas por eles, de modo que, para compras de até R\$ 2\,000{,}00, não há oferta de desconto; para compras de valor maior que R\$ 2\,000{,}00 e menor ou igual a R\$ 6\,000{,}00, o desconto ofertado é de 10\% sobre o valor que ultrapassa os R\$ 2\,000{,}00 iniciais; e, por fim, para compras de valor maior que R\$ 6\,000{,}00, é ofertado um desconto de R\$ 400{,}00 e mais 20\% de desconto sobre o valor que ultrapassa os R\$ 6\,000{,}00 iniciais.
+
+O gráfico que melhor representa a relação entre o valor das compras (V) e o valor do desconto (D), ambos medidos em real, é
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-04-2022-q153-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-04-2022-q153-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-04-2022-q153-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-04-2022-q153-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-04-2022-q153-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe55}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 56 - [SAS/05/2022] - Questão 138 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q138/05/2022]}}\label{qs56}
+Ao organizar um show de pop, a produtora do evento decidiu abrir os portões para a entrada do público 1 hora antes do espetáculo e fechá-los 30 minutos após o início do show. Antes da entrada do público geral, o local do evento já contava com a presença de 800 pessoas, que eram organizadores, músicos e dançarinos. Nos primeiros 50 minutos após a abertura dos portões, estimou-se que entraram 120 pessoas por minuto; já no restante do tempo em que os portões permaneceram abertos, esse número passou a ser de 180 pessoas por minuto.
+
+Sabendo que ninguém saiu do local do show durante esse período, qual gráfico melhor relaciona a quantidade de pessoas nesse local ao tempo transcorrido, em minuto, após a abertura dos portões?
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-05-2022-q138-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-05-2022-q138-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-05-2022-q138-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-05-2022-q138-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-05-2022-q138-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe56}
+\end{blocoquestao}
+
+% ===== Questão 57 - [SAS/05/2022] - Questão 151 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q151/05/2022]}}\label{qs57}
+Uma operadora de telefonia móvel disponibiliza um plano em que o cliente paga R\$ 1{,}50 por cada ligação e mais R\$ 0{,}25 por minuto de duração para ligações de até 20 min. Caso o cliente realize uma ligação de mais de 20 min, o valor por minuto passa a ser de R\$ 0{,}20 a partir do 21º minuto.
+
+Considere V o valor pago, em real, por um cliente que efetua uma ligação de m minutos de duração. A expressão que relaciona as grandezas V e m é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $V(m) = \begin{cases} 0{,}25m + 1{,}50, & \text{se } m \leq 20 \\ 0{,}20m + 2{,}50, & \text{se } m > 20 \end{cases}$
+  \item $V(m) = \begin{cases} 0{,}25m + 1{,}50, & \text{se } m \leq 20 \\ 0{,}20m + 1{,}00, & \text{se } m > 20 \end{cases}$
+  \item $V(m) = 0{,}25m + 1{,}50$
+  \item $V(m) = 0{,}20m + 2{,}50$
+  \item $V(m) = 0{,}20m + 1{,}00$
+\end{enumerate}
+\label{qe57}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 58 - [SAS/06/2022] - Questão 146 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q146/06/2022]}}\label{qs58}
+Um corredor iniciante montou um plano de corrida diário com a indicação da velocidade média que ele deve empregar em cada período do treino, conforme indicado na tabela a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Tempo de treino (em min)} & \textbf{Velocidade média (em m/s)} \\ \hline
+t $\leq$ 20 & 2{,}5 \\ \hline
+20 < t $\leq$ 60 & 5{,}0 \\ \hline
+60 < t $\leq$ 80 & $v(t) = 20 - 0{,}25t$ \\ \hline
+\end{tabular}
+\end{center}
+
+O gráfico que melhor representa a variação da velocidade média desse corredor ao longo do treino é
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-06-2022-q146-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-06-2022-q146-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-06-2022-q146-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-06-2022-q146-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-06-2022-q146-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe58}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 59 - [Somos/02/2022] - Questão 172 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q172/02/2022]}}\label{qs59}
+Uma fábrica trabalha 24 h por dia e possui duas caixas-d'água, ambas com capacidade de 5\,000 L, para realizar seus trabalhos. Devido à baixa de um dos reservatórios de água da cidade, foi instaurado um racionamento no abastecimento de água. Por questões de segurança, o tempo de produção na fábrica precisou ser reduzido, pois grande parte do maquinário necessita de água para ser resfriado e continuar a funcionar sem o risco de causar um incêndio.
+
+Foi decidido que, durante esse período, a fábrica pausaria suas operações quando o nível de água das caixas-d'água ficasse zerado. O gráfico a seguir apresenta a relação entre o volume de água nas caixas-d'água e o horário do dia durante o racionamento.
+
+\begin{center}
+  \includegraphics[width=10.9cm]{figuras/Somos-02-2022-q172-enunciado.png}
+\end{center}
+
+Durante o período de racionamento de água, quantas horas por dia a fábrica permaneceu com as operações pausadas?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6
+  \item 7
+  \item 8
+  \item 12
+  \item 18
+\end{enumerate}
+\label{qe59}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 60 - [Somos/03/2022] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q179/03/2022]}}\label{qs60}
+Uma empresa acumulou diversas dívidas com a prefeitura de uma pequena cidade e, como forma de penalização, o governo estipulou que o valor a ser pago por quilowatt-hora para as próximas faturas, enquanto as dívidas antigas não forem sanadas, variará de acordo com o consumo mensal total de energia, conforme o gráfico.
+
+\begin{center}
+  \includegraphics[width=9.2cm]{figuras/Somos-03-2022-q179-enunciado.png}
+\end{center}
+
+Qual será o preço pago, em reais, por quilowatt-hora, se o consumo mensal dessa empresa no próximo mês for de 1\,600 kWh?
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 1\,000{,}00
+  \item R\$ 1\,200{,}00
+  \item R\$ 1\,600{,}00
+  \item R\$ 1\,800{,}00
+  \item R\$ 1\,920{,}00
+\end{enumerate}
+\label{qe60}
+\end{blocoquestao}
+
+% ===== Questão 61 - [Bernoulli/06/2021] - Questão 146 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q146/06/2021]}}\label{qs61}
+Uma operadora de internet oferece um plano pós-pago que depende do consumo por horas, sem tarifa fixa. Em uma campanha de \textit{marketing}, essa operadora ofereceu para os novos clientes que aderissem a esse plano um preço mensal promocional, por seis meses, em que, a partir de 100 horas de consumo mensal, o preço permaneceria constante. O gráfico a seguir ilustra a variação mensal do preço desse plano, durante o período promocional, para esses novos clientes.
+
+\begin{center}
+  \includegraphics[width=10cm]{figuras/Bernoulli-06-2021-q146-enunciado.png}
+\end{center}
+
+De acordo com o gráfico, a lei de formação da função que determina o preço mensal promocional do plano oferecido pela operadora é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\begin{cases}-0{,}5x, & \text{se } x\le100\\ 100, & \text{se } x>100\end{cases}$
+  \item $\begin{cases}0{,}5x, & \text{se } x\le100\\ 50, & \text{se } x>100\end{cases}$
+  \item $\begin{cases}2x, & \text{se } x\le100\\ 50, & \text{se } x>100\end{cases}$
+  \item $\begin{cases}2x, & \text{se } x\le100\\ 100, & \text{se } x>100\end{cases}$
+  \item $\begin{cases}50x, & \text{se } x\le100\\ 50, & \text{se } x>100\end{cases}$
+\end{enumerate}
+\label{qe61}
+\end{blocoquestao}
+% ===== Questão 62 - [Bernoulli/06/2021] - Questão 154 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q154/06/2021]}}\label{qs62}
+Uma empresa de energia possui o seguinte modelo de cobranças mensais para residências rurais:
+\begin{itemize}
+  \item Até 100 kWh é cobrada uma tarifa fixa T, em real;
+  \item Excedidos 100 kWh, é cobrada a tarifa fixa T adicionada a um valor fixo, em real.
+\end{itemize}
+
+De acordo com as informações, o gráfico que melhor representa o valor a se pagar, em real, em função do consumo em kWh é:
+
+\begin{center}
+\begin{tabular}{ccc}
+\textbf{A)} \includegraphics[height=3cm]{figuras/Bernoulli-06-2021-q154-alternativaA.png} & \textbf{B)} \includegraphics[height=3cm]{figuras/Bernoulli-06-2021-q154-alternativaB.png} & \textbf{C)} \includegraphics[height=3cm]{figuras/Bernoulli-06-2021-q154-alternativaC.png} \\[1.2em]
+\textbf{D)} \includegraphics[height=3cm]{figuras/Bernoulli-06-2021-q154-alternativaD.png} & \textbf{E)} \includegraphics[height=3cm]{figuras/Bernoulli-06-2021-q154-alternativaE.png} & 
+\end{tabular}
+\end{center}
+\label{qe62}
+\end{blocoquestao}
+% ===== Questão 63 - [Poliedro/02/2021] - Questão 140 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q140/02/2021]}}\label{qs63}
+Um técnico de instalação cobra um valor fixo por seu serviço, caso este tenha duração de até 2 horas. Se for necessário um tempo maior do que 2 horas para a realização do serviço, ele cobra um acréscimo proporcional ao tempo, em hora, que excede as duas primeiras horas; nesse caso, o valor cobrado pelo técnico varia linearmente em função do tempo de duração do serviço, conforme mostra o gráfico.
+
+\begin{center}
+  \includegraphics[width=6.5cm]{figuras/Poliedro-02-2021-q140-enunciado.png}
+\end{center}
+
+Representando por V o valor, em real, cobrado pelo técnico e por t o tempo de duração do serviço, em hora, a relação que expressa V em função de t é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $V(t)=\begin{cases}100, & \text{se } t\le 2\\ 100+50t, & \text{se } t>2\end{cases}$
+  \item $V(t)=\begin{cases}150, & \text{se } t\le 2\\ 50+50t, & \text{se } t>2\end{cases}$
+  \item $V(t)=\begin{cases}150, & \text{se } t\le 2\\ 100+50t, & \text{se } t>2\end{cases}$
+  \item $V(t)=\begin{cases}150, & \text{se } t\le 2\\ 150+50t, & \text{se } t>2\end{cases}$
+  \item $V(t)=\begin{cases}200, & \text{se } t\le 2\\ 100+50t, & \text{se } t>2\end{cases}$
+\end{enumerate}
+\label{qe63}
+\end{blocoquestao}
+% ===== Questão 64 - [Somos/06/2021] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q179/06/2021]}}\label{qs64}
+Deseja-se obter o perfil do custo associado ao consumo de energia elétrica para uma câmara frigorífica cuja demanda de potência se mantém fixa em 600 W no decorrer de seu funcionamento. Uma vez que a câmara deve ser usada com o propósito de armazenar produtos sob refrigeração ininterrupta, opta-se por construir o perfil ao longo de 24 h contínuas, considerando que o aparelho começa a funcionar às 00:00, em uma localidade onde a tarifa da eletricidade varia em função dos períodos do dia da seguinte forma:
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Período} & \textbf{Tarifa} \\ \hline
+Madrugada e manhã: após 00:00, até as 12:30 & R\$ 0{,}30/kWh \\ \hline
+Início de tarde: após as 12:30, até as 17:30 & R\$ 0{,}80/kWh \\ \hline
+Fim de tarde e noite: após as 17:30, até as 24:00 & R\$ 1{,}70/kWh \\ \hline
+\end{tabular}
+\end{center}
+
+Para a câmara frigorífica em questão, qual dos gráficos mostra o perfil diário correto do custo devido ao consumo de eletricidade?
+
+\begin{center}
+\begin{tabular}{ccc}
+\textbf{A)} \includegraphics[height=3.2cm]{figuras/Somos-06-2021-q179-alternativaA.png} & \textbf{B)} \includegraphics[height=3.2cm]{figuras/Somos-06-2021-q179-alternativaB.png} & \textbf{C)} \includegraphics[height=3.2cm]{figuras/Somos-06-2021-q179-alternativaC.png} \\[1.2em]
+\textbf{D)} \includegraphics[height=3.2cm]{figuras/Somos-06-2021-q179-alternativaD.png} & \textbf{E)} \includegraphics[height=3.2cm]{figuras/Somos-06-2021-q179-alternativaE.png} & 
+\end{tabular}
+\end{center}
+\label{qe64}
+\end{blocoquestao}
+% ===== Questão 65 - [SAS/02/2021] - Questão 175 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q175/02/2021]}}\label{qs65}
+Uma empresa de estacionamentos cobra, em um de seus espaços, uma tarifa que varia de acordo com o tempo que o veículo do cliente permanece estacionado, conforme os intervalos de tempo e os valores descritos na tabela a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Tempo de estacionamento do veículo (min)} & \textbf{Tarifa cobrada (R\$)} \\ \hline
+(0, 60] & 20{,}00 \\ \hline
+(60, 120] & 22{,}50 \\ \hline
+(120, 240] & 25{,}00 \\ \hline
+(240, 360] & 27{,}50 \\ \hline
+\end{tabular}
+\end{center}
+
+De acordo com as regras da empresa, o tempo máximo de permanência permitido, por veículo, é de 360 minutos (6 horas).
+
+Qual gráfico melhor representa o valor V da tarifa cobrada, em real, como uma função do tempo t de estacionamento do veículo, em minuto?
+
+\begin{center}
+\begin{tabular}{ccc}
+\textbf{A)} \includegraphics[height=2.8cm]{figuras/SAS-02-2021-q175-alternativaA.png} & \textbf{B)} \includegraphics[height=2.8cm]{figuras/SAS-02-2021-q175-alternativaB.png} & \textbf{C)} \includegraphics[height=2.8cm]{figuras/SAS-02-2021-q175-alternativaC.png} \\[1.2em]
+\textbf{D)} \includegraphics[height=2.8cm]{figuras/SAS-02-2021-q175-alternativaD.png} & \textbf{E)} \includegraphics[height=2.8cm]{figuras/SAS-02-2021-q175-alternativaE.png} & 
+\end{tabular}
+\end{center}
+\label{qe65}
+\end{blocoquestao}
+% ===== Questão 66 - [SAS/05/2021] - Questão 172 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q172/05/2021]}}\label{qs66}
+Em um projeto de iluminação residencial, a quantidade de lâmpadas a serem instaladas em um cômodo depende da área do cômodo e da potência de cada lâmpada a ser instalada. As normas do projeto estabelecem que, para um cômodo com área menor ou igual a 6 m$^2$, deve-se atribuir um mínimo de 100 W à potência necessária para uma iluminação adequada; já para um cômodo com área superior a 6 m$^2$, deve-se atribuir um mínimo de 100 W para os primeiros 6 m$^2$, acrescidos de 60 W para cada 4 m$^2$ completos adicionais.
+
+O assistente do eletricista responsável por esse projeto elaborou o quadro a seguir, que indica as dimensões, em metro, e o número mínimo de lâmpadas necessárias para uma iluminação adequada de cinco cômodos retangulares, segundo as normas do projeto e utilizando-se somente lâmpadas de 100 W na iluminação.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Cômodo} & \textbf{Comprimento} & \textbf{Largura} & \textbf{Número de lâmpadas} \\ \hline
+I & 4 & 4 & 1 \\ \hline
+II & 3 & 4 & 3 \\ \hline
+III & 5 & 5 & 3 \\ \hline
+IV & 9 & 5 & 7 \\ \hline
+V & 8 & 6 & 8 \\ \hline
+\end{tabular}
+\end{center}
+
+Segundo as normas do projeto, o único número mínimo de lâmpadas que o assistente indicou corretamente foi o do cômodo
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe66}
+\end{blocoquestao}
+% ===== Questão 67 - [Bernoulli/05/2020] - Questão 161 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q161/05/2020]}}\label{qs67}
+A massa de uma pessoa pode variar ligeiramente de forma linear durante o dia em virtude da quantidade de água presente no corpo. Sabe-se que, quanto maior é a intensidade de uma atividade física, maior é a perda de água presente no organismo. Considere que uma pessoa praticou exercícios físicos em ritmo moderado por 2 h, descansou por 20 min e, logo depois, fez 40 min de atividade em ritmo intenso, sendo que não houve ingestão de líquido em nenhum momento e que durante o descanso a perda de massa é insignificante.
+
+Dessa maneira, o gráfico que melhor representa a variação de massa dessa pessoa em função do tempo é:
+
+\begin{center}
+\begin{tabular}{ccc}
+\textbf{A)} \includegraphics[height=2.4cm]{figuras/Bernoulli-05-2020-q161-alternativaA.png} & \textbf{B)} \includegraphics[height=2.4cm]{figuras/Bernoulli-05-2020-q161-alternativaB.png} & \textbf{C)} \includegraphics[height=2.4cm]{figuras/Bernoulli-05-2020-q161-alternativaC.png} \\[1.2em]
+\textbf{D)} \includegraphics[height=2.4cm]{figuras/Bernoulli-05-2020-q161-alternativaD.png} & \textbf{E)} \includegraphics[height=2.4cm]{figuras/Bernoulli-05-2020-q161-alternativaE.png} & 
+\end{tabular}
+\end{center}
+\label{qe67}
+\end{blocoquestao}
+% ===== Questão 68 - [Poliedro/Digital 01/2020] - Questão 33 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q33/Digital 01/2020]}}\label{qs68}
+Quanto mais a mobilidade avança, mais importante vão ficando as baterias, e cada vez mais a sigla ``mAh'' (miliampère-hora) começa a fazer parte do vocabulário tecnológico. Essa medida está relacionada, entre outras coisas, com a quantidade de tempo que a bateria é capaz de suportar uma determinada corrente. E isso está diretamente relacionado ao consumo do aparelho. Por exemplo, uma bateria com 2,000 mAh conseguirá abastecer um celular que consuma 200 mA, por exemplo, por até 10 horas, enquanto uma bateria de 3,000 mAh abastece um aparelho de 350 mA por cerca de 8 horas e meia.
+
+\begin{flushright}\footnotesize Disponível em: https://olhardigital.com.br. Acesso em: 19 dez. 2019 (Adaptado).\end{flushright}
+
+Com o aparelho desligado, uma pessoa recarregou completamente a bateria de seu \textit{smartphone}, cuja capacidade de armazenamento de carga é de 3,600 mAh. Em seguida, o celular foi ligado, e o nível de carga elétrica armazenada na bateria (C) variou em função do tempo (t) conforme o gráfico a seguir.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/Poliedro-Digital-01-2020-q33-enunciado.png}
+\end{center}
+
+De acordo com essas informações, a função $C(t)$ é representada no domínio $0 \leq t \leq 20$ por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $C(t)=\begin{cases} 2\,000-500t, & \text{para } 0\leq t\leq 4\\ 1\,600-100t, & \text{para } 4\leq t\leq 20\end{cases}$
+  \item $C(t)=\begin{cases} 3\,600-500t, & \text{para } 0\leq t\leq 4\\ 1\,600-100t, & \text{para } 4\leq t\leq 20\end{cases}$
+  \item $C(t)=\begin{cases} 3\,600-500t, & \text{para } 0\leq t\leq 4\\ 2\,000-100t, & \text{para } 4\leq t\leq 20\end{cases}$
+  \item $C(t)=\begin{cases} \dfrac{3\,600-t}{500}, & \text{para } 0\leq t\leq 4\\[2mm] \dfrac{1\,600-t}{100}, & \text{para } 4\leq t\leq 20\end{cases}$
+  \item $C(t)=\begin{cases} 3\,600-\dfrac{t}{500}, & \text{para } 0\leq t\leq 4\\[2mm] 2\,000-\dfrac{t}{100}, & \text{para } 4\leq t\leq 20\end{cases}$
+\end{enumerate}
+\label{qe68}
+\end{blocoquestao}
+% ===== Questão 69 - [Poliedro/Digital 02/2020] - Questão 87 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q87/Digital 02/2020]}}\label{qs69}
+Um representante comercial tem seu salário mensal calculado em três faixas. Na primeira faixa, seu salário é fixo e igual a R\$ 3,500{,}00, caso o volume de suas vendas no mês varie de zero até R\$ 500,000{,}00; na segunda faixa, ele recebe a mais sobre o salário fixo uma comissão de 0{,}1\% sobre cada real que exceder o volume de vendas de R\$ 500,000{,}00 até o limite de R\$ 1,500,000{,}00; e, na terceira faixa, ele recebe a mais sobre o último salário comissionado da faixa anterior uma comissão de 0{,}15\% sobre cada real que exceder o volume de vendas de R\$ 1,500,000{,}00. Sabe-se que o volume máximo de vendas desse representante é de R\$ 3,000,000{,}00.
+
+O gráfico que melhor representa o salário S, em reais, que o representante pode receber no mês, em função do volume $x$ de suas vendas, em reais, é:
+
+\begin{center}
+\begin{tabular}{ccc}
+\textbf{A)} \includegraphics[height=2.6cm]{figuras/Poliedro-Digital-02-2020-q87-alternativaA.png} & \textbf{B)} \includegraphics[height=2.6cm]{figuras/Poliedro-Digital-02-2020-q87-alternativaB.png} & \textbf{C)} \includegraphics[height=2.6cm]{figuras/Poliedro-Digital-02-2020-q87-alternativaC.png} \\[1.2em]
+\textbf{D)} \includegraphics[height=2.6cm]{figuras/Poliedro-Digital-02-2020-q87-alternativaD.png} & \textbf{E)} \includegraphics[height=2.6cm]{figuras/Poliedro-Digital-02-2020-q87-alternativaE.png} & 
+\end{tabular}
+\end{center}
+\label{qe69}
+\end{blocoquestao}
+% ===== Questão 70 - [Poliedro/Digital 03/2020] - Questão 88 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q88/Digital 03/2020]}}\label{qs70}
+Uma empresa de estacionamentos cobra, em um de seus espaços, uma tarifa que varia de acordo com o tempo de permanência do veículo do cliente no local, conforme os intervalos de tempo e os valores descritos na tabela a seguir. Segundo as regras da empresa, o tempo máximo de permanência permitido, por veículo, é de 360 minutos (6 horas).
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{\begin{tabular}{@{}c@{}}Tempo de estacionamento do\\ veículo ($t$, dado em minuto)\end{tabular}} & \textbf{\begin{tabular}{@{}c@{}}Tarifa cobrada\\ ($T$, dada em real)\end{tabular}} \\ \hline
+$0 < t \leq 60$ & 20{,}00 \\ \hline
+$60 < t \leq 120$ & 22{,}50 \\ \hline
+$120 < t \leq 240$ & 25{,}00 \\ \hline
+$240 < t \leq 360$ & 27{,}50 \\ \hline
+\end{tabular}
+\end{center}
+
+O gráfico que melhor representa o valor da tarifa $T$ cobrada, em real, em função do tempo $t$ de estacionamento do veículo, em minuto, é:
+
+\begin{center}
+\begin{tabular}{ccc}
+\textbf{A)} \includegraphics[height=3cm]{figuras/Poliedro-Digital-03-2020-q88-alternativaA.png} & \textbf{B)} \includegraphics[height=3cm]{figuras/Poliedro-Digital-03-2020-q88-alternativaB.png} & \textbf{C)} \includegraphics[height=3cm]{figuras/Poliedro-Digital-03-2020-q88-alternativaC.png} \\[1.2em]
+\textbf{D)} \includegraphics[height=3cm]{figuras/Poliedro-Digital-03-2020-q88-alternativaD.png} & \textbf{E)} \includegraphics[height=3cm]{figuras/Poliedro-Digital-03-2020-q88-alternativaE.png} & 
+\end{tabular}
+\end{center}
+\label{qe70}
+\end{blocoquestao}
+% ===== Questão 71 - [Poliedro/Digital 05/2020] - Questão 143 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q143/Digital 05/2020]}}\label{qs71}
+A cafeína é uma substância que atua como estimulante cerebral, e seus benefícios incluem ajudar a melhorar a concentração e a diminuir o cansaço físico e mental. Por outro lado, seu consumo excessivo pode ocasionar irritabilidade, insônia e problemas gastrointestinais.
+
+Estudos indicam que o consumo máximo diário de cafeína recomendado para um adulto é de 6 mg por quilo de massa corporal e que a dosagem diária não deve ultrapassar 400 mg.
+
+Respeitando essa recomendação, um adulto de massa corporal $m$ (em kg) pode consumir uma quantidade diária de cafeína (em mg), no máximo, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item $6m$
+  \item $400$
+  \item $200+3m$
+  \item $6m$, se $m\ge\dfrac{200}{3}$; ou $400$, se $m<\dfrac{200}{3}$
+  \item $6m$, se $m\le\dfrac{200}{3}$; ou $400$, se $m>\dfrac{200}{3}$
+\end{enumerate}
+\label{qe71}
+\end{blocoquestao}
+% ===== Questão 72 - [Poliedro/02/2019] - Questão 81 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q81/02/2019]}}\label{qs72}
+Um passeio de escuna oferecido por uma agência de turismo, localizada em uma cidade histórica no litoral do estado do Rio de Janeiro, tem uma política de cobrança de passagens para grupos fechados de pessoas que varia de acordo com o número $n$ de passageiros, conforme a tabela a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Número de passageiros ($n$)} & \textbf{Preço por passageiro (R\$)} \\ \hline
+$n \leq 20$ & $\dfrac{5000}{n}$\rule[-1.2em]{0pt}{3em} \\ \hline
+$n > 20$ & $100 + \dfrac{3200}{n} - \dfrac{n}{2}$\rule[-1.2em]{0pt}{3em} \\ \hline
+\end{tabular}
+\end{center}
+
+Sabe-se que, fora a tripulação, a embarcação comporta um número máximo de 100 passageiros e que o valor total arrecadado por essa agência de turismo em cada passeio é igual ao produto do número de passageiros pelo valor cobrado por passagem.
+
+Nessas condições, o gráfico que melhor representa o valor total V arrecadado pela agência em função do número n de passageiros em cada passeio é:
+
+\begin{center}
+\begin{tabular}{ccc}
+\textbf{A)} \includegraphics[height=1.9cm]{figuras/Poliedro-02-2019-q81-alternativaA.png} & \textbf{B)} \includegraphics[height=1.9cm]{figuras/Poliedro-02-2019-q81-alternativaB.png} & \textbf{C)} \includegraphics[height=1.9cm]{figuras/Poliedro-02-2019-q81-alternativaC.png} \\[1.2em]
+\textbf{D)} \includegraphics[height=1.9cm]{figuras/Poliedro-02-2019-q81-alternativaD.png} & \textbf{E)} \includegraphics[height=1.9cm]{figuras/Poliedro-02-2019-q81-alternativaE.png} & 
+\end{tabular}
+\end{center}
+\label{qe72}
+\end{blocoquestao}
+% ===== Questão 73 - [SAS/05/2019] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q179/05/2019]}}\label{qs73}
+A direção de um museu realizou um estudo para determinar a quantidade total de visitantes durante o ano anterior e obteve a seguinte relação.
+\[ q(m) = \begin{cases} 20(m^2 + 5), & 1 \leq m \leq 6 \\ 100(m + 3), & 6 < m \leq 12 \end{cases} \]
+
+Nessa relação, $q$ é a quantidade total de visitantes acumulada até o mês de referência $m$, sendo janeiro: $m = 1$, fevereiro: $m = 2$, e assim por diante.
+
+O diretor, preocupado em proporcionar qualidade no atendimento, utilizará a relação para fazer uma estimativa de visitantes para julho, mês em que a maioria dos funcionários estará de férias. Suponha que a quantidade de visitantes no ano vigente seguirá a relação do ano anterior.
+
+No mês em que a maioria dos funcionários estará de férias, o museu receberá quantos visitantes?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 100
+  \item 180
+  \item 220
+  \item 260
+  \item 820
+\end{enumerate}
+\label{qe73}
+\end{blocoquestao}
+% ===== Questão 74 - [Poliedro/01/2018] - Questão 81 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q81/01/2018]}}\label{qs74}
+Muitos procedimentos práticos são tomados com base em um valor limite ou de corte. A chamada retorna 1 (verdadeiro) se a condição testada for verdadeira ou suficiente e zero (falso) se não. Uma partícula que se move em linha reta, tendo sua posição $x$, em metros, em função do tempo $t$, em segundos, dada por $x(t)=t^2-3t+1$, deve ter sua presença detectada enquanto estiver atravessando a região $-1\leq x\leq 1$ m.
+
+Uma função de Heaviside que retorna o valor 1 para a partícula presente na região e que retorna o valor 0 para partícula fora da região, com $t$ em segundos, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $H(t)=\begin{cases}0, & \text{se } t\leq 0 \text{ ou } 1<t<2 \text{ ou } t\geq 3\\ 1, & \text{se } 0\leq t\leq 1 \text{ ou } 2\leq t\leq 3\end{cases}$
+  \item $H(t)=\begin{cases}0, & \text{se } t<0 \text{ ou } 1<t<2 \text{ ou } t>3\\ 1, & \text{se } 0\leq t\leq 1 \text{ ou } 2\leq t\leq 3\end{cases}$
+  \item $H(t)=\begin{cases}0, & \text{se } 0\leq t\leq 1 \text{ ou } 2\leq t\leq 3\\ 1, & \text{se } t<0 \text{ ou } 1<t<2 \text{ ou } t>3\end{cases}$
+  \item $H(t)=\begin{cases}0, & \text{se } t\geq 0 \text{ ou } 1<t<2 \text{ ou } t\geq 3\\ 1, & \text{se } 0<t<1 \text{ ou } 2<t<3\end{cases}$
+  \item $H(t)=\begin{cases}0, & \text{se } t<0 \text{ ou } 1<t<2 \text{ ou } t>3\\ 1, & \text{se } 0<t<1 \text{ ou } 2<t<3\end{cases}$
+\end{enumerate}
+\label{qe74}
+\end{blocoquestao}
+% ===== Questão 75 - [Poliedro/02/2018] - Questão 87 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q87/02/2018]}}\label{qs75}
+A comissão mensal dos vendedores obtida com a venda de um determinado tipo de substância é composta de três parcelas: uma fixa para vendas de até, no máximo, 10 litros; mais R\$ 12{,}00 por litro que exceder a venda dos 10 primeiros até 20 litros; e mais $x$ reais por litro que exceder os 20 primeiros, conforme ilustrado na figura a seguir.
+
+\begin{center}
+  \includegraphics[width=0.4\linewidth]{figuras/Poliedro-02-2018-q87-enunciado.png}
+\end{center}
+
+Em um certo mês, um vendedor recebeu uma comissão de R\$ 860{,}00 pela venda de V litros. No mês seguinte, recebeu uma comissão de R\$ 1\,220{,}00 pela venda de 20 litros a mais, isto é, de V+20 litros.
+
+Logo, se ele vender 100 litros em um mês, sua comissão será de
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 1\,280{,}00.
+  \item R\$ 1\,760{,}00.
+  \item R\$ 1\,800{,}00.
+  \item R\$ 2\,000{,}00.
+  \item R\$ 2\,120{,}00.
+\end{enumerate}
+\label{qe75}
+\end{blocoquestao}
+% ===== Questão 76 - [Poliedro/03/2018] - Questão 76 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q76/03/2018]}}\label{qs76}
+O custo de um plano de determinada operadora de internet móvel pode ser visualizado em um gráfico que relaciona o preço cobrado (P), em reais, em função do consumo (x), em MB, conforme ilustrado a seguir.
+
+\begin{center}
+  \includegraphics[width=0.6\linewidth]{figuras/Poliedro-03-2018-q76-enunciado.png}
+\end{center}
+
+Com base nas informações apresentadas, a representação algébrica do preço (P), em função do consumo (x), é dada por
+
+\begin{enumerate}[label=\Alph*)]
+  \item $P(x) = 0{,}121 \cdot x$, se $x \geq 0$.
+  \item $P(x) = 0{,}05 \cdot x + 35{,}50$, se $x \geq 0$.
+  \item $P(x) = \begin{cases} 35{,}50, & \text{se } 0 \leq x \leq 250 \\ 0{,}121 \cdot x + 10{,}5, & \text{se } x > 250 \end{cases}$
+  \item $P(x) = \begin{cases} 35{,}50, & \text{se } 0 \leq x \leq 250 \\ 0{,}1 \cdot x + 35{,}50, & \text{se } x > 250 \end{cases}$
+  \item $P(x) = \begin{cases} 35{,}50, & \text{se } 0 \leq x \leq 250 \\ 0{,}1 \cdot x + 10{,}5, & \text{se } x > 250 \end{cases}$
+\end{enumerate}
+\label{qe76}
+\end{blocoquestao}
+% ===== Questão 77 - [SAS/03/2018] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q145/03/2018]}}\label{qs77}
+Em um restaurante do tipo \textit{self-service}, o prato padrão utilizado pelos clientes possui 500 gramas de massa. Devido a um problema na balança, ela mede a massa total do prato e da comida. No entanto, os clientes foram informados de que, naturalmente, seriam cobrados apenas pela comida, descontando-se os 500 gramas referentes à massa do prato.
+
+Para compensar eventuais transtornos, o restaurante ofereceu uma forma promocional de cobrança, em que o preço varia linearmente de acordo com a quantidade de comida, até 700 gramas. Para quantidades maiores, o preço permanece constante, como mostra o gráfico.
+
+\begin{center}
+  \includegraphics[width=0.55\linewidth]{figuras/SAS-03-2018-q145-enunciado.png}
+\end{center}
+
+A expressão que define o preço $P$ cobrado, em real, em função da massa $m$ (a partir de 500 gramas) indicada na balança é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $P(m)=\begin{cases}0{,}08m, & \text{se } 500\le m\le 1\,200\\ 56, & \text{se } m>1\,200\end{cases}$
+  \item $P(m)=\begin{cases}0{,}08m-16, & \text{se } 500\le m\le 1\,200\\ 56, & \text{se } m>1\,200\end{cases}$
+  \item $P(m)=\begin{cases}0{,}08m-24, & \text{se } 500\le m\le 1\,200\\ 56, & \text{se } m>1\,200\end{cases}$
+  \item $P(m)=\begin{cases}0{,}08m-40, & \text{se } 500\le m\le 1\,200\\ 56, & \text{se } m>1\,200\end{cases}$
+  \item $P(m)=\begin{cases}0{,}08m-96, & \text{se } 500\le m\le 1\,200\\ 56, & \text{se } m>1\,200\end{cases}$
+\end{enumerate}
+\label{qe77}
+\end{blocoquestao}
+% ===== Questão 78 - [SAS/03/2018] - Questão 146 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q146/03/2018]}}\label{qs78}
+Dois estacionamentos, A e B, apresentam condições distintas de cobrança. No estacionamento A, cobra-se um valor fixo de R\$ 32{,}90 para as duas primeiras horas, mais R\$ 10{,}00 para cada hora adicional. Já no estacionamento B, cobra-se R\$ 42{,}90 para as três primeiras horas, mais R\$ 10{,}00 por hora adicional.
+
+O valor pago pelos clientes dos dois estacionamentos é melhor representado pelo gráfico
+
+\begin{center}
+\begin{tabular}{ccc}
+\textbf{A)} \includegraphics[height=3.6cm]{figuras/SAS-03-2018-q146-alternativaA.png} & \textbf{B)} \includegraphics[height=3.6cm]{figuras/SAS-03-2018-q146-alternativaB.png} & \textbf{C)} \includegraphics[height=3.6cm]{figuras/SAS-03-2018-q146-alternativaC.png} \\[1.2em]
+\textbf{D)} \includegraphics[height=3.6cm]{figuras/SAS-03-2018-q146-alternativaD.png} & \textbf{E)} \includegraphics[height=3.6cm]{figuras/SAS-03-2018-q146-alternativaE.png} & 
+\end{tabular}
+\end{center}
+\label{qe78}
+\end{blocoquestao}
+% ===== Questão 79 - [SAS/05/2018] - Questão 146 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q146/05/2018]}}\label{qs79}
+Um estacionamento de um \textit{shopping} utiliza a tabela a seguir para cobrar os motoristas que utilizam seus serviços durante certo tempo.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Tempo de utilização} & \textbf{Valor a pagar} \\ \hline
+Até 1 hora & R\$ 5{,}00 \\ \hline
+A partir de 1 hora & R\$ 3{,}50 por hora adicional \\ \hline
+\multicolumn{2}{|c|}{Qualquer fração de hora equivale ao valor de uma hora inteira.} \\ \hline
+\end{tabular}
+\end{center}
+
+Um motorista que deixou seu carro neste estacionamento às 11h e retirou às 14h30min do mesmo dia pagou o equivalente a
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 10{,}50.
+  \item R\$ 12{,}00.
+  \item R\$ 13{,}75.
+  \item R\$ 14{,}00.
+  \item R\$ 15{,}50.
+\end{enumerate}
+\label{qe79}
+\end{blocoquestao}
+% ===== Questão 80 - [SAS/05/2018] - Questão 161 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q161/05/2018]}}\label{qs80}
+Para realizar a viagem dos sonhos, um casal estabeleceu, como meta, guardar uma mesma quantia mensal de dinheiro durante todo o ano e acrescentar a esse valor 10\% no início de cada ano subsequente, por um período indeterminado.
+
+Sabendo-se que, em 2017, a quantia inicial guardada era de R\$ 200{,}00 mensais, uma representação gráfica dessa quantia mensal a ser guardada nos demais anos é:
+
+\begin{center}
+\begin{tabular}{ccc}
+\textbf{A)} \includegraphics[height=2.8cm]{figuras/SAS-05-2018-q161-alternativaA.png} & \textbf{B)} \includegraphics[height=2.8cm]{figuras/SAS-05-2018-q161-alternativaB.png} & \textbf{C)} \includegraphics[height=2.8cm]{figuras/SAS-05-2018-q161-alternativaC.png} \\[1.2em]
+\textbf{D)} \includegraphics[height=2.8cm]{figuras/SAS-05-2018-q161-alternativaD.png} & \textbf{E)} \includegraphics[height=2.8cm]{figuras/SAS-05-2018-q161-alternativaE.png} & 
+\end{tabular}
+\end{center}
+\label{qe80}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Função Definida por Partes}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & E & 2 & E & 3 & A & 4 & E & 5 & E \\ \cline{1-10}
+6 & E & 7 & D & 8 & D & 9 & C & 10 & A \\ \cline{1-10}
+11 & D & 12 & D & 13 & A & 14 & E & 15 & D \\ \cline{1-10}
+16 & E & 17 & A & 18 & D & 19 & A & 20 & A \\ \cline{1-10}
+21 & E & 22 & A & 23 & C & 24 & E & 25 & A \\ \cline{1-10}
+26 & D & 27 & E & 28 & A & 29 & C & 30 & B \\ \cline{1-10}
+31 & A & 32 & B & 33 & B & 34 & A & 35 & D \\ \cline{1-10}
+36 & A & 37 & A & 38 & C & 39 & D & 40 & E \\ \cline{1-10}
+41 & A & 42 & A & 43 & E & 44 & D & 45 & A \\ \cline{1-10}
+46 & B & 47 & B & 48 & E & 49 & A & 50 & A \\ \cline{1-10}
+51 & C & 52 & B & 53 & E & 54 & E & 55 & E \\ \cline{1-10}
+56 & C & 57 & A & 58 & E & 59 & A & 60 & B \\ \cline{1-10}
+61 & B & 62 & E & 63 & E & 64 & A & 65 & E \\ \cline{1-10}
+66 & D & 67 & D & 68 & C & 69 & B & 70 & A \\ \cline{1-10}
+71 & E & 72 & B & 73 & B & 74 & B & 75 & B \\ \cline{1-10}
+76 & E & 77 & D & 78 & A & 79 & E & 80 & E \\ \cline{1-10}
+\end{longtable}
+
+
+\end{document}

@@ -1,0 +1,1612 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Medidas de Tendência Central - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Bernoulli/00/2026] - Questão 153 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q153/00/2026]}}\label{qs1}
+\begin{center}\textbf{Quantos anos vive um cachorro?}\end{center}
+
+Você sabe quantos anos vive um cachorro? Você provavelmente já ouviu em mais de uma ocasião a teoria de que um ano de vida humana é equivalente a sete anos de vida canina. Entretanto, esta afirmação não é nada mais do que um mito. Os cães envelhecem em um ritmo muito diferente do nosso, portanto, uma variedade de fatores deve ser levada em consideração ao calcular a expectativa de vida deles, sendo que a raça é um dos fatores mais importantes nesse quesito. A tabela a seguir apresenta a expectativa média de vida dos cachorros de acordo com a raça:
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Raça} & \textbf{Expectativa Média} \\ \hline
+Beagle & 13{,}5 \\ \hline
+Boxer & 10{,}5 \\ \hline
+Chihuahua & 16{,}0 \\ \hline
+Cocker spaniel & 13{,}5 \\ \hline
+Golden retriever & 12{,}5 \\ \hline
+Labrador retriever & 11{,}5 \\ \hline
+Lulu-da-pomerânia & 14{,}0 \\ \hline
+Poodle & 13{,}5 \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.peritoanimal.com.br\textgreater{}. Acesso em: 20 jun. 2024 (Adaptação).\end{flushright}
+
+Sejam $x$, $y$ e $z$, respectivamente, a média aritmética, a moda e a mediana das expectativas médias das idades apresentadas na reportagem, a relação entre elas é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $x = y = z$
+  \item $x = y < z$
+  \item $x < y < z$
+  \item $x < y = z$
+  \item $x = y > z$
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [Bernoulli/00/2026] - Questão 178 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q178/00/2026]}}\label{qs2}
+Uma pesquisa divulgada pelo IBGE, em maio de 2013, apresentou as taxas de desemprego da cidade de Porto Alegre, entre os meses de maio de 2012 e abril de 2013, conforme o gráfico a seguir.
+
+\begin{center}
+  \includegraphics[width=9.2cm]{figuras/Bernoulli-00-2026-q178-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.g1.globo.com\textgreater{}. Acesso em: 1 out. 2020 (Adaptação).\end{flushright}
+
+A moda, a média e a mediana das taxas de desemprego da cidade de Porto Alegre, no período da pesquisa, foram, respectivamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5{,}4, 5{,}425 e 5{,}4.
+  \item 5{,}4, 5{,}425 e 5{,}1.
+  \item 5{,}4, 5{,}4 e 5{,}4.
+  \item 5{,}8, 5{,}4 e 5{,}5.
+  \item 5{,}8, 5{,}4 e 4{,}9.
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+
+% ===== Questão 3 - [Bernoulli/05/2026] - Questão 145 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q145/05/2026]}}\label{qs3}
+Uma equipe esportiva está se preparando para participar de um torneio juvenil e realizará o processo de convocação em duas etapas. Na primeira etapa, a comissão técnica fez uma seleção inicial de atletas que estariam com agenda disponível para essa competição, cuja distribuição de idades está apresentada no quadro a seguir:
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Idade} & \textbf{Quantidade de atletas} \\ \hline
+14 & 2 \\ \hline
+15 & 7 \\ \hline
+18 & 2 \\ \hline
+19 & 4 \\ \hline
+20 & 3 \\ \hline
+\end{tabular}
+\end{center}
+
+Na segunda etapa, novas convocações poderão ser feitas para adequar a equipe às exigências estabelecidas pela competição. O regulamento da competição determina que a idade modal da equipe participante deve ser superior a 18 anos. Além disso, a comissão técnica adota como critério interno que a idade média das atletas convocadas deve ser inferior a 17 anos.
+
+Para atender simultaneamente a essas duas condições, o treinador fará novas convocações, sem excluir nenhuma atleta já selecionada. Adicionalmente, conforme o banco de talentos da equipe, ele poderá adicionar apenas atletas com idades de 14, 19 ou 20 anos.
+
+O número mínimo de atletas que devem ser convocadas na segunda etapa para que ambas as condições sejam satisfeitas é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3.
+  \item 4.
+  \item 5.
+  \item 6.
+  \item 7.
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+
+% ===== Questão 4 - [Bernoulli/Extra I/2026] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q163/Extra I/2026]}}\label{qs4}
+Uma organização não governamental (ONG) que atua na área de mobilidade urbana fez uma pesquisa para analisar o tempo que alguns estudantes do Ensino Médio levam diariamente para se deslocar de casa até a escola. Para determinados bairros, os tempos registrados, em minuto, foram:
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Bairro} & \textbf{Tempos (min)} \\ \hline
+I & 18, 20, 22, 22, 25, 27, 30, 32, 35, 60 \\ \hline
+II & 10, 10, 15, 20, 20, 20, 20, 30, 30, 30 \\ \hline
+III & 24, 24, 24, 25, 25, 36, 36, 50, 55, 60 \\ \hline
+\end{tabular}
+\end{center}
+
+Entre os três bairros apresentados, a ONG pretende escolher aquele com medidas de tendência central mais próximas às do conjunto de 30 registros, considerando que ele é representativo para toda a amostra. Para tanto, calculou a moda e a mediana do conjunto de dados e de cada um dos três bairros. Em seguida, calculou a diferença dessas medidas centrais de cada bairro em relação às medidas do conjunto e somou o módulo dessas diferenças, elegendo como representativo o bairro que apresentou a menor soma.
+
+O bairro a ser escolhido e a soma obtida são:
+
+\begin{enumerate}[label=\Alph*)]
+  \item I e 3{,}0.
+  \item I e 2{,}0.
+  \item II e 4{,}0.
+  \item II e 0{,}0.
+  \item III e 4{,}0.
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+
+% ===== Questão 5 - [Poliedro/04/2026] - Questão 169 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q169/04/2026]}}\label{qs5}
+A biblioteca de uma escola registrou a quantidade de livros emprestados aos alunos da 3ª série do Ensino Médio durante o primeiro bimestre do ano letivo. As informações estão representadas no gráfico de barras a seguir.
+
+\begin{center}
+  \includegraphics[width=10.0cm]{figuras/Poliedro-04-2026-q169-enunciado.png}
+\end{center}
+
+Ao comparar os valores da média, da mediana e da moda da distribuição das quantidades de livros emprestados pelos alunos da 3ª série do Ensino Médio, obtém-se:
+
+\begin{enumerate}[label=\Alph*)]
+  \item média $<$ moda $<$ mediana
+  \item média $<$ moda $=$ mediana
+  \item mediana $=$ moda $=$ média
+  \item mediana $=$ moda $<$ média
+  \item mediana $<$ moda $<$ média
+\end{enumerate}
+\label{qe5}
+\end{blocoquestao}
+
+% ===== Questão 6 - [Bernoulli/00/2025] - Questão 178 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q178/00/2025]}}\label{qs6}
+Uma empresa contratou um levantamento estatístico para analisar a frequência das faltas não justificadas por seus funcionários. Em um dos relatórios desse levantamento, foi apresentado o seguinte gráfico:
+
+\begin{center}
+  \includegraphics[width=10.9cm]{figuras/Bernoulli-00-2025-q178-enunciado.png}
+\end{center}
+
+De acordo com esses dados, a diferença entre a mediana e a moda da quantidade de faltas não justificadas, em um mês, nessa empresa, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0.
+  \item 1.
+  \item 2.
+  \item 3.
+  \item 4.
+\end{enumerate}
+\label{qe6}
+\end{blocoquestao}
+
+% ===== Questão 7 - [Bernoulli/04/2025] - Questão 164 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q164/04/2025]}}\label{qs7}
+Em um concurso público para professores, 5 candidatos foram classificados para a etapa da prova didática. Nessa fase, a banca avaliadora atribui ao desempenho dos candidatos notas de 1{,}0 a 10{,}0, sendo eliminados aqueles candidatos que obtiverem notas inferiores a 6{,}0. Entre as notas atribuídas aos participantes, a moda e a mediana foram iguais a 8 e a amplitude foi igual 3. Sabe-se que o candidato com a maior nota é escolhido para a vaga. Este obteve uma nota maior que a dos dois únicos candidatos empatados, e a menor nota foi igual a 7.
+
+O valor da média aritmética entre as notas dos cinco participantes da prova didática é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 7{,}4.
+  \item 7{,}6.
+  \item 8{,}0.
+  \item 8{,}4.
+  \item 8{,}6.
+\end{enumerate}
+\label{qe7}
+\end{blocoquestao}
+
+% ===== Questão 8 - [Bernoulli/05/2025] - Questão 174 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q174/05/2025]}}\label{qs8}
+O Índice de Desenvolvimento da Educação Básica (IDEB) é um indicador utilizado para medir a qualidade da educação a nível nacional. Os dados são obtidos por meio do Censo Escolar e abrangem todas as escolas brasileiras. Nos municípios da região metropolitana de Belo Horizonte (RMBH), em 2023, os resultados encontrados estão dispostos na tabela a seguir:
+
+\begin{center}
+\begin{tabularx}{\linewidth}{|c|>{\centering\arraybackslash}X|c|c|c|c|}
+\hline
+\textbf{Valor do IDEB} & \textbf{Municípios da RMBH} & \textbf{Valor do IDEB} & \textbf{Municípios da RMBH} & \textbf{Valor do IDEB} & \textbf{Municípios da RMBH} \\ \hline
+5{,}5 & 4 & 6{,}0 & 6 & 6{,}5 & 2 \\ \hline
+5{,}6 & 1 & 6{,}1 & 4 & 6{,}6 & 1 \\ \hline
+5{,}7 & 3 & 6{,}2 & 2 & 6{,}7 & 1 \\ \hline
+5{,}8 & 2 & 6{,}3 & 2 & 6{,}8 & 1 \\ \hline
+5{,}9 & 3 & 6{,}4 & 2 &  &  \\ \hline
+\end{tabularx}
+\end{center}
+
+\begin{flushright}\footnotesize Minas Gerais: IDEB por município. Disponível em: \textless{}https://qedu.org.br\textgreater{}. Acesso em: 13 fev. 2025. [Fragmento]\end{flushright}
+
+A partir dos dados dispostos na tabela anterior, um pesquisador fará uma análise abrangendo apenas os municípios da região metropolitana de Belo Horizonte cujos valores do IDEB foram maiores do que 6{,}0.
+
+A moda e a mediana dos dados da análise desse pesquisador são, respectivamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6{,}10 e 6{,}30.
+  \item 6{,}10 e 6{,}35.
+  \item 6{,}10 e 6{,}45.
+  \item 6{,}50 e 6{,}45.
+  \item 6{,}50 e 6{,}40.
+\end{enumerate}
+\label{qe8}
+\end{blocoquestao}
+
+% ===== Questão 9 - [Bernoulli/08/2025] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q168/08/2025]}}\label{qs9}
+Para selecionar alunos para uma bolsa de estudos de Iniciação Científica, o Departamento de Exatas de determinada escola técnica classifica os alunos conforme a soma entre a média, a mediana e a moda das notas que eles obtiveram no último bimestre. É selecionado o aluno que obtiver a maior soma.
+
+A tabela a seguir mostra as notas de 5 alunos que se aplicaram à vaga.
+
+\begin{center}
+{\small\setlength{\tabcolsep}{3pt}\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+\hline
+\textbf{Aluno} & \textbf{Notas} &  &  &  &  &  &  \\ \hline
+ & Matemática & Linguagens & Natureza & Humanidades & Itinerário & Eletiva 1 & Eletiva 2 \\ \hline
+Aluno 1 & 10 & 5 & 5 & 2 & 5 & 5 & 10 \\ \hline
+Aluno 2 & 0 & 1 & 2 & 8 & 8 & 8 & 8 \\ \hline
+Aluno 3 & 9 & 8 & 6 & 7 & 7 & 6 & 6 \\ \hline
+Aluno 4 & 8 & 0 & 2 & 8 & 7 & 9 & 8 \\ \hline
+Aluno 5 & 9 & 9 & 9 & 0 & 2 & 3 & 3 \\ \hline
+\end{tabularx}}
+\end{center}
+
+O aluno selecionado para a bolsa de estudos será o
+
+\begin{enumerate}[label=\Alph*)]
+  \item aluno 1.
+  \item aluno 2.
+  \item aluno 3.
+  \item aluno 4.
+  \item aluno 5.
+\end{enumerate}
+\label{qe9}
+\end{blocoquestao}
+
+% ===== Questão 10 - [Evolucional/05/2025] - Questão 140 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q140/05/2025]}}\label{qs10}
+Para um trabalho de estatística da escola, o professor pediu para que a sala se dividisse em grupos para que realizem uma pesquisa sobre algum tema diverso e organizem, em um gráfico, a distribuição obtida e os dados sobre a média, moda e mediana dos valores. Um grupo realizou uma pesquisa com 20 alunos sobre o número de irmãos que eles possuíam, e o resultado da pesquisa está na tabela abaixo.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Número de irmãos} & \textbf{Número de respostas} \\ \hline
+0 & 5 \\ \hline
+1 & 6 \\ \hline
+2 & 4 \\ \hline
+3 & 4 \\ \hline
+4 & 1 \\ \hline
+\end{tabular}
+\end{center}
+
+Sendo $A$, $B$ e $C$, respectivamente, a média, a moda e a mediana do número de irmãos por aluno da pesquisa, então
+
+\begin{enumerate}[label=\Alph*)]
+  \item $A = B < C$.
+  \item $B < A < C$.
+  \item $B < C = A$.
+  \item $C = A < B$.
+  \item $C = B < A$.
+\end{enumerate}
+\label{qe10}
+\end{blocoquestao}
+% ===== Questão 11 - [Evolucional/06/2025] - Questão 143 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q143/06/2025]}}\label{qs11}
+Uma professora irá realizar uma atividade de estatística com sua turma e, para isso, divide os alunos em dois grupos. Ela tem 8 papéis, numerados de 1 a 8, e distribui, aleatoriamente, 4 papéis para cada grupo. O primeiro grupo verificou que a mediana dos números recebidos é igual a 5{,}5.
+
+A média aritmética do primeiro grupo pode ser, no máximo, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5{,}50.
+  \item 5{,}75.
+  \item 6{,}00.
+  \item 6{,}40.
+  \item 6{,}50.
+\end{enumerate}
+\label{qe11}
+\end{blocoquestao}
+% ===== Questão 12 - [SAS/03/2025] - Questão 178 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q178/03/2025]}}\label{qs12}
+Uma empresa utiliza uma máquina para realizar a solda e o polimento em sua linha de produção. Durante uma semana, foi registrada a quantidade de peças que passaram pela máquina em cada tarefa desempenhada. O quadro a seguir apresenta os dados coletados.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Dia da semana} & \textbf{Solda} & \textbf{Polimento} \\ \hline
+Segunda-feira & 39 & 24 \\ \hline
+Terça-feira & 33 & 39 \\ \hline
+Quarta-feira & 39 & 18 \\ \hline
+Quinta-feira & 30 & 36 \\ \hline
+Sexta-feira & 27 & 39 \\ \hline
+\end{tabular}
+\end{center}
+
+O tempo médio, em minuto, de realização dos serviços de solda e polimento é de, respectivamente, 10 e 5. O expediente convencional de trabalho é de 8 horas diárias, mas, nos dias em que o funcionamento da máquina ultrapassa esse tempo, os funcionários fazem hora extra.
+
+Analisando o quadro, o gerente de produção precisa identificar os dias em que se fez hora extra e intervir na próxima semana a fim de distribuir de forma mais eficiente a quantidade de serviço semanal, evitando extrapolar o horário de expediente convencional.
+
+Os dias em que o gerente deverá realizar alguma intervenção são
+
+\begin{enumerate}[label=\Alph*)]
+  \item terça e sexta-feira.
+  \item segunda e terça-feira.
+  \item segunda e quarta-feira.
+  \item terça, quinta e sexta-feira.
+  \item segunda, terça e sexta-feira.
+\end{enumerate}
+\label{qe12}
+\end{blocoquestao}
+
+% ===== Questão 13 - [SAS/06/2025] - Questão 154 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q154/06/2025]}}\label{qs13}
+Para compreender melhor os hábitos de leitura de seu público, um centro de leitura realizou uma pesquisa com os frequentadores do local. O levantamento coletou informações sobre a quantidade de livros lidos por esses frequentadores durante o último mês. Os resultados estão organizados no quadro a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Quantidade de livros lidos} & \textbf{Quantidade de leitores} \\ \hline
+1 & 6 \\ \hline
+2 & 4 \\ \hline
+3 & 5 \\ \hline
+4 & 8 \\ \hline
+5 & 2 \\ \hline
+\end{tabular}
+\end{center}
+
+Considere que cada leitor foi contabilizado apenas uma vez e que todos os livros lidos eram diferentes entre si. Com base nessas informações, a quantidade total de livros lidos pelos participantes da pesquisa no último mês foi igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 79.
+  \item 71.
+  \item 40.
+  \item 25.
+  \item 15.
+\end{enumerate}
+\label{qe13}
+\end{blocoquestao}
+
+% ===== Questão 14 - [Bernoulli/00/2024] - Questão 140 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q140/00/2024]}}\label{qs14}
+Uma pesquisa realizada por uma empresa consultora de imóveis mostrou que, de 2005 a 2014, o preço do metro quadrado de um apartamento com três quartos na cidade de Curitiba quase quadruplicou. O gráfico a seguir mostra essa variação.
+
+\begin{center}
+  \includegraphics[width=17.0cm]{figuras/Bernoulli-00-2024-q140-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.inva.capital\textgreater{}. Acesso em: 7 out. 2020.\end{flushright}
+
+A diferença entre a média aritmética e a mediana dos preços do metro quadrado do tipo de apartamento pesquisado, no período de 2005 a 2014, foi de
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 7{,}80.
+  \item R\$ 21{,}60.
+  \item R\$ 28{,}10.
+  \item R\$ 155{,}90.
+  \item R\$ 199{,}10.
+\end{enumerate}
+\label{qe14}
+\end{blocoquestao}
+
+% ===== Questão 15 - [Bernoulli/03/2024] - Questão 163 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q163/03/2024]}}\label{qs15}
+A fim de facilitar a análise dos resultados das avaliações, bem como definir as ações decorrentes desses resultados, a coordenação pedagógica de uma escola criou um método padrão. Conforme esse método, os professores devem preencher uma tabela de frequências de notas. No modelo a seguir, construído para uma avaliação de 12{,}0 pontos, as classes de notas são definidas por intervalos e, para cada classe, são registradas a frequência absoluta (FA) de ocorrência e a frequência relativa (FR).
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Classe} & \textbf{Notas} & \textbf{FA (nº de alunos)} & \textbf{FR (\%)} \\ \hline
+1 & Acima de 9{,}0 &  &  \\ \hline
+2 & Acima de 6{,}0 até 9{,}0 &  &  \\ \hline
+3 & Acima de 3{,}0 até 6{,}0 &  &  \\ \hline
+4 & Até 3{,}0 &  &  \\ \hline
+\end{tabular}
+\end{center}
+
+Sobre as ações decorrentes dos resultados de cada avaliação, verificam-se as frequências relativas em cada classe. Se, em alguma das classes, os valores forem superiores a 50\%, os professores devem seguir as seguintes recomendações:
+
+I. Se em 1, elevar o nível de dificuldade para a próxima avaliação.
+
+II. Se em 2, manter o nível de dificuldade para a próxima avaliação.
+
+III. Se em 3, reduzir o nível de dificuldade para a próxima avaliação.
+
+IV. Se em 4, reaplicar a avaliação após um processo de revisão.
+
+V. Se nenhuma das classes tiver FR superior a 50\%, cada aluno da turma ganha 0{,}5 ponto.
+
+A seguir, estão listadas as notas de cada um dos 20 alunos de uma turma de Ensino Médio na primeira prova de Matemática do ano, no valor de 12{,}0 pontos.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|}
+\hline
+\textbf{7{,}6} & \textbf{7{,}9} & \textbf{5{,}7} & \textbf{4{,}8} & \textbf{11{,}8} & \textbf{7{,}3} & \textbf{9{,}5} & \textbf{4{,}5} & \textbf{10{,}7} & \textbf{9{,}0} \\ \hline
+7{,}3 & 6{,}8 & 6{,}3 & 8{,}1 & 10{,}0 & 10{,}1 & 10{,}5 & 8{,}4 & 6{,}1 & 8{,}5 \\ \hline
+\end{tabular}
+\end{center}
+
+Conforme o padrão da coordenação, as providências a serem tomadas pelo professor de Matemática dessa turma correspondem à recomendação
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe15}
+\end{blocoquestao}
+
+% ===== Questão 16 - [Poliedro/03/2024] - Questão 149 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q149/03/2024]}}\label{qs16}
+No balcão de uma pastelaria, o cliente se senta em uma das oito banquetas disponíveis e pede o pastel para qualquer funcionário da equipe de atendimento, composta de quatro pessoas e responsável por encaminhar os pedidos para a cozinha. Sabe-se que, quando todas as banquetas estão ocupadas e a equipe de atendimento está completa, o tempo médio que um pedido leva para ser anotado, preparado e entregue é de 12 minutos. Além disso, esse tempo é diretamente proporcional ao número de banquetas ocupadas e inversamente proporcional ao número de pessoas na equipe de atendimento.
+
+Considere uma situação em que cinco banquetas da pastelaria estão ocupadas e apenas três funcionários trabalham no atendimento dos clientes, pois o quarto integrante da equipe está de licença médica.
+
+O tempo médio, em minuto, que um pedido leva para ser anotado, preparado e entregue nessa situação é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6{,}0.
+  \item 7{,}5.
+  \item 10{,}0.
+  \item 14{,}4.
+  \item 16{,}0.
+\end{enumerate}
+\label{qe16}
+\end{blocoquestao}
+
+% ===== Questão 17 - [Somos/01/2024] - Questão 156 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q156/01/2024]}}\label{qs17}
+A supervisora de uma escola recebeu as notas de Matemática e Português de uma avaliação externa que teve o valor de 10 pontos. Essas avaliações foram aplicadas a uma turma da 3ª série do Ensino Médio e tinham como objetivo avaliar as competências e habilidades das questões para a prova do Enem. A fim de analisar esses resultados, a supervisora representou, em um plano cartesiano onde o eixo horizontal representa a nota que o aluno tirou em Matemática e o eixo vertical representa a nota que ele tirou em Português, as notas de todos os estudantes que a realizaram da seguinte maneira: 3 alunos tiraram as notas representadas pelo ponto A, 2 pelo ponto B, 4 pelo ponto C, 3 pelo ponto D, 2 pelo ponto E e 4 pelo ponto F.
+
+\begin{center}
+  \includegraphics[width=9.6cm]{figuras/Somos-01-2024-q156-enunciado.png}
+\end{center}
+
+Em uma reunião pedagógica com os professores dessas disciplinas, a supervisora passou para eles que a média dessas provas deveria ser superior a 5 para que aquele estudante estivesse dentro das expectativas esperadas. Com base nessas informações, e considerando nos cálculos apenas duas casas decimais e sem arredondamentos, qual é a diferença entre o valor mediano das médias dos alunos que estão dentro das expectativas esperadas e a média das médias das notas dessas provas de todos os alunos que as realizaram?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}23
+  \item 0{,}25
+  \item 0{,}50
+  \item 1{,}23
+  \item 1{,}25
+\end{enumerate}
+\label{qe17}
+\end{blocoquestao}
+
+% ===== Questão 18 - [Somos/03/2024] - Questão 178 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q178/03/2024]}}\label{qs18}
+A mediana original divide um conjunto de dados em dois subconjuntos com mesma quantidade de dados. O terceiro quartil, por sua vez, corresponde à mediana do subconjunto à direita da mediana original. Abaixo do terceiro quartil estão localizados 75\% dos dados do conjunto.
+
+A concentração de sólidos em suspensão na água de um lago, em miligrama por litro (C, mg/L), é medida ao longo de um período de 12 dias, dando origem à tabela a seguir:
+
+\begin{center}
+{\small\setlength{\tabcolsep}{3pt}\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+\hline
+\textbf{C (mg/L)} & 32{,}4 & 55{,}7 & 19{,}8 & 48{,}7 & 42{,}1 & 45{,}8 & 47{,}0 & 58{,}7 & 57{,}3 & 44{,}3 & 44{,}0 & 36{,}5 \\ \hline
+\end{tabularx}}
+\end{center}
+
+Nos dias seguintes aos das medições, para fins de captação e uso, a água do lago será considerada dentro do padrão de qualidade requerido se a concentração de sólidos em suspensão for menor ou igual ao terceiro quartil do conjunto de dados. Portanto, o terceiro quartil será o limite máximo de sólidos suspensos.
+
+O valor máximo que a concentração de sólidos pode ter nesses 12 dias para que a água seja considerada dentro do padrão de qualidade requerido, em mg/L, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 39{,}3.
+  \item 45{,}0.
+  \item 46{,}4.
+  \item 52{,}2.
+  \item 55{,}7.
+\end{enumerate}
+\label{qe18}
+\end{blocoquestao}
+
+% ===== Questão 19 - [SAS/06/2024] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q150/06/2024]}}\label{qs19}
+A fim de analisar como se comporta a distribuição salarial de certa empresa, uma amostra de seus funcionários foi convidada a participar de uma pesquisa que colheu dados acerca de seus salários anuais. A amostra, composta por 12 funcionários, foi selecionada por meio de um sorteio.
+
+O quadro a seguir apresenta os resultados obtidos nessa pesquisa, os quais permitem concluir que a média e a moda dos salários anuais dos funcionários que compuseram a amostra selecionada é de R\$ 37\,500{,}00 e R\$ 30\,000{,}00, nessa ordem.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Salário anual (em milhar de real)} & \textbf{Quantidade de funcionários} \\ \hline
+25 & 2 \\ \hline
+30 & 4 \\ \hline
+35 & 3 \\ \hline
+50 & 2 \\ \hline
+75 & 1 \\ \hline
+\end{tabular}
+\end{center}
+
+A distribuição salarial de uma empresa é considerada simétrica quando os valores da média, da moda e da mediana dos salários anuais são iguais entre si. Caso haja diferença entre esses valores, a distribuição pode ser assimétrica positiva ou assimétrica negativa. O primeiro caso ocorre quando os valores da média, da mediana e da moda podem ser organizados em ordem decrescente, já o segundo ocorre quando esses valores podem ser organizados em ordem crescente.
+
+Considerando a distribuição salarial da amostra selecionada, pode-se concluir que a distribuição salarial da empresa analisada é assimétrica
+
+\begin{enumerate}[label=\Alph*)]
+  \item negativa, com mediana igual a R\$ 37\,500{,}00.
+  \item negativa, com mediana igual a R\$ 50\,000{,}00.
+  \item positiva, com mediana igual a R\$ 30\,000{,}00.
+  \item positiva, com mediana igual a R\$ 32\,500{,}00.
+  \item positiva, com mediana igual a R\$ 37\,500{,}00.
+\end{enumerate}
+\label{qe19}
+\end{blocoquestao}
+
+% ===== Questão 20 - [Bernoulli/06/2023] - Questão 180 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q180/06/2023]}}\label{qs20}
+Para um programa de intercâmbio de um colégio, o edital determinava três etapas:
+
+\begin{itemize}
+  \item Na primeira etapa, os alunos inscritos seriam avaliados conforme suas notas ao longo de todo o Ensino Médio, sendo selecionados, em cada turma, os 5 alunos que apresentassem os melhores coeficientes de nota.
+  \item Na segunda etapa, seria aplicada uma prova valendo 10 pontos para cada um dos 25 alunos selecionados. Nessa etapa, seriam classificados apenas os 5 alunos que fossem da turma que obtivesse a maior média nesse teste.
+  \item Por fim, seria feita uma entrevista com os 5 alunos selecionados na etapa anterior e os 3 melhores alunos seriam aprovados no programa de intercâmbio.
+\end{itemize}
+
+Para estimular os alunos a se ajudarem nos estudos para a prova da segunda etapa, foi determinado como critério de desempate que, caso a média de notas entre as turmas fosse igual, se classificariam os 5 alunos da turma com menor variância de notas. Os resultados da prova da segunda etapa, por turma, estão apresentados a seguir:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Turma} & \textbf{Notas} &  &  &  &  \\ \hline
+I & 7 & 8 & 7 & 6 & 7 \\ \hline
+II & 5 & 9 & 8 & 7 & 6 \\ \hline
+III & 3 & 10 & 7 & 5 & 10 \\ \hline
+IV & 6 & 8 & 8 & 7 & 6 \\ \hline
+V & 4 & 9 & 7 & 5 & 10 \\ \hline
+\end{tabular}
+\end{center}
+
+Ao calcular a média de cada turma, o responsável percebeu que a nota média obtida em cada uma das turmas foi igual e, por isso, calculou a variância das notas de cada turma, conforme o critério de desempate.
+
+Considerando o critério de desempate, os alunos classificados na segunda etapa foram os da turma
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe20}
+\end{blocoquestao}
+
+% ===== Questão 21 - [Poliedro/01/2023] - Questão 171 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q171/01/2023]}}\label{qs21}
+\begin{center}\textbf{Inflação por faixa de renda – Junho/2022}\end{center}
+
+Em junho, os dados do Indicador Ipea de inflação por faixa de renda mostram que a inflação variou entre 0{,}61\% para a classe de renda muito baixa e 0{,}98\% para a classe de renda alta. Com a incorporação desse resultado, no acumulado do ano, até junho, a inflação registra altas que variam de 5{,}43\% (renda muito baixa) a 5{,}69\% (renda alta).
+
+Inflação por faixa de renda: variação mensal
+
+\begin{center}
+  \includegraphics[width=9.5cm]{figuras/Poliedro-01-2023-q171-enunciado.png}
+\end{center}
+
+jun./21 jun./22
+
+
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://www.ipea.gov.br\textgreater{}. Acesso em: 15 jul. 2022. (Adaptado)\end{flushright}
+
+Considerando os dados do gráfico, a razão entre os percentuais de inflação para a classe de renda alta em junho de 2022 e junho de 2021, nessa ordem, é de, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2{,}72.
+  \item 1{,}34.
+  \item 1{,}26.
+  \item 0{,}62.
+  \item 0{,}35.
+\end{enumerate}
+\label{qe21}
+\end{blocoquestao}
+
+% ===== Questão 22 - [Poliedro/01/2023] - Questão 172 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q172/01/2023]}}\label{qs22}
+\begin{center}\textbf{Pacote de figurinhas da Copa do Mundo}\end{center}
+
+\begin{center}\textbf{foi de R\$ 0{,}50 a R\$ 4 em 20 anos}\end{center}
+
+Um levantamento feito pela CNN apontou que os pacotinhos de figurinhas do tradicional álbum da Copa foram de R\$ 0{,}50, em 2002, a R\$ 4, para o mundial no Catar. No mundial de 2002, quando o Brasil conquistou o pentacampeonato, o pacote de figurinhas saía por R\$ 0{,}50. Corrigido pelo valor da inflação na calculadora do Banco Central, isso equivaleria a R\$ 1{,}74 atualmente.
+
+\begin{center}
+  \includegraphics[width=6.8cm]{figuras/Poliedro-01-2023-q172-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize “Pacote de figurinhas da Copa do Mundo foi de R$0{,}50 a R$ 4 em 20 anos; relembre”. Disponível em: \textless{}https://www.cnnbrasil.com.br\textgreater{}. Acesso em: 22 jul. 2022. (Adaptado)\end{flushright}
+
+Com base nessas informações, o valor médio aproximado e o valor mediano aproximado do preço do pacote de figurinhas da Copa do Mundo nas últimas seis edições do evento valem, respectivamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 0{,}97 e R\$ 0{,}75.
+  \item R\$ 1{,}48 e R\$ 0{,}88.
+  \item R\$ 1{,}56 e R\$ 1{,}33.
+  \item R\$ 1{,}67 e R\$ 1{,}00.
+  \item R\$ 1{,}77 e R\$ 0{,}25.
+\end{enumerate}
+\label{qe22}
+\end{blocoquestao}
+
+% ===== Questão 23 - [Poliedro/02/2023] - Questão 171 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q171/02/2023]}}\label{qs23}
+Durante um treinamento de automobilismo, o funcionário de uma escuderia se encarregou de cronometrar as dez voltas do piloto na pista. No início, o registro dos tempos foi feito normalmente; porém, a cinco voltas do fim do treino, o cronômetro digital apresentou um defeito, de modo que o dígito correspondente à marcação dos milésimos de segundo deixou de aparecer no mostrador do aparelho. Felizmente, outro cronômetro foi providenciado a tempo de marcar corretamente os tempos das cinco últimas voltas, os quais são indicados no quadro a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Volta} & \textbf{Tempo (s)} \\ \hline
+6 & 65{,}033 \\ \hline
+7 & 63{,}405 \\ \hline
+8 & 62{,}009 \\ \hline
+9 & 62{,}112 \\ \hline
+10 & 64{,}680 \\ \hline
+\end{tabular}
+\end{center}
+
+Nessas condições, a volta cujo registro do tempo pelo cronômetro defeituoso apresentou a maior defasagem em relação ao tempo mensurado corretamente é a de número
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6.
+  \item 7.
+  \item 8.
+  \item 9.
+  \item 10.
+\end{enumerate}
+\label{qe23}
+\end{blocoquestao}
+
+% ===== Questão 24 - [Poliedro/03/2023] - Questão 151 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q151/03/2023]}}\label{qs24}
+Um instituto de pesquisa avaliou o interesse dos brasileiros pela Copa do Mundo às vésperas dos mundiais disputados em 1994, 2002, 2006, 2010, 2014 e 2018. O gráfico a seguir mostra os percentuais de entrevistados que afirmaram ter alguma curiosidade pelo assunto.
+
+\begin{center}
+  \includegraphics[width=10.2cm]{figuras/Poliedro-03-2023-q151-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://digitais.net.br\textgreater{}. Acesso em: 4 jan. 2023. (Adaptado)\end{flushright}
+
+De acordo com o gráfico apresentado, a análise das medidas de tendência central dos percentuais de pessoas interessadas pelas copas de 1994, 2002, 2006, 2010, 2014 e 2018 revela que a
+
+\begin{enumerate}[label=\Alph*)]
+  \item mediana é igual à moda.
+  \item mediana é igual à média.
+  \item moda é igual à média.
+  \item mediana é maior do que a moda.
+  \item moda é menor do que a média.
+\end{enumerate}
+\label{qe24}
+\end{blocoquestao}
+
+% ===== Questão 25 - [Poliedro/04/2023] - Questão 179 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q179/04/2023]}}\label{qs25}
+O consumo de água sem desperdício e consciente é um dos grandes temas em debate no mundo. A quantidade de água recomendada pela ONU para suprir as necessidades básicas de uma pessoa é de 110 litros por dia.
+
+O prefeito de um município, preocupado com o desperdício de água e visando a um futuro sustentável, investiu na conscientização da população quanto ao consumo de água.
+
+O quadro apresenta o número de habitantes e o consumo de água de cada região do município, por dia, antes e depois do trabalho de conscientização executado pelo prefeito.
+
+\begin{center}
+{\small\setlength{\tabcolsep}{3pt}\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+\hline
+\textbf{Região} & \textbf{Centro} & \textbf{Leste} & \textbf{Norte} & \textbf{Oeste} & \textbf{Sudeste} \\ \hline
+Número de habitantes & 1\,100 & 2\,200 & 2\,100 & 2\,400 & 1\,200 \\ \hline
+Consumo de água diário (L) antes da intervenção & 176\,000 & 352\,000 & 378\,000 & 288\,000 & 204\,000 \\ \hline
+Consumo de água diário (L) após a intervenção & 170\,500 & 264\,000 & 273\,000 & 288\,000 & 162\,000 \\ \hline
+\end{tabularx}}
+\end{center}
+
+Após um estudo detalhado dos dados apresentados nesse quadro, o prefeito decidiu premiar a região que mais se aproximou do consumo recomendado pela ONU e que, além disso, apresentou uma redução diária desse consumo por habitante maior ou igual a 25\%.
+
+Qual a região desse município que foi premiada pelo prefeito?
+
+\begin{enumerate}[label=\Alph*)]
+  \item Centro
+  \item Leste
+  \item Norte
+  \item Oeste
+  \item Sudeste
+\end{enumerate}
+\label{qe25}
+\end{blocoquestao}
+
+% ===== Questão 26 - [Somos/02/2023] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q179/02/2023]}}\label{qs26}
+Um motorista de aplicativo está estudando a hipótese de se mudar para outro local em que o movimento de passageiros seja melhor. Ele analisa cinco cidades, e decidirá mudar para aquela em que a probabilidade de se ter um acidente de trânsito com vítimas fatais for menor. Então ele realizou uma pesquisa sobre o número de acidentes nessas cidades no ano de 2019, e o resultado foi o seguinte:
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Cidade} & \textbf{Número total de acidentes de trânsito} & \textbf{Acidentes com vítimas fatais} \\ \hline
+Cidade A & 281 & 50 \\ \hline
+Cidade B & 572 & 70 \\ \hline
+Cidade C & 186 & 31 \\ \hline
+Cidade D & 199 & 20 \\ \hline
+Cidade E & 679 & 65 \\ \hline
+\end{tabular}
+\end{center}
+
+Sendo assim, o destino a ser escolhido por esse motorista deverá ser a cidade:
+
+\begin{enumerate}[label=\Alph*)]
+  \item A
+  \item B
+  \item C
+  \item D
+  \item E
+\end{enumerate}
+\label{qe26}
+\end{blocoquestao}
+
+% ===== Questão 27 - [SAS/03/2023] - Questão 173 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q173/03/2023]}}\label{qs27}
+Um médico solicitou a um de seus pacientes que medisse o próprio nível de glicemia, em mg/dL, durante 7 dias. Com isso, seria possível monitorar quais dias apresentaram, respectivamente, o maior e o menor nível glicêmico. Além disso, haveria um padrão de regularidade da glicemia, utilizando-se como referência o desvio padrão dos valores coletados pelo paciente.
+
+A tabela a seguir apresenta os níveis de glicemia medidos pelo paciente durante os 7 dias.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Dia} & \textbf{Glicemia (mg/dL)} \\ \hline
+Segunda-feira & 120 \\ \hline
+Terça-feira & 110 \\ \hline
+Quarta-feira & 90 \\ \hline
+Quinta-feira & 95 \\ \hline
+Sexta-feira & 85 \\ \hline
+Sábado & 100 \\ \hline
+Domingo & 100 \\ \hline
+Total & 700 \\ \hline
+\end{tabular}
+\end{center}
+
+O valor de referência encontrado pelo médico foi, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10{,}00.
+  \item 11{,}02.
+  \item 12{,}00.
+  \item 13{,}04.
+  \item 13{,}09.
+\end{enumerate}
+\label{qe27}
+\end{blocoquestao}
+
+% ===== Questão 28 - [SAS/04/2023] - Questão 157 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q157/04/2023]}}\label{qs28}
+Uma fábrica de embalagens de papelão recebeu uma encomenda de um lote de mil unidades. Para orçar o custo da produção do lote, é necessário determinar a quantidade de material utilizada na confecção das embalagens, que possuem o formato de um cone, sem tampa, cujas medidas estão indicadas na figura a seguir.
+
+\begin{center}
+  \includegraphics[width=7.5cm]{figuras/SAS-04-2023-q157-enunciado1.png}
+\end{center}
+
+Considere 3 como aproximação de $\pi$.
+
+A quantidade mínima de papelão necessária para a produção do lote é, em metro quadrado, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 18{,}0.
+  \item 25{,}5.
+  \item 32{,}5.
+  \item 36{,}0.
+  \item 66{,}0.
+\end{enumerate}
+\label{qe28}
+\end{blocoquestao}
+
+% ===== Questão 29 - [SAS/06/2023] - Questão 162 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q162/06/2023]}}\label{qs29}
+A tabela a seguir exibe, para 9 cidades do mundo, o tempo médio de deslocamento gasto pelas pessoas que utilizam transporte público em cada sentido do trajeto casa-trabalho.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Cidade} & \textbf{Tempo de deslocamento (em min)} \\ \hline
+Istambul (Turquia) & 77 \\ \hline
+Cidade do México (México) & 73 \\ \hline
+Bogotá (Colômbia) & 71 \\ \hline
+Rio de Janeiro (Brasil) & 67 \\ \hline
+Monterrey (México) & 66 \\ \hline
+Ancara (Turquia) & 65 \\ \hline
+Recife (Brasil) & 64 \\ \hline
+São Paulo (Brasil) & 62 \\ \hline
+Lima (Peru) & 62 \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https://moovitapp.com. Acesso em: 19 jun. 2023. (adaptado)\end{flushright}
+
+Ao final dos cinco dias úteis de uma semana, cerca de quantas horas são gastas pelas pessoas que utilizam transporte público na cidade brasileira com o maior tempo médio de deslocamento?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10{,}3
+  \item 10{,}7
+  \item 11{,}2
+  \item 12{,}8
+  \item 15{,}6
+\end{enumerate}
+\label{qe29}
+\end{blocoquestao}
+
+% ===== Questão 30 - [SAS/06/2023] - Questão 173 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q173/06/2023]}}\label{qs30}
+No período de 2000 a 2023, as produções indicadas ao Oscar de melhor filme tiveram duração de 1 h e 30 min a 3 h e 30 min. O quadro a seguir apresenta a quantidade de filmes em cada faixa de duração.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Duração (d) (em hora)} & \textbf{Quantidade de filmes} \\ \hline
+1{,}5 $\leq$ d $\leq$ 2{,}0 & 66 \\ \hline
+2{,}0 < d $\leq$ 2{,}5 & 79 \\ \hline
+2{,}5 < d $\leq$ 3{,}0 & 27 \\ \hline
+3{,}0 < d $\leq$ 3{,}5 & 4 \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https://www1.folha.uol.com.br. Acesso em: 21 jun. 2023. (adaptado)\end{flushright}
+
+Uma plataforma de streaming deseja aumentar o número de filmes disponíveis na categoria “Indicados ao Oscar”, incorporando 40 novos títulos. Atualmente, ela disponibiliza 75\% dos filmes indicados no período de 2000 a 2023, sendo um terço desses com duração maior que 2 h e menor ou igual a 2{,}5 h. Sabe-se que, com as novas aquisições, a plataforma pretende ter todos os filmes indicados ao prêmio dessa faixa de duração em seu catálogo.
+
+Para atingir o objetivo, quantos novos filmes a plataforma deverá adquirir da faixa de duração (2{,}0; 2{,}5]?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 13
+  \item 20
+  \item 30
+  \item 35
+  \item 40
+\end{enumerate}
+\label{qe30}
+\end{blocoquestao}
+
+% ===== Questão 31 - [Bernoulli/06/2022] - Questão 150 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q150/06/2022]}}\label{qs31}
+Cinco faculdades, A, B, C, D e E, selecionam seus alunos com base nas notas obtidas em uma única prova, realizada anualmente, que avalia quatro áreas de conhecimentos específicos, atribuindo uma nota por área. Na tabela a seguir, pode-se observar como é feito o cálculo da nota final do estudante e a nota de corte, nota mínima que o estudante deve obter para ser selecionado, nessas cinco faculdades.
+
+\begin{center}
+\begin{tabular}{|c|p{9cm}|c|}
+\hline
+\textbf{Faculdade} & \textbf{Cálculo da nota final do estudante} & \textbf{Nota de corte} \\ \hline
+A & A menor nota entre as notas obtidas nas quatro áreas é eliminada e calcula-se a média aritmética entre as notas restantes. & 7{,}5 \\ \hline
+B & Calcula-se a média geométrica das notas obtidas nas quatro áreas. & 7{,}0 \\ \hline
+C & Calcula-se a média harmônica das notas obtidas nas quatro áreas. & 6{,}5 \\ \hline
+D & Calcula-se a média aritmética das notas obtidas nas quatro áreas. & 6{,}5 \\ \hline
+E & Calcula-se a mediana das notas obtidas nas quatro áreas. & 7{,}3 \\ \hline
+\end{tabular}
+\end{center}
+
+Uma pessoa participou da prova que avalia os estudantes para ingressarem nessas cinco faculdades e obteve as seguintes notas nas quatro áreas de conhecimentos específicos: 6{,}0, 7{,}0, 5{,}0 e 8{,}0.
+
+Considerando $\sqrt[4]{105} \cong 3{,}2$, de acordo com o cálculo da nota final e com a nota de corte, a única faculdade em que essa pessoa poderia se matricular é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item A
+  \item B
+  \item C
+  \item D
+  \item E
+\end{enumerate}
+\label{qe31}
+\end{blocoquestao}
+
+% ===== Questão 32 - [Poliedro/05/2022] - Questão 171 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q171/05/2022]}}\label{qs32}
+Um \textit{site} especializado em informática analisou 18 modelos de processadores de determinada marca e os seus respectivos dados sobre velocidade (\textit{clock sp} e \textit{turbo sp}), tamanho de memória (\textit{L3 cache}) e energia térmica gerada (\textit{TDP}), conforme mostra a tabela a seguir.
+
+\begin{center}
+{\small
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Modelo} & \textbf{Clock Sp} & \textbf{Turbo Sp} & \textbf{L3 Cache} & \textbf{TDP} \\ \hline
+i5-3330 & 3 GHz & 3{,}2 GHz & 6 MB & 77W \\ \hline
+i5-3330S & 2{,}7 GHz & 3{,}2 GHz & 6 MB & 65W \\ \hline
+i5-3450 & 3{,}1 GHz & 3{,}5 GHz & 6 MB & 77W \\ \hline
+i5-3450S & 2{,}8 GHz & 3{,}5 GHz & 6 MB & 45W \\ \hline
+i5-3470 & 3{,}2 GHz & 3{,}6 GHz & 6 MB & 77W \\ \hline
+i5-3470S & 2{,}9 GHz & 3{,}6 GHz & 6 MB & 65W \\ \hline
+i5-3470T & 2{,}9 GHz & 3{,}6 GHz & 3 MB & 35W \\ \hline
+i5-3475S & 2{,}9 GHz & 3{,}6 GHz & 6 MB & 65W \\ \hline
+i5-3550 & 3{,}3 GHz & 3{,}7 GHz & 6 MB & 77W \\ \hline
+i5-3550S & 3 GHz & 3{,}7 GHz & 6 MB & 65W \\ \hline
+i5-3570 & 3{,}4 GHz & 3{,}8 GHz & 6 MB & 77W \\ \hline
+i5-3570K & 3{,}4 GHz & 3{,}8 GHz & 6 MB & 77W \\ \hline
+i5-3570S & 3{,}1 GHz & 3{,}8 GHz & 6 MB & 65W \\ \hline
+i5-3570T & 2{,}3 GHz & 3{,}3 GHz & 6 MB & 45W \\ \hline
+i7-3770 & 3{,}5 GHz & 3{,}9 GHz & 8 MB & 77W \\ \hline
+i7-3770K & 3{,}5 GHz & 3{,}9 GHz & 8 MB & 77W \\ \hline
+i7-3770S & 3{,}1 GHz & 3{,}9 GHz & 8 MB & 65W \\ \hline
+i7-3770T & 2{,}5 GHz & 3{,}7 GHz & 8 MB & 45W \\ \hline
+\end{tabular}}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: https://overclockers.ru. Acesso em: 27 jun. 2022.\end{flushright}
+
+De acordo com a tabela, a mediana dos valores de \textit{turbo sp}, a média aproximada dos valores de \textit{L3 cache} e a moda dos valores de \textit{TDP} valem, respectivamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3{,}65 GHz, 6{,}28 MB e 77 W.
+  \item 3{,}60 GHz, 6{,}28 MB e 77 W.
+  \item 3{,}65 GHz, 6{,}00 MB e 65 W.
+  \item 3{,}60 GHz, 6{,}00 MB e 77 W.
+  \item 3{,}05 GHz, 6{,}28 MB e 65 W.
+\end{enumerate}
+\label{qe32}
+\end{blocoquestao}
+% ===== Questão 33 - [SAS/01/2022] - Questão 147 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q147/01/2022]}}\label{qs33}
+A tabela a seguir apresenta o número de medalhas conquistadas pelo Brasil nos Jogos Olímpicos de Verão, no período de 2000 a 2020.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Ano} & \textbf{Cidade-sede} & \textbf{Medalhas do Brasil} \\ \hline
+2000 & Sydney & 12 \\ \hline
+2004 & Atenas & 10 \\ \hline
+2008 & Pequim & 17 \\ \hline
+2012 & Londres & 17 \\ \hline
+2016 & Rio de Janeiro & 19 \\ \hline
+2020 & Tóquio & 21 \\ \hline
+\end{tabular}
+\end{center}
+
+Nesse período, a moda, a média e a mediana do número de medalhas conquistadas pelo Brasil são, respectivamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 16, 17, 17.
+  \item 17, 16, 16.
+  \item 17, 16, 17.
+  \item 17, 18, 19.
+  \item 17, 17, 16.
+\end{enumerate}
+\label{qe33}
+\end{blocoquestao}
+
+% ===== Questão 34 - [SAS/02/2022] - Questão 167 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q167/02/2022]}}\label{qs34}
+O gráfico a seguir apresenta as previsões das temperaturas máximas e mínimas ao longo do ano de 2020 para a cidade de São Paulo.
+
+\begin{center}
+  \includegraphics[width=10.2cm]{figuras/SAS-02-2022-q167-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: www.climatempo.com.br. Acesso em: 26 set. 2021. (adaptado)\end{flushright}
+
+Analisando os dados apresentados, a mediana e a moda das temperaturas máximas são, respectivamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 13 °C e 17 °C.
+  \item 17 °C e 17 °C.
+  \item 22 °C e 27 °C.
+  \item 25 °C e 27 °C.
+  \item 27 °C e 25 °C.
+\end{enumerate}
+\label{qe34}
+\end{blocoquestao}
+
+% ===== Questão 35 - [Somos/02/2022] - Questão 146 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q146/02/2022]}}\label{qs35}
+O Imposto de Renda Retido na Fonte (IRRF) é uma parcela mensal do imposto que incide sobre qualquer remuneração do trabalho assalariado, variando de 7{,}5\% a 27{,}5\% dessa renda, de acordo com seu montante anual. No ano seguinte ao ano de recolhimento, o governo calcula o imposto efetivamente devido pelo contribuinte e, de acordo com o caso, devolve a diferença entre o devido e o retido ou cobra o que faltar. Neste último caso, o contribuinte pode parcelar em até 8 vezes o que ainda deve, mas sofre uma correção mensal a partir da segunda parcela; a base da correção é a taxa Selic (Sistema Especial de Liquidação e Custódia). Buscando planejar sua saúde financeira, um contribuinte desejava calcular alguns dados sobre sua contribuição. Para tanto, obteve um gráfico mostrando, em cada mês, os valores a serem pagos por ele já com correção da taxa Selic.
+
+\begin{center}
+  \includegraphics[width=10.9cm]{figuras/Somos-02-2022-q146-enunciado.png}
+\end{center}
+
+A média e a mediana dos valores pagos por esse contribuinte serão, respectivamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 246{,}99 e R\$ 248{,}68.
+  \item R\$ 248{,}60 e R\$ 247{,}86.
+  \item R\$ 248{,}60 e R\$ 248{,}68.
+  \item R\$ 248{,}60 e R\$ 249{,}50.
+  \item R\$ 248{,}68 e R\$ 248{,}60.
+\end{enumerate}
+\label{qe35}
+\end{blocoquestao}
+
+% ===== Questão 36 - [Somos/06/2022] - Questão 168 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q168/06/2022]}}\label{qs36}
+A tabela a seguir informa o número de alunos matriculados em alguns cursos superiores no ano de 2018, de acordo com o Inep/MEC. Sabe-se que a média de alunos matriculados nesses cursos foi de 763\,338.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Curso} & \textbf{Matriculados} \\ \hline
+Administração & 1\,125\,284 \\ \hline
+Ciências Contábeis & 359\,854 \\ \hline
+Direito & 863\,101 \\ \hline
+Enfermagem & x \\ \hline
+Engenharia & 1\,170\,660 \\ \hline
+Pedagogia & 747\,890 \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https://abres.org.br/estatisticas/. Acesso em: 17 out. 2021 (adaptado).\end{flushright}
+
+Quais são, respectivamente, a mediana do número de alunos matriculados nesses cursos e o número de alunos matriculados no curso de enfermagem no ano de 2018?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 588\,170{,}0 e 313\,239
+  \item 763\,338{,}0 e 313\,239
+  \item 805\,495{,}5 e 313\,239
+  \item 813\,219{,}5 e 763\,338
+  \item 863\,101{,}0 e 763\,338
+\end{enumerate}
+\label{qe36}
+\end{blocoquestao}
+
+% ===== Questão 37 - [Bernoulli/03/2021] - Questão 143 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q143/03/2021]}}\label{qs37}
+Uma pesquisa foi feita para estimar a idade média, em ano, dos atletas de um clube. Para essa análise, foi considerada a seguinte amostra A = \{16, 18, 12, 17, 19, 18, 17, 17, x, y\}.
+
+Sabe-se que, nessa amostra, x e y são idades e que a única moda é 18 anos.
+
+De acordo com a amostra considerada, a idade média dos atletas pesquisados nesse clube é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 19 anos.
+  \item 18 anos.
+  \item 17 anos.
+  \item 16 anos.
+  \item 15 anos.
+\end{enumerate}
+\label{qe37}
+\end{blocoquestao}
+% ===== Questão 38 - [Bernoulli/03/2021] - Questão 161 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q161/03/2021]}}\label{qs38}
+A tabela a seguir mostra a frequência acumulada das idades de um grupo de estudantes que participaram de uma pesquisa.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Idade (anos)} & \textbf{Frequência acumulada} \\ \hline
+13 & 5 \\ \hline 14 & 19 \\ \hline 15 & 25 \\ \hline 16 & 38 \\ \hline 17 & 43 \\ \hline 18 & 48 \\ \hline 19 & 50 \\ \hline
+\end{tabular}
+\end{center}
+
+Com base nessa tabela, os valores da mediana e da moda das idades desses estudantes são, respectivamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 15 anos e 16 anos.
+  \item 15 anos e 19 anos.
+  \item 16 anos e 14 anos.
+  \item 15{,}5 anos e 16 anos.
+  \item 15{,}5 anos e 14 anos.
+\end{enumerate}
+\label{qe38}
+\end{blocoquestao}
+% ===== Questão 39 - [Poliedro/01/2021] - Questão 69 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q69/01/2021]}}\label{qs39}
+O setor de atendimento ao cliente de uma empresa recebeu determinada quantidade de avaliações dos atendimentos realizados em certo dia. A tabela mostra o registro das notas recebidas nas avaliações, que variam de 0 a 10, bem como o número total de clientes que deram cada nota.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|}
+\hline
+\textbf{Nota dada pelo cliente} & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\ \hline
+\textbf{Nº de clientes que deram a nota} & 1 & 1 & 1 & 3 & 3 & $X$ & 1 & 1 & 4 & $Y$ & 2 \\ \hline
+\end{tabular}
+\end{center}
+
+Segundo uma análise estatística dos dados, a mediana e a moda das notas foram, respectivamente, 6{,}5 e 8, e o conjunto de dados analisado era unimodal.
+
+De acordo com essas informações, conclui-se que a média das notas dadas pelos clientes foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5{,}8.
+  \item 5{,}6.
+  \item 5{,}4.
+  \item 5{,}2.
+  \item 5{,}0.
+\end{enumerate}
+\label{qe39}
+\end{blocoquestao}
+% ===== Questão 40 - [Poliedro/03/2021] - Questão 154 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q154/03/2021]}}\label{qs40}
+Na semana do dia das crianças, os 10 analistas e o coordenador do departamento de vendas de uma empresa realizarão uma festa em que todos os membros da equipe poderão ir acompanhados dos filhos. Desse modo, para calcular as quantidades de comida e de bebida necessárias, mapeou-se o número de funcionários com 0, 1, 2 e 3 filhos, conforme descrito na tabela.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Número de filhos} & \textbf{Número de funcionários} \\ \hline
+0 & 1 \\ \hline
+1 & 2 \\ \hline
+2 & 2 \\ \hline
+3 & 5 \\ \hline
+\end{tabular}
+\end{center}
+
+Porém, os analistas não sabiam ao certo quantos filhos o coordenador tem. Ao ser questionado sobre o assunto, o coordenador respondeu que tem no máximo quatro filhos e que, se a resposta exata para essa questão fosse considerada na tabela, a média do número de filhos por funcionário seria igual à mediana.
+
+Quantos filhos o coordenador tem?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0
+  \item 1
+  \item 2
+  \item 3
+  \item 4
+\end{enumerate}
+\label{qe40}
+\end{blocoquestao}
+% ===== Questão 41 - [Somos/01/2021] - Questão 166 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q166/01/2021]}}\label{qs41}
+A poluição constante das águas do rio, do solo e do ar está causando muitos efeitos nocivos à saúde e ao meio ambiente. Muitos materiais podem ser reaproveitados para evitar esses problemas, como o plástico, o isopor, a linha de pesca e os metais. A tabela abaixo mostra a quantidade de anos que alguns objetos levam para ser totalmente decompostos.
+
+\begin{center}\textbf{Tempo estimado para decomposição}\end{center}
+\begin{center}
+  \includegraphics[width=8cm]{figuras/Somos-01-2021-q166-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize Fonte: NOAA / Woods Hole Sea Grants.\end{flushright}
+
+Após a análise do gráfico, a razão entre soma da mediana com a moda e a média do tempo dos produtos citados é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{18}{7}$.
+  \item $\dfrac{9}{7}$.
+  \item 1.
+  \item $\dfrac{7}{9}$.
+  \item $\dfrac{7}{18}$.
+\end{enumerate}
+\label{qe41}
+\end{blocoquestao}
+% ===== Questão 42 - [Somos/06/2021] - Questão 155 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q155/06/2021]}}\label{qs42}
+Além do dado clássico com 6 faces, existem diferentes tipos de dados multifacetados. Um deles é o octaedro, poliedro regular com 8 faces numeradas de 1 a 8, como mostra a figura.
+
+\begin{center}
+  \includegraphics[width=6cm]{figuras/Somos-06-2021-q155-enunciado.png}
+\end{center}
+
+Esse dado foi lançado 40 vezes consecutivas, o número obtido em cada jogada foi anotado, e os resultados foram organizados na seguinte tabela de distribuição de frequência.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Número obtido} & \textbf{Frequência} \\ \hline
+1 & 3 \\ \hline
+2 & 5 \\ \hline
+3 & 2 \\ \hline
+4 & 8 \\ \hline
+5 & 5 \\ \hline
+6 & 1 \\ \hline
+7 & 9 \\ \hline
+8 & 7 \\ \hline
+\end{tabular}
+\end{center}
+
+O valor da média ponderada menos a mediana dessa distribuição de frequência é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}025.
+  \item 0{,}250.
+  \item 3{,}975.
+  \item 4{,}000.
+  \item 5{,}025.
+\end{enumerate}
+\label{qe42}
+\end{blocoquestao}
+% ===== Questão 43 - [SAS/03/2021] - Questão 144 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q144/03/2021]}}\label{qs43}
+A tabela a seguir traz a idade dos últimos presidentes do Brasil ao chegar à presidência desde o fim da Ditadura Civil-Militar.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Presidente} & \textbf{Idade (ano)} \\ \hline
+Jair Bolsonaro & 63 \\ \hline
+Michel Temer & 75 \\ \hline
+Dilma Rousseff & 63 \\ \hline
+Luiz Inácio Lula da Silva & 57 \\ \hline
+Fernando Henrique Cardoso & 63 \\ \hline
+Itamar Franco & 62 \\ \hline
+Fernando Collor & 40 \\ \hline
+José Sarney & 54 \\ \hline
+\end{tabular}
+\end{center}
+
+O módulo da diferença entre a mediana e a moda das idades dos oito últimos presidentes é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}5.
+  \item 2{,}9.
+  \item 3{,}0.
+  \item 3{,}4.
+  \item 5{,}0.
+\end{enumerate}
+\label{qe43}
+\end{blocoquestao}
+% ===== Questão 44 - [Poliedro/Digital 05/2020] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q145/Digital 05/2020]}}\label{qs44}
+O gerente de uma fábrica precisa dimensionar quantos equipamentos de proteção individual (EPIs) irá encomendar para os funcionários, dado que novos modelos estão disponíveis no mercado. Para isso, primeiramente, ele fez o levantamento do tamanho de calçado dos funcionários, obtendo o quadro a seguir.
+
+\begin{center}
+{\small
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Número de funcionários} & \textbf{Tamanho do calçado} \\ \hline
+5 & 34 \\ \hline
+7 & 35 \\ \hline
+14 & 36 \\ \hline
+15 & 37 \\ \hline
+12 & 38 \\ \hline
+19 & 39 \\ \hline
+21 & 40 \\ \hline
+20 & 41 \\ \hline
+12 & 42 \\ \hline
+12 & 43 \\ \hline
+\end{tabular}}
+\end{center}
+
+Com base na frequência do número de funcionários, a moda e a mediana dos tamanhos de calçado são, respectivamente, iguais a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 34 e 38.
+  \item 38 e 39.
+  \item 38 e 40.
+  \item 40 e 39.
+  \item 40 e 40.
+\end{enumerate}
+\label{qe44}
+\end{blocoquestao}
+% ===== Questão 45 - [Bernoulli/04/2019] - Questão 152 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q152/04/2019]}}\label{qs45}
+Rodrigo é motorista e atualmente realiza o transporte fretado de passageiros até o aeroporto. Em uma dessas viagens, Rodrigo desenvolveu uma velocidade média V$_1$ no trajeto de ida até o aeroporto e uma velocidade média V$_2$ no trajeto de volta.
+
+Considerando que foram percorridas as mesmas distâncias na ida e na volta, a velocidade média desenvolvida por Rodrigo em todo o percurso foi:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{2}{\left(\dfrac{1}{V_1}+\dfrac{1}{V_2}\right)}$
+  \item $\sqrt{V_1\cdot V_2}$
+  \item $\dfrac{V_1\cdot V_2}{V_1+V_2}$
+  \item $\dfrac{V_1+V_2}{V_1\cdot V_2}$
+  \item $\dfrac{V_1+V_2}{2}$
+\end{enumerate}
+\label{qe45}
+\end{blocoquestao}
+% ===== Questão 46 - [Poliedro/01/2019] - Questão 75 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q75/01/2019]}}\label{qs46}
+Um comerciante resolveu registrar o número de vendas de determinado produto em cada mês do ano anterior. Os resultados encontrados por ele estão descritos a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+Janeiro & 21 \\ \hline
+Fevereiro & 24 \\ \hline
+Março & 20 \\ \hline
+Abril & 23 \\ \hline
+Maio & 22 \\ \hline
+Junho & 22 \\ \hline
+Julho & 18 \\ \hline
+Agosto & 17 \\ \hline
+Setembro & 16 \\ \hline
+Outubro & 17 \\ \hline
+Novembro & 16 \\ \hline
+Dezembro & 18 \\ \hline
+\end{tabular}
+\end{center}
+
+Calculando a média aritmética, a moda e a mediana das vendas mensais feitas pelo comerciante, tem-se, para esse caso, que a
+
+\begin{enumerate}[label=\Alph*)]
+  \item mediana é maior do que a média aritmética.
+  \item mediana é um número decimal.
+  \item média aritmética é maior do que a mediana.
+  \item média aritmética é um número inteiro.
+  \item moda não existe.
+\end{enumerate}
+\label{qe46}
+\end{blocoquestao}
+% ===== Questão 47 - [SAS/01/2019] - Questão 148 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q148/01/2019]}}\label{qs47}
+O Relatório de Desenvolvimento Humano (RDH) divulga, todo ano, entre muitos outros dados, o IDH Global, que apresenta o índice dos 188 países membros das Nações Unidas. O gráfico a seguir representa a evolução do IDH do Brasil de 2010 a 2015.
+
+\begin{center}
+  \includegraphics[width=0.6\linewidth]{figuras/SAS-01-2019-q148-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: https://g1.globo.com. Acesso em: 6 set. 2018.\end{flushright}
+
+A soma do valor da mediana ao da média dos dados apresentados no gráfico é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}4875.
+  \item 1{,}4810.
+  \item 1{,}4795.
+  \item 1{,}4783.
+  \item 1{,}4745.
+\end{enumerate}
+\label{qe47}
+\end{blocoquestao}
+% ===== Questão 48 - [SAS/06/2019] - Questão 159 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q159/06/2019]}}\label{qs48}
+Para ser adaptada a um modelo mais atual de administração, uma empresa teve modificado o seu modo de calcular parâmetro salarial. Esse parâmetro deixou de ser igual à média aritmética dos salários de todos os funcionários e passou a ser a mediana desses valores. Levou-se em consideração que o quadro de funcionários da instituição conta com 4 técnicos, 3 consultores, 2 analistas e 1 gerente e que a remuneração desses cargos é de, respectivamente, R\$ 2,200{,}00, R\$ 3,600{,}00, R\$ 4,800{,}00 e R\$ 8,800{,}00.
+
+Em relação ao antigo parâmetro salarial, a nova quantia adotada é menor em
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 200{,}00.
+  \item R\$ 480{,}00.
+  \item R\$ 650{,}00.
+  \item R\$ 1,250{,}00.
+  \item R\$ 1,600{,}00.
+\end{enumerate}
+\label{qe48}
+\end{blocoquestao}
+% ===== Questão 49 - [Poliedro/01/2018] - Questão 77 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q77/01/2018]}}\label{qs49}
+Certa escola aplica em cada período letivo duas provas e um exame. Em seguida, calcula a média quadrática dessas 3 notas para obter a Nota Final do Período (NFP). Pedro tirou 8{,}0 na primeira prova, 8{,}0 na segunda e 2{,}0 no exame.
+
+Desse modo, considerando $\sqrt{11}=3{,}3$, ele ficou com NFP igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6{,}6.
+  \item 6{,}4.
+  \item 6{,}2.
+  \item 6{,}0.
+  \item 5{,}8.
+\end{enumerate}
+\label{qe49}
+\end{blocoquestao}
+% ===== Questão 50 - [Poliedro/04/2018] - Questão 81 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q81/04/2018]}}\label{qs50}
+Um professor, visando colocar em prática novas formas de ensino e avaliação, ouviu uma sugestão dos seus alunos: fazer a média da nota da P1 (primeira prova do bimestre) e da nota da P2 (segunda prova do bimestre) considerando a média geométrica, e não a tradicional média aritmética. Os alunos lhe disseram que, dados dois números $x$ e $y$, a média geométrica entre eles é igual a $M_G = \sqrt{x\cdot y}$.
+
+Um dos alunos da turma, que não tinha participado da sugestão, percebeu que ela não foi boa, pois eles não obteriam notas melhores com essa nova média. Isso fica ilustrado, por exemplo, caso o aluno tire nota 4{,}0 na P1 e 9{,}0 na P2.
+
+Assim, se um aluno obtivesse nota 4{,}0 na P1 e nota 9{,}0 na P2, a média aritmética das notas superaria a média geométrica em
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}25.
+  \item 0{,}5.
+  \item 1{,}0.
+  \item 1{,}5.
+  \item 2{,}5.
+\end{enumerate}
+\label{qe50}
+\end{blocoquestao}
+% ===== Questão 51 - [SAS/01/2018] - Questão 161 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q161/01/2018]}}\label{qs51}
+O esquema a seguir representa parte de uma cidade, em que os quarteirões têm comprimento e largura de mesma medida. Na imagem, estão indicados o sentido do tráfego e a velocidade máxima de cada via.
+
+\begin{center}
+  \includegraphics[width=0.45\linewidth]{figuras/SAS-01-2018-q161-enunciado.png}
+\end{center}
+
+Um motorista sai do ponto A em direção ao ponto B seguindo o sentido indicado nas vias e percorrendo o mínimo de quarteirões possível, sem ultrapassar nenhum limite de velocidade. Desconsidere a largura das ruas.
+
+A maior velocidade média, expressa em km/h, que ele poderia desenvolver no trajeto é dada por
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{30+3\cdot 40+2\cdot 50}{6}$
+  \item $\dfrac{2\cdot 30+3\cdot 40+50}{6}$
+  \item $\dfrac{30+40+50}{3}$
+  \item $\dfrac{3}{\frac{1}{30}+\frac{1}{40}+\frac{1}{50}}$
+  \item $\dfrac{6}{\frac{1}{30}+\frac{3}{40}+\frac{2}{50}}$
+\end{enumerate}
+\label{qe51}
+\end{blocoquestao}
+% ===== Questão 52 - [SAS/04/2018] - Questão 176 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q176/04/2018]}}\label{qs52}
+Uma empresa está com uma vaga de emprego aberta para o cargo de gerente. Após a etapa de entrevistas, cinco candidatos foram selecionados para a fase seguinte, que consiste na realização de uma prova com questões das áreas de matemática, português e gestão empresarial. As notas dos candidatos em cada área estão especificadas na tabela.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Candidato} & \textbf{Matemática} & \textbf{Português} & \textbf{Gestão empresarial} \\ \hline
+A & 84 & 89 & 79 \\ \hline
+B & 87 & 85 & 74 \\ \hline
+C & 90 & 70 & 77 \\ \hline
+D & 75 & 85 & 80 \\ \hline
+E & 75 & 75 & 84 \\ \hline
+\end{tabular}
+\end{center}
+
+O candidato aprovado será aquele cuja média das notas for a mais próxima da mediana das médias dos cinco candidatos. Em caso de empate, será aprovado aquele com maior nota em gestão empresarial.
+
+A vaga de emprego deverá ser ocupada pelo candidato
+
+\begin{enumerate}[label=\Alph*)]
+  \item A.
+  \item B.
+  \item C.
+  \item D.
+  \item E.
+\end{enumerate}
+\label{qe52}
+\end{blocoquestao}
+% ===== Questão 53 - [SAS/05/2018] - Questão 156 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q156/05/2018]}}\label{qs53}
+O gerente de determinada loja de jogos eletrônicos resolveu fazer um levantamento das visitas dos clientes e suas respectivas idades durante um dia em que estava sendo realizada uma promoção. O objetivo era a análise do principal público-alvo desses produtos.
+
+\begin{center}
+{\small
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|}
+\hline
+\textbf{Idade (em anos)} & 14 & 15 & 16 & 17 & 18 & 19 & 20 & 21 & 22 \\ \hline
+\textbf{Número de clientes} & 1 & 4 & 6 & 5 & 2 & 3 & 0 & 1 & 1 \\ \hline
+\end{tabular}}
+\end{center}
+
+Considerando os dados relativos às idades dos clientes, é correto afirmar que
+
+\begin{enumerate}[label=\Alph*)]
+  \item moda $<$ média $=$ mediana.
+  \item moda $=$ mediana $<$ média.
+  \item moda $=$ média $>$ mediana.
+  \item moda $<$ mediana $<$ média.
+  \item moda $<$ média $<$ mediana.
+\end{enumerate}
+\label{qe53}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Medidas de Tendência Central}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & D & 2 & A & 3 & E & 4 & A & 5 & D \\ \cline{1-10}
+6 & C & 7 & D & 8 & A & 9 & D & 10 & E \\ \cline{1-10}
+11 & B & 12 & B & 13 & B & 14 & B & 15 & B \\ \cline{1-10}
+16 & C & 17 & D & 18 & D & 19 & D & 20 & A \\ \cline{1-10}
+21 & A & 22 & B & 23 & C & 24 & A & 25 & B \\ \cline{1-10}
+26 & E & 27 & B & 28 & A & 29 & C & 30 & D \\ \cline{1-10}
+31 & D & 32 & A & 33 & C & 34 & D & 35 & C \\ \cline{1-10}
+36 & C & 37 & C & 38 & E & 39 & A & 40 & B \\ \cline{1-10}
+41 & A & 42 & A & 43 & A & 44 & D & 45 & A \\ \cline{1-10}
+46 & C & 47 & B & 48 & A & 49 & A & 50 & B \\ \cline{1-10}
+51 & E & 52 & D & 53 & A \\ \cline{1-6}
+\end{longtable}
+
+
+\end{document}

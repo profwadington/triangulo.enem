@@ -1,0 +1,2483 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{noto}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Notação Científica - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Bernoulli/00/2026] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q148/00/2026]}}\label{qs1}
+Para encher uma piscina vazia de um clube, é usada uma torneira com vazão de 50 L por hora. Sabe-se que, a cada litro de água presente nessa piscina, é adicionado 0{,}00025 g de cloro.
+
+A relação que determina a quantidade de cloro presente nessa piscina, em grama, em 1 hora que ela está enchendo é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $2{,}5 \cdot 10^{-4}$
+  \item $50 \cdot 2{,}5$
+  \item $50 \cdot 2{,}5 \cdot 10^{-4}$
+  \item $100 \cdot 2{,}5 \cdot 10^{-4}$
+  \item $500 \cdot 2{,}5 \cdot 10^{-4}$
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [Bernoulli/03/2026] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q137/03/2026]}}\label{qs2}
+Localizado na cidade gaúcha de Encantado, o Cristo Protetor é, com 43{,}5 metros de altura, a mais alta estátua de Cristo do Brasil. Mas em Campinas (SP), pesquisadores do Centro de Tecnologia da Informação Renato Archer imprimiram uma versão microscópica do monumento religioso: do tamanho de um grão de areia, 400 mil vezes menor que o exemplar do Rio Grande do Sul.
+
+\begin{flushright}\footnotesize Disponível em: https://g1.globo.com. Acesso em: 15 dez. 2025 (adaptado).\end{flushright}
+
+A altura, em metro, da versão microscópica desse monumento foi expressa por $43{,}5N$, em que $N$ é um número real, que representa o fator de redução utilizado na miniatura.
+
+A razão entre a altura da versão microscópica e a altura do monumento original, expressa em notação científica, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item $4{,}0 \cdot 10^{-3}$.
+  \item $4{,}0 \cdot 10^{-5}$.
+  \item $2{,}5 \cdot 10^{-3}$.
+  \item $2{,}5 \cdot 10^{-5}$.
+  \item $2{,}5 \cdot 10^{-6}$.
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+
+% ===== Questão 3 - [Bernoulli/04/2026] - Questão 178 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q178/04/2026]}}\label{qs3}
+\begin{center}\textbf{O que é nano?}\end{center}
+
+Um nanômetro é equivalente a um bilionésimo de um metro. Esse termo faz parte de uma escala que permite medir e compreender o universo das partículas microscópicas. A figura apresenta as medidas de diferentes elementos em nanômetros (nm), micrômetros ($\mu$m) e milímetros (mm), dispostos em uma régua.
+
+\begin{center}
+  \includegraphics[width=15.1cm]{figuras/Bernoulli-04-2026-q178-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https://www.basf.com/br/. Acesso em: 24 fev. 2026 (adaptado).\end{flushright}
+
+Em um estudo sobre o sangue humano, uma cientista analisa um glóbulo vermelho, cujo diâmetro médio é de aproximadamente $7 \cdot 10^{-6}$ m. Para realizar comparações com o comprimento dos outros elementos já estudados por ela, representados na figura anterior, ela precisa encaixar o glóbulo vermelho na régua.
+
+Nessas condições, o glóbulo vermelho ficará entre os elementos
+
+\begin{enumerate}[label=\Alph*)]
+  \item enzimas e vírus da hepatite B.
+  \item vírus da hepatite B e fumo.
+  \item poeira fina e cabelo.
+  \item fumo e poeira fina.
+  \item cabelo e pólen.
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+
+% ===== Questão 4 - [Bernoulli/05/2026] - Questão 137 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q137/05/2026]}}\label{qs4}
+Durante a missão Artemis II, que permitiu a captação de imagens do lado oculto da Lua, em abril de 2026, a tripulação alcançou uma distância máxima de 406\,771 quilômetros da Terra, superando o recorde de distância da Apollo 13 de 400\,171 km em 1970.
+
+\begin{flushright}\footnotesize Disponível em: https://g1.globo.com. Acesso em: 13 abr. 2026 (adaptado).\end{flushright}
+
+A diferença entre as distâncias máximas da Terra alcançadas pelas missões Artemis II e pela Apollo 13, em quilômetro, é escrita em notação científica como
+
+\begin{enumerate}[label=\Alph*)]
+  \item $4{,}1 \cdot 10^{5}$.
+  \item $4{,}1 \cdot 10^{6}$.
+  \item $6{,}6 \cdot 10^{2}$.
+  \item $6{,}6 \cdot 10^{3}$.
+  \item $6{,}6 \cdot 10^{4}$.
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+
+% ===== Questão 5 - [Bernoulli/Extra I/2026] - Questão 176 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q176/Extra I/2026]}}\label{qs5}
+Marte é um planeta terrestre rochoso, enquanto Júpiter é um gigante gasoso e o maior planeta do Sistema Solar. A massa de Marte corresponde a cerca de 0{,}000338 vezes a massa de Júpiter, evidenciando a grande diferença entre eles.
+
+\begin{flushright}\footnotesize Disponível em: https://mystaridea.com. Acesso em: 25 mar. 2026 (adaptado).\end{flushright}
+
+Para encontrar a massa de Marte por meio da massa de Júpiter, multiplica-se a massa de Júpiter por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $3{,}38 \cdot 10^{-6}$.
+  \item $3{,}38 \cdot 10^{-4}$.
+  \item $3{,}38 \cdot 10^{-2}$.
+  \item $3{,}38 \cdot 10^{3}$.
+  \item $3{,}38 \cdot 10^{7}$.
+\end{enumerate}
+\label{qe5}
+\end{blocoquestao}
+
+% ===== Questão 6 - [Poliedro/01/2026] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q136/01/2026]}}\label{qs6}
+\textbf{Qual é a temperatura mais alta que dá para alcançar?}
+
+Essa é uma questão capciosa, da qual os físicos não costumam se ocupar. Mas há uma resposta possível. Uma resposta A chamada temperatura de Planck:
+\begin{center}141\,678\,500\,000\,000\,000\,000\,000\,000\,000\,000 graus Celsius\end{center}
+(há 33 algarismos nesse número).
+
+\begin{flushright}\footnotesize VAIANO, Bruno. Disponível em: https://super.abril.com.br. Acesso em: 18 jul. 2021. (Adaptado)\end{flushright}
+
+Utilizando notação científica e com aproximação de duas casas decimais, qual é a representação da temperatura de Planck, em grau Celsius?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $1{,}42 \cdot 10^{33}$
+  \item $1{,}42 \cdot 10^{32}$
+  \item $1{,}42 \cdot 10^{30}$
+  \item $1{,}42 \cdot 10^{26}$
+  \item $1{,}42 \cdot 10^{11}$
+\end{enumerate}
+\label{qe6}
+\end{blocoquestao}
+
+% ===== Questão 7 - [Poliedro/02/2026] - Questão 136 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q136/02/2026]}}\label{qs7}
+Pela primeira vez na história, um objeto construído pela humanidade chegará a um dia-luz de distância da Terra, o que está previsto para ocorrer no final de 2026. Esse objeto é a sonda Voyager 1, lançada pela Nasa em setembro de 1977. Quando atingir essa marca, a sonda estará a 26 bilhões de quilômetros de distância da Terra.
+
+\begin{flushright}\footnotesize Disponível em: https://olhardigital.com.br. Acesso em: 1 out. 2025 (adaptado).\end{flushright}
+
+Utilizando notação científica, qual é a representação, em quilômetro, dessa distância?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $2{,}6 \cdot 10^{7}$
+  \item $2{,}6 \cdot 10^{8}$
+  \item $2{,}6 \cdot 10^{9}$
+  \item $2{,}6 \cdot 10^{10}$
+  \item $2{,}6 \cdot 10^{11}$
+\end{enumerate}
+\label{qe7}
+\end{blocoquestao}
+
+% ===== Questão 8 - [Poliedro/02/2026] - Questão 176 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q176/02/2026]}}\label{qs8}
+Astrônomos fizeram a surpreendente descoberta de oxigênio e elementos como metais pesados na galáxia mais distante conhecida.
+
+A galáxia está a 13{,}4 bilhões de anos-luz de distância da Terra, o que significa que se formou nos primeiros dias do Universo.
+
+\begin{flushright}\footnotesize Disponível em: www.cnnbrasil.com.br. Acesso em: 10 out. 2025 (adaptado).\end{flushright}
+
+O ano-luz é uma unidade de medida astronômica que serve para medir distâncias na ordem dos trilhões de quilômetros. Cada ano-luz representa a distância total percorrida em um deslocamento contínuo feito à velocidade da luz ($C \cong 300\,000$ km/s) durante o período de um ano.
+
+No universo da ficção científica, alguns veículos espaciais ganharam fama devido à capacidade de viajarem além da velocidade da luz. O infográfico a seguir apresenta cinco exemplos de naves mais rápidas do que a luz.
+
+\begin{center}
+  \includegraphics[width=7.6cm]{figuras/Poliedro-02-2026-q176-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: www.b9.com.br. Acesso em: 10 out. 2025 (adaptado).\end{flushright}
+
+Suponha que, em um desses cinco universos ficcionais, cogitou-se utilizar a respectiva nave espacial para viajar da Terra até a galáxia mais distante conhecida. Porém, essa ideia foi descartada logo em seguida, quando se constatou que, mesmo viajando com sua velocidade máxima, a nave em questão levaria mais de dois séculos e menos de um milênio para chegar ao destino.
+
+Qual foi a nave considerada para fazer essa viagem?
+
+\begin{enumerate}[label=\Alph*)]
+  \item Daedalus
+  \item Millennium Falcon
+  \item Planet Express
+  \item Spaceball 1
+  \item USS Voyager
+\end{enumerate}
+\label{qe8}
+\end{blocoquestao}
+
+% ===== Questão 9 - [Somos/01/2026] - Questão 154 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q154/01/2026]}}\label{qs9}
+O Ano-luz é uma medida de comprimento que corresponde à distância percorrida pela luz em um ano. ``Isso corresponde, aproximadamente, a 9{,}5 trilhões de quilômetros'', explica o físico Charles Bonatto, professor do Departamento de Astronomia do Instituto de Física da Universidade Federal do Rio Grande do Sul (UFRGS).
+
+\begin{flushright}\footnotesize Disponível em: https://www.terra.com.br (adaptado). Acesso em: 21 abr. 2021.\end{flushright}
+
+Uma unidade de distância astronômica usada para distâncias menores é a Hora-luz, que segue o mesmo raciocínio de cálculo do Ano-luz.
+
+Essa distância equivale a, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item $1{,}08 \cdot 10^{9}$ km
+  \item $2{,}60 \cdot 10^{10}$ km
+  \item $3{,}96 \cdot 10^{11}$ km
+  \item $6{,}25 \cdot 10^{11}$ km
+  \item $9{,}50 \cdot 10^{12}$ km
+\end{enumerate}
+\label{qe9}
+\end{blocoquestao}
+
+% ===== Questão 10 - [Somos/01/2026] - Questão 159 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q159/01/2026]}}\label{qs10}
+\begin{center}\textbf{Bactérias flutuando a 9\,144 metros de altitude podem estar influenciando o clima}\end{center}
+
+Nós, humanos, costumamos nos orgulhar de nossa capacidade de nos adaptar, mas as bactérias têm nos derrotados nesse jogo há bilhões de anos.
+
+\begin{flushright}\footnotesize Disponível em: https:/\allowbreak{}/\allowbreak{}gizmodo.\allowbreak{}uol.\allowbreak{}com.\allowbreak{}br/\allowbreak{}bacterias-flutuando-estratosfera-influenciando-clima/\allowbreak{}.\allowbreak{} Acesso em: 14 mar. 2021.\end{flushright}
+
+Considere 1 micra como um milésimo de milímetro.
+
+A notícia reproduzida traz uma incrível adaptação de organismos com cerca de 5 micras de comprimento.
+
+A altura em que foi encontrada essas bactérias corresponde a quantas vezes seu comprimento?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $1{,}8288 \cdot 10^{-6}$
+  \item $1{,}8288 \cdot 10^{-3}$
+  \item $1{,}8288 \cdot 10^{0}$
+  \item $1{,}8288 \cdot 10^{6}$
+  \item $1{,}8288 \cdot 10^{9}$
+\end{enumerate}
+\label{qe10}
+\end{blocoquestao}
+
+% ===== Questão 11 - [Somos/03/2026] - Questão 170 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q170/03/2026]}}\label{qs11}
+\begin{center}\textbf{Supercomputador japonês bate recorde e é o mais rápido do mundo}\\ \textit{Máquina superou concorrentes americanos e chineses em velocidade de processamento de dados}\end{center}
+
+O Japão tem o supercomputador mais rápido do planeta. Desenvolvido pelas empresas Riken e Fujistu, o modelo Fugaku performa em 415{,}53 petaflops/s e lidera o ranking Top500. Para efeito de comparação, o antigo líder da lista era o modelo americano Summit, fabricado pela IBM, com capacidade de processamento de 148{,}6 petaflops.
+
+O termo flops é um acrônimo utilizado na computação para a ``Floating-pont Operations Per Second'' (operações de ponto flutuante por segundo, na tradução direta). Já 1 petaflop equivale a 1 quatrilhão de flops. Para efeito de comparação, o PlayStation 5, anunciado recentemente pela Sony, tem capacidade de executar 10{,}28 teraflops.
+
+\begin{flushright}\footnotesize Disponível em: https:/\allowbreak{}/\allowbreak{}exame.\allowbreak{}com/\allowbreak{}tecnologia/\allowbreak{}supercomputador-japones-bate-recorde-e-e-o-mais-rapido-do-mundo/\allowbreak{}.\allowbreak{} Acesso em: 29 abr. 2021.\end{flushright}
+
+Em notação científica, a capacidade de processamento, em flops, do supercomputador japonês é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $4{,}1553 \cdot 10^{10}$
+  \item $4{,}1553 \cdot 10^{13}$
+  \item $4{,}1553 \cdot 10^{14}$
+  \item $4{,}1553 \cdot 10^{15}$
+  \item $4{,}1553 \cdot 10^{17}$
+\end{enumerate}
+\label{qe11}
+\end{blocoquestao}
+
+% ===== Questão 12 - [SAS/02/2026] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q136/02/2026]}}\label{qs12}
+A Superintendência de Trânsito de Salvador (Transalvador) aplicou 233\,787 multas de janeiro a maio deste ano [2022]. Esse dado corresponde a R\$ 35{,}2 milhões, a maior arrecadação dos últimos quatro anos.
+
+\begin{flushright}\footnotesize Disponível em: https://g1.globo.com. Acesso em: 11 ago. 2025 (adaptado).\end{flushright}
+
+Em notação científica, o valor, em real, arrecadado pela Transalvador de janeiro a maio do ano citado é expresso por
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3{,}52 $\times$ 10$^{10}$
+  \item 3{,}52 $\times$ 10$^{7}$
+  \item 3{,}52 $\times$ 10$^{5}$
+  \item 3{,}52 $\times$ 10$^{4}$
+  \item 3{,}52 $\times$ 10$^{1}$
+\end{enumerate}
+\label{qe12}
+\end{blocoquestao}
+
+% ===== Questão 13 - [SAS/06/2026] - Questão 146 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q146/06/2026]}}\label{qs13}
+Em um laboratório de controle de qualidade, um pesquisador utiliza microesferas poliméricas padronizadas para calibrar equipamentos de medição. Cada microesfera possui massa média de 4 nanogramas. Como não é possível medir diretamente a massa de uma única microesfera com os equipamentos a serem calibrados, cuja resolução mínima é de 0{,}01 miligrama, o pesquisador decide pesar várias delas juntas.
+
+No laboratório, há pacotes fechados dessas microesferas, contendo as seguintes quantidades:
+
+\begin{itemize}
+  \item Pacote I: 2\,500 microesferas;
+  \item Pacote II: 4\,000 microesferas;
+  \item Pacote III: 10\,000 microesferas;
+  \item Pacote IV: 40\,000 microesferas;
+  \item Pacote V: 250\,000 microesferas.
+\end{itemize}
+
+O pesquisador deseja escolher o pacote que contém a menor quantidade de microesferas, mas cuja massa total possa ser detectada pelos equipamentos.
+
+Considere que 1 nanograma equivale a 10$^{-9}$ grama.
+
+O pacote que deve ser escolhido pelo pesquisador é o
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe13}
+\end{blocoquestao}
+
+% ===== Questão 14 - [Bernoulli/02/2025] - Questão 156 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q156/02/2025]}}\label{qs14}
+Aurora é um supercomputador que, quando estiver totalmente operacional, terá a capacidade de realizar duas quintilhões de operações em apenas um segundo. Velocidades tão incríveis poderão contribuir para descobertas científicas inimagináveis. Embora ainda esteja longe de atingir sua capacidade máxima, pesquisadores já usaram o sistema desse supercomputador ainda em construção para analisar 21{,}6 bilhões de moléculas de medicamentos por hora, o que pode ajudar a acelerar a descoberta de novos remédios nos próximos meses e anos.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://fastcompanybrasil.com\textgreater{}. Acesso em: 14 nov. 2024. [Fragmento adaptado]\end{flushright}
+
+A quantidade de moléculas de medicamentos analisadas por hora por esse sistema é representada, no sistema decimal de numeração, por
+
+\begin{enumerate}[label=\Alph*)]
+  \item 21\,600\,000.
+  \item 216\,000\,000.
+  \item 2\,160\,000\,000.
+  \item 21\,600\,000\,000.
+  \item 216\,000\,000\,000.
+\end{enumerate}
+\label{qe14}
+\end{blocoquestao}
+
+% ===== Questão 15 - [Bernoulli/03/2025] - Questão 153 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q153/03/2025]}}\label{qs15}
+No campo da Física Nuclear, o Barn é uma unidade de área usada no estudo da probabilidade de ocorrência de uma reação entre partículas nucleares ou núcleos atômicos. Um Barn é igual a 10$^{-28}$ m$^{2}$, o equivalente à área da seção transversal do núcleo de um átomo de urânio. Um submúltiplo dessa unidade comumente utilizado nos estudos das reações nucleares é o milibarn (1\,000 vezes menor do que o Barn).
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.\allowbreak{}euronuclear.\allowbreak{}org/\allowbreak{}glossary/\allowbreak{}barn/\allowbreak{}\textgreater{}.\allowbreak{} Acesso em: 27 dez. 2024. [Fragmento adaptado)\end{flushright}
+
+Em um estudo está sendo analisada uma área equivalente a 400 milibarns, porém o responsável pretende apresentar esse valor em milímetro quadrado para facilitar os cálculos em um programa computacional.
+
+A área em estudo, em milímetro quadrado, é dada por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4 . 10$^{-20}$
+  \item 4 . 10$^{-23}$
+  \item 4 . 10$^{-29}$
+  \item 4 . 10$^{-31}$
+  \item 4 . 10$^{-35}$
+\end{enumerate}
+\label{qe15}
+\end{blocoquestao}
+
+% ===== Questão 16 - [Bernoulli/03/2025] - Questão 158 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q158/03/2025]}}\label{qs16}
+No site do Impostômetro é possível acompanhar, em tempo real, o valor pago pelos brasileiros em impostos ao longo de um determinado período. Na imagem a seguir está apresentado o total pago, em real, do dia 1º de janeiro de 2024 ao
+
+\begin{center}
+  \includegraphics[width=16.7cm]{figuras/Bernoulli-03-2025-q158-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://impostometro.com.br/\textgreater{}. Acesso em: 17 dez. 2024. [Fragmento adaptado]\end{flushright}
+
+Caso esse valor fosse apresentado usando apenas cédulas de 100 reais, a quantidade total de cédulas necessárias estaria entre
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2 e 4 milhões.
+  \item 20 e 40 milhões.
+  \item 2 e 4 bilhões.
+  \item 20 e 40 bilhões.
+  \item 2 e 4 trilhões.
+\end{enumerate}
+\label{qe16}
+\end{blocoquestao}
+
+% ===== Questão 17 - [Bernoulli/05/2025] - Questão 151 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q151/05/2025]}}\label{qs17}
+É no intestino que se encontra a maior população de microrganismos do corpo humano: a microbiota intestinal. Nele vivem aproximadamente 100 trilhões de microrganismos que, juntos, corresponderiam a 200 gramas, o equivalente à massa de uma manga de tamanho médio.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}ww.cuf.pt/mais-saude\textgreater{}. Acesso em: 25 fev. 2025. [Fragmento adaptado]\end{flushright}
+
+A quantidade aproximada de microrganismos na microbiota intestinal, escrita como uma potência de base 10, é dada por
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10$^{10}$.
+  \item 10$^{11}$.
+  \item 10$^{12}$.
+  \item 10$^{14}$.
+  \item 10$^{15}$.
+\end{enumerate}
+\label{qe17}
+\end{blocoquestao}
+
+% ===== Questão 18 - [Bernoulli/05/2025] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q177/05/2025]}}\label{qs18}
+Físicos da Universidade Estadual da Pensilvânia, nos Estados Unidos, calcularam qual seria a menor unidade fundamental de tempo que poderia existir no Universo. Os modelos teóricos desenvolvidos pelos físicos apontaram que o menor valor para a variação do tempo seria 1 milionésimo de bilionésimo de bilionésimo de bilionésimo de segundo. Agora os físicos têm o desafio de encontrar uma forma de testar experimentalmente como medir essa fração de tempo tão ínfima.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.tecmundo.com.br\textgreater{}. Acesso em: 21 dez. 2024. [Fragmento]\end{flushright}
+
+O menor valor para a variação do tempo calculado pelos cientistas, em segundo, escrito na forma de notação científica, é dado por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}0 . 10$^{-18}$
+  \item 1{,}0 . 10$^{-21}$
+  \item 1{,}0 . 10$^{-24}$
+  \item 1{,}0 . 10$^{-33}$
+  \item 1{,}0 . 10$^{-36}$
+\end{enumerate}
+\label{qe18}
+\end{blocoquestao}
+
+% ===== Questão 19 - [Bernoulli/06/2025] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q179/06/2025]}}\label{qs19}
+O Brasil está entre os maiores produtores de lixo eletrônico no mundo. Por ano, são produzidos por aqui 2{,}4 milhões de toneladas de e-lixo, o que coloca o país na segunda posição do ranking das Américas. [...] o Brasil possui apenas 10 mil pontos de coleta de reciclagem de eletrônicos e efetivamente recicla apenas 3\% do e-lixo que é produzido.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://oeco.org.br/\textgreater{}. Acesso em: 24 abr. 2025. [Fragmento]\end{flushright}
+
+Em um estudo sobre a estrutura dos pontos de coleta, um pesquisador usou como referência a quantidade de e-lixo que seria destinada a cada ponto de coleta do país caso todo o lixo eletrônico efetivamente reciclado atualmente fosse distribuído igualmente entre todos os pontos de coleta.
+
+Quantos quilogramas de e-lixo seriam destinados a cada ponto de coleta de acordo com esse estudo?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 7\,200
+  \item 8\,000
+  \item 80\,000
+  \item 720\,000
+  \item 800\,000
+\end{enumerate}
+\label{qe19}
+\end{blocoquestao}
+
+% ===== Questão 20 - [Bernoulli/07/2025] - Questão 151 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q151/07/2025]}}\label{qs20}
+A idade da Terra é calculada na casa dos bilhões de anos por intermédio da datação radioativa do urânio. De acordo com a maior parte dos cientistas que estudam o passado geológico da Terra, o nosso planeta possui aproximadamente 4 bilhões e 500 milhões de anos.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://brasilescola.uol.com.br\textgreater{}. Acesso em: 10 jul. 2023.\end{flushright}
+
+Qual a idade da Terra escrita na forma de notação científica?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $4{,}5 \cdot 10^{6}$
+  \item $4{,}5 \cdot 10^{7}$
+  \item $4{,}5 \cdot 10^{8}$
+  \item $4{,}5 \cdot 10^{9}$
+  \item $4{,}5 \cdot 10^{10}$
+\end{enumerate}
+\label{qe20}
+\end{blocoquestao}
+
+% ===== Questão 21 - [Evolucional/02/2025] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q136/02/2025]}}\label{qs21}
+Vírus e bactérias são comumente utilizados como sinônimos por serem microrganismos que causam doenças, às vezes fatais. Porém, na realidade, eles são completamente diferentes biologicamente. Além da estrutura e do modo de reprodução, eles se diferem também pelo tamanho: os vírus infecciosos são bem menores que as bactérias. Enquanto bactérias têm, em sua maioria, um tamanho de 0{,}001 milímetro, os vírus chegam, em sua maioria, a no máximo um centésimo dessa medida.
+
+\begin{flushright}\footnotesize Entenda a diferença entre vírus e bactérias. Disponível em: https://www.terra.com.br. Acesso em: 02 set. 2024 (adaptado).\end{flushright}
+
+Qual é o tamanho máximo, em milímetro, da maioria dos vírus?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $10^{-1}$
+  \item $10^{-2}$
+  \item $10^{-3}$
+  \item $10^{-4}$
+  \item $10^{-5}$
+\end{enumerate}
+\label{qe21}
+\end{blocoquestao}
+% ===== Questão 22 - [Evolucional/04/2025] - Questão 151 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q151/04/2025]}}\label{qs22}
+A litografia é parte do processo de construção dos componentes internos do processador. Essa técnica permite que milhares de transistores sejam colocados em um chip tão pequeno.
+
+\begin{flushright}\footnotesize ROBERT, J. \textbf{O que é litografia do processador?} Disponível em: https://www.promobit.com.br. Acesso em: 17 jan. 2025 (adaptado).\end{flushright}
+
+Uma empresa iniciou sua produção de processadores em uma litografia de 14{,}0 nm. Para se adequar à competição do mercado, após altos investimentos em pesquisas, ela anunciou o lançamento de um novo processador produzido a uma litografia de 1{,}7 nm.
+
+Em notação científica, a diferença entre a litografia dos primeiros processadores produzidos pela empresa e os que foram anunciados, em metro, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $1{,}23 \times 10^{-11}$.
+  \item $1{,}23 \times 10^{-10}$.
+  \item $1{,}23 \times 10^{-9}$.
+  \item $1{,}23 \times 10^{-8}$.
+  \item $1{,}23 \times 10^{-7}$.
+\end{enumerate}
+\label{qe22}
+\end{blocoquestao}
+% ===== Questão 23 - [Evolucional/05/2025] - Questão 161 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q161/05/2025]}}\label{qs23}
+O parsec (pc), também chamado intervalo sideral, é uma unidade astronômica de distância estelar e galáctica, correspondente à distância em que o raio médio da órbita da Terra seria visto sob um ângulo de 1 segundo de arco. Uma unidade de parsec equivale a cerca de 30{,}8 trilhões de quilômetros. Sabe-se que o megaparsec (Mpc) é um múltiplo do parsec e equivale a um milhão de parsecs.
+
+\begin{flushright}\footnotesize \textbf{Parsec}. Disponível em: https://www.zenite.nu. Acesso em: 01 nov. 2022 (adaptado).\end{flushright}
+
+Dessa maneira, a expressão que representa o valor de 1 quilômetro, em megaparsec, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{10^6}{3{,}08 \times 10^{13}}$
+  \item $\dfrac{3{,}08 \times 10^{13}}{10^6}$
+  \item $\dfrac{1}{3{,}08 \times 10^6 \times 10^{13}}$
+  \item $3{,}08 \times 10^6 \times 10^{12}$
+  \item $3{,}08 \times 10^6 \times 10^{13}$
+\end{enumerate}
+\label{qe23}
+\end{blocoquestao}
+% ===== Questão 24 - [Evolucional/08/2025] - Questão 172 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q172/08/2025]}}\label{qs24}
+De acordo com dados levantados pela Associação Brasileira dos Produtores de Algodão (ABRAPA), a área destinada ao plantio de algodão no país em 2024/2025 crescerá em relação ao registrado na safra de 2023/2024, que teve uma produção de 3{,}68 milhões de toneladas de pluma de algodão e produtividade aproximada de 1,850 kg por hectare.
+
+\begin{flushright}\footnotesize TOLEDO, L. R. \textbf{Algodão}: câmara setorial estima aumento da área na temporada 2024/25. Disponível em: https://www.canalrural.com.br. Acesso em: 11 abr. 2025 (adaptado).\end{flushright}
+
+Considere que 1 hectare equivale a $10^4$ metros quadrados.
+
+A área total destinada ao plantio de algodão no Brasil durante a safra 2023/2024, em metro quadrado, foi aproximadamente
+
+\begin{enumerate}[label=\Alph*)]
+  \item $1{,}99\cdot 10^3$
+  \item $6{,}81\cdot 10^3$
+  \item $1{,}99\cdot 10^6$
+  \item $6{,}81\cdot 10^7$
+  \item $1{,}99\cdot 10^{10}$
+\end{enumerate}
+\label{qe24}
+\end{blocoquestao}
+% ===== Questão 25 - [Poliedro/01/2025] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q136/01/2025]}}\label{qs25}
+\begin{center}\textbf{IBGE: apesar de estiagem, país}\end{center}
+
+\begin{center}\textbf{teve safra recorde em 2022}\end{center}
+
+A pesquisa do IBGE acompanha a safra de 64 produtos agrícolas no país e traz detalhes sobre área plantada, área efetivamente colhida, quantidade produzida, rendimento médio obtido e valores das culturas temporárias e permanentes. Em 2022, a área colhida cresceu e alcançou 90{,}4 milhões de hectares. Para efeito de comparação, se essa área fosse contígua, seria do tamanho do estado de Mato Grosso.
+
+\begin{flushright}\footnotesize MOURA, B. F. Disponível em: https://agenciabrasil.ebc.com.br. Acesso em: 23 set. 2024 (adaptado).\end{flushright}
+
+O dado da notícia sobre o número de hectares colhidos, em notação científica, é escrito como
+
+\begin{enumerate}[label=\Alph*)]
+  \item 9{,}04 ⋅ 10$^{5}$.
+  \item 9{,}04 ⋅ 10$^{6}$.
+  \item 9{,}04 ⋅ 10$^{7}$.
+  \item 9{,}04 ⋅ 10$^{8}$.
+  \item 9{,}04 ⋅ 10$^{9}$.
+\end{enumerate}
+\label{qe25}
+\end{blocoquestao}
+
+% ===== Questão 26 - [Poliedro/02/2025] - Questão 138 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q138/02/2025]}}\label{qs26}
+Em julho de 2024, a Companhia Nacional de Abastecimento (Conab) divulgou o levantamento da produção de grãos na safra de 2023/2024. O volume da produção brasileira de grãos deverá atingir, aproximadamente, 299 milhões de toneladas. Esse montante representa um decréscimo em relação ao ciclo anterior, porém ainda posiciona esta safra como a segunda maior já colhida no país.
+
+\begin{flushright}\footnotesize Disponível em: www.conab.gov.br. Acesso em: 12 out. 2024 (adaptado).\end{flushright}
+
+A notação científica é útil por facilitar a representação de números muito grandes (ou muito pequenos) como o produto de um valor entre 1 e 10 e uma potência de 10. Considere que um quilograma é a milésima parte de uma tonelada.
+
+Em notação científica, a quantidade aproximada, em quilograma, de grãos colhidos na safra brasileira de 2023/2024 é expressa por
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2{,}99 ⋅ 10$^{8}$.
+  \item 2{,}99 ⋅ 10$^{9}$.
+  \item 2{,}99 ⋅ 10$^{10}$.
+  \item 2{,}99 ⋅ 10$^{11}$.
+  \item 2{,}99 ⋅ 10$^{12}$.
+\end{enumerate}
+\label{qe26}
+\end{blocoquestao}
+
+% ===== Questão 27 - [Somos/01/2025] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q180/01/2025]}}\label{qs27}
+Cientistas anunciaram a descoberta do primeiro planeta fora do Sistema Solar de tamanho similar ao da Terra [...] Kepler-186f, que orbita a estrela anã Kepler-186, fica na constelação do Cisne, a cerca de 500 anos-luz da Terra.
+
+Visando dar aos seus alunos uma melhor noção do que essa distância significa, um professor calcula a distância da Terra ao planeta Kepler-186f em quilômetros.
+
+\begin{flushright}\footnotesize Disponível em: www.g1.globo.com. Acesso em: 22 set. 2020.\end{flushright}
+
+Considerando que a velocidade da luz no vácuo é 3{,}0 ∙ 10$^{5}$ km/s, qual o valor encontrado aproximadamente?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4{,}73 ∙ 10$^{16}$ km
+  \item 4{,}73 ∙ 10$^{15}$ km
+  \item 4{,}73 ∙ 10$^{14}$ km
+  \item 7{,}88 ∙ 10$^{13}$ km
+  \item 7{,}88 ∙ 10$^{12}$ km
+\end{enumerate}
+\label{qe27}
+\end{blocoquestao}
+
+% ===== Questão 28 - [Somos/05/2025] - Questão 139 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q139/05/2025]}}\label{qs28}
+Após efetuar todas as matrículas do Ensino Infantil, uma escola recebeu 15 resmas de papel A4. O responsável por receber o material organizou todas as resmas em uma única pilha (uma em cima da outra). Enquanto empilhava, esse responsável leu em um dos pacotes que a espessura de cada folha era de 0{,}7 mm. Então, por curiosidade resolveu medir a altura resultante do empilhamento. Sabe-se que 1 resma equivale a 500 folhas.
+
+Em metros, a altura resultante da pilha das resmas de folha calculada pelo funcionário da escola equivale a
+
+Considere: 1 m = $10^{3}$ mm
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5{,}25 $\cdot$ 10$^{0}$
+  \item 5{,}25 $\cdot$ 10$^{1}$
+  \item 5{,}25 $\cdot$ 10$^{4}$
+  \item 5{,}25 $\cdot$ 10$^{6}$
+  \item 5{,}25 $\cdot$ 10$^{7}$
+\end{enumerate}
+\label{qe28}
+\end{blocoquestao}
+
+% ===== Questão 29 - [Somos/06/2025] - Questão 169 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q169/06/2025]}}\label{qs29}
+O lançamento de um foguete é uma operação muito complexa e cara, envolvendo diversas áreas do conhecimento, como a Física e a Matemática. Uma dificuldade das grandes empresas de exploração espacial é a massa do veículo, que deve ser a menor possível. Entretanto, o próprio funcionamento do sistema contribui para que haja uma enorme massa, já que é necessária uma grande quantidade de combustível para realizar o lançamento de um foguete.
+
+O combustível usado atualmente tem densidade de 750 g/L e o local onde é armazenado no foguete tem capacidade máxima de 1{,}0 $\cdot$ 10$^{8}$ m$^{3}$, sendo completamente ocupado pelo líquido. Um grupo de pesquisadores, interessados em contribuir para o dilema, consegue produzir um novo tipo de combustível que tem uma massa 10\% menor que o combustível original, com densidade de apenas 600 g/L.
+
+De acordo com as características do novo combustível, os pesquisadores chegaram à conclusão de que não é possível usá-lo no foguete, visto que ocupa
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}125 L acima da capacidade máxima do reservatório.
+  \item 125 $\cdot$ 10$^{11}$ L acima da capacidade máxima do reservatório.
+  \item 12{,}5 $\cdot$ 10$^{8}$ L acima da capacidade máxima do reservatório.
+  \item 1{,}25 $\cdot$ 10$^{11}$ L acima da capacidade máxima do reservatório.
+  \item 1{,}25 $\cdot$ 10$^{10}$ L acima da capacidade máxima do reservatório.
+\end{enumerate}
+\label{qe29}
+\end{blocoquestao}
+
+% ===== Questão 30 - [SAS/02/2025] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q136/02/2025]}}\label{qs30}
+Estudo piloto realizado com 31 pacientes do Hospital das Clínicas da Faculdade de Medicina da USP sugere que a terapia por fotobiomodulação, com dosagem individualizada de energia e em uma faixa de luz específica, tem eficácia no tratamento da dor da osteoartrite de joelho, doença de caráter inflamatório e degenerativo. Na configuração de 850 nanômetros (nm), os feixes de luz no infravermelho atingem camadas mais profundas dos tecidos e estimulam uma variedade de processos bioquímicos nas células.
+
+\begin{flushright}\footnotesize Disponível em: https://jornal.usp.br. Acesso em: 18 out. 2024 (adaptado).\end{flushright}
+
+Sabe-se que 1 nanômetro é a bilionésima parte do metro.
+
+A partir do texto, qual é a medida do comprimento de onda, em metro, do feixe de luz utilizado na terapia de fotobiomodulação representada em notação científica?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $8{,}5 \times 10^{-4}$
+  \item $8{,}5 \times 10^{-7}$
+  \item $8{,}5 \times 10^{-8}$
+  \item $8{,}5 \times 10^{-10}$
+  \item $8{,}5 \times 10^{-11}$
+\end{enumerate}
+\label{qe30}
+\end{blocoquestao}
+
+% ===== Questão 31 - [Somos/04/2025] - Questão 150 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q150/04/2025]}}\label{qs31}
+Um estudante do curso de Ciência Biológicas realizou um experimento no laboratório da instituição em que estudava. Na primeira hora de pesquisa, ele mediu o comprimento de uma bactéria, encontrando 0{,}0000028 mm. Três horas depois, quando foi realizar outra medição, ele percebeu que havia na lâmina de estudos dez vezes mais o número de bactérias visto inicialmente, todas com o mesmo comprimento da primeira bactéria observada. O professor desse estudante pediu a ele que somasse o total dos comprimentos encontrados nessa segunda medição, pois assim ele iria comparar esse resultado com o observado por outro aluno.
+
+Qual foi o resultado que o estudante apresentou ao professor?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2{,}8 ∙ 10$^{6}$ mm
+  \item 2{,}8 ∙ 10$^{5}$ mm
+  \item 2{,}8 ∙ 10$^{-5}$ mm
+  \item 2{,}8 ∙ 10$^{-6}$ mm
+  \item 2{,}8 ∙ 10$^{-7}$ mm
+\end{enumerate}
+\label{qe31}
+\end{blocoquestao}
+
+% ===== Questão 32 - [Somos/04/2025] - Questão 156 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q156/04/2025]}}\label{qs32}
+Uma sonda da Nasa, a agência espacial americana, atingiu um asteroide em um teste da capacidade de desviar a rota de corpos celestes que, hipoteticamente, poderiam entrar em rota com a Terra no futuro. Entretanto, a Nasa afirma que não há ameaça do tipo conhecida contra o planeta. O teste espacial ocorreu a cerca de 11 milhões de quilômetros da Terra e faz parte da chamada missão DART, ou Missão de Teste de Redirecionamento de Asteroide Binário (em tradução livre do inglês).
+
+\begin{flushright}\footnotesize Disponível em: www.g1.globo.com. Acesso em: 2 dez. 2022.\end{flushright}
+
+De acordo com o texto, a distância do asteroide até a Terra, em notação científica, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}1 $\cdot$ 10$^{3}$
+  \item 1{,}1 $\cdot$ 10$^{4}$
+  \item 1{,}1 $\cdot$ 10$^{7}$
+  \item 11 $\cdot$ 10$^{3}$
+  \item 11 $\cdot$ 10$^{6}$
+\end{enumerate}
+\label{qe32}
+\end{blocoquestao}
+
+% ===== Questão 33 - [SAS/01/2025] - Questão 158 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q158/01/2025]}}\label{qs33}
+Enquanto a TSMC (Taiwan Semiconductor Manufacturing Company), uma das maiores fabricantes de \textit{chips} do mundo, anuncia com orgulho o avanço na produção de transistores de 2 nanômetros (nm), pesquisadores coreanos desenvolveram uma nova técnica que viabiliza a eletrônica subnanômetro. [...] Ao ficar abaixo de 1 nm, o avanço obtido agora significa que os componentes eletrônicos estão se aproximando do reino atômico -- um átomo de silício tem um diâmetro de cerca de 0{,}23 nanômetro.
+
+\begin{flushright}\footnotesize Disponível em: https://www.inovacaotecnologica.com.br. Acesso em: 2 out. 2024.\end{flushright}
+
+Considere que 1 nanômetro equivale à bilionésima parte de 1 metro.
+
+Com base nessas informações, qual é a medida aproximada, em metro, do diâmetro de um átomo de silício expressa em notação científica?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $2{,}3 \times 10^{-4}$
+  \item $2{,}3 \times 10^{-7}$
+  \item $2{,}3 \times 10^{-9}$
+  \item $2{,}3 \times 10^{-10}$
+  \item $2{,}3 \times 10^{-13}$
+\end{enumerate}
+\label{qe33}
+\end{blocoquestao}
+
+% ===== Questão 34 - [SAS/03/2025] - Questão 149 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q149/03/2025]}}\label{qs34}
+No ano de 2023, o Pix, sistema de transferência de recursos em tempo real do Banco Central, atingiu um marco impressionante ao registrar movimentações que somaram o total de R\$ 17{,}2 trilhões, estabelecendo um novo recorde.
+
+\begin{flushright}\footnotesize Disponível em: https://einvestidor.estadao.com.br. Acesso em: 8 jan. 2025.\end{flushright}
+
+Suponha que o redator da matéria cujo recorte está indicado acima decidiu registrar o número que representa o valor total, em real, das movimentações Pix de 2023 utilizando todos os seus algarismos.
+
+O número que deve ser registrado pelo redator é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 17\,200\,000\,000.
+  \item 172\,000\,000\,000.
+  \item 1\,720\,000\,000\,000.
+  \item 17\,200\,000\,000\,000.
+  \item 172\,000\,000\,000\,000.
+\end{enumerate}
+\label{qe34}
+\end{blocoquestao}
+
+% ===== Questão 35 - [Bernoulli/00/2024] - Questão 171 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q171/00/2024]}}\label{qs35}
+Estima-se que o nosso corpo seja formado por cerca de 30 trilhões de células e que abrigue, por dentro e por fora, cerca de 40 trilhões de bactérias. Pesquisas sobre esses micróbios progrediram de forma muito rápida nos últimos anos devido aos avanços no estudo dos genomas. Mais de 10 mil espécies de micróbios já foram identificadas vivendo no corpo humano.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.correiobraziliense.com.br\textgreater{}. Acesso em: 6 out. 2020.\end{flushright}
+
+De acordo com o texto, o número de bactérias presentes no corpo humano, em notação científica, é dado por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3{,}0 . 10$^{10}$
+  \item 3{,}0 . 10$^{13}$
+  \item 4{,}0 . 10$^{10}$
+  \item 4{,}0 . 10$^{12}$
+  \item 4{,}0 . 10$^{13}$
+\end{enumerate}
+\label{qe35}
+\end{blocoquestao}
+
+% ===== Questão 36 - [Bernoulli/04/2024] - Questão 138 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q138/04/2024]}}\label{qs36}
+O Limite de Resolução (LR) é a distância mínima entre dois pontos que podem ser observados como pontos individualizados. A ordem de grandeza do LR a olho nu é de 0{,}2 mm, ou seja, dois pontos que estão a uma distância inferior a 0{,}2 mm são vistos apenas como um ponto. Já para o Microscópio Ótico (MO), o LR é de 0{,}2 mm e, para o Microscópio Eletrônico (ME), o LR é de 0{,}2 nm.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.meib.uff.br\textgreater{}. Acesso em: 6 fev. 2024 (Adaptação).\end{flushright}
+
+Sabendo que 1 mm = 10$^{-6}$ m e 1 nm = 10$^{-9}$ m, a razão entre o comprimento do LR a olho nu e o LR no Microscópio Eletrônico é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1\,000.
+  \item 10\,000.
+  \item 1\,000\,000.
+  \item 100\,000\,000.
+  \item 1\,000\,000\,000.
+\end{enumerate}
+\label{qe36}
+\end{blocoquestao}
+
+% ===== Questão 37 - [Bernoulli/05/2024] - Questão 156 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q156/05/2024]}}\label{qs37}
+Um ano-luz é o equivalente a cerca de 9{,}46 trilhões de quilômetros no total, o que significa que a luz pode percorrer essa distância em um ano terrestre (365 dias).
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.nationalgeographicbrasil.com\textgreater{}. Acesso em: 20 mar. 2024. [Fragmento]\end{flushright}
+
+Sabe-se que a galáxia mais próxima da Terra, Andrômeda, está a 2{,}5 milhões de anos-luz de distância desse planeta. A distância da galáxia Andrômeda até a Terra, em quilômetro, é de aproximadamente
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2{,}365 . 10$^{12}$.
+  \item 2{,}365 . 10$^{16}$.
+  \item 2{,}365 . 10$^{18}$.
+  \item 2{,}365 . 10$^{19}$.
+  \item 2{,}365 . 10$^{22}$.
+\end{enumerate}
+\label{qe37}
+\end{blocoquestao}
+
+% ===== Questão 38 - [Poliedro/04/2024] - Questão 162 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q162/04/2024]}}\label{qs38}
+A Companhia de Saneamento Básico do Estado de São Paulo (Sabesp) utiliza uma tabela para determinar as perdas por tipo de vazamento e por tipo de aparelho ou equipamento. Por exemplo, o vazamento de uma torneira pingando é considerado do tipo médio quando a quantidade de gotas desperdiçada está entre 40 e 80 gotas por minuto. Assim, a perda de água estimada para essa torneira é de 2 ⋅ 10$^{-2}$ m$^{3}$ por dia.
+
+\begin{flushright}\footnotesize Disponível em: https://site.sabesp.com.br. Acesso em: 4 fev. 2024 (adaptado).\end{flushright}
+
+Ao voltar de uma viagem de 15 dias, um casal notou que a torneira do banheiro de sua casa estava com um vazamento do tipo médio. Supondo que o vazamento ocorria desde o primeiro dia da viagem, o casal quis estimar o volume de água que havia sido desperdiçado até então. Com base nas informações do texto, o volume, em litro, de água desperdiçada nesse período pode ser estimado em
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2 ⋅ 10$^{-1}$.
+  \item 3 ⋅ 10$^{-1}$.
+  \item 2 ⋅ 10.
+  \item 3 ⋅ 10.
+  \item 3 ⋅ 10$^{2}$.
+\end{enumerate}
+\label{qe38}
+\end{blocoquestao}
+
+% ===== Questão 39 - [Poliedro/01/2024] - Questão 143 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q143/01/2024]}}\label{qs39}
+\begin{center}\textbf{Globalização está “quase morta”,}\end{center}
+
+\begin{center}\textbf{diz pai da indústria de chips}\end{center}
+
+Poucas empresas do mundo se beneficiaram mais da globalização como a Taiwan Semiconductor Manufacturing Company, a TSMC. Mas, com o declínio da globalização, ela está abrindo uma fábrica no Arizona, nos Estados Unidos. […] Essa será a primeira fábrica nos Estados Unidos apta a fabricar chips de 3 nanômetros, os menores e mais avançados no mercado.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://braziljournal.com\textgreater{}. Acesso em: 16 dez. 2022.\end{flushright}
+
+Considere um monitor cujo comprimento é igual a 30 cm e que usa o chip de 3 nanômetros citado no texto.
+
+Dado: 1 nm = 10$^{-9}$ m.
+
+Quantas vezes o comprimento do monitor é maior do que o tamanho do chip?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10 milhões
+  \item 100 milhões
+  \item 1 bilhão
+  \item 10 bilhões
+  \item 100 bilhões
+\end{enumerate}
+\label{qe39}
+\end{blocoquestao}
+
+% ===== Questão 40 - [Poliedro/01/2024] - Questão 156 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q156/01/2024]}}\label{qs40}
+Um executivo de vendas viaja por diversas cidades brasileiras para negociar presencialmente com clientes. A fim de acumular milhas aéreas, ele sempre tenta voar com a mesma companhia. No fim de determinado ano, ele recebeu uma retrospectiva anual dessa companhia informando que ele voou um total de 12\,000 km no período. A distância total, em metro, correspondente às viagens desse executivo é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}2 ⋅ 10$^{3}$.
+  \item 1{,}2 ⋅ 10$^{4}$.
+  \item 1{,}2 ⋅ 10$^{7}$.
+  \item 1{,}2 ⋅ 10$^{8}$.
+  \item 1{,}2 ⋅ 10$^{9}$.
+\end{enumerate}
+\label{qe40}
+\end{blocoquestao}
+
+% ===== Questão 41 - [Poliedro/02/2024] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q136/02/2024]}}\label{qs41}
+Cerca de 2\,000 cometas já foram observados a olho nu. O mais conhecido de todos eles é o cometa Halley, que apareceu pela primeira vez em 1531. Em 1986, a passagem desse cometa foi bastante aguardada, com venda de camisetas comemorativas, lunetas e até fretamento de aviões. Mesmo estando 63 gigametros distante do nosso planeta, poucos conseguiram vê-lo. Um gigametro equivale a um milhão de quilômetros.
+
+\begin{flushright}\footnotesize DUARTE, M. O guia dos curiosos. 4 ed. São Paulo: Panda Books, 2015.\end{flushright}
+
+Em 1986, o cometa Halley passou a uma distância, em quilômetro, da Terra que, expressa em notação científica, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6{,}3 ⋅ 10$^{8}$.
+  \item 6{,}3 ⋅ 10$^{7}$.
+  \item 6{,}3 ⋅ 10$^{6}$.
+  \item 6{,}3 ⋅ 10$^{5}$.
+  \item 6{,}3 ⋅ 10$^{4}$.
+\end{enumerate}
+\label{qe41}
+\end{blocoquestao}
+
+% ===== Questão 42 - [Poliedro/02/2024] - Questão 162 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q162/02/2024]}}\label{qs42}
+O planeta anão Éris é o astro natural mais distante que os astrônomos já localizaram no Sistema Solar. A descoberta desse planeta anão foi confirmada por astrônomos norte-americanos em 2005. A sua distância em relação ao Sol, ou seja, o raio médio de sua órbita, é de cerca de 1{,}35 ⋅ 10$^{10}$ km.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://www.suapesquisa.com\textgreater{}. Acesso em: 25 out. 2023. (Adaptado)\end{flushright}
+
+Por ser o astro mais distante, o diâmetro médio da órbita de Éris é considerado o diâmetro de todo o Sistema Solar. Apesar de ser muito grande, essa medida é notavelmente menor do que o diâmetro da Via Láctea, que mede aproximadamente 1{,}057 ⋅ 10$^{5}$ anos-luz. Considere 1 ano-luz equivalente a 9{,}46 ⋅ 10$^{12}$ km.
+
+Com base nessas informações, o resultado da divisão do diâmetro, em km, do Sistema Solar pelo diâmetro, em km, da Via Láctea vale, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}35 ⋅ 10$^{-8}$.
+  \item 2{,}70 ⋅ 10$^{-8}$.
+  \item 7{,}85 ⋅ 10$^{-6}$.
+  \item 2{,}55 ⋅ 10$^{-5}$.
+  \item 2{,}85 ⋅ 10$^{-3}$.
+\end{enumerate}
+\label{qe42}
+\end{blocoquestao}
+
+% ===== Questão 43 - [Bernoulli/07/2024] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q137/07/2024]}}\label{qs43}
+Cientistas utilizando um telescópio espacial da NASA fizeram uma descoberta fascinante: um planeta com características semelhantes às da Terra, localizado relativamente próximo ao nosso Sistema Solar, que pode ser propício para a vida. Este exoplaneta, denominado Gliese 12b, orbita uma pequena e fria estrela anã vermelha situada a aproximadamente 40 anos-luz de distância da Terra, na constelação de Peixes.
+
+\begin{flushright}\footnotesize Planeta do tamanho da Terra a somente 40 anos-luz e detectado pela NASA. Disponível em: https:/\allowbreak{}/\allowbreak{}aventurasnahistoria.\allowbreak{}uol.\allowbreak{}com.\allowbreak{}br\textgreater{}.\allowbreak{} Acesso em: 28 maio 2024.\end{flushright}
+
+Sabe-se que uma unidade de comprimento comumente utilizada no meio astronômico, além do ano-luz, é o parsec, de aproximadamente 3{,}1 . 10$^{13}$ km, o equivalente a 3{,}2 anos-luz.
+
+Com base nessas informações, a distância de Gliese 12b à Terra, em quilômetro, é de aproximadamente
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3{,}9 . 10$^{14}$.
+  \item 3{,}9 . 10$^{15}$.
+  \item 3{,}9 . 10$^{16}$.
+  \item 9{,}9 . 10$^{12}$.
+  \item 9{,}9 . 10$^{15}$.
+\end{enumerate}
+\label{qe43}
+\end{blocoquestao}
+
+% ===== Questão 44 - [Somos/01/2024] - Questão 139 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q139/01/2024]}}\label{qs44}
+Um telescópio da Estação Espacial Internacional captou imagens de um enorme jato de luz de raios X a 10 mil anos-luz da Terra. [...]: trata-se de um buraco negro, [...], “devorando” uma estrela, um acontecimento inédito e excepcional.
+
+\begin{flushright}\footnotesize Disponível em: www.revistagalileu.globo.com. Acesso em: 5 maio 2019.\end{flushright}
+
+Reconhecendo que um ano-luz é uma medida de distância que corresponde a 9{,}46 $\cdot$ 10$^{12}$ km, o jato de luz de raios X está distante da Terra
+
+\begin{enumerate}[label=\Alph*)]
+  \item 9{,}46 $\cdot$ 10$^{8}$ km.
+  \item 9{,}46 $\cdot$ 10$^{11}$ km.
+  \item 9{,}46 $\cdot$ 10$^{13}$ km.
+  \item 9{,}46 $\cdot$ 10$^{16}$ km.
+  \item 9{,}46 $\cdot$ 10$^{48}$ km.
+\end{enumerate}
+\label{qe44}
+\end{blocoquestao}
+
+% ===== Questão 45 - [Somos/02/2024] - Questão 166 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q166/02/2024]}}\label{qs45}
+\begin{center}\textbf{Nasa pousa em asteroide “testemunha” da formação do Sistema Solar e ameaça para a Terra}\end{center}
+
+A Nasa (Agência Espacial Norte-Americana) informou no mês de outubro de 2020 que dados enviados do espaço indicam que a sonda Osiris-Rex conseguiu coletar com sucesso amostras do asteroide Bennu.
+
+[...]
+
+A Osiris-Rex, com tamanho comparável a uma van para 15 passageiros, está orbitando Bennu desde 2018, a 200 milhões de milhas da Terra. Já o Bennu tem a altura do prédio Empire State, em Nova York, e tem o potencial de atingir a Terra no século 22, por volta do ano 2\,135 – segundo a Nasa, com uma pequena chance de 1 em 2\,700.
+
+Espera-se que, pela distância, as amostras só cheguem à Terra a partir de 2023.
+
+\begin{flushright}\footnotesize Disponível em: www.g1.globo.com. Acesso em: 23 out. 2020 (adaptado).\end{flushright}
+
+Considerando que uma milha equivale a 1{,}609 km, a distância que o asteroide Bennu está da Terra é igual a:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3{,}218 $\cdot$ 10$^{2}$ km
+  \item 3{,}218 $\cdot$ 10$^{3}$ km
+  \item 3{,}218 $\cdot$ 10$^{5}$ km
+  \item 3{,}218 $\cdot$ 10$^{8}$ km
+  \item 3{,}218 $\cdot$ 10$^{11}$ km
+\end{enumerate}
+\label{qe45}
+\end{blocoquestao}
+
+% ===== Questão 46 - [Somos/04/2024] - Questão 160 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q160/04/2024]}}\label{qs46}
+\begin{center}\textbf{Físico brasileiro cria um nano-violão – que toca}\end{center}
+
+Já pensou conseguir tocar e ouvir um violão do tamanho de uma célula? […] Para tocar um violão desses, você precisaria ter uma mão 100 milhões de vezes menor que a sua.
+
+\begin{flushright}\footnotesize ROSSINI, M. C. Físico brasileiro cria um nanoviolão – que toca. Superinteressante, 29 maio 2019. Disponível em: www.super.abril.com.br. Acesso em: 30 maio 2019.\end{flushright}
+
+A representação do tamanho da mão humana para tocar o violão em relação ao tamanho real, em um artigo científico, pode ser feita em forma de uma potência de base dez de ordem:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10$^{-3}$
+  \item 10$^{-5}$
+  \item 10$^{-6}$
+  \item 10$^{-7}$
+  \item 10$^{-8}$
+\end{enumerate}
+\label{qe46}
+\end{blocoquestao}
+
+% ===== Questão 47 - [Somos/05/2024] - Questão 154 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q154/05/2024]}}\label{qs47}
+\begin{center}\textbf{James Webb revela conglomerado de}\end{center}
+
+\begin{center}\textbf{estrelas em formação na Via Láctea}\end{center}
+
+A imagem mais recente capturada pelo James Webb no centro da Via Láctea revela um conglomerado de protoestrelas. A imagem mais recente do Telescópio Espacial James Webb mostra parte do centro denso da Via Láctea, exibindo detalhes nunca vistos anteriormente. A imagem recente do James Webb está localizada no Sagitário C, cerca de 300 anos-luz do buraco negro supermassivo central da Via Láctea, o Sagitário A. As informações vêm do Space Telescope Science Institute, responsável pelo telescópio.
+
+\begin{flushright}\footnotesize Disponível em: www.olhardigital.com.br. Acesso em: 21 nov. 2023. Levando em consideração que 1 ano-luz corresponde a aproximadamente 9{,}46 trilhões de quilômetros e que a circunferência da Terra é cerca de 40 mil quilômetros, a distância do conglomerado de protoestrelas descoberto pelo James Webb até o buraco negro central da Via Láctea corresponde a aproximadamente quantas voltas completas\end{flushright}
+
+em nosso planeta?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 236{,}5 mil voltas
+  \item 70{,}95 milhões de voltas
+  \item 236{,}5 milhões de voltas
+  \item 70{,}95 bilhões de voltas
+  \item 2\,838 trilhões de voltas
+\end{enumerate}
+\label{qe47}
+\end{blocoquestao}
+
+% ===== Questão 48 - [SAS/02/2024] - Questão 137 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q137/02/2024]}}\label{qs48}
+As anãs brancas são o terceiro objeto cósmico mais denso do Universo, atrás apenas das estrelas de nêutrons e dos buracos negros.
+
+[...]
+
+Isso significa que a gravidade de uma anã branca é muito, muito grande. Um adulto de 75 kg pesaria 7{,}5 mil toneladas na superfície de uma delas.
+
+\begin{flushright}\footnotesize Disponível em: https://super.abril.com.br. Acesso em: 18 nov. 2023. (adaptado)\end{flushright}
+
+Sabe-se que uma tonelada equivale a mil quilogramas. Em notação científica, a massa do adulto citado no texto, em quilograma, na superfície de uma anã branca seria igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 7{,}5 $\times$ 10$^{3}$
+  \item 7{,}5 $\times$ 10$^{5}$
+  \item 7{,}5 $\times$ 10$^{6}$
+  \item 7{,}5 $\times$ 10$^{7}$
+  \item 7{,}5 $\times$ 10$^{8}$
+\end{enumerate}
+\label{qe48}
+\end{blocoquestao}
+
+% ===== Questão 49 - [SAS/03/2024] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q136/03/2024]}}\label{qs49}
+Uma das maiores incógnitas da Geologia agora foi resolvida: geólogos da Universidade de Utrecht, na Holanda, anunciaram que conseguiram encontrar o “continente perdido” da Argolândia, que se formou há 155 milhões de anos e depois desapareceu.
+
+Era um enorme pedaço de terra, de cerca de 5 mil km de extensão, que se separou do oeste da Austrália quando o país fazia parte – juntamente com América do Sul, África, Índia e Antártica – do antigo supercontinente de Gondwana.
+
+\begin{flushright}\footnotesize Disponível em: https://www.bbc.com. Acesso em: 27 dez. 2023. (adaptado)\end{flushright}
+
+Em notação científica, há quantos anos a Argolândia se formou?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}55 $\times$ 10$^{8}$
+  \item 1{,}55 $\times$ 10$^{7}$
+  \item 1{,}55 $\times$ 10$^{5}$
+  \item 1{,}55 $\times$ 10$^{6}$
+  \item 1{,}55 $\times$ 10$^{9}$
+\end{enumerate}
+\label{qe49}
+\end{blocoquestao}
+
+% ===== Questão 50 - [SAS/01/2024] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q136/01/2024]}}\label{qs50}
+As mitocôndrias são organelas encontradas em células eucarióticas que utilizam o oxigênio para transformar a energia proveniente dos metabólitos em energia de fácil acesso à célula. […] Essas organelas são esféricas ou alongadas e medem de 1 $\mu$m até 10 $\mu$m de comprimento.
+
+\begin{flushright}\footnotesize Disponível em: https://atin.icb.usp.br. Acesso em: 16 out. 2023. (adaptado)\end{flushright}
+
+Sabe-se que 1 $\mu$m equivale à milésima parte de 1 mm. Usando notação científica, o maior comprimento de uma mitocôndria, em metro, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1 $\times$ 10$^{-2}$
+  \item 1 $\times$ 10$^{-3}$
+  \item 1 $\times$ 10$^{-5}$
+  \item 1 $\times$ 10$^{-4}$
+  \item 1 $\times$ 10$^{-1}$
+\end{enumerate}
+\label{qe50}
+\end{blocoquestao}
+
+% ===== Questão 51 - [SAS/01/2024] - Questão 150 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q150/01/2024]}}\label{qs51}
+Segundo a Sabesp (Companhia de Saneamento Básico do Estado de São Paulo), uma bacia sanitária com vazamento no tubo de alimentação tem uma perda de água estimada em 144 litros por dia.
+
+\begin{flushright}\footnotesize Disponível em: https://www.sabesp.com.br. Acesso em: 18 out. 2023. (adaptado)\end{flushright}
+
+O volume médio de água desperdiçado por minuto nesse tipo de vazamento é, em mililitro, de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6{,}00 $\times$ 10$^{3}$
+  \item 1{,}44 $\times$ 10$^{2}$
+  \item 4{,}00 $\times$ 10$^{1}$
+  \item 1{,}00 $\times$ 10$^{2}$
+  \item 1{,}44 $\times$ 10$^{5}$
+\end{enumerate}
+\label{qe51}
+\end{blocoquestao}
+
+% ===== Questão 52 - [SAS/04/2024] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q136/04/2024]}}\label{qs52}
+A receita cambial gerada com as vendas dos cafés do Brasil em fevereiro de 2024 foi de US\$ 757{,}3 milhões, um aumento de 47{,}2\% em relação ao mesmo mês do ano passado. [...] Em relação ao somatório das exportações dos cafés do Brasil nos meses de janeiro e fevereiro deste ano, o volume total atingiu o equivalente a 7{,}65 milhões de sacas.
+
+\begin{flushright}\footnotesize Disponível em: https://www.embrapa.br. Acesso em: 24 fev. 2024.\end{flushright}
+
+Usando notação científica, a receita cambial gerada com a venda dos cafés do Brasil, no mês de fevereiro de 2024, equivale, em dólar, a aproximadamente
+
+\begin{enumerate}[label=\Alph*)]
+  \item 7{,}5 $\times$ 10$^{6}$
+  \item 7{,}6 $\times$ 10$^{8}$
+  \item 7{,}7 $\times$ 10$^{6}$
+  \item 7{,}6 $\times$ 10$^{2}$
+  \item 7{,}5 $\times$ 10$^{4}$
+\end{enumerate}
+\label{qe52}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 53 - [Bernoulli/00/2023] - Questão 159 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q159/00/2023]}}\label{qs53}
+A diabetes é uma doença crônica caracterizada pela resistência à insulina ou pela insuficiência (ou até mesmo ausência) de produção de insulina pelo corpo.
+
+O exame de glicose em jejum pode indicar se há algum indício de diabetes, pois analisa a taxa glicêmica no sangue.
+
+Os valores de referência para os resultados encontrados, em adultos, são:
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Taxa glicêmica (T, em mg/dL) g} & \textbf{Hipótese diagnóstica} \\ \hline
+T < 60 g & Hipoglicemia \\ \hline
+60 $\leq$ T < 100 g & Normal \\ \hline
+100 $\leq$ T < 125 g & Tolerância diminuída à glicose \\ \hline
+125 $\leq$ T < 200 g & Provável diabetes mellitus \\ \hline
+T $\geq$ 200 g & Diabetes mellitus \\ \hline
+\end{tabular}
+\end{center}
+
+Um paciente, após realizar o exame, ficou em dúvida com relação ao possível diagnóstico, pois o resultado da taxa glicêmica foi de 1{,}23 $\cdot$ 10$^{-3}$ g/mL.
+
+Considerando a taxa glicêmica encontrada e a hipótese diagnóstica correspondente, é provável que, ao consultar um médico, o paciente seja orientado a
+
+\begin{enumerate}[label=\Alph*)]
+  \item administrar glicose no sangue, pois o exame apresentou um quadro hipoglicêmico.
+  \item manter a alimentação habitual, uma vez que o exame indicou taxa glicêmica em níveis normais.
+  \item iniciar um tratamento para a diabetes mellitus, pois a taxa de glicose apresentada encontra-se elevada.
+  \item realizar exames de glicemia continuamente, uma vez que a taxa indica provável diabetes mellitus.
+  \item fazer um acompanhamento glicêmico e alimentar, pois o exame indica tolerância diminuída à glicose.
+\end{enumerate}
+\label{qe53}
+\end{blocoquestao}
+
+% ===== Questão 54 - [Bernoulli/01/2023] - Questão 173 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q173/01/2023]}}\label{qs54}
+\begin{center}\textbf{O que significa a quantidade de “nanômetros” em um processador ou chipset?}\end{center}
+
+O nanômetro (nm) trata-se de uma unidade de medida voltada ao comprimento. Para ter uma noção do tamanho, 1 nm equivale a 0{,}000000001 metro. Ou seja, é algo muito pequeno em termos práticos.
+
+O nanômetro também é referido em relação ao nó, que significa o processo de fabricação e projeto de um chip por meio da litografia – a impressão feita no processador. E é dentro deste sentido que vemos com mais frequência no hardware.
+
+O próximo passo da indústria de semicondutores será atingir a litografia de 3 nm. Ainda não há uma data exata de quando os dispositivos chegarão, mas a produção comercial em massa é esperada para 2023.
+
+Uma empresa coreana conta com um cronograma que tem mudado a arquitetura de fabricação para se preparar aos 3 nm e chegar aos 2 nm até 2025. Além disso, o plano inclui um nó de 1{,}4 nm até 2027.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.tudocelular.com\textgreater{}. Acesso em: 17 nov. 2022 (Adaptação).\end{flushright}
+
+De acordo com o texto, quando a indústria atingir seu plano para 2027, os chips terão um nó de medida, em centímetro, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}4 . 10$^{-6}$.
+  \item 1{,}4 . 10$^{-7}$.
+  \item 1{,}4 . 10$^{-9}$.
+  \item 1{,}4 . 10$^{-11}$.
+  \item 1{,}4 . 10$^{-12}$.
+\end{enumerate}
+\label{qe54}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 55 - [Bernoulli/06/2023] - Questão 141 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q141/06/2023]}}\label{qs55}
+\begin{center}\textbf{Cientistas desenvolvem nova célula solar,}\end{center}
+
+\begin{center}\textbf{10\,000 vezes menor que painéis solares,}\end{center}
+
+\begin{center}\textbf{capaz de revolucionar o mercado renovável}\end{center}
+
+Cientistas desenvolveram materiais capazes de captar energia solar em níveis muito maiores que uma célula solar convencional de silício, entretanto, com uma espessura 10 mil vezes menor. O material é o sulfeto de bismuto de sódio, que pode ser cultivado na forma de nanocristais.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://clickpetroleoegas.com.br\textgreater{}. Acesso em: 29 jun. 2023. [Fragmento]\end{flushright}
+
+O fator pelo qual se deve multiplicar a espessura da célula solar convencional de silício a fim de se obter a espessura da nova célula solar, ambas na mesma unidade de medida, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10$^{5}$.
+  \item 10$^{4}$.
+  \item 10$^{-3}$.
+  \item 10$^{-4}$.
+  \item 10$^{-5}$.
+\end{enumerate}
+\label{qe55}
+\end{blocoquestao}
+
+% ===== Questão 56 - [Poliedro/02/2023] - Questão 138 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q138/02/2023]}}\label{qs56}
+\begin{center}\textbf{Reserva subterrânea da Amazônia pode abastecer o planeta por 250 anos}\end{center}
+
+A região da Amazônia é enorme: ela ocupa mais de 60\% de todo o território brasileiro. Mas o que pouquíssima gente sabe é que abaixo dela existe uma quantidade gigantesca de água doce. Trata-se de um verdadeiro oceano subterrâneo, com volume total de 162 mil quilômetros cúbicos, e que é chamado pelos cientistas de Sistema Aquífero Grande Amazônia (Saga).
+
+Para se ter uma ideia do tamanho do Saga, os pesquisadores afirmam que ele, sozinho, seria capaz de abastecer o planeta inteiro durante 250 anos. Com uma área total de um milhão e duzentos mil quilômetros quadrados, o aquífero tem 75\% de sua extensão em território brasileiro.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://agenciabrasil.ebc.com.br\textgreater{}. Acesso em: 17 out. 2022.\end{flushright}
+
+Utilizando notação científica, qual é a representação, em metro cúbico, do volume do Saga?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}62 $\cdot$ 10$^{10}$
+  \item 1{,}62 $\cdot$ 10$^{11}$
+  \item 1{,}62 $\cdot$ 10$^{12}$
+  \item 1{,}62 $\cdot$ 10$^{13}$
+  \item 1{,}62 $\cdot$ 10$^{14}$
+\end{enumerate}
+\label{qe56}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 57 - [Poliedro/02/2023] - Questão 165 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q165/02/2023]}}\label{qs57}
+\begin{center}\textbf{Na era dos picômetros}\end{center}
+
+Utilizando novos métodos de microscopia eletrônica de ultra-alta resolução, cientistas alemães conseguiram medir com precisão espaços atômicos da dimensão de alguns picômetros.
+
+Um picômetro equivale à bilionésima parte do milímetro – uma distância aproximadamente 100 vezes menor do que o diâmetro de um átomo. O trabalho foi publicado na edição de 25 de julho da revista Science.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://agencia.fapesp.br\textgreater{}. Acesso em: 22 set. 2022. (Adaptado)\end{flushright}
+
+De acordo com o texto apresentado, qual é o diâmetro, em metro, de um átomo?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10$^{-7}$
+  \item 10$^{-10}$
+  \item 10$^{-12}$
+  \item 10$^{-13}$
+  \item 10$^{-14}$
+\end{enumerate}
+\label{qe57}
+\end{blocoquestao}
+
+% ===== Questão 58 - [Poliedro/03/2023] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q177/03/2023]}}\label{qs58}
+Segundo o relatório World Population Prospects 2022, divulgado pela Organização das Nações Unidas, a estimativa é de que a população mundial atinja um pico de cerca de 10{,}4 bilhões de pessoas durante a década de 2080 e permaneça nesse nível até o ano 2100.
+
+Ao ouvir essa informação no rádio, um estudante escreveu corretamente o número que representa essa quantidade de pessoas, com todos os seus algarismos. O número escrito pelo estudante foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10\,400.
+  \item 104\,000.
+  \item 1\,040\,000.
+  \item 104\,000\,000.
+  \item 10\,400\,000\,000.
+\end{enumerate}
+\label{qe58}
+\end{blocoquestao}
+
+% ===== Questão 59 - [Poliedro/04/2023] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q137/04/2023]}}\label{qs59}
+No Brasil, quatro em cada dez pessoas afirmam receber notícias falsas todos os dias. O número é ainda maior entre os brasileiros que se preocupam em cair em fake news ou que seus parentes caiam. Nesse cenário, o índice sobe para 65\%. Os dados fazem parte de um levantamento feito pela Poynter Institute, escola de jornalismo e organização de pesquisas americana, e contou com apoio do Google.
+
+Além do Brasil, foram entrevistadas pessoas dos Estados Unidos, Reino Unido, Alemanha, Nigéria, Índia e Japão. A pesquisa contou com 8{,}5 milhões de participantes, com mais de um milhão no Brasil.
+
+\begin{flushright}\footnotesize “4 em cada 10 brasileiros afirmam receber fake news diariamente”. Disponível em: www.cnnbrasil.com.br. Acesso em: 10 jun 2023. (Adaptado)\end{flushright}
+
+Para obtenção desses dados, a pesquisa contou com
+
+\begin{enumerate}[label=\Alph*)]
+  \item 8{,}5 $\cdot$ 10$^{4}$ participantes.
+  \item 8{,}5 $\cdot$ 10$^{5}$ participantes.
+  \item 8{,}5 $\cdot$ 10$^{6}$ participantes.
+  \item 8{,}5 $\cdot$ 10$^{7}$ participantes.
+  \item 8{,}5 $\cdot$ 10$^{8}$ participantes.
+\end{enumerate}
+\label{qe59}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 60 - [Poliedro/04/2023] - Questão 162 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q162/04/2023]}}\label{qs60}
+A dilatação térmica dos sólidos é um dos conteúdos estudados na Engenharia devido à sua importância nas construções de pontes, prédios e ferrovias. A dilatação térmica ocorre quando um corpo cede ou recebe uma grande quantidade de calor. A fórmula a seguir é usada para determinar o aumento ocorrido no corpo após o aquecimento:
+
+$$y = L_{0} \cdot \alpha \cdot \Delta T,$$
+
+em que y representa o aumento ocorrido após o aquecimento, $L_{0}$ o comprimento inicial do corpo, $\alpha$ o coeficiente de dilatação linear e $\Delta T = (T_{final} - T_{inicial})$ a variação de temperatura a que o corpo foi submetido.
+
+Considere que um trilho de aço de 10 m de comprimento possui o coeficiente de dilatação linear igual a $11 \cdot 10^{-6}$ °C$^{-1}$. Esse trilho é aquecido até que sua temperatura de 10°C atinja a temperatura de 110°C.
+
+O comprimento final desse trilho após esse aquecimento é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10{,}0132 m.
+  \item 10{,}0121 m.
+  \item 10{,}0110 m.
+  \item 9{,}9890 m.
+  \item 9{,}9879 m.
+\end{enumerate}
+\label{qe60}
+\end{blocoquestao}
+
+% ===== Questão 61 - [Poliedro/05/2023] - Questão 138 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q138/05/2023]}}\label{qs61}
+Um sauropode herbívoro que andava pelo que hoje é a China, há cerca de 162 milhões de anos, tinha um pescoço cerca de 3 metros mais longo do que um ônibus escolar típico -- e o mais longo de qualquer dinossauro conhecido. Os restos fossilizados do dinossauro, chamado \textit{Mamenchisaurus sinocanadorum}, foram descobertos em 1987 na região noroeste da China de Xinjiang.
+
+\begin{flushright}\footnotesize Disponível em: https://www.cnnbrasil.com.br. Acesso em: 10 abr. 2023.\end{flushright}
+
+O dinossauro noticiado viveu há cerca de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 162 anos.
+  \item 16,200 anos.
+  \item 1,620,000 anos.
+  \item 162,000,000 de anos.
+  \item 16,200,000,000 de anos.
+\end{enumerate}
+\label{qe61}
+\end{blocoquestao}
+
+% ===== Questão 62 - [Poliedro/05/2023] - Questão 141 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q141/05/2023]}}\label{qs62}
+Uma papelaria fez uma promoção para aumentar a venda de resmas de papel. Como forma de divulgar essa mercadoria para os clientes, dez pilhas de papel com 80 cm de altura cada foram montadas na entrada da loja. Considere a espessura de 0{,}1 mm por folha e despreze a espessura da embalagem de plástico das resmas.
+
+Quantas folhas de papel formam as pilhas montadas na entrada da papelaria?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $8 \cdot 10^3$
+  \item $8 \cdot 10^4$
+  \item $8 \cdot 10^5$
+  \item $8 \cdot 10^6$
+  \item $8 \cdot 10^7$
+\end{enumerate}
+\label{qe62}
+\end{blocoquestao}
+
+% ===== Questão 63 - [Somos/01/2023] - Questão 173 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q173/01/2023]}}\label{qs63}
+Segundo informações da Organização das Nações Unidas para a Alimentação e a Agricultura (FAO), são produzidas anualmente 3{,}8 bilhões de toneladas de alimentos ao redor do mundo. Sendo a China e os Estados Unidos os dois primeiros maiores produtores. O Brasil é o terceiro colocado, com sua produção de 353 milhões de toneladas de alimentos, principalmente: grãos, carne, frutas, hortaliças, açúcar, cacau e café.
+
+\begin{flushright}\footnotesize Disponível em: www.diariodoaco.com.br/. Acesso em: 13 set. 2022.\end{flushright}
+
+Em notação científica, segundo o texto, quantos quilogramas de alimentos são produzidos no Brasil?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3{,}53 $\cdot$ 10$^{8}$
+  \item 3{,}53 $\cdot$ 10$^{9}$
+  \item 3{,}53 $\cdot$ 10$^{11}$
+  \item 353 $\cdot$ 10$^{6}$
+  \item 353 $\cdot$ 10$^{11}$
+\end{enumerate}
+\label{qe63}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 64 - [Somos/05/2023] - Questão 159 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q159/05/2023]}}\label{qs64}
+\begin{center}\textbf{O monstruoso buraco negro recém-descoberto que engole um Sol a cada dois dias}\end{center}
+
+À primeira vista, a existência de um buraco negro que brilha parece uma contradição. A explicação passa pelo próprio tamanho do objeto astronômico, com uma massa equivalente a 20 milhões de vezes a do nosso Sol, e também, pela acelerada velocidade de expansão.
+
+Objetos como o identificado pelos australianos são extremamente raros e é a primeira vez que astrônomos descobrem um que cresce a essa velocidade. O buraco negro foi detectado a 12 bilhões de anos luz de distância da Terra, com o uso do telescópio SkyMapper.
+
+\begin{flushright}\footnotesize Disponível em: www.bbc.com. Acesso em: 24 set. 2019.\end{flushright}
+
+De acordo com o texto, a notação científica que representa corretamente a distância do nosso planeta à região onde o buraco negro está localizado é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}2 $\cdot$ 10$^{7}$.
+  \item 12 $\cdot$ 10$^{6}$.
+  \item 120 $\cdot$ 10$^{8}$.
+  \item 12 $\cdot$ 10$^{9}$.
+  \item 1{,}2 $\cdot$ 10$^{10}$.
+\end{enumerate}
+\label{qe64}
+\end{blocoquestao}
+
+% ===== Questão 65 - [SAS/01/2023] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q137/01/2023]}}\label{qs65}
+Os astrônomos detectaram evidências de um terceiro planeta orbitando a Proxima Centauri, o vizinho estelar mais próximo do nosso Sol, a 40{,}2 trilhões de quilômetros de distância. Com uma massa de cerca de um quarto da massa da Terra, o objeto rochoso é um dos exoplanetas mais leves já encontrados.
+
+\begin{flushright}\footnotesize Disponível em: https://www.cnnbrasil.com.br. Acesso em: 23 set. 2022.\end{flushright}
+
+Usando notação científica, qual é a representação da distância entre a estrela Proxima Centauri e o Sol, em metro?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4{,}02 $\times$ 10$^{12}$
+  \item 4{,}02 $\times$ 10$^{13}$
+  \item 4{,}02 $\times$ 10$^{14}$
+  \item 4{,}02 $\times$ 10$^{15}$
+  \item 4{,}02 $\times$ 10$^{16}$
+\end{enumerate}
+\label{qe65}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 66 - [SAS/02/2023] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q136/02/2023]}}\label{qs66}
+O Brasil reciclou aproximadamente 33 bilhões de latinhas de alumínio em 2021, o que representa quase 99\% de reaproveitamento do material produzido no país ao longo do ano. Os números foram divulgados pela Associação Brasileira do Alumínio (Abal) e pela Associação Brasileira dos Fabricantes de Latas de Alumínio (Abralatas).
+
+\begin{flushright}\footnotesize Disponível em: https://www.correiobraziliense.com.br. Acesso em: 5 dez. 2022. (adaptado)\end{flushright}
+
+Em notação científica, o número aproximado de latas de alumínio produzidas em 2021 foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3{,}33 $\times$ 10$^{10}$
+  \item 3{,}27 $\times$ 10$^{10}$
+  \item 3{,}33 $\times$ 10$^{7}$
+  \item 3{,}27 $\times$ 10$^{7}$
+  \item 3{,}33 $\times$ 10$^{4}$
+\end{enumerate}
+\label{qe66}
+\end{blocoquestao}
+
+% ===== Questão 67 - [SAS/02/2023] - Questão 166 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q166/02/2023]}}\label{qs67}
+O rendimento médio mensal domiciliar por pessoa caiu 6{,}9\% em 2021 e passou de R\$ 1\,454 em 2020 para R\$ 1\,353. [...] Norte e Nordeste foram as regiões que apresentaram os menores valores (R\$ 871 e R\$ 843, respectivamente) e também as maiores perdas entre 2020 e 2021 (de 9{,}8\% e 12{,}5\%, nessa ordem).
+
+\begin{flushright}\footnotesize Disponível em: https://agenciadenoticias.ibge.gov.br. Acesso em: 24 out. 2022.\end{flushright}
+
+Segundo o último censo realizado pelo Instituto Brasileiro de Geografia e Estatística (IBGE), a Região Nordeste possui cerca de 56{,}7 milhões de habitantes. A renda total, em real, considerada para calcular o rendimento médio per capita da Região Nordeste apresentado no texto foi de, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5{,}0 $\times$ 10$^{10}$
+  \item 4{,}8 $\times$ 10$^{10}$
+  \item 4{,}2 $\times$ 10$^{10}$
+  \item 4{,}8 $\times$ 10$^{9}$
+  \item 4{,}2 $\times$ 10$^{9}$
+\end{enumerate}
+\label{qe67}
+\end{blocoquestao}
+
+% ===== Questão 68 - [SAS/03/2023] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q136/03/2023]}}\label{qs68}
+Cientistas desenvolveram materiais capazes de captar energia solar em níveis muito maiores que uma célula solar convencional de silício e, ainda, com filmes de espessura reduzida a 100 milionésimos da espessura desta. O material é o sulfeto de bismuto de sódio, que pode ser sintetizado na forma de nanocristais que, então, serão espalhados em uma solução para formar filmes de 30 nanômetros de espessura.
+
+\begin{flushright}\footnotesize Disponível em: https://clickpetroleoegas.com.br. Acesso em: 7 fev. 2023. (adaptado)\end{flushright}
+
+Sabe-se que 1 nm (nanômetro) equivale a 10$^{-9}$ m. A espessura, em metro, de uma célula solar convencional é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1 $\times$ 10$^{-3}$
+  \item 1 $\times$ 10$^{-11}$
+  \item 3 $\times$ 10$^{-2}$
+  \item 3 $\times$ 10$^{-4}$
+  \item 3 $\times$ 10$^{-12}$
+\end{enumerate}
+\label{qe68}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 69 - [SAS/03/2023] - Questão 141 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q141/03/2023]}}\label{qs69}
+Em 2020, o Banco Central (BC) lançou a nota de R\$ 200{,}00 com a imagem de um lobo-guará. A escolha desse animal foi feita por meio de uma pesquisa realizada em 2001. Infelizmente, hoje o animal é conhecido por estar entre as espécies ameaçadas de extinção. Em 2020, estudos estimaram haver apenas 24 mil indivíduos dessa espécie em todo o território brasileiro. Um dos locais mais afetados é o Rio Grande do Sul, onde a estimativa é de que existam em torno de 50 lobos-guará, distribuídos em 105\,000 km$^{2}$ de Mata Atlântica.
+
+Em indivíduos por quilômetro quadrado, a densidade populacional de lobos-guará na Mata Atlântica gaúcha é de, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2{,}3 $\times$ 10$^{-1}$
+  \item 2{,}3 $\times$ 10$^{-3}$
+  \item 2{,}3 $\times$ 10$^{-4}$
+  \item 4{,}8 $\times$ 10$^{-1}$
+  \item 4{,}8 $\times$ 10$^{-4}$
+\end{enumerate}
+\label{qe69}
+\end{blocoquestao}
+
+% ===== Questão 70 - [SAS/04/2023] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q136/04/2023]}}\label{qs70}
+Geleira gigante na Antártida pode se desintegrar
+
+\begin{center}\textbf{rapidamente, advertem cientistas}\end{center}
+
+Os cientistas estão alertando sobre mudanças dramáticas em uma das maiores geleiras da Antártida, potencialmente nos próximos 5 a 10 anos. Eles dizem que uma seção flutuante na frente da geleira Thwaites, que até agora esteve relativamente estável, poderia “quebrar como o para-brisa de um carro”.
+
+Pesquisadores dos Estados Unidos e do Reino Unido estão atualmente envolvidos em um intenso programa de estudos em Thwaites, por causa de sua taxa de derretimento. Ela já está despejando 50 bilhões de toneladas de gelo no oceano a cada ano.
+
+\begin{flushright}\footnotesize Disponível em: https://www.bbc.com. Acesso em: 22 fev. 2023. (adaptado)\end{flushright}
+
+Em notação científica, a quantidade de gelo, em tonelada, despejada anualmente no oceano pela geleira Thwaites é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5 $\times$ 10$^{4}$
+  \item 5 $\times$ 10$^{7}$
+  \item 5 $\times$ 10$^{10}$
+  \item 5 $\times$ 10$^{13}$
+  \item 5 $\times$ 10$^{16}$
+\end{enumerate}
+\label{qe70}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 71 - [Bernoulli/01/2022] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q142/01/2022]}}\label{qs71}
+As unidades do Sistema Internacional possuem aceitação em uma escala global. Existem unidades que, contudo, não contemplam o rol do Sistema Internacional e que são amplamente usadas em vários ramos diferentes, tais como Engenharia, Astronomia, Química, etc. A tabela a seguir fornece algumas unidades fora do Sistema Internacional e sua correspondência com o metro:
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Unidade} & \textbf{Símbolo} & \textbf{Valor no sistema internacional} \\ \hline
+Unidade astronômica & UA & Aproximadamente 1{,}5 $\cdot$ 10$^{11}$ m \\ \hline
+Milha terrestre & Mi & Aproximadamente 1{,}6 km \\ \hline
+Jarda & Yd & Aproximadamente 0{,}9 m \\ \hline
+\end{tabular}
+\end{center}
+
+Um aluno, ao observar a tabela, resolveu calcular a razão entre 1 UA e 1 Mi para descobrir qual a equivalência entre a unidade astronômica e a milha terrestre.
+
+O valor encontrado pelo aluno para a razão de 1 UA para 1 Mi foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item 9{,}375 $\cdot$ 10$^{7}$.
+  \item 5{,}375 $\cdot$ 10$^{7}$.
+  \item 9{,}375 $\cdot$ 10$^{6}$.
+  \item 8{,}375 $\cdot$ 10$^{6}$.
+  \item 5{,}375 $\cdot$ 10$^{6}$.
+\end{enumerate}
+\label{qe71}
+\end{blocoquestao}
+
+% ===== Questão 72 - [Bernoulli/01/2022] - Questão 170 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q170/01/2022]}}\label{qs72}
+O computador mais rápido do mundo, em julho de 2020, era o japonês Fugaku. Esse supercomputador tem a capacidade de realizar 415 quatrilhões de operações matemáticas por segundo. Para efeitos de comparação, isso é 1 milhão de vezes mais rápido do que o número de operações realizadas por segundo pelos notebooks mais velozes disponíveis no mercado àquela época.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://veja.abril.com.br\textgreater{}. Acesso em: 3 mar. 2021 (Adaptação).\end{flushright}
+
+Com base nessas informações, o número de operações realizadas por segundo por um notebook mais veloz daquela época, em notação científica, pode ser dado por
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4{,}15 $\cdot$ 10$^{8}$.
+  \item 4{,}15 $\cdot$ 10$^{9}$.
+  \item 4{,}15 $\cdot$ 10$^{11}$.
+  \item 4{,}15 $\cdot$ 10$^{15}$.
+  \item 4{,}15 $\cdot$ 10$^{17}$.
+\end{enumerate}
+\label{qe72}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 73 - [Bernoulli/03/2022] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q142/03/2022]}}\label{qs73}
+A linguagem de programação com o uso de números em notação científica consagrou uma representação sem números sobrescritos, em que a letra E separa a mantissa, parte numérica entre 0 e 10, do expoente. Assim, 1{,}785 $\times$ 10$^{5}$ e 2{,}36 $\times$ 10$^{-14}$ são representados, respectivamente, por 1.785E5 e 2.36E–14. Como a maioria das linguagens de programação são baseadas na Língua Inglesa, as vírgulas são substituídas por pontos. Portanto, na linguagem de programação, escrevem-se os números em notação científica como: mantissaEexpoente.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}http://eugeniogenio.blogspot.com\textgreater{}. Acesso em: 17 ago. 2018 (Adaptação).\end{flushright}
+
+Com base no texto, na linguagem de programação, o resultado da expressão (2.0E30 $\times$ 1.7E–27) $\div$ (1.7E–2) é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0.2E0
+  \item 0.2E–5
+  \item 2.0E0
+  \item 2.0E5
+  \item 2.0E6
+\end{enumerate}
+\label{qe73}
+\end{blocoquestao}
+
+% ===== Questão 74 - [Bernoulli/03/2022] - Questão 152 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q152/03/2022]}}\label{qs74}
+O Cruzeiro do Sul (ou Crux) é a constelação mais conhecida das que podemos ver do Hemisfério Sul, onde fica o Brasil. Ela é formada por cinco estrelas e seu eixo maior aponta para o polo sul celeste. As cinco estrelas são denominadas de Magalhães, Mimosa, Rubídea, Pálida e Intrometida. Apesar de vermos essas estrelas juntas no céu, elas não estão no mesmo plano e estão bem longe umas das outras. A tabela a seguir apresenta as distâncias, em anos-luz, dessas estrelas ao Sistema Solar:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Estrela} & \textbf{Magalhães} & \textbf{Mimosa} & \textbf{Rubídea} & \textbf{Pálida} & \textbf{Intrometida} \\ \hline
+Distância ao Sistema Solar (em anos-luz) & 359 & 424 & 88 & 258 & 59 \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.hipercultura.com\textgreater{}. Acesso em: 6 out. 2020 (Adaptação).\end{flushright}
+
+Sabe-se que um ano-luz é a distância que a luz percorre em um ano e equivale a 9{,}5 trilhões de quilômetros.
+
+Dessa maneira, a diferença entre as distâncias da estrela mais distante e da estrela mais próxima do Sistema Solar, presentes na constelação do Cruzeiro do Sul, é aproximadamente, em quilômetro, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2{,}3 $\cdot$ 10$^{15}$.
+  \item 2{,}9 $\cdot$ 10$^{15}$.
+  \item 3{,}5 $\cdot$ 10$^{15}$.
+  \item 3{,}7 $\cdot$ 10$^{15}$.
+  \item 4{,}0 $\cdot$ 10$^{15}$.
+\end{enumerate}
+\label{qe74}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 75 - [Poliedro/04/2022] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q150/04/2022]}}\label{qs75}
+Em 2008, uma crise econômica de proporções globais fez com que milhões de pessoas perdessem suas casas e empregos. Ao todo, foram gastos US\$ 20 trilhões para combater a situação. [...]
+
+\begin{flushright}\footnotesize Disponível em: https://www.adorocinema.com. Acesso em: 5 abr. 2022. (Adaptado)\end{flushright}
+
+O texto anterior faz parte da sinopse de um documentário a respeito da maior crise imobiliária da história dos Estados Unidos. Considere que, no fim de 2008, US\$ 1{,}00 valia em torno de R\$ 2{,}40.
+
+Nessas condições, ao utilizar a notação científica e a cotação do final de 2008 para expressar, em real, o valor em dólar gasto, de acordo com a sinopse, para combater a crise econômica daquele ano, obtém-se:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $2{,}00\cdot10^{13}$
+  \item $2{,}40\cdot10^{9}$
+  \item $2{,}40\cdot10^{11}$
+  \item $4{,}80\cdot10^{10}$
+  \item $4{,}80\cdot10^{13}$
+\end{enumerate}
+\label{qe75}
+\end{blocoquestao}
+% ===== Questão 76 - [SAS/01/2022] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q163/01/2022]}}\label{qs76}
+Pesquisadores das Universidades de Washington e Princeton, ambas nos EUA, desenvolveram uma nova câmera ultracompacta que tem o tamanho de um grão de sal grosso. Câmeras digitais comuns usam vários pedaços de vidros curvos ou plásticos para formar as lentes que direcionam a luz para o processador. Essa nova microcâmera utiliza uma metassuperfície de apenas meio milímetro.
+
+\begin{flushright}\footnotesize Disponível em: https://canaltech.com.br. Acesso em: 7 dez. 2021.\end{flushright}
+
+Em notação científica, a medida da metassuperfície utilizada nessa câmera, em cm, vale cerca de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5 $\cdot$ 10$^{-1}$
+  \item 5 $\cdot$ 10$^{-2}$
+  \item 5 $\cdot$ 10$^{-3}$
+  \item 5 $\cdot$ 10$^{-4}$
+  \item 5 $\cdot$ 10$^{-5}$
+\end{enumerate}
+\label{qe76}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 77 - [SAS/02/2022] - Questão 143 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q143/02/2022]}}\label{qs77}
+\begin{center}\textbf{O tempo está passando mais rápido?}\end{center}
+
+Na verdade, os dias estão ficando mais longos. A ação gravitacional da Lua e do Sol influencia o movimento das marés, o que desacelera a rotação da Terra. Por isso, o planeta está demorando mais para dar uma volta em torno de si mesmo. É claro que você não consegue sentir isso, pois a mudança ocorre em um nível ínfimo, ao longo de muitos anos – a cada século, nossos dias se tornam 1{,}7 milissegundo mais longos.
+
+\begin{flushright}\footnotesize Disponível em: https://super.abril.com.br. Acesso em: 25 nov. 2021. (adaptado)\end{flushright}
+
+Aproximadamente quantos anos são necessários para haver um acréscimo de 1 minuto na duração de um dia?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3{,}53 $\cdot$ 10$^{3}$
+  \item 3{,}53 $\cdot$ 10$^{5}$
+  \item 3{,}53 $\cdot$ 10$^{6}$
+  \item 5{,}88 $\cdot$ 10$^{3}$
+  \item 5{,}88 $\cdot$ 10$^{4}$
+\end{enumerate}
+\label{qe77}
+\end{blocoquestao}
+
+% ===== Questão 78 - [SAS/03/2022] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q136/03/2022]}}\label{qs78}
+Após nove anos e meio de viagem, em 14 de julho de 2015, a sonda New Horizons foi a primeira espaçonave terrestre a sobrevoar o planeta-anão Plutão. O longo tempo de viagem ocorreu em razão da grande distância da Terra a Plutão, que é de cerca de 4 bilhões e 800 milhões de quilômetros.
+
+Em notação científica, a distância aproximada da Terra a Plutão, em km, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4{,}8 $\cdot$ 10$^{6}$
+  \item 4{,}8 $\cdot$ 10$^{7}$
+  \item 4{,}8 $\cdot$ 10$^{8}$
+  \item 4{,}8 $\cdot$ 10$^{9}$
+  \item 4{,}8 $\cdot$ 10$^{10}$
+\end{enumerate}
+\label{qe78}
+\end{blocoquestao}
+
+% ===== Questão 79 - [SAS/04/2022] - Questão 164 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q164/04/2022]}}\label{qs79}
+\begin{center}\textbf{Ciclista pedala mais de 800 km em 24 horas}\end{center}
+
+No total, ela conseguiu atingir a marca de 812 km, superando o recorde anterior, que era de 680 km. Se o Guinness Book of World Records aceitar o seu feito, a ciclista terá o recorde de maior distância simulada em uma bicicleta estática dentro de 24 horas por uma mulher.
+
+\begin{flushright}\footnotesize Disponível em: https://altamontanha.com. Acesso em: 9 mar. 2022. (adaptado)\end{flushright}
+
+A diferença, em metro, entre o recorde atual e o antigo de maior distância simulada em uma bicicleta estática dentro de 24 horas por uma mulher é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}32 $\cdot$ 10$^{2}$
+  \item 2{,}32 $\cdot$ 10$^{2}$
+  \item 1{,}32 $\cdot$ 10$^{5}$
+  \item 6{,}80 $\cdot$ 10$^{5}$
+  \item 8{,}12 $\cdot$ 10$^{5}$
+\end{enumerate}
+\label{qe79}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 80 - [SAS/04/2022] - Questão 170 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q170/04/2022]}}\label{qs80}
+O Brasil fechou o mês de janeiro de 2022 com a exportação de 2{,}8 milhões de toneladas de milho não moído (exceto milho doce), de acordo com o relatório divulgado pelo Ministério da Indústria, Comércio Exterior e Serviços. Apesar do risco de baixa nas primeiras semanas do ano, o resultado apresentou um aumento de, aproximadamente, 500 mil toneladas em relação ao mesmo mês do ano anterior.
+
+\begin{flushright}\footnotesize Disponível em: www.noticiasagricolas.com.br. Acesso em: 16 fev. 2022. (adaptado)\end{flushright}
+
+A quantidade exportada de milho não moído, com exceção do milho doce, pelo Brasil no mês de janeiro de 2021, em kg, foi de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2{,}3 $\cdot$ 10$^{6}$
+  \item 2{,}3 $\cdot$ 10$^{9}$
+  \item 2{,}8 $\cdot$ 10$^{9}$
+  \item 3{,}3 $\cdot$ 10$^{6}$
+  \item 3{,}3 $\cdot$ 10$^{9}$
+\end{enumerate}
+\label{qe80}
+\end{blocoquestao}
+
+% ===== Questão 81 - [SAS/05/2022] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q136/05/2022]}}\label{qs81}
+Além dos planetas do nosso Sistema Solar, astrônomos também estudam os chamados exoplanetas – os que estão orbitando uma estrela que não é o nosso Sol. Segundo a Nasa, já foram descobertos 4\,912 exoplanetas, e há ao menos 8\,493 candidatos. A descoberta de exoplanetas não apenas ajuda a humanidade a entender melhor a prevalência potencial da vida em outras partes do Universo, mas também como a Terra e o Sistema Solar foram formados. A má notícia é que ainda não temos como alcançá-los e não deixaremos pegadas neles tão cedo. Para se ter ideia de comparação, o exoplaneta mais próximo conhecido da Terra ainda está a cerca de quatro anos-luz de distância.
+
+\begin{flushright}\footnotesize Disponível em: https://www.cnnbrasil.com.br. Acesso em: 29 abr. 2022. (adaptado)\end{flushright}
+
+Considere que um ano-luz equivale a 9{,}5 trilhões de quilômetros.
+
+Em notação científica, a distância, em km, da Terra ao exoplaneta mais próximo equivale a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 9{,}5 $\cdot$ 10$^{6}$
+  \item 9{,}5 $\cdot$ 10$^{9}$
+  \item 9{,}5 $\cdot$ 10$^{12}$
+  \item 3{,}8 $\cdot$ 10$^{10}$
+  \item 3{,}8 $\cdot$ 10$^{13}$
+\end{enumerate}
+\label{qe81}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 82 - [SAS/06/2022] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q136/06/2022]}}\label{qs82}
+Durante anos, Plutão foi classificado como um dos planetas do Sistema Solar, porém, em 2006, a União Astronômica Internacional (IAU) o definiu como planeta-anão. O critério para essa mudança foi o fato de ele não atender a uma das normas da IAU: a de possuir uma órbita que não é influenciada diretamente por outros planetas.
+
+Descoberto em 1930, o corpo celeste Plutão está a cerca de 4{,}8 bilhões de quilômetros de distância da Terra. Em termos de comparação, se a Terra estivesse a 1 metro do Sol, Plutão estaria a 40 metros deste.
+
+\begin{flushright}\footnotesize Disponível em: https://www.educamaisbrasil.com.br. Acesso em: 15 maio 2022. (adaptado)\end{flushright}
+
+Sabendo que a distância da Terra ao Sol é de 150 milhões de quilômetros, a distância do Plutão ao Sol, em quilômetro, é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}92 $\cdot$ 10$^{11}$
+  \item 1{,}92 $\cdot$ 10$^{7}$
+  \item 3{,}75 $\cdot$ 10$^{6}$
+  \item 6{,}00 $\cdot$ 10$^{9}$
+  \item 6{,}00 $\cdot$ 10$^{6}$
+\end{enumerate}
+\label{qe82}
+\end{blocoquestao}
+
+% ===== Questão 83 - [Somos/02/2022] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q163/02/2022]}}\label{qs83}
+Um novo estudo detectou o maior protoaglomerado de galáxias já observado no Universo primitivo. Essa estrutura -- que alguns comparam a uma espécie de “cidade de galáxias” -- está a 12{,}5 bilhões de anos-luz de distância, o que implica que, na verdade, os astrônomos estão observando o aspecto que ela possuía a 12{,}5 bilhões de anos atrás, quando o Cosmo tinha menos de 2 bilhões de anos.
+
+\begin{flushright}\footnotesize Disponível em: www.sciam.com.br. Acesso em: 15 mar. 2021.\end{flushright}
+
+Ano-luz é uma unidade de distância que equivale, aproximadamente, a 9\,461\,000\,000\,000 quilômetros.
+
+Segundo a matéria, qual a distância aproximada entre a “cidade de galáxias” e a Terra?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $1{,}2\cdot10^{23}$ km
+  \item $1{,}2\cdot10^{13}$ km
+  \item $1{,}2\cdot10^{10}$ km
+  \item $1{,}2\cdot10^{8}$ km
+  \item $1{,}2\cdot10^{4}$ km
+\end{enumerate}
+\label{qe83}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 84 - [Somos/04/2022] - Questão 141 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q141/04/2022]}}\label{qs84}
+\begin{center}\textbf{Como cada tipo de máscara}\end{center}
+
+\begin{center}\textbf{protege contra a Covid-19?}\end{center}
+
+\begin{center}\textbf{Máscara profissional (PFF2, N95)}\end{center}
+
+Se usada corretamente, é a que tem a melhor capacidade de vedação.
+
+Protege não apenas os outros, mas também você, de partículas contaminadas.
+
+Tem capacidade de filtrar de 94\% a 95\% das partículas de 0{,}3 mícron, as mais difíceis de segurar.
+
+\begin{flushright}\footnotesize Disponível em: www.bbc.com/. Acesso em: 31 out. 2021.\end{flushright}
+
+Em notação científica, o tamanho das partículas de ar mais difíceis de segurar, em mícron, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3{,}0 $\cdot$ 10$^{-2}$
+  \item 3{,}0 $\cdot$ 10$^{-1}$
+  \item 3{,}0 $\cdot$ 10$^{0}$
+  \item 3{,}0 $\cdot$ 10$^{1}$
+  \item 3{,}0 $\cdot$ 10$^{2}$
+\end{enumerate}
+\label{qe84}
+\end{blocoquestao}
+
+% ===== Questão 85 - [Somos/04/2022] - Questão 164 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q164/04/2022]}}\label{qs85}
+Há regiões pequenas ocupadas por muita gente, e há outras áreas [...] muito extensas com pouquíssimas pessoas. É isso que mede o indicador de densidade populacional ou demográfica, quociente que resulta da divisão de uma população pelo território que ela ocupa.
+
+\begin{flushright}\footnotesize Disponível em: www.nexojornal.com.br. Acesso em: 14 abr. 2019.\end{flushright}
+
+Um grupo de universitários estava estudando os estados da Austrália e verificou que a Tasmânia era o estado com maior densidade demográfica: cerca de 2{,}75 vezes maior que a densidade do segundo estado. No entanto, ao procurar dados para confirmar o que verificaram, não encontraram a área da Tasmânia, apenas dos outros estados, como mostra o quadro.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Estado} & \textbf{População aproximada} & \textbf{Área aproximada (km$^{2}$)} \\ \hline
+Tasmânia & 5{,}2 $\cdot$ 10$^{6}$ & – \\ \hline
+Vitória & 6{,}6 $\cdot$ 10$^{6}$ & 2{,}2 $\cdot$ 10$^{5}$ \\ \hline
+Nova Gales do Sul & 8{,}0 $\cdot$ 10$^{6}$ & 8{,}0 $\cdot$ 10$^{5}$ \\ \hline
+Austrália Meridional & 1{,}9 $\cdot$ 10$^{6}$ & 9{,}5 $\cdot$ 10$^{5}$ \\ \hline
+Queensland & 5{,}1 $\cdot$ 10$^{6}$ & 1{,}7 $\cdot$ 10$^{6}$ \\ \hline
+Austrália Ocidental & 2{,}5 $\cdot$ 10$^{6}$ & 2{,}5 $\cdot$ 10$^{6}$ \\ \hline
+\end{tabular}
+\end{center}
+
+Utilizando os dados apresentados, se a verificação do grupo de universitários estiver correta, a área aproximada da Tasmânia, em quilômetros quadrados, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6{,}3 $\cdot$ 10$^{4}$.
+  \item 1{,}7 $\cdot$ 10$^{5}$.
+  \item 1{,}9 $\cdot$ 10$^{5}$.
+  \item 4{,}8 $\cdot$ 10$^{5}$.
+  \item 4{,}3 $\cdot$ 10$^{8}$.
+\end{enumerate}
+\label{qe85}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 86 - [Bernoulli/02/2021] - Questão 164 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q164/02/2021]}}\label{qs86}
+O índice pluviométrico que mede o volume de chuva em uma região é dado em milímetro e corresponde à altura da lâmina de água em uma superfície supostamente plana. Cada 1 mm indicado pelo índice equivale ao volume de 1 L de água em cada metro quadrado de superfície plana.
+
+Uma cidade possui índice pluviométrico médio anual correspondente a 1,400 mm e uma área de aproximadamente 58 km$^2$. Sabe-se que a superfície dessa cidade é aproximadamente plana e que $\dfrac{1}{100}$ do total do volume precipitado no ano é armazenado em cisternas para utilização da comunidade.
+
+O volume total armazenado nas cisternas em um ano nessa cidade é aproximadamente igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item $81{,}2\cdot 10^5$ m$^3$.
+  \item $81{,}2\cdot 10^8$ m$^3$.
+  \item $81{,}2\cdot 10^9$ m$^3$.
+  \item $8{,}12\cdot 10^5$ m$^3$.
+  \item $8{,}12\cdot 10^6$ m$^3$.
+\end{enumerate}
+\label{qe86}
+\end{blocoquestao}
+% ===== Questão 87 - [Bernoulli/02/2021] - Questão 165 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q165/02/2021]}}\label{qs87}
+O planeta Marte está a 228 milhões de quilômetros do Sol, em média. Viajando com sua velocidade típica, a luz do Sol (e seu calor também) demora em torno de 12{,}2 minutos para chegar até a superfície do planeta vermelho. Para a Terra, esse tempo é de oito minutos.
+
+\begin{flushright}\footnotesize Disponível em: http://galileu.globo.com. Acesso em: 23 jan. 2017. [Fragmento]\end{flushright}
+
+Considerando as aproximações apresentadas, qual é a distância, em quilômetros, entre a Terra e o Sol?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $149{,}50\cdot 10^9$
+  \item $149{,}50\cdot 10^8$
+  \item $14{,}95\cdot 10^6$
+  \item $1{,}495\cdot 10^8$
+  \item $1{,}495\cdot 10^6$
+\end{enumerate}
+\label{qe87}
+\end{blocoquestao}
+% ===== Questão 88 - [Bernoulli/05/2021] - Questão 156 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q156/05/2021]}}\label{qs88}
+O Havaí, um arquipélago no Oceano Pacífico, está totalmente cercado de água salgada. Para manter seus 1{,}4 milhão de habitantes e a economia funcionando, o estado americano precisa recorrer às chuvas e a aquíferos subterrâneos. Um grupo de geofísicos e geólogos encontrou aquíferos de água doce abaixo do leito do oceano. Essas formações rodeiam a maior ilha do arquipélago e contêm cerca de 3{,}5 quilômetros cúbicos de água.
+
+\begin{flushright}\footnotesize Disponível em: https://super.abril.com.br. Acesso em: 27 abr. 2021 (Adaptação).\end{flushright}
+
+Com base nas informações, caso a quantidade de água nesses aquíferos fosse dividida igualmente entre o total de habitantes do Havaí, a quantidade de metros cúbicos de água por pessoa seria igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 400.
+  \item 490.
+  \item 2,500.
+  \item 3,500.
+  \item 4,900.
+\end{enumerate}
+\label{qe88}
+\end{blocoquestao}
+% ===== Questão 89 - [Bernoulli/06/2021] - Questão 169 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q169/06/2021]}}\label{qs89}
+O menor inseto que existe no mundo é a \textit{Megaphragma caribea}, uma mosca que vive em alguns países do Caribe. Ela tem 0{,}17 milímetro de comprimento.
+
+\begin{flushright}\footnotesize Disponível em: <https://super.abril.com.br>. Acesso em: 17 maio 2021 (Adaptação).\end{flushright}
+
+O comprimento dessa mosca, em metro, usando notação científica é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $1{,}7\times10^{-1}$
+  \item $1{,}7\times10^{-2}$
+  \item $1{,}7\times10^{-3}$
+  \item $1{,}7\times10^{-4}$
+  \item $1{,}7\times10^{-5}$
+\end{enumerate}
+\label{qe89}
+\end{blocoquestao}
+% ===== Questão 90 - [Poliedro/03/2021] - Questão 161 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q161/03/2021]}}\label{qs90}
+O Sirius, a maior e mais complexa estrutura científica do país, é um acelerador de elétrons que promete incluir o Brasil na primeira divisão da pesquisa nos próximos anos. Ele é primo dos famosos aceleradores de elétrons europeus, como o CERN, na Suíça. Mas, ainda que sirvam para acelerar elétrons, eles são parentes distantes. No equipamento brasileiro, os elétrons apenas giram em círculos, dentro de um túnel de vácuo -- eles dão 600 mil voltas por segundo no percurso de 518 metros de circunferência.
+
+\begin{flushright}\footnotesize CARVALHO, Pedro. ``Sirius, maior estrutura científica do país, entra em ação contra covid''. Disponível em: https://vejasp.abril.com.br. Acesso em: 17 nov. 2020. (Adaptado)\end{flushright}
+
+A velocidade média, em km/h, de um elétron acelerado no interior do Sirius é de, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item $1{,}9\cdot 10^9$.
+  \item $1{,}1\cdot 10^9$.
+  \item $3{,}1\cdot 10^8$.
+  \item $8{,}6\cdot 10^7$.
+  \item $3{,}1\cdot 10^5$.
+\end{enumerate}
+\label{qe90}
+\end{blocoquestao}
+% ===== Questão 91 - [Poliedro/04/2021] - Questão 162 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q162/04/2021]}}\label{qs91}
+\begin{center}\textbf{A chocante escala do universo}\end{center}
+
+O \textit{site HT Twins} criou um aplicativo que mostra as escalas do Universo. Usando a barra de rolagem, você passeia pelas diversas ``escalas'' de tamanho das mais variadas coisas do Universo -- das menores, como a espuma quântica, às maiores, como o universo observável inteiro.
+
+[...] Na região do megametro (Mm), mil vezes maior do que o quilômetro, encontra-se o planeta Terra, com 12{,}7 Mm de diâmetro.
+
+\begin{flushright}\footnotesize ROMANZOTTI, Natasha. Disponível em: https://hypescience.com. Acesso em: 31 mar. 2021. (Adaptado)\end{flushright}
+
+Com base nas informações do texto, o diâmetro, em metro, da Terra é representado, em notação científica, por
+
+\begin{enumerate}[label=\Alph*)]
+  \item $1{,}27\cdot 10^4$.
+  \item $1{,}27\cdot 10^5$.
+  \item $1{,}27\cdot 10^6$.
+  \item $1{,}27\cdot 10^7$.
+  \item $1{,}27\cdot 10^8$.
+\end{enumerate}
+\label{qe91}
+\end{blocoquestao}
+% ===== Questão 92 - [Poliedro/05/2021] - Questão 175 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q175/05/2021]}}\label{qs92}
+Uma empresa de vestuário esportivo é formada por dez fábricas espalhadas em diferentes países. Quatro dessas fábricas têm, cada uma, 1,000 funcionários trabalhando exclusivamente na produção de camisas, e as outras seis têm, cada uma, 1,500 funcionários desempenhando exclusivamente a mesma função. Sabe-se que, em média, cada funcionário dessa empresa produz 100 camisas por dia e que, ao longo de um ano, esses funcionários trabalham um total de 200 dias. Considere que toda a produção de camisas da empresa é feita pelos funcionários com função exclusiva.
+
+O número de camisas que a empresa produz, por ano, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item $2{,}6\cdot 10^4$.
+  \item $2{,}6\cdot 10^5$.
+  \item $2{,}6\cdot 10^6$.
+  \item $2{,}6\cdot 10^7$.
+  \item $2{,}6\cdot 10^8$.
+\end{enumerate}
+\label{qe92}
+\end{blocoquestao}
+% ===== Questão 93 - [Somos/04/2021] - Questão 146 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q146/04/2021]}}\label{qs93}
+\begin{center}\textbf{Por que em 2019 1 kg já não pesará 1 kg}\end{center}
+
+Atualmente, essa unidade de medida é definida por um objeto: um quilograma é a massa de um cilindro de 4 centímetros de platina e irídio fabricado em Londres que é guardado pelo Escritório Internacional de Pesos e Medidas (BIPM) em um cofre na França desde 1889.
+
+Mas esse quilograma original perdeu 50 microgramas em 100 anos.
+
+Isso ocorre porque os objetos podem facilmente perder átomos ou absorver moléculas do ar, então usar um para definir uma unidade SI é complicado.
+
+\begin{flushright}\footnotesize Disponível em: www.bbc.com. Acesso em: 12 fev. 2020 (adaptado).\end{flushright}
+
+O micrograma ($\mu$g) equivale a um milionésimo de grama.
+
+A expressão que melhor representa a real massa do ``quilograma original'' de Paris hoje é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $(1-5\cdot10^{-5})$ g
+  \item $(10^3-5\cdot10^{-2})$ g
+  \item $(10^3-5\cdot10^{-5})$ $\mu$g
+  \item $(10^6-50)$ $\mu$g
+  \item $(10^9-50)$ $\mu$g
+\end{enumerate}
+\label{qe93}
+\end{blocoquestao}
+% ===== Questão 94 - [Somos/05/2021] - Questão 144 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q144/05/2021]}}\label{qs94}
+Um ano-luz é a medida de distância utilizada na Astronomia e representa a distância que se percorre na velocidade da luz em um ano. Um ano-luz equivale a aproximadamente $9{,}5\cdot10^{12}$ km. A galáxia de Andrômeda se localiza a aproximadamente 2{,}5 milhões de anos-luz do planeta Terra.
+
+A distância aproximada, em metro, do planeta Terra até a galáxia de Andrômeda é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $2{,}375\cdot10^{6}$
+  \item $2{,}375\cdot10^{12}$
+  \item $2{,}375\cdot10^{19}$
+  \item $2{,}375\cdot10^{22}$
+  \item $2{,}375\cdot10^{23}$
+\end{enumerate}
+\label{qe94}
+\end{blocoquestao}
+% ===== Questão 95 - [Somos/06/2021] - Questão 174 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q174/06/2021]}}\label{qs95}
+A velocidade, que mede a distância percorrida por um corpo ao longo do tempo, pode apresentar valores variados na natureza. Uma bactéria, por exemplo, pode apresentar velocidade de $5\cdot10^{-9}$ m/s para se deslocar, enquanto um vírus pode atingir a velocidade de $2\cdot10^{-12}$ m/s. Esses são valores muito diferentes da velocidade de uma partícula em movimento no campo magnético terrestre, cuja velocidade é de $5\cdot10^{5}$ m/s.
+
+Dessa maneira, denotando por $V_{bac}$ o valor dado como a velocidade da bactéria, por $V_{vir}$ o valor informado como velocidade do vírus, e por $V_{part}$ a velocidade da partícula no campo magnético terrestre, tem-se
+
+\begin{enumerate}[label=\Alph*)]
+  \item $V_{part}>V_{bac}>V_{vir}$, afinal apenas a velocidade da partícula apresenta medida positiva.
+  \item $|V_{vir}|>|V_{bac}|>|V_{part}|$, afinal, em módulo, o menor dos valores se torna o maior valor absoluto.
+  \item $V_{part}>V_{bac}>V_{vir}$, afinal apenas a velocidade da partícula apresenta medida inteira e maior que 1.
+  \item $|V_{vir}|>|V_{bac}|>|V_{part}|$, afinal a velocidade do vírus apresenta o maior valor absoluto como expoente.
+  \item $V_{bac}>V_{part}>V_{vir}$, afinal a velocidade da bactéria apresenta expoente absoluto maior que o da velocidade da partícula.
+\end{enumerate}
+\label{qe95}
+\end{blocoquestao}
+% ===== Questão 96 - [SAS/01/2021] - Questão 139 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q139/01/2021]}}\label{qs96}
+A NASA, agência espacial norte-americana, anunciou a descoberta de um planeta do tamanho da Terra e que orbita uma estrela a uma distância que torna possível a existência de água, em área identificada como habitável.
+
+O planeta é chamado de ``TOI 700 d'' e está relativamente próximo da Terra, a 100 anos-luz de distância, informou a agência.
+
+\begin{flushright}\footnotesize Disponível em: https://www.agenciabrasil.ebc.com.br. Acesso em: 1 set. 2020. (adaptado)\end{flushright}
+
+Um ano-luz é a distância que a luz percorre no vácuo em um ano e corresponde a cerca de 9{,}46 trilhões de quilômetros.
+
+Qual a distância aproximada, em metro, entre a Terra e o novo planeta encontrado?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $9{,}46\cdot10^{5}$
+  \item $9{,}46\cdot10^{8}$
+  \item $9{,}46\cdot10^{11}$
+  \item $9{,}46\cdot10^{14}$
+  \item $9{,}46\cdot10^{17}$
+\end{enumerate}
+\label{qe96}
+\end{blocoquestao}
+% ===== Questão 97 - [SAS/03/2021] - Questão 141 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q141/03/2021]}}\label{qs97}
+As nanomáquinas são dispositivos cujas dimensões são milhares de vezes menores que a espessura de um fio de cabelo humano. Os componentes de uma nanomáquina estão na escala de 10 nm a 100 nm -- 1 nm (nanômetro) é 1 bilionésimo do metro --, a qual corresponde à de proteínas, vírus e DNA.
+
+\begin{flushright}\footnotesize Disponível em: https://cienciahoje.periodicos.capes.gov.br. Acesso em: 17 dez. 2020. (adaptado)\end{flushright}
+
+A diferença, em metro, entre o tamanho máximo e o tamanho mínimo dos componentes de uma nanomáquina é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item $9\cdot10^{-10}$
+  \item $9\cdot10^{-8}$
+  \item $9\cdot10^{-5}$
+  \item $1{,}1\cdot10^{-7}$
+  \item $1{,}1\cdot10^{-11}$
+\end{enumerate}
+\label{qe97}
+\end{blocoquestao}
+% ===== Questão 98 - [SAS/04/2021] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q136/04/2021]}}\label{qs98}
+Hoje as massas das partículas mais importantes são conhecidas. Sabe-se que o próton e o nêutron têm, cada um, 0{,}0000000000000000000000016 g. É infinitamente pequeno, mas, ainda assim, equivale a 1,840 vezes a massa do elétron.
+
+\begin{flushright}\footnotesize Disponível em: https://super.abril.com.br. Acesso em: 22 fev. 2021. (adaptado)\end{flushright}
+
+Em notação científica, a massa, em grama, de um elétron é de, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item $1{,}6\cdot10^{-24}$
+  \item $2{,}9\cdot10^{-21}$
+  \item $2{,}9\cdot10^{-27}$
+  \item $3{,}2\cdot10^{-24}$
+  \item $8{,}7\cdot10^{-28}$
+\end{enumerate}
+\label{qe98}
+\end{blocoquestao}
+% ===== Questão 99 - [SAS/04/2021] - Questão 169 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q169/04/2021]}}\label{qs99}
+O metro foi criado na França por dois astrônomos, Jean-Baptiste-Joseph Delambre e Pierre-François-André Méchain, que tentaram definir uma medida equivalente a um décimo de milionésimo da distância entre o Polo Norte e a linha do Equador, que corresponde a um quarto da medida do meridiano de Greenwich.
+
+\begin{flushright}\footnotesize Disponível em: http://revistagalileu.globo.com. Acesso em: 2 mar. 2021. (adaptado)\end{flushright}
+
+Dessa maneira, o meridiano de Greenwich possui aproximadamente quantos metros?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $2{,}5\cdot10^{-8}$
+  \item $2{,}5\cdot10^{6}$
+  \item $4\cdot10^{-9}$
+  \item $4\cdot10^{6}$
+  \item $4\cdot10^{7}$
+\end{enumerate}
+\label{qe99}
+\end{blocoquestao}
+% ===== Questão 100 - [SAS/05/2021] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q136/05/2021]}}\label{qs100}
+Agências espaciais da Europa e dos Estados Unidos apresentaram a primeira imagem de um buraco negro no Universo. O buraco negro fotografado foi encontrado no centro da galáxia batizada de Messier 87, ou M87, e possui massa equivalente a 6{,}5 bilhões de vezes a massa do Sol.
+
+\begin{flushright}\footnotesize Disponível em: https://www.uol.com.br. Acesso em: 7 abr. 2021. (adaptado)\end{flushright}
+
+Sabe-se que a massa do Sol vale, aproximadamente, $1{,}99\cdot10^{30}$ kg.
+
+Com base nessas informações, a massa, em kg, do buraco negro fotografado é de, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item $3{,}27\cdot10^{39}$
+  \item $3{,}27\cdot10^{38}$
+  \item $1{,}29\cdot10^{37}$
+  \item $1{,}29\cdot10^{38}$
+  \item $1{,}29\cdot10^{40}$
+\end{enumerate}
+\label{qe100}
+\end{blocoquestao}
+% ===== Questão 101 - [SAS/05/2021] - Questão 151 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q151/05/2021]}}\label{qs101}
+A China surpreendeu o mundo da computação ao apresentar o novo Sunway TaihuLight. A máquina conta com um total de 10,649,600 núcleos de processamento, capazes de levá-lo à \textit{performance} de 93 quatrilhões de cálculos por segundo. Outro ponto interessante a respeito do feito chinês é o consumo de energia. O Sunway TaihuLight precisa de 15{,}37 megawatts, quantidade de energia suficiente para alimentar uma cidade com mais de 75 mil habitantes.
+
+\begin{flushright}\footnotesize Disponível em: https://www.techtudo.com.br. Acesso em: 15 abr. 2021.\end{flushright}
+
+Considere que 1 megawatt (MW) corresponde ao consumo de $10^6$ joules (J) de energia a cada segundo.
+
+O consumo aproximado de energia, em J, para cada cálculo realizado pelo Sunway TaihuLight em seu melhor desempenho é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item $1{,}65\cdot10^{-10}$
+  \item $1{,}65\cdot10^{-8}$
+  \item $1{,}54\cdot10^{5}$
+  \item $1{,}54\cdot10^{7}$
+  \item $6{,}05\cdot10^{9}$
+\end{enumerate}
+\label{qe101}
+\end{blocoquestao}
+% ===== Questão 102 - [SAS/06/2021] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q136/06/2021]}}\label{qs102}
+Atualmente, o número de Avogadro vale cerca de $6{,}022\cdot10^{23}$ mol$^{-1}$. Uma descoberta de cientistas alemães e belgas pode exigir que a comunidade científica mude o valor dessa constante fundamental, baseada em novas medidas com cristais de silício puro. Embora a diferença entre as medidas feitas pelos cientistas seja equivalente a apenas um centésimo de milésimo da medida oficial do número de Avogadro, ela ainda é significativa.
+
+\begin{flushright}\footnotesize Disponível em: https://www1.folha.uol.com.br. Acesso em: 18 jun. 2021. (adaptado)\end{flushright}
+
+A significância se deve ao fato de essa diferença, em mol$^{-1}$, ser equivalente a
+
+\begin{enumerate}[label=\Alph*)]
+  \item $6{,}022\cdot10^{18}$
+  \item $6{,}022\cdot10^{19}$
+  \item $6{,}022\cdot10^{20}$
+  \item $6{,}022\cdot10^{21}$
+  \item $6{,}022\cdot10^{22}$
+\end{enumerate}
+\label{qe102}
+\end{blocoquestao}
+% ===== Questão 103 - [SAS/06/2021] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q150/06/2021]}}\label{qs103}
+Em 2014, os cientistas de uma empresa britânica desenvolveram um material que absorve 0{,}035\% da luz visual. O revestimento é feito com nanotubos de carbono cuja espessura equivale a 100 milionésimos da espessura de um fio de cabelo, e a proximidade entre os nanotubos é tão pequena que as partículas de luz não conseguem passar por ele.
+
+\begin{flushright}\footnotesize Disponível em: https://canaltech.com.br. Acesso em: 22 jun. 2021. (adaptado)\end{flushright}
+
+Considere que a espessura média de um fio de cabelo vale 70 micrômetros -- um micrômetro é a milionésima parte do metro.
+
+Em notação científica, a espessura de um nanotubo de carbono, em metro, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $7\cdot10^{-11}$
+  \item $7\cdot10^{-9}$
+  \item $7\cdot10^{-8}$
+  \item $7\cdot10^{-6}$
+  \item $7\cdot10^{-3}$
+\end{enumerate}
+\label{qe103}
+\end{blocoquestao}
+% ===== Questão 104 - [SAS/01/2020] - Questão 160 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q160/01/2020]}}\label{qs104}
+Localizado sob os estados do Pará, Amapá e Amazonas, o SAGA (ou Sistema Aquífero Grande Amazônia) possui o equivalente a 150 quatrilhões de litros de água e poderia abastecer toda a população humana do planeta durante 250 anos. É o maior aquífero conhecido do mundo e reserva metade da água presente no Brasil. Atualmente, ele fornece água apenas para cidades vizinhas, como Manaus e Santarém.
+
+\begin{flushright}\footnotesize OS 8 maiores aquíferos do mundo. \textit{Juntos Pela Água}. Disponível em: https://www.juntospelaagua.com.br. Acesso em: 19 set. 2019. (adaptado)\end{flushright}
+
+Considerando essas informações, estima-se que o consumo anual médio de água da população humana do planeta, em quilômetro cúbico, é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item $6{,}0\cdot 10^{2}$
+  \item $1{,}5\cdot 10^{5}$
+  \item $3{,}8\cdot 10^{7}$
+  \item $6{,}0\cdot 10^{10}$
+  \item $1{,}5\cdot 10^{29}$
+\end{enumerate}
+\label{qe104}
+\end{blocoquestao}
+% ===== Questão 105 - [SAS/04/2020] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q136/04/2020]}}\label{qs105}
+Um novo relatório sobre o lixo eletrônico descartado no mundo foi divulgado pela Universidade das Nações Unidas e pela União Internacional de Telecomunicações. Foram 44{,}7 milhões de toneladas geradas em 2016 -- um crescimento de 8\% desde 2014.
+
+Os equipamentos eletrônicos pesam juntos cerca de nove grandes pirâmides Gizé ou, se preferir, 4{,}5 mil Torres Eiffel. O lixo é suficiente para formar uma linha entre Nova York e Bangkok, ida e volta.
+\begin{flushright}\footnotesize MUNDO produz 44{,}7 milhões de toneladas de lixo eletrônico, diz relatório. \textit{G1}. 13 dez. 2017. Disponível em: https://g1.globo.com. Acesso em: 23 dez. 2019. (adaptado)\end{flushright}
+
+Em notação científica, a quantidade de lixo eletrônico descartado no mundo, em 2016, foi de
+
+\begin{enumerate}[label=\Alph*)]
+  \item $4{,}47 \cdot 10^{1}$ t.
+  \item $4{,}47 \cdot 10^{4}$ t.
+  \item $4{,}47 \cdot 10^{6}$ t.
+  \item $4{,}47 \cdot 10^{7}$ t.
+  \item $4{,}47 \cdot 10^{10}$ t.
+\end{enumerate}
+\label{qe105}
+\end{blocoquestao}
+% ===== Questão 106 - [SAS/04/2020] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q155/04/2020]}}\label{qs106}
+Segundo dados do Instituto Brasileiro de Geografia e Estatística -- IBGE, a cidade de Brasília/DF possui uma população estimada em mais de 3 milhões de habitantes e uma área territorial de mais de 5{,}7 mil quilômetros quadrados.
+\begin{flushright}\footnotesize Disponível em: https://ibge.gov.br. Acesso em: 26 dez. 2019.\end{flushright}
+
+Sabe-se que densidade demográfica consiste na razão entre o número de habitantes e a área territorial de uma determinada região.
+
+A densidade demográfica da cidade de Brasília, em habitante por quilômetro quadrado, é, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item $1{,}9 \cdot 10^{-3}$.
+  \item $1{,}9 \cdot 10^{-2}$.
+  \item $5{,}3 \cdot 10^{-1}$.
+  \item $5{,}3 \cdot 10^{2}$.
+  \item $5{,}3 \cdot 10^{5}$.
+\end{enumerate}
+\label{qe106}
+\end{blocoquestao}
+% ===== Questão 107 - [SAS/07/2020] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q136/07/2020]}}\label{qs107}
+Uma equipe liderada por astrônomos do Observatório Europeu do Sul (ESO, na sigla em inglês) descobriu o buraco negro mais próximo da Terra já observado. Segundo um artigo publicado no \textit{Astronomy \& Astrophysics}, o fenômeno está localizado a apenas 1,000 anos-luz do nosso planeta (1 ano-luz equivale a 9{,}46 trilhões de quilômetros) e faz parte de um sistema triplo que pode ser visto a olho nu.
+
+\begin{flushright}\footnotesize ASTRÔNOMOS encontram o buraco negro mais próximo da Terra já observado. \textit{Galileu}. 6 maio 2020. Disponível em: https://revistagalileu.globo.com. Acesso em: 24 jun. 2020.\end{flushright}
+
+Medida em quilômetro e escrita em notação científica, a distância da Terra ao buraco negro mais próximo já observado é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $946 \cdot 10^{10}$
+  \item $946 \cdot 10^{13}$
+  \item $9{,}46 \cdot 10^{11}$
+  \item $9{,}46 \cdot 10^{12}$
+  \item $9{,}46 \cdot 10^{15}$
+\end{enumerate}
+\label{qe107}
+\end{blocoquestao}
+% ===== Questão 108 - [Bernoulli/05/2019] - Questão 175 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q175/05/2019]}}\label{qs108}
+Alfa Orionis, também conhecida como Betelgeuse, é uma estrela vermelha e supergigante, localizada na constelação de Órion. Seu diâmetro varia de 500 a 900 vezes o do Sol, e sua idade foi estimada em $6\times 10^6$ anos.
+
+Um astrônomo, comparando os parâmetros de Betelgeuse com os de uma estrela recém-descoberta, estimou que a idade dessa nova estrela era cerca de 50 vezes a idade de Betelgeuse.
+
+A idade, em anos, da estrela recém-descoberta corresponde a
+
+\begin{enumerate}[label=\Alph*)]
+  \item $3\times 10^{8}$.
+  \item $3\times 10^{9}$.
+  \item $3\times 10^{10}$.
+  \item $3\times 10^{11}$.
+  \item $3\times 10^{12}$.
+\end{enumerate}
+\label{qe108}
+\end{blocoquestao}
+% ===== Questão 109 - [SAS/05/2019] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q136/05/2019]}}\label{qs109}
+O Twitter é uma rede social focada em pequenas mensagens ou, como são chamados, \textit{tweets} (referenciando um piado de um passarinho, mascote da rede). Hoje, cada mensagem pode conter até 280 caracteres.
+
+Considere que, em média, 6,000 \textit{tweets} são enviados por segundo e que cada um carrega, em média, 120 caracteres.
+
+Em uma semana, a quantidade total de caracteres utilizados em \textit{tweets} está na casa das
+
+\begin{enumerate}[label=\Alph*)]
+  \item unidades de milhão.
+  \item centenas de milhão.
+  \item unidades de bilhão.
+  \item dezenas de bilhão.
+  \item centenas de bilhão.
+\end{enumerate}
+\label{qe109}
+\end{blocoquestao}
+% ===== Questão 110 - [SAS/06/2019] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q155/06/2019]}}\label{qs110}
+DPI é uma sigla em inglês que significa \textit{dots per inch} e pode ser traduzida diretamente para o português como pontos por polegada. Em um \textit{mouse}, a sigla é a medida que se refere à quantidade de movimentos detectados em um deslocamento de, aproximadamente, 2{,}5 cm. Esse nível de precisão varia de acordo com o objetivo do periférico e, nos dispositivos mais versáteis, pode ser ajustável. Em \textit{mouses} produzidos para jogos, por exemplo, alguns fabricantes permitem o ajuste para valores de 300 DPI a 16,000 DPI. Porém, um usuário comum pode obter um \textit{mouse} simples com apenas 500 DPI para ter as próprias necessidades atendidas.
+
+Com base nas informações do texto, em um \textit{mouse} indicado para um usuário comum, o menor movimento detectável deve medir
+
+\begin{enumerate}[label=\Alph*)]
+  \item $8{,}3 \cdot 10^{-3}$ cm.
+  \item $5{,}0 \cdot 10^{-3}$ cm.
+  \item $2{,}0 \cdot 10^{-3}$ cm.
+  \item $2{,}0 \cdot 10^{2}$ cm.
+  \item $1{,}2 \cdot 10^{3}$ cm.
+\end{enumerate}
+\label{qe110}
+\end{blocoquestao}
+% ===== Questão 111 - [SAS/03/2018] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q136/03/2018]}}\label{qs111}
+A maior parte da ciência moderna aceita a existência de túneis hipotéticos -- comumente conhecidos como buracos de minhoca -- que ligam diferentes pontos do espaço-tempo. [...]. Para acessar um buraco de minhoca, você precisaria medir não mais que um bilionésimo de trilionésimo de trilionésimo de centímetro. Nem mesmo Alice conseguiu isso no País das Maravilhas, e ela tinha uma poção encolhedora mágica.
+
+\begin{flushright}\footnotesize SMITH, Daniel. \textit{A mente de Stephen Hawking}. São Paulo: Universo dos Livros, 2016. p. 180.\end{flushright}
+
+A potência de base 10 que representa o tamanho limite, em centímetro, para se ter acesso a um buraco de minhoca é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $10^{-33}$.
+  \item $10^{-30}$.
+  \item $10^{-24}$.
+  \item $10^{-21}$.
+  \item $10^{-15}$.
+\end{enumerate}
+\label{qe111}
+\end{blocoquestao}
+% ===== Questão 112 - [SAS/04/2018] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q163/04/2018]}}\label{qs112}
+Desde que surgiu, o planeta Terra está sempre em movimento. Pesquisas científicas estimam que a Terra tenha começado a existir há cerca de $4{,}543\cdot 10^{9}$ anos, e que sua velocidade de translação seja de 107,000 km/h.
+
+Considerando que o ano tenha 365 dias, pode-se estimar que a Terra já percorreu, desde seu surgimento, uma distância, em metros, cuja grandeza está na casa dos
+
+\begin{enumerate}[label=\Alph*)]
+  \item $10^{21}$.
+  \item $10^{20}$.
+  \item $10^{19}$.
+  \item $10^{18}$.
+  \item $10^{16}$.
+\end{enumerate}
+\label{qe112}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Notação Científica}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & C & 2 & E & 3 & C & 4 & D & 5 & B \\ \cline{1-10}
+6 & B & 7 & D & 8 & A & 9 & A & 10 & E \\ \cline{1-10}
+11 & E & 12 & B & 13 & A & 14 & D & 15 & B \\ \cline{1-10}
+16 & D & 17 & D & 18 & D & 19 & A & 20 & D \\ \cline{1-10}
+21 & E & 22 & D & 23 & C & 24 & E & 25 & C \\ \cline{1-10}
+26 & D & 27 & B & 28 & A & 29 & E & 30 & B \\ \cline{1-10}
+31 & C & 32 & C & 33 & D & 34 & D & 35 & E \\ \cline{1-10}
+36 & C & 37 & D & 38 & E & 39 & B & 40 & C \\ \cline{1-10}
+41 & B & 42 & B & 43 & A & 44 & D & 45 & D \\ \cline{1-10}
+46 & E & 47 & D & 48 & C & 49 & A & 50 & C \\ \cline{1-10}
+51 & D & 52 & B & 53 & E & 54 & B & 55 & D \\ \cline{1-10}
+56 & E & 57 & B & 58 & E & 59 & C & 60 & C \\ \cline{1-10}
+61 & D & 62 & B & 63 & C & 64 & E & 65 & E \\ \cline{1-10}
+66 & A & 67 & B & 68 & D & 69 & E & 70 & C \\ \cline{1-10}
+71 & A & 72 & C & 73 & D & 74 & C & 75 & E \\ \cline{1-10}
+76 & B & 77 & C & 78 & D & 79 & C & 80 & B \\ \cline{1-10}
+81 & E & 82 & D & 83 & A & 84 & B & 85 & A \\ \cline{1-10}
+86 & D & 87 & D & 88 & C & 89 & D & 90 & B \\ \cline{1-10}
+91 & D & 92 & E & 93 & E & 94 & D & 95 & C \\ \cline{1-10}
+96 & E & 97 & B & 98 & E & 99 & E & 100 & E \\ \cline{1-10}
+101 & A & 102 & A & 103 & B & 104 & A & 105 & D \\ \cline{1-10}
+106 & D & 107 & E & 108 & A & 109 & E & 110 & B \\ \cline{1-10}
+111 & A & 112 & A \\ \cline{1-4}
+\end{longtable}
+
+
+\end{document}

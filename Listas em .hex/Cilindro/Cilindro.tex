@@ -1,0 +1,3165 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{noto}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead {Cilindro - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Bernoulli/00/2026] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q180/00/2026]}}\label{qs1}
+
+Uma determinada quantidade de metal será encomendada para a construção de um tambor metálico no formato de um cilindro reto com 30 cm de raio da base e 50 cm de altura. Sabe-se que a base superior do tambor possui um buraco circular com 2 cm de raio.
+
+Considerando que não houve desperdício nem sobra de material, a área do metal utilizado para a construção do tambor, em decímetro quadrado, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item $38{,}96\pi$.
+  \item $39{,}00\pi^2$.
+  \item $45{,}00\pi$.
+  \item $47{,}96\pi$.
+  \item $48{,}00\pi^2$.
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [Bernoulli/06/2026] - Questão 138 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q138/06/2026]}}\label{qs2}
+
+Para garantir a qualidade do leite até o processamento industrial, produtores rurais utilizam tanques resfriadores com formato cilíndrico. Esse tipo de armazenamento permite manter o produto sob temperatura controlada, reduzindo a proliferação de microrganismos. Um pecuarista dispõe de um tanque desse modelo, com as dimensões internas de altura e diâmetro indicadas na figura a seguir.
+
+\begin{center}
+  \includegraphics[width=6.5cm]{figuras/Bernoulli-06-2026-q138-enunciado.png}
+\end{center}
+
+Antes de realizar um teste de qualidade, o técnico responsável verificou que o leite armazenado nesse tanque se encontrava em uma altura 50 cm abaixo da borda superior da parte interna desse tanque.
+
+Utilize 3 como valor aproximado para $\pi$.
+
+Qual era o volume de leite, em litro, contido no tanque no momento da verificação?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5\,600
+  \item 4\,200
+  \item 3\,600
+  \item 2\,700
+  \item 2\,520
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+
+% ===== Questão 3 - [Bernoulli/07/2026] - Questão 148 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q148/07/2026]}}\label{qs3}
+
+Uma indústria de alimentos utiliza recipientes cilíndricos metálicos para armazenar um produto em pó. Na fabricação desses recipientes, o custo do metal usado na superfície lateral é de R\$ 0{,}30 por cm$^2$.
+
+O modelo atualmente utilizado tem raio da base igual a 6 cm e altura igual a 18 cm. Para um novo modelo, pretende-se dobrar o raio da base e manter a mesma capacidade de armazenamento, buscando ao mesmo tempo reduzir o custo da superfície lateral. Para a nova altura, foram apresentadas as seguintes propostas:
+\begin{itemize}
+  \item Proposta I: 3{,}0 cm;
+  \item Proposta II: 4{,}5 cm;
+  \item Proposta III: 6{,}0 cm;
+  \item Proposta IV: 9{,}0 cm;
+  \item Proposta V: 12{,}0 cm.
+\end{itemize}
+
+Nessas condições, a proposta que atende ao objetivo da equipe é a
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+
+% ===== Questão 4 - [Bernoulli/08/2026] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q168/08/2026]}}\label{qs4}
+
+Em uma indústria, o corpo de um extintor de incêndio é aproximado por um cilindro reto de diâmetro externo igual a 20 cm. Para a padronização visual do equipamento, será aplicada uma faixa adesiva retangular com 30 cm de altura e que contorna completamente a superfície lateral de cada extintor, sendo permitidos um excesso ou falta de até 10\% em relação ao padrão.
+
+O setor de compras recebeu do fornecedor uma proposta de envio de adesivos retangulares já cortados, cada um com área de 2\,000 cm$^2$, sob a alegação de que essa medida seria suficiente para rotular o extintor na padronização adequada. Antes de fechar o pedido, o comprador solicitou à equipe técnica que verificasse a quantidade de adesivo necessário para o revestimento de cada extintor e desse um retorno a respeito da proposta recebida.
+
+Considere 3 como valor aproximado para $\pi$.
+
+Com base nessa verificação, a proposta do fornecedor deve ser considerada
+
+\begin{enumerate}[label=\Alph*)]
+  \item adequada, pois atinge exatamente o padrão.
+  \item adequada, pois supera o padrão em 1\,400 cm$^2$.
+  \item inadequada, pois ultrapassa o limite em 20 cm$^2$.
+  \item inadequada, pois ultrapassa o limite em 200 cm$^2$.
+  \item inadequada, pois restam 1\,600 cm$^2$ para o padrão.
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+
+% ===== Questão 5 - [Bernoulli/Extra I/2026] - Questão 140 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q140/Extra I/2026]}}\label{qs5}
+
+Na fabricação de tubos metálicos, uma indústria produz as peças a partir de chapas planas de aço. Nesse processo, a chapa retangular é curvada por rolos até assumir um formato cilíndrico, e suas bordas são unidas por soldagem, sem alteração da área da chapa durante o processo de conformação.
+
+Em uma das linhas de produção, será fabricado um tubo com as dimensões de comprimento e raio indicadas na figura.
+
+\begin{center}
+  \includegraphics[width=8.3cm]{figuras/Bernoulli-Extra-I-2026-q140-enunciado.png}
+\end{center}
+
+Qual é a área, em centímetro quadrado, da chapa retangular utilizada para produzir esse tubo?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $110\pi$
+  \item $1\,000\pi$
+  \item $2\,000\pi$
+  \item $4\,000\pi$
+  \item $10\,000\pi$
+\end{enumerate}
+\label{qe5}
+\end{blocoquestao}
+
+% ===== Questão 6 - [Poliedro/02/2026] - Questão 152 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q152/02/2026]}}\label{qs6}
+
+As caixas-d'água do tipo taça podem ser de coluna seca (que armazena água apenas na parte superior) ou de coluna com água (que armazena água ao longo de toda a estrutura). A figura a seguir ilustra uma caixa-d'água do tipo taça e de coluna com água, composta de dois cilindros interligados por um tronco de cone.
+
+\begin{center}
+  \includegraphics[width=4.0cm]{figuras/Poliedro-02-2026-q152-enunciado.png}
+\end{center}
+
+Considere que essa caixa-d'água, inicialmente vazia, foi completamente abastecida a uma vazão constante, fazendo com que o nível da água armazenada subisse da base até a parte mais alta do reservatório. Considere ainda que essa estrutura tem 6 m de altura, sendo 3 m da coluna, 1 m da parte cônica e 2 m da parte cilíndrica superior.
+
+Do início ao fim do processo de abastecimento, o gráfico que melhor representa, em função do tempo, a variação da altura do nível da água em relação à base do reservatório é:
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth]{figuras/Poliedro-02-2026-q152-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth]{figuras/Poliedro-02-2026-q152-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth]{figuras/Poliedro-02-2026-q152-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth]{figuras/Poliedro-02-2026-q152-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth]{figuras/Poliedro-02-2026-q152-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe6}
+\end{blocoquestao}
+
+% ===== Questão 7 - [Poliedro/05/2026] - Questão 143 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q143/05/2026]}}\label{qs7}
+
+Um vaso cilíndrico feito de acrílico apresenta as medidas indicadas nas figuras a seguir, que mostram as vistas lateral e superior do objeto.
+
+\begin{center}
+  \includegraphics[width=5.9cm]{figuras/Poliedro-05-2026-q143-enunciado.png}
+\end{center}
+
+O acrílico utilizado na fabricação desse vaso tem densidade igual a 1{,}2 g/cm$^3$. Adote 3 como aproximação para $\pi$.
+
+Quando vazio, a massa, em quilograma, desse vaso vale, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 17{,}4.
+  \item 20{,}9.
+  \item 34{,}8.
+  \item 79{,}2.
+  \item 83{,}5.
+\end{enumerate}
+\label{qe7}
+\end{blocoquestao}
+
+% ===== Questão 8 - [Somos/01/2026] - Questão 165 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q165/01/2026]}}\label{qs8}
+
+\begin{center}
+  \includegraphics[width=6.7cm]{figuras/Somos-01-2026-q165-enunciado.png}
+\end{center}
+
+Uma bomba-d'água eletrônica é formada por uma caixa para colocação de pilhas, marcada na imagem por A, um tubo cilíndrico externo para saída de água, B, e um segundo tubo cilíndrico interno, C, que se estende até o fundo do galão, o qual tem 15\,000 cm$^3$ de volume e 20 cm de diâmetro.
+
+Os dois tubos, B e C, têm a mesma espessura de 2 cm, mas o primeiro tem comprimento de apenas 10 cm, sendo menor do que o segundo. Ambos ficam sempre preenchidos com água, mesmo nos momentos em que a bomba esteja desligada ou sem pilha.
+
+Considere $\pi = 3$.
+
+Considerando que o galão tem formato aproximado de um único cilindro, quando acabam as pilhas, o volume de água que fica acumulado no interior da bomba é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 37{,}5 mL.
+  \item 50{,}0 mL.
+  \item 67{,}5 mL.
+  \item 150{,}0 mL.
+  \item 180{,}0 mL.
+\end{enumerate}
+\label{qe8}
+\end{blocoquestao}
+
+% ===== Questão 9 - [Somos/03/2026] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q148/03/2026]}}\label{qs9}
+
+Um cozinheiro costuma encher metade de uma panela com água e deixá-la ferver para preparar macarrão. Essa panela tem formato cilíndrico, com altura de 20 centímetros e diâmetro de 30 centímetros. O tempo para que a água comece a ferver é de 25 minutos, e o tempo de cozimento da massa, colocada após a fervura, é de 8 minutos.
+
+Um dia em que vai receber convidados, ele precisa colocar mais água na panela: ele a enche até três-quartos de sua altura, e usa o mesmo tipo de massa com a qual está acostumado, além da mesma intensidade do fogo.
+
+Para essa situação, o aumento no tempo de preparo do macarrão é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5{,}00 min.
+  \item 12{,}5 min.
+  \item 16{,}5 min.
+  \item 37{,}5 min.
+  \item 45{,}5 min.
+\end{enumerate}
+\label{qe9}
+\end{blocoquestao}
+
+% ===== Questão 10 - [Somos/03/2026] - Questão 178 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q178/03/2026]}}\label{qs10}
+
+A imagem a seguir traz uma publicação do Instituto de Meteorologia de São Paulo sobre a previsão de chuvas na cidade no dia 26 de fevereiro de 2021:
+
+\begin{center}
+  \includegraphics[width=10.5cm]{figuras/Somos-03-2026-q178-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: www.google.org/publicalerts. Acesso em: 26 fev. 2021.\end{flushright}
+
+Considere $\pi = 3$.
+
+Dizer que choveu 1 milímetro de chuva em uma região significa que, em uma área de 1 metro quadrado, a lâmina de água formada pela água que caiu apresentaria altura de 1 milímetro, caso não escoasse.
+
+Uma caixa-d'água em formato cilíndrico, com raio da base de 10 metros e altura de 5 metros, ficou aberta na cidade de São Paulo durante a chuva do dia 26 de fevereiro, em região com pluviosidade diária máxima, segundo a previsão.
+
+Se, antes da chuva, a caixa estava com um terço de sua capacidade, qual o volume de água, em litros, acumulado em seu interior ao fim desse dia?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 18\,000
+  \item 30\,000
+  \item 500\,000
+  \item 530\,000
+  \item 1\,500\,000
+\end{enumerate}
+\label{qe10}
+\end{blocoquestao}
+
+% ===== Questão 11 - [Somos/04/2026] - Questão 166 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q166/04/2026]}}\label{qs11}
+
+Um engenheiro de produção está projetando um novo tubo cilíndrico para uma linha de cosméticos. O tubo será formado pela rotação de um retângulo de dimensões 5 cm e 9 cm, a partir do eixo de rotação do maior lado. Após realizar algumas análises sobre como será o tubo e realizar alguns cálculos, esse engenheiro pôde fazer cinco observações. São elas:
+\begin{enumerate}[label=\Roman*.]
+  \item A altura do tubo será de 9 cm, pois esse é o lado em torno do qual o retângulo será rotacionado;
+  \item O raio da base do tubo será igual ao dobro do comprimento do lado do retângulo que não foi rotacionado;
+  \item O volume do tubo vale $225\pi$ cm$^3$.
+  \item A área lateral do tubo será de $90\pi$ cm$^2$.
+  \item O tubo cilíndrico que será produzido pode ser chamado de cilindro equilátero.
+\end{enumerate}
+
+Após uma análise mais apurada, o engenheiro constatou que estavam realmente corretas apenas as observações
+
+\begin{enumerate}[label=\Alph*)]
+  \item I, II e III.
+  \item I, III e IV.
+  \item II, III e IV.
+  \item II, IV e V.
+  \item II, III e V.
+\end{enumerate}
+\label{qe11}
+\end{blocoquestao}
+
+% ===== Questão 12 - [SAS/01/2026] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q163/01/2026]}}\label{qs12}
+
+Uma cooperativa de produtores de mel decidiu substituir os frascos utilizados atualmente por novos modelos, mantendo o formato e o volume. O modelo atual de frasco é cilíndrico com altura medindo 12 cm e diâmetro da base medindo 6 cm. Com o objetivo de facilitar o empilhamento nas prateleiras, pretende-se usar frascos com altura correspondente a dois terços da altura do frasco atual.
+
+Use 2{,}4 como valor aproximado para $\sqrt{6}$.
+
+Para atender a tais condições, em quantos centímetros o raio da base deverá ser ajustado?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}6
+  \item 1{,}0
+  \item 1{,}5
+  \item 2{,}0
+  \item 3{,}6
+\end{enumerate}
+\label{qe12}
+\end{blocoquestao}
+
+% ===== Questão 13 - [SAS/02/2026] - Questão 146 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q146/02/2026]}}\label{qs13}
+
+Uma indústria petroquímica – responsável por produzir substâncias derivadas do petróleo e do gás natural – armazena sua produção em dois tipos de tanques cilíndricos: principal e auxiliar. Cada tanque principal possui raio de 2 m e altura de 5 m, sendo totalmente preenchido pelos petroquímicos produzidos. Já os tanques auxiliares, em formato de cilindro equilátero, têm diâmetro de 2 m, sendo também totalmente preenchidos. Atualmente, a indústria dispõe de 10 tanques principais e 8 tanques auxiliares.
+
+Devido à necessidade de adequação às demandas do mercado, a empresa vai ampliar sua capacidade atual de armazenamento em 50\%. Para isso, irá construir novos tanques idênticos aos já existentes. A fim de ter o menor gasto possível, a indústria vai produzir a menor quantidade de tanques que atenda à ampliação esperada, sem ultrapassá-la.
+
+Nessas condições, quantos tanques auxiliares deverão ser construídos?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3
+  \item 4
+  \item 5
+  \item 8
+  \item 9
+\end{enumerate}
+\label{qe13}
+\end{blocoquestao}
+
+% ===== Questão 14 - [SAS/02/2026] - Questão 166 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q166/02/2026]}}\label{qs14}
+
+Uma fábrica de sucos vende seus produtos em embalagens com forma de paralelepípedo reto retângulo, cuja base é quadrada com aresta medindo 10 cm e cuja altura mede 20 cm. Atendendo aos pedidos de seus clientes, essa fábrica lançará uma linha com versões menores dos seus produtos. Nessa linha, as embalagens dos sucos terão formato cilíndrico reto com altura medindo 10 cm e volume equivalente a 54\% da embalagem original.
+
+Considere 3 como aproximação para $\pi$.
+
+Nessas condições, o diâmetro da nova embalagem será, em centímetro, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6.
+  \item 8.
+  \item 9.
+  \item 12.
+  \item 16.
+\end{enumerate}
+\label{qe14}
+\end{blocoquestao}
+
+% ===== Questão 15 - [SAS/04/2026] - Questão 148 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q148/04/2026]}}\label{qs15}
+
+Para o transporte de sensores ópticos e outros equipamentos cilíndricos delicados, utilizam-se embalagens de espuma técnica com densidade controlada para a absorção de impacto.
+
+Um modelo específico dessas embalagens é fabricado a partir de um bloco retangular maciço de espuma de massa igual a 51{,}2 g. O processo de moldagem consiste na construção de uma cavidade cilíndrica central que atravessa todo o bloco, com 20 cm de altura e 3 cm de raio. O resultado final do bloco após a remoção do cilindro central corresponde ao modelo de embalagem citado.
+
+Considere que a espuma tem densidade uniforme de 0{,}04 g/cm$^{3}$ e que o material removido no processo de fabricação não é reaproveitado. Use 3{,}1 como aproximação para $\pi$.
+
+Nessas condições, o volume de espuma realmente utilizado nesse modelo de embalagem é, em centímetro cúbico, de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 128.
+  \item 372.
+  \item 558.
+  \item 722.
+  \item 908.
+\end{enumerate}
+\label{qe15}
+\end{blocoquestao}
+
+% ===== Questão 16 - [SAS/05/2026] - Questão 167 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q167/05/2026]}}\label{qs16}
+
+Uma fábrica foi selecionada para produzir 18 dm$^{3}$ de uma tonalidade exclusiva de tinta destinada à fabricação de um artigo de luxo. Após o preparo, toda a tinta produzida deve ser armazenada em uma única lata cilíndrica.
+
+A fábrica dispõe de cinco modelos de latas cilíndricas, todas com 1{,}2 dm de raio interno, as quais se diferem apenas pela altura, conforme apresentado no quadro.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Modelo} & \textbf{Altura (em decímetro)} \\ \hline
+$L_1$ & 2 \\ \hline
+$L_2$ & 3 \\ \hline
+$L_3$ & 5 \\ \hline
+$L_4$ & 8 \\ \hline
+$L_5$ & 13 \\ \hline
+\end{tabular}
+\end{center}
+
+Para evitar desperdício de espaço no armazenamento, a fábrica vai escolher o modelo capaz de comportar todo o volume de tinta e que tenha a menor altura possível.
+
+Considere 3 como valor aproximado para $\pi$.
+
+Para essa produção específica, qual será o modelo de lata utilizado pela fábrica?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $L_{1}$
+  \item $L_{2}$
+  \item $L_{3}$
+  \item $L_{4}$
+  \item $L_{5}$
+\end{enumerate}
+\label{qe16}
+\end{blocoquestao}
+
+% ===== Questão 17 - [SAS/06/2026] - Questão 154 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q154/06/2026]}}\label{qs17}
+
+Uma cafeteria serve uma bebida especial em um copo cilíndrico de 6 cm de diâmetro interno. Para manter a temperatura, adiciona uma pedra de gelo ecológico, em formato de prisma reto de base quadrada com 2 cm de aresta da base e 8 cm de altura, que fica totalmente submersa no líquido e não derrete. Após a inserção da pedra de gelo, o líquido atinge 10 cm de altura no copo cilíndrico.
+
+Considere 3 como valor aproximado para $\pi$.
+
+Nesse contexto, o volume de bebida, em centímetro cúbico, antes da inserção da pedra de gelo era igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 148.
+  \item 238.
+  \item 258.
+  \item 270.
+  \item 302.
+\end{enumerate}
+\label{qe17}
+\end{blocoquestao}
+
+% ===== Questão 18 - [SAS/06/2026] - Questão 156 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q156/06/2026]}}\label{qs18}
+
+Uma indústria química armazena reagentes em tambores cilíndricos, cujas medidas internas são: 30 cm de raio e 80 cm de altura. Nesses tambores, toda a capacidade interna é preenchida de reagente químico. Uma nova norma de segurança ambiental determina que cada tambor seja preenchido, no máximo, até 80\% de sua capacidade total, a fim de evitar transbordamentos.
+
+Para se adequar à norma sem reduzir a quantidade armazenada, a empresa decidiu manter a altura dos tambores e alterar apenas o raio da base.
+
+Considere 3 e 2{,}2 como valores aproximados para $\pi$ e $\sqrt{5}$, respectivamente.
+
+Para atender à norma, o raio mínimo do novo tambor, em centímetro, será de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 26{,}5.
+  \item 32{,}0.
+  \item 33{,}0.
+  \item 36{,}0.
+  \item 37{,}5.
+\end{enumerate}
+\label{qe18}
+\end{blocoquestao}
+
+% ===== Questão 19 - [SAS/06/2026] - Questão 165 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q165/06/2026]}}\label{qs19}
+
+Uma associação de moradores de um bairro planeja instalar um sistema de captação de água da chuva para a irrigação de uma horta comunitária.
+
+Inicialmente, foi elaborado o projeto de um reservatório principal de água em formato cilíndrico reto. Para garantir a estabilidade estrutural de uma cobertura desse reservatório, será construído no seu centro um pilar de sustentação de concreto maciço, no formato de um cubo cuja altura é igual à altura interna do reservatório, conforme ilustra a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=8.5cm]{figuras/SAS-06-2026-q165-enunciado.png}
+\end{center}
+
+O conselho técnico da associação definiu que será necessária a construção de um reservatório secundário para que o sistema consiga atender à demanda da horta. A capacidade total de armazenamento dos dois reservatórios juntos deve ser de, no mínimo, 20\,000 litros.
+
+Use 3 como aproximação para $\pi$.
+
+A capacidade mínima do reservatório secundário que o conselho técnico deve solicitar no projeto de construção, em litro, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1\,375.
+  \item 2\,000.
+  \item 5\,375.
+  \item 11\,375.
+  \item 14\,375.
+\end{enumerate}
+\label{qe19}
+\end{blocoquestao}
+
+% ===== Questão 20 - [Bernoulli/00/2025] - Questão 147 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q147/00/2025]}}\label{qs20}
+
+Uma pessoa comprou um tipo de tinta que pinta 10 m$^{2}$ com um litro. Ela gastou, aproximadamente, 628 mL dessa tinta para pintar toda a lateral externa de um cano em formato de cilindro circular reto de raio 10 cm e altura h metros, em uma única camada sem sobreposição de pintura. Para aproveitar a tinta, essa pessoa irá pintar a lateral externa de um tanque, também no formato de um cilindro circular reto, em apenas uma camada de tinta, sem sobreposição de pintura. Sabe-se que o raio da base e a altura desse tanque medem h metros.
+
+Considerando $\pi \cong$ 3{,}14, a quantidade aproximada dessa tinta que a pessoa vai gastar para pintar a lateral externa desse tanque é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 100 L.
+  \item 63 L.
+  \item 36 L.
+  \item 34 L.
+  \item 10 L.
+\end{enumerate}
+\label{qe20}
+\end{blocoquestao}
+
+% ===== Questão 21 - [Bernoulli/07/2025] - Questão 162 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q162/07/2025]}}\label{qs21}
+
+Uma cooperativa de reciclagem desenvolveu um projeto que transforma tambores cilíndricos em painéis metálicos planos, a fim de disponibilizar o material em bom estado para a reutilização. Cada tambor utilizado no projeto tem 1{,}2 m de altura e 0{,}8 m de diâmetro externo, como o tambor ilustrado a seguir, e será aberto lateralmente e desenrolado, formando uma chapa metálica retangular.
+
+\begin{center}
+  \includegraphics[width=5.1cm]{figuras/Bernoulli-07-2025-q162-enunciado.png}
+\end{center}
+
+Sabe-se que o projeto envolveu um total de 100 tambores, dos quais apenas a área lateral foi integralmente aproveitada, sendo a base e a tampa destinadas para outras finalidades. Cada metro quadrado de chapa foi vendido por R\$ 20{,}00 e o valor arrecadado foi usado para arcar com os custos do projeto.
+
+Considerando $\pi = 3$, o valor total, em real, arrecadado com a venda das chapas retangulares foi aproximadamente igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1\,440.
+  \item 1\,920.
+  \item 2\,400.
+  \item 5\,760.
+  \item 7\,200.
+\end{enumerate}
+\label{qe21}
+\end{blocoquestao}
+
+% ===== Questão 22 - [Bernoulli/07/2025] - Questão 170 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q170/07/2025]}}\label{qs22}
+
+Na decoração de festas, são usados cilindros como suportes para o bolo e outros alimentos. Para uma festa infantil, serão alugados dois cilindros com tamanhos distintos: médio e grande. A tabela a seguir apresenta as dimensões de cilindros oferecidos por cinco lojas de festas:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline & \multicolumn{2}{c|}{\textbf{Cilindro médio}} & \multicolumn{2}{c|}{\textbf{Cilindro grande}} \\ \hline
+\textbf{Loja} & \textbf{Raio (cm)} & \textbf{Altura (cm)} & \textbf{Raio (cm)} & \textbf{Altura (cm)} \\ \hline
+I & 30 & 50 & 30 & 70 \\ \hline
+II & 10 & 50 & 50 & 80 \\ \hline
+III & 30 & 40 & 40 & 50 \\ \hline
+IV & 20 & 60 & 30 & 80 \\ \hline
+V & 40 & 50 & 50 & 60 \\ \hline
+\end{tabular}
+\end{center}
+
+Os dois tipos de cilindro serão alugados em uma mesma loja. Sabe-se que o conjunto escolhido, de um cilindro grande e um cilindro médio, deve ser aquele que ocupar o menor volume total, a fim de facilitar o transporte.
+
+Considerando $\pi = 3$, os cilindros devem ser alugados na loja
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe22}
+\end{blocoquestao}
+
+% ===== Questão 23 - [Bernoulli/08/2025] - Questão 139 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q139/08/2025]}}\label{qs23}
+
+O laminador é uma máquina usada na fabricação de chapas metálicas e nela há cilindros que comprimem o metal que está sendo trabalhado para a obtenção dessas chapas. O responsável pelo setor de laminação vai adquirir uma nova máquina e, para isso, verificou as características de cinco modelos (I, II, III, IV e V) de cilindros como mostrado no quadro a seguir:
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Cilindro} & \textbf{Raio (cm)} & \textbf{Comprimento (cm)} \\ \hline
+I & 30 & 180 \\ \hline
+II & 25 & 240 \\ \hline
+III & 50 & 150 \\ \hline
+IV & 40 & 175 \\ \hline
+V & 35 & 225 \\ \hline
+\end{tabular}
+\end{center}
+
+Sabe-se que a área lateral do cilindro corresponde à área de contato entre o metal trabalhado e o cilindro de laminação e que o cilindro escolhido será aquele que tem a maior área de contato.
+
+De acordo com as informações apresentadas, o cilindro a ser selecionado é o do tipo
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe23}
+\end{blocoquestao}
+
+% ===== Questão 24 - [Bernoulli/08/2025] - Questão 145 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q145/08/2025]}}\label{qs24}
+
+Um técnico utilizou uma proveta graduada com 2 cm de raio na qual o óleo analisado estava com 24 cm de altura. A quantidade de óleo que havia nessa proveta foi transferida, sem perda de líquido, para um béquer cilíndrico com 8 cm de raio no qual já havia meio litro de óleo como apresentado no esquema a seguir:
+
+\begin{center}
+  \includegraphics[width=8.7cm]{figuras/Bernoulli-08-2025-q145-enunciado.png}
+\end{center}
+
+Considerando $\pi = 3$, a altura da coluna de óleo no béquer, após a transferência do líquido, em centímetro, era de, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}5.
+  \item 2{,}6.
+  \item 4{,}1.
+  \item 6{,}0.
+  \item 7{,}9.
+\end{enumerate}
+\label{qe24}
+\end{blocoquestao}
+
+% ===== Questão 25 - [Evolucional/01/2025] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q136/01/2025]}}\label{qs25}
+Para saber o tipo ideal de caixa d'água em determinadas residências, existe um cálculo que facilita a melhor escolha, o qual leva em consideração que cada residente consome, diariamente, 150 L de água e que deve ter água para pelo menos dois dias de uso. Ou seja, em uma casa com cinco pessoas, por exemplo, uma caixa d'água deverá ter capacidade mínima de: 5 (pessoas) $\cdot$ 150 (litros por pessoa) $\cdot$ 2 (dias) $=$ 1,500 litros.
+
+Considere uma família composta por duas pessoas e que deseja comprar uma nova caixa d'água para sua residência. O modelo escolhido por eles possui o formato cilíndrico, com medida do diâmetro igual a 1 metro. Entretanto, eles ainda vão decidir qual será a altura da caixa d'água e, para essa escolha, tomarão como base os parâmetros citados acima.
+
+Utilize 3 como aproximação para $\pi$.
+
+\begin{flushright}\footnotesize Disponível em: https://www.leroymerlin.com.br. Acesso em: 19 mar. 2023 (adaptado).\end{flushright}
+
+Seguindo as recomendações apresentadas, a família deverá comprar uma caixa d'água com altura mínima, em metro, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}2.
+  \item 0{,}4.
+  \item 0{,}6.
+  \item 0{,}8.
+  \item 2{,}0.
+\end{enumerate}
+\label{qe25}
+\end{blocoquestao}
+% ===== Questão 26 - [Evolucional/02/2025] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q142/02/2025]}}\label{qs26}
+Uma pessoa quer comprar um vaso em formato de cilindro para plantar uma muda de árvore. Devido ao tamanho da planta, será necessário utilizar 20 L de terra e, além disso, reservar 15 cm de altura do fundo do vaso para drenagem. A pessoa comprará o vaso que tiver o volume mais próximo do necessário para o plantio. A loja escolhida para a compra tem cinco opções disponíveis, com as seguintes dimensões:
+
+\begin{itemize}
+  \item Vaso I: 24 cm de diâmetro e 50 cm de altura;
+  \item Vaso II: 18 cm de diâmetro e 36 cm de altura;
+  \item Vaso III: 20 cm de diâmetro e 18 cm de altura;
+  \item Vaso IV: 42 cm de diâmetro e 32 cm de altura;
+  \item Vaso V: 30 cm de diâmetro e 45 cm de altura.
+\end{itemize}
+
+Utilize 3 como aproximação para $\pi$.
+
+Qual é o vaso que a pessoa deverá comprar?
+
+\begin{enumerate}[label=\Alph*)]
+  \item I
+  \item II
+  \item III
+  \item IV
+  \item V
+\end{enumerate}
+\label{qe26}
+\end{blocoquestao}
+% ===== Questão 27 - [Evolucional/02/2025] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q150/02/2025]}}\label{qs27}
+Uma empresa alimentícia produz uma lata cilíndrica de metal para armazenar seus produtos. Um desses alimentos é vendido em latas de 1,000 cm$^3$.
+
+Por conta dos gastos com embalagem, a empresa precisou recriar a lata do produto, buscando utilizar a menor quantidade possível de metal.
+
+Considere $\pi = 3$ e $\sqrt[3]{6} = 1{,}82$.
+
+Mantendo o volume original, a menor área possível para o cilindro, em centímetro quadrado, será aproximadamente
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1,179{,}75.
+  \item 998{,}25.
+  \item 726{,}00.
+  \item 544{,}50.
+  \item 363{,}00.
+\end{enumerate}
+\label{qe27}
+\end{blocoquestao}
+% ===== Questão 28 - [Evolucional/03/2025] - Questão 169 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q169/03/2025]}}\label{qs28}
+Uma pessoa vai a uma papelaria para embrulhar a embalagem de um presente. A embalagem é uma lata cilíndrica, com raio de medida 5 cm e altura 8 cm. No estabelecimento, o preço para embrulho é proporcional à área de papel necessária para cobrir a região desejada, sendo que, para cada 4 cm$^2$ de área, se cobra R\$ 0{,}05. Esse cliente deseja cobrir completamente a lateral da lata, mas não embrulhará as bases, pois deseja colar adesivos personalizados nelas.
+
+Se necessário, considere 3 como aproximação para $\pi$.
+
+O valor a ser pago pelo cliente nessa compra é
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 0{,}48.
+  \item R\$ 3{,}00.
+  \item R\$ 4{,}88.
+  \item R\$ 7{,}50.
+  \item R\$ 12{,}00.
+\end{enumerate}
+\label{qe28}
+\end{blocoquestao}
+% ===== Questão 29 - [Evolucional/04/2025] - Questão 143 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q143/04/2025]}}\label{qs29}
+Uma empresa alimentícia está planejando vender óleo de cozinha para restaurantes em embalagens maiores, porém ainda precisam decidir quais entre as cinco opções usarão.
+
+\begin{itemize}
+  \item Embalagem 1: Bloco retangular, com 50 cm de comprimento, 40 cm de largura e 20 cm de altura;
+  \item Embalagem 2: Bloco retangular, com 30 cm de comprimento, 30 cm de largura e 30 cm de altura;
+  \item Embalagem 3: Cilíndrica, com 10 cm de raio e 40 cm de altura;
+  \item Embalagem 4: Cilíndrica, com 15 cm de raio e 25 cm de altura;
+  \item Embalagem 5: Cilíndrica, com 20 cm de raio e 30 cm de altura.
+\end{itemize}
+
+A empresa escolherá os dois modelos que possuírem os maiores volumes por embalagem.
+
+Considere 3 como aproximação para $\pi$.
+
+Quais são as embalagens que a empresa deve escolher?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1 e 2.
+  \item 1 e 5.
+  \item 3 e 4.
+  \item 3 e 5.
+  \item 4 e 5.
+\end{enumerate}
+\label{qe29}
+\end{blocoquestao}
+% ===== Questão 30 - [Evolucional/05/2025] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q136/05/2025]}}\label{qs30}
+\begin{center}\textbf{Como funciona um posto de gasolina?}\end{center}
+
+O tanque subterrâneo é um reservatório cilíndrico de aço carbônico com 10 metros de diâmetro e com capacidade para até 30,000 litros. No entanto, é recomendável que se atinja, no máximo, 95\% dessa capacidade.
+
+Utilize 3 como aproximação de $\pi$.
+
+\begin{flushright}\footnotesize BITTENCOURT, B. Disponível em: https://www.super.abril.com.br. Acesso em: 14 mar. 2022 (adaptado).\end{flushright}
+
+Se é pretendido atingir a capacidade máxima recomendada desse tanque, qual é a altura mínima, em centímetro, da parte do cilindro que ficará livre de combustível?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}5
+  \item 2{,}0
+  \item 2{,}5
+  \item 5{,}0
+  \item 9{,}5
+\end{enumerate}
+\label{qe30}
+\end{blocoquestao}
+% ===== Questão 31 - [Evolucional/06/2025] - Questão 164 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q164/06/2025]}}\label{qs31}
+Para a construção de pontes sobre o mar, são usados tubulões, que são tubos cilíndricos com até três metros de diâmetro, cuja ponta é encravada no fundo do mar. Depois, a água do interior do tubo é bombeada para fora. Geralmente, essas pontes são construídas em locais próximos ao continente, onde a profundidade da água varia em torno de cinquenta metros.
+
+Sabe-se que um determinado tubulão, a ser usado em uma obra sobre o mar, tem 2 metros de diâmetro interno e 50 metros de comprimento e se encontra cheio d'água. Para bombear a água, do seu interior, será usado um equipamento que extrai 5 metros cúbicos de líquido por hora.
+
+Utilize 3 como aproximação para $\pi$.
+
+\begin{flushright}\footnotesize Disponível em: https://www.civilizacaoengenheira.wordpress.com. Acesso em: 27 out. 2022 (adaptado).\end{flushright}
+
+Dessa maneira, o tempo mínimo necessário, em hora, para esvaziar esse tubo é aproximadamente
+
+\begin{enumerate}[label=\Alph*)]
+  \item 20.
+  \item 30.
+  \item 40.
+  \item 120.
+  \item 150.
+\end{enumerate}
+\label{qe31}
+\end{blocoquestao}
+% ===== Questão 32 - [Evolucional/06/2025] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q168/06/2025]}}\label{qs32}
+Uma empresa que produz latas de refrigerante com formato cilíndrico deseja alterar as dimensões do seu produto. O projeto indica que a próxima lata deve ter um raio 20\% menor que o raio da lata atual, e a altura da lata atual deverá ser modificada de modo que ambas as latas tenham a mesma capacidade.
+
+Se $H$ indica a altura da lata atual, a altura da nova lata deve ser aproximadamente
+
+\begin{enumerate}[label=\Alph*)]
+  \item $1{,}56H$.
+  \item $1{,}25H$.
+  \item $1{,}20H$.
+  \item $0{,}83H$.
+  \item $0{,}69H$.
+\end{enumerate}
+\label{qe32}
+\end{blocoquestao}
+% ===== Questão 33 - [Evolucional/07/2025] - Questão 140 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q140/07/2025]}}\label{qs33}
+Em 2009, foi inaugurada a galeria \textit{Sonic Pavilion}, desenvolvida a partir da experiência do artista Doug Aitken, no Instituto Inhotim. No centro do espaço, há um tubo cilíndrico vazado, com 202 metros de profundidade e 0{,}25 m de diâmetro interno, por onde passa um conjunto de microfones que captam os sons da Terra.
+
+\begin{center}
+  \includegraphics[width=5cm]{figuras/Evolucional-07-2025-q140-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize AITKEN, D. \textbf{Sonic Pavilion}. Disponível em: https://www.inhotim.org.br. Acesso em: 19 fev. 2025 (adaptado).\end{flushright}
+
+Para a manutenção das especificidades desta obra, utiliza-se um produto de limpeza específico na superfície lateral interna do tubo, cujo rendimento é 5 m$^2$ para cada 3 mililitros do produto.
+
+Considere 3 como aproximação para $\pi$.
+
+A quantidade mínima de produto necessária para uma limpeza adequada da obra, em mililitro, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 22{,}7.
+  \item 47{,}5.
+  \item 90{,}9.
+  \item 151{,}5.
+  \item 252{,}5.
+\end{enumerate}
+\label{qe33}
+\end{blocoquestao}
+% ===== Questão 34 - [Evolucional/07/2025] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q148/07/2025]}}\label{qs34}
+A bainha de mielina é uma estrutura que envolve o axônio de alguns neurônios. O axônio de um neurônio é recoberto por uma bainha de mielina ao longo de extensão total de 1 mm, formando revestimentos cilíndricos com raio de $6\cdot 10^{-3}$ mm.
+
+\begin{flushright}\footnotesize CARMO, L. L. \textbf{Bainha de mielina e mielinização}. Disponível em: https://www.kenhub.com. Acesso em: 19 fev. 2025 (adaptado).\end{flushright}
+
+Utilize 3 como aproximação para $\pi$.
+
+Qual é a superfície lateral da bainha de mielina, em metro quadrado, de todo o axônio?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $3{,}6\cdot 10^{-2}$
+  \item $1{,}1\cdot 10^{-4}$
+  \item $3{,}6\cdot 10^{-5}$
+  \item $1{,}1\cdot 10^{-7}$
+  \item $3{,}6\cdot 10^{-8}$
+\end{enumerate}
+\label{qe34}
+\end{blocoquestao}
+% ===== Questão 35 - [Evolucional/08/2025] - Questão 173 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q173/08/2025]}}\label{qs35}
+A foto mostra a construção de uma cisterna destinada ao armazenamento de água. Uma cisterna como essa, na forma de cilindro circular reto com 3 m$^2$ de área da base, foi abastecida por um curso-d'água com vazão constante. O seu proprietário registrou a altura do nível da água no interior da cisterna durante o abastecimento em diferentes momentos de um mesmo dia, conforme o quadro.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Horário (h)} & \textbf{Nível da água (m)} \\ \hline
+6:00 & 0{,}5 \\ \hline
+8:00 & 1{,}1 \\ \hline
+12:00 & 2{,}3 \\ \hline
+15:00 & 3{,}2 \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{center}
+  \includegraphics[width=6.5cm]{figuras/Evolucional-08-2025-q173-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: https://www.paraibamix.com. Acesso em: 03 dez. 2012.\end{flushright}
+
+Qual foi a vazão, em metro cúbico por hora, do curso-d'água que abasteceu a cisterna?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}3
+  \item 0{,}5
+  \item 0{,}9
+  \item 1{,}8
+  \item 2{,}7
+\end{enumerate}
+\label{qe35}
+\end{blocoquestao}
+% ===== Questão 36 - [Evolucional/08/2025] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q177/08/2025]}}\label{qs36}
+Uma pessoa deseja preparar um bolo utilizando uma forma suíça reta de 10 cm de altura, que possui formato cilíndrico de 22 cm de diâmetro, e uma elevação no meio, de 6 cm de diâmetro, de mesmo formato e concêntrica, conforme representa a imagem a seguir:
+
+\begin{center}
+  \includegraphics[width=5cm]{figuras/Evolucional-08-2025-q177-enunciado.png}
+\end{center}
+
+Ao despejar a massa uniformemente dentro da fôrma, a pessoa percebeu que sobrou 4 cm na altura da assadeira, o que permitiu que o bolo crescesse sem transbordar.
+
+Considere 3 como aproximação para $\pi$.
+
+O volume de massa de bolo que a pessoa preparou, em centímetro cúbico, foi igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1,152.
+  \item 1,344.
+  \item 2,016.
+  \item 2,178.
+  \item 3,360.
+\end{enumerate}
+\label{qe36}
+\end{blocoquestao}
+% ===== Questão 37 - [SAS/04/2025] - Questão 168 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q168/04/2025]}}\label{qs37}
+
+Uma indústria do ramo alimentício utiliza uma máquina, chamada de misturador de massa, para preparar os ingredientes de seus produtos. Essa máquina tem o formato de um cilindro equilátero, com diâmetro igual a 3 metros. Para evitar vazamentos, o preenchimento de massa líquida é feito até dois terços da altura da máquina, embora essa seja uma altura inferior ao limite máximo indicado no manual.
+
+Para atender à demanda diária de produção, a indústria utiliza cinco máquinas idênticas e completamente preenchidas até a altura estabelecida para evitar vazamentos. No entanto, em determinado dia, ocorreu um problema em uma das máquinas, e a indústria só conseguiu usar quatro delas. Para garantir exatamente a mesma produção diária, foi solicitado que cada máquina operasse no limite máximo indicado no manual.
+
+Considere 3 como aproximação para $\pi$.
+
+Sabendo que a produção diária foi garantida, em quantos metros a altura do preenchimento de massa líquida foi aumentada em cada máquina?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}30
+  \item 0{,}50
+  \item 0{,}75
+  \item 1{,}75
+  \item 2{,}50
+\end{enumerate}
+\label{qe37}
+\end{blocoquestao}
+
+% ===== Questão 38 - [Somos/01/2025] - Questão 156 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q156/01/2025]}}\label{qs38}
+
+Uma empresa deseja construir cilindros retos para armazenar seus produtos fluidos de forma mais efetiva e organizada. Para isso, o projeto foi feito priorizando o conhecimento da altura em que o cilindro fica vazio para o melhor monitoramento do armazenamento. Observou-se que o volume do líquido V(x) em função da altura vazia x varia conforme o gráfico:
+
+\begin{center}
+  \includegraphics[width=12.3cm]{figuras/Somos-01-2025-q156-enunciado.png}
+\end{center}
+
+Deseja-se reservar um terreno quadrado para a construção do cilindro cujo lado seja igual ao diâmetro da base do cilindro, dessa forma a área reservada será de:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1 m$^{2}$
+  \item 4 m$^{2}$
+  \item 16 m$^{2}$
+  \item 24 m$^{2}$
+  \item 48 m$^{2}$
+\end{enumerate}
+\label{qe38}
+\end{blocoquestao}
+
+% ===== Questão 39 - [Somos/02/2025] - Questão 157 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q157/02/2025]}}\label{qs39}
+
+A cafeteira francesa é um utensílio cilíndrico que elimina a necessidade de tecnologia ou de filtro de papel para se preparar um café a partir do pó. Para preparar a bebida, basta colocar pó de café e água quente dentro da cafeteira, esperar quatro minutos para que a água se torne café, e então pressionar o pistão presente na tampa para que ele separe o líquido do pó de café, que ficará depositado no fundo da cafeteira.
+
+\begin{center}
+  \includegraphics[width=6.0cm]{figuras/Somos-02-2025-q157-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https://pixabay.com/photos/french-press-coffee- tools-equipment-3598854/. Acesso em: 28 set. 2020.\end{flushright}
+
+Laura vai preparar um café em uma dessas cafeteiras de raio da base igual a 4 cm e altura de 20 cm e deseja que, ao final do processo, a cafeteira esteja com 70\% de seu volume ocupado por café e 10\% de seu volume ocupado pelo pó compactado no fundo.
+
+Considere 3 como aproximação para $\pi$.
+
+O volume final de café preparado por Laura, em mL, será igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 336.
+  \item 576.
+  \item 672.
+  \item 768.
+  \item 960.
+\end{enumerate}
+\label{qe39}
+\end{blocoquestao}
+
+% ===== Questão 40 - [Somos/05/2025] - Questão 147 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q147/05/2025]}}\label{qs40}
+
+O AquaDom era um impressionante aquário cilíndrico, localizado em Berlim, sendo até 2022 uma das principais atrações da cidade (quando estourou em um acidente). O aquário tinha aproximadamente 16 metros de altura e um diâmetro de 14 metros, em formato de cilindro oco revestido por vidro em toda a sua superfície externa (laterais e bases). Os engenheiros responsáveis pela restauração do aquário após o acidente precisam calcular a área total da superfície externa de vidro, incluindo as laterais e as duas bases do cilindro, para fazer o orçamento do material a ser comprado. Sabe-se que o metro quadrado do vidro custará R\$ 200{,}00.
+
+Qual será o valor gasto com o vidro na restauração do aquário?
+
+Considere: $\pi$ = 3
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 126\,000{,}00
+  \item R\$ 193\,200{,}00
+  \item R\$ 252\,000{,}00
+  \item R\$ 470\,400{,}00
+  \item R\$ 504\,000{,}00
+\end{enumerate}
+\label{qe40}
+\end{blocoquestao}
+
+% ===== Questão 41 - [Somos/06/2025] - Questão 175 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q175/06/2025]}}\label{qs41}
+
+\begin{center}
+\begin{tabular}{|c|p{0.75\linewidth}|}
+\hline
+Vaso 1 & Formato de cilindro, com raio da base de 20 cm e altura de 80 cm. \\ \hline
+Vaso 2 & Formato de cilindro, com raio da base de 30 cm e altura de 60 cm. \\ \hline
+Vaso 3 & Formato de tronco de cone, com raio da base maior de 20 cm, raio da base menor de 10 cm e altura de 120 cm. \\ \hline
+Vaso 4 & Formato de tronco de cone, com raio da base maior de 30 cm, raio da base menor de 10 cm e altura de 100 cm. \\ \hline
+Vaso 5 & Formato de tronco de pirâmide de base quadrada, com lado da base maior de 20 cm, lado da base menor de 5 cm e altura de 120 cm. \\ \hline
+\end{tabular}
+\end{center}
+
+Será que sua plantinha está feliz e com espaço suficiente? Em média, as plantas superam o tamanho do recipiente e precisam ser replantadas pelo menos uma vez em suas vidas. Fique atento, pois as raízes estarem rastejando ao longo do topo do solo ou crescendo através dos orifícios de drenagem no fundo do vaso é um sinal que sua muda se encontra presa à raiz e precisa de mais espaço. Outra maneira de saber que chegou a hora de refazer a casa do ramo é, ao regar, perceber se a água corre e sai pela abertura de drenagem – mostrando que as raízes estão ocupando muito espaço no vaso atual e que não há proporção suficiente de solo.
+
+\begin{flushright}\footnotesize Disponível em: www.casa.abril.com.br. Acesso em: out. 2021.\end{flushright}
+
+Ao ler a reportagem, Joana ficou preocupada com uma de suas plantas e resolveu fazer o replantio dela. Na
+
+floricultura, percebeu que havia cinco tipos de vasos:
+
+(Considere $\pi$ = 3)
+
+Como Joana queria levar o maior vaso disponível na loja para que não precisasse fazer o replantio novamente, ela optou pelo vaso de número
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 2.
+  \item 3.
+  \item 4.
+  \item 5.
+\end{enumerate}
+\label{qe41}
+\end{blocoquestao}
+
+% ===== Questão 42 - [SAS/02/2025] - Questão 180 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q180/02/2025]}}\label{qs42}
+
+Uma fábrica de embalagens produz um modelo em formato de paralelepípedo reto-retângulo cujas dimensões, em centímetro, são 30, 25 e 64. A fim de oferecer um modelo mais acessível e adequado às necessidades do mercado, a fábrica decidiu substituir a embalagem atual por outra de mesmo volume e com formato de cilindro equilátero. Essa decisão objetivou reduzir os gastos com material na confecção.
+
+Considere 3 como aproximação para $\pi$.
+
+Para atender a essas condições, a altura da nova embalagem deve ser, em centímetro, de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 16.
+  \item 20.
+  \item 32.
+  \item 40.
+  \item 63.
+\end{enumerate}
+\label{qe42}
+\end{blocoquestao}
+
+% ===== Questão 43 - [Somos/04/2025] - Questão 175 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q175/04/2025]}}\label{qs43}
+
+Os engenheiros responsáveis pelo setor de produção de uma empresa de bebidas tiveram uma ideia para poder maximizar os lucros. Alguns de seus refrigerantes são vendidos em latas de alumínio de formato cilíndrico. A ideia é vender esses refrigerantes em latas de mesmo formato, porém com algumas propostas de mudanças em algumas de suas dimensões:
+
+\begin{itemize}
+  \item Proposta I: dobrar a área da base, porém reduzir a altura à sua metade;
+  \item Proposta II: reduzir a área da base à sua metade e reduzir sua altura em um quarto;
+  \item Proposta III: reduzir o raio da base à sua metade, porém dobrar a altura;
+  \item Proposta IV: dobrar o diâmetro da base, porém reduzir a altura a um terço;
+  \item Proposta V: reduzir a um quarto o raio da base, e não alterar a altura.
+\end{itemize}
+
+Sabe-se que o preço do refrigerante não será alterado após a reformulação das latas.
+
+O novo modelo que possibilite maximizar o lucro na venda desses refrigerantes é o da proposta
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe43}
+\end{blocoquestao}
+
+% ===== Questão 44 - [SAS/01/2025] - Questão 139 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q139/01/2025]}}\label{qs44}
+
+Um fazendeiro que trabalha com plantações de soja e milho possui alguns reservatórios em formato cilíndrico para o armazenamento dos grãos colhidos. Um deles, destinado ao armazenamento de soja, possui 3 m de altura e é capaz de comportar até 6{,}93 toneladas do grão. Devido a mudanças na distribuição do plantio da fazenda, esse reservatório passará por uma reforma para armazenar grãos de milho, devendo comportar toda a produção do cereal, que foi estimada em 16{,}2 toneladas. Sabe-se que, dada a distribuição de espaço no local, o fazendeiro deseja preservar a medida atual do diâmetro do reservatório.
+
+Considere 3 como aproximação para $\pi$ e as densidades estimadas para os grãos de soja e de milho, respectivamente, iguais a 770 kg/m$^{3}$ e 1\,200 kg/m$^{3}$.
+
+Para atender à nova demanda de armazenamento dos grãos de milho, a altura, em metro, do reservatório deverá ser aumentada em
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}5.
+  \item 2{,}4.
+  \item 3{,}0.
+  \item 4{,}5.
+  \item 5{,}4.
+\end{enumerate}
+\label{qe44}
+\end{blocoquestao}
+
+% ===== Questão 45 - [SAS/05/2025] - Questão 161 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q161/05/2025]}}\label{qs45}
+
+Em um laboratório, foi construído o protótipo de um sistema de arrefecimento com a forma de um prisma de base quadrada com dois tubos cilíndricos concêntricos em seu interior.
+
+A Figura 1 representa o protótipo e a Figura 2 representa a vista frontal dele, em que as regiões que contêm a letra R serão preenchidas com o fluido refrigerante e a região que contém a letra Q será preenchida com o fluido quente.
+
+Observa-se que o fluido refrigerante estará presente tanto na parte externa ao cilindro de maior diâmetro (40 cm) quanto no interior do cilindro de menor diâmetro (20 cm).
+
+\begin{center}
+  \includegraphics[width=5.8cm]{figuras/SAS-05-2025-q161-enunciado1.png}
+\end{center}
+\begin{center}
+  \includegraphics[width=4.0cm]{figuras/SAS-05-2025-q161-enunciado2.png}
+\end{center}
+
+Considere que tanto o prisma quanto os tubos cilíndricos que formam o dispositivo têm 3 m de altura, despreze a espessura das paredes desses componentes e use 3 como aproximação para $\pi$.
+
+Desse modo, quantos litros de fluido refrigerante são necessários para preencher totalmente esse protótipo?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 480
+  \item 390
+  \item 210
+  \item 90
+  \item 30
+\end{enumerate}
+\label{qe45}
+\end{blocoquestao}
+
+% ===== Questão 46 - [SAS/06/2025] - Questão 158 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q158/06/2025]}}\label{qs46}
+
+Uma indústria de produtos de limpeza comercializa sabão líquido em embalagens cilíndricas, completamente cheias, de raio da base igual a 12 cm e altura igual a 18 cm. Esse produto será submetido a uma reduflação, estratégia que reduz a quantidade de produto mantendo o preço. Para isso, o volume de sabão líquido por embalagem será reduzido em 20\%. Para continuar completamente cheia, a embalagem terá o raio da base reduzido, mantendo a altura e o formato.
+
+Considere 0{,}9 como aproximação para $\sqrt{0{,}8}$.
+
+Nessas condições, o novo raio da base das embalagens será, em centímetro, cerca de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6{,}0.
+  \item 8{,}0.
+  \item 8{,}4.
+  \item 9{,}6.
+  \item 10{,}8.
+\end{enumerate}
+\label{qe46}
+\end{blocoquestao}
+
+% ===== Questão 47 - [Bernoulli/02/2024] - Questão 151 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q151/02/2024]}}\label{qs47}
+
+Um tanque cilíndrico de raio igual a R e altura H, com capacidade para armazenar 5\,000 litros de água, será substituído por outro de menor capacidade. De acordo com o projeto, o novo tanque deverá ser um cilindro de mesma área da base do cilindro original e ter capacidade para armazenar 4\,250 litros de água. Sabe-se que o volume de um cilindro é dado pelo produto entre a área da base (área da base do cilindro = $\pi$ . r$^{2}$, em que r indica o raio da base) e a altura dele. A tabela a seguir apresenta cinco opções de tanques disponíveis no mercado, todos cilíndricos, com a medida da altura dada em função de H:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Tanque} & \textbf{I} & \textbf{II} & \textbf{III} & \textbf{IV} & \textbf{V} \\ \hline
+Altura & 15\% de H & 18\% de H & 25\% de H & 75\% de H & 85\% de H \\ \hline
+\end{tabular}
+\end{center}
+
+O tanque que deverá ser escolhido, seguindo as exigências do projeto, é o
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe47}
+\end{blocoquestao}
+
+% ===== Questão 48 - [Poliedro/03/2024] - Questão 152 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q152/03/2024]}}\label{qs48}
+
+Um cilindro de madeira sólido fixado ao solo é observado de perto por um homem cuja direção do olhar coincide com a reta s, que interseta perpendicularmente a reta r sobre o eixo do cilindro, como mostra a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=5.8cm]{figuras/Poliedro-03-2024-q152-enunciado.png}
+\end{center}
+
+O cilindro será cortado de maneira oblíqua ao longo de um plano que contém a reta r e que também é perpendicular à reta s. Após o corte, a parte de cima do cilindro de madeira será retirada, e apenas a parte de baixo, presa ao solo, permanecerá diante do observador, cuja linha de visada não se alterou.
+
+Nessas condições, a visão pelo observador do que restou do cilindro fixado no solo é uma imagem semelhante a:
+
+% Alternativas em figura (A a E)
+\begin{center}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=1.9cm]{figuras/Poliedro-03-2024-q152-alternativaA.png}} \hfill
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=1.9cm]{figuras/Poliedro-03-2024-q152-alternativaB.png}} \hfill
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=1.9cm]{figuras/Poliedro-03-2024-q152-alternativaC.png}} \hfill
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=1.9cm]{figuras/Poliedro-03-2024-q152-alternativaD.png}} \hfill
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=1.9cm]{figuras/Poliedro-03-2024-q152-alternativaE.png}}
+\end{center}
+\label{qe48}
+\end{blocoquestao}
+
+% ===== Questão 49 - [Poliedro/03/2024] - Questão 157 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q157/03/2024]}}\label{qs49}
+
+Uma confeiteira recebeu uma encomenda de um bolo de festa com dois andares em forma de cilindros justapostos com eixos alinhados, como mostra a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=5.1cm]{figuras/Poliedro-03-2024-q157-enunciado.png}
+\end{center}
+
+Ela utilizou fôrmas distintas para assar as duas partes do bolo. O raio R da fôrma maior equivale a 1{,}5 vez o raio r da fôrma menor, e as capacidades, em cm$^{3}$, desses utensílios são expressas por $C_{Maior}$ = 12$\pi$R$^{2}$ e $C_{Menor}$ = 8$\pi$r$^{2}$, respectivamente. Além disso, a confeiteira cortou rente à abertura das fôrmas o excesso gerado pelo crescimento das massas depois de assadas, a fim de obter formas cilíndricas com bases planas tanto na parte de cima como na parte de baixo. Depois de pronto, o bolo montado ficou com um volume total de 3 500$\pi$ cm$^{3}$. Desconsidere qualquer volume extra relativo à aplicação de cobertura, confeitos e elementos decorativos.
+
+O raio, em centímetro, da fôrma maior é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10{,}0.
+  \item 11{,}5.
+  \item 13{,}0.
+  \item 15{,}0.
+  \item 15{,}5.
+\end{enumerate}
+\label{qe49}
+\end{blocoquestao}
+
+% ===== Questão 50 - [Poliedro/01/2024] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q163/01/2024]}}\label{qs50}
+
+Um fabricante de remédios à base de plantas produz um tipo de xarope armazenado e vendido em pequenos frascos cilíndricos com 4 cm de diâmetro e 5 cm de altura. Em seu estoque, o fabricante dispõe de 2{,}6 L de xarope não envasado e de frascos vazios suficientes para armazenar todo esse volume de medicamento. Além disso, ao fazer a transferência do xarope para os recipientes, ele pretende obter a maior quantidade de frascos abastecidos com a sua capacidade total, minimizando restos e desperdícios.
+
+Utilize 3 como aproximação para $\pi$.
+
+Com base nessas informações, o fabricante pode transferir o xarope para, no máximo,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4 frascos, e restam 20 mL de medicamento.
+  \item 10 frascos, e restam 200 mL de medicamento.
+  \item 17 frascos, e restam 50 mL de medicamento.
+  \item 43 frascos, e restam 20 mL de medicamento.
+  \item 86 frascos, e restam 20 mL de medicamento.
+\end{enumerate}
+\label{qe50}
+\end{blocoquestao}
+
+% ===== Questão 51 - [Poliedro/01/2024] - Questão 164 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q164/01/2024]}}\label{qs51}
+
+Uma empresa de cosméticos comercializa a sua linha de cremes hidratantes em embalagens de 256 mL com a forma de cilindro reto, cujas medidas, em cm, do raio e da altura são iguais a x e y, respectivamente. A gerência dessa empresa deseja definir novas medidas para a embalagem dessa linha de hidratantes, sem alterar a sua capacidade e de modo que o raio da base seja maior ou igual a 2 cm. Nesse sentido, a gerência solicitou a construção de um gráfico que relacione a altura da embalagem e o raio da base.
+
+Sabe-se que o volume de um cilindro reto com raio da base r e altura h é dado por $\pi \cdot r^{2} \cdot h$. Sabe-se ainda que 1 cm$^{3}$ = 1 mL.
+
+O gráfico que melhor relaciona a altura y e o raio da base x é:
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth]{figuras/Poliedro-01-2024-q164-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth]{figuras/Poliedro-01-2024-q164-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth]{figuras/Poliedro-01-2024-q164-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth]{figuras/Poliedro-01-2024-q164-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth]{figuras/Poliedro-01-2024-q164-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe51}
+\end{blocoquestao}
+
+% ===== Questão 52 - [Poliedro/05/2024] - Questão 157 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q157/05/2024]}}\label{qs52}
+
+Uma fábrica de alimentos enlatados atualmente comercializa sua principal linha de produtos em latas cilíndricas lacradas com 4 cm de raio da base e 6 cm de altura. Durante uma reunião sobre a definição de uma nova identidade visual para essa linha de produtos, cogitou-se a utilização de novas latas cilíndricas com a parte externa totalmente pintada e com as medidas do raio da base e da altura invertidas em relação ao modelo de lata atual.
+
+Para avaliar a viabilidade financeira dessa mudança, uma vez que a pintura da lata gera custos de produção adicionais, a diretoria solicitou uma comparação das áreas totais do novo modelo de lata proposto e do modelo de lata utilizado atualmente. Adote a aproximação $\pi \cong 3$.
+
+Ao comparar as áreas externas dos dois recipientes, verificou-se que o novo modelo de lata tem
+
+\begin{enumerate}[label=\Alph*)]
+  \item 144 cm$^{2}$ a mais do que o modelo atual.
+  \item 132 cm$^{2}$ a mais do que o modelo atual.
+  \item 120 cm$^{2}$ a mais do que o modelo atual.
+  \item a mesma área externa do modelo atual.
+  \item 96 cm$^{2}$ a menos do que o modelo atual.
+\end{enumerate}
+\label{qe52}
+\end{blocoquestao}
+
+% ===== Questão 53 - [Poliedro/05/2024] - Questão 173 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q173/05/2024]}}\label{qs53}
+
+A caixa-d’água que abastece uma cidade tem a forma de um tronco de cone invertido, em que o diâmetro da base inferior mede 8 m e o diâmetro da base superior mede 16 m. Além disso, a altura desse reservatório mede 10 m. Utilize 3 como aproximação para $\pi$.
+
+O volume máximo de água, em metro cúbico, que essa caixa-d’água comporta é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 112.
+  \item 480.
+  \item 800.
+  \item 960.
+  \item 1\,120.
+\end{enumerate}
+\label{qe53}
+\end{blocoquestao}
+
+% ===== Questão 54 - [Somos/01/2024] - Questão 151 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q151/01/2024]}}\label{qs54}
+
+Os diferentes tipos de vacina contra a covid-19 podem ser aplicados com diferentes modelos de seringa: em uma empresa, por exemplo, são aplicadas em seringas de 10 mL de volume total e espessura fina, com 1{,}0 cm de diâmetro.
+
+Em um laboratório, pequenas caixas com formato de paralelepípedo reto retângulo serão usadas para acomodar individualmente as seringas dessa empresa, com formato de cilindro reto. O quadro contém as dimensões de alguns modelos de caixa que podem ser usados.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Modelo de caixa} & \textbf{Comprimento (cm)} & \textbf{Largura (cm)} & \textbf{Altura (cm)} \\ \hline
+I & 0{,}5 & 0{,}5 & 13 \\ \hline
+II & 0{,}5 & 0{,}5 & 14 \\ \hline
+III & 1{,}0 & 1{,}0 & 14 \\ \hline
+IV & 1{,}0 & 1{,}0 & 13 \\ \hline
+V & 1{,}0 & 1{,}0 & 10 \\ \hline
+\end{tabular}
+\end{center}
+
+A caixa que comporta adequadamente a seringa, com a menor sobra de espaço possível, é a do modelo
+
+Considere 3 como aproximação para $\pi$.
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe54}
+\end{blocoquestao}
+
+% ===== Questão 55 - [Somos/01/2024] - Questão 154 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q154/01/2024]}}\label{qs55}
+
+Uma cozinheira usa uma panela de pressão em formato cilíndrico com 20 cm de diâmetro e 25 cm de altura. Após utilizá-la para preparar uma sopa, ela repara que três quintos da altura total estão ocupados com o alimento. Para esvaziar a panela, ela decide guardar a sopa em um recipiente plástico, com formato de paralelepípedo de base quadrada.
+
+Considere $\pi$ = 3{,}14.
+
+Se a aresta da base do recipiente mede 15 cm, qual deve ser sua altura mínima aproximada para que toda a sopa feita caiba dentro dele?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 21 cm
+  \item 23 cm
+  \item 31 cm
+  \item 35 cm
+  \item 47 cm
+\end{enumerate}
+\label{qe55}
+\end{blocoquestao}
+
+% ===== Questão 56 - [Somos/02/2024] - Questão 175 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q175/02/2024]}}\label{qs56}
+
+A suplementação de proteína combinada à prática de exercícios físicos regular tem se mostrado benéfica na população idosa para a prevenção e/ou o tratamento de doenças crônicas, principalmente as que se relacionam com a perda de massa muscular gradual devido ao processo de envelhecimento. O Whey-protein é um suplemento em pó entre os mais comuns para a suplementação de proteína, disponível em diferentes composições e diversas marcas no mercado.
+
+Uma idosa de 70 anos incorporou à sua dieta o Whey-protein, geralmente ingerindo-o após sua aula de pilates todas as manhãs. Ela possui uma garrafa de água cuja parte interna onde é colocado o líquido tem forma cilíndrica, há ainda um compartimento interno também cilíndrico para levar separadamente o suplemento, uma vez que este deve ser diluído na água apenas no momento de sua ingestão. A garrafa possui a forma e dimensões indicadas na imagem.
+
+\begin{center}
+  \includegraphics[width=17.0cm]{figuras/Somos-02-2024-q175-enunciado.png}
+\end{center}
+
+Qual é o volume da garrafa sem considerar o volume do compartimento para o suplemento?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 28$\pi$ cm$^{3}$
+  \item 56$\pi$ cm$^{3}$
+  \item 217$\pi$ cm$^{3}$
+  \item 245$\pi$ cm$^{3}$
+  \item 273$\pi$ cm$^{3}$
+\end{enumerate}
+\label{qe56}
+\end{blocoquestao}
+
+% ===== Questão 57 - [Somos/03/2024] - Questão 139 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q139/03/2024]}}\label{qs57}
+
+Um kit de cozinha manufaturado como brinquedo infantil contém copos em formato cilíndrico feitos de EVA. Para fazer esses copos, é necessário recortar em seu EVA os círculos da base e os retângulos da lateral e, após isso, eles são colados. A altura de um desses copos é 8 cm e o diâmetro mede 6 cm. Considere que não há perdas de material e que $\pi$ = 3.
+
+A área de EVA, em cm$^{2}$, necessária para produzir 1 copo é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 108.
+  \item 144.
+  \item 162.
+  \item 171.
+  \item 315.
+\end{enumerate}
+\label{qe57}
+\end{blocoquestao}
+
+% ===== Questão 58 - [Somos/04/2024] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q180/04/2024]}}\label{qs58}
+
+Uma família utiliza garrafas de vidro para armazenar água na geladeira de sua casa. Essa garrafa tem região cilíndrica de diâmetro da base igual a 10 cm e altura de 15 cm, sobreposta com um tronco de cone de 9 cm de altura e diâmetros das bases 10 cm e 4 cm, conforme ilustra a figura.
+
+\begin{center}
+  \includegraphics[width=4.0cm]{figuras/Somos-04-2024-q180-enunciado.png}
+\end{center}
+
+Atualmente, essa família possui quatro garrafas idênticas para armazenamento da água gelada.
+
+Considere 3 como valor aproximado para $\pi$.
+
+O volume total máximo de água gelada que a família pode armazenar nas quatro garrafas é igual a:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1\,476 cm$^{3}$
+  \item 5\,400 cm$^{3}$
+  \item 5\,904 cm$^{3}$
+  \item 7\,200 cm$^{3}$
+  \item 8\,712 cm$^{3}$
+\end{enumerate}
+\label{qe58}
+\end{blocoquestao}
+
+% ===== Questão 59 - [Somos/05/2024] - Questão 166 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q166/05/2024]}}\label{qs59}
+
+Um artesão confeccionou uma forma de bolo que tem o formato cilíndrico, com 20 cm de diâmetro e 6 cm de altura na parte interna, destinada a receber a massa que será assada. Ele adicionou um furo transpassando a mesma que consiste em um cubo de mesma altura que a forma.
+
+\begin{center}
+  \includegraphics[width=4.3cm]{figuras/Somos-05-2024-q166-enunciado.png}
+\end{center}
+
+O volume de um bolo, em centímetro cúbico, produzido nessa forma, se ele ocupar todo o seu interior, será
+
+\begin{enumerate}[label=\Alph*)]
+  \item 726.
+  \item 942.
+  \item 1\,668.
+  \item 1\,884.
+  \item 7\,014.
+\end{enumerate}
+\label{qe59}
+\end{blocoquestao}
+
+% ===== Questão 60 - [SAS/02/2024] - Questão 171 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q171/02/2024]}}\label{qs60}
+
+Uma fábrica tem três caixas-d'água cilíndricas iguais utilizadas simultaneamente, cada uma com 4 m de diâmetro e 16 m de altura. Durante a última vistoria, verificou-se que a capacidade total, em litro, gerada por esses três reservatórios não seria mais suficiente para suprir, a longo prazo, a demanda mensal da fábrica, que foi estimada em 600\,000 L. No entanto, por motivos orçamentários, optou-se por não realizar nenhuma reforma imediata no sistema hídrico da indústria.
+
+Passados alguns meses da vistoria, uma das caixas-d'água atuais apresentou defeito, então optou-se por substituí-la por um novo reservatório, igualmente cilíndrico, com o mesmo diâmetro do anterior, mas com capacidade suficiente para suprir, em conjunto com as duas caixas remanescentes, a demanda estimada para a fábrica.
+
+Considere 3 o valor aproximado de $\pi$.
+
+Para atender às condições estabelecidas, a altura, em metro, do novo reservatório deve ser de, no mínimo,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 18{,}0.
+  \item 20{,}5.
+  \item 36{,}0.
+  \item 50{,}0.
+  \item 61{,}5.
+\end{enumerate}
+\label{qe60}
+\end{blocoquestao}
+
+% ===== Questão 61 - [SAS/03/2024] - Questão 168 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q168/03/2024]}}\label{qs61}
+
+Uma empresa deseja transportar 540 metros cúbicos de combustível e contratou uma companhia transportadora para realizar esse serviço em caminhões-tanque. A transportadora possui cinco modelos de caminhões com tanques cilíndricos de diferentes capacidades.
+
+\begin{itemize}
+\item Modelo I: 6 m de comprimento e 1 m de raio;
+\item Modelo II: 4 m de comprimento e 2 m de raio;
+\item Modelo III: 5 m de comprimento e 2 m de raio;
+\item Modelo IV: 5 m de comprimento e 1{,}5 m de raio;
+\item Modelo V: cilindro equilátero com 3 m de comprimento.
+\end{itemize}
+
+O gerente de logística, analisando as informações fornecidas sobre os caminhões, decidiu solicitar um único modelo que necessitasse de menos viagens para transportar o volume total do combustível.
+
+Utilize 3 como aproximação para $\pi$.
+
+O modelo solicitado será o
+
+\begin{enumerate}[label=\Alph*)]
+  \item IV.
+  \item III.
+  \item I.
+  \item II.
+  \item V.
+\end{enumerate}
+\label{qe61}
+\end{blocoquestao}
+
+% ===== Questão 62 - [SAS/01/2024] - Questão 153 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q153/01/2024]}}\label{qs62}
+
+Uma pessoa projetou um sistema de captação de água da chuva que direciona a água coletada para um reservatório cilíndrico. Para a implementação do projeto, essa pessoa fez uma pesquisa no comércio local por opções de reservatório desse formato. A tabela a seguir apresenta os cinco modelos encontrados por essa pessoa, bem como as suas dimensões.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Modelo} & \textbf{Diâmetro (em metro)} & \textbf{Altura (em metro)} \\ \hline
+I & 2{,}0 & 2{,}0 \\ \hline
+II & 2{,}0 & 2{,}2 \\ \hline
+III & 1{,}6 & 2{,}5 \\ \hline
+IV & 1{,}0 & 2{,}0 \\ \hline
+V & 2{,}0 & 1{,}0 \\ \hline
+\end{tabular}
+\end{center}
+
+Utilize 3 como valor aproximado para $\pi$.
+
+Sabendo-se que a pessoa pretende adquirir a opção com a maior capacidade volumétrica, qual deve ser o modelo de reservatório escolhido por ela?
+
+\begin{enumerate}[label=\Alph*)]
+  \item IV
+  \item III
+  \item I
+  \item II
+  \item V
+\end{enumerate}
+\label{qe62}
+\end{blocoquestao}
+
+% ===== Questão 63 - [SAS/04/2024] - Questão 175 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q175/04/2024]}}\label{qs63}
+
+Para uma festa de aniversário, serão encomendados copos personalizados de acordo com a temática do evento. Durante os preparativos, o aniversariante pesquisou alguns fornecedores e registrou cinco modelos de copos pelos quais se interessou, todos em formato de tronco de cone com um diâmetro de abertura igual a 10 cm, mas diferindo em relação à altura e às medidas da base. Observe, a seguir, as especificações desses parâmetros.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Modelo} & \textbf{Altura (cm)} & \textbf{Raio da base (cm)} \\ \hline
+1 & 10 & 4 \\ \hline
+2 & 13 & 3 \\ \hline
+3 & 14 & 2 \\ \hline
+4 & 14 & 3 \\ \hline
+5 & 15 & 2 \\ \hline
+\end{tabular}
+\end{center}
+
+Considere 3 como aproximação para $\pi$.
+
+Se o aniversariante deseja adquirir o tipo de copo que apresenta o maior volume, ele deverá optar pelo modelo
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3.
+  \item 5.
+  \item 4.
+  \item 1.
+  \item 2.
+\end{enumerate}
+\label{qe63}
+\end{blocoquestao}
+
+% ===== Questão 64 - [SAS/04/2024] - Questão 178 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q178/04/2024]}}\label{qs64}
+
+Devido à proibição do uso de caixas-d'água de amianto, a prefeitura de um município rural com 600 residências, cada uma com uma caixa-d'água desse material, solicitou verba ao governo do estado para a instalação de uma caixa-d'água comunitária. A medida foi traçada temporariamente a fim de evitar que a população ficasse desassistida até a substituição das caixas-d'água existentes por outras de material permitido.
+
+A caixa-d'água comunitária terá formato cilíndrico e volume 8\% maior que o de todas as caixas-d'água residenciais juntas, para eventuais emergências.
+
+Considerando que as residências do município contam com caixas-d'água de volume médio igual a 250 L, foi indicado um modelo com altura interna de 6 m para a caixa-d'água comunitária.
+
+Use 3 para aproximação de $\pi$.
+
+Com base nessas informações, o diâmetro interno da caixa-d'água comunitária deverá ser, em metros, de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5{,}8.
+  \item 9{,}0.
+  \item 6{,}0.
+  \item 2{,}9.
+  \item 3{,}0.
+\end{enumerate}
+\label{qe64}
+\end{blocoquestao}
+
+% ===== Questão 65 - [SAS/05/2024] - Questão 137 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q137/05/2024]}}\label{qs65}
+
+A figura a seguir representa um trator de rolo compactador que foi utilizado na pavimentação de uma via retilínea com 450 metros de extensão. Como a largura da via mede 4 metros, o trator realizou uma manobra de ida e uma de volta para cobrir toda a área.
+
+\begin{center}
+  \includegraphics[width=5.1cm]{figuras/SAS-05-2024-q137-enunciado.png}
+\end{center}
+
+Ao passar sobre toda a superfície durante o movimento do trator, o rolo compactador, com formato cilíndrico e diâmetro de 1{,}5 metro, assentou o pavimento de modo uniforme.
+
+Suponha que o rolo não tenha deslizado durante o assentamento e despreze a área de manobra utilizada pelo trator para mudar de um lugar para o outro.
+
+Utilize 3 como aproximação para $\pi$.
+
+Quantas voltas completas o rolo compactador realizou durante o assentamento do pavimento dessa via?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 400
+  \item 264
+  \item 200
+  \item 75
+  \item 50
+\end{enumerate}
+\label{qe65}
+\end{blocoquestao}
+
+% ===== Questão 66 - [SAS/06/2024] - Questão 147 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q147/06/2024]}}\label{qs66}
+
+Uma loja disponibiliza cinco modelos distintos de embalagem, sendo quatro deles em forma de prisma reto e um em forma de cilindro circular reto. Como todos os modelos de embalagem têm a mesma altura, os consumidores costumam analisar a área da base deles para saber se o objeto a ser embalado poderá ser acomodado. O formato e as dimensões da base de cada modelo de embalagem são os seguintes.
+
+\begin{itemize}
+\item Modelo I: quadrado de 12 cm de lado;
+\item Modelo II: retângulo de 8 cm por 12 cm;
+\item Modelo III: hexágono regular de 7 cm de lado;
+\item Modelo IV: círculo de 14 cm de diâmetro;
+\item Modelo V: triângulo equilátero de 16 cm de lado.
+\end{itemize}
+
+Um consumidor, após analisar os modelos disponíveis, percebeu que apenas o de maior área da base poderia acomodar o objeto que ele pretende embalar.
+
+Use 3 e 1{,}7 como aproximações para $\pi$ e $\sqrt{3}$, respectivamente.
+
+Nessas condições, o único modelo que esse consumidor pode escolher, garantindo que o objeto pretendido será acomodado, é o
+
+\begin{enumerate}[label=\Alph*)]
+  \item V.
+  \item IV.
+  \item III.
+  \item II.
+  \item I.
+\end{enumerate}
+\label{qe66}
+\end{blocoquestao}
+
+% ===== Questão 67 - [SAS/06/2024] - Questão 151 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q151/06/2024]}}\label{qs67}
+
+Um artesão fabrica peças decorativas em diversos formatos, sendo uma delas em forma de cilindro oblíquo, conforme indicado a seguir.
+
+\begin{center}
+  \includegraphics[width=8.0cm]{figuras/SAS-06-2024-q151-enunciado.png}
+\end{center}
+
+Atendendo às solicitações dos clientes, esse artesão modificará o formato dessa peça para um cilindro reto, mantendo o seu volume inicial. Além dessa modificação, haverá também um aumento de 20\% no raio da base.
+
+Use 3 como aproximação para $\pi$ e 1{,}4 como aproximação para $\sqrt{2}$.
+
+Para manter o volume, a altura aproximada da peça modificada deverá ser, em centímetro, de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2{,}24.
+  \item 5{,}56.
+  \item 7{,}78.
+  \item 8{,}96.
+  \item 9{,}44.
+\end{enumerate}
+\label{qe67}
+\end{blocoquestao}
+
+% ===== Questão 68 - [SAS/06/2024] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q177/06/2024]}}\label{qs68}
+
+Uma empresa fabrica tonéis em formato perfeitamente cilíndrico, seguindo um padrão estético em que o diâmetro da base é o dobro da altura do tonel. Além disso, para facilitar o transporte, adotou-se como volume máximo padronizado o valor de 375 decímetros cúbicos para cada tonel.
+
+Considere 3 como aproximação para $\pi$.
+
+A altura máxima, em metro, que os tonéis podem ter é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}3.
+  \item 0{,}5.
+  \item 0{,}7.
+  \item 1{,}1.
+  \item 1{,}2.
+\end{enumerate}
+\label{qe68}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 69 - [Bernoulli/00/2023] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q136/00/2023]}}\label{qs69}
+O álcool 70\% é um desinfetante que contém álcool etílico e água. Ele possui concentração ótima para o efeito bactericida, porque a desnaturação das proteínas do microrganismo faz-se mais eficientemente na presença da água, pois esta facilita a entrada do álcool na bactéria e também retarda a volatilização do álcool, permitindo maior tempo de contato.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.foodsafetybrazil.org\textgreater{}. Acesso em: 21 jul. 2019 (Adaptação).\end{flushright}
+
+O responsável pela limpeza de uma escola, ao ler as informações do texto anterior, decide diluir todo o álcool 77\% que a escola possui para melhorar sua eficiência e rendimento. Seu objetivo é obter álcool 70\% adicionando água ao álcool 77\%. Ele usará um recipiente em formato cilíndrico de altura 20 cm e raio da base 8 cm para fazer a diluição. Ao despejar todo o álcool no recipiente, observou que o líquido atingia a altura de 15 cm.
+
+Qual volume de água, em mL, o responsável deverá adicionar ao álcool 77\% para obter o álcool na concentração desejada?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12{,}8$\pi$
+  \item 51{,}2$\pi$
+  \item 96{,}0$\pi$
+  \item 128{,}0$\pi$
+  \item 192{,}0$\pi$
+\end{enumerate}
+\label{qe69}
+\end{blocoquestao}
+
+% ===== Questão 70 - [Bernoulli/00/2023] - Questão 147 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q147/00/2023]}}\label{qs70}
+Uma transportadora possui em sua frota cinco caminhões que são utilizados para abastecimento de cisternas em regiões de difícil acesso. Esses caminhões têm os tanques em formato cilíndrico com as dimensões (diâmetro e comprimento) especificadas na tabela a seguir:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Caminhão} & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} \\ \hline
+Diâmetro (m) & 2{,}4 & 2{,}8 & 2{,}0 & 1{,}6 & 3{,}0 \\ \hline
+Comprimento (m) & 14 & 12 & 18 & 20 & 10 \\ \hline
+\end{tabular}
+\end{center}
+
+Dessa maneira, entre as opções presentes na transportadora, o caminhão que possui a maior capacidade de armazenamento de água em seu tanque é o
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 2.
+  \item 3.
+  \item 4.
+  \item 5.
+\end{enumerate}
+\label{qe70}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 71 - [Bernoulli/00/2023] - Questão 153 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q153/00/2023]}}\label{qs71}
+Em uma fábrica de autopeças, para diminuir o desgaste, um determinado componente é revestido por uma camada de tinta metálica. Sabe-se que esse componente é formado por peças cilíndricas circulares retas do tipo A e do tipo B, de alturas iguais a 8 cm cada, sendo que os diâmetros são de 20 cm e de 4 cm, respectivamente. O componente montado e o detalhamento das peças são apresentados a seguir:
+
+Componente montado
+
+\begin{center}
+  \includegraphics[width=7.4cm]{figuras/Bernoulli-00-2023-q153-enunciado.png}
+\end{center}
+
+Sabe-se que a espessura da camada de tinta é desprezível e que todo o componente será revestido, com exceção das áreas de contato entre as peças do tipo A e do tipo B.
+
+Dessa maneira, a área revestida em cm$^{2}$ é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 736$\pi$.
+  \item 776$\pi$.
+  \item 1\,512$\pi$.
+  \item 1\,560$\pi$.
+  \item 1\,576$\pi$.
+\end{enumerate}
+\label{qe71}
+\end{blocoquestao}
+
+% ===== Questão 72 - [Bernoulli/07/2023] - Questão 178 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q178/07/2023]}}\label{qs72}
+Joana comprou um pote de balas para presentear sua amiga. As balas vieram em um pote cilíndrico de diâmetro da base de 8 cm e altura medindo 10 cm e, para a embalagem do presente, ela comprou, via internet, uma caixa com formato de um paralelepípedo reto retângulo de base quadrada e com a mesma altura do cilindro. Antes de receber a caixa e embalar o pote de balas, no entanto, Joana estava preocupada em verificar se a caixa ficaria com muito espaço vazio ou se o pote de balas seria comportado de maneira justa.
+
+Sabendo que a aresta da base da caixa é 1 mm maior que o diâmetro do pote de balas e considerando $\pi = 3{,}1$, Joana decidiu verificar qual a porcentagem que o volume do pote cilíndrico ocuparia do volume da caixa, desconsiderando a espessura da embalagem.
+
+A porcentagem encontrada por Joana foi de, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 33{,}1\%.
+  \item 49{,}6\%.
+  \item 61{,}1\%.
+  \item 65{,}6\%.
+  \item 75{,}6\%.
+\end{enumerate}
+\label{qe72}
+\end{blocoquestao}
+
+% ===== Questão 73 - [Poliedro/01/2023] - Questão 176 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q176/01/2023]}}\label{qs73}
+Na consulta com um nutricionista esportivo, uma atleta foi orientada a tomar um suplemento pré-treino na forma de um shake que, quando preparado, tem volume igual a 400 mL (sem gelo). Após a consulta, a atleta foi até a loja em que os ingredientes para o shake são vendidos e aproveitou para comprar também o copo em que ela vai tomar a bebida. No estabelecimento, há cinco opções de copos cilíndricos, cujas dimensões estão indicadas no quadro a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Copo} & \textbf{Diâmetro (cm)} & \textbf{Altura (cm)} \\ \hline
+I & 6 & 10 \\ \hline
+II & 8 & 12 \\ \hline
+III & 7 & 12 \\ \hline
+IV & 10 & 8 \\ \hline
+V & 6 & 14 \\ \hline
+\end{tabular}
+\end{center}
+
+A atleta pretende adquirir um copo cuja capacidade seja a mais próxima possível do volume do shake, mas que também seja grande o suficiente para que ela possa servir integralmente a bebida preparada. Além disso, para os dias quentes, a atleta considera a possibilidade de acrescentar até 10 pedras de gelo no copo com o shake pronto, cada uma com 10 cm$^{3}$, o que não deve fazer com que a bebida transborde. Use 3 como aproximação para $\pi$.
+
+Nessas condições, qual deve ser o copo escolhido por ela?
+
+\begin{enumerate}[label=\Alph*)]
+  \item I
+  \item II
+  \item III
+  \item IV
+  \item V
+\end{enumerate}
+\label{qe73}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 74 - [Poliedro/03/2023] - Questão 158 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q158/03/2023]}}\label{qs74}
+Um estudo sobre a propagação do fogo nos incêndios que ocorrem em edifícios considera o volume de ar deslocado pelo movimento das portas existentes em todos os andares do edifício.
+
+A figura a seguir mostra o detalhe de dois quartos e um banheiro na planta do apartamento de um prédio residencial.
+
+\begin{center}
+  \includegraphics[width=8.9cm]{figuras/Poliedro-03-2023-q158-enunciado.png}
+\end{center}
+
+Sabe-se que a porta do banheiro mede 2{,}0 m por 0{,}8 m. Adote a aproximação $\pi = 3$ e considere que essa porta, inicialmente fechada, seja aberta até a posição ilustrada na planta.
+
+O volume, em m$^{3}$, de ar deslocado durante a abertura da porta do banheiro vale
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3{,}84.
+  \item 1{,}92.
+  \item 0{,}96.
+  \item 0{,}64.
+  \item 0{,}48.
+\end{enumerate}
+\label{qe74}
+\end{blocoquestao}
+
+% ===== Questão 75 - [Poliedro/04/2023] - Questão 138 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q138/04/2023]}}\label{qs75}
+Uma empresa de eventos fabrica convites no modelo de disco vinil. Os discos são idênticos e têm a mesma dimensão, com diâmetro de 12 centímetros e uma espessura de 1{,}5 centímetro. Os discos são armazenados na posição horizontal e em caixas retangulares com 60 centímetros de comprimento, 36 centímetros de largura e 15 centímetros de altura.
+
+Um cliente encomendou 8 caixas desses convites para uma festa e todos eles foram distribuídos a cada um dos seus convidados.
+
+Quantas pessoas, no máximo, esse cliente pode convidar?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 448
+  \item 600
+  \item 888
+  \item 1\,200
+  \item 3\,280
+\end{enumerate}
+\label{qe75}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 76 - [Somos/01/2023] - Questão 140 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q140/01/2023]}}\label{qs76}
+Uma forma de construir peças de metal ou de madeira é a usinagem de um cilindro da matéria-prima escolhida em um torno mecânico – equipamento industrial elétrico composto de um motor. Na ponta do motor, há um encaixe para a peça cilíndrica. À medida que a peça gira, o operário da máquina utiliza uma ferramenta afiada, que vai desgastando o material até produzir a forma desejada. Um mecânico recebeu o pedido de um objeto para ser usinado em um torno. O cliente deu a forma que deve ser girada em torno do eixo para formar o objeto. Ele precisa saber quanto material vai gastar para esse pedido. A forma está representada na imagem:
+
+\begin{center}
+  \includegraphics[width=10.1cm]{figuras/Somos-01-2023-q140-enunciado.png}
+\end{center}
+
+Considere 3 como aproximação para $\pi$.
+
+O volume final do sólido calculado pelo mecânico é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 970 cm$^{3}$.
+  \item 1\,265 cm$^{3}$.
+  \item 1\,640 cm$^{3}$.
+  \item 1\,965 cm$^{3}$.
+  \item 1\,815 cm$^{3}$.
+\end{enumerate}
+\label{qe76}
+\end{blocoquestao}
+
+% ===== Questão 77 - [Somos/02/2023] - Questão 141 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q141/02/2023]}}\label{qs77}
+Marta gostaria de saber o volume de um jarro cilíndrico que possui em sua casa, porém só dispõe de uma régua graduada em centímetros. Utilizando a régua, ela mediu as dimensões do jarro e obteve 8 cm para o diâmetro e 30 cm para a altura.
+
+Considere 3 como aproximação para $\pi$.
+
+Qual é o volume aproximado, em litro, do jarro?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}4
+  \item 5{,}8
+  \item 14{,}4
+  \item 1\,440
+  \item 5\,760
+\end{enumerate}
+\label{qe77}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 78 - [Somos/02/2023] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q155/02/2023]}}\label{qs78}
+Uma academia está planejando a construção de uma piscina infantil em formato de cilindro reto, com medidas de 60 cm de altura e 1 m de raio. A administração do estabelecimento pretende revestir todo o interior da piscina com pastilhas quadradas de azulejo, de forma que o piso seja branco e a lateral colorida. As pastilhas escolhidas são vendidas em dois tipos de caixa:
+
+\begin{itemize}
+  \item Caixa do tipo 1: contém 500 pastilhas brancas medindo 5 cm $\times$ 5 cm
+  \item Caixa do tipo 2: contém 500 pastilhas coloridas medindo 5 cm $\times$ 5 cm
+\end{itemize}
+
+Use 3{,}14 como aproximação para $\pi$.
+
+Para revestir por completo a piscina respeitando as cores escolhidas, quantas caixas de pastilhas, no mínimo, a administração da academia deverá comprar?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3
+  \item 4
+  \item 5
+  \item 6
+  \item 7
+\end{enumerate}
+\label{qe78}
+\end{blocoquestao}
+
+% ===== Questão 79 - [Somos/05/2023] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q163/05/2023]}}\label{qs79}
+O reservatório cilíndrico de um caminhão-tanque usado para transportar combustíveis possui base circular com diâmetro medindo 3{,}2 metros e 9 metros de comprimento. Ao carregar determinado tipo de combustível, o tanque não pode ficar cheio, sendo recomendado manter o espaço livre com 80 cm de altura em relação ao seu ponto mais alto.
+
+\begin{center}
+  \includegraphics[width=8.3cm]{figuras/Somos-05-2023-q163-enunciado.png}
+\end{center}
+
+O volume máximo recomendável a ser transportado é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item $21{,}6\pi$ m$^{3}$.
+  \item $17{,}28\pi$ m$^{3}$.
+  \item $(23{,}04\pi)$ m$^{3}$.
+  \item $(2{,}88\sqrt{3} + 19{,}2\pi)$ m$^{3}$.
+  \item $(5{,}76\sqrt{3} + 15{,}36\pi)$ m$^{3}$.
+\end{enumerate}
+\label{qe79}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 80 - [SAS/01/2023] - Questão 175 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q175/01/2023]}}\label{qs80}
+Uma indústria fabricante de óleo vegetal armazena o produto em latas cilíndricas com altura e diâmetro medindo, respectivamente, 15 cm e 6 cm. O modelo de máquina de envase dessa indústria produz e embala o equivalente a 121{,}5 L de óleo vegetal por hora. Sabe-se que há três máquinas desse tipo funcionando simultaneamente na linha de produção dessa indústria.
+
+Considere 3 como valor aproximado para $\pi$.
+
+Quantas latas de óleo vegetal são envasadas por hora nessa indústria?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 180
+  \item 225
+  \item 300
+  \item 405
+  \item 900
+\end{enumerate}
+\label{qe80}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 81 - [SAS/02/2023] - Questão 141 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q141/02/2023]}}\label{qs81}
+O torneamento é um processo utilizado para se fabricar peças com superfícies arredondadas, como polias e pinos. Uma tornearia recebeu uma encomenda para produzir 1\,000 unidades da peça de aço-carbono representada na figura a seguir.
+
+\begin{center}
+  \includegraphics[width=3.2cm]{figuras/SAS-02-2023-q141-enunciado.png}
+\end{center}
+
+A peça encomendada é composta de dois cilindros maciços de aço-carbono: um com 2 cm de diâmetro e 1 cm de altura e o outro com 1 cm de diâmetro e 6 cm de altura.
+
+Considere que a densidade do aço-carbono utilizado na confecção das peças é de 7{,}9 g/cm$^{3}$ e utilize 3 como aproximação para $\pi$.
+
+A massa de aço-carbono necessária para a produção dessa encomenda é, em kg, de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 59{,}25.
+  \item 47{,}25.
+  \item 35{,}55.
+  \item 30{,}00.
+  \item 23{,}70.
+\end{enumerate}
+\label{qe81}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 82 - [SAS/02/2023] - Questão 157 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q157/02/2023]}}\label{qs82}
+Uma distribuidora de GLP (gás liquefeito de petróleo) encomendou um tanque esférico a uma fábrica, semelhante ao apresentado na figura a seguir. O tanque encomendado deve ter capacidade para armazenar 13\,500 m$^{3}$ de gás.
+
+\begin{center}
+  \includegraphics[width=8.6cm]{figuras/SAS-02-2023-q157-enunciado1.png}
+\end{center}
+
+A fábrica em que o tanque foi encomendado possui a maior parte dos materiais necessários para a confecção dele, com exceção das chapas que formam o costado (superfície) do tanque. Utilize 3 como valor aproximado para $\pi$.
+
+A quantidade, em m$^{2}$, de chapas que deve ser comprada para a confecção do costado do tanque é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 180.
+  \item 675.
+  \item 900.
+  \item 2\,700.
+  \item 10\,125.
+\end{enumerate}
+\label{qe82}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 83 - [SAS/04/2023] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q168/04/2023]}}\label{qs83}
+A tabela a seguir mostra a previsão do governo brasileiro da quantidade de algumas frutas, em milhares de toneladas, que os produtores do país exportarão no biênio 2031/2032.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Frutas} & \textbf{Mil toneladas} & \textbf{\% de acréscimo em relação ao período 2021/2022} \\ \hline
+Manga & 436 & 51{,}7 \\ \hline
+Melão & 348 & 33{,}8 \\ \hline
+Banana & 140 & 25{,}6 \\ \hline
+Maçã & 105 & 30{,}6 \\ \hline
+Uva & 110 & 38{,}1 \\ \hline
+Mamão & 70 & 34{,}0 \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https://www.gov.br. Acesso em: 11 mar. 2023. (adaptada)\end{flushright}
+
+Considerando-se apenas a fruta que terá menos exportações, o aumento médio de exportações por biênio, a partir do período 2023/2024, necessário para atingir a previsão do governo, deve ser, aproximadamente, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1\,776{,}12 t.
+  \item 3\,552{,}24 t.
+  \item 7\,000{,}00 t.
+  \item 10\,447{,}76 t.
+  \item 14\,000{,}00 t.
+\end{enumerate}
+\label{qe83}
+\end{blocoquestao}
+
+% ===== Questão 84 - [Poliedro/02/2022] - Questão 159 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q159/02/2022]}}\label{qs84}
+Ao arrumar as suas ferramentas, um marceneiro encontrou duas latas cilíndricas sobre uma prateleira, a maior vazia e a menor completamente cheia de pregos. Ele pesou as latas na condição em que foram encontradas, depois passou os pregos da lata menor para a maior e, em seguida, pesou a lata menor vazia. Na sequência, o marceneiro mediu a altura e o diâmetro das latas e preencheu uma tabela com os valores encontrados. Porém, como não tinha mais pregos, ele não pôde preenchê-la completamente.
+
+\begin{center}
+  \includegraphics[width=10.2cm]{figuras/Poliedro-02-2022-q159-enunciado.png}
+\end{center}
+
+Com base nessas informações, pode-se estimar que o valor, em quilograma, que preenche corretamente a lacuna da tabela vale
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3{,}82.
+  \item 3{,}75.
+  \item 3{,}70.
+  \item 3{,}63.
+  \item 2{,}55.
+\end{enumerate}
+\label{qe84}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 85 - [Poliedro/05/2022] - Questão 152 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q152/05/2022]}}\label{qs85}
+Uma empresa petroquímica utiliza um reservatório cilíndrico para armazenar determinado reagente químico líquido fundamental em sua produção. Esse reservatório tem raio da base igual a 20 m e altura igual a 50 m. Adote a aproximação $\pi\cong3$.
+
+A capacidade, em litro, desse reservatório é de, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item $2\cdot10^4$.
+  \item $2\cdot10^7$.
+  \item $6\cdot10^4$.
+  \item $6\cdot10^6$.
+  \item $6\cdot10^7$.
+\end{enumerate}
+\label{qe85}
+\end{blocoquestao}
+% ===== Questão 86 - [SAS/01/2022] - Questão 178 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q178/01/2022]}}\label{qs86}
+Uma fábrica de bebidas realizou uma votação para a escolha do novo modelo de embalagem dos sucos produzidos. A embalagem original tem a forma de um paralelepípedo reto-retângulo de dimensões 6 cm $\times$ 8 cm $\times$ 12 cm. A ideia da votação foi uma estratégia de marketing para engajar o público e, assim, aumentar as vendas. A votação foi realizada entre cinco modelos de embalagem que a fábrica possuía à disposição. A tabela a seguir traz o formato dos modelos de embalagem disponíveis e as suas respectivas dimensões.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Modelo} & \textbf{Formato} & \textbf{Dimensões} \\ \hline
+1 & Cubo & 16 cm de aresta \\ \hline
+2 & Cubo & 18 cm de aresta \\ \hline
+3 & Cubo & 24 cm de aresta \\ \hline
+4 & Cilindro & 8 cm de diâmetro $\times$ 9 cm de altura \\ \hline
+5 & Cilindro & 8 cm de diâmetro $\times$ 12 cm de altura \\ \hline
+\end{tabular}
+\end{center}
+
+Sabe-se que o modelo escolhido na votação foi aquele que apresentava a mesma capacidade da embalagem original. Considere 3 como aproximação para $\pi$.
+
+Dessa forma, o modelo de embalagem escolhido na votação foi o de número
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 2.
+  \item 3.
+  \item 4.
+  \item 5.
+\end{enumerate}
+\label{qe86}
+\end{blocoquestao}
+
+% ===== Questão 87 - [SAS/02/2022] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q168/02/2022]}}\label{qs87}
+Um agricultor contratou uma empresa de transporte de água para encher os dois reservatórios de sua fazenda, que estão completamente vazios. Um reservatório tem formato cilíndrico e outro tem formato de um paralelepípedo, e as dimensões de cada um estão indicadas nas figuras a seguir.
+
+\begin{center}
+  \includegraphics[width=8.5cm]{figuras/SAS-02-2022-q168-enunciado.png}
+\end{center}
+
+A empresa contratada pelo agricultor possui caminhões-pipas com capacidade máxima de 3\,000 L, 6\,000 L e 7\,000 L e, a fim de economizar combustível, ela realiza o transporte utilizando o menor número de caminhões possível, com cada um deles operando em sua capacidade máxima. Utilize 3 como aproximação para $\pi$.
+
+Para transportar o volume de água necessário para encher os reservatórios do agricultor, o número de caminhões-pipas utilizados por essa empresa será
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4, um de 3\,000 L e três de 6\,000 L.
+  \item 3 de 7\,000 L.
+  \item 3 de 3\,000 L.
+  \item 2 de 6\,000 L.
+  \item 2, um de 3\,000 L e outro de 6\,000 L.
+\end{enumerate}
+\label{qe87}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 88 - [SAS/03/2022] - Questão 165 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q165/03/2022]}}\label{qs88}
+As caixas de gordura são de grande importância para o sistema hidráulico, pois previnem entupimentos causados por materiais vindos da cozinha. Um mestre de obras instalará uma caixa de gordura em formato cilíndrico e possui duas opções de mesma altura à disposição: A e B. A caixa A possui 1\,960 cm$^{3}$ de volume, enquanto a caixa B possui volume de 7\,840 cm$^{3}$.
+
+Se R denota o raio da base da caixa A, o raio da base da caixa B é dado por
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{R}{2}$
+  \item $\dfrac{R}{4}$
+  \item 2R
+  \item 4R
+  \item 16R
+\end{enumerate}
+\label{qe88}
+\end{blocoquestao}
+
+% ===== Questão 89 - [SAS/05/2022] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q163/05/2022]}}\label{qs89}
+Uma pessoa cultiva algumas hortaliças em vasos cilíndricos de 5 cm de raio da base e, para evitar o escoamento em excesso da água utilizada no processo de rega, comprou pratos para apoiá-los em cima. Os pratos possuem formato cilíndrico de 16 cm de diâmetro e de 3 cm de altura e, após o apoio dos vasos, são preenchidos completamente com areia.
+
+Utilize 3 como aproximação para $\pi$.
+
+O volume de areia utilizado em cada prato é, em cm$^{3}$, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 225.
+  \item 324.
+  \item 351.
+  \item 576.
+  \item 801.
+\end{enumerate}
+\label{qe89}
+\end{blocoquestao}
+
+% ===== Questão 90 - [SAS/05/2022] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q179/05/2022]}}\label{qs90}
+Uma empresa é responsável por produzir recipientes plásticos para o armazenamento de líquidos. Essa empresa deseja produzir uma garrafa de formato cilíndrico cuja medida da altura seja igual a seis vezes a medida do raio da base. Além disso, a equipe de design exige que o rótulo que envolve – completamente e em uma única volta – a superfície lateral dessa garrafa tenha, no mínimo, 12 cm de comprimento e que o volume da garrafa seja de, no máximo, 2\,250 mL.
+
+Considere que r é a medida, em centímetro, do raio da base do cilindro que dará forma à garrafa e utilize 3 como valor aproximado para $\pi$.
+
+Para a exigência da equipe de design ser atendida, o mais amplo intervalo numérico ao qual r deve pertencer é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2 $\leq$ r $\leq$ 5.
+  \item 5 $\leq$ r $\leq$ 6.
+  \item 2 $\leq$ r $\leq$ 12.
+  \item 6 $\leq$ r $\leq$ 18.
+  \item 12 $\leq$ r $\leq$ 18.
+\end{enumerate}
+\label{qe90}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 91 - [SAS/06/2022] - Questão 157 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q157/06/2022]}}\label{qs91}
+Para encher uma cisterna de 40\,000 L de capacidade, o proprietário de uma casa contratou uma empresa de abastecimento de água que dispõe de caminhões-pipa com reservatório na forma de um cilindro de 8 m de comprimento e de 1 m de raio da base. Essa empresa envia de uma só vez a quantidade mínima de caminhões-pipa necessária para o abastecimento. Utilize 3 como aproximação para $\pi$.
+
+Considerando que a cisterna estava completamente vazia, a quantidade de caminhões-pipa enviados pela empresa para um abastecimento completo foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 2.
+  \item 13.
+  \item 14.
+  \item 17.
+\end{enumerate}
+\label{qe91}
+\end{blocoquestao}
+
+% ===== Questão 92 - [Somos/01/2022] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q180/01/2022]}}\label{qs92}
+Para sustentar o teto de um estacionamento, serão utilizadas colunas de concreto em forma cilíndrica com 3 metros de altura. O revestimento externo das colunas será feito enrolando-se chapas retangulares de madeira flexível. As chapas de madeira são vendidas a R\$ 25{,}00 o m$^{2}$.
+
+Use 3 como aproximação para o valor de $\pi$.
+
+O gasto mínimo com madeira, em reais, para cada coluna em função da medida X de seu raio, em m, pode ser calculada por
+
+\begin{enumerate}[label=\Alph*)]
+  \item 75X$^{2}$
+  \item 225X$^{2}$
+  \item 450X
+  \item 75X$^{2}$ + 450X
+  \item 150X$^{2}$ + 450X
+\end{enumerate}
+\label{qe92}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 93 - [Somos/04/2022] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q148/04/2022]}}\label{qs93}
+Um arquiteto, ao elaborar o projeto de uma piscina, precisa acrescentar ao orçamento a quantidade de caminhões pipa necessários para enchê-la. De acordo com o croqui elaborado, essa piscina terá o formato mostrado na figura abaixo. Ela será composta por duas partes: uma mais rasa, no formato de um semicilindro, e outra no formato de um tronco de prisma reto.
+
+\begin{center}
+  \includegraphics[width=6.0cm]{figuras/Somos-04-2022-q148-enunciado.png}
+\end{center}
+
+Considere 3{,}14 como aproximação para $\pi$.
+
+Quantos caminhões pipa de 10\,000 litros, pelo menos, serão necessários para encher a piscina totalmente?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4 caminhões.
+  \item 5 caminhões.
+  \item 9 caminhões.
+  \item 42 caminhões.
+  \item 85 caminhões.
+\end{enumerate}
+\label{qe93}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 94 - [Poliedro/01/2021] - Questão 65 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q65/01/2021]}}\label{qs94}
+Vasos de pressão são reservatórios, com tipos, dimensões e finalidades diferentes, essenciais para os processos industriais que envolvam a utilização de fluidos ou gases, devendo ser projetados para resistir com segurança a pressões internas diferentes da pressão normal do ambiente, preservando os fluidos e gases em seu interior.
+
+\begin{flushright}\footnotesize Disponível em: https://www.rwengenharia.eng.br. Acesso em: 15 jul. 2020.\end{flushright}
+
+A imagem mostra um vaso de pressão composto de uma parte central, com formato de cilindro circular reto, e duas extremidades semiesféricas idênticas acopladas. A parte cilíndrica desse vaso tem altura interna de 240 cm, e cada semiesfera acoplada tem raio interno de 60 cm.
+
+\begin{center}
+  \includegraphics[width=7cm]{figuras/Poliedro-01-2021-q65-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: https://assets.centralindex.com. Acesso em: 1º set. 2020.\end{flushright}
+
+Um segundo modelo de vaso de pressão tem formato apenas de cilindro circular reto, com raio da base medindo 80 cm internamente, e tem a mesma capacidade de armazenamento do vaso de pressão mostrado na imagem.
+
+A altura interna, em centímetro, desse segundo modelo de vaso de pressão é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 320.
+  \item 270.
+  \item 225.
+  \item 180.
+  \item 135.
+\end{enumerate}
+\label{qe94}
+\end{blocoquestao}
+% ===== Questão 95 - [Poliedro/03/2021] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q142/03/2021]}}\label{qs95}
+Um reservatório de água com formato de cilindro circular reto apresenta, internamente, 8 m de altura e 3 m de diâmetro da base. Inicialmente vazio, esse reservatório começou a ser preenchido com água às 11 h, por meio de uma mangueira de vazão constante. Exatamente às 16 h, o reservatório ficou completamente cheio.
+
+Utilize 3 como aproximação para $\pi$.
+
+O volume de água contido no reservatório às 13h30min era igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 9 m$^3$.
+  \item 27 m$^3$.
+  \item 36 m$^3$.
+  \item 54 m$^3$.
+  \item 108 m$^3$.
+\end{enumerate}
+\label{qe95}
+\end{blocoquestao}
+% ===== Questão 96 - [Somos/04/2021] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q142/04/2021]}}\label{qs96}
+Betina trabalha em uma empresa com 60 funcionários e todos eles bebem café, o que sempre resulta em uma fila para encher as canecas na hora do lanche. Ela encontrou o manual da única cafeteira do seu serviço e descobriu que o fluxo de café que saia da máquina era de 24 mL por segundo. Ela também observou que todas as canecas do seu serviço eram cilíndricas, com raio interno igual a 3 cm e altura interna igual a 8 cm, mas que as pessoas só enchiam a caneca até 80\% da altura para não transbordar o café. Considere que na hora do lanche a máquina de café não pare de funcionar e que não haja perda de café entre as trocas de canecas.
+
+Considere 3 como aproximação para $\pi$.
+
+Quanto tempo será necessário para que todos os funcionários encham suas canecas uma única vez na hora do lanche?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4 minutos e 48 segundos
+  \item 6 minutos
+  \item 7 minutos e 12 segundos
+  \item 9 minutos
+  \item 11 minutos e 15 segundos
+\end{enumerate}
+\label{qe96}
+\end{blocoquestao}
+% ===== Questão 97 - [Somos/04/2021] - Questão 173 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q173/04/2021]}}\label{qs97}
+Uma empresa de tintas vende seus produtos em latas cilíndricas contendo 6 L. Atualmente, as latas possuem 20 cm de altura. Visando economizar na produção do rótulo dessas embalagens, a empresa deseja reduzir sua área lateral sem alterar o raio do cilindro. Cada rótulo, que preenche toda a área lateral da embalagem, custa R\$ 0{,}02 por cm$^2$.
+
+Considere 3 como aproximação para $\pi$.
+
+Sabendo que o volume final da nova lata deve ser no mínimo 75\% do volume original, qual será o menor valor possível pago no novo rótulo das embalagens?
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 18{,}00
+  \item R\$ 24{,}00
+  \item R\$ 30{,}00
+  \item R\$ 36{,}00
+  \item R\$ 90{,}00
+\end{enumerate}
+\label{qe97}
+\end{blocoquestao}
+% ===== Questão 98 - [Somos/06/2021] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q145/06/2021]}}\label{qs98}
+A administração de um prédio residencial com 400 moradores, localizado em uma cidade que enfrenta um período de racionamento do uso de água, decidiu por colocar uma caixa-d'água adicional, com capacidade para suprir a demanda média do prédio por dois dias. Essa demanda é de, aproximadamente, 100 L de água por morador por dia. Uma área de 3 m x 3 m foi delimitada para que uma caixa-d'água de formato cilíndrico seja instalada, aproveitando-se a maior área possível.
+
+Considere 3 como aproximação para $\pi$.
+
+Qual é, aproximadamente, a altura mínima que a caixa-d'água deverá ter para suprir a demanda de água do prédio por dois dias?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2{,}97 m
+  \item 4{,}45 m
+  \item 5{,}93 m
+  \item 8{,}89 m
+  \item 11{,}85 m
+\end{enumerate}
+\label{qe98}
+\end{blocoquestao}
+% ===== Questão 99 - [SAS/01/2021] - Questão 170 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q170/01/2021]}}\label{qs99}
+A pedido dos compradores, um fabricante de embalagens metálicas com formato cilíndrico de 10 cm de altura e 2{,}5 cm de raio da base modificará o volume do atual modelo produzido, fazendo com que a altura permaneça inalterada. Para não haver desperdício de material, visto que já existia um estoque de embalagens produzidas, decidiu-se que a superfície lateral das novas embalagens será feita a partir da junção das superfícies laterais de duas embalagens do atual modelo, como mostra a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=8cm]{figuras/SAS-01-2021-q170-enunciado.png}
+\end{center}
+
+Considere 3 como aproximação para $\pi$.
+
+Dessa forma, qual será o volume, em cm$^3$, das embalagens no novo modelo?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 150{,}0
+  \item 187{,}5
+  \item 300{,}0
+  \item 375{,}0
+  \item 750{,}0
+\end{enumerate}
+\label{qe99}
+\end{blocoquestao}
+% ===== Questão 100 - [SAS/02/2021] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q177/02/2021]}}\label{qs100}
+Para plantar uma espécie de árvore, um jardineiro usou 5 cm$^3$ de terra e preencheu até metade da altura de um vaso em formato cilíndrico. Com o crescimento da planta, ele precisou colocá-la em um vaso maior e optou por um com o mesmo formato e mesma profundidade, mas com o dobro do diâmetro da base. Além disso, com o crescimento das raízes, o jardineiro preencheu o novo vaso completamente com terra.
+
+Sabendo que toda a terra presente no antigo vaso foi reutilizada, a quantidade de terra adicional que o jardineiro utilizou para realizar a troca foi, em cm$^3$, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10.
+  \item 15.
+  \item 20.
+  \item 35.
+  \item 40.
+\end{enumerate}
+\label{qe100}
+\end{blocoquestao}
+% ===== Questão 101 - [SAS/05/2021] - Questão 144 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q144/05/2021]}}\label{qs101}
+Em um condomínio, há uma caixa-d'água de formato cilíndrico com raio da base de 2 m e altura de 5 m. Em determinado momento, essa caixa-d'água se encontrava vazia, e, a partir de então, uma bomba foi acionada para enchê-la. O gráfico a seguir mostra a vazão (V), em L/min, dessa bomba em função do tempo (t), em min.
+
+\begin{center}
+  \includegraphics[width=7cm]{figuras/SAS-05-2021-q144-enunciado.png}
+\end{center}
+
+A vazão de água jorrada pela bomba para dentro da caixa-d'água aumentou durante os primeiros vinte minutos e, após isso, diminuiu constantemente até atingir o valor zero no instante t, em que a caixa-d'água ficou completamente cheia.
+
+Utilize 3{,}14 como aproximação para $\pi$.
+
+O tempo, em minuto, necessário para que a caixa-d'água ficasse completamente cheia foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item 105.
+  \item 106.
+  \item 132.
+  \item 157.
+  \item 196.
+\end{enumerate}
+\label{qe101}
+\end{blocoquestao}
+% ===== Questão 102 - [SAS/05/2021] - Questão 161 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q161/05/2021]}}\label{qs102}
+Um produtor rural pretende construir silos cilíndricos retos de 5 m de diâmetro da base e 6 m de altura para armazenar sua produção de grãos. O produtor estima para a colheita deste ano 900 toneladas de grãos produzidos. Cada tonelada ocupa um volume de 0{,}75 m$^3$ dentro do silo.
+
+Utilize 3 como aproximação para $\pi$.
+
+Considerando a estimativa do produtor, o número mínimo de silos que ele deverá construir para armazenar toda a sua produção é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2.
+  \item 3.
+  \item 4.
+  \item 6.
+  \item 8.
+\end{enumerate}
+\label{qe102}
+\end{blocoquestao}
+% ===== Questão 103 - [SAS/05/2021] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q168/05/2021]}}\label{qs103}
+Em um sítio, há uma cisterna em formato cilíndrico reto cuja profundidade, em metro, é p. A fim de ampliar a capacidade de armazenamento de água, pretende-se construir uma segunda cisterna de mesmo formato, mas com raio da base 50\% maior que o da primeira. O objetivo dessa construção é, considerando as duas cisternas, possuir uma capacidade total de armazenamento de água 450\% maior.
+
+Dessa forma, a profundidade da segunda cisterna a ser construída deverá ser de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2p.
+  \item 3p.
+  \item 4p.
+  \item 5p.
+  \item 9p.
+\end{enumerate}
+\label{qe103}
+\end{blocoquestao}
+% ===== Questão 104 - [SAS/06/2021] - Questão 175 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q175/06/2021]}}\label{qs104}
+Uma pessoa deseja construir uma piscina de h = 1{,}8 m de profundidade, cuja vista superior seja a de um retângulo justaposto de dois semicírculos, conforme indica a figura. Como ela estava sem um instrumento mais preciso de medição, mediu as dimensões do espaço destinado à construção da piscina utilizando seus pés, colocando-os um após o outro sem espaço, e obteve 15 pés de largura e 36 pés de comprimento.
+
+\begin{center}
+  \includegraphics[width=7cm]{figuras/SAS-06-2021-q175-enunciado.png}
+\end{center}
+
+Usando uma régua escolar, essa pessoa percebeu que os seus pés medem 24 cm. Utilize 3 como aproximação para $\pi$.
+
+Sabendo que a piscina terá as mesmas dimensões do espaço onde será construída, o volume máximo de água, em litro, que essa piscina comportará é mais próximo de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 37,000.
+  \item 41,000.
+  \item 50,000.
+  \item 56,000.
+  \item 73,000.
+\end{enumerate}
+\label{qe104}
+\end{blocoquestao}
+% ===== Questão 105 - [Poliedro/Digital 05/2020] - Questão 147 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q147/Digital 05/2020]}}\label{qs105}
+Um bolo em formato de cilindro equilátero será servido aos convidados de uma festa. As fatias serão cortadas a partir do centro do bolo, e os planos dos cortes serão perpendiculares à base, conforme a imagem a seguir. O raio da base do bolo mede 10 cm.
+
+\begin{center}
+  \includegraphics[width=0.45\linewidth]{figuras/Poliedro-Digital-05-2020-q147-enunciado.png}
+\end{center}
+
+Cada fatia será servida em um prato plano e circular, de modo que um dos lados com formato de paralelogramo vai ficar apoiado sobre a louça e toda a superfície desse lado da fatia vai ficar em contato com o prato.
+
+Nessas condições, a medida do diâmetro do prato, em centímetro, deve ser, no mínimo, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item $10\sqrt{2}$.
+  \item $10\sqrt{5}$.
+  \item $20\sqrt{2}$.
+  \item 10.
+  \item 20.
+\end{enumerate}
+\label{qe105}
+\end{blocoquestao}
+% ===== Questão 106 - [SAS/02/2020] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q179/02/2020]}}\label{qs106}
+Um arquiteto projetou para seu cliente uma piscina circular cujo diâmetro mede 4 metros. Para satisfazer a profundidade solicitada, o arquiteto calculou que seriam necessários 12,000 litros de água para encher a piscina completamente.
+
+No entanto, o cliente pediu uma alteração no projeto: que a piscina fosse quadrada em vez de circular, de modo que o quadrado formado pela borda circunscrevesse o círculo da borda proposta inicialmente, mantendo a profundidade original.
+
+Considere $\pi = 3$.
+
+Quantos litros de água a mais serão necessários para satisfazer as especificações da nova piscina?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 24,000
+  \item 20,000
+  \item 16,000
+  \item 8,000
+  \item 4,000
+\end{enumerate}
+\label{qe106}
+\end{blocoquestao}
+% ===== Questão 107 - [SAS/04/2020] - Questão 173 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q173/04/2020]}}\label{qs107}
+Em uma determinada fábrica, são produzidos dois modelos cilíndricos de embalagens de batatas \textit{chips}, conforme indicados na figura a seguir.
+
+\begin{center}
+  \includegraphics[width=0.4\linewidth]{figuras/SAS-04-2020-q173-enunciado.png}
+\end{center}
+
+A capacidade de armazenamento é a mesma em ambos os modelos. Entretanto, o diâmetro da base das embalagens do modelo 1 mede 6{,}3 cm, enquanto o diâmetro da base das embalagens do modelo 2 mede 5{,}6 cm.
+
+A razão entre a altura das embalagens do modelo 2 e a das do modelo 1 é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{1}{8}$
+  \item $\dfrac{64}{81}$
+  \item $\dfrac{8}{9}$
+  \item $\dfrac{9}{8}$
+  \item $\dfrac{81}{64}$
+\end{enumerate}
+\label{qe107}
+\end{blocoquestao}
+% ===== Questão 108 - [SAS/05/2020] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q145/05/2020]}}\label{qs108}
+Para a construção de quatro pilares de sustentação de uma casa, um engenheiro propôs a utilização de peças pré-moldadas cilíndricas, baseando-se no modelo indicado na figura a seguir.
+
+\begin{center}
+  \includegraphics[width=0.25\linewidth]{figuras/SAS-05-2020-q145-enunciado.png}
+\end{center}
+
+De acordo com as especificações do fabricante, essas peças cilíndricas devem ser encaixadas, uma sobre a outra, até que a altura desejada seja atingida, e, em seguida, deve-se preencher com concreto o núcleo de cada pilar formado.
+
+Considere que as peças pré-moldadas possuem 20 cm de altura -- desconsiderando a fuga para o encaixe -- por 26 cm de largura e que a parede de cada uma delas tem 3 cm de espessura.
+
+Considere 3 como aproximação para $\pi$.
+
+Sabendo que, para a construção de cada pilar, serão necessárias 11 peças pré-moldadas, o volume aproximado de concreto, em m$^3$, que será utilizado para preencher o núcleo dos quatro pilares é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}006.
+  \item 0{,}010.
+  \item 0{,}066.
+  \item 0{,}264.
+  \item 0{,}448.
+\end{enumerate}
+\label{qe108}
+\end{blocoquestao}
+% ===== Questão 109 - [SAS/06/2020] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q155/06/2020]}}\label{qs109}
+Uma pessoa montou um porta-objetos utilizando duas latas de metal com formato de cilindro circular reto, conforme ilustra a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=0.22\linewidth]{figuras/SAS-06-2020-q155-enunciado.png}
+\end{center}
+
+A lata externa tem 16 cm de diâmetro e 10 cm de altura, enquanto a lata interna tem 5 cm a mais de altura e 6 cm a menos de diâmetro.
+
+Essa pessoa irá decorar seu novo porta-objetos com um tecido que recobre totalmente a superfície lateral externa de ambas as latas, sem haver sobreposição ou excesso de tecido.
+
+Utilize 3 como aproximação para $\pi$.
+
+A área total, em centímetro quadrado, do tecido a ser utilizado é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 660.
+  \item 930.
+  \item 1,197.
+  \item 1,464.
+  \item 1,950.
+\end{enumerate}
+\label{qe109}
+\end{blocoquestao}
+% ===== Questão 110 - [SAS/07/2020] - Questão 140 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q140/07/2020]}}\label{qs110}
+Em um final de semana, a mãe de uma criança permitiu que ela brincasse em uma piscina de plástico em formato cilíndrico cuja base tem 0{,}80 m de raio e cuja profundidade mede 0{,}50 m. Para iniciar a brincadeira, a criança encheu a piscina, inicialmente vazia, utilizando um balde com capacidade para 5 litros. A cada 25 segundos, a criança enchia o balde e despejava toda a água presente nele dentro da piscina.
+
+Sabe-se que, seguindo as recomendações de sua mãe, a criança encheu a piscina até que a água atingisse a metade da profundidade desta e que ela só poderia entrar na água a partir das 8h.
+
+Utilize 3 como aproximação para $\pi$ e considere desprezível o tempo de retorno da criança para encher o balde novamente.
+
+A que horas, no máximo, a criança teve que começar a encher a piscina para que pudesse entrar na água, exatamente, às 8h?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 7h47min
+  \item 7h20min
+  \item 6h40min
+  \item 6h20min
+  \item 4h40min
+\end{enumerate}
+\label{qe110}
+\end{blocoquestao}
+% ===== Questão 111 - [SAS/07/2020] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q163/07/2020]}}\label{qs111}
+Um reservatório de água em formato cilíndrico começou a ser preenchido às 6h e ficou completamente cheio às 11h. Sabe-se que esse reservatório estava inicialmente vazio, que a sua base possui 10 m de diâmetro e que ele possui 15 m de altura.
+
+Adote 3 como aproximação para $\pi$.
+
+Considerando que o preenchimento desse reservatório ocorreu de forma linear, o volume de água presente nele, em m$^3$, às 8h30min era de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 168{,}75.
+  \item 187{,}50.
+  \item 225{,}00.
+  \item 562{,}50.
+  \item 843{,}75.
+\end{enumerate}
+\label{qe111}
+\end{blocoquestao}
+% ===== Questão 112 - [SAS/07/2020] - Questão 176 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q176/07/2020]}}\label{qs112}
+As especificações impressas na embalagem de uma forma de bolo cujo raio do furo central mede 4 cm informam que ela possui 24 cm de diâmetro e 8 cm de altura.
+
+Considere que tanto a forma quanto o furo central têm o formato de um cilindro circular reto e possuem a mesma altura.
+
+Adote 3 como uma aproximação para $\pi$.
+
+Qual é, aproximadamente, o volume, em litro, dessa forma?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}0
+  \item 1{,}5
+  \item 3{,}0
+  \item 4{,}5
+  \item 13{,}5
+\end{enumerate}
+\label{qe112}
+\end{blocoquestao}
+% ===== Questão 113 - [Poliedro/01/2019] - Questão 59 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q59/01/2019]}}\label{qs113}
+Um galão de água tem a forma de um cilindro circular reto (sem considerar o gargalo) e possui as seguintes dimensões:
+
+\begin{center}
+\begin{tabular}{|l|c|}
+\hline
+Diâmetro da base do galão & 280 mm \\ \hline
+Altura do galão sem o gargalo & 325 mm \\ \hline
+\end{tabular}
+\end{center}
+
+Depois de aberto, esse galão é colocado de cabeça para baixo sobre o bebedouro, de modo que uma pequena parte da água escorre do galão para o interior do bebedouro, preenchendo-o completamente. Nesse momento, é possível observar bolhas atravessando a coluna de água até a região superior do recipiente, que fica ocupada pela coluna de ar, conforme mostrado na figura a seguir.
+
+\begin{center}
+  \includegraphics[width=0.3\linewidth]{figuras/Poliedro-01-2019-q59-enunciado.png}
+\end{center}
+
+Considere que, após colocar um galão como esse sobre um bebedouro, uma pessoa observou que uma coluna de ar com 2 cm de altura se formou no interior do galão.
+
+Sendo assim, dado que $\pi \cong \dfrac{22}{7}$, o volume da coluna de ar no interior do galão é de, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}1 L.
+  \item 0{,}2 L.
+  \item 1{,}2 L.
+  \item 4{,}9 L.
+  \item 18{,}8 L.
+\end{enumerate}
+\label{qe113}
+\end{blocoquestao}
+% ===== Questão 114 - [Poliedro/01/2019] - Questão 66 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q66/01/2019]}}\label{qs114}
+O Grande Buraco Azul é uma caverna subaquática localizada na costa de Belize, na América Central. Famosa devido ao marinheiro francês Jacques Cousteau, a caverna submarina tem a forma aproximada de um cilindro com cerca de 318 metros de diâmetro e 124 metros de profundidade.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/Poliedro-01-2019-q66-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize \textit{G1}. Disponível em: <http://g1.globo.com>. Acesso em: 5 nov. 2018.\end{flushright}
+
+Considerando 3 como aproximação para $\pi$, o volume aproximado de água, em litros, necessário para preencher todo o Grande Buraco Azul é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item $7{,}6 \cdot 10^4$.
+  \item $9{,}4 \cdot 10^6$.
+  \item $9{,}4 \cdot 10^9$.
+  \item $37{,}6 \cdot 10^6$.
+  \item $37{,}6 \cdot 10^9$.
+\end{enumerate}
+\label{qe114}
+\end{blocoquestao}
+% ===== Questão 115 - [SAS/02/2019] - Questão 159 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q159/02/2019]}}\label{qs115}
+Uma construção feita em laboratório consiste em um tubo por onde passa uma esfera lisa e perfeitamente encaixada, de 4 cm de raio. A esfera percorre todo o tubo em 15 segundos a uma velocidade constante de 4 m/s. A fim de replicar o tubo, pretende-se criar um molde preenchendo-o com espuma rija.
+
+Suponha o momento de entrada e o de saída apenas quando metade da esfera, respectivamente, entrou e saiu do tubo.
+
+Considere 3 como aproximação de $\pi$.
+
+O volume de espuma necessário para preencher completamente o tubo, em metros cúbicos, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}072.
+  \item 0{,}096.
+  \item 0{,}144.
+  \item 0{,}216.
+  \item 0{,}288.
+\end{enumerate}
+\label{qe115}
+\end{blocoquestao}
+% ===== Questão 116 - [SAS/02/2019] - Questão 174 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q174/02/2019]}}\label{qs116}
+Inclinar o copo enquanto esse é preenchido com refrigerante ajuda a diminuir a formação de espuma. Isso acontece pois, com a inclinação, a agitação do líquido derramado dentro do copo é reduzida.
+
+Suponha que um copo cilíndrico com raio da base de 4 cm e altura de 12 cm foi inclinado em 45°, conforme a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=0.3\linewidth]{figuras/SAS-02-2019-q174-enunciado.png}
+\end{center}
+
+Considere 3 como aproximação para $\pi$.
+
+Desconsiderando a espessura do copo, o volume máximo de refrigerante, em mililitros, que pode ser colocado nesse copo de modo que o líquido não seja derramado é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 576.
+  \item 384.
+  \item 288.
+  \item 96.
+  \item 64.
+\end{enumerate}
+\label{qe116}
+\end{blocoquestao}
+% ===== Questão 117 - [SAS/03/2019] - Questão 146 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q146/03/2019]}}\label{qs117}
+Um porta-lápis, com 15 cm de altura, foi projetado para ter a forma de um cilindro circular reto com uma cavidade de um prisma reto de base quadrada, cujo lado mede 3 cm. A base do porta-lápis terá 10 cm de diâmetro e a cavidade prismática terá 10 cm de altura, conforme imagem.
+
+\begin{center}
+  \includegraphics[width=0.3\linewidth]{figuras/SAS-03-2019-q146-enunciado.png}
+\end{center}
+
+Uma pessoa adquiriu o porta-lápis e cobriu toda a sua área superficial com papel decorativo.
+
+Considere 3 como aproximação para $\pi$.
+
+A área total de papel utilizado para cobrir o porta-lápis, em cm$^2$, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 570.
+  \item 720.
+  \item 738.
+  \item 1,620.
+  \item 1,629.
+\end{enumerate}
+\label{qe117}
+\end{blocoquestao}
+% ===== Questão 118 - [SAS/03/2019] - Questão 175 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q175/03/2019]}}\label{qs118}
+\textit{Do it yourself} (DIY) ou ``faça você mesmo'', em tradução para o português, é uma tendência que vem se popularizando no Brasil, na qual as pessoas optam por realizar tarefas que antes seriam designadas para especialistas ou profissionais, ou ainda, por criar ou aprimorar objetos, em vez de comprá-los em lojas.
+
+Para fazer um caderno, no lugar de espirais, uma pessoa teve a ideia de produzir pequenos anéis metálicos com 2 cm de diâmetro maior, 5 mm de altura e 2 mm de espessura para conter as folhas. Pensando na confecção desses anéis, essa pessoa decidiu que o melhor seria derreter um cubo metálico e então moldá-lo no formato desejado.
+
+Considere 3 como aproximação para $\pi$ e que serão necessários 50 anéis para fazer o caderno.
+
+Para não haver desperdícios na compra dos materiais, a pessoa calculou previamente que a aresta do cubo metálico, que será utilizado para formar os anéis, deverá medir
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2{,}8 cm.
+  \item 3{,}0 cm.
+  \item 3{,}6 cm.
+  \item 4{,}2 cm.
+  \item 4{,}8 cm.
+\end{enumerate}
+\label{qe118}
+\end{blocoquestao}
+% ===== Questão 119 - [SAS/04/2019] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q177/04/2019]}}\label{qs119}
+A maioria das piscinas infantis de plástico é composta por dois ou três anéis infláveis que podem ser enchidos por sopro ou por meio de uma bomba de ar. As válvulas de ar possuem um dispositivo de segurança impedindo que o ar saia acidentalmente. A margem de segurança recomendada para o uso desse tipo de piscina é de 60\% do volume total desta.
+
+Para encher uma dessas piscinas, cuja região interna tem formato de um cilindro de 100 cm de diâmetro e 36 cm de altura, utiliza-se um balde também no formato cilíndrico com raio da base medindo 15 cm e com 40 cm de altura.
+
+Obedecendo à margem de segurança, o número mínimo de vezes que o balde precisará ser abastecido, completa ou parcialmente, com água para encher essa piscina é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4.
+  \item 6.
+  \item 10.
+  \item 16.
+  \item 24.
+\end{enumerate}
+\label{qe119}
+\end{blocoquestao}
+% ===== Questão 120 - [SAS/05/2019] - Questão 146 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q146/05/2019]}}\label{qs120}
+Com a chegada das chuvas, algumas pessoas destampam as caixas d'água para captação de água. Três caixas d'água, R$_1$, R$_2$ e R$_3$, com formato cilíndrico circular reto de mesma altura $h$, mas com capacidades diferentes, foram instaladas em casas diferentes de um mesmo município.
+
+\begin{center}
+  \includegraphics[width=0.55\linewidth]{figuras/SAS-05-2019-q146-enunciado.png}
+\end{center}
+
+Sendo A$_1$, A$_2$ e A$_3$, respectivamente, as áreas das bases dos cilindros R$_1$, R$_2$ e R$_3$, conclui-se que $A_1 < A_2 < A_3$. Além disso, sabe-se que T$_1$, T$_2$ e T$_3$ são, respectivamente, os tempos de enchimento das caixas R$_1$, R$_2$ e R$_3$, ou seja, o tempo T em que a caixa demora para encher com a água da chuva.
+
+Considerando que nesse município a chuva se distribui uniformemente, ou seja, o volume de água captada por cada caixa é proporcional à área da base destas, a relação entre os tempos de enchimento das caixas é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $T_1 < T_2 = T_3$
+  \item $T_1 = T_2 < T_3$
+  \item $T_1 = T_2 = T_3$
+  \item $T_2 < T_1 < T_3$
+  \item $T_3 < T_2 < T_1$
+\end{enumerate}
+\label{qe120}
+\end{blocoquestao}
+% ===== Questão 121 - [SAS/05/2019] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q150/05/2019]}}\label{qs121}
+O funcionamento dos filtros de argila é bem simples. A água é despejada no reservatório superior e passa pelas velas. Já filtrada, a água cai no reservatório inferior e está pronta para o consumo. Esses filtros possuem dois reservatórios, um superior e outro inferior, e duas velas de purificação, todos em formato cilíndrico, como na imagem a seguir.
+
+\begin{center}
+  \includegraphics[width=0.35\linewidth]{figuras/SAS-05-2019-q150-enunciado.png}
+\end{center}
+
+Um empreendedor fabrica e comercializa modelos desse filtro. Um deles possui os reservatórios cilíndricos com 20 cm de diâmetro e 25 cm de altura cada. O volume de cada vela é igual a 405 cm$^3$. Considere 3 como aproximação para o valor de $\pi$ e que a água não pode ficar acumulada no interior das velas.
+
+A capacidade total, em litro, desse modelo de filtro é de, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6{,}7.
+  \item 7{,}1.
+  \item 14{,}2.
+  \item 14{,}6.
+  \item 15{,}0.
+\end{enumerate}
+\label{qe121}
+\end{blocoquestao}
+% ===== Questão 122 - [SAS/05/2019] - Questão 152 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q152/05/2019]}}\label{qs122}
+Certa garrafa térmica é formada por dois cilindros, um interno ao outro. O menor cilindro possui raio da base igual a 45 mm e altura igual a 200 mm. O cilindro externo possui raio igual a 50 mm e altura igual a 207 mm. Do espaço formado entre os cilindros é retirado todo o conteúdo, para gerar vacuidade (ausência de toda a matéria). O vácuo entre os cilindros cria uma região de isolamento que proporciona uma melhor conservação do calor do conteúdo dentro da garrafa.
+
+O volume, em milímetro cúbico, que corresponde à região de isolamento é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $28{,}125\pi$
+  \item $80{,}825\pi$
+  \item $112{,}500\pi$
+  \item $405{,}000\pi$
+  \item $517{,}500\pi$
+\end{enumerate}
+\label{qe122}
+\end{blocoquestao}
+% ===== Questão 123 - [SAS/06/2019] - Questão 157 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q157/06/2019]}}\label{qs123}
+Um refil de marcador para quadro tem o formato de um cilindro com 1 cm de diâmetro na base e 5 cm de altura e vem na embalagem com apenas 90\% da capacidade preenchida para evitar vazamentos durante a colocação no marcador.
+
+Considere 3 como aproximação para o valor de $\pi$.
+
+Sabe-se que cada refil custa R\$ 5{,}40. Assim, o custo por mililitro de tinta é
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 1{,}60.
+  \item R\$ 1{,}58.
+  \item R\$ 1{,}44.
+  \item R\$ 0{,}62.
+  \item R\$ 0{,}40.
+\end{enumerate}
+\label{qe123}
+\end{blocoquestao}
+% ===== Questão 124 - [Poliedro/01/2018] - Questão 85 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q85/01/2018]}}\label{qs124}
+O item mais vendido por uma indústria de produtos alimentícios é um doce de amendoim, tipicamente brasileiro, conhecido como paçoca. Esse doce é comercializado em embalagens de 12 unidades, sendo que cada unidade tem formato cilíndrico, com 5 cm de altura e 4 cm de diâmetro.
+
+Considerando as informações apresentadas e adotando $\pi=3$, estima-se que o volume de paçoca contido em cada embalagem é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 60 cm\textsuperscript{3}.
+  \item 180 cm\textsuperscript{3}.
+  \item 240 cm\textsuperscript{3}.
+  \item 720 cm\textsuperscript{3}.
+  \item 2\,880 cm\textsuperscript{3}.
+\end{enumerate}
+\label{qe124}
+\end{blocoquestao}
+% ===== Questão 125 - [SAS/02/2018] - Questão 152 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q152/02/2018]}}\label{qs125}
+O armazenamento de grãos em bolsas de polietileno, também conhecido como armazenagem em silo bolsa, é uma ferramenta que permite armazenar de forma econômica grãos a granel e com qualidades distintas. A utilização de tubos cilíndricos de polietileno permite eliminar os espaços ociosos dos silos convencionais, em especial quando se lida com mercadorias diferenciadas, como as sementes.
+
+Especificações técnicas do silo bolsa com silagem 60 metros:
+\begin{itemize}
+  \item Comprimento: 60 metros;
+  \item Diâmetro do tubo: 1{,}8 metro;
+  \item Três camadas: duas brancas com proteção UV e uma interna preta;
+  \item Capacidade: 90 toneladas de silagem ou grão úmido.
+\end{itemize}
+\begin{flushright}\footnotesize SISTEMA de silo bolsa. \textit{IpesaSilo}. Disponível em: <http://www.ipesadobrasil.com.br>. Acesso em: 31 jan. 2018. (adaptado)\end{flushright}
+
+A capacidade de armazenamento, em metro cúbico, do silo bolsa com silagem 60 metros é mais próxima de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 150.
+  \item 300.
+  \item 340.
+  \item 600.
+  \item 680.
+\end{enumerate}
+\label{qe125}
+\end{blocoquestao}
+% ===== Questão 126 - [SAS/02/2018] - Questão 156 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q156/02/2018]}}\label{qs126}
+A figura representa um tubo de ensaio composto de uma parte cilíndrica que termina em uma ponta semiesférica. O diâmetro interno do tubo é igual a 2 cm, e sua altura interna total mede 15 cm.
+
+\begin{center}
+  \includegraphics[width=0.07\linewidth]{figuras/SAS-02-2018-q156-enunciado.png}
+\end{center}
+
+Uma solução de 150 cm\textsuperscript{3} foi despejada em alguns desses tubos de ensaio, preenchendo-os completamente. No entanto, restou uma quantidade de solução insuficiente para encher outro tubo.
+
+Utilize 3 como aproximação para $\pi$.
+
+O volume que restou da solução, em centímetro cúbico, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 18.
+  \item 15.
+  \item 12.
+  \item 9.
+  \item 3.
+\end{enumerate}
+\label{qe126}
+\end{blocoquestao}
+% ===== Questão 127 - [SAS/04/2018] - Questão 152 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q152/04/2018]}}\label{qs127}
+A figura 1 representa um frasco de perfume que possui a forma de um cilindro circular reto com 1{,}5 cm de altura e 10 cm de diâmetro da base, estando ele parcialmente preenchido com perfume. Com o frasco na posição vertical, o nível do líquido atinge 7{,}5 cm de altura, como mostra a figura 2.
+
+\begin{center}
+\begin{tabular}{cc}
+\includegraphics[height=4cm]{figuras/SAS-04-2018-q152-enunciado1.png} & \includegraphics[height=2.6cm]{figuras/SAS-04-2018-q152-enunciado2.png}\\
+{\small Figura 1} & {\small Figura 2}
+\end{tabular}
+\end{center}
+
+Utilize 1{,}7 e 3 como aproximações para $\sqrt{3}$ e $\pi$, respectivamente.
+
+A altura do nível do líquido com o frasco na horizontal, apoiado sobre sua base circular, é mais próxima de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}75 cm.
+  \item 0{,}81 cm.
+  \item 1{,}12 cm.
+  \item 1{,}21 cm.
+  \item 1{,}46 cm.
+\end{enumerate}
+\label{qe127}
+\end{blocoquestao}
+% ===== Questão 128 - [SAS/04/2018] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q180/04/2018]}}\label{qs128}
+Uma empresa de cosméticos comercializa sabonetes em caixas de papelão de formato cúbico. Desejando atualizar a imagem do produto, a empresa planeja mudar o formato da caixa para um cilindro circular reto cujo raio da base tem a mesma medida da aresta da caixa original. A nova caixa terá a mesma altura da antiga.
+
+Utilize 3{,}14 como aproximação para $\pi$.
+
+Com essa mudança, a área da superfície lateral da caixa passará a ser
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4{,}7\% maior.
+  \item 57\% maior.
+  \item 109\% maior.
+  \item 21{,}5\% menor.
+  \item 78{,}5\% menor.
+\end{enumerate}
+\label{qe128}
+\end{blocoquestao}
+% ===== Questão 129 - [SAS/05/2018] - Questão 152 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q152/05/2018]}}\label{qs129}
+Um esmeril é um instrumento utilizado para afiar facas e utensílios domésticos de modo geral. O formato mais conhecido é de um disco que gira a uma alta velocidade, afiando rapidamente as lâminas.
+
+Certo disco de esmeril tem 35 cm de diâmetro e 3 cm de espessura. O fabricante dessa peça afirma que, a cada quilômetro de lâmina afiada, considerando as várias passagens da lâmina pelo esmeril, o disco se desgasta, diminuindo seu raio em 1 cm. No centro do disco, há uma peça circular com 5 cm de diâmetro que serve como base de encaixe para o esmeril.
+
+Considere $\pi = 3$.
+
+Ao retirar a peça de encaixe após afiar meia centena de milhar de facas com lâminas de 20 cm, o volume restante do disco é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 168{,}75 cm$^3$.
+  \item 450{,}00 cm$^3$.
+  \item 506{,}25 cm$^3$.
+  \item 2,544{,}75 cm$^3$.
+  \item 5,400{,}00 cm$^3$.
+\end{enumerate}
+\label{qe129}
+\end{blocoquestao}
+% ===== Questão 130 - [SAS/05/2018] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q179/05/2018]}}\label{qs130}
+André e Daniela vão se casar e receberão seus convidados em uma festa. Ao realizar os orçamentos, verificaram que os gastos estavam acima do previsto e da sua disponibilidade financeira. Assim, decidiram economizar no gasto com a lembrança do casamento dada aos convidados.
+
+Eles haviam encomendado canecas personalizadas, de formato cilíndrico, com 10 cm de altura e 6 cm de diâmetro, cujo custo é de R\$ 0{,}01 por cm$^2$ cobrado sobre a superfície lateral, região onde é colocada uma etiqueta decorativa. Para tentar reduzir despesas, entraram em contato com o fornecedor e alteraram a altura para 6 cm e o diâmetro para 4 cm.
+
+Considere $\pi = 3$.
+
+Nas lembrancinhas, o casal poderá economizar o equivalente a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 27\%.
+  \item 40\%.
+  \item 59\%.
+  \item 60\%.
+  \item 73\%.
+\end{enumerate}
+\label{qe130}
+\end{blocoquestao}
+% ===== Questão 131 - [SAS/02/2017] - Questão 115 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q115/02/2017]}}\label{qs131}
+Em certo procedimento estético, utiliza-se um aparelho chamado \textit{dermaroller}, um pequeno rolo coberto com microagulhas muito finas que penetram por inteiro a pele, estimulando a regeneração e a produção de colágeno. Existem diferentes versões do aparelho, com microagulhas cujo comprimento varia de 0{,}25 a 2{,}5 mm.
+
+\begin{center}
+  \includegraphics[width=0.35\linewidth]{figuras/SAS-02-2017-q115-enunciado.png}
+\end{center}
+
+Em um tratamento de pele, será utilizado um \textit{dermaroller} que tem o diâmetro e a altura do rolo interno medindo, respectivamente, 1{,}5 cm e 3{,}5 cm, com microagulhas de 0{,}75 mm de comprimento.
+
+Quando o rolo do aparelho realizar uma volta completa, que área da pele terá recebido o tratamento?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $5{,}250\pi$ cm$^2$
+  \item $5{,}775\pi$ cm$^2$
+  \item $7{,}875\pi$ cm$^2$
+  \item $10{,}50\pi$ cm$^2$
+  \item $15{,}75\pi$ cm$^2$
+\end{enumerate}
+\label{qe131}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Cilindro}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & D & 2 & D & 3 & B & 4 & C & 5 & C \\ \cline{1-10}
+6 & E & 7 & B & 8 & E & 9 & B & 10 & D \\ \cline{1-10}
+11 & B & 12 & A & 13 & B & 14 & D & 15 & D \\ \cline{1-10}
+16 & C & 17 & B & 18 & C & 19 & C & 20 & B \\ \cline{1-10}
+21 & D & 22 & D & 23 & E & 24 & C & 25 & D \\ \cline{1-10}
+26 & E & 27 & D & 28 & B & 29 & B & 30 & B \\ \cline{1-10}
+31 & B & 32 & A & 33 & C & 34 & E & 35 & C \\ \cline{1-10}
+36 & C & 37 & B & 38 & C & 39 & C & 40 & B \\ \cline{1-10}
+41 & B & 42 & D & 43 & E & 44 & A & 45 & A \\ \cline{1-10}
+46 & E & 47 & E & 48 & A & 49 & D & 50 & D \\ \cline{1-10}
+51 & E & 52 & C & 53 & E & 54 & C & 55 & A \\ \cline{1-10}
+56 & C & 57 & D & 58 & C & 59 & C & 60 & A \\ \cline{1-10}
+61 & B & 62 & D & 63 & C & 64 & C & 65 & C \\ \cline{1-10}
+66 & B & 67 & C & 68 & B & 69 & C & 70 & B \\ \cline{1-10}
+71 & C & 72 & E & 73 & B & 74 & C & 75 & D \\ \cline{1-10}
+76 & D & 77 & A & 78 & E & 79 & E & 80 & E \\ \cline{1-10}
+81 & A & 82 & D & 83 & B & 84 & C & 85 & E \\ \cline{1-10}
+86 & E & 87 & B & 88 & C & 89 & C & 90 & A \\ \cline{1-10}
+91 & B & 92 & C & 93 & B & 94 & D & 95 & B \\ \cline{1-10}
+96 & C & 97 & A & 98 & E & 99 & E & 100 & D \\ \cline{1-10}
+101 & E & 102 & D & 103 & A & 104 & C & 105 & B \\ \cline{1-10}
+106 & E & 107 & E & 108 & D & 109 & B & 110 & B \\ \cline{1-10}
+111 & D & 112 & C & 113 & C & 114 & C & 115 & E \\ \cline{1-10}
+116 & B & 117 & B & 118 & B & 119 & B & 120 & C \\ \cline{1-10}
+121 & C & 122 & C & 123 & A & 124 & D & 125 & A \\ \cline{1-10}
+126 & A & 127 & D & 128 & B & 129 & B & 130 & D \\ \cline{1-10}
+131 & A \\ \cline{1-2}
+\end{longtable}
+
+
+\end{document}

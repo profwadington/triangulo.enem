@@ -1,0 +1,1739 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{noto}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Operações com Frações - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Bernoulli/01/2026] - Questão 157 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q157/01/2026]}}\label{qs1}
+A palavra ``onça'', no contexto de unidade de massa, vem do latim \textit{uncia}, que significa décima segunda parte. Hoje em dia, a onça corresponde a $\dfrac{1}{16}$ de uma libra comum, mas, antigamente, correspondia a $\dfrac{1}{12}$ de uma libra \textit{troy}, por isso o nome. Para diferenciar a onça atual dessa medida antiga, existe a onça \textit{troy}.
+
+\begin{flushright}\footnotesize Disponível em: https://www.theedkins.co.uk. Acesso em: 30 out. 2025 (adaptado).\end{flushright}
+
+Um historiador pretende converter medidas expressas em onça \textit{troy} em um documento de registros de massas de objetos metálicos diversos para o valor em onça (comum). Para tanto, ele considerou que 1 libra \textit{troy} corresponde a $\dfrac{5}{6}$ da libra comum.
+
+Nessa conversão, a medida em onça \textit{troy} expressa no documento deverá ser multiplicada por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{3}{4}$
+  \item $\dfrac{4}{3}$
+  \item $\dfrac{6}{5}$
+  \item $\dfrac{9}{10}$
+  \item $\dfrac{10}{9}$
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [Bernoulli/02/2026] - Questão 166 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q166/02/2026]}}\label{qs2}
+Uma pessoa mora atualmente em uma casa de aluguel, pagando um valor fixo por mês, e pretende mudar para um outro bairro da cidade. Ela decidiu pesquisar alguns valores de imóveis para alugar e, ao consultar um aplicativo que permitia a comparação entre algumas características desses imóveis, obteve as seguintes opções em cinco bairros distintos na mesma cidade:
+\begin{itemize}
+  \item Bairro A: O valor dos aluguéis desse bairro corresponde a $\dfrac{4}{10}$ do valor do aluguel pago atualmente.
+  \item Bairro B: O valor dos aluguéis desse bairro corresponde a $\dfrac{5}{2}$ do valor do aluguel pago atualmente.
+  \item Bairro C: O valor dos aluguéis desse bairro corresponde a $\dfrac{3}{4}$ do aluguel pago atualmente.
+  \item Bairro D: O valor dos aluguéis desse bairro corresponde ao mesmo valor do aluguel pago atualmente.
+  \item Bairro E: O valor dos aluguéis desse bairro corresponde à metade do valor do aluguel pago atualmente.
+\end{itemize}
+
+Com a finalidade de pagar o menor valor no aluguel entre as opções disponíveis, em qual bairro essa pessoa deve morar?
+
+\begin{enumerate}[label=\Alph*)]
+  \item Bairro A
+  \item Bairro B
+  \item Bairro C
+  \item Bairro D
+  \item Bairro E
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+
+% ===== Questão 3 - [Bernoulli/02/2026] - Questão 177 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q177/02/2026]}}\label{qs3}
+O \textit{puissance} (palavra francesa que significa ``potência'') é uma das modalidades mais tradicionais do hipismo. Nessa prova, cavalo e cavaleiro devem transpor um muro cuja altura aumenta a cada rodada. Em determinada competição, havia duas fases classificatórias: na primeira fase, o muro tinha altura inicial de 1{,}50 m e, a cada novo salto, era acrescentada uma carreira com altura igual a $\dfrac{1}{12}$ da altura inicial. Nessa fase, deveriam ser realizados um total de 3 saltos. Na segunda fase, a altura inicial do muro passou a ser $\dfrac{28}{25}$ da altura superada no último salto da primeira fase. Nessa fase, cada nova carreira correspondia a $\dfrac{1}{10}$ da nova altura inicial, e foram realizados 2 saltos.
+
+A altura do muro ao final do quinto salto, em metro, é de, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}82.
+  \item 1{,}96.
+  \item 2{,}02.
+  \item 2{,}16.
+  \item 2{,}31.
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+
+% ===== Questão 4 - [Bernoulli/03/2026] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q145/03/2026]}}\label{qs4}
+Um marceneiro está precisando de determinado tipo de material e foi até um depósito para realizar essa compra. No depósito, ele verificou que eram vendidos cinco tipos desse material. Esses cinco tipos foram feitos por diferentes fabricantes e se diferenciam apenas pela cor.
+
+Além disso, para cada tipo, há um fracionamento diferente da peça, conforme mostra a tabela a seguir, contendo o tamanho original da peça e a respectiva fração que está disponível para venda, por cor.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Cor do material} & \textbf{Fração disponível da peça} & \textbf{Tamanho da peça original (cm)} \\ \hline
+Amarelo & $\frac{1}{4}$ & 49{,}20 \\ \hline
+Azul & $\frac{1}{3}$ & 36{,}60 \\ \hline
+Branco & $\frac{1}{5}$ & 60{,}50 \\ \hline
+Rosa & $\frac{1}{7}$ & 85{,}05 \\ \hline
+Vermelho & $\frac{1}{6}$ & 74{,}40 \\ \hline
+\end{tabular}
+\end{center}
+
+Para o trabalho que vai realizar, o marceneiro não se importa com a cor do material. Assim, ao escolher a peça, a única necessidade que ele precisa atender é que é necessário comprar uma fração da peça o mais próximo possível de 12 cm.
+
+Assim, a peça escolhida pelo marceneiro será a de cor
+
+\begin{enumerate}[label=\Alph*)]
+  \item amarela.
+  \item azul.
+  \item branca.
+  \item rosa.
+  \item vermelha.
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+
+% ===== Questão 5 - [Bernoulli/06/2026] - Questão 147 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q147/06/2026]}}\label{qs5}
+Para uma partida de futebol foram vendidos ingressos de acesso ao estádio em duas modalidades: no valor inteiro, que custou R\$ 130{,}00, e no valor de meia-entrada, que corresponde à metade do preço do ingresso no valor inteiro. No total, foram vendidos 12\,000 ingressos no valor inteiro e 7\,000 ingressos no valor de meia-entrada.
+
+Do total arrecadado com a venda desses ingressos, $\dfrac{1}{5}$ foi destinado ao clube visitante, o dobro desse valor foi destinado ao clube mandante e o restante foi destinado a um programa de futebol para crianças. Sabe-se que a meta de arrecadação estipulada para a viabilização financeira desse programa era de R\$ 900\,000{,}00.
+
+Considerando o valor destinado ao programa com a venda de ingressos dessa partida, e comparando-o com a meta estabelecida, a arrecadação obtida foi de
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 676\,000{,}00, insuficiente.
+  \item R\$ 806\,000{,}00, insuficiente.
+  \item R\$ 1\,209\,000{,}00, suficiente.
+  \item R\$ 1\,410\,500{,}00, suficiente.
+  \item R\$ 2\,015\,000{,}00, suficiente.
+\end{enumerate}
+\label{qe5}
+\end{blocoquestao}
+
+% ===== Questão 6 - [Bernoulli/07/2026] - Questão 172 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q172/07/2026]}}\label{qs6}
+Em um projeto de instalação hidráulica, será preciso montar um conjunto com três partes encaixadas em sequência. Nesse projeto, serão considerados os comprimentos úteis de cada parte como referência, de modo a desconsiderar eventuais perdas nas conexões. Duas partes já foram definidas:
+\begin{itemize}
+  \item Peça A: comprimento útil de $\dfrac{7}{8}$ de polegada;
+  \item Peça B: comprimento útil de $2\dfrac{5}{16}$ polegadas.
+\end{itemize}
+
+Após realizar as medições no espaço disponível, o técnico verificou que o comprimento total do conjunto deve estar entre $4\dfrac{5}{8}$ e 5 polegadas, sendo o menor possível para reduzir o custo com material. O quadro apresenta os comprimentos úteis das cinco opções disponíveis da terceira peça que completa o conjunto.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Peça} & \textbf{I} & \textbf{II} & \textbf{III} & \textbf{IV} & \textbf{V} \\ \hline
+\textbf{Comprimento (polegada)} & $1\frac{1}{4}$ & $1\frac{1}{2}$ & $1\frac{5}{8}$ & $1\frac{3}{4}$ & $1\frac{7}{8}$ \\ \hline
+\end{tabular}
+\end{center}
+
+Nessas condições, qual peça deve ser escolhida para o projeto?
+
+\begin{enumerate}[label=\Alph*)]
+  \item I
+  \item II
+  \item III
+  \item IV
+  \item V
+\end{enumerate}
+\label{qe6}
+\end{blocoquestao}
+
+% ===== Questão 7 - [Bernoulli/Extra I/2026] - Questão 139 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q139/Extra I/2026]}}\label{qs7}
+Na análise de uma pesquisa por amostragem, os dados sobre a incidência de determinada doença evidenciaram que $\dfrac{1}{23}$ das ocorrências deveu-se a fatores genéticos, enquanto as demais ocorrências haviam sido geradas por outros diferentes tipos de fatores.
+
+As ocorrências geradas por outros fatores foram tais que:
+\begin{itemize}
+  \item $\dfrac{1}{7}$ deveu-se à ausência de hábitos alimentares saudáveis;
+  \item $\dfrac{1}{4}$ deveu-se à ingestão frequente de bebidas alcoólicas;
+  \item $\dfrac{1}{3}$ deveu-se ao consumo de cigarro;
+  \item As demais ocorrências nesse grupo foram geradas por comorbidades preexistentes.
+\end{itemize}
+
+Considerando os dados da pesquisa, a razão entre a quantidade de ocorrências dessa doença geradas por comorbidades preexistentes e o total de ocorrências é dada pela fração:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{11}{42}$
+  \item $\dfrac{31}{42}$
+  \item $\dfrac{23}{84}$
+  \item $\dfrac{61}{84}$
+  \item $\dfrac{22}{23}$
+\end{enumerate}
+\label{qe7}
+\end{blocoquestao}
+
+% ===== Questão 8 - [Poliedro/01/2026] - Questão 159 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q159/01/2026]}}\label{qs8}
+A lista de ingredientes a seguir faz parte da receita de uma salada servida como entrada em um restaurante.
+\begin{itemize}
+  \item 500 gramas de lentilha;
+  \item 1{,}5 litro de água;
+  \item 2 dentes de alho;
+  \item $\dfrac{3}{4}$ de xícara de azeite;
+  \item 500 gramas de peixe defumado;
+  \item $\dfrac{1}{2}$ xícara de noz-pecã picada.
+\end{itemize}
+
+A chefe de cozinha do restaurante sabe que essa receita rende seis porções individuais; porém, ela precisa prepará-la para um evento com 52 convidados, em que cada pessoa será servida com o prato de entrada apenas uma vez. Desconsidere qualquer desperdício de ingrediente por parte do restaurante.
+
+Nessas condições, o número misto que representa a quantidade, em xícara, de azeite e de noz-pecã utilizada no preparo dessa salada, a fim de atender a todos os convidados do evento, é dada por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $1\dfrac{1}{4}$
+  \item $4\dfrac{1}{3}$
+  \item $6\dfrac{1}{2}$
+  \item $10\dfrac{5}{6}$
+  \item $13\dfrac{5}{6}$
+\end{enumerate}
+\label{qe8}
+\end{blocoquestao}
+
+% ===== Questão 9 - [Poliedro/02/2026] - Questão 137 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q137/02/2026]}}\label{qs9}
+Em uma aula de culinária, cada aluno precisou fazer um bolo sem o auxílio de uma receita pronta. As quantidades de todos os ingredientes utilizados foram registradas durante o preparo dos bolos. A seguir são apresentadas as quantidades de açúcar, em número de xícaras desse ingrediente, anotadas por cinco alunos.
+\begin{itemize}
+  \item Aluno I: $\dfrac{10}{14}$ de xícara;
+  \item Aluno II: 1{,}4 de xícara;
+  \item Aluno III: $\dfrac{7}{5}$ de xícara;
+  \item Aluno IV: $\dfrac{1}{4}$ de xícara;
+  \item Aluno V: $1\dfrac{2}{5}$ de xícara.
+\end{itemize}
+
+Quais alunos utilizaram a mesma quantidade de açúcar?
+
+\begin{enumerate}[label=\Alph*)]
+  \item I, II e III.
+  \item I, II e IV.
+  \item II, III e IV.
+  \item II, III e V.
+  \item III, IV e V.
+\end{enumerate}
+\label{qe9}
+\end{blocoquestao}
+
+% ===== Questão 10 - [Poliedro/04/2026] - Questão 141 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q141/04/2026]}}\label{qs10}
+As medidas de arruelas são expressas em frações de polegada devido à influência histórica de sistemas de medida mais antigos, como o sistema imperial, originado na Inglaterra.
+
+A figura a seguir mostra algumas das características de uma arruela que devem ser levadas em consideração na adequação do produto à necessidade de uso.
+
+\begin{center}
+  \includegraphics[width=9.8cm]{figuras/Poliedro-04-2026-q141-enunciado.png}
+\end{center}
+
+Uma loja de ferragens oferece cinco tipos de arruelas, com as medidas, em polegada, destacadas no quadro a seguir.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.8}
+{\small\setlength{\tabcolsep}{3pt}\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+\hline
+\textbf{Tipo} & \textbf{A} & \textbf{B} & \textbf{C} & \textbf{D} & \textbf{E} \\ \hline
+\textbf{Diâmetro externo (pol)} & $\dfrac{3}{4}$ & $1\dfrac{1}{4}$ & $\dfrac{7}{4}$ & 2 & $\dfrac{11}{8}$ \\ \hline
+\textbf{Diâmetro interno (pol)} & $\dfrac{3}{8}$ & $\dfrac{5}{16}$ & $\dfrac{3}{2}$ & $1\dfrac{1}{8}$ & $\dfrac{3}{4}$ \\ \hline
+\end{tabularx}}
+\end{center}
+
+Entre as opções ofertadas nessa loja, a maior borda corresponde à arruela do tipo
+
+\begin{enumerate}[label=\Alph*)]
+  \item A.
+  \item B.
+  \item C.
+  \item D.
+  \item E.
+\end{enumerate}
+\label{qe10}
+\end{blocoquestao}
+
+% ===== Questão 11 - [Somos/01/2026] - Questão 140 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q140/01/2026]}}\label{qs11}
+\textbf{TABELA I}
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Produto} & \textbf{Porcentagem do salário mínimo} \\ \hline
+Arroz (5 kg) & 2{,}0\% \\ \hline
+Feijão (2 kg) & 1{,}5\% \\ \hline
+Óleo (900 mL) & 0{,}8\% \\ \hline
+\end{tabular}
+\end{center}
+
+\textbf{TABELA II}
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Produto} & \textbf{Porcentagem do salário mínimo} \\ \hline
+Açúcar (4 kg) & $\dfrac{3}{500}$ \\[2ex] \hline
+Sal (1 kg) & $\dfrac{1}{500}$ \\[2ex] \hline
+Macarrão (2 kg) & $\dfrac{2}{125}$ \\[2ex] \hline
+\end{tabular}
+\end{center}
+
+De posse dessas informações, a estudante decide produzir um artigo em que informará a parcela total do salário mínimo consumida pela compra de uma unidade de cada um desses seis produtos básicos. Para isso, ela decide divulgar o dado a partir de um número decimal, utilizando-se da equiparação de um salário mínimo com uma unidade inteira.
+
+O decimal que a estudante deve colocar em seu artigo é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}024.
+  \item 0{,}043.
+  \item 0{,}067.
+  \item 0{,}103.
+  \item 0{,}454.
+\end{enumerate}
+\label{qe11}
+\end{blocoquestao}
+
+% ===== Questão 12 - [SAS/03/2026] - Questão 153 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q153/03/2026]}}\label{qs12}
+A atividade econômica brasileira apresentou queda no mês de setembro deste ano [2025], de acordo com informações divulgadas pelo Banco Central. O Índice de Atividade Econômica do Banco Central (IBC-Br) diminuiu 0{,}2\% em relação ao mês anterior.
+
+\begin{flushright}\footnotesize Disponível em: https://agenciabrasil.ebc.com.br. Acesso em: 20 nov. 2025 (adaptado).\end{flushright}
+
+Em fração irredutível, essa diminuição do IBC-Br pode ser representada por
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{1}{5}$
+  \item $\dfrac{1}{50}$
+  \item $\dfrac{1}{500}$
+  \item $\dfrac{1}{5000}$
+  \item $\dfrac{1}{50000}$
+\end{enumerate}
+\label{qe12}
+\end{blocoquestao}
+
+% ===== Questão 13 - [Bernoulli/01/2025] - Questão 144 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q144/01/2025]}}\label{qs13}
+Uma casa de shows cobra o ingresso de seus eventos da seguinte forma:
+
+\begin{itemize}
+  \item Ingresso antecipado: R\$ 50{,}00
+  \item Ingresso na porta (das 18h às 20h): R\$ 60{,}00
+  \item Após as 20h: R\$ 80{,}00
+\end{itemize}
+
+Para um determinado show compareceram 2\,400 pessoas, das quais $\dfrac{1}{6}$ comprou ingressos antecipadamente. Do restante, $\dfrac{3}{4}$ compraram o ingresso entre 18h e 20h, e as demais compraram após as 20h.
+
+A receita total dessa casa nesse dia, em real, foi igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 20\,000.
+  \item 40\,000.
+  \item 90\,000.
+  \item 150\,000.
+  \item 188\,000.
+\end{enumerate}
+\label{qe13}
+\end{blocoquestao}
+
+% ===== Questão 14 - [Bernoulli/02/2025] - Questão 158 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q158/02/2025]}}\label{qs14}
+Uma empresa abrirá uma nova filial e, para isso, fez a contratação de 300 pessoas para suas diversas áreas de trabalho. Sabe-se que, do total, $\dfrac{1}{3}$ são homens e, desses, $\dfrac{1}{4}$ possuem Ensino Superior completo. Do total de mulheres, $\dfrac{1}{5}$ possuem Ensino Superior completo.
+
+Das pessoas contratadas, a quantidade de mulheres que possuem o Ensino Superior completo é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 40.
+  \item 60.
+  \item 67.
+  \item 100.
+  \item 200.
+\end{enumerate}
+\label{qe14}
+\end{blocoquestao}
+
+% ===== Questão 15 - [Bernoulli/02/2025] - Questão 166 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q166/02/2025]}}\label{qs15}
+A nota é o elemento básico de um sistema de notação musical, sendo que existem sete notas musicais – Dó, Ré, Mi, Fá, Sol, Lá e Si. Para desenhar essas notas, são utilizados símbolos para indicar as durações dos respectivos sons. Atualmente, a semibreve representa o som de maior duração, de modo que, uma vez definida a duração da semibreve em uma música, as demais durações serão frações desta. A tabela a seguir contém o nome de cada símbolo e a descrição com as equivalências entre as durações e os símbolos adotados, de semibreve a semifusa, nessa ordem:
+
+\begin{center}
+  \includegraphics[width=14.6cm]{figuras/Bernoulli-02-2025-q166-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://clubes.obmep.org.br\textgreater{}. Acesso em: 28 out. 2024. [Fragmento adaptado]\end{flushright}
+
+Um produtor está preparando dois trechos de uma música: no primeiro e no segundo, as semibreves duram 3 e 4 segundos, respectivamente. Ele deseja calcular a razão entre os tempos de duração de uma colcheia no primeiro trecho e de uma semifusa no segundo trecho, nessa ordem.
+
+Essa razão é igual a:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3
+  \item 6
+  \item 8
+  \item $\dfrac{3}{4}$
+  \item $\dfrac{3}{8}$
+\end{enumerate}
+\label{qe15}
+\end{blocoquestao}
+
+% ===== Questão 16 - [Bernoulli/03/2025] - Questão 136 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q136/03/2025]}}\label{qs16}
+Em uma residência, o valor que cada um dos dois filhos recebe de mesada é proporcional às atividades que eles realizaram no mês anterior. Os valores são individuais e cada um recebe de acordo com a conclusão das tarefas que estavam previstas para ele. Caso conclua todas as tarefas, cada filho recebe R\$ 126{,}00 de mesada. Em um mês, um dos irmãos realizou apenas dois sétimos de suas tarefas mensais, enquanto o outro irmão realizou quatro nonos das suas.
+
+A diferença entre o valor recebido pelo irmão que cumpriu a maior parte de suas tarefas e o outro, em real, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4.
+  \item 20.
+  \item 34.
+  \item 36.
+  \item 56.
+\end{enumerate}
+\label{qe16}
+\end{blocoquestao}
+
+% ===== Questão 17 - [Bernoulli/03/2025] - Questão 139 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q139/03/2025]}}\label{qs17}
+Em uma floricultura, na compra de uma planta, o cliente leva um regador de brinde, com capacidade total de 1\,800 cm$^{3}$. No momento da compra, o dono da floricultura explica ao cliente que, para um crescimento saudável da planta, ela deve ser regada diariamente com $\dfrac{1}{12}$ da capacidade total desse regador.
+
+Seguindo a orientação recebida na floricultura, a quantidade de água, em litro, que essa planta receberá em uma semana será
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}75.
+  \item 1{,}05.
+  \item 1{,}50.
+  \item 10{,}50.
+  \item 15{,}00.
+\end{enumerate}
+\label{qe17}
+\end{blocoquestao}
+
+% ===== Questão 18 - [Bernoulli/03/2025] - Questão 152 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q152/03/2025]}}\label{qs18}
+Segundo o padrão dito normal, os rins são supridos por uma única artéria renal principal. Em geral, a artéria renal principal possui comprimento de 4 a 6 cm e diâmetro de 5 a 6 mm.
+
+\begin{flushright}\footnotesize MELLO JÚNIOR, C. F. et al. Angiotomografia computadorizada por multidetectores das artérias renais: anatomia normal e suas variações. Disponível em: \textless{}www.rb.org.br\textgreater{}. Acesso em: 6 mar. 2023. [Fragmento adaptado]\end{flushright}
+
+Um grupo de estudantes brasileiros deseja apresentar cinco conjuntos de informações sobre o sistema circulatório, inclusive sobre a artéria renal principal, em um congresso nos Estados Unidos. Para isso, eles necessitam converter as unidades de comprimento para o sistema inglês, no qual 1 polegada (1”) equivale a 2{,}54 cm e 1 polegada pode ser dividida em até 32 partes para indicar medidas menores com maior precisão, gerando frações de polegadas, sempre com denominadores de base 2.
+
+As conversões, feitas pelo grupo de estudantes de maneira aproximada, estão no quadro a seguir:
+
+\begin{center}
+{\small\setlength{\tabcolsep}{3pt}\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+\hline
+\textbf{Informação} & \textbf{Conversão aproximada} \\ \hline
+I & Comprimento de 4” a 6” e diâmetro de $\dfrac{1”}{2}$ a $\dfrac{5”}{8}$. \\ \hline
+II & Comprimento de 2” a 3” e diâmetro de $\dfrac{1”}{2}$ a $\dfrac{5”}{8}$. \\ \hline
+III & Comprimento de 1” a 2” e diâmetro de $\dfrac{1”}{8}$ a $\dfrac{1”}{4}$. \\ \hline
+IV & Comprimento de $1\dfrac{5”}{8}$ a $2\dfrac{1”}{2}$ e diâmetro de $\dfrac{3”}{16}$ a $\dfrac{1”}{4}$. \\ \hline
+V & Comprimento de $1\dfrac{9”}{16}$ a $2\dfrac{3”}{8}$ e diâmetro de $\dfrac{3”}{16}$ a $\dfrac{1”}{4}$. \\ \hline
+\end{tabularx}}
+\end{center}
+
+Das informações apresentadas, aquela que mais se aproxima das informações sobre a artéria renal principal é a
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe18}
+\end{blocoquestao}
+
+% ===== Questão 19 - [Bernoulli/04/2025] - Questão 175 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q175/04/2025]}}\label{qs19}
+O faturamento mensal de uma cooperativa é dividido da seguinte forma: metade desse faturamento é usado para cobrir os custos de produção, $\dfrac{3}{20}$ do faturamento são destinados para projetos sociais patrocinados pela empresa, $\dfrac{1}{8}$ é destinado para um fundo de emergência e o restante é distribuído igualmente como bônus para os funcionários. Sabe-se que, no mês de março, cada um dos 18 funcionários dessa empresa recebeu R\$ 432{,}00 como bônus.
+
+O faturamento total dessa cooperativa no mês de março foi de
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 10\,034{,}00.
+  \item R\$ 15\,552{,}00.
+  \item R\$ 17\,280{,}00.
+  \item R\$ 21\,600{,}00.
+  \item R\$ 34\,560{,}00.
+\end{enumerate}
+\label{qe19}
+\end{blocoquestao}
+
+% ===== Questão 20 - [Bernoulli/07/2025] - Questão 147 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q147/07/2025]}}\label{qs20}
+Certa empresa possuía débitos tributários junto à Procuradoria-Geral da Fazenda Nacional. Em razão da inadimplência, as seguintes multas foram aplicadas à empresa:
+
+\begin{itemize}
+  \item R\$ 3\,600{,}00 de multas de ofício;
+  \item R\$ 2\,100{,}00 de multas isoladas;
+  \item R\$ 4\,300{,}00 de multas de mora.
+\end{itemize}
+
+Ao contratar um consultor financeiro para viabilizar o parcelamento de suas dívidas, os dirigentes dessa empresa foram orientados que, conforme a Lei do Parcelamento ou Pagamento de Dívidas, seus débitos poderão ser quitados na quantidade de prestações desejadas. Após as negociações, foram dados os seguintes descontos em cada multa: $\dfrac{9}{10}$ nas multas de ofício, $\dfrac{7}{20}$ nas multas isoladas e $\dfrac{2}{5}$ nas multas de mora.
+
+A fração que representa o valor final, em real, das multas a serem pagas, conforme orientação do consultor financeiro, em relação ao valor total inicialmente devido em multas é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{13}{20}$
+  \item $\dfrac{17}{20}$
+  \item $\dfrac{791}{2\,000}$
+  \item $\dfrac{861}{2\,000}$
+  \item $\dfrac{1\,139}{2\,000}$
+\end{enumerate}
+\label{qe20}
+\end{blocoquestao}
+
+% ===== Questão 21 - [Evolucional/08/2025] - Questão 139 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q139/08/2025]}}\label{qs21}
+Cinco amigos, A, B, C, D e E, combinaram de se encontrar em um parque central da cidade em um horário marcado. Cada um partiu de um ponto diferente e, ao informar suas localizações por mensagem, enviaram as distâncias estimadas até o local do encontro. Como os aplicativos de localização utilizados por eles funcionam com diferentes configurações de medida, os valores foram informados em formatos variados.
+
+As distâncias enviadas foram as seguintes:
+
+\begin{center}
+\begin{tabular}{l}
+Amigo A: $4\frac{2}{5}$ km; \\[0.4em]
+Amigo B: $\dfrac{21}{5}$ km; \\[0.6em]
+Amigo C: $4\frac{3}{4}$ km; \\[0.4em]
+Amigo D: 4{,}55 km; \\[0.4em]
+Amigo E: $\dfrac{13}{3}$ km.
+\end{tabular}
+\end{center}
+
+Com base nas distâncias informadas, qual é a ordem correta dos amigos, do que está mais próximo até o que está mais distante do ponto de encontro?
+
+\begin{enumerate}[label=\Alph*)]
+  \item B, A, E, D, C
+  \item B, E, A, D, C
+  \item C, D, A, E, B
+  \item C, D, A, B, E
+  \item E, B, A, D, C
+\end{enumerate}
+\label{qe21}
+\end{blocoquestao}
+% ===== Questão 22 - [Poliedro/04/2025] - Questão 139 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q139/04/2025]}}\label{qs22}
+Em uma colônia de férias, um grupo de seis crianças participou de uma brincadeira em que precisavam atravessar um brinquedo pula-pula inflável carregando baldes de água. O desafio consistia em não deixar a água cair do recipiente. Todos os participantes começaram com o mesmo volume de água nos respectivos baldes e percorreram o mesmo trajeto sobre a superfície inflável do brinquedo. A classificação final dos participantes, do primeiro ao último colocado, foi definida, respectivamente, pela sequência decrescente dos volumes de água restantes nos baldes.
+
+Considere que, ao término da brincadeira, o volume, em litro, de água no balde do participante:
+
+\begin{itemize}
+  \item A era $\dfrac{3}{2}$;
+  \item B era $\dfrac{9}{4}$;
+  \item C era $\dfrac{7}{4}$;
+  \item D era $3\dfrac{1}{4}$;
+  \item E era $\dfrac{5}{2}$;
+  \item F era $\dfrac{7}{2}$.
+\end{itemize}
+
+A classificação final dessa brincadeira, do primeiro ao último colocado, foi dada, respectivamente, por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item A, C, B, E, D, F
+  \item B, C, F, E, D, A
+  \item D, A, C, B, E, F
+  \item F, D, E, B, C, A
+  \item F, E, B, C, A, D
+\end{enumerate}
+\label{qe22}
+\end{blocoquestao}
+
+% ===== Questão 23 - [Somos/05/2025] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q145/05/2025]}}\label{qs23}
+O show de uma banda possui uma fila de 1{,}2 km para compra de ingressos em uma bilheteria. Estima-se que há 6 pessoas, em média, a cada 10 m de fila. Os valores dos ingressos variam de acordo com cada um dos três setores que são ofertados. Sabe-se que, quanto mais caro um ingresso é, mais privilegiada é a vista para assistir ao show. Os valores estão descritos a seguir:
+
+\begin{itemize}
+  \item R\$ 200{,}00 para o setor A;
+  \item R\$ 350{,}00 para o setor B;
+  \item R\$ 420{,}00 para o setor C.
+\end{itemize}
+
+Em determinado dia desse show, $\dfrac{5}{12}$ das pessoas na fila compraram ingressos para o setor A, $\dfrac{1}{6}$ para o setor B e o restante para o setor C.
+
+O valor arrecadado pelos organizadores, em reais, apenas com a venda de ingressos será de
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 22\,800{,}00.
+  \item R\$ 215\,400{,}00.
+  \item R\$ 228\,000{,}00.
+  \item R\$ 255\,000{,}00.
+  \item R\$ 380\,000{,}00.
+\end{enumerate}
+\label{qe23}
+\end{blocoquestao}
+
+% ===== Questão 24 - [Somos/04/2025] - Questão 148 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q148/04/2025]}}\label{qs24}
+\begin{center}\textbf{CLÁUSULA OITAVA – SALÁRIO MENSAL}\end{center}
+
+O salário mensal (SM) dos docentes é calculado através da multiplicação do salário-aula (SA) pelo número de aulas semanais, na conformidade dos horários e da carga horária. O professor recebe pagamento apenas pelos dias que trabalha, mas a legislação trabalhista garante que ele tenha direito ao repouso semanal remunerado (RSR). Esse valor extra é $\dfrac{1}{6}$ do total recebido pelas aulas na semana.
+
+A fórmula do cálculo é a seguinte: SM = [(SA $\times$ n$^{o}$ de aulas semanais) + (RSR)] $\times$ 4{,}5.
+
+\begin{flushright}\footnotesize Disponível em: www.\allowbreak{}sinprominas.\allowbreak{}org.\allowbreak{}br/\allowbreak{}wp-content/\allowbreak{}uploads/\allowbreak{}2022/\allowbreak{}11/\allowbreak{} CCT-SINEP-MG-2022-2023-1.pdf. Acesso em: 26 set. 2023 (adaptado).\end{flushright}
+
+Para calcular seu salário mensal (SM), um professor pode apenas multiplicar o salário-aula (SA) pelo número de aulas e por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}75
+  \item 0{,}97
+  \item 4{,}67
+  \item 5{,}25
+  \item 6{,}10
+\end{enumerate}
+\label{qe24}
+\end{blocoquestao}
+
+% ===== Questão 25 - [Bernoulli/00/2024] - Questão 153 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q153/00/2024]}}\label{qs25}
+Em uma pesquisa realizada por uma empresa do setor vinícola, foi constatada a preferência dos entrevistados em relação aos tipos e ao consumo de vinhos brasileiros. Os dados dessa pesquisa podem ser vistos no infográfico a seguir.
+
+\begin{center}
+  \includegraphics[width=17.0cm]{figuras/Bernoulli-00-2024-q153-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.bruva.com.br\textgreater{}. Acesso em: 6 out. 2020 (Adaptação).\end{flushright}
+
+Com base no infográfico, a fração que melhor expressa a porcentagem de entrevistados que consomem espumante é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{1}{6}$
+  \item $\dfrac{3}{5}$
+  \item $\dfrac{14}{25}$
+  \item $\dfrac{20}{31}$
+  \item $\dfrac{60}{10}$
+\end{enumerate}
+\label{qe25}
+\end{blocoquestao}
+
+% ===== Questão 26 - [Bernoulli/01/2024] - Questão 149 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q149/01/2024]}}\label{qs26}
+Na cozinha, geralmente são utilizadas algumas medidas de referência, diferentes daquelas adotadas no Sistema Internacional, como as colheres. A imagem a seguir apresenta as medidas de capacidade das colheres de café, chá, sobremesa e sopa:
+
+\begin{center}
+  \includegraphics[width=7.3cm]{figuras/Bernoulli-01-2024-q149-enunciado.png}
+\end{center}
+
+Em um programa de culinária, a apresentadora indicou que, mesmo se o telespectador não tivesse algum dos tipos de colheres, ainda assim seria possível preparar a receita, sendo apresentadas as seguintes razões:
+
+\begin{itemize}
+  \item Capacidade da colher de café em relação à de chá;
+  \item Capacidade da colher de chá em relação à de sobremesa;
+  \item Capacidade da colher de sobremesa em relação à de sopa.
+\end{itemize}
+
+As frações irredutíveis que representam essas comparações, na ordem em que foram apresentadas, são:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{2}{5}$; $\dfrac{1}{2}$; $\dfrac{2}{3}$
+  \item $\dfrac{2}{5}$; $\dfrac{1}{5}$; $\dfrac{2}{15}$
+  \item $\dfrac{5}{2}$; $\dfrac{2}{1}$; $\dfrac{3}{2}$
+  \item $\dfrac{5}{2}$; $\dfrac{5}{1}$; $\dfrac{15}{2}$
+  \item $\dfrac{2}{15}$; $\dfrac{1}{3}$; $\dfrac{2}{3}$
+\end{enumerate}
+\label{qe26}
+\end{blocoquestao}
+
+% ===== Questão 27 - [Bernoulli/02/2024] - Questão 144 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q144/02/2024]}}\label{qs27}
+Para determinar a ordem dos jogadores em uma brincadeira, um grupo de amigos resolveu utilizar um aplicativo de celular que gera números aleatórios de acordo com as regras exigidas pelo usuário. Eles decidiram usar números racionais escritos como fração e optaram pela seguinte regra: a ordem dos jogadores será decidida de maneira decrescente, ou seja, o primeiro jogador será aquele que tiver o maior número e assim sucessivamente. Os números gerados pelo aplicativo para cada um dos participantes estão apresentados a seguir:
+
+\begin{center}
+  \includegraphics[width=12.8cm]{figuras/Bernoulli-02-2024-q144-enunciado.png}
+\end{center}
+
+De acordo com as regras estipuladas pelo grupo para ordenação dos participantes, a ordem dos jogadores que deve ser utilizada na brincadeira é
+
+\begin{enumerate}[label=\Alph*)]
+  \item Beatriz, Ana, Daniel e Carlos.
+  \item Carlos, Beatriz, Ana e Daniel.
+  \item Carlos, Beatriz, Daniel e Ana.
+  \item Beatriz, Ana, Carlos e Daniel.
+  \item Daniel, Carlos, Ana e Beatriz.
+\end{enumerate}
+\label{qe27}
+\end{blocoquestao}
+
+% ===== Questão 28 - [Bernoulli/04/2024] - Questão 142 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q142/04/2024]}}\label{qs28}
+Pedro saiu com mais três amigos para comemorar o seu aniversário em um restaurante. Ao final do passeio, a soma da conta no restaurante foi ao todo R\$ 600{,}00. Desse total, R\$ 150{,}00 foram gastos nas entradas que pediram no restaurante, R\$ 300{,}00 nos pratos principais, R\$ 100{,}00 foram gastos em bebidas e o restante foi o preço pago nas sobremesas. Não houve despesas com gorjetas.
+
+Considerando os gastos no restaurante, as razões entre o preço pago nas entradas, nos pratos principais, em bebidas e nas sobremesas, sobre o total pago, respectivamente, são:
+
+1 1 1 1
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{1}{2}$, $\dfrac{1}{4}$, $\dfrac{1}{6}$, $\dfrac{1}{12}$
+  \item $\dfrac{1}{2}$, $\dfrac{1}{4}$, $\dfrac{1}{12}$, $\dfrac{1}{6}$
+  \item $\dfrac{1}{4}$, $\dfrac{1}{2}$, $\dfrac{1}{6}$, $\dfrac{1}{12}$
+  \item $\dfrac{1}{4}$, $\dfrac{1}{2}$, $\dfrac{1}{12}$, $\dfrac{1}{6}$
+  \item $\dfrac{1}{16}$, $\dfrac{1}{8}$, $\dfrac{1}{24}$, $\dfrac{1}{48}$
+\end{enumerate}
+\label{qe28}
+\end{blocoquestao}
+
+% ===== Questão 29 - [Bernoulli/04/2024] - Questão 154 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q154/04/2024]}}\label{qs29}
+Um restaurante, além de enviar para a reciclagem o lixo produzido no estabelecimento, entrega toda semana uma parte dos resíduos orgânicos gerados para duas empresas de biodigestão, A e B, descartando o restante. A empresa A
+
+2
+
+recebe, em quilograma, dos resíduos orgânicos semanais
+
+5
+
+do restaurante e os utiliza para a produção de adubo orgânico. A empresa B, que é especializada em produção de energia elétrica com resíduos orgânicos, recebe,
+
+1
+
+em quilograma, dos resíduos orgânicos semanais do
+
+3
+
+restaurante.
+
+Sabendo que, na última semana, foram descartados 40 kg de resíduos orgânicos, em relação aos resíduos orgânicos gerados nesse período, quantos quilogramas foram destinados para a empresa A?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 16
+  \item 20
+  \item 44
+  \item 50
+  \item 60
+\end{enumerate}
+\label{qe29}
+\end{blocoquestao}
+
+% ===== Questão 30 - [Bernoulli/06/2024] - Questão 162 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q162/06/2024]}}\label{qs30}
+Para produzir uma unidade de bolo de coco conforme determinada receita original, uma confeiteira utiliza $\dfrac{2}{3}$ de xícara de leite de coco. Conforme o volume de encomendas desse bolo, ela costuma fazer várias receitas de uma vez só. Em uma dessas ocasiões, ela recebeu encomendas de modo que precisava fazer o equivalente a 10 unidades desse bolo.
+
+Após iniciar o preparo dessa encomenda, a confeiteira percebeu que só tinha disponível 3 xícaras de leite de coco. Porém, acreditando que poderia fazer um ajuste nos outros ingredientes de modo a manter a qualidade dos bolos, ela decidiu prosseguir adicionando apenas o total de leite de coco que tinha disponível.
+
+A medida total de xícaras de leite de coco que ficou faltando nessa adaptação da receita em relação à receita original é igual a:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{7}{3}$
+  \item $\dfrac{8}{3}$
+  \item $\dfrac{11}{3}$
+  \item $\dfrac{14}{3}$
+  \item $\dfrac{17}{3}$
+\end{enumerate}
+\label{qe30}
+\end{blocoquestao}
+
+% ===== Questão 31 - [Poliedro/01/2024] - Questão 146 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q146/01/2024]}}\label{qs31}
+Diariamente, diversos tipos de alimento são consumidos em lares, restaurantes, escolas, empresas e outros lugares ao redor do Brasil. Em função da grande variedade de produtos e ingredientes, as medidas comumente utilizadas para preparar e servir esses alimentos, como a xícara de chá, podem representar diferentes quantidades de massa. Por meio da Pesquisa de Orçamentos Familiares 2008-2009, o Instituto Brasileiro de Geografia e Estatística (IBGE) fez o levantamento das medidas referidas dos principais alimentos consumidos no Brasil. Algumas dessas medidas são apresentadas no quadro a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Alimento} & \textbf{Quantidade por xícara de chá (em grama)} \\ \hline
+Arroz & 110 \\ \hline
+Grão-de-bico & 120 \\ \hline
+Feijão-preto & 140 \\ \hline
+Cereal de milho & 30 \\ \hline
+Aveia em flocos & 100 \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://biblioteca.ibge.gov.br\textgreater{}. Acesso em: 6 abr. 2023. (Adaptado)\end{flushright}
+
+Para o preparo de um bolo de cenoura, um cozinheiro verificou em seu livro de receitas que seriam necessárias $2\dfrac{1}{2}$ xícaras de chá de aveia de flocos. Além disso, por conhecer as informações do quadro anterior, ele mediu esse ingrediente de maneira exata em uma balança de precisão.
+
+Com base no quadro apresentado, a quantidade, em grama, de aveia em flocos utilizada pelo cozinheiro é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 200.
+  \item 250.
+  \item 275.
+  \item 300.
+  \item 350.
+\end{enumerate}
+\label{qe31}
+\end{blocoquestao}
+
+% ===== Questão 32 - [Poliedro/02/2024] - Questão 149 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q149/02/2024]}}\label{qs32}
+Uma empresa de construção civil terceirizou a etapa de acabamento em uma de suas obras. Como o pagamento de cada fornecedor está relacionado à fração que o trabalho executado por ele representa em relação ao conjunto de todas as atividades contratadas nessa etapa, o engenheiro da empresa registrou a contribuição de cada profissional para a execução completa do acabamento dessa obra, como mostra o quadro a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Profissional} & \textbf{Participação na execução total da etapa de acabamento} \\ \hline
+Azulejista & $\dfrac{3}{16}$ \\ \hline
+Marceneiro & $\dfrac{3}{8}$ \\ \hline
+Serralheiro & $\dfrac{1}{12}$ \\ \hline
+Gesseiro & $\dfrac{1}{9}$ \\ \hline
+Pintor &  \\ \hline
+\end{tabular}
+\end{center}
+
+Como pode ser visto no quadro apresentado, falta apenas o serviço de pintura para a conclusão de todos os serviços terceirizados.
+
+A fração de toda a etapa de acabamento correspondente à pintura vale:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{35}{144}$
+  \item $\dfrac{53}{144}$
+  \item $\dfrac{71}{144}$
+  \item $\dfrac{89}{144}$
+  \item $\dfrac{109}{144}$
+\end{enumerate}
+\label{qe32}
+\end{blocoquestao}
+
+% ===== Questão 33 - [Bernoulli/01/2023] - Questão 165 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q165/01/2023]}}\label{qs33}
+Em um treino para uma competição de trekking, uma atleta definiu uma rotina de treinamentos para o próximo ano. O treino consiste em três etapas a serem percorridas em um período de treinos de 9 meses. Em cada etapa, a atleta deve se deslocar para um dos postos de controle, A, B, C e D, partindo de A para B, depois de B para C e, por último, de C para D.
+
+Na primeira etapa, a atleta deve percorrer $\dfrac{1}{5}$ da distância total, se deslocando de A até B. Na segunda etapa, a atleta deve aumentar o ritmo e percorrer mais $\dfrac{1}{4}$ da distância total, de B até C. Na terceira e última etapa, a meta é percorrer os 2\,200 km restantes, de C até D.
+
+A distância total a ser percorrida pela atleta é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3\,600 km.
+  \item 4\,000 km.
+  \item 4\,800 km.
+  \item 5\,200 km.
+  \item 6\,000 km.
+\end{enumerate}
+\label{qe33}
+\end{blocoquestao}
+
+% ===== Questão 34 - [Bernoulli/02/2023] - Questão 139 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q139/02/2023]}}\label{qs34}
+\begin{center}\textbf{Lanchonete oferece R\$ 3 mil para quem comer sanduíche com mais de 4 kg}\end{center}
+
+Para ganhar o prêmio o cliente precisa comer pelo menos 90\% do lanche no período de uma hora.
+
+\begin{center}
+  \includegraphics[width=12.6cm]{figuras/Bernoulli-02-2023-q139-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://oxereta.com\textgreater{}. Acesso em: 18 nov. 2022 (Adaptação).\end{flushright}
+
+Em um determinado dia, três pessoas decidiram tentar o desafio da lanchonete. Ao término de uma hora, o candidato I conseguiu comer $\dfrac{112}{132}$ do sanduíche, o candidato II, por sua vez, conseguiu comer 3{,}65 kg do sanduíche, já o candidato III, conseguiu comer $\dfrac{10}{11}$ do sanduíche.
+
+
+
+De acordo com as informações, o(s) candidato(s) premiado(s) foi(foram)
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item I e II.
+  \item II e III.
+\end{enumerate}
+\label{qe34}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 35 - [Bernoulli/06/2023] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q142/06/2023]}}\label{qs35}
+No setor de vendas de uma empresa de telefonia, o gerente resolveu observar, dentro de um mês, o aproveitamento de alguns vendedores para decidir quem ganharia um bônus salarial. Esse aproveitamento foi calculado a partir da quantidade de vendas convertidas em relação à quantidade de ligações atendidas, e ganharia o bônus o vendedor que tivesse o maior aproveitamento. Após fazer esse levantamento, o gerente selecionou os cinco melhores vendedores, que possuíam os seguintes rendimentos:
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Vendedor} & \textbf{Resultado} \\ \hline
+1 & Converteu $\dfrac{1}{10}$ das ligações em vendas \\ \hline
+2 & Converteu $\dfrac{3}{20}$ das ligações em vendas \\ \hline
+3 & Converteu $\dfrac{3}{25}$ das ligações em vendas \\ \hline
+4 & Converteu $\dfrac{1}{8}$ das ligações em vendas \\ \hline
+5 & Converteu $\dfrac{1}{5}$ das ligações em vendas \\ \hline
+\end{tabular}
+\end{center}
+
+Quem recebeu o bônus foi o
+
+\begin{enumerate}[label=\Alph*)]
+  \item vendedor 1.
+  \item vendedor 2.
+  \item vendedor 3.
+  \item vendedor 4.
+  \item vendedor 5.
+\end{enumerate}
+\label{qe35}
+\end{blocoquestao}
+
+% ===== Questão 36 - [Bernoulli/08/2023] - Questão 167 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q167/08/2023]}}\label{qs36}
+Com o objetivo de poupar fisicamente o principal jogador de uma equipe de futebol, o treinador estabeleceu uma regra de descanso na qual, se o jogador participar de uma partida (o tempo completo ou não), na partida seguinte, ele poderá atuar, no máximo, durante dois terços do tempo regulamentar. Em um mês de 30 dias, que começou em um domingo, essa equipe jogou todos os domingos e quartas. Sabe-se que o tempo total de cada partida foi de 90 minutos. Dessa maneira, o tempo máximo em que o principal jogador da equipe pôde ficar em campo nesse mês, seguindo as restrições do seu treinador, foi igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 540 minutos.
+  \item 570 minutos.
+  \item 630 minutos.
+  \item 660 minutos.
+  \item 810 minutos.
+\end{enumerate}
+\label{qe36}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 37 - [Bernoulli/01/2022] - Questão 152 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q152/01/2022]}}\label{qs37}
+A utilização de tecnologia no ramo agropecuário leva a aumento na produtividade. O quadro a seguir apresenta a lotação em animais (gado de corte) por hectare segundo três análises: a média nacional, o uso de um sistema melhorado e o uso de tecnologia avançada.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+ & \textbf{Média nacional} & \textbf{Sistema melhorado} & \textbf{Tecnologia avançada} \\ \hline
+Lotação (animais por hectare) & 0{,}9 & 1{,}2 & 1{,}6 \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://www.embrapa.br\textgreater{}. Acesso em: 10 nov. 2021 (Adaptação).\end{flushright}
+
+Dois produtores, um utilizando o sistema melhorado e o outro utilizando a tecnologia avançada, obtiveram 1{,}0777... e 1{,}555... ao dividirem a quantidade de animais pelo número de hectares de suas propriedades, estando abaixo da lotação. Sabe-se que a quantidade de animais e a área das propriedades são, respectivamente, o numerador e o denominador das frações geratrizes e irredutíveis dos números racionais apresentados.
+
+Dessa maneira, a soma das quantidades de animais nas duas propriedades é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 111.
+  \item 187.
+  \item 210.
+  \item 237.
+  \item 262.
+\end{enumerate}
+\label{qe37}
+\end{blocoquestao}
+
+% ===== Questão 38 - [Bernoulli/01/2022] - Questão 157 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q157/01/2022]}}\label{qs38}
+Três amigos fazem uma competição de boliche todo mês. Nessa brincadeira, quem marcar mais pontos, ou seja, derrubar mais pinos, em duas rodadas seguidas é o vencedor. Sabe-se que, em cada rodada, há 10 pinos disponíveis para cada jogador, e que acertar o pino indica que o jogador derrubou o pino e errar o pino significa que o jogador não derrubou o pino. Em um mês, ao final dessa competição, o resultado foi o seguinte:
+
+\begin{center}
+\begin{tabular}{ll}
+\textbf{1ª rodada:} & \textbf{2ª rodada:} \\
+Amigo 1: Acertou 6 pinos; & Amigo 1: Errou 2 pinos; \\
+Amigo 2: Errou 3 pinos; & Amigo 2: Acertou 2 pinos; \\
+Amigo 3: Acertou 7 pinos. & Amigo 3: Errou 4 pinos. \\
+\end{tabular}
+\end{center}
+
+Nesse dia, o vencedor e a fração que corresponde ao total de acertos dele por total de pinos dele, nas duas rodadas, são, respectivamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item amigo 1, correspondendo à fração $\dfrac{14}{20}$.
+  \item amigo 1, correspondendo à fração $\dfrac{14}{10}$.
+  \item amigo 2, correspondendo à fração $\dfrac{15}{20}$.
+  \item amigo 3, correspondendo à fração $\dfrac{11}{20}$.
+  \item amigo 3, correspondendo à fração $\dfrac{7}{10}$.
+\end{enumerate}
+\label{qe38}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 39 - [Bernoulli/03/2022] - Questão 147 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q147/03/2022]}}\label{qs39}
+Numa festa, estão presentes 300 pessoas, das quais 120 são homens. Sabe-se que $\dfrac{2}{3}$ dos homens são formados e que o total de pessoas da festa que ainda não se formaram é 140.
+
+Nessa festa, o número de mulheres formadas é
+
+\begin{enumerate}[label=\Alph*)]
+  \item igual ao número de homens formados.
+  \item igual ao número de homens não formados.
+  \item o dobro do número de homens formados.
+  \item a metade do número de homens formados.
+  \item o triplo do número de homens formados.
+\end{enumerate}
+\label{qe39}
+\end{blocoquestao}
+
+% ===== Questão 40 - [Bernoulli/05/2022] - Questão 144 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q144/05/2022]}}\label{qs40}
+Um homem comprou uma caixa fechada de cápsulas de café contendo um terço do tipo Brasileirinho, um terço do tipo Colombiano e o restante do tipo Sul de Minas, para presentear sua esposa em seu aniversário.
+
+Coincidentemente, seu sogro também comprou outra caixa fechada de igual quantidade de cápsulas de café, com o mesmo objetivo, o de presentear sua filha. Porém, na caixa comprada pelo sogro, metade era do tipo Brasileirinho e a outra metade do tipo Sul de Minas.
+
+Qual a razão entre a quantidade de cápsulas do tipo Sul de Minas e o número de cápsulas que a aniversariante receberá?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{1}{6}$
+  \item $\dfrac{2}{3}$
+  \item $\dfrac{3}{2}$
+  \item $\dfrac{5}{6}$
+  \item $\dfrac{5}{12}$
+\end{enumerate}
+\label{qe40}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 41 - [SAS/01/2022] - Questão 149 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q149/01/2022]}}\label{qs41}
+O desenho de moda é a representação final de uma peça de roupa. Para desenvolvê-lo, pode-se utilizar o método Cânones Estruturais, em que a cabeça é a unidade básica de medida. Nesse método, o rascunho do corpo humano é divido em 8 partes iguais, cada uma de altura correspondente a uma cabeça. Essas partes, por sua vez, são subdividas em três retângulos congruentes, para uma melhor disposição dos detalhes, conforme a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=8.4cm]{figuras/SAS-01-2022-q149-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: http://www.criardesenharmodelar.com.br. Acesso em: 12 out. 2021. (adaptado)\end{flushright}
+
+A fração do rascunho do corpo humano correspondente à região das sobrancelhas ao queixo é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{1}{24}$
+  \item $\dfrac{1}{12}$
+  \item $\dfrac{1}{8}$
+  \item $\dfrac{1}{4}$
+  \item $\dfrac{2}{3}$
+\end{enumerate}
+\label{qe41}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 42 - [SAS/01/2022] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q168/01/2022]}}\label{qs42}
+Um banco de sangue possui em seu estoque um total de 600 litros de sangue, dos quais $\dfrac{1}{3}$ é do tipo O, $\dfrac{1}{4}$ é do tipo A, $\dfrac{1}{5}$ é do tipo B e o restante é do tipo AB. Uma campanha de doação sanguínea tem por meta aumentar o estoque desse banco para 900 litros, de modo que todos os tipos sanguíneos listados passem a ter a mesma quantidade de sangue, em litro.
+
+Para atingir a meta da campanha, o estoque do tipo sanguíneo em menor quantidade atual do banco deverá receber um acréscimo, em litro, de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 25.
+  \item 60.
+  \item 75.
+  \item 100.
+  \item 105.
+\end{enumerate}
+\label{qe42}
+\end{blocoquestao}
+
+% ===== Questão 43 - [Somos/01/2022] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q155/01/2022]}}\label{qs43}
+Eustáquio tem um terreno retangular de 480 m$^{2}$ e pretende dar parte dele a seus dois filhos, João e Marta. Ele determina que um quarto do terreno seja destinado à plantação de abóboras e dois quintos do restante sejam destinados para os animais da fazenda. O restante do terreno será dividido igualmente entre os filhos.
+
+A área total do terreno de Eustáquio destinada a cada filho será igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 108 m$^{2}$.
+  \item 120 m$^{2}$.
+  \item 144 m$^{2}$.
+  \item 216 m$^{2}$.
+  \item 360 m$^{2}$.
+\end{enumerate}
+\label{qe43}
+\end{blocoquestao}
+
+% ===== Questão 44 - [Somos/04/2022] - Questão 165 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q165/04/2022]}}\label{qs44}
+O ponteiro do marcador de combustível no painel de um automóvel aponta a fração do tanque ocupada pelo combustível, de forma proporcional.
+
+Em um posto de gasolina, antes de iniciar o abastecimento, o ponteiro marcador de combustível, em A, indica a quantidade de gasolina no tanque de um carro cuja capacidade total é de 60 litros.
+
+\begin{center}
+  \includegraphics[width=5.1cm]{figuras/Somos-04-2022-q165-enunciado.png}
+\end{center}
+
+Após o abastecimento de 25 litros, o ponteiro do marcador de combustível ficará posicionado entre os pontos
+
+\begin{enumerate}[label=\Alph*)]
+  \item A e B.
+  \item B e C.
+  \item C e D.
+  \item D e E.
+  \item E e F.
+\end{enumerate}
+\label{qe44}
+\end{blocoquestao}
+
+% ===== Questão 45 - [Bernoulli/01/2021] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q142/01/2021]}}\label{qs45}
+Em uma aula de Matemática, um professor propôs uma brincadeira com os alunos usando um baralho cujas cartas eram numeradas com números racionais distintos. A turma foi dividida em grupos de três alunos e, na sua vez, cada pessoa do grupo deveria escolher uma carta aleatoriamente do baralho, sem olhar os números das cartas. Em seguida, o grupo deveria posicionar cada um de seus membros na ordem crescente dos números das cartas que escolheram. O grupo que acertasse essa ordem ganharia uma premiação.
+
+Um dos grupos dessa turma foi formado pelos alunos Ana, Bruna e Celso, que escolheram as cartas de numeração $\dfrac{1}{2}$, $\dfrac{3}{8}$ e $\dfrac{5}{4}$, respectivamente.
+
+Sabendo que esse grupo recebeu a premiação, a ordem em que eles se posicionaram foi:
+
+\begin{enumerate}[label=\Alph*)]
+  \item Ana, Bruna e Celso.
+  \item Ana, Celso e Bruna.
+  \item Bruna, Ana e Celso.
+  \item Bruna, Celso e Ana.
+  \item Celso, Bruna e Ana.
+\end{enumerate}
+\label{qe45}
+\end{blocoquestao}
+% ===== Questão 46 - [Bernoulli/01/2021] - Questão 157 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q157/01/2021]}}\label{qs46}
+Uma vendedora de tortas notou que seus clientes solicitavam pedaços de tamanhos diferentes. Sendo assim, resolveu que venderia os pedaços de torta a um valor proporcional a cada fração comprada. Após uma manhã de vendas, em que recebeu cinco clientes que compraram um mesmo tipo de torta, ela percebeu que havia feito uma confusão e não sabia ao certo quanto cada um havia pagado, mas anotou a relação de fração de torta comprada por cliente, arrecadando, no total, R\$ 120{,}00.
+
+A tabela a seguir relaciona as anotações das vendas realizadas.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Cliente} & \textbf{Fração de torta} \\ \hline
+1 & $\dfrac{2}{3}$ \\ \hline
+2 & $\dfrac{1}{4}$ \\ \hline
+3 & $\dfrac{2}{5}$ \\ \hline
+4 & $\dfrac{1}{6}$ \\ \hline
+5 & $\dfrac{4}{5}$ \\ \hline
+\end{tabular}
+\end{center}
+
+Considerando uma ordenação crescente dos valores pagos à vendedora, os clientes são organizados em:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1, 2, 3, 4 e 5.
+  \item 1, 2, 3, 5 e 4.
+  \item 4, 2, 3, 1 e 5.
+  \item 4, 3, 1, 2 e 5.
+  \item 5, 4, 3, 2 e 1.
+\end{enumerate}
+\label{qe46}
+\end{blocoquestao}
+% ===== Questão 47 - [Bernoulli/01/2021] - Questão 176 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q176/01/2021]}}\label{qs47}
+Os símbolos das notas musicais indicam o tempo em que elas devem ser executadas, em função de uma unidade qualquer de tempo (isso dependerá do ritmo). Na imagem a seguir, os símbolos são, respectivamente: semibreve, mínima, semínima, colcheia, semicolcheia, fusa e semifusa.
+
+\begin{center}
+  \includegraphics[width=8cm]{figuras/Bernoulli-01-2021-q176-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: http://www.profcardy.com. Acesso em: 20 dez. 2018 (Adaptação).\end{flushright}
+
+Quanto menor é a fração, mais rápida a nota musical será executada, em função de um mesmo tempo determinado.
+
+De acordo com o texto, uma colcheia possui a metade do tempo de uma
+
+\begin{enumerate}[label=\Alph*)]
+  \item mínima.
+  \item semínima.
+  \item semicolcheia.
+  \item fusa.
+  \item semifusa.
+\end{enumerate}
+\label{qe47}
+\end{blocoquestao}
+% ===== Questão 48 - [Bernoulli/01/2021] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q177/01/2021]}}\label{qs48}
+Luísa foi a um depósito comprar a maior broca disponível para fazer um furo na parede de sua casa. No depósito, foram-lhe apresentados 5 tipos de brocas, cujas medidas, em milímetros, estão associadas às seguintes frações:
+\begin{enumerate}[label=\Roman*.]
+\item $\dfrac{11}{15}$
+\item $\dfrac{17}{22}$
+\item $\dfrac{19}{26}$
+\item $\dfrac{8}{11}$
+\item $\dfrac{5}{7}$
+\end{enumerate}
+
+A broca que Luísa deve comprar é representada pelo número
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe48}
+\end{blocoquestao}
+% ===== Questão 49 - [Bernoulli/02/2021] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q145/02/2021]}}\label{qs49}
+Uma empresa realizará um evento e, em uma primeira lista enviada para o \textit{buffet} responsável pela recepção, havia 780 convidados. Após uma pesquisa, descobriu-se que, entre os nomes dessa lista, $\dfrac{3}{5}$ consomem batata e $\dfrac{9}{20}$ consomem carne, alimentos escolhidos para o prato principal da festa.
+
+O \textit{buffet} responsável pelo evento calculou 70{,}2 kg de batata e 175{,}5 kg de carne para a execução dos pratos, considerando o número de convidados da lista enviada e suas preferências. Um dia antes da festa, a empresa enviou uma nova lista com mais 60 nomes, além dos que estavam inicialmente.
+
+Supondo que, após o aumento na quantidade de convidados, as frações de consumo dos dois alimentos sejam mantidas, as quantidades de batata e carne, respectivamente, que deverão ser compradas a mais do que o previsto para que todos os convidados sejam servidos é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 9{,}0 kg e 30{,}0 kg.
+  \item 5{,}4 kg e 13{,}5 kg.
+  \item 3{,}2 kg e 6{,}1 kg.
+  \item 5{,}0 kg e 12{,}5 kg.
+  \item 75{,}6 kg e 189{,}0 kg.
+\end{enumerate}
+\label{qe49}
+\end{blocoquestao}
+% ===== Questão 50 - [Bernoulli/02/2021] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q150/02/2021]}}\label{qs50}
+Um confeiteiro faz bolos por encomenda e recebeu um pedido de um bolo para 20 pessoas. Ele foi ao supermercado comprar os ingredientes e gastou R\$ 120{,}00 para comprar tudo. Desse valor, destinou $\dfrac{3}{10}$ aos produtos líquidos (leite, ovos, essência, etc.) e o restante aos produtos sólidos (farinha, chocolate, açúcar, etc.).
+
+Ao final da compra, ele contabilizou o gasto com os itens e reparou que, dos gastos com os ingredientes sólidos, $\dfrac{3}{10}$ foram com o chocolate e, do restante, $\dfrac{2}{10}$ foram com o açúcar; dos gastos com os produtos líquidos, $\dfrac{2}{10}$ foram com a essência e, do restante, $\dfrac{3}{10}$ foram com os ovos.
+
+Do dinheiro destinado às compras, quanto sobrou para os demais ingredientes, sólidos e líquidos, que não foram especificados anteriormente?
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 84{,}00
+  \item R\$ 67{,}20
+  \item R\$ 65{,}04
+  \item R\$ 60{,}00
+  \item R\$ 52{,}80
+\end{enumerate}
+\label{qe50}
+\end{blocoquestao}
+% ===== Questão 51 - [Poliedro/02/2021] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q177/02/2021]}}\label{qs51}
+Um pai resolveu presentear seus quatro filhos com a quantia em dinheiro que lhe restou após o pagamento de todas as contas do mês. Da quantia dividida pelo pai entre os filhos, o mais velho recebeu um terço, e cada um dos outros filhos mais novos recebeu um terço do valor restante.
+
+O filho mais velho e um dos irmãos mais novos resolveram juntar as quantias que receberam do pai para comprar um jogo de \textit{videogame}. Somando os valores recebidos, eles dispunham de R\$ 180{,}00.
+
+A quantia, em real, que esse pai dividiu entre os quatro filhos foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item 270{,}00.
+  \item 280{,}00.
+  \item 324{,}00.
+  \item 360{,}00.
+  \item 405{,}00.
+\end{enumerate}
+\label{qe51}
+\end{blocoquestao}
+% ===== Questão 52 - [Poliedro/03/2021] - Questão 162 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q162/03/2021]}}\label{qs52}
+A fim de exercer um maior controle sobre o desenvolvimento de seu rebanho, um pecuarista investiu na compra de coleiras que permitem monitorar à distância diversos aspectos da saúde do animal. Após a compra do primeiro lote de dispositivos, verificou-se que a proporção dos bois que receberam a coleira para os que não receberam era de 1 para 4. Para a compra do segundo lote de dispositivos, o pecuarista ainda precisa definir o número de unidades que solicitará. O objetivo dele com esse novo pedido é garantir que, após a chegada do segundo lote, exatamente metade do rebanho seja monitorada com auxílio das coleiras, sem que haja alteração no número de animais.
+
+Esse objetivo será cumprido caso o número de coleiras solicitadas no segundo lote represente, em relação ao número de bois sem o dispositivo, a fração
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{1}{4}$
+  \item $\dfrac{3}{10}$
+  \item $\dfrac{1}{3}$
+  \item $\dfrac{3}{8}$
+  \item $\dfrac{5}{8}$
+\end{enumerate}
+\label{qe52}
+\end{blocoquestao}
+% ===== Questão 53 - [Poliedro/04/2021] - Questão 178 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q178/04/2021]}}\label{qs53}
+O barista de uma cafeteria dispõe de copos em quatro tamanhos distintos para preparar as bebidas que serve: pequeno (P), médio (M), grande (G) e extragrande (GG). Durante a preparação dessas bebidas, ele faz misturas entre os conteúdos dos copos. Quando ele enche o copo P e, em seguida, despeja o seu conteúdo no copo M, inicialmente vazio, este fica com metade de sua capacidade preenchida. Quando ele enche os copos P e M e, em seguida, despeja os seus conteúdos no copo G, inicialmente vazio, este fica com $\dfrac{6}{7}$ de sua capacidade preenchida. Quando ele enche os copos M e G e, em seguida, despeja os seus conteúdos no copo GG, inicialmente vazio, este fica com $\dfrac{11}{12}$ de sua capacidade preenchida.
+
+Suponha que o barista encha os copos P, M e G e, em seguida, despeje os seus respectivos conteúdos no copo GG, inicialmente vazio.
+
+Após esse procedimento, à qual fração da capacidade do copo GG corresponderia o volume do líquido transbordado?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{1}{2}$
+  \item $\dfrac{1}{4}$
+  \item $\dfrac{1}{6}$
+  \item $\dfrac{1}{7}$
+  \item $\dfrac{1}{12}$
+\end{enumerate}
+\label{qe53}
+\end{blocoquestao}
+% ===== Questão 54 - [Poliedro/05/2021] - Questão 174 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q174/05/2021]}}\label{qs54}
+Uma empresa lançou uma política de reembolso para produtos adquiridos por seus funcionários que sejam úteis no trabalho remoto. Nesse sentido, foi feita uma pesquisa de mercado sobre cinco itens, e os seus respectivos valores limites de compra foram reunidos na tabela apresentada.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Item} & \textbf{Valor limite (R\$)} \\ \hline
+\textit{Mouse} & 40 \\ \hline Teclado & 60 \\ \hline Monitor & 250 \\ \hline Fone de ouvido & 100 \\ \hline Cadeira & 300 \\ \hline
+\end{tabular}
+\end{center}
+
+De acordo com a política da empresa, se o funcionário comprar um desses itens por um valor que não supere o limite tabelado, ele recebe $\dfrac{3}{4}$ do valor pago como reembolso; porém, se o preço do item comprado for superior ao limite tabelado, o funcionário recebe $\dfrac{1}{2}$ do valor pago. Além disso, no caso de o funcionário comprar os cinco produtos tabelados, há um teto de reembolso máximo correspondente a $\dfrac{4}{5}$ da soma dos limites individuais de compra de cada item.
+
+Considere que um funcionário dessa empresa comprou um \textit{mouse}, um teclado, um monitor, um fone de ouvido e uma cadeira, pelos quais pagou, respectivamente, 36, 80, 300, 80 e 400 reais antes do reembolso.
+
+De acordo com a política de reembolso, o valor, em real, que de fato foi gasto pelo funcionário na compra dos cinco itens é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 419{,}00.
+  \item 448{,}00.
+  \item 477{,}00.
+  \item 600{,}00.
+  \item 716{,}80.
+\end{enumerate}
+\label{qe54}
+\end{blocoquestao}
+% ===== Questão 55 - [Somos/03/2021] - Questão 143 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q143/03/2021]}}\label{qs55}
+\begin{center}\textbf{Teleférico Zugspitze, Áustria}\end{center}
+
+O teleférico Zugspitze é responsável por ligar a cidade austríaca de Ehrwald, a 1,225 metros acima do nível do mar, com uma estação próxima ao cume de Zugspitze, montanha mais alta da Alemanha. A altura total do trajeto do teleférico é de cerca de 2,950 metros, e o visitante poderá contemplar e registrar as paisagens em belíssimas fotos. Vale ressaltar que o trajeto não dura tanto tempo, aproximadamente 10 minutos a uma velocidade de 36 km/h. Não se preocupe com filas nem longas esperas, o teleférico suporta até 100 pessoas e possui uma capacidade média de 730 pessoas por hora em cada sentido.
+
+\begin{flushright}\footnotesize Teleférico Zugspitze, Áustria. Disponível em: www.catracalivre.com.br. Acesso em: 15 set. 2020 (adaptado).\end{flushright}
+
+Após percorrer três-quartos do percurso total, qual é a altitude em que o teleférico Zugspitze se encontra em relação ao nível do mar?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2,212{,}5 m
+  \item 3,131{,}3 m
+  \item 3,437{,}5 m
+  \item 3,868{,}8 m
+  \item 4,175{,}0 m
+\end{enumerate}
+\label{qe55}
+\end{blocoquestao}
+% ===== Questão 56 - [Somos/03/2021] - Questão 173 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q173/03/2021]}}\label{qs56}
+Em uma festa, Fernando combinou com os seus amigos José, Augusto, Lucas e Rafael que ele compraria os refrigerantes. José disse que iria beber 700 mL, Augusto disse que beberia meio litro, Lucas disse que beberia um terço do que Augusto e José beberiam juntos, e Rafael, dois terços do que Augusto e Lucas beberiam juntos. Fernando resolveu beber a mesma quantidade que Rafael, somada a 200 mL. Para garantir que não faltassem refrigerantes, ele comprou 10\% a mais que a soma total.
+
+Qual a quantidade total de refrigerantes comprada por Fernando (em mL)?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3,373
+  \item 3,300
+  \item 3,066
+  \item 3,000
+  \item 2,640
+\end{enumerate}
+\label{qe56}
+\end{blocoquestao}
+% ===== Questão 57 - [Somos/06/2021] - Questão 149 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q149/06/2021]}}\label{qs57}
+Entre todas as suas plantas, um jardineiro possui quatro vasos nos quais estão plantadas espécies que têm um alto rigor em relação à quantidade de água que podem receber diariamente. Para regar essas espécies, ele enche cada pratinho de apoio dos vasos até a metade dos seus 180 mL de capacidade que estão livres.
+
+Certo dia, o jardineiro precisava regar apenas esses quatro vasos e tinha um volume de água disponível de 80\% da capacidade total de seu regador de 600 mL.
+
+Após regar apenas essas plantas, a razão entre o volume de água que sobrou no regador e sua capacidade total é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{3}{4}$
+  \item $\dfrac{3}{5}$
+  \item $\dfrac{2}{5}$
+  \item $\dfrac{1}{4}$
+  \item $\dfrac{1}{5}$
+\end{enumerate}
+\label{qe57}
+\end{blocoquestao}
+% ===== Questão 58 - [SAS/01/2021] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q150/01/2021]}}\label{qs58}
+A dengue é uma doença febril grave causada por um arbovírus. Existem quatro tipos de vírus de dengue (sorotipos 1, 2, 3 e 4). Cada pessoa pode ter os 4 sorotipos da doença, mas a infecção por um sorotipo gera imunidade permanente para ele.
+
+\begin{flushright}\footnotesize Disponível em: http://www.saude.gov.br. Acesso em: 24 set. 2020.\end{flushright}
+
+Considere que, em determinado município brasileiro, $\dfrac{1}{12}$ da população contraiu dengue e que o vírus de sorotipo 4 atingiu $\dfrac{1}{5}$ da população infectada, enquanto 1,048 habitantes foram contagiados com os demais sorotipos.
+
+Nessas condições, a quantidade de habitantes desse município que não foi infectada pelo sorotipo 4 é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12,576.
+  \item 13,886.
+  \item 14,410.
+  \item 15,458.
+  \item 15,720.
+\end{enumerate}
+\label{qe58}
+\end{blocoquestao}
+% ===== Questão 59 - [SAS/01/2021] - Questão 161 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q161/01/2021]}}\label{qs59}
+Um pai resolveu presentear seus quatro filhos com a quantia que lhe restou após o pagamento de todas as contas do mês. Da quantia dividida pelo pai entre os filhos, o mais velho recebeu um terço, e cada um dos outros filhos mais novos recebeu um terço do valor restante após o presenteio do filho mais velho.
+
+O filho mais velho e um dos irmãos mais novos resolveram juntar as quantias que receberam do pai para comprar um jogo de \textit{video game}. Somando os valores dos dois, eles dispunham de R\$ 180{,}00.
+
+A quantia que esse pai dividiu entre os quatro filhos foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 270{,}00.
+  \item R\$ 280{,}00.
+  \item R\$ 324{,}00.
+  \item R\$ 360{,}00.
+  \item R\$ 405{,}00.
+\end{enumerate}
+\label{qe59}
+\end{blocoquestao}
+% ===== Questão 60 - [Bernoulli/01/2020] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q142/01/2020]}}\label{qs60}
+O Código Penal Brasileiro atual permite a progressão de pena do regime fechado para o semiaberto e deste para o aberto. O tempo para a mudança de regime varia de acordo com o tipo de crime cometido.
+
+Um condenado primário ou reincidente, em caso de crimes comuns, tem que pagar $\dfrac{1}{6}$ da pena inicial no regime fechado para ir para o regime semiaberto e depois mais $\dfrac{1}{6}$ do restante da pena para ir para o regime aberto.
+
+No caso do condenado primário por crime hediondo ou equiparado, a fração para os cálculos de progressão é de $\dfrac{2}{5}$ da pena inicial no regime fechado para ir para o regime semiaberto e depois mais $\dfrac{2}{5}$ do restante da pena para ir para o regime aberto.
+
+\begin{flushright}\footnotesize MINISTÉRIO PÚBLICO DO PARANÁ. Disponível em: http://www.criminal.mppr.mp.br. Acesso: 18 fev. 2019 (Adaptação).\end{flushright}
+
+Considere duas pessoas condenadas, uma por crime comum e a outra por crime hediondo, ambas primárias, e com penas de 6 anos e 25 anos, respectivamente.
+
+Nessas condições de mudança dos regimes das penas, a diferença entre o maior e o menor tempo para cada pessoa alcançar o regime aberto será
+
+\begin{enumerate}[label=\Alph*)]
+  \item 17 anos e 10 meses.
+  \item 16 anos.
+  \item 14 anos e 10 meses.
+  \item 14 anos e 2 meses.
+  \item 4 anos e 10 meses.
+\end{enumerate}
+\label{qe60}
+\end{blocoquestao}
+% ===== Questão 61 - [Bernoulli/01/2020] - Questão 146 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q146/01/2020]}}\label{qs61}
+Maria está preparando uma bebida que utiliza dois ingredientes distintos: suco de morango e leite. Sabe-se que $\dfrac{8}{10}$ do volume total do liquidificador já se encontram preenchidos com suco de morango, devendo ser adicionado leite até que o recipiente esteja totalmente cheio. Para isso, ela dispõe de copos iguais, com $\dfrac{1}{3}$ da capacidade total do liquidificador cada. Porém, estes estão preenchidos com uma quantidade menor de leite do que a que seriam capazes de armazenar, conforme indicado na figura.
+
+\begin{center}
+  \includegraphics[width=0.6\linewidth]{figuras/Bernoulli-01-2020-q146-enunciado.png}
+\end{center}
+
+Para que se atinja exatamente a capacidade máxima do liquidificador usando apenas o conteúdo de um desses recipientes, Maria deve escolher o copo
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 2.
+  \item 3.
+  \item 4.
+  \item 5.
+\end{enumerate}
+\label{qe61}
+\end{blocoquestao}
+% ===== Questão 62 - [Bernoulli/01/2020] - Questão 162 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q162/01/2020]}}\label{qs62}
+Para regar diariamente as plantas de um jardim no outono e no inverno, utiliza-se, em média, quatro quintos da quantidade de água utilizada na primavera e no verão. Nas estações mais frias, são utilizados, diariamente, dois baldes cheios com 24 L e, nas estações mais quentes, quatro baldes menores, cheios e iguais entre si.
+
+A capacidade dos baldes utilizados na primavera e no verão é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10,000 mL.
+  \item 15,000 mL.
+  \item 21,600 mL.
+  \item 38,400 mL.
+  \item 60,000 mL.
+\end{enumerate}
+\label{qe62}
+\end{blocoquestao}
+% ===== Questão 63 - [Bernoulli/Extra II/2020] - Questão 160 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q160/Extra II/2020]}}\label{qs63}
+O sistema de numeração de sapatos no Brasil é baseado no sistema europeu, sendo que a numeração de um calçado brasileiro é dois números menores do que a numeração de um calçado europeu de mesma forma. A unidade de medida do sistema europeu de numeração de sapatos é o ponto francês, que mede $\dfrac{2}{3}$ cm. Assim, para obter a numeração europeia de um calçado, deve-se converter o maior comprimento da forma desse sapato para o ponto francês.
+
+\begin{flushright}\footnotesize Disponível em: www.flexpe.com.br. Acesso em: 25 maio 2020 (Adaptação).\end{flushright}
+
+Sabe-se que o maior comprimento da forma de um sapato, na numeração de uma pessoa, é 1{,}5 cm maior do que o maior comprimento do pé dessa pessoa.
+
+De acordo com essas informações, uma pessoa cujo maior comprimento do pé é 26{,}5 cm tem a numeração de seu calçado no Brasil igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 36.
+  \item 38.
+  \item 40.
+  \item 42.
+  \item 44.
+\end{enumerate}
+\label{qe63}
+\end{blocoquestao}
+% ===== Questão 64 - [Poliedro/Digital 03/2020] - Questão 55 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q55/Digital 03/2020]}}\label{qs64}
+Uma fábrica de eletrônicos tem duas áreas destinadas a produtos distintos: computadores e celulares. Sabe-se que $\dfrac{1}{3}$ dos 1,050 funcionários dessa empresa trabalham no setor de computadores, enquanto os demais trabalham no setor de celulares.
+
+Por motivos estratégicos, a direção da fábrica precisou redefinir os contratos de trabalho de $\dfrac{4}{5}$ dos funcionários que trabalham no setor de celulares, por meio de propostas feitas individualmente a cada empregado. Após analisarem o que lhes foi proposto pela direção, $\dfrac{1}{7}$ desses funcionários não aceitou os novos termos do contrato e fez acordos com a direção para se desligar da empresa.
+
+Quantos funcionários do setor de celulares tiveram seus contratos de trabalho redefinidos?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 40
+  \item 80
+  \item 120
+  \item 240
+  \item 480
+\end{enumerate}
+\label{qe64}
+\end{blocoquestao}
+% ===== Questão 65 - [Poliedro/Digital 03/2020] - Questão 84 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q84/Digital 03/2020]}}\label{qs65}
+Uma pessoa foi ao supermercado fazer compras, que foram divididas em quatro grupos: comidas, bebidas, produtos de limpeza e produtos de higiene pessoal. Ela gastou com os itens dos três primeiros grupos, respectivamente, $\dfrac{1}{5}$, $\dfrac{1}{4}$ e $\dfrac{2}{5}$ do valor total pago no caixa. Com os itens de higiene pessoal, ela gastou R\$ 18{,}00.
+
+Qual foi, em reais, o valor total gasto pela pessoa?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 90
+  \item 102
+  \item 120
+  \item 138
+  \item 360
+\end{enumerate}
+\label{qe65}
+\end{blocoquestao}
+% ===== Questão 66 - [Poliedro/Digital 05/2020] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q148/Digital 05/2020]}}\label{qs66}
+Um estudante universitário foi aprovado em um intercâmbio para a Europa; porém, em virtude dos altos custos envolvidos, ele precisou arrecadar dinheiro para reunir o valor necessário para viajar e se manter.
+
+Quando soube da aprovação, ele tinha R\$ 5\,000{,}00. Com doações de sua família e de amigos, o estudante conseguiu $\dfrac{1}{5}$ do total de que precisava. Em seguida, do que faltava, conseguiu $\dfrac{5}{9}$ em uma rifa. Por fim, ele obteve ajuda de um empresário ex-aluno de sua faculdade, que doou o valor que faltava.
+
+Sabendo que o estudante conseguiu juntar o total de R\$ 40\,000{,}00 necessário para a viagem, incluindo o valor que ele já tinha inicialmente, qual foi o valor doado pelo empresário?
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 12\,000{,}00
+  \item R\$ 12\,500{,}00
+  \item R\$ 13\,000{,}00
+  \item R\$ 14\,000{,}00
+  \item R\$ 15\,000{,}00
+\end{enumerate}
+\label{qe66}
+\end{blocoquestao}
+% ===== Questão 67 - [Bernoulli/05/2019] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q137/05/2019]}}\label{qs67}
+Os amigos Carolina, Cláudio, Natália, Paula e Vinícius foram a uma confeitaria e pediram uma torta de chocolate inteira. A divisão foi feita de modo que:
+\begin{itemize}
+  \item Carolina comeu 15\% da torta;
+  \item Cláudio comeu $\dfrac{2}{8}$ da torta;
+  \item Natália comeu $\dfrac{3}{10}$ da torta;
+  \item Paula comeu $\dfrac{1}{5}$ da torta;
+  \item Vinícius comeu a metade da quantidade de Paula.
+\end{itemize}
+Com base na divisão feita, qual dos amigos comeu o maior pedaço da torta?
+
+\begin{enumerate}[label=\Alph*)]
+  \item Carolina.
+  \item Cláudio.
+  \item Natália.
+  \item Paula.
+  \item Vinícius.
+\end{enumerate}
+\label{qe67}
+\end{blocoquestao}
+% ===== Questão 68 - [SAS/01/2019] - Questão 170 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q170/01/2019]}}\label{qs68}
+Uma pessoa está participando de um programa de auditório que fornece prêmios em dinheiro caso o participante realize determinados desafios. No início do programa, o participante gira uma roleta, conforme a figura a seguir, que corresponde à quantia em reais com que começará o jogo.
+
+\begin{center}
+  \includegraphics[width=0.35\linewidth]{figuras/SAS-01-2019-q170-enunciado1.png}
+\end{center}
+
+Após girada a roleta, o jogador terá que responder a quatro perguntas sobre conhecimentos gerais. Para cada pergunta respondida, ele girará uma nova roleta, conforme figura a seguir.
+
+\begin{center}
+  \includegraphics[width=0.45\linewidth]{figuras/SAS-01-2019-q170-enunciado2.png}
+\end{center}
+
+Se o participante responder corretamente à pergunta, o valor que ele possui será multiplicado pelo valor obtido na roleta correspondente; se ele errar, o valor que ele possui será dividido pelo obtido na roleta.
+
+Suponha que o jogador responde corretamente às perguntas 1, 3 e 4 e erra a pergunta 2. Nesse caso, o valor máximo que ele poderá receber do programa é
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 96,000{,}00.
+  \item R\$ 112,000{,}00.
+  \item R\$ 273,000{,}00.
+  \item R\$ 336,000{,}00.
+  \item R\$ 4,032,000{,}00.
+\end{enumerate}
+\label{qe68}
+\end{blocoquestao}
+% ===== Questão 69 - [SAS/04/2019] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q150/04/2019]}}\label{qs69}
+\begin{center}\textbf{Uso de energia solar avança no Brasil e atrai empresas}\end{center}
+
+Dados da Agência Nacional de Energia Elétrica (Aneel) mostram que, de junho de 2013 para cá, o número de conexões de microgeração de energia subiu de 23 para 30,900. Aproximadamente dois terços das ligações foram feitas por consumidores residenciais. Eles veem nos painéis solares uma saída para ficarem menos vulneráveis ao encarecimento da energia elétrica no Brasil.
+
+\begin{flushright}\footnotesize Disponível em: https://epocanegocios.globo.com. Acesso em: 18 fev. 2019 (adaptado).\end{flushright}
+
+Até a data em que foi publicada a matéria, a quantidade de ligações feitas por consumidores não residenciais é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1,030.
+  \item 1,300.
+  \item 2,060.
+  \item 10,300.
+  \item 20,600.
+\end{enumerate}
+\label{qe69}
+\end{blocoquestao}
+% ===== Questão 70 - [Poliedro/02/2018] - Questão 77 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q77/02/2018]}}\label{qs70}
+Para contratar um funcionário, certa empresa abriu um processo seletivo em que o candidato deveria preencher os seguintes requisitos: ser formado em Economia, ter entre 30 e 40 anos de idade e, no mínimo, 5 anos de experiência no setor. Enviaram currículo à empresa 294 candidatos, sendo $\dfrac{6}{7}$ deles com idade entre 30 e 40 anos, dos quais $\dfrac{11}{14}$ têm formação em Economia, e, destes últimos, $\dfrac{1}{3}$ têm, no mínimo, 5 anos de experiência no setor procurado.
+
+Sendo assim, dentre os candidatos que enviaram currículo à empresa, foram selecionados para a entrevista apenas
+
+\begin{enumerate}[label=\Alph*)]
+  \item 18.
+  \item 66.
+  \item 198.
+  \item 220.
+  \item 231.
+\end{enumerate}
+\label{qe70}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Operações com Frações}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & E & 2 & A & 3 & D & 4 & C & 5 & B \\ \cline{1-10}
+6 & B & 7 & A & 8 & D & 9 & D & 10 & B \\ \cline{1-10}
+11 & C & 12 & C & 13 & D & 14 & A & 15 & B \\ \cline{1-10}
+16 & B & 17 & B & 18 & E & 19 & E & 20 & D \\ \cline{1-10}
+21 & B & 22 & D & 23 & C & 24 & D & 25 & B \\ \cline{1-10}
+26 & A & 27 & B & 28 & C & 29 & E & 30 & C \\ \cline{1-10}
+31 & B & 32 & A & 33 & B & 34 & E & 35 & E \\ \cline{1-10}
+36 & B & 37 & A & 38 & A & 39 & A & 40 & E \\ \cline{1-10}
+41 & B & 42 & E & 43 & A & 44 & D & 45 & C \\ \cline{1-10}
+46 & C & 47 & B & 48 & B & 49 & B & 50 & B \\ \cline{1-10}
+51 & C & 52 & D & 53 & E & 54 & A & 55 & C \\ \cline{1-10}
+56 & B & 57 & E & 58 & D & 59 & C & 60 & D \\ \cline{1-10}
+61 & B & 62 & B & 63 & C & 64 & E & 65 & C \\ \cline{1-10}
+66 & A & 67 & C & 68 & D & 69 & D & 70 & B \\ \cline{1-10}
+\end{longtable}
+
+
+\end{document}

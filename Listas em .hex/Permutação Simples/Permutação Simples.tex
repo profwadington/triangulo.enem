@@ -1,0 +1,640 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{noto}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Permutação Simples - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Bernoulli/00/2026] - Questão 160 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q160/00/2026]}}\label{qs1}
+Um paisagista foi contratado para planejar uma área de luz no centro de uma galeria de artes. Para se adequar ao ambiente, ele selecionou sete jarros iguais de cerâmica que seriam alinhados um ao lado do outro. Em cada um desses jarros, seria colocado um tipo diferente de planta.
+
+Após fixar os jarros na área de luz da galeria na posição planejada, de quantas maneiras distintas esse paisagista pode distribuir as plantas nos jarros?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5\,040
+  \item 720
+  \item 49
+  \item 14
+  \item 7
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [Evolucional/01/2025] - Questão 149 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q149/01/2025]}}\label{qs2}
+Um bibliotecário está organizando uma estante de livros do local onde trabalha e considera as diferentes disposições possíveis. Os livros devem ser alinhados verticalmente, lado a lado, de modo que a lombada fique visível e os títulos voltados para cima, conforme representa a figura.
+
+\begin{center}
+  \includegraphics[width=4cm]{figuras/Evolucional-01-2025-q149-enunciado.png}
+\end{center}
+
+Nessa estante serão colocados, na mesma fileira, 17 livros distintos, sendo cinco de ficção científica, nove de aventura e três de romance, de modo que todos os livros de um mesmo gênero permaneçam juntos.
+
+Qual é a expressão que representa o número de maneiras distintas com que os livros podem ser dispostos na fileira?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $17!$
+  \item $17! \times 3!$
+  \item $9! + 5! + 3!$
+  \item $9! \times 5! \times 3!$
+  \item $9! \times 5! \times 3! \times 3!$
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+% ===== Questão 3 - [SAS/04/2025] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q150/04/2025]}}\label{qs3}
+Uma empresa especializada na montagem de placas eletrônicas utiliza resistores e diodos como principais componentes. Para garantir a estabilidade dos circuitos gerados, a empresa decidiu que esses componentes devem ser posicionados em fila e de forma alternada nas placas.
+
+A empresa dispõe de três modelos distintos de resistores ($R_{1}$, $R_{2}$ e $R_{3}$) e três modelos diferentes de diodos ($D_{1}$, $D_{2}$ e $D_{3}$). Cada placa eletrônica é composta por esses seis componentes, com um exemplar de cada modelo. Desse modo, as placas se diferenciam apenas pela disposição desses componentes nelas.
+
+Considere que a empresa pretende montar todas as configurações de placas possíveis com os componentes disponíveis.
+
+Quantas configurações distintas de placas a empresa pretende montar?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6!
+  \item 2 $\cdot$ 5!
+  \item 3! $\cdot$ 3!
+  \item 2 $\cdot$ 3! $\cdot$ 3!
+  \item 3! $\cdot$ 3! $\cdot$ 3! $\cdot$ 3!
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+
+% ===== Questão 4 - [Somos/06/2025] - Questão 154 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q154/06/2025]}}\label{qs4}
+Algumas empresas, públicas ou privadas, oferecem a seus funcionários um curso de primeiros socorros. O curso é destinado a profissionais que trabalham em ambientes com algum risco de acidente ou ao público em geral. Uma empresa ofereceu a seus funcionários o curso de noções básicas e técnicas de primeiros socorros. A pessoa contratada para ministrar o curso apresentou uma demonstração em que os funcionários precisavam sentar-se em duplas. Sendo assim, disponibilizou três bancos, com dois lugares cada, tal como a figura.
+
+\begin{center}
+  \includegraphics[width=10.4cm]{figuras/Somos-06-2025-q154-enunciado.png}
+\end{center}
+
+Essa demonstração foi realizada com três mulheres e três homens que estavam participando do curso.
+
+De quantas maneiras distintas essas pessoas puderam se sentar nesses bancos, de modo que em cada banco tenham sido acomodados uma mulher e um homem?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6!
+  \item $\dfrac{6!\,4!}{60}$
+  \item $\dfrac{6!}{3!\,3!}$
+  \item $\dfrac{6!}{2!\,4!}$
+  \item $\dfrac{6!}{2!}$
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+
+% ===== Questão 5 - [SAS/02/2025] - Questão 153 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q153/02/2025]}}\label{qs5}
+Uma concessionária tem um modelo de automóvel em cinco cores diferentes: amarelo, vermelho, azul, preto e branco. Como estratégia de \textit{marketing}, eles serão expostos em uma plataforma com um deles no centro, um pouco mais elevado, e os demais posicionados ao redor. A cada dia, será considerada uma distribuição de cores diferentes, sem repetição, até que todas as possibilidades tenham sido exibidas. A concessionária possui um automóvel de cada cor.
+
+O número de distribuições possíveis, considerando que a posição dos automóveis no espaço é irrelevante, é dado por
+
+\begin{enumerate}[label=\Alph*)]
+  \item $4!$
+  \item $5!$
+  \item $5 \cdot 3!$
+  \item $5 \cdot 5!$
+  \item $5! \cdot 4!$
+\end{enumerate}
+\label{qe5}
+\end{blocoquestao}
+
+% ===== Questão 6 - [Somos/04/2025] - Questão 140 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q140/04/2025]}}\label{qs6}
+O mercado dos carros de 7 lugares – esses verdadeiros “coração de mãe” onde sempre há espaço para mais um e que são ótimos para passeios em família – tem crescido ultimamente e chamado atenção no setor automobilístico. Se antigamente esse tipo de veículo era mais conhecido por seus modelos de minivans e minifurgões, hoje em dia a situação é outra: muitos SUVs e crossovers estão ganhando suas versões de 7 lugares, atraindo quem tem uma família grande ou precisa levar muitas pessoas no carro, mas não quer abrir mão de um design moderno.
+
+\begin{flushright}\footnotesize Disponível em: https://blogcarros.carupi.com. Acesso em: 4 jan. 2022.\end{flushright}
+
+Um grupo de 12 pessoas decidiu fazer uma viagem para a praia usando dois carros: um com 5 lugares e outro com 7. Três dessas pessoas preferem sentar no lugar do passageiro (ao lado do motorista) e apenas quatro de todo o grupo têm CNH para dirigir. Todas as 3 pessoas que preferem sentar no banco do passageiro não têm CNH.
+
+De quantas maneiras diferentes é possível preencher os lugares dos carros, respeitadas as preferências e as limitações?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12!
+  \item 6(10!)
+  \item 12(10!)
+  \item 72(8!)
+  \item 168(4!)
+\end{enumerate}
+\label{qe6}
+\end{blocoquestao}
+
+% ===== Questão 7 - [Somos/04/2025] - Questão 161 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q161/04/2025]}}\label{qs7}
+A família de Raíssa é formada por ela, seu esposo e seus três filhos. Todo ano eles gostam de tirar as fotos de Natal para fazer um álbum de família. Para inovar, todo ano eles sugerem mudar suas posições nas fotos para que fiquem diferentes uma da outra.
+
+Se a família decidir fazer a quantidade de fotos possíveis com todas as posições diferentes, quantas fotos eles poderão fazer em apenas um Natal?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3!
+  \item 5!
+  \item $\dfrac{5!}{2!}$
+  \item $\dfrac{5!}{3!}$
+  \item $\dfrac{5!}{2!\,3!}$
+\end{enumerate}
+\label{qe7}
+\end{blocoquestao}
+
+% ===== Questão 8 - [SAS/04/2024] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q148/04/2024]}}\label{qs8}
+Um artista plástico decidiu fazer uma arte em uma parede com o tema Sistema Solar, de modo que os principais astros ficassem enfileirados um ao lado do outro. Ele deseja que o primeiro astro seja o Sol, que os quatro próximos astros sejam, em alguma ordem, os quatro planetas rochosos (Mercúrio, Vênus, Terra e Marte) e que os quatro últimos astros sejam os planetas restantes (Júpiter, Saturno, Urano e Netuno), também em alguma ordem ainda não determinada.
+
+Com base nessas informações, de quantas formas distintas o artista plástico pode pintar os nove astros na parede, considerando apenas a ordem deles?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2\,880
+  \item 362\,880
+  \item 40\,320
+  \item 16
+  \item 576
+\end{enumerate}
+\label{qe8}
+\end{blocoquestao}
+
+% ===== Questão 9 - [SAS/06/2024] - Questão 142 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q142/06/2024]}}\label{qs9}
+Um grupo de dança composto de seis bailarinos irá se apresentar em um teatro. A coreografia ainda está sendo criada, no entanto planeja-se que, em certo momento da apresentação, os bailarinos se posicionem de modo a formar um círculo. A formação desse círculo levará em consideração que dois bailarinos específicos não podem ficar lado a lado, pois isso impactaria a execução do passo seguinte.
+
+Suponha que a disposição dos bailarinos na formação do círculo considera apenas a posição deles em relação a outro fixado, isto é, a posição que eles ocupam no espaço é irrelevante.
+
+Com base nisso, de quantas formas diferentes os bailarinos desse grupo podem ser dispostos de modo a formar esse círculo sem impactar a execução do restante da coreografia?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 600
+  \item 120
+  \item 72
+  \item 60
+  \item 48
+\end{enumerate}
+\label{qe9}
+\end{blocoquestao}
+
+% ===== Questão 10 - [Somos/05/2023] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q155/05/2023]}}\label{qs10}
+As lendas sugerem que os quadrados mágicos são originários da China, tendo sido referidos pela primeira vez em um manuscrito do tempo do imperador Yu, cerca de 2200 a.C. Um quadrado mágico é uma tabela quadrangular N x N, com N linhas e N colunas, sendo N um determinado número natural. A tabela deve ser preenchida com números inteiros, de forma que a soma dos números de cada linha, de cada coluna e de cada uma das duas diagonais do quadrado seja sempre a mesma. Esse valor chama-se constante mágica.
+
+Considere que, para solucionar o quadrado mágico abaixo, serão utilizados os números de 1 a 9, sem repetição, e que sua constante mágica pode ser calculada pela fórmula
+
+$$k = \dfrac{N(N^{2} + 1)}{2}.$$
+
+\begin{center}
+  \includegraphics[width=4.0cm]{figuras/Somos-05-2023-q155-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize TEIXEIRA, R. C. Matrizes e Quadrados Mágicos. Tribuna das Ilhas. 2014. p. 7.\end{flushright}
+
+Considerando que uma solução é diferente da outra quando o mesmo número ocupa posições diferentes no quadrado, a quantidade de soluções desse quadrado mágico é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 8
+  \item 8!
+  \item 9!
+  \item $A_{8,2}$
+  \item $C_{8,2}$
+\end{enumerate}
+\label{qe10}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 11 - [SAS/01/2023] - Questão 162 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q162/01/2023]}}\label{qs11}
+A equipe de projetos de inteligência artificial de uma empresa é composta por 6 arquitetos de sistemas, 6 engenheiros de dados, 6 cientistas de dados e 6 engenheiros de DevOps. Essa empresa enviou essa equipe a um evento e solicitou que os integrantes ocupassem as quatro mesas circulares de 6 lugares que foram reservadas, de modo que aqueles com a mesma formação sentem-se juntos em uma mesma mesa. As mesas estão posicionadas uma ao lado da outra em linha reta.
+
+De quantas maneiras diferentes essa equipe pode ser disposta nas mesas atendendo à solicitação da empresa?
+
+\begin{enumerate}[label=\Alph*)]
+  \item (5!)$^{4}$
+  \item (6!)$^{4}$
+  \item 4! $\cdot$ 5!
+  \item 4! $\cdot$ (5!)$^{4}$
+  \item 4! $\cdot$ (6!)$^{4}$
+\end{enumerate}
+\label{qe11}
+\end{blocoquestao}
+
+% ===== Questão 12 - [SAS/02/2023] - Questão 143 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q143/02/2023]}}\label{qs12}
+Uma recém-inaugurada concessionária de motos fica localizada entre duas ruas, A e B, e possui sua fachada para a rua C. As motos dessa concessionária serão enfileiradas com a frente voltada para as ruas A ou B, a fim de permitir a visualização delas pela vitrine. Ao todo serão duas fileiras, e cada uma deve ter exatamente sete motos. Deseja-se que as motos de mesma cilindrada fiquem posicionadas uma ao lado da outra, independentemente do modelo, para facilitar a apresentação aos clientes.
+
+Sabe-se que há sete modelos distintos de moto de 160 cilindradas, quatro de 190 cilindradas e três de 250 cilindradas, todos a serem expostos.
+
+De quantas maneiras diferentes os modelos de moto dessa concessionária podem ser dispostos atendendo às condições dadas?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 14!
+  \item $\dfrac{14!}{2}$
+  \item $2 \cdot 7!$
+  \item $7! \cdot 4!^{2}$
+  \item $7! \cdot 4! \cdot 3!$
+\end{enumerate}
+\label{qe12}
+\end{blocoquestao}
+
+% ===== Questão 13 - [SAS/04/2023] - Questão 140 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q140/04/2023]}}\label{qs13}
+Um hospital inscreveu três equipes compostas por quatro enfermeiras especializadas em Unidade de Terapia Intensiva (UTI) para participar de um congresso sobre atendimento na UTI neonatal. Em uma das palestras desse congresso, as equipes se sentarão em três mesas circulares, com quatro lugares cada uma, de modo que as integrantes de uma mesma equipe devem sentar-se juntas, em uma mesma mesa.
+
+Nessas condições, de quantas maneiras diferentes as enfermeiras poderão se sentar para assistir a essa palestra, considerando que disposições que coincidem por rotação são idênticas?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3 $\cdot$ 4!
+  \item 3! $\cdot$ 4!
+  \item 3 $\cdot$ (3!)$^{2}$
+  \item 6 $\cdot$ (3!)$^{3}$
+  \item 6 $\cdot$ (4!)$^{3}$
+\end{enumerate}
+\label{qe13}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 14 - [SAS/06/2023] - Questão 140 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q140/06/2023]}}\label{qs14}
+Em uma feira de ciências escolar, serão apresentados 16 projetos de Biologia, 18 de Física e 21 de Química. Cada projeto terá direito a uma bancada para exposição no ginásio da escola. Com o intuito de facilitar a localização dos visitantes no espaço, a coordenação do evento criou três setores e decidiu que as bancadas dos projetos deverão ser organizadas em três fileiras, uma em cada setor, de acordo com as disciplinas em que se encaixam os experimentos. Dessa forma, cada setor exibirá projetos de uma única disciplina.
+
+A ordem das bancadas em cada fileira e a distribuição das disciplinas em cada setor não foram definidas previamente pela coordenação.
+
+Considerando-se o estabelecido, de quantas formas distintas será possível organizar os projetos nessa feira de ciências?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 16! $\cdot$ 18! $\cdot$ 21!
+  \item 16! + 18! + 21!
+  \item 3! $\cdot$ 16! $\cdot$ 18! $\cdot$ 21!
+  \item 3 $\cdot$ (16! + 18! + 21!)
+  \item 3! $\cdot$ (16! + 18! + 21!)
+\end{enumerate}
+\label{qe14}
+\end{blocoquestao}
+
+% ===== Questão 15 - [Poliedro/03/2022] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q177/03/2022]}}\label{qs15}
+Ao longo dos anos, uma médica participou de diversos congressos de Medicina e guardou copos que foram oferecidos de brinde nesses eventos. Ao organizar sua coleção na prateleira de uma estante, ela separou os copos de acordo com os tamanhos, de modo que os pequenos foram colocados na esquerda, os médios no meio, e os grandes na direita. Além disso, os copos de mesmo tamanho foram agrupados de acordo com o tipo do congresso em que foram ofertados: estadual, regional ou nacional.
+
+Sabe-se que essa médica tem, de congressos estaduais, um copo pequeno, um médio e dois grandes; de congressos regionais, um copo pequeno, três médios e um grande; e de congressos nacionais, dois copos pequenos, um médio e dois grandes. Considere que todos os copos diferem entre si.
+
+O número de maneiras distintas com as quais essa médica pode organizar sua coleção de copos é igual a:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $2^3\cdot3^3$
+  \item $2^5\cdot3^3$
+  \item $2^7\cdot3^4$
+  \item $2^8\cdot3^5$
+  \item $2^9\cdot3^3\cdot5$
+\end{enumerate}
+\label{qe15}
+\end{blocoquestao}
+% ===== Questão 16 - [SAS/01/2022] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q136/01/2022]}}\label{qs16}
+Uma fábrica de calçados realizará uma campanha de divulgação de cinco novos modelos de sapatos em outdoors, a fim de torná-los públicos e favorecer as vendas. Três desses novos modelos fazem parte da coleção primavera-verão da fábrica, e essa será a temática da campanha. A proposta de marketing para a produção dos outdoors consiste em colocar os modelos de sapatos alinhados e trocá-los de posição em cada outdoor, mantendo o padrão visual e de modo que os modelos da coleção primavera-verão fiquem sempre juntos.
+
+Nessas condições, quantos outdoors diferentes poderão ser produzidos de acordo com a proposta de marketing descrita?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6
+  \item 10
+  \item 20
+  \item 36
+  \item 120
+\end{enumerate}
+\label{qe16}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 17 - [SAS/01/2022] - Questão 158 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q158/01/2022]}}\label{qs17}
+Cinco amigos estavam criando uma playlist de músicas para um evento. Em certo momento da criação, a playlist possuía 6 músicas, das quais 2 eram do mesmo artista e as demais de artistas diferentes. Nesse momento, os amigos começaram a discutir sobre quantos dias, no mínimo, seriam necessários para uma pessoa esgotar todas as sequências aleatórias formadas pelas 6 músicas inseridas na playlist, de modo que as músicas do mesmo artista tocassem seguidamente, considerando que essa pessoa escutaria uma sequência por dia. A tabela a seguir traz as quantidades indicadas por cada amigo.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Amigo} & \textbf{Quantidade de dias} \\ \hline
+I & 720 \\ \hline
+II & 360 \\ \hline
+III & 240 \\ \hline
+IV & 120 \\ \hline
+V & 15 \\ \hline
+\end{tabular}
+\end{center}
+
+O amigo que indicou corretamente a quantidade de dias foi o
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe17}
+\end{blocoquestao}
+
+% ===== Questão 18 - [SAS/01/2022] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q179/01/2022]}}\label{qs18}
+Sete funcionários de uma companhia, dos quais dois são gerentes, marcaram uma reunião para discutir os atuais resultados de algumas metas corporativas. A reunião foi marcada em uma sala que possui uma mesa circular de sete lugares, nos quais os funcionários deverão se sentar. Nessa reunião, os dois gerentes deverão se sentar separados para facilitar a comunicação, e outros dois funcionários precisarão se sentar um ao lado do outro, pois irão realizar juntos uma breve apresentação.
+
+Obedecendo a essas restrições, de quantas maneiras distintas os sete funcionários poderão se sentar ao redor da mesa para a realização da reunião?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 96
+  \item 144
+  \item 480
+  \item 720
+  \item 960
+\end{enumerate}
+\label{qe18}
+\end{blocoquestao}
+
+% ===== Questão 19 - [SAS/03/2022] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q137/03/2022]}}\label{qs19}
+Action figures são réplicas colecionáveis de personagens de filmes, animes, séries, jogos, entre outros. Um colecionador de action figures deseja organizá-los em uma prateleira, agrupando-os de acordo com o universo do qual fazem parte. Sua coleção é composta por seis personagens da trilogia O senhor dos anéis, cinco personagens da saga Harry Potter, sete personagens da saga Star Wars e outras cinco personagens de obras distintas entre si e das mencionadas anteriormente.
+
+De quantas formas distintas esse colecionador poderá organizar os seus action figures na prateleira?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 8!7!6!5!
+  \item 7!6!5!4!
+  \item 7!6!5!
+  \item 23!
+  \item 8!
+\end{enumerate}
+\label{qe19}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 20 - [SAS/03/2022] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q163/03/2022]}}\label{qs20}
+Para realizar a inscrição no vestibular de uma universidade de engenharia, cada candidato precisa colocar em ordem de preferência os seis cursos disponibilizados pela instituição: Engenharia Aeroespacial, Engenharia Aeronáutica, Engenharia Civil, Engenharia da Computação, Engenharia Eletrônica e Engenharia Mecânica.
+
+Um candidato irá realizar sua inscrição nesse vestibular e, por considerar que os cursos de Engenharia da Computação e Engenharia Eletrônica são similares, irá colocá-los juntos em sua ordem de preferência, assim como os cursos de Engenharia Aeroespacial e Engenharia Aeronáutica.
+
+Dessa forma, de quantos modos distintos esse candidato poderá realizar a inscrição nesse vestibular?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 24
+  \item 48
+  \item 96
+  \item 240
+  \item 720
+\end{enumerate}
+\label{qe20}
+\end{blocoquestao}
+
+% ===== Questão 21 - [SAS/04/2022] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q168/04/2022]}}\label{qs21}
+Dois sócios sul-africanos abriram uma pizzaria em uma cidade brasileira e, para homenagear seu país de origem, decidiram colorir as laterais das embalagens utilizadas, que possuem formato de paralelepípedo de base quadrada, nas cores da bandeira da África do Sul, que são amarelo, azul, branco, preto, verde e vermelho, de modo que cada lateral possua uma única cor que seja diferente das cores utilizadas nas demais laterais. Considerando apenas a mudança nas cores, quantas embalagens distintas essa pizzaria pode confeccionar seguindo essa proposta?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 15
+  \item 24
+  \item 90
+  \item 180
+  \item 360 Exame Nacional
+\end{enumerate}
+\label{qe21}
+\end{blocoquestao}
+
+% ===== Questão 22 - [Somos/05/2022] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q179/05/2022]}}\label{qs22}
+Os participantes de uma conferência latino-americana precisam ser organizados em uma fila, dispostos em linha reta, de forma que indivíduos de mesma nacionalidade estejam sempre juntos (em posições consecutivas) para facilitar a identificação e o processo de credenciamento.
+
+São eles: dois chilenos, dois paraguaios, quatro argentinos, cinco brasileiros e seis equatorianos.
+
+Se a última pessoa da fila deve obrigatoriamente ser um paraguaio, pois este será o último país a discursar, de quantas maneiras distintas essa fila pode ser formada?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4!
+  \item 19!
+  \item 4! $\cdot$ 19!
+  \item 4! $\cdot$ 2! $\cdot$ 2! $\cdot$ 4! $\cdot$ 5! $\cdot$ 6!
+  \item 5! $\cdot$ 2! $\cdot$ 2! $\cdot$ 4! $\cdot$ 5! $\cdot$ 6!
+\end{enumerate}
+\label{qe22}
+\end{blocoquestao}
+
+% ===== Questão 23 - [Poliedro/03/2021] - Questão 139 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q139/03/2021]}}\label{qs23}
+Ao criar uma conta em um banco digital, um jovem precisa definir uma senha de quatro dígitos distintos e diferentes de 0. Como o número da casa onde ele mora é 27, ele pretende definir uma senha tal que a soma dos quatro dígitos seja 27.
+
+Com base nas condições impostas, de quantas maneiras distintas o jovem pode escolher sua senha?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 24
+  \item 48
+  \item 72
+  \item 96
+  \item 120
+\end{enumerate}
+\label{qe23}
+\end{blocoquestao}
+% ===== Questão 24 - [SAS/03/2020] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q136/03/2020]}}\label{qs24}
+Uma biblioteca possui livros brasileiros e portugueses, de ficção, romance e suspense, organizados por gênero e nacionalidade em seis estantes, uma ao lado da outra, de tal forma que cada estante corresponde a um único gênero e nacionalidade.
+
+Ao perceber a insatisfação dos consumidores, um funcionário dessa biblioteca decidiu reorganizar a posição dessas estantes de modo que as estantes que possuem livros brasileiros sejam adjacentes, assim como as estantes que possuem livros portugueses.
+
+De quantas formas distintas esse funcionário poderá realizar essa reorganização?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12
+  \item 21
+  \item 24
+  \item 36
+  \item 72
+\end{enumerate}
+\label{qe24}
+\end{blocoquestao}
+% ===== Questão 25 - [SAS/06/2020] - Questão 152 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q152/06/2020]}}\label{qs25}
+Um cadeado com segredo numérico possui 4 espaços rotatórios, A, B, C e D, que apresentam os números 1, 2, 3 e 4 como opções para a abertura do objeto. A senha padrão que vem no cadeado é 1-2-3-4 e esta pode ser alterada desde que satisfaça a condição de que todos os algarismos utilizados sejam distintos.
+
+Uma pessoa esqueceu a senha do seu cadeado, que é idêntico ao descrito anteriormente, lembrando apenas que sua senha não permitia que nenhum dos números ocupasse a posição que ocupava na senha padrão. Por exemplo, as senhas 1342 e 2134 não são permitidas, pois, na primeira senha, o número 1 aparece na posição do espaço A, e, na segunda, os números 3 e 4 aparecem na posição dos espaços C e D, respectivamente.
+
+\begin{center}
+  \includegraphics[width=0.3\linewidth]{figuras/SAS-06-2020-q152-enunciado.png}
+\end{center}
+
+Utilize a fórmula da permutação caótica, ou desarranjo, em que nenhum elemento de um conjunto permanece na mesma posição.
+\[ D_n = n!\cdot\left[\frac{1}{0!}-\frac{1}{1!}+\frac{1}{2!}-\frac{1}{3!}+\ldots+\frac{(-1)^n}{n!}\right] \]
+Na fórmula anterior, $n$ indica a quantidade de elementos de um conjunto, e $D_n$ indica a quantidade de desarranjos formados pelos elementos desse conjunto.
+
+O número máximo de senhas distintas que essa pessoa poderá testar até descobrir a senha do cadeado é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 8.
+  \item 9.
+  \item 16.
+  \item 23.
+  \item 24.
+\end{enumerate}
+\label{qe25}
+\end{blocoquestao}
+% ===== Questão 26 - [SAS/05/2019] - Questão 144 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q144/05/2019]}}\label{qs26}
+Uma família organizou uma festa de amigo secreto. Como alguns membros dessa família moram longe, o sorteio foi feito por um \textit{site}. No dia da festa, após fazerem as revelações, os integrantes da família perceberam que o algoritmo utilizado no \textit{site} é diferente do sorteio tradicional com papéis.
+
+Em cada revelação, o amigo presenteado da vez não havia entregado presente para ninguém, e assim permaneceu até sobrar a última descoberta, em que o amigo secreto coincidiu com a primeira pessoa a revelar.
+
+Se essa família é composta por seis pessoas, quantos sorteios diferentes o \textit{site} pode realizar?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 15
+  \item 24
+  \item 30
+  \item 120
+  \item 720
+\end{enumerate}
+\label{qe26}
+\end{blocoquestao}
+% ===== Questão 27 - [SAS/03/2018] - Questão 138 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q138/03/2018]}}\label{qs27}
+Um pai, uma mãe e seus três filhos resolveram comemorar o aniversário do filho caçula com um jantar em um restaurante. Eles reservaram uma mesa circular com cinco cadeiras idênticas, distribuídas igualmente ao redor da mesa, e irão sentar-se de modo que o pai e a mãe fiquem em cadeiras vizinhas.
+
+De quantas formas distintas essa família poderá sentar-se à mesa?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6
+  \item 12
+  \item 24
+  \item 48
+  \item 120
+\end{enumerate}
+\label{qe27}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Permutação Simples}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & A & 2 & E & 3 & D & 4 & B & 5 & C \\ \cline{1-10}
+6 & D & 7 & B & 8 & E & 9 & C & 10 & A \\ \cline{1-10}
+11 & D & 12 & D & 13 & D & 14 & C & 15 & C \\ \cline{1-10}
+16 & D & 17 & C & 18 & B & 19 & A & 20 & C \\ \cline{1-10}
+21 & C & 22 & D & 23 & C & 24 & E & 25 & A \\ \cline{1-10}
+26 & D & 27 & B \\ \cline{1-4}
+\end{longtable}
+
+
+\end{document}

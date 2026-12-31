@@ -1,0 +1,652 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{noto}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Pirâmide - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Poliedro/05/2026] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q155/05/2026]}}\label{qs1}
+Uma marmoraria fabrica objetos decorativos em forma de pirâmide de base retangular, a fim de aproveitar os retalhos das pedras cortadas. Em todas as pirâmides produzidas, a medida $y$ (em cm) das arestas laterais é 30\% maior do que a medida $x$ (em cm) das diagonais da base. As figuras a seguir ilustram algumas das peças produzidas.
+
+\begin{center}
+  \includegraphics[width=10.5cm]{figuras/Poliedro-05-2026-q155-enunciado.png}
+\end{center}
+
+Uma encomenda de pirâmides decorativas feita nessa marmoraria requisitou diferentes peças com, no mínimo, 24 cm de altura cada.
+
+Nessas condições, o comprimento, em centímetro, da diagonal da base de qualquer pirâmide dessa encomenda deve ser, no mínimo, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10.
+  \item 14.
+  \item 17.
+  \item 20.
+  \item 26.
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [SAS/04/2025] - Questão 175 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q175/04/2025]}}\label{qs2}
+Uma fábrica de barracas de acampamento está projetando um novo modelo em formato de pirâmide hexagonal regular, cujas medidas de altura e de lado da base são iguais a 1{,}6 metro. Nas especificações do produto, serão indicados a área ocupada após a montagem e o volume interno da barraca.
+
+Considere 1{,}7 como aproximação para $\sqrt{3}$.
+
+O volume interno que constará nas especificações do produto será, em metro cúbico, mais próximo de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}4.
+  \item 3{,}5.
+  \item 4{,}1.
+  \item 10{,}4.
+  \item 13{,}9.
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+
+% ===== Questão 3 - [Somos/01/2025] - Questão 176 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q176/01/2025]}}\label{qs3}
+O Museu do Louvre, em Paris, data do século XVII, quando começaram a usar o Palácio do Louvre como instalação de pinturas e diversas artes. Com o passar do tempo e sua notória ascensão no mundo artístico, ele foi sendo reformado e ampliado, para se adequar ao aumento constante no número de visitantes. No final do século XX ganhou um novo acesso principal, pelas mãos do arquiteto Ieoh Ming Pei. Essa construção, junto ao Palácio de mais de 200 anos e às inúmeras obras de arte, tornou-se um marco turístico da cidade, cujo projeto é uma claraboia bem ao centro do terreno, facilitando o acesso subterrâneo e fazendo um belo contraste ao estilo arquitetônico do museu.
+
+\begin{center}
+  \includegraphics[width=10.6cm]{figuras/Somos-01-2025-q176-enunciado.png}
+\end{center}
+
+A forma geométrica do novo acesso é um(a)
+
+\begin{enumerate}[label=\Alph*)]
+  \item tetraedro.
+  \item prisma regular.
+  \item tronco de pirâmide.
+  \item pirâmide reta quadrangular.
+  \item pirâmide oblíqua pentagonal.
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+
+% ===== Questão 4 - [Bernoulli/00/2024] - Questão 154 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q154/00/2024]}}\label{qs4}
+Um grupo de amigos foi a um acampamento de aperfeiçoamento de técnicas de sobrevivência. Em seu primeiro desafio, o instrutor propôs aos jovens a montagem da estrutura de uma cabana com madeira, bambu e cipó no formato de uma pirâmide quadrangular regular. O lado da base quadrada deveria ter 6 m e a altura da cabana deveria ter 4 m. Para a entrada, em uma das quatro faces laterais da cabana, eles deveriam dividir a aresta da base em três partes iguais, considerando a parte do meio como base para a porta em formato de triângulo, unindo os dois pontos da base e o vértice superior da cabana. Depois de feita toda a estrutura, eles cobririam a parte externa da cabana com folhas de uma determinada árvore para evitar que molhasse dentro do abrigo, com exceção da porta e do chão, que seriam cobertos de lona.
+
+Se para cobrir cada metro quadrado foram necessárias 20 folhas aproximadamente, o número total aproximado de folhas utilizadas para cobrir toda a cabana foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item 440.
+  \item 525.
+  \item 720.
+  \item 880.
+  \item 1\,100.
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+
+% ===== Questão 5 - [Poliedro/05/2024] - Questão 167 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q167/05/2024]}}\label{qs5}
+O prefeito de uma cidade encomendou a construção de um monumento em comemoração aos 72 anos de emancipação do município. A obra será formada por uma pirâmide quadrangular regular com a base apoiada sobre a base superior de um prisma quadrangular regular. Além disso, a parte do monumento em forma de pirâmide será reciclada de um antigo edifício público que será reformado. Por esse motivo, as suas dimensões já eram conhecidas antes da elaboração do projeto, como mostra a figura a seguir, em que as dimensões são dadas em decímetro.
+
+\begin{center}
+  \includegraphics[width=5.1cm]{figuras/Poliedro-05-2024-q167-enunciado.png}
+\end{center}
+
+Em alusão à data comemorativa que resultou na encomenda do monumento, o arquiteto responsável pelo projeto deseja que a altura final da obra corresponda à altura da pirâmide multiplicada pelo fator $7\sqrt{2}$.
+
+A altura, em metro, desse monumento será igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}5.
+  \item 2{,}8.
+  \item 3{,}3.
+  \item 3{,}9.
+  \item 5{,}6.
+\end{enumerate}
+\label{qe5}
+\end{blocoquestao}
+
+% ===== Questão 6 - [Somos/02/2024] - Questão 173 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q173/02/2024]}}\label{qs6}
+Suponha uma situação em que um antropólogo esteja escalando a pirâmide de Miquerinos, no Egito, por uma de suas arestas laterais e que já tenha percorrido uma distância de 35 m. A imagem representa um esboço da pirâmide que é quadrangular e retrata tal situação em que o ponto A é a localização desse antropólogo nesse momento.
+
+\begin{center}
+  \includegraphics[width=9.3cm]{figuras/Somos-02-2024-q173-enunciado.png}
+\end{center}
+
+Se $\sqrt{9\,356}=96{,}7$ e esse antropólogo caminhar sempre em linha reta, a distância que ainda faltará para percorrer até o vértice da pirâmide e voltar novamente para o chão utilizando o mesmo percurso é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 365{,}0 m.
+  \item 297{,}0 m.
+  \item 228{,}4 m.
+  \item 193{,}4 m.
+  \item 158{,}4 m.
+\end{enumerate}
+\label{qe6}
+\end{blocoquestao}
+
+% ===== Questão 7 - [Somos/04/2024] - Questão 136 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q136/04/2024]}}\label{qs7}
+O metano é um dos principais compostos químicos responsáveis pela destruição da camada de ozônio e, portanto, precursor do efeito estufa. Sua composição é formada por uma molécula de carbono (C) e quatro moléculas de hidrogênio (H), e, isoladamente, apresenta a configuração conforme imagem:
+
+\begin{center}
+  \includegraphics[width=4.3cm]{figuras/Somos-04-2024-q136-enunciado.png}
+\end{center}
+
+Considere apenas os hidrogênios (H) que compõem a molécula de carbono. Ao interligá-los por meio de segmentos de reta seria formado um sólido geométrico, no qual tais segmentos seriam as arestas.
+
+Qual é o sólido geométrico formado?
+
+\begin{enumerate}[label=\Alph*)]
+  \item Prisma de base triangular.
+  \item Pirâmide de base triangular.
+  \item Prisma de base quadrada.
+  \item Pirâmide de base quadrada.
+  \item Prisma reto.
+\end{enumerate}
+\label{qe7}
+\end{blocoquestao}
+
+% ===== Questão 8 - [SAS/02/2024] - Questão 147 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q147/02/2024]}}\label{qs8}
+O pyraminx é um quebra-cabeça tridimensional semelhante ao cubo mágico, mas no formato de um tetraedro regular. As partes desse brinquedo podem girar em torno de um eixo ao qual estão ligadas, e o objetivo é deixar que cada face possua uma única cor, conforme a imagem a seguir.
+
+\begin{center}
+  \includegraphics[width=8.3cm]{figuras/SAS-02-2024-q147-enunciado.png}
+\end{center}
+
+Um \textit{pyraminx} possui 4 faces, cada uma composta de 9 triângulos equiláteros de área $\dfrac{9\sqrt{3}}{4}$ cm$^{2}$ cada um.
+
+Sabendo-se que esse brinquedo tem $3\sqrt{6}$ cm de altura, seu volume, em centímetro cúbico, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{27\sqrt{2}}{4}$
+  \item $\dfrac{243\sqrt{6}}{16}$
+  \item $\dfrac{243\sqrt{2}}{4}$
+  \item $\dfrac{243\sqrt{6}}{4}$
+  \item $\dfrac{729\sqrt{2}}{4}$
+\end{enumerate}
+\label{qe8}
+\end{blocoquestao}
+
+% ===== Questão 9 - [SAS/03/2024] - Questão 143 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q143/03/2024]}}\label{qs9}
+O edifício Transamerica Pyramid foi construído em 1972, sob o projeto do arquiteto americano William Pereira, e, por meio século, esse foi o prédio mais alto de São Francisco. A torre, ilustrada na figura 1, está localizada em Manhattan, na Califórnia. A estrutura geométrica desse edifício possui contornos triangulares e está representada na figura 2.
+
+\begin{center}
+  \includegraphics[width=8.7cm]{figuras/SAS-03-2024-q143-enunciado.png}
+\end{center}
+
+A forma geométrica que representa a estrutura do Transamerica Pyramid, representada na figura 2, é denominada
+
+\begin{enumerate}[label=\Alph*)]
+  \item pirâmide de base quadrangular.
+  \item prisma quadrangular reto.
+  \item tetraedro.
+  \item prisma triangular reto.
+  \item tronco de pirâmide de base quadrangular.
+\end{enumerate}
+\label{qe9}
+\end{blocoquestao}
+
+% ===== Questão 10 - [SAS/04/2024] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q155/04/2024]}}\label{qs10}
+Uma fábrica de chocolates produz linhas temáticas em homenagem a algumas datas comemorativas. No mês de março, por exemplo, um dos temas é a Matemática, em comemoração ao Dia Internacional da Matemática (14 de março). Nesse mês, os chocolates são produzidos em formato de sólidos geométricos. O campeão de vendas dessa linha tem a forma de um tetraedro regular, cuja aresta mede 5 cm.
+
+Utilize 1{,}4 como aproximação para $\sqrt{2}$.
+
+O volume de chocolate, em centímetro cúbico, utilizado na fabricação de cada unidade do campeão de vendas da linha citada é de, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 19{,}4.
+  \item 43{,}8.
+  \item 31{,}3.
+  \item 11{,}7.
+  \item 14{,}6.
+\end{enumerate}
+\label{qe10}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 11 - [Poliedro/03/2023] - Questão 178 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q178/03/2023]}}\label{qs11}
+Um grupo de alunos fez uma réplica em argila de uma famosa pirâmide egípcia para expor na feira de Ciências da escola. Essa réplica tem 15 cm de altura e base quadrada com 20 cm de lado. Além disso, a argila utilizada para moldar a pirâmide tem densidade igual a 1{,}6 g/cm$^{3}$ e constitui integralmente a massa desse objeto, que é maciço.
+
+A quantidade de argila existente nessa peça corresponde a uma massa, em kg, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2{,}4.
+  \item 3{,}2.
+  \item 4{,}8.
+  \item 7{,}2.
+  \item 9{,}6.
+\end{enumerate}
+\label{qe11}
+\end{blocoquestao}
+
+% ===== Questão 12 - [SAS/01/2023] - Questão 143 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q143/01/2023]}}\label{qs12}
+Uma luminária com formato de pirâmide quadrangular será pendurada no teto por meio de uma corrente fixada em seu vértice. Enquanto não é posicionada no local, a corrente pende de forma perpendicular à lateral da luminária, conforme indicado na figura 1. Após fixada, a luminária distará do teto o equivalente a uma distância h, que corresponde ao comprimento da corrente, conforme ilustrado na figura 2.
+
+\begin{center}
+  \includegraphics[width=8.8cm]{figuras/SAS-01-2023-q143-enunciado.png}
+\end{center}
+
+A distância h, em centímetro, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 20.
+  \item 30.
+  \item 46.
+  \item 50.
+  \item 66.
+\end{enumerate}
+\label{qe12}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 13 - [SAS/01/2023] - Questão 178 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q178/01/2023]}}\label{qs13}
+Uma nutricionista resolveu encomendar um enfeite de madeira para decorar o seu consultório usando-o como representação de uma pirâmide alimentar. Para isso, contratou um marceneiro para elaborar o projeto que possuía o formato de um tetraedro regular de 80 cm de altura, sem uma das faces, como ilustra a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=9.9cm]{figuras/SAS-01-2023-q178-enunciado.png}
+\end{center}
+
+Após a apresentação e a aprovação do projeto, o marceneiro analisou a quantidade de material necessário para a sua execução. Sabe-se que lhe foi solicitado que toda a superfície externa da peça, até mesmo a base, fosse envelopada, ou seja, recebesse a aplicação de um adesivo, a fim de proteger a madeira e tornar a peça mais atrativa.
+
+No momento da análise da quantidade de material, o marceneiro percebeu que possuía disponível uma quantidade de adesivo suficiente para envelopar uma superfície de 8\,500 cm$^{2}$.
+
+Utilize 1{,}7 como aproximação para $\sqrt{3}$.
+
+Para envelopar a superfície externa da peça, a quantidade de adesivo que o marceneiro possuía à disposição era
+
+\begin{enumerate}[label=\Alph*)]
+  \item suficiente, pois a superfície externa da pirâmide mede 4\,080 cm$^{2}$.
+  \item suficiente, pois a superfície externa da pirâmide mede 8\,160 cm$^{2}$.
+  \item insuficiente, pois a superfície externa da pirâmide mede 10\,880 cm$^{2}$.
+  \item insuficiente, pois a superfície externa da pirâmide mede 12\,240 cm$^{2}$.
+  \item insuficiente, pois a superfície externa da pirâmide mede 16\,320 cm$^{2}$.
+\end{enumerate}
+\label{qe13}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 14 - [SAS/06/2023] - Questão 156 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q156/06/2023]}}\label{qs14}
+A proporção áurea, também chamada de número áureo, é utilizada em diversas construções desde a Antiguidade. Representada pela letra grega $\phi$, ela corresponde a um número irracional que vale, aproximadamente, 1{,}618.
+
+Para a construção de um monumento com formato de pirâmide hexagonal regular, essa proporção será utilizada de modo que a razão entre as medidas do apótema da pirâmide e da aresta (a) da base seja igual ao número áureo.
+
+Dessa maneira, a altura desse monumento será dada por
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{a\sqrt{3}}{2}$
+  \item $a\sqrt{\dfrac{3}{4} - \phi^{2}}$
+  \item $a\sqrt{\phi^{2} - \dfrac{3}{4}}$
+  \item $a^{2} \cdot \left(\phi^{2} - \dfrac{3}{4}\right)$
+  \item $a^{2} \cdot \left(\dfrac{3}{4} - \phi^{2}\right)$
+\end{enumerate}
+\label{qe14}
+\end{blocoquestao}
+
+% ===== Questão 15 - [Poliedro/05/2022] - Questão 173 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q173/05/2022]}}\label{qs15}
+Como parte de um trabalho para a faculdade, uma estudante de Arquitetura decidiu construir uma maquete em acrílico de um monumento com a forma de um tetraedro regular. Para isso, primeiro ela desenhou a figura a seguir, que representa uma possível vista da maquete, em que ABC é a base do tetraedro, V é seu o vértice e os pontos D, E, F, G, H e I são os pontos médios das respectivas arestas a que pertencem.
+
+\begin{center}
+  \includegraphics[width=0.35\linewidth]{figuras/Poliedro-05-2022-q173-enunciado1.png}
+\end{center}
+
+Em seguida, para decorar a maquete já pronta, a estudante utilizou uma caneta hidrográfica e, mantendo sempre o contato da ponta da caneta com o acrílico, ligou em sequência alguns dos pontos médios destacados na figura anterior por meio de traços retilíneos. Após fazer isso, ela pegou a maquete e posicionou a base ABC diante de seus olhos, de modo que os vértices B e C ficaram alinhados horizontalmente e o vértice V pôde ser visto por ela através do acrílico no centro dessa base, pelo fato de o plano que contém ABC estar disposto ortogonalmente em relação à sua linha de visada. Além disso, ela também pôde ver através da maquete o desenho feito com a caneta hidrográfica. A figura a seguir mostra o objeto do ponto de vista da estudante, em que as linhas mais grossas representam os traços feitos em caneta e as linhas tracejadas representam as arestas do tetraedro situadas atrás da face ABC.
+
+\begin{center}
+  \includegraphics[width=0.35\linewidth]{figuras/Poliedro-05-2022-q173-enunciado2.png}
+\end{center}
+
+Com base nessas informações, uma possível sequência em que os pontos médios poderiam ter sido ligados pela estudante é
+
+\begin{enumerate}[label=\Alph*)]
+  \item DHIEGD.
+  \item HFIEDH.
+  \item GEFHDG.
+  \item GEDHIG.
+  \item DEIHGD.
+\end{enumerate}
+\label{qe15}
+\end{blocoquestao}
+% ===== Questão 16 - [Somos/04/2022] - Questão 160 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q160/04/2022]}}\label{qs16}
+\begin{center}\textbf{Obelisco}\end{center}
+
+Está no centro da Praça da República, no cruzamento de duas das mais importantes avenidas de Buenos Aires, no miolo do microcentro. Inaugurado em 1936, é um monumento em comemoração aos 100 anos de Buenos Aires.
+
+\begin{flushright}\footnotesize Disponível em: www.buenasdicas.com. Acesso em: 2 jan. 2018.\end{flushright}
+
+\begin{center}
+  \includegraphics[width=10.0cm]{figuras/Somos-04-2022-q160-enunciado.png}
+\end{center}
+
+Um estudante, desejando fazer uma maquete do obelisco, cortou chapas de madeira para serem coladas.
+
+Sabendo que a parte do monumento não visível na foto é simétrica à visível, as chapas cortadas por esse estudante devem ter a forma de
+
+\begin{enumerate}[label=\Alph*)]
+  \item oito trapézios.
+  \item quatro triângulos.
+  \item quatro trapézios e quatro triângulos.
+  \item quatro retângulos e quatro triângulos.
+  \item quatro paralelogramos e quatro triângulos.
+\end{enumerate}
+\label{qe16}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 17 - [Somos/06/2022] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q177/06/2022]}}\label{qs17}
+Para estimular a imaginação tridimensional dos alunos em uma aula sobre geometria espacial, um professor de Matemática pede a eles que façam o seguinte exercício mental: pensar no sólido formado a partir dos dois retângulos abaixo colocados um acima do outro, a uma certa distância, paralelos entre si e alinhados por uma reta vertical que as intercepta em seus centros, com seus vértices correspondentes interligados por retas inclinadas.
+
+\begin{center}
+  \includegraphics[width=12.0cm]{figuras/Somos-06-2022-q177-enunciado.png}
+\end{center}
+
+Qual forma geométrica caracteriza o sólido em questão?
+
+\begin{enumerate}[label=\Alph*)]
+  \item Heptaedro
+  \item Tronco de cone
+  \item Tronco de pirâmide
+  \item Pirâmide quadrada
+  \item Pirâmide de base retangular
+\end{enumerate}
+\label{qe17}
+\end{blocoquestao}
+
+% ===== Questão 18 - [Somos/05/2021] - Questão 157 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q157/05/2021]}}\label{qs18}
+Uma perfumaria recebeu dois modelos de embalagem para um novo produto e deve escolher entre eles. Ambas as embalagens têm altura igual a 8 cm. Uma em forma de cilindro, com diâmetro da base igual a 12 cm, e uma em forma de pirâmide quadrangular regular, cuja aresta da base mede 12 cm.
+
+A escolha será feita de acordo com o menor custo de matéria-prima, que é proporcional às áreas das embalagens.
+
+Considerando $\pi=3$, a empresa deve escolher a embalagem
+
+\begin{enumerate}[label=\Alph*)]
+  \item cilíndrica ou piramidal, afinal as medidas de suas alturas são iguais.
+  \item piramidal, pois tem área igual a $\dfrac{4}{9}$ da área da embalagem cilíndrica.
+  \item piramidal, pois tem área 3 vezes menor que a embalagem cilíndrica.
+  \item piramidal, pois tem área 120 cm$^2$ menor que a embalagem cilíndrica.
+  \item cilíndrica, pois o raio de sua base é menor que a aresta da base da pirâmide.
+\end{enumerate}
+\label{qe18}
+\end{blocoquestao}
+% ===== Questão 19 - [SAS/04/2021] - Questão 162 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q162/04/2021]}}\label{qs19}
+Um casal que habita uma vila rural localizada há poucos quilômetros do centro de São Petersburgo, na Rússia, construiu no quintal de sua casa uma réplica da grande pirâmide de Gizé, atualmente com cerca de 139 m de altura e de lado da base quadrangular de 230 m. A réplica russa, por sua vez, tem 9 m de altura e 11 m de lado da base quadrangular.
+
+\begin{flushright}\footnotesize Disponível em: https://www.megacurioso.com.br. Acesso em: 4 mar. 2021. (adaptado)\end{flushright}
+
+O volume da réplica da pirâmide de Gizé, em m$^3$, é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1,200.
+  \item 1,089.
+  \item 807.
+  \item 363.
+  \item 297.
+\end{enumerate}
+\label{qe19}
+\end{blocoquestao}
+% ===== Questão 20 - [SAS/01/2018] - Questão 151 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q151/01/2018]}}\label{qs20}
+A imagem representa o projeto de uma luminária de teto, em que a moldura ao redor da lâmpada possui o formato de um tetraedro regular. A luminária foi projetada de modo que a parte final da lâmpada tangencie o plano inferior na base da pirâmide.
+
+\begin{center}
+  \includegraphics[width=0.33\linewidth]{figuras/SAS-01-2018-q151-enunciado.png}
+\end{center}
+
+A medida, em centímetro, da aresta do tetraedro que dá forma à moldura da luminária é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $6\sqrt{3}$.
+  \item $8\sqrt{3}$.
+  \item $12\sqrt{3}$.
+  \item $6\sqrt{6}$.
+  \item $12\sqrt{6}$.
+\end{enumerate}
+\label{qe20}
+\end{blocoquestao}
+% ===== Questão 21 - [SAS/02/2018] - Questão 153 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q153/02/2018]}}\label{qs21}
+Em 2014, uma artista japonesa conhecida como Ruby Spark idealizou uma série de frascos de perfume inspirados em vilões de filmes clássicos da Disney. Entre eles, está o da personagem Cruella de Vil, de \textit{101 Dálmatas}, mostrado na imagem.
+
+\begin{center}
+  \includegraphics[width=0.2\linewidth]{figuras/SAS-02-2018-q153-enunciado.png}
+\end{center}
+
+Suponha que o frasco tem o formato de um octaedro regular com 6 cm de aresta interna.
+
+Utilize 1{,}4 como aproximação para $\sqrt{2}$.
+
+O volume de perfume que esse frasco comporta, em centímetro cúbico, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 302{,}4.
+  \item 151{,}2.
+  \item 100{,}8.
+  \item 72{,}0.
+  \item 50{,}4.
+\end{enumerate}
+\label{qe21}
+\end{blocoquestao}
+% ===== Questão 22 - [SAS/02/2018] - Questão 178 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q178/02/2018]}}\label{qs22}
+As Pirâmides de Gizé são estruturas monumentais construídas em pedra. Possuem uma base quadrada e quatro faces triangulares que convergem para um vértice. A maior delas, a Pirâmide de Quéops, mede cerca de 150 metros de altura e é chamada Grande Pirâmide. Estima-se que seu volume seja da ordem de 2,500,000 m\textsuperscript{3}.
+
+\begin{flushright}\footnotesize PIRÂMIDES de Gizé. \textit{Só História}. Disponível em: <http://www.sohistoria.com.br>. Acesso em: 2 fev. 2018. (adaptado)\end{flushright}
+
+Para construir uma maquete da Pirâmide de Quéops na escala 1:1,000, respeitando suas proporções reais, um projetista dispõe das seguintes opções de placas de sustentação retangulares.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Placa de sustentação} & \textbf{Dimensões (cm)} \\ \hline
+I & 20 $\times$ 25 \\ \hline
+II & 22 $\times$ 23 \\ \hline
+III & 23 $\times$ 25 \\ \hline
+IV & 24 $\times$ 24 \\ \hline
+V & 25 $\times$ 25 \\ \hline
+\end{tabular}
+\end{center}
+
+Considere 2{,}23 como aproximação para $\sqrt{5}$.
+
+A placa de sustentação deve ter a menor área possível, de modo que a base da maquete esteja totalmente apoiada sobre ela.
+
+Desse modo, o projetista deve escolher a placa
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe22}
+\end{blocoquestao}
+% ===== Questão 23 - [SAS/03/2018] - Questão 164 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q164/03/2018]}}\label{qs23}
+Sobre cada face de um cubo de aresta de medida $a$, constroem-se pirâmides regulares de base quadrada, em que cada base tem vértices nos pontos médios das arestas das faces do cubo, conforme se observa na figura. A altura de cada pirâmide também tem medida $a$.
+
+\begin{center}
+  \includegraphics[width=0.3\linewidth]{figuras/SAS-03-2018-q164-enunciado.png}
+\end{center}
+
+Qual o volume total do sólido obtido, em função de $a$?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{7}{6}a^3$
+  \item $\dfrac{3}{2}a^3$
+  \item $2a^3$
+  \item $4a^3$
+  \item $7a^3$
+\end{enumerate}
+\label{qe23}
+\end{blocoquestao}
+% ===== Questão 24 - [SAS/05/2018] - Questão 154 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q154/05/2018]}}\label{qs24}
+No ambiente de programação de jogos, as construções tridimensionais têm por base poliedros. Para que esses poliedros representem objetos ou personagens específicos, é aplicada sobre eles uma camada de textura, como mostra a imagem a seguir.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/SAS-05-2018-q154-enunciado.png}
+\end{center}
+
+Um poliedro composto por um paralelepípedo de dimensões 20 cm $\times$ 40 cm $\times$ 10 cm possui, em cada face, uma pirâmide reta com altura igual a 4 cm, cuja base coincide com a face do paralelepípedo.
+
+Considere $\sqrt{29}=5{,}4$; $\sqrt{41}=6{,}4$; $\sqrt{26}=5{,}1$.
+
+Em um procedimento de programação de jogos, qual deve ser, aproximadamente, a medida da área da textura para revestir essa peça?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1,536 cm$^2$
+  \item 3,072 cm$^2$
+  \item 5,872 cm$^2$
+  \item 8,672 cm$^2$
+  \item 10,800 cm$^2$
+\end{enumerate}
+\label{qe24}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Pirâmide}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & D & 2 & B & 3 & D & 4 & E & 5 & B \\ \cline{1-10}
+6 & E & 7 & B & 8 & C & 9 & A & 10 & E \\ \cline{1-10}
+11 & B & 12 & D & 13 & D & 14 & C & 15 & A \\ \cline{1-10}
+16 & C & 17 & C & 18 & D & 19 & D & 20 & D \\ \cline{1-10}
+21 & C & 22 & C & 23 & C & 24 & B \\ \cline{1-8}
+\end{longtable}
+
+
+\end{document}

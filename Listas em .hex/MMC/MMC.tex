@@ -1,0 +1,1666 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{noto}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{MMC - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Bernoulli/02/2026] - Questão 176 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q176/02/2026]}}\label{qs1}
+Três ciclistas, Mauro, Gabriel e Isabela irão iniciar, ao mesmo tempo e a partir de um mesmo ponto, um treino em uma pista de circuito fechado que possui 200 metros de comprimento em uma volta completa. Os três ciclistas fazem seu treino em velocidades diferentes, de maneira que Mauro conclui uma volta em 30 segundos, Gabriel, em 24 segundos e Isabela, em 36 segundos. Antes de começar o treino, Mauro, Gabriel e Isabela combinaram que, após a largada, quando passassem juntos pela primeira vez na linha de partida, tirariam uma foto.
+
+Quantos metros o ciclista mais rápido irá percorrer, ao todo, até tirar essa foto?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 250
+  \item 360
+  \item 600
+  \item 2\,000
+  \item 3\,000
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [Bernoulli/03/2026] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q148/03/2026]}}\label{qs2}
+Uma empresa realiza pesquisas amostrais com grupos de pessoas em quantidades variadas. Assim, seu banco de dados conta com 5 grupos de pessoas diferentes (I, II, III, IV e V), que responderam a um mesmo questionário socioeconômico, conforme a tabela a seguir:
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Grupo} & \textbf{Quantidade de integrantes} \\ \hline
+\textbf{I} & 2\,475 \\ \hline
+\textbf{II} & 1\,680 \\ \hline
+\textbf{III} & 3\,235 \\ \hline
+\textbf{IV} & 2\,140 \\ \hline
+\textbf{V} & 2\,450 \\ \hline
+\end{tabular}
+\end{center}
+
+Para uma nova pesquisa, essa empresa precisa escolher um desses grupos tal que possa dividi-lo em 3, 4 ou 5 subgrupos, sem deixar ninguém de fora. As divisões serão feitas de tal maneira que os subgrupos formados tenham a mesma quantidade de pessoas.
+
+O grupo escolhido deve ser o
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+
+% ===== Questão 3 - [Bernoulli/04/2026] - Questão 153 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q153/04/2026]}}\label{qs3}
+Uma cidade do interior realiza três festivais periodicamente: a festa da padroeira da cidade, de dois em dois anos; um festival de cinema, de quatro em quatro anos; e uma corrida beneficente, de cinco em cinco anos.
+
+Se em 2020 os três festivais ocorreram no mesmo ano, o próximo ano em que esses festivais irão ocorrer simultaneamente é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2022
+  \item 2024
+  \item 2025
+  \item 2030
+  \item 2040
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+
+% ===== Questão 4 - [Bernoulli/04/2026] - Questão 170 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q170/04/2026]}}\label{qs4}
+Uma fábrica de doces tem duas máquinas: a máquina A produz um lote de 24 doces a cada 36 minutos, e a máquina B produz um lote de 30 doces a cada 45 minutos. Durante um dia, as duas máquinas começam a produzir doces simultaneamente às 5 horas da manhã e só podem ser desligadas, ao mesmo tempo, no momento que terminam de produzir algum lote, para que os doces produzidos nesse ciclo sejam todos retirados juntos e não haja perdas. Nesse dia, a fábrica precisa produzir um lote de 1\,200 doces e, para isso, as máquinas devem ser desligadas simultaneamente no primeiro horário possível em que a produção de determinado lote seja concluída.
+
+No dia dessa produção, as máquinas devem ser desligadas às
+
+\begin{enumerate}[label=\Alph*)]
+  \item 11 horas.
+  \item 14 horas.
+  \item 15 horas.
+  \item 17 horas.
+  \item 20 horas.
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+
+% ===== Questão 5 - [Bernoulli/05/2026] - Questão 140 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q140/05/2026]}}\label{qs5}
+Em um centro cultural, são realizadas três rotinas de manutenção dos sistemas de climatização, iluminação e segurança de acordo com a seguinte periodicidade:
+\begin{itemize}
+  \item Limpeza do sistema de climatização: a cada 12 dias;
+  \item Revisão da iluminação: a cada 15 dias;
+  \item Teste dos equipamentos de segurança: a cada 18 dias.
+\end{itemize}
+
+As três rotinas de manutenção foram executadas juntas em uma quarta-feira. Sabe-se que há duas equipes de manutenção nesse centro cultural: a equipe I atua nas segundas, quartas e sextas, enquanto a equipe II atua nas terças, quintas e sábados. Caso alguma das manutenções esteja prevista para o domingo, ela é cancelada, preservando o dia de descanso dos colaboradores e sem que isso altere as datas das manutenções subsequentes.
+
+A equipe responsável e o dia da semana no qual será realizada a próxima manutenção conjunta das três rotinas são, respectivamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item I e segunda-feira.
+  \item I e sexta-feira.
+  \item II e terça-feira.
+  \item II e quinta-feira.
+  \item II e sábado.
+\end{enumerate}
+\label{qe5}
+\end{blocoquestao}
+
+% ===== Questão 6 - [Bernoulli/05/2026] - Questão 165 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q165/05/2026]}}\label{qs6}
+No portão de um estacionamento, há três luzes que alertam os motoristas quando há um veículo em trânsito, acompanhadas de um sinal sonoro. No instante inicial do movimento do carro, as três luzes acendem simultaneamente e o sinal sonoro é acionado. Após esse instante, cada luz acende novamente em instantes específicos: a primeira luz acende a cada 3 segundos; a segunda luz acende a cada 6 segundos; a terceira luz acende a cada 7 segundos, sendo que cada luz permanece acesa apenas no instante em que é acionada. Após o término do movimento do veículo, o sinal sonoro é desligado no primeiro instante em que as três luzes acendem simultaneamente, momento em que se também encerra o ciclo das luzes.
+
+Determinado veículo iniciou o movimento de saída pelo portão desse estacionamento, iniciando, assim, o ciclo de luzes e o sinal sonoro. Feitas as manobras e deslocamentos necessários, o veículo terminou seu trânsito após 5 minutos.
+
+Após o término do movimento desse veículo, por quanto tempo, em segundo, o sinal sonoro ainda permaneceu ligado?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6
+  \item 7
+  \item 36
+  \item 42
+  \item 48
+\end{enumerate}
+\label{qe6}
+\end{blocoquestao}
+
+% ===== Questão 7 - [Bernoulli/06/2026] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q163/06/2026]}}\label{qs7}
+Em uma instalação artística interativa, três estruturas luminosas se acendem em ritmos diferentes para criar um efeito visual sincronizado. A primeira, na cor azul, pisca a cada 14 segundos; a segunda, na cor vermelha, a cada 18 segundos; e a terceira, na cor amarela, a cada 21 segundos. Na abertura da obra, todas as luzes piscam simultaneamente formando a imagem do mascote da empresa responsável. A partir de então, seguem seus ritmos específicos, sem interrupções.
+
+A diretora de arte tem cinco opções diferentes de músicas para serem executadas no intervalo de tempo entre duas formações consecutivas da imagem do mascote, conforme o quadro.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Música} & \textbf{Duração da execução completa} \\ \hline
+I & 40 segundos \\ \hline
+II & 1 minuto \\ \hline
+III & 1 minuto e 30 segundos \\ \hline
+IV & 2 minutos \\ \hline
+V & 2 minutos e 10 segundos \\ \hline
+\end{tabular}
+\end{center}
+
+Sabe-se que a música escolhida será aquela que possa ser executada integralmente nesse intervalo, sem ultrapassá-lo, e com a maior duração possível.
+
+Nessas condições, a música a ser escolhida para esse projeto será a
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe7}
+\end{blocoquestao}
+
+% ===== Questão 8 - [Bernoulli/08/2026] - Questão 179 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q179/08/2026]}}\label{qs8}
+Uma empresa de tecnologia desenvolveu um ambiente de realidade virtual imersiva para treinamentos. Durante a simulação, três estímulos de alerta são emitidos de forma periódica para avaliar o tempo de reação dos usuários: um visual, um sonoro e um tátil. O sistema oferece duas modalidades de teste, cujos períodos de repetição de cada estímulo, em segundos, estão indicados no quadro:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\multirow{2}{*}{\textbf{Modalidade}} & \multicolumn{3}{c|}{\textbf{Tipo de estímulo}} \\ \cline{2-4}
+ & \textbf{Visual} & \textbf{Sonoro} & \textbf{Tátil} \\ \hline
+I & 6 em 6 segundos & 15 em 15 segundos & 20 em 20 segundos \\ \hline
+II & 8 em 8 segundos & 12 em 12 segundos & 30 em 30 segundos \\ \hline
+\end{tabular}
+\end{center}
+
+Para a seleção de candidatos a um determinado cargo, o setor de recursos humanos definiu que deve ser utilizada a modalidade em que o intervalo de tempo entre dois estímulos triplos consecutivos seja o menor possível, sendo o estímulo triplo a ocorrência simultânea dos três estímulos. O teste tem duração total de 4 minutos, sendo que o instante inicial ($t = 0$) já corresponde à realização de um estímulo triplo pelo sistema.
+
+Nessas condições, a modalidade selecionada e a quantidade total de estímulos triplos emitidos durante o teste serão respectivamente
+
+\begin{enumerate}[label=\Alph*)]
+  \item I e 4.
+  \item I e 5.
+  \item I e 6.
+  \item II e 3.
+  \item II e 8.
+\end{enumerate}
+\label{qe8}
+\end{blocoquestao}
+
+% ===== Questão 9 - [Bernoulli/02/2025] - Questão 139 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q139/02/2025]}}\label{qs9}
+Três pessoas (A, B e C) trabalham como vigilantes em um galpão industrial no período noturno. A fim de evitar eventuais irregularidades, a empresa instalou um sistema de reconhecimento facial para que esses trabalhadores, de tempos em tempos, comprovassem que estavam exercendo a função de maneira adequada. Sabe-se que o turno se inicia às 19 horas e vai até as 7 horas da manhã do dia seguinte, e que todos os trabalhadores se apresentam para identificação no início da jornada de trabalho. Além disso, os ciclos são de 30, 40 e 50 minutos, sendo que os vigilantes iniciam o turno no ciclo I e, após o momento em que os três se apresentam juntos novamente, passam a valer os tempos do ciclo II, como mostrado na tabela a seguir:
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Vigilante} & \textbf{Ciclo I} & \textbf{Ciclo II} \\ \hline
+A & 30 minutos & 40 minutos \\ \hline
+B & 40 minutos & 50 minutos \\ \hline
+C & 50 minutos & 30 minutos \\ \hline
+\end{tabular}
+\end{center}
+
+Para auxiliar, um dos funcionários anotou os horários em que deveria fazer o reconhecimento facial, a fim de estar nas proximidades do sistema de identificação no horário adequado.
+
+Após o término do ciclo I, a próxima identificação do vigilante C será às
+
+\begin{enumerate}[label=\Alph*)]
+  \item 22h30min.
+  \item 22h50min.
+  \item 5h00min.
+  \item 5h30min.
+  \item 5h50min.
+\end{enumerate}
+\label{qe9}
+\end{blocoquestao}
+
+% ===== Questão 10 - [Bernoulli/05/2025] - Questão 163 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q163/05/2025]}}\label{qs10}
+Uma mãe deseja comprar balas e bombons para dar como lembrancinha aos 72 convidados que irão à festa de aniversário do seu filho. Ela deseja comprar a menor quantidade inteira de pacotes de balas e bombons, de forma que seja possível entregar a mesma quantidade de cada produto para cada convidado sem que sobrem itens nos pacotes. Para tanto, ela fez cinco orçamentos em estabelecimentos distintos para verificar em qual realizará a compra.
+
+As informações sobre as quantidades de balas e bombons em cada pacote encontrado nos diferentes estabelecimentos foram anotadas na tabela a seguir:
+
+\begin{center}
+{\small\setlength{\tabcolsep}{3pt}\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+\hline
+\textbf{Estabelecimento} & \textbf{Quantidade de balas em cada pacote} & \textbf{Quantidade de bombons em cada pacote} \\ \hline
+I & 36 & 72 \\ \hline
+II & 54 & 65 \\ \hline
+III & 52 & 45 \\ \hline
+IV & 22 & 82 \\ \hline
+V & 45 & 65 \\ \hline
+\end{tabularx}}
+\end{center}
+
+O estabelecimento que será escolhido por ela deverá ser o
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe10}
+\end{blocoquestao}
+
+% ===== Questão 11 - [Bernoulli/06/2025] - Questão 157 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q157/06/2025]}}\label{qs11}
+O estoque de determinado depósito foi inventariado e contabilizou-se 65\,000 caixas de mesmas dimensões. Todas as caixas são paralelepípedos reto-retângulos de dimensões dadas por 22 cm de altura, 55 cm de comprimento e 50 cm de largura. Para garantir o bom aproveitamento do espaço, essas caixas foram empilhadas de forma que as faces congruentes sempre se encostam, como mostra a imagem a seguir:
+
+\begin{center}
+  \includegraphics[width=9.2cm]{figuras/Bernoulli-06-2025-q157-enunciado.png}
+\end{center}
+
+Porém, para garantir a manutenção dos produtos estocados, com ventilação e peso adequado, as caixas serão reorganizadas de modo a formar cubos. Assim, os responsáveis pelo estoque devem empilhar as caixas utilizando a menor quantidade de caixas necessárias por cubo para que, mantendo a regra de encostar as faces congruentes, sem que sobre nenhum espaço entre as caixas, sejam formados quantos cubos forem possíveis. As caixas restantes serão organizadas à parte, a fim de, havendo variações do estoque, sejam formados novos cubos.
+
+A quantidade de caixas organizadas à parte é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1\,750.
+  \item 2\,500.
+  \item 2\,600.
+  \item 2\,750.
+  \item 4\,500.
+\end{enumerate}
+\label{qe11}
+\end{blocoquestao}
+
+% ===== Questão 12 - [Bernoulli/08/2025] - Questão 159 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q159/08/2025]}}\label{qs12}
+Em uma pequena propriedade rural, o agricultor trabalha com três tipos distintos de culturas: I, II e III. Para garantir que a terra tenha uma boa qualidade, ele realiza a rotação de culturas, sendo que após cada ciclo, a terra fica em descanso por um determinado tempo. O quadro a seguir apresenta o tempo necessário para o plantio e a colheita de cada cultura e o tempo de descanso necessário:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Tipo} & \textbf{I} & \textbf{II} & \textbf{III} \\ \hline
+Tempo entre plantio e colheita (meses) & 5 & 7 & 4 \\ \hline
+Tempo de descanso da terra (meses) & 1 & 2 & 1 \\ \hline
+\end{tabular}
+\end{center}
+
+Sabe-se que os três tipos de culturas foram plantados juntos no final de janeiro de 2025 e foram respeitados tanto os tempos de plantio e colheita quanto os tempos de descanso necessários para cada cultura.
+
+Com base nas informações apresentadas, no final de qual mês e qual ano as três culturas serão plantadas juntas pela primeira vez após o final de janeiro de 2025?
+
+\begin{enumerate}[label=\Alph*)]
+  \item Agosto de 2026.
+  \item Janeiro de 2030.
+  \item Julho de 2032.
+  \item Setembro de 2036.
+  \item Julho de 2047.
+\end{enumerate}
+\label{qe12}
+\end{blocoquestao}
+
+% ===== Questão 13 - [Poliedro/01/2025] - Questão 178 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q178/01/2025]}}\label{qs13}
+Um confeiteiro produziu certa quantidade de doces para vender em caixas de presente. Ele não contou o número de unidades produzidas, mas sabe que é um valor entre 400 e 500 doces.
+
+Primeiramente, o confeiteiro tentou distribuir todos os doces em caixas que comportam 16 unidades cada; porém, uma das caixas ficou com apenas 8 doces. Em seguida, ele tentou distribuir todos os doces em caixas que comportam 25 unidades cada; porém, uma das caixas ficou com apenas 15 doces. Em ambas as situações, nenhuma caixa cheia ficou com mais unidades do que pode comportar.
+
+O número de doces produzidos pelo confeiteiro pertence ao intervalo:
+
+\begin{enumerate}[label=\Alph*)]
+  \item {}[400, 420]
+  \item {}[421, 440]
+  \item {}[441, 460]
+  \item {}[461, 480]
+  \item {}[481, 500]
+\end{enumerate}
+\label{qe13}
+\end{blocoquestao}
+
+% ===== Questão 14 - [Somos/02/2025] - Questão 152 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q152/02/2025]}}\label{qs14}
+Numa granja do interior de São Paulo, um agricultor possui dois galinheiros, um com galinhas brancas e outro com galinhas vermelhas. Ao perceber que suas galinhas brancas botavam ovos a cada dois dias e que suas galinhas vermelhas botavam ovos a cada três dias, ele decidiu otimizar seu tempo de trabalho. Assim, decidiu apanhar os ovos dos galinheiros apenas quando os dois tipos de galinha tivessem botado ovos no mesmo dia.
+
+Se, em determinado domingo, os dois tipos de galinha botaram ovos, quantas vezes mais nessa semana o agricultor apanhará ovos?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1
+  \item 2
+  \item 4
+  \item 5
+  \item 6
+\end{enumerate}
+\label{qe14}
+\end{blocoquestao}
+
+% ===== Questão 15 - [Bernoulli/01/2024] - Questão 164 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q164/01/2024]}}\label{qs15}
+Em um determinado jogo, cinco pessoas foram desafiadas a pensar na sequência de números naturais de 1 a 40, substituindo o termo da sequência pela palavra “PIN” caso esse termo fosse múltiplo de 3, 4 ou 5. Após algum tempo, elas deveriam escrever, em uma lousa, quantas vezes a palavra “PIN” aparecia na sequência. O vencedor seria aquele cujo palpite mais se aproximasse do resultado correto. Os palpites dados pelos cinco participantes estão listados no quadro a seguir:
+
+\begin{center}
+{\small\setlength{\tabcolsep}{3pt}\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+\hline
+\textbf{Participante I} & \textbf{Participante II} & \textbf{Participante III} & \textbf{Participante IV} & \textbf{Participante V} \\ \hline
+18 & 21 & 15 & 28 & 24 \\ \hline
+\end{tabularx}}
+\end{center}
+
+De acordo com as regras apresentadas, o vencedor desse jogo foi o participante
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe15}
+\end{blocoquestao}
+
+% ===== Questão 16 - [Bernoulli/02/2024] - Questão 139 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q139/02/2024]}}\label{qs16}
+Em uma empresa especializada em medicina do trabalho, atendem três médicas: Amanda, Bárbara e Carolina. A primeira médica realiza apenas exames demissionais; a segunda, apenas exames admissionais; e a terceira, apenas perícias médicas. A frequência da realização desses exames em um determinado dia foi a seguinte:
+
+\begin{itemize}
+  \item Um exame demissional a cada 0{,}3 hora;
+  \item Um exame admissional a cada 0{,}4 hora;
+  \item Uma perícia médica a cada 0{,}6 hora.
+\end{itemize}
+
+Às 8h, no início dos atendimentos na clínica nesse dia, foram chamados três pacientes, sendo um paciente para cada um desses procedimentos.
+
+Sabendo que não houve pausas entre as consultas, após quanto tempo as três médicas começaram juntas as suas respectivas consultas?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12 min
+  \item 36 min
+  \item 1 h e 12 min
+  \item 1 h e 18 min
+  \item 1 h e 20 min
+\end{enumerate}
+\label{qe16}
+\end{blocoquestao}
+
+% ===== Questão 17 - [Bernoulli/03/2024] - Questão 159 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q159/03/2024]}}\label{qs17}
+Uma biblioteca recebeu uma doação de um pouco mais de 400 livros. Ao organizar os livros recebidos nas prateleiras, o bibliotecário percebeu que, se colocados de 5 em 5 livros por prateleira, sobrariam 4 livros, se colocados de 6 em 6 livros por prateleira, sobrariam 5 livros, e se colocados de 7 em 7 livros por prateleira, sobrariam 6 livros. Se, para cada uma das três situações anteriores, não foram ocupadas as mesmas quantidades de prateleiras, caso o bibliotecário organizasse os livros de 9 em 9 por prateleira, sobrariam
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2 livros.
+  \item 3 livros.
+  \item 5 livros.
+  \item 6 livros.
+  \item 8 livros.
+\end{enumerate}
+\label{qe17}
+\end{blocoquestao}
+
+% ===== Questão 18 - [Bernoulli/04/2024] - Questão 146 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q146/04/2024]}}\label{qs18}
+Na sala dos professores de uma determinada escola, há dois armários numerados, um na cor amarela, para os professores do turno da manhã, e outro na cor azul, para os professores do turno da tarde, os quais têm 6 e 8 compartimentos por coluna, respectivamente. Nos dois casos, a numeração é feita de maneira ordenada de cima para baixo, da esquerda para a direita. Sabe-se que, no armário amarelo, há 60 compartimentos ao todo e que, no armário azul, há 64 compartimentos ao todo. Nas imagens a seguir, são mostradas as duas primeiras colunas de cada armário, sendo que a fileira inferior de cada armário está em contato direto com o piso:
+
+\begin{center}
+  \includegraphics[width=7.1cm]{figuras/Bernoulli-04-2024-q146-enunciado.png}
+\end{center}
+
+Turno da manhã (amarelo) Turno da tarde (azul)
+
+Jefferson é professor dos dois turnos nessa escola e separa os seus materiais nesses dois armários. Para não se esquecer da numeração de seus compartimentos, ele pediu que eles tivessem o mesmo número e se encontrassem na fileira inferior desses armários.
+
+Qual é o menor número que pode representar os compartimentos utilizados por Jefferson nos dois armários?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 18
+  \item 24
+  \item 28
+  \item 42
+  \item 48
+\end{enumerate}
+\label{qe18}
+\end{blocoquestao}
+
+% ===== Questão 19 - [Bernoulli/06/2024] - Questão 153 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q153/06/2024]}}\label{qs19}
+Caio, na primeira reunião com seu professor orientador de mestrado, foi informado que, durante os primeiros 200 dias do curso, referentes ao plano de estudo do tema de pesquisa, eles fariam uma reunião a cada 25 dias. Como Caio não poderia participar de reuniões aos finais de semana, ele propôs que, conforme a regra estipulada, se o dia da reunião caísse em um sábado ou em um domingo, essa reunião seria cancelada e a próxima reunião teria a data mantida, porém, com um maior tempo de duração. O professor orientador aceitou a proposta de Caio e a primeira reunião aconteceu em uma segunda-feira.
+
+A partir dessas informações, o número de reuniões com maior tempo de duração feitas durante os dias do plano de estudo é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2.
+  \item 3.
+  \item 4.
+  \item 5.
+  \item 8.
+\end{enumerate}
+\label{qe19}
+\end{blocoquestao}
+
+% ===== Questão 20 - [Bernoulli/06/2024] - Questão 157 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q157/06/2024]}}\label{qs20}
+Marcos, Rafaela e Augusto combinaram de assistir a uma série de 30 temporadas em uma plataforma \textit{online}. Eles começaram no mesmo dia, mas, conforme a rotina de cada um, assistem aos episódios em ritmos diferentes. Regularmente, Marcos termina uma temporada a cada 12 dias, Rafaela, a cada 15 dias, e Augusto, a cada 20 dias. Apesar do ritmo diferente, eles combinaram de participar de encontros para conversarem sobre o que cada um já assistiu. Esses encontros devem acontecer em todos os dias em que os três, simultaneamente, terminarem de assistir a alguma temporada dessa série, sendo que o último encontro acontecerá no dia em que o primeiro deles terminar toda a série.
+
+Considerando o ritmo de cada um, a quantidade desses encontros será igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6.
+  \item 7.
+  \item 10.
+  \item 30.
+  \item 60.
+\end{enumerate}
+\label{qe20}
+\end{blocoquestao}
+
+% ===== Questão 21 - [Poliedro/04/2024] - Questão 140 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q140/04/2024]}}\label{qs21}
+Para reformar as janelas de 80 salas em uma universidade, a empresa de serralheria contratada formou uma equipe de 18 profissionais, número suficiente para concluir todo o serviço em cinco dias. Porém, antes de a reforma começar, a reitoria confirmou um evento nas dependências da universidade que teria início em cinco dias. Assim, para garantir tempo hábil para organizar todas as salas após a reforma das janelas e antes do início do evento, os representantes da universidade autorizaram a ampliação da equipe de serralheiros para um número de profissionais que fosse capaz de concluir todo o serviço em até três dias. Para isso, considerou-se que o tempo necessário para concluir a reforma das janelas é inversamente proporcional ao tamanho da equipe formada e que todos os integrantes dessa equipe (tanto antes como depois da ampliação) trabalham com a mesma eficiência. Nessas condições, o número mínimo de novos serralheiros que foram integrados à equipe original é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 7.
+  \item 8.
+  \item 12.
+  \item 30.
+  \item 36.
+\end{enumerate}
+\label{qe21}
+\end{blocoquestao}
+
+% ===== Questão 22 - [Poliedro/02/2024] - Questão 155 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q155/02/2024]}}\label{qs22}
+Um ateliê promove três tipos de workshops abertos ao público, e cada um ocorre com determinada periodicidade, como mostra o quadro a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Workshop} & \textbf{Ocorrência} \\ \hline
+Pintura & A cada 14 dias \\ \hline
+Bordado & A cada 10 dias \\ \hline
+Gravura & A cada 28 dias \\ \hline
+\end{tabular}
+\end{center}
+
+Em 2023, os períodos de ocorrência dos workshops passaram a ser considerados a partir do primeiro dia do ano. Assim, nos dias 10, 14 e 28 de janeiro do referido ano ocorreram, respectivamente, os primeiros workshops de bordado, de pintura e de gravura. Considere que o ateliê funciona também aos sábados, domingos e feriados. Considere ainda que, eventualmente, mais de um workshop pode ocorrer na mesma data.
+
+Em qual dia de 2023 os três workshops ocorreram simultaneamente pela primeira vez?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 28$^{o}$ dia
+  \item 52$^{o}$ dia
+  \item 70$^{o}$ dia
+  \item 140$^{o}$ dia
+  \item 280$^{o}$ dia
+\end{enumerate}
+\label{qe22}
+\end{blocoquestao}
+
+% ===== Questão 23 - [Poliedro/02/2024] - Questão 159 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q159/02/2024]}}\label{qs23}
+Uma loja vende cadeados cuja abertura utiliza senhas de quatro algarismos, como mostra a imagem a seguir.
+
+\begin{center}
+  \includegraphics[width=4.7cm]{figuras/Poliedro-02-2024-q159-enunciado.png}
+\end{center}
+
+Uma pessoa comprou um desses cadeados e, para facilitar a memorização da senha, analisou as características de divisibilidade do número representado pela sequência de quatro algarismos distintos que destravam o dispositivo. Para isso, a pessoa utilizou uma calculadora e verificou que a senha é divisível por todos os números naturais de 2 até 10.
+
+A soma dos dois primeiros algarismos da senha do cadeado comprado por essa pessoa é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 18.
+  \item 12.
+  \item 9.
+  \item 7.
+  \item 5.
+\end{enumerate}
+\label{qe23}
+\end{blocoquestao}
+
+% ===== Questão 24 - [Poliedro/02/2024] - Questão 174 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q174/02/2024]}}\label{qs24}
+Três maratonistas - um profissional, um amador e um veterano - treinam em uma pista circular com 1 km de extensão. Em média, cada volta completa é feita em 4 minutos pelo corredor profissional, em 5 minutos pelo corredor amador e em 6 minutos pelo corredor veterano.
+
+Suponha que os três maratonistas partam juntos da linha de largada para um treino de corrida. Considere que o trio corre no mesmo sentido da pista com as respectivas velocidades médias que costumam realizar nesse circuito. Qual deve ser a distância mínima, em km, que o maratonista mais lento deve percorrer nesse treino para que os três corredores passem juntos pela linha de largada mais uma vez?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10{,}0
+  \item 12{,}0
+  \item 15{,}0
+  \item 18{,}0
+  \item 22{,}5
+\end{enumerate}
+\label{qe24}
+\end{blocoquestao}
+
+% ===== Questão 25 - [Bernoulli/07/2024] - Questão 141 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q141/07/2024]}}\label{qs25}
+O periélio é um termo astronômico que se refere ao ponto da órbita de um planeta, asteroide ou cometa em que ele está mais próximo do Sol. Esse termo é derivado do grego “peri” que significa perto e “helios” que significa Sol. O periélio é um conceito importante para se entender os fenômenos astronômicos e climáticos que ocorrem no Sistema Solar. O período orbital, por sua vez, indica o tempo necessário para que determinado corpo celeste complete uma volta em torno do Sol.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://www.360graus.com.br\textgreater{}. Acesso em: 18 jun. 2024 (Adaptação).\end{flushright}
+
+No ano de 2024, o cometa Tsuchinshan, com período orbital estimado em 6 anos, e o cometa Kushida, com período orbital estimado em 8 anos, tiveram o seu periélio. Em qual ano ocorreu o último periélio conjunto dos cometas Tsuchinshan e Kushida, antes de 2024?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1976
+  \item 1988
+  \item 2000
+  \item 2010
+  \item 2012
+\end{enumerate}
+\label{qe25}
+\end{blocoquestao}
+
+% ===== Questão 26 - [Somos/01/2024] - Questão 141 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q141/01/2024]}}\label{qs26}
+O acesso à Ilhabela é feito por meio da balsa para pedestres, automóveis e ônibus, saindo de São Sebastião, no litoral Norte de São Paulo. O tempo médio de travessia é de 20 minutos e as saídas acontecem a cada 30 minutos, das 5h30 às 23h30, após este horário de uma em uma hora – os horários podem variar em função da demanda e das condições meteorológicas.
+
+\begin{flushright}\footnotesize Disponível em: https://www.ilhabela.com.br/balsa/. Acesso em: 7 dez. 2022.\end{flushright}
+
+Devido à demanda de alta temporada, será criada mais uma linha de balsas entre Ilhabela e São Sebastião. A prefeitura analisa cinco possibilidades de horários:
+
+\begin{itemize}
+  \item Linha Alternativa A: parte de 24 em 24 minutos, com última partida às 23:00 e com o primeiro horário de partida às 5:30 da manhã;
+  \item Linha alternativa B: parte de 30 em 30 minutos, com última partida às 16:00 e com o primeiro horário de partida às 11:00 da manhã;
+  \item Linha alternativa C: parte de 4 em 4 horas, com última partida às 24:00 e com o primeiro horário de partida às 4:00 da manhã;
+  \item Linha alternativa D: parte de 48 em 48 minutos, com última partida às 24:00 e com o primeiro horário de partida às 6:00 da manhã;
+  \item Linha alternativa e: parte de hora em hora, com última partida às 23:00 e com o primeiro horário de partida às 3:00 da manhã;
+\end{itemize}
+
+O desejo da prefeitura é que a balsa convencional e a balsa alternativa partam juntas do porto a maior quantidade de vezes possível, em um período de 24 horas, desde que essa quantidade não ultrapasse 9 vezes.
+
+Nesse caso, a balsa a ser escolhida será a da linha alternativa
+
+\begin{enumerate}[label=\Alph*)]
+  \item A.
+  \item B.
+  \item C.
+  \item D.
+  \item E.
+\end{enumerate}
+\label{qe26}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 27 - [Bernoulli/02/2023] - Questão 161 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q161/02/2023]}}\label{qs27}
+Uma distribuidora de botijão de gás utiliza motos ou carros para suas entregas, que são sempre de duas, três ou sete unidades do produto, para economizar combustível.
+
+Para a compra do próximo lote de botijões para abastecer seu estoque, essa distribuidora teve as seguintes opções:
+
+\begin{itemize}
+  \item Opção 1: 902
+  \item Opção 2: 930
+  \item Opção 3: 945
+  \item Opção 4: 966
+  \item Opção 5: 994
+\end{itemize}
+
+Sabendo-se que o lote escolhido será o que pode ser dividido por todas as quantidades utilizadas na entrega dessa distribuidora, a opção escolhida será:
+
+\begin{enumerate}[label=\Alph*)]
+  \item Opção 1.
+  \item Opção 2.
+  \item Opção 3.
+  \item Opção 4.
+  \item Opção 5.
+\end{enumerate}
+\label{qe27}
+\end{blocoquestao}
+
+% ===== Questão 28 - [Bernoulli/02/2023] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q168/02/2023]}}\label{qs28}
+No calendário chinês, cada ano é associado a um animal e a um elemento da natureza. São 12 animais e 5 elementos da natureza, sendo que os animais mudam de ano a ano e os elementos de 2 em 2 anos, seguindo uma ordem, conforme apresentado no quadro a seguir, referente aos anos de 2000 a 2011:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+\textbf{Ano} & \textbf{2000} & \textbf{2001} & \textbf{2002} & \textbf{2003} & \textbf{2004} & \textbf{2005} \\ \hline
+Animal & Dragão & Serpente & Cavalo & Cabra & Macaco & Galo \\ \hline
+Elemento & Metal & Metal & Água & Água & Madeira & Madeira \\ \hline
+Ano & 2006 & 2007 & 2008 & 2009 & 2010 & 2011 \\ \hline
+Animal & Cão & Porco & Rato & Boi & Tigre & Coelho \\ \hline
+Elemento & Fogo & Fogo & Terra & Terra & Metal & Metal \\ \hline
+\end{tabular}
+\end{center}
+
+Com base nas informações apresentadas, o primeiro ano do Dragão de Fogo, após o ano de 2100, ocorrerá no ano de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2106.
+  \item 2120.
+  \item 2136.
+  \item 2156.
+  \item 2160.
+\end{enumerate}
+\label{qe28}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 29 - [Bernoulli/02/2023] - Questão 171 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q171/02/2023]}}\label{qs29}
+Em uma escola de reforço, o professor de Inglês tem horários de 30 minutos para cada aula; o professor de Física, 45 minutos para cada aula; e o professor de Português, 50 minutos para cada aula. No início de cada aula, eles batem ponto no mesmo aparelho eletrônico que fica localizado no corredor entre as salas de aula.
+
+Sabendo-se que às 8h os três professores registraram o ponto juntos, a próxima vez que eles irão se encontrar no registro de ponto será às
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10h15min.
+  \item 11h30min.
+  \item 14h00min.
+  \item 14h50min.
+  \item 15h30min.
+\end{enumerate}
+\label{qe29}
+\end{blocoquestao}
+
+% ===== Questão 30 - [Bernoulli/03/2023] - Questão 161 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q161/03/2023]}}\label{qs30}
+Nos automóveis movidos a combustível, as velas são utilizadas para realizar a ignição da mistura de ar e combustível. Dois fabricantes distintos recomendam que as velas de ignição sejam checadas a cada 8 mil e 12 mil quilômetros rodados, respectivamente. A troca deve ser realizada entre 70 e 80 mil quilômetros rodados, sendo que não é aconselhado chegar no limite do intervalo dessa quilometragem. Um mecânico cobra R\$ 50{,}00 para a checagem das velas. A troca, segundo esse mecânico, deve ser feita em uma mesma quilometragem, independentemente do fabricante.
+
+Caso seja escolhido o modelo com a menor quantidade de checagens, a economia do cliente será de
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 100{,}00.
+  \item R\$ 150{,}00.
+  \item R\$ 200{,}00.
+  \item R\$ 250{,}00.
+  \item R\$ 300{,}00.
+\end{enumerate}
+\label{qe30}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 31 - [Bernoulli/04/2023] - Questão 149 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q149/04/2023]}}\label{qs31}
+Em um terminal rodoviário, há três linhas de ônibus: Azul, Branca e Laranja. As informações a respeito dos horários dessas linhas estão apresentadas a seguir:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Linha} & \textbf{Azul} & \textbf{Branca} & \textbf{Laranja} \\ \hline
+1ª partida & 05:20 & 05:30 & 05:45 \\ \hline
+Intervalo entre as partidas & 20 minutos & 30 minutos & 45 minutos \\ \hline
+\end{tabular}
+\end{center}
+
+Considere que às 20h houve uma partida simultânea das três linhas.
+
+Sabendo que esse terminal funciona das 05h20min às 22h40min, o número de partidas simultâneas dessas linhas no período de funcionamento do terminal é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3.
+  \item 4.
+  \item 5.
+  \item 7.
+  \item 8.
+\end{enumerate}
+\label{qe31}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 32 - [Bernoulli/05/2023] - Questão 141 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q141/05/2023]}}\label{qs32}
+Em uma determinada empresa, há eleições para membros da CIPA (Comissão Interna de Prevenção de Acidentes) de três em três anos, para brigadistas de quatro em quatro anos e para membros do conselho fiscal de cinco em cinco anos.
+
+Se em 2020 ocorreram as três eleições simultaneamente, o próximo ano em que essas eleições ocorrerão ao mesmo tempo será
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2032.
+  \item 2035.
+  \item 2050.
+  \item 2060.
+  \item 2080.
+\end{enumerate}
+\label{qe32}
+\end{blocoquestao}
+
+% ===== Questão 33 - [Bernoulli/05/2023] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q155/05/2023]}}\label{qs33}
+Em uma determinada fábrica, são realizadas manutenções em três tipos diferentes de sistemas: sistema mecânico, sistema hidráulico e sistema elétrico. Sabe-se que, quando as três manutenções são realizadas no mesmo dia, é feita uma parada total na fábrica. A tabela a seguir exibe a periodicidade dessas manutenções:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Tipo de manutenção} & \textbf{Sistema mecânico} & \textbf{Sistema elétrico} & \textbf{Sistema hidráulico} \\ \hline
+Periodicidade & 15 em 15 dias & 40 em 40 dias & 60 em 60 dias \\ \hline
+\end{tabular}
+\end{center}
+
+Com base nessas informações, o período entre duas paradas totais consecutivas, em dia, é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 120.
+  \item 180.
+  \item 240.
+  \item 320.
+  \item 360.
+\end{enumerate}
+\label{qe33}
+\end{blocoquestao}
+
+% ===== Questão 34 - [Bernoulli/06/2023] - Questão 164 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q164/06/2023]}}\label{qs34}
+Uma padaria produz três tipos de pães: integral, francês e doce. Os pães integrais são feitos a cada 20 minutos, os pães franceses, a cada 30 minutos e os pães doces, a cada 50 minutos. A padaria libera uma fornada dos três tipos de pães às 6h da manhã.
+
+O próximo horário em que sairá uma fornada dos três tipos de pães ao mesmo tempo é às
+
+\begin{enumerate}[label=\Alph*)]
+  \item 7h.
+  \item 7h40min.
+  \item 8h30min.
+  \item 9h.
+  \item 11h.
+\end{enumerate}
+\label{qe34}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 35 - [Bernoulli/08/2023] - Questão 152 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q152/08/2023]}}\label{qs35}
+Quatro corredores estavam participando de uma corrida em uma pista quadrada. Todos partiram no mesmo instante da linha P, indicada na imagem, e, após os dois primeiros colocados terem completado uma volta, a posição deles em determinado instante foi registrada por um software, como mostra a imagem a seguir.
+
+4º colocado 3º colocado 2º colocado 1º colocado
+
+\begin{center}
+  \includegraphics[width=17.0cm]{figuras/Bernoulli-08-2023-q152-enunciado.png}
+\end{center}
+
+Pista de corrida Posição registrada pelo software
+
+Com base na imagem, o software calculou que, nesse instante, a distância do quarto colocado ao primeiro colocado era dada pela função f(x) = |2x – 9| + x, em que x indica a distância do primeiro colocado à linha de partida e de chegada P, em metro.
+
+Considerando que o primeiro colocado estava a 2 metros da linha P no instante registrado pelo software, a distância entre o primeiro e o quarto colocados nesse momento, segundo o software, era de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2 m.
+  \item 3 m.
+  \item 5 m.
+  \item 7 m.
+  \item 8 m.
+\end{enumerate}
+\label{qe35}
+\end{blocoquestao}
+
+% ===== Questão 36 - [Poliedro/01/2023] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q136/01/2023]}}\label{qs36}
+Na madrugada de terça (25/05/2021) para quarta-feira (26), ocorreu um dos raros fenômenos espaciais. Foi registrado um eclipse lunar, em conjunto com a superlua. De acordo com o Departamento de Física da Universidade Federal de Minas Gerais (UFMG), essa junção ocorre a cada quatro anos.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://www.em.com.br\textgreater{}. Acesso em: 3 ago. 2022.\end{flushright}
+
+Suponha que, em 2021, uma pessoa viu pela primeira vez um eclipse lunar e a superlua ocorrerem conjuntamente. De 2021 em diante, essa pessoa acompanhará a junção dos dois fenômenos sempre que ela ocorrer.
+
+Segundo a projeção do Departamento de Física da UFMG, em qual ano a conjunção dos dois fenômenos citados será presenciada por essa pessoa pela décima vez?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2030
+  \item 2031
+  \item 2057
+  \item 2061
+  \item 2065
+\end{enumerate}
+\label{qe36}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 37 - [Poliedro/02/2023] - Questão 160 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q160/02/2023]}}\label{qs37}
+Um investidor do setor hoteleiro decidiu criar sua própria rede de hotéis. Além disso, para expandir o seu negócio em nível mundial, ele pretende inaugurar um hotel por ano até 2081, de modo que inaugurações sucessivas sejam sempre feitas em continentes distintos. Para tanto, estabeleceu-se que a escolha do continente para a próxima inauguração deve sempre respeitar a seguinte ordem: África, América, Ásia, Europa, Oceania, América, Ásia e Europa. Após o último continente da ordem estabelecida, o ciclo de inaugurações se repete continuamente até o último hotel da rede ser inaugurado. Considere que o primeiro hotel da nova rede vai ser inaugurado em 2024.
+
+Nessas condições, o último hotel dessa rede será inaugurado na
+
+\begin{enumerate}[label=\Alph*)]
+  \item África.
+  \item América.
+  \item Ásia.
+  \item Europa.
+  \item Oceania.
+\end{enumerate}
+\label{qe37}
+\end{blocoquestao}
+
+% ===== Questão 38 - [Poliedro/02/2023] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q168/02/2023]}}\label{qs38}
+A senha do cadeado do armário da professora Júlia é um número que pode ser dividido tanto pelo dia como pelo mês da data do aniversário de sua filha Isabel, que não nasceu em janeiro nem no primeiro dia de qualquer mês do ano. Além disso, o dia e o mês de nascimento de Isabel são números distintos entre si.
+
+Certa vez, Júlia não estava na escola em que leciona, e o coordenador pedagógico precisava saber as notas de algumas provas corrigidas que estavam dentro do armário dela. Como a professora não podia ir até a escola naquele momento, ela ligou para um colega que estava no local para pedir que ele pegasse as provas em seu armário e as entregasse na coordenação. Para tanto, Júlia contou ao colega que a senha do cadeado do armário era 9361. Nessas condições, é correto concluir que a diferença absoluta entre o dia e o mês da data do aniversário de Isabel vale
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10.
+  \item 12.
+  \item 14.
+  \item 22.
+  \item 23.
+\end{enumerate}
+\label{qe38}
+\end{blocoquestao}
+
+% ===== Questão 39 - [Poliedro/04/2023] - Questão 147 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q147/04/2023]}}\label{qs39}
+Uma empresa de videogames vai distribuir durante a Brasil Game Show (BGS), que é uma das maiores feiras de games da América Latina, três guias diferentes para o seu público. Os guias G1, G2 e G3 vão conter 8, 10 e 15 páginas respectivamente, e prometem trazer, além de muitas informações sobre games, algumas estratégias de ouro para os jogadores. Como algumas dessas estratégias estarão nos três guias e ocupam uma página inteira, a equipe responsável por essa produção quer diminuir o tempo de edição do material.
+
+Analisando os projetos de edição de cada guia, descobriram que G1 e G2 terão 3 páginas em comum; G1 e G3 terão 5 páginas em comum; G2 e G3 terão 5 páginas em comum, sendo que 2 delas também estarão em G1.
+
+Realizando os cálculos correspondentes, a empresa concluiu que, para a produção dos três guias, eles precisarão editorar um total de páginas originais igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 11.
+  \item 22.
+  \item 33.
+  \item 48.
+  \item 50.
+\end{enumerate}
+\label{qe39}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 40 - [Somos/02/2023] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q180/02/2023]}}\label{qs40}
+Os três canais de televisão favoritos de Beto estão exibindo, cada um, uma maratona de três séries: A, B e C. As três maratonas começam exatamente às 13 h e não há pausa para propaganda. Os episódios de A têm 15 minutos de duração, os de B tem 22 minutos de duração e os de C tem 18 minutos de duração. Beto quer assistir aos episódios completos dos seriados e vai começar com B, depois vai mudar para C e finalmente vai assistir ao último episódio de A. Ele só muda de canal quando o episódio que ele está assistindo termina e ele tem certeza que o outro canal está começando um novo episódio. Além disso, ele quer assistir à menor quantidade de episódios possível.
+
+Beto almoçou às 12 h e está planejando o que vai precisar levar para o sofá antes de começar a assistir às maratonas: se passar das 19:30, ele precisa levar um cobertor; ele precisa de uma refeição a cada três horas; se ele for assistir a mais de 25 episódios, ele precisa de um energético.
+
+Beto vai precisar levar
+
+\begin{enumerate}[label=\Alph*)]
+  \item uma refeição.
+  \item duas refeições.
+  \item cinco refeições e um cobertor.
+  \item duas refeições e um energético.
+  \item duas refeições, um energético e um cobertor.
+\end{enumerate}
+\label{qe40}
+\end{blocoquestao}
+
+% ===== Questão 41 - [Bernoulli/03/2022] - Questão 138 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q138/03/2022]}}\label{qs41}
+Para a premiação em uma gincana escolar, uma professora comprou alguns pacotes de balas, de pirulitos e de bombons. Sabe-se que em cada pacote de balas há 120 balas, em cada pacote de pirulitos há 32 pirulitos, e em cada pacote de bombons há 50 bombons. Após verificar a lista de crianças inscritas para participar da gincana, a professora notou que essa quantidade era o menor múltiplo comum da quantidade de doces em um pacote de balas, um pacote de pirulitos e um pacote de bombons.
+
+Nessas condições, a quantidade de crianças inscritas para participar dessa gincana é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2\,400.
+  \item 1\,600.
+  \item 800.
+  \item 600.
+  \item 120.
+\end{enumerate}
+\label{qe41}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 42 - [Bernoulli/07/2022] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q145/07/2022]}}\label{qs42}
+Para escolher qual bilhete de determinada rifa compraria, uma pessoa utilizou os seguintes critérios, que devem ser atendidos simultaneamente:
+
+\begin{itemize}
+  \item O número deve ser divisível por 4;
+  \item O número deve ser divisível por 9;
+  \item O número deve ser divisível por 11.
+\end{itemize}
+
+Os cartões que podem ser comprados são os seguintes:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+3\,960 & 5\,400 & 6\,600 & 8\,800 & 8\,811 \\ \hline
+\end{tabular}
+\end{center}
+
+De acordo com as informações, o bilhete escolhido é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3\,960.
+  \item 5\,400.
+  \item 6\,600.
+  \item 8\,800.
+  \item 8\,811.
+\end{enumerate}
+\label{qe42}
+\end{blocoquestao}
+
+% ===== Questão 43 - [Bernoulli/07/2022] - Questão 156 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q156/07/2022]}}\label{qs43}
+No dia 1º de um mês, uma pessoa foi a um dentista que agendou, após a análise, retornos de 7 em 7 dias durante esse mesmo mês. Também nesse dia, essa pessoa foi a um dermatologista que, após a consulta, agendou retornos de 4 em 4 dias durante o mesmo mês. Sabe-se que tanto esse dentista quanto o dermatologista trabalham todos os dias da semana.
+
+Dessa maneira, depois do dia 1º, o próximo dia desse mês em que essa pessoa terá consulta tanto com o dentista quanto com o dermatologista é o dia
+
+\begin{enumerate}[label=\Alph*)]
+  \item 9.
+  \item 11.
+  \item 17.
+  \item 21.
+  \item 29.
+\end{enumerate}
+\label{qe43}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 44 - [Bernoulli/Extra/2022] - Questão 149 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q149/Extra/2022]}}\label{qs44}
+Em um parque de diversões, uma das atrações é um rouba-bandeira tecnológico que é jogado com o auxílio de um aplicativo. Antes do início do jogo, aparece no aplicativo o mapa do parque com a posição das bandeiras de todas as equipes. Assim que o jogo inicia, as bandeiras desaparecem do mapa e as equipes que se enfrentam precisam chegar até o local em que a bandeira da equipe adversária está antes de finalizar o tempo. Para facilitar, as bandeiras das equipes piscam no mapa do aplicativo com uma certa periodicidade que depende da cor da bandeira, por exemplo, a bandeira da equipe azul pisca no mapa de 80 em 80 segundos. A tabela a seguir apresenta a periodicidade em que as bandeiras piscam:
+
+\begin{center}
+{\small\setlength{\tabcolsep}{3pt}\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+\hline
+\textbf{Cor} & \textbf{Azul} & \textbf{Amarela} & \textbf{Preta} & \textbf{Verde} & \textbf{Vermelha} \\ \hline
+Periodicidade (segundos) & 80 em 80 & 100 em 100 & 120 em 120 & 135 em 135 & 180 em 180 \\ \hline
+\end{tabularx}}
+\end{center}
+
+Sabe-se que uma partida desse jogo ocorre entre duas equipes, sendo que a partida se encerrará no momento em que as bandeiras dessas equipes piscarem juntas, no aplicativo, pela primeira vez após o início do jogo. Os confrontos da primeira fase desse jogo são os seguintes:
+
+\begin{itemize}
+  \item Confronto I: Azul e Amarela
+  \item Confronto II: Preta e Verde
+  \item Confronto III: Vermelha e Azul
+  \item Confronto IV: Amarela e Preta
+  \item Confronto V: Verde e Vermelha
+\end{itemize}
+
+Dessa maneira, o confronto no qual as equipes terão o maior tempo disponível, nessa primeira fase do jogo, para encontrar a bandeira adversária é o:
+
+\begin{enumerate}[label=\Alph*)]
+  \item I
+  \item II
+  \item III
+  \item IV
+  \item V
+\end{enumerate}
+\label{qe44}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 45 - [SAS/01/2022] - Questão 156 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q156/01/2022]}}\label{qs45}
+Há alguns anos, um garoto coleciona cartas de seu jogo favorito. Ele sempre as organiza em montes com a mesma quantidade de cartas em cada um. Certo dia, porém, ele resolveu organizar as cartas de maneiras diferentes, mas ainda com a mesma quantidade de cartas em cada monte. Nas três primeiras tentativas, o garoto não conseguiu organizar suas cartas da maneira desejada, pois:
+
+\begin{itemize}
+  \item na 1$^{a}$, tentando formar montes de 9 cartas, o último ficou incompleto, com apenas 8 cartas.
+  \item na 2$^{a}$, tentando formar montes de 7 cartas, o último ficou incompleto, com apenas 6 cartas.
+  \item na 3$^{a}$, tentando formar montes de 5 cartas, o último ficou incompleto, com apenas 4 cartas.
+\end{itemize}
+
+Finalmente, na 4$^{a}$ tentativa, quando o garoto tentou formar montes de 4 cartas, todos eles ficaram completos, com a mesma quantidade de cartas em cada um.
+
+Sabendo que o garoto possui menos de mil cartas, a quantidade de cartas que ele tem corresponde a um número entre
+
+\begin{enumerate}[label=\Alph*)]
+  \item 300 e 315.
+  \item 315 e 330.
+  \item 330 e 350.
+  \item 600 e 650.
+  \item 900 e 950.
+\end{enumerate}
+\label{qe45}
+\end{blocoquestao}
+
+% ===== Questão 46 - [Somos/05/2022] - Questão 167 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q167/05/2022]}}\label{qs46}
+Em um hospital, os cinco médicos da equipe clínica dividem a quantidade de plantões que realizam em um mês (30 dias) da seguinte forma:
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Nome do médico} & \textbf{Número de plantões por mês} \\ \hline
+Gustavo & 10 \\ \hline
+Lina & 5 \\ \hline
+Mariana & 6 \\ \hline
+Elis & 5 \\ \hline
+Fábio & 15 \\ \hline
+\end{tabular}
+\end{center}
+
+Sabe-se que os intervalos de tempo entre os plantões de um mesmo médico são iguais ao longo do mês de acordo com as quantidades de plantões de cada um. Além disso, a administração do hospital não permite que os cinco médicos estejam de plantão no mesmo dia, pois essa é a data em que algum deles recebe uma folga rotativa, conforme uma sequência, de forma que para ter sua próxima folga rotativa um mesmo médico precisa esperar algum tempo até que todos os outros também tenham uma folga rotativa.
+
+Nessa situação, se a última folga rotativa de um dos médicos foi em uma quinta-feira, a próxima folga rotativa desse mesmo médico ocorrerá em que dia da semana?
+
+\begin{enumerate}[label=\Alph*)]
+  \item Sábado
+  \item Domingo
+  \item Terça-feira
+  \item Quinta-feira
+  \item Sexta-feira
+\end{enumerate}
+\label{qe46}
+\end{blocoquestao}
+
+% ===== Questão 47 - [Bernoulli/02/2021] - Questão 174 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q174/02/2021]}}\label{qs47}
+Três amigos estão no mesmo ponto de ônibus no centro da cidade esperando os seus respectivos ônibus. Um deles vai para o bairro A, o outro vai para o bairro B e o terceiro vai para o bairro C. Os ônibus partem do centro da cidade para os bairros A, B e C, respectivamente, de 12 em 12 minutos, de 20 em 20 minutos e de 18 em 18 minutos. O último horário em que os três ônibus para esses três bairros saíram juntos foi às 13h20min. Sabe-se que os amigos chegaram ao ponto de ônibus depois desse horário e decidiram ficar esperando até o próximo horário em que os três ônibus para os três bairros sairão juntos.
+
+Considerando que não houve atrasos em nenhuma linha de ônibus, em qual horário desse dia os amigos partirão do centro para os seus respectivos bairros?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 16h20min.
+  \item 17h15min.
+  \item 18h20min.
+  \item 19h15min.
+  \item 20h20min.
+\end{enumerate}
+\label{qe47}
+\end{blocoquestao}
+% ===== Questão 48 - [Bernoulli/03/2021] - Questão 147 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q147/03/2021]}}\label{qs48}
+Um produtor de suco artesanal produziu e engarrafou mais de 100 garrafas de suco para um evento. Para armazenar as garrafas de suco produzidas, o produtor encontrou caixas que cabiam quatro, nove ou 16 garrafas.
+
+Ele percebeu que, comprando todas as caixas de um único tamanho e utilizando a sua capacidade máxima, sempre sobraria uma garrafa, independentemente do tamanho da caixa.
+
+A quantidade mínima de garrafas produzidas para esse evento é representada por um número
+
+\begin{enumerate}[label=\Alph*)]
+  \item par.
+  \item quadrado perfeito.
+  \item múltiplo de 3.
+  \item múltiplo de 5.
+  \item primo.
+\end{enumerate}
+\label{qe48}
+\end{blocoquestao}
+% ===== Questão 49 - [Bernoulli/03/2021] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q180/03/2021]}}\label{qs49}
+Desde a descoberta dos satélites de Júpiter, muitos trabalhos foram feitos sobre eles. As quatro maiores luas foram batizadas por Galileu como Io, Europa, Ganimedes e Calisto. O posicionamento de cada uma dessas luas em relação a Júpiter é mostrado na imagem a seguir.
+
+\begin{center}
+  \includegraphics[width=6.5cm]{figuras/Bernoulli-03-2021-q180-enunciado.png}
+\end{center}
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Lua} & \textbf{Período orbital aproximado (dias)} \\ \hline
+Io & 2 \\ \hline Europa & 4 \\ \hline Ganimedes & 7 \\ \hline Calisto & 17 \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: http://www.telescopiosnaescola.pro.br. Acesso em: 3 fev. 2021 (Adaptação).\end{flushright}
+
+Supondo que os quatro satélites do grupo principal se encontraram alinhados em determinado dia, após quantos dias esse alinhamento vai ocorrer novamente?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 952
+  \item 476
+  \item 238
+  \item 98
+  \item 17
+\end{enumerate}
+\label{qe49}
+\end{blocoquestao}
+% ===== Questão 50 - [Bernoulli/04/2021] - Questão 161 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q161/04/2021]}}\label{qs50}
+Sara, após ir ao médico, precisará tomar 3 medicamentos diariamente. A frequência com que ela deve tomar cada um deles está descrita a seguir:
+\begin{itemize}
+\item Medicamento A: de 11 em 11 horas.
+\item Medicamento B: de 4 em 4 horas.
+\item Medicamento C: de 3 em 3 horas.
+\end{itemize}
+
+Ela começou o tratamento numa sexta-feira, às 13 horas, tomando os 3 medicamentos ao mesmo tempo.
+
+O próximo dia em que ela tomará os 3 medicamentos ao mesmo tempo será numa
+
+\begin{enumerate}[label=\Alph*)]
+  \item segunda-feira.
+  \item terça-feira.
+  \item quarta-feira.
+  \item quinta-feira.
+  \item sexta-feira.
+\end{enumerate}
+\label{qe50}
+\end{blocoquestao}
+% ===== Questão 51 - [Bernoulli/07/2021] - Questão 176 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q176/07/2021]}}\label{qs51}
+Para quem ainda não está familiarizado com o termo ``maratonar'', significa assistir a vários episódios de uma série \textit{online} de uma vez só, até terminar todas as temporadas disponíveis.
+
+\begin{flushright}\footnotesize Disponível em: <https://canaltech.com.br>. Acesso em: 31 maio 2021 (Adaptação).\end{flushright}
+
+A série predileta de Bruno possui três temporadas. Os episódios da primeira temporada têm duração de 30 minutos cada, os da segunda temporada, 40 minutos cada, e os da terceira temporada, 50 minutos cada. Sabe-se que todas as três temporadas possuem a mesma duração total em minutos, a qual é dada pelo menor múltiplo comum das durações dos episódios de cada temporada. Bruno decidiu ``maratonar'' a última temporada dessa série, começando a assisti-la às 7 horas da manhã de sábado, sem pausar a série.
+
+Dessa maneira, Bruno terminará a terceira temporada dessa série às
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10 horas da manhã de sábado.
+  \item 13 horas da tarde de sábado.
+  \item 14 horas da tarde de sábado.
+  \item 17 horas da tarde de sábado.
+  \item 10 horas da manhã de domingo.
+\end{enumerate}
+\label{qe51}
+\end{blocoquestao}
+% ===== Questão 52 - [Poliedro/02/2021] - Questão 151 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q151/02/2021]}}\label{qs52}
+Três casais, representados por A, B e C, resolveram passear de pedalinho em uma lagoa. No local, eles tiveram que escolher um entre três trajetos possíveis, e cada casal escolheu um trajeto diferente. Os três casais saíram juntos do mesmo ponto de partida, e cada um deles finalizou o trajeto escolhido -- retornando ao ponto inicial -- após 2, 3 e 8 minutos, respectivamente.
+
+Considere que cada casal realizou o trajeto escolhido repetidamente, até que os três se reencontrassem pela primeira vez no ponto de partida. Até esse momento, a soma dos números de vezes que cada casal realizou o trajeto escolhido era igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 13.
+  \item 23.
+  \item 24.
+  \item 46.
+  \item 48.
+\end{enumerate}
+\label{qe52}
+\end{blocoquestao}
+% ===== Questão 53 - [SAS/01/2021] - Questão 159 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q159/01/2021]}}\label{qs53}
+Os ônibus A e B operam em um mesmo terminal e realizam rotas distintas. O ônibus A completa sua rota e retorna ao terminal em 60 minutos. Já o ônibus B consegue completar a rota e retornar em 90 minutos. Todos os dias, os dois ônibus partem juntos do terminal, às 5h da manhã, e se encerram seu expediente à meia-noite.
+
+Diariamente, após a partida e até o fim do expediente, quantas vezes os ônibus A e B se encontram no terminal e qual o último horário em que isso ocorre?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2 vezes, sendo o último encontro às 23h00min.
+  \item 6 vezes, sendo o último encontro às 21h00min.
+  \item 6 vezes, sendo o último encontro às 23h00min.
+  \item 7 vezes, sendo o último encontro às 21h30min.
+  \item 7 vezes, sendo o último encontro às 22h30min.
+\end{enumerate}
+\label{qe53}
+\end{blocoquestao}
+% ===== Questão 54 - [Bernoulli/03/2020] - Questão 139 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q139/03/2020]}}\label{qs54}
+Uma empresa de aluguel de veículos possui uma frota de 36 carros, sendo 16 de pequeno porte, 12 de médio e 8 de grande. O código desses veículos é de P1 a P16, M1 a M12 e G1 a G8, respectivamente.
+
+A cada mês são revisados três veículos, um de cada categoria, seguindo o código indicado. Quando os mesmos três veículos são revisados novamente em um determinado mês, a empresa os troca por modelos mais novos, que são revisados assim que chegam para substituição.
+
+Nessas condições, os veículos são trocados a cada
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2 anos.
+  \item 3 anos.
+  \item 4 anos.
+  \item 6 anos.
+  \item 8 anos.
+\end{enumerate}
+\label{qe54}
+\end{blocoquestao}
+% ===== Questão 55 - [Bernoulli/06/2020] - Questão 152 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q152/06/2020]}}\label{qs55}
+Uma academia de ginástica oferece aulas todos os dias da semana, inclusive aos sábados e domingos.
+
+Mariana e Gustavo frequentam essa academia. Mariana frequenta as aulas de 2 em 2 dias, e Gustavo frequenta as aulas de 3 em 3 dias. Porém, Mariana não frequenta a academia aos domingos, pois reserva esse dia para visitar seus avós.
+
+Sabendo que ambos iniciaram a atividade no mesmo dia, que era um sábado, incluindo esse 1° dia de aula, nos próximos 60 dias eles se encontrarão, no máximo,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10 vezes.
+  \item 9 vezes.
+  \item 8 vezes.
+  \item 7 vezes.
+  \item 6 vezes.
+\end{enumerate}
+\label{qe55}
+\end{blocoquestao}
+% ===== Questão 56 - [Bernoulli/06/2020] - Questão 158 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q158/06/2020]}}\label{qs56}
+Em um jogo de computador, há quatro personagens: soldado, mago, elfo e adversário. Nesse jogo, uma equipe formada por três jogadores, sendo que cada um comanda um personagem, podendo ser o soldado, o mago ou o elfo, tem o objetivo de derrotar o adversário. Os ataques de cada jogador são realizados a cada preenchimento da barra de energia do seu personagem. Na fase I, após um ataque, a barra de energia fica com carga total a cada 5 segundos para o soldado, a cada 6 segundos para o mago e a cada 9 segundos para o elfo.
+
+Cada fase é composta por batalhas, e, na batalha final de cada fase, o adversário só será atingido por ataques em conjunto. Logo, para derrotar o adversário, todos os jogadores deverão atacar ao mesmo tempo. Porém, a partir da fase II, há modificações no tempo em que cada personagem leva para recarregar a barra de energia. A tabela a seguir apresenta essas modificações em relação ao tempo normal de recarga da fase I.
+
+\begin{center}
+{\small
+\begin{tabular}{|c|c|*{4}{>{\centering\arraybackslash}p{2.6cm}|}}
+\hline
+\textbf{Fase} & \textbf{I} & \textbf{II} & \textbf{III} & \textbf{IV} & \textbf{V} \\ \hline
+\textbf{Modificação} & Tempo normal & 1 segundo a mais para a recarga do elfo em relação à recarga da fase I. & 3 segundos a mais para a recarga do mago em relação à recarga da fase I. A recarga do elfo volta a ser igual à da fase I. & 1 segundo a mais para a recarga do elfo e do mago em relação à recarga da fase I. & 2 segundos a mais para a recarga do soldado em relação à recarga da fase I. As recargas do mago e do elfo voltam a ser as mesmas da fase I. \\ \hline
+\end{tabular}}
+\end{center}
+
+Sabendo que cada batalha se inicia com as barras de energia sem carga, caso os jogadores consigam derrotar o adversário na última batalha de uma fase com o primeiro ataque em conjunto possível, a batalha final que levará menos tempo para ser concluída será a da fase:
+
+\begin{enumerate}[label=\Alph*)]
+  \item I
+  \item II
+  \item III
+  \item IV
+  \item V
+\end{enumerate}
+\label{qe56}
+\end{blocoquestao}
+% ===== Questão 57 - [Bernoulli/07/2020] - Questão 165 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q165/07/2020]}}\label{qs57}
+Em uma determinada padaria, são produzidos quatro tipos de pães diferentes: pão de sal, pão de creme, pão de queijo e pão com gengibre. As fornadas são assadas e expostas na vitrine, em intervalos definidos, conforme o quadro:
+\begin{center}
+{\small
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Tipo} & \textbf{Pão de sal} & \textbf{Pão de creme} & \textbf{Pão de queijo} & \textbf{Pão com gengibre} \\ \hline
+\textbf{Intervalo entre as fornadas (minutos)} & 25 em 25 & 40 em 40 & 12 em 12 & 30 em 30 \\ \hline
+\end{tabular}}
+\end{center}
+
+Sabe-se que essa padaria funciona das 6h às 21h, sendo todos os pães frescos expostos no início do expediente, e que, a partir das 20h, não são feitas novas fornadas.
+
+Dessa maneira, caso um cliente queira comprar todos os tipos de pães frescos, a última oportunidade de fazê-lo, em um determinado dia, será às
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10h.
+  \item 12h.
+  \item 14h.
+  \item 16h.
+  \item 18h.
+\end{enumerate}
+\label{qe57}
+\end{blocoquestao}
+% ===== Questão 58 - [Bernoulli/09/2020] - Questão 178 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q178/09/2020]}}\label{qs58}
+Um determinado remédio é vendido ao público em cartelas, contendo 12, 25 ou 35 comprimidos do fármaco. A fim de se otimizar a logística de distribuição e armazenamento, as cartelas são embaladas em caixas de modo que a quantidade de comprimidos presentes em cada caixa seja igual. Ademais, cada caixa armazena apenas cartelas do mesmo tamanho.
+
+Assim, para se armazenar um lote contendo 420 mil comprimidos, após eles serem distribuídos em cartelas de modo conveniente, utiliza-se uma quantidade de caixas não maior do que
+
+\begin{enumerate}[label=\Alph*)]
+  \item 100.
+  \item 120.
+  \item 150.
+  \item 200.
+  \item 210.
+\end{enumerate}
+\label{qe58}
+\end{blocoquestao}
+% ===== Questão 59 - [Bernoulli/Extra I/2020] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q142/Extra I/2020]}}\label{qs59}
+Os astrônomos descobriram um sistema com uma sequência de 7 exoplanetas cujas órbitas estão a 39 anos-luz de distância, segundo dados fornecidos pelas sondas da NASA.
+
+Suas características podem favorecer o aparecimento de vida como conhecemos, pois a distância em que se encontram pode garantir condições de temperatura, fonte térmica, etc.
+
+Os planetas possuem tempos muito curtos para promover uma volta completa em torno de sua estrela quente. A tabela fornece o número de horas terrestres aproximado para 4 desses planetas percorrerem esse fenômeno.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Planeta} & \textbf{A} & \textbf{B} & \textbf{C} & \textbf{D} \\ \hline
+\textbf{Tempo (em horas terrestes)} & 144 & 210 & 300 & 480 \\ \hline
+\end{tabular}
+\end{center}
+
+Com os dados fornecidos pela tabela, um astrônomo buscou estabelecer o tempo (t) mínimo, em dias terrestres de 24 horas, após o momento inicial, para garantir que esses planetas estejam alinhados novamente depois de um acontecimento semelhante.
+
+O valor de t encontrado pelo astrônomo foi:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 50,400
+  \item 25,200
+  \item 2,100
+  \item 1,400
+  \item 700
+\end{enumerate}
+\label{qe59}
+\end{blocoquestao}
+% ===== Questão 60 - [Poliedro/Digital 01/2020] - Questão 32 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q32/Digital 01/2020]}}\label{qs60}
+No fim do século XIX e início do XX, a música ocidental atravessou o período conhecido na história da arte como Modernismo. Entre as novidades nas estruturas musicais estava a polirritmia, modo de composição em que cada instrumento musical toca em diferentes fórmulas de compasso.
+
+A figura a seguir mostra o início da partitura de um trio de cordas na qual o violino toca em compassos de 7 por 4, a viola toca em compassos de 10 por 4 e o violoncelo dá ritmo à música tocando as notas mais graves em um compasso de 4 por 4. Considere que, nessa peça musical, um compasso com fórmula $n$ por 4 tem duração de $n$ segundos.
+
+\begin{center}
+  \includegraphics[width=0.45\linewidth]{figuras/Poliedro-Digital-01-2020-q32-enunciado.png}
+\end{center}
+
+Sabendo que, no início da música, os três instrumentos iniciam a contagem de seus respectivos compassos ao mesmo tempo, após quantos compassos do violoncelo, contados a partir do início da música, os três instrumentos estarão simultaneamente no começo de seus compassos novamente?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 14
+  \item 20
+  \item 35
+  \item 70
+  \item 140
+\end{enumerate}
+\label{qe60}
+\end{blocoquestao}
+% ===== Questão 61 - [SAS/07/2020] - Questão 139 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q139/07/2020]}}\label{qs61}
+Três casais, C$_1$, C$_2$ e C$_3$, resolveram passear de pedalinho em uma lagoa de sua cidade. Chegando na lagoa, tiveram que escolher um entre três trajetos possíveis, e cada um deles escolheu um trajeto diferente. Sabe-se que os três casais saíram juntos do mesmo ponto de partida e que cada um deles finalizou o trajeto escolhido e retornou ao ponto inicial após, respectivamente, 2, 3 e 8 minutos.
+
+Considere que os três casais realizaram o trajeto escolhido, repetidamente, até que se reencontrassem pela primeira vez no ponto de partida.
+
+Dessa forma, o total de trajetos realizados pelos três casais foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item 13.
+  \item 23.
+  \item 24.
+  \item 46.
+  \item 48.
+\end{enumerate}
+\label{qe61}
+\end{blocoquestao}
+% ===== Questão 62 - [SAS/07/2020] - Questão 156 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q156/07/2020]}}\label{qs62}
+Um pequeno produtor de batata-doce colheu sua produção com o auxílio de outros dois funcionários. Buscando organizar a colheita para a realização do transporte, o produtor percebeu que, caso a quantidade total de batatas-doces fosse dividida em caixas com capacidade para onze cada, uma caixa ficaria com dez batatas.
+
+Em seguida, um dos funcionários percebeu que, se a quantidade total de batatas-doces fosse dividida em caixas com capacidade para treze cada, uma caixa ficaria com doze batatas. Posteriormente, o outro funcionário percebeu que, caso a quantidade total de batatas-doces fosse dividida em caixas com capacidade para sete cada, uma caixa ficaria com seis batatas.
+
+Por fim, o produtor e seus funcionários perceberam juntos que, ao dividir a quantidade total de batatas-doces em caixas com capacidade para doze cada, não sobrariam tampouco faltariam batatas.
+
+Sabendo que foram colhidas menos de 6,000 unidades de batatas-doces, a quantidade total colhida desse legume foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1,001.
+  \item 1,008.
+  \item 4,980.
+  \item 5,004.
+  \item 5,988.
+\end{enumerate}
+\label{qe62}
+\end{blocoquestao}
+% ===== Questão 63 - [SAS/07/2020] - Questão 173 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q173/07/2020]}}\label{qs63}
+Certo município se divide em três distritos, I, II e III, que possuem 9, 8 e 5 postos de saúde públicos, respectivamente. A Secretaria de Saúde desse município recebeu \textit{kits} de medicamentos para a distribuição entre seus postos de saúde, sendo a quantidade de \textit{kits} maior que 1,000 e menor que 1,400. Se essa quantidade for dividida igualmente entre os postos do:
+\begin{itemize}
+  \item distrito I, haverá sobra de 4 \textit{kits};
+  \item distrito II, haverá sobra de 3 \textit{kits};
+  \item distrito III, não haverá sobra de \textit{kits}.
+\end{itemize}
+Se a distribuição dos \textit{kits} for feita igualmente entre todos os postos dos três distritos, haverá sobra de quantos \textit{kits}?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2
+  \item 7
+  \item 9
+  \item 17
+  \item 19
+\end{enumerate}
+\label{qe63}
+\end{blocoquestao}
+% ===== Questão 64 - [Poliedro/02/2019] - Questão 58 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q58/02/2019]}}\label{qs64}
+Um artista plástico deseja construir uma escultura com formato de cubo maciço. Para isso, ele vai utilizar em sua construção apenas blocos inteiros, idênticos e com faces retangulares de medidas conforme as que aparecem indicadas na figura a seguir. Além disso, todos os blocos deverão ser encaixados na mesma direção, de modo que, depois que o cubo estiver montado, qualquer par de blocos justapostos ou sobrepostos, na estrutura cúbica, forme sempre um bloco maior com apenas seis faces retangulares.
+
+\begin{center}
+  \includegraphics[width=0.45\linewidth]{figuras/Poliedro-02-2019-q58-enunciado.png}
+\end{center}
+
+O número de blocos necessários para construir o menor cubo possível é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 120.
+  \item 150.
+  \item 1,200.
+  \item 1,440.
+  \item 9,600.
+\end{enumerate}
+\label{qe64}
+\end{blocoquestao}
+% ===== Questão 65 - [SAS/03/2019] - Questão 147 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q147/03/2019]}}\label{qs65}
+Uma fábrica possui 200 empregados. Por decisão interna da administração, será organizada uma comissão com o maior número possível de empregados para discutir o regimento de normas da fábrica. A comissão deverá contar com o máximo de pessoas, mas de maneira que, agrupando todos os empregados de 6 em 6, de 10 em 10 ou de 15 em 15, sobrem cinco pessoas.
+
+Desse modo, qual é o menor número de empregados que não serão selecionados?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 170
+  \item 165
+  \item 75
+  \item 45
+  \item 15
+\end{enumerate}
+\label{qe65}
+\end{blocoquestao}
+% ===== Questão 66 - [Poliedro/01/2018] - Questão 76 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q76/01/2018]}}\label{qs66}
+Certa avenida possui 4 semáforos. O primeiro abre para a passagem de carros a cada 3 minutos, o segundo a cada 6 minutos, o terceiro a cada 4 minutos, e o quarto a cada 2 minutos. Agenor é taxista, e seu ponto é imediatamente antes do primeiro desses quatro semáforos. Ele recebeu uma chamada às 19h00, no exato momento em que todos os sinais abriram juntos para a passagem de carros. Quando terminou a ligação, às 19h04, Agenor resolveu esperar os quatro semáforos abrirem juntos novamente para sair de seu ponto de táxi.
+
+Sendo assim, ele saiu às
+
+\begin{enumerate}[label=\Alph*)]
+  \item 19h10.
+  \item 19h12.
+  \item 19h14.
+  \item 19h16.
+  \item 19h18.
+\end{enumerate}
+\label{qe66}
+\end{blocoquestao}
+% ===== Questão 67 - [Poliedro/02/2018] - Questão 61 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q61/02/2018]}}\label{qs67}
+Dois navios, Nautilus e Odisseu, retornam ao mesmo porto periodicamente. O Nautilus retorna de 8 em 8 dias, e o Odisseu de $x$ em $x$ dias.
+
+Sabendo-se que, em certo dia, os dois navios estarão no porto e retornarão simultaneamente a cada 72 dias somente, se $x$ não é o menor nem o maior inteiro possível, quantos valores $x$ pode assumir para que essas condições sejam atendidas?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2
+  \item 4
+  \item 9
+  \item 12
+  \item 18
+\end{enumerate}
+\label{qe67}
+\end{blocoquestao}
+% ===== Questão 68 - [Poliedro/02/2018] - Questão 83 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q83/02/2018]}}\label{qs68}
+Marcos possui um terreno que contém três hortas: de alface, de rabanete e de brócolis, e, no dia em que cada espécie de vegetal é colhida, uma nova semente dela é plantada. A alface é colhida após 72 dias do plantio da semente; o rabanete, após 60 dias; e o brócolis, após 80 dias.
+
+Considerando que Marcos tenha plantado as sementes de cada espécie dos vegetais, em suas respectivas hortas, no mesmo dia, qual o número mínimo de dias para que a colheita das três espécies seja feita também em um mesmo dia?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4
+  \item 212
+  \item 360
+  \item 720
+  \item 345\,600
+\end{enumerate}
+\label{qe68}
+\end{blocoquestao}
+% ===== Questão 69 - [Poliedro/03/2018] - Questão 88 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q88/03/2018]}}\label{qs69}
+\begin{center}
+  \includegraphics[width=0.28\linewidth]{figuras/Poliedro-03-2018-q88-enunciado.png}
+\end{center}
+
+O principal sistema de segurança do veículo é o de freios, que requer revisão geral, em média, a cada 15 mil km rodados e troca do fluido de freio a cada 10 mil km rodados. Sempre que fizer revisão, verifique o nível do fluido de freio, além do desgaste de lonas, pastilhas, discos e tambores, e fique atento se há vazamentos no sistema.
+
+\begin{flushright}\footnotesize Disponível em: http://omecanico.com.br/check-list-de-seguranca/. Acesso em: 23 mar. 2018.\end{flushright}
+
+A manutenção de certo carro que roda muito é feita seguindo rigorosamente as instruções de quilometragem mencionadas no texto anterior. Assim, a terceira vez em que se deve, simultaneamente, trocar o fluido e fazer uma revisão geral dos freios desse carro é,
+
+\begin{enumerate}[label=\Alph*)]
+  \item aos 15 mil km rodados.
+  \item aos 30 mil km rodados.
+  \item aos 75 mil km rodados.
+  \item aos 90 mil km rodados.
+  \item aos 120 mil km rodados.
+\end{enumerate}
+\label{qe69}
+\end{blocoquestao}
+% ===== Questão 70 - [SAS/03/2018] - Questão 156 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q156/03/2018]}}\label{qs70}
+Três ciclistas, A, B e C, participam de uma competição em uma pista circular. Os tempos que A, B e C demoram para completar uma volta são, respectivamente, 126 s, 72 s e 108 s. A largada é dada, e os ciclistas começam a dar voltas na pista. Em certo momento, pela primeira vez após a largada, A e B cruzam juntos o ponto de partida da pista.
+
+Nesse momento, quantas voltas completas C terá dado na pista?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4
+  \item 5
+  \item 6
+  \item 14
+  \item 18
+\end{enumerate}
+\label{qe70}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- MMC}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & E & 2 & B & 3 & E & 4 & E & 5 & A \\ \cline{1-10}
+6 & C & 7 & D & 8 & B & 9 & D & 10 & A \\ \cline{1-10}
+11 & A & 12 & C & 13 & B & 14 & A & 15 & E \\ \cline{1-10}
+16 & C & 17 & C & 18 & B & 19 & A & 20 & A \\ \cline{1-10}
+21 & C & 22 & D & 23 & B & 24 & A & 25 & C \\ \cline{1-10}
+26 & A & 27 & D & 28 & D & 29 & E & 30 & B \\ \cline{1-10}
+31 & C & 32 & E & 33 & A & 34 & E & 35 & D \\ \cline{1-10}
+36 & C & 37 & B & 38 & B & 39 & B & 40 & A \\ \cline{1-10}
+41 & A & 42 & A & 43 & E & 44 & B & 45 & E \\ \cline{1-10}
+46 & B & 47 & A & 48 & D & 49 & B & 50 & D \\ \cline{1-10}
+51 & D & 52 & B & 53 & C & 54 & C & 55 & B \\ \cline{1-10}
+56 & B & 57 & D & 58 & D & 59 & C & 60 & C \\ \cline{1-10}
+61 & B & 62 & D & 63 & E & 64 & C & 65 & E \\ \cline{1-10}
+66 & B & 67 & A & 68 & D & 69 & D & 70 & A \\ \cline{1-10}
+\end{longtable}
+
+
+\end{document}

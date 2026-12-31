@@ -1,0 +1,3524 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Média Ponderada - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Bernoulli/00/2026] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q177/00/2026]}}\label{qs1}
+Ao fazer compras em um supermercado, uma pessoa comprou os produtos listados na tabela a seguir, com seus respectivos preços e a quantidade.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Produto} & \textbf{Preço por kg} & \textbf{Quantidade em kg} \\ \hline
+Arroz & R\$ 15{,}50 & 5 \\ \hline
+Feijão & R\$ 10{,}25 & 2 \\ \hline
+Carne & R\$ 30{,}60 & 5 \\ \hline
+Laranja & R\$ 6{,}50 & 2 \\ \hline
+Tomate & R\$ 3{,}00 & 1 \\ \hline
+\end{tabular}
+\end{center}
+
+O preço médio do quilograma dos produtos comprados por essa pessoa nessa compra, independentemente do tipo do produto, foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 4{,}05.
+  \item R\$ 4{,}39.
+  \item R\$ 17{,}80.
+  \item R\$ 21{,}95.
+  \item R\$ 53{,}40.
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [Bernoulli/04/2026] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q148/04/2026]}}\label{qs2}
+As radiografias têm a dose de radiação indicada na unidade milisievert (mSv), sendo necessária a proteção adequada na sua realização. O quadro a seguir apresenta a dose de radiação em cinco tipos distintos de radiografia e a quantidade de radiografias realizadas em determinada clínica ao longo de um mês:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Tipo de radiografia} & \textbf{I} & \textbf{II} & \textbf{III} & \textbf{IV} & \textbf{V} \\ \hline
+\textbf{Dose de radiação (mSv)} & 0{,}6 & 1{,}5 & 2{,}0 & 6{,}0 & 10{,}0 \\ \hline
+\textbf{Quantidade de radiografias realizadas} & 20 & 10 & 8 & 7 & 5 \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: http://blog.smp.org.br. Acesso em: 1 mar. 2023 (adaptado).\end{flushright}
+
+Com base nas informações apresentadas, a dose média de radiação por radiografia realizada nessa clínica, em milisievert (mSv), no período indicado, foi de, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}3.
+  \item 2{,}7.
+  \item 4{,}0.
+  \item 5{,}3.
+  \item 6{,}7.
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+
+% ===== Questão 3 - [Bernoulli/06/2026] - Questão 170 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q170/06/2026]}}\label{qs3}
+Em uma das fases de um processo seletivo há duas etapas: uma teórica para avaliar o domínio de conteúdo com o peso 3 e uma prática para avaliar as habilidades com o peso 2. Os resultados obtidos pelos três candidatos, participantes dessa etapa, estão apresentados no quadro.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Candidato} & \textbf{Etapa teórica} & \textbf{Etapa prática} \\ \hline
+I & 8{,}0 & 9{,}0 \\ \hline
+II & 7{,}0 & 10{,}0 \\ \hline
+III & 10{,}0 & 6{,}0 \\ \hline
+\end{tabular}
+\end{center}
+
+Para a etapa seguinte do processo, que é a entrevista com o gestor, serão selecionados os dois candidatos que apresentaram os melhores desempenhos nessa fase. No relatório, além das notas obtidas, também será indicada a diferença entre as notas do primeiro e do segundo colocados nessa fase do processo.
+
+Os candidatos aprovados e a diferença indicada foram, respectivamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item I e III com a mesma pontuação.
+  \item I e II com a mesma pontuação.
+  \item I e III com 0{,}2 ponto de diferença.
+  \item I e II com 1 ponto de diferença.
+  \item I e III com 2 pontos de diferença.
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+
+% ===== Questão 4 - [Bernoulli/06/2026] - Questão 178 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q178/06/2026]}}\label{qs4}
+Na primeira etapa de um processo seletivo, um grupo de candidatos realizou uma prova escrita, cujo desempenho está representado no gráfico a seguir.
+
+\begin{center}
+  \includegraphics[width=9.0cm]{figuras/Bernoulli-06-2026-q178-enunciado.png}
+\end{center}
+
+Para a segunda etapa, foram classificados apenas os candidatos que obtiveram nota superior à média das notas de todos os participantes dessa primeira fase.
+
+Quantos candidatos foram classificados para a segunda etapa desse processo seletivo?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 20
+  \item 25
+  \item 30
+  \item 35
+  \item 50
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+
+% ===== Questão 5 - [Bernoulli/07/2026] - Questão 144 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q144/07/2026]}}\label{qs5}
+Um processo seletivo para professores é composto por quatro etapas: prova escrita objetiva (I), prova escrita discursiva (II), prova didática (III) e prova de títulos (IV). Cada etapa é avaliada em 100{,}0 pontos. Encerradas essas etapas, a nota final de cada candidato é obtida por meio da média aritmética ponderada, sendo 2, 2, 5 e 1 os pesos atribuídos às etapas I, II, III e IV, respectivamente. O quadro a seguir apresenta o resultado dos dois melhores candidatos avaliados nesse processo.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+ & \textbf{Etapa I} & \textbf{Etapa II} & \textbf{Etapa III} & \textbf{Etapa IV} \\ \hline
+\textbf{Candidato 1} & 100 & 100 & 74 & 76 \\ \hline
+\textbf{Candidato 2} & 90 & 90 & 76 & 94 \\ \hline
+\end{tabular}
+\end{center}
+
+O edital do processo seletivo contempla o preenchimento de duas vagas, em escolas distintas. O documento prevê que o candidato com a maior nota final terá o direito de escolher em qual unidade atuará ao passo que o segundo colocado ocupará a vaga restante. Em caso de empate, o desempate será feito pela comparação das notas, em ordem decrescente dos pesos das etapas.
+
+Com base nessas informações, o candidato ao qual será concedido o direito de escolher o local de atuação e o valor de sua nota final, respectivamente, é o
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1, pois sua nota final é 84{,}6.
+  \item 1, pois sua nota final é 87{,}0.
+  \item 2, pois sua nota final é 90{,}0.
+  \item 2, uma vez que obteve a maior nota na etapa III.
+  \item 2, uma vez que obteve a maior nota na etapa IV.
+\end{enumerate}
+\label{qe5}
+\end{blocoquestao}
+
+% ===== Questão 6 - [Bernoulli/08/2026] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q142/08/2026]}}\label{qs6}
+Uma concessionária de veículos automotores possui em seu salão carros e motos para venda. A média dos valores dos carros é de R\$ 40\,000{,}00. Já a média dos valores das motos é de R\$ 10\,000{,}00.
+
+Sabendo que a quantidade de motos no pátio é o triplo da quantidade de carros, a média dos valores de todos os veículos à venda nessa concessionária, em real, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 25\,000{,}00.
+  \item 23\,333{,}33.
+  \item 17\,500{,}00.
+  \item 16\,666{,}66.
+  \item 12\,500{,}00.
+\end{enumerate}
+\label{qe6}
+\end{blocoquestao}
+
+% ===== Questão 7 - [Bernoulli/Extra I/2026] - Questão 136 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q136/Extra I/2026]}}\label{qs7}
+Em busca de reduzir desperdícios e otimizar a produtividade, o setor de engenharia de uma indústria monitora o rigor técnico de sua linha de montagem. Durante uma fiscalização de rotina, avaliou-se a ocorrência de defeitos por unidade produzida, gerando o relatório de frequências apresentado no gráfico a seguir:
+
+\begin{center}
+  \includegraphics[width=9.3cm]{figuras/Bernoulli-Extra-I-2026-q136-enunciado.png}
+\end{center}
+
+A média do número de defeitos por peça nessa linha de produção é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}50.
+  \item 0{,}85.
+  \item 1{,}00.
+  \item 1{,}50.
+  \item 2{,}00.
+\end{enumerate}
+\label{qe7}
+\end{blocoquestao}
+
+% ===== Questão 8 - [Poliedro/04/2026] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q148/04/2026]}}\label{qs8}
+O setor de compras de uma indústria é responsável por realizar os pedidos de matéria-prima. Nesse setor, os funcionários são categorizados, com base no tempo de empresa, em quatro grupos: I. com até um ano; II. com mais de um ano e até dois anos; III. com mais de dois anos e até 5 anos; IV. com mais de 5 anos. Além disso, sabe-se que, em número de funcionários, o grupo III corresponde ao dobro do grupo II, que, por sua vez, corresponde ao dobro do grupo I, o qual reúne 10\% de todos os funcionários do setor.
+
+O quadro a seguir apresenta, para cada um desses quatro grupos, a média de pedidos mensais de matéria-prima por integrante.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Grupo} & \textbf{Número médio de pedidos mensais por pessoa} \\ \hline
+I & 100 \\ \hline
+II & 140 \\ \hline
+III & 180 \\ \hline
+IV & 200 \\ \hline
+\end{tabular}
+\end{center}
+
+Qual é o número médio de pedidos mensais por pessoa considerando todos os funcionários do setor de compras?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 155
+  \item 168
+  \item 170
+  \item 172
+  \item 174
+\end{enumerate}
+\label{qe8}
+\end{blocoquestao}
+
+% ===== Questão 9 - [Somos/03/2026] - Questão 177 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q177/03/2026]}}\label{qs9}
+\begin{center}\textbf{Brasil é o país que passa mais tempo em aplicativos, diz pesquisa}\end{center}
+
+O Brasil é, atualmente, o país com a maior média de tempo gasto em aplicativos (apps) no ano, conforme levantamento feito pela agência focada em análise do mercado mobile, a App Annie. [\ldots]
+
+A média de uso dos apps pelos brasileiros neste ano foi de 5{,}4 horas por dia, de acordo com os dados. [\ldots] Segundo a empresa, os resultados sugerem que a pandemia da covid-19 impulsionou muito o aumento do tempo dos usuários nos softwares, ocasionando um crescimento de 45\%.
+
+\begin{flushright}\footnotesize Disponível em: https:/\allowbreak{}/\allowbreak{}olhardigital.\allowbreak{}com.\allowbreak{}br/\allowbreak{}2021/\allowbreak{}07/\allowbreak{}17/\allowbreak{}internet-e-redes-sociais/\allowbreak{}brasil-e-o-pais-que-passa-mais-tempo-em-aplicativos/\allowbreak{}.\allowbreak{} Acesso em: 20 ago. 2021 (adaptado).\end{flushright}
+
+Suponha que, após a pandemia, a média de tempo gasto em aplicativos pelos brasileiros retorne ao patamar anterior dentro da parcela formada por adultos e idosos, mas se mantenha no valor atual dentro da parcela jovem, que representa 40\% do total de brasileiros.
+
+Nesse cenário, a nova média de tempo diário gasto em aplicativos pelos brasileiros será de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5{,}40 horas.
+  \item 4{,}55 horas.
+  \item 4{,}38 horas.
+  \item 3{,}70 horas.
+  \item 2{,}16 horas.
+\end{enumerate}
+\label{qe9}
+\end{blocoquestao}
+
+% ===== Questão 10 - [SAS/01/2026] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q180/01/2026]}}\label{qs10}
+Um cursinho preparatório conta com um total de 50 professores, distribuídos entre os turnos da manhã e da tarde. Em virtude da quantidade de turmas e do número de alunos matriculados em cada turno, o salário mensal desses professores varia de acordo com o período em que atuam.
+
+O quadro a seguir apresenta a distribuição dos professores por turno, bem como os respectivos valores salariais.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Turno} & \textbf{Quantidade de professores} & \textbf{Salário mensal (em R\$)} \\ \hline
+Manhã & 20 & 4\,500{,}00 \\ \hline
+Tarde & 30 & 3\,000{,}00 \\ \hline
+\end{tabular}
+\end{center}
+
+Com base nessas informações, a média salarial mensal dos professores desse cursinho é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 3\,000{,}00.
+  \item R\$ 3\,600{,}00.
+  \item R\$ 3\,750{,}00.
+  \item R\$ 3\,900{,}00.
+  \item R\$ 4\,500{,}00.
+\end{enumerate}
+\label{qe10}
+\end{blocoquestao}
+
+% ===== Questão 11 - [SAS/02/2026] - Questão 144 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q144/02/2026]}}\label{qs11}
+Um chef de cozinha está participando de uma competição gastronômica. Atualmente, a competição está na fase classificatória, em que cada chef deve apresentar cinco pratos diferentes, os quais são avaliados com notas de 0 a 10 e têm pesos distintos na nota final, de acordo com a complexidade e o nível técnico exigidos.
+
+Para passar da fase classificatória, os chefs precisam atingir nota final mínima igual a 7{,}5. Essa nota final equivale à média das notas obtidas pelos cinco pratos apresentados, considerando seus respectivos pesos.
+
+As notas recebidas pelos pratos apresentados por esse chef até o momento estão indicadas no quadro a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Prato} & \textbf{Nota} & \textbf{Peso} \\ \hline
+Entrada quente & 8{,}2 & 3 \\ \hline
+Salada fria & 6{,}5 & 2 \\ \hline
+Prato principal (com carne) & 7{,}0 & 2 \\ \hline
+Prato principal (vegano) & 7{,}8 & 1 \\ \hline
+Sobremesa & x & 2 \\ \hline
+\end{tabular}
+\end{center}
+
+O chef ainda aguarda a avaliação da sobremesa, cuja nota está indicada por x no quadro.
+
+A nota mínima que a sobremesa desse chef deve obter para que ele passe da fase classificatória é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 7{,}4.
+  \item 7{,}5.
+  \item 7{,}8.
+  \item 8{,}0.
+  \item 8{,}5.
+\end{enumerate}
+\label{qe11}
+\end{blocoquestao}
+
+% ===== Questão 12 - [SAS/02/2026] - Questão 172 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q172/02/2026]}}\label{qs12}
+Nos últimos anos, uma cooperativa de pequenos produtores de café vem incentivando seus associados a aprimorar as técnicas de cultivo, oferecendo capacitações sobre manejo do solo e colheita seletiva. Com o objetivo de avaliar os resultados dessas ações, a cooperativa registrou a quantidade de sacas de café produzidas por seus 20 agricultores e organizou os dados no gráfico a seguir.
+
+\begin{center}
+  \includegraphics[width=9.3cm]{figuras/SAS-02-2026-q172-enunciado.png}
+\end{center}
+
+Com base nas informações apresentadas no gráfico, o setor administrativo pretende calcular o desempenho médio da produção, a fim de planejar novas metas de produtividade para o próximo ciclo agrícola.
+
+A quantidade média de sacas de café produzidas por agricultor dessa cooperativa corresponde a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 20.
+  \item 29.
+  \item 30.
+  \item 35.
+  \item 50.
+\end{enumerate}
+\label{qe12}
+\end{blocoquestao}
+
+% ===== Questão 13 - [SAS/03/2026] - Questão 139 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q139/03/2026]}}\label{qs13}
+Uma empresa montadora de automóveis realiza uma avaliação detalhada da qualidade dos componentes dos seus veículos antes de liberá-los para o mercado. Cada lote de produção é inspecionado com base em critérios de qualidade específicos, que recebem diferentes pesos conforme sua importância para o desempenho e a segurança do veículo. No quadro a seguir, estão as notas atribuídas para cada critério referente a um determinado lote e os respectivos pesos associados a eles.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Critério de qualidade} & \textbf{Nota} & \textbf{Peso} \\ \hline
+Resistência estrutural & 8{,}5 & 4 \\ \hline
+Desempenho do motor & 9{,}0 & 3 \\ \hline
+Desempenho dos sistemas eletrônicos & 7{,}0 & 2 \\ \hline
+Acabamento interior & 6{,}0 & 1 \\ \hline
+\end{tabular}
+\end{center}
+
+A média das notas atribuídas a esse lote, considerando os seus respectivos pesos, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 9{,}0.
+  \item 8{,}5.
+  \item 8{,}1.
+  \item 7{,}7.
+  \item 7{,}2.
+\end{enumerate}
+\label{qe13}
+\end{blocoquestao}
+
+% ===== Questão 14 - [SAS/04/2026] - Questão 168 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q168/04/2026]}}\label{qs14}
+Uma empresa que desenvolve jogos educativos analisou o engajamento de usuários durante o período de teste de um novo aplicativo. Para isso, registrou o tempo total de uso semanal alcançado por cada participante do período de teste e organizou os dados obtidos no quadro a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Tempo total de uso semanal (hora)} & \textbf{Número de usuários} \\ \hline
+2 & 4 \\ \hline
+3 & 9 \\ \hline
+4 & 8 \\ \hline
+5 & 7 \\ \hline
+6 & 2 \\ \hline
+\end{tabular}
+\end{center}
+
+A média dos tempos totais de uso semanal dos participantes do período de teste do aplicativo é, em hora, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3{,}0.
+  \item 3{,}8.
+  \item 4{,}0.
+  \item 5{,}7.
+  \item 6{,}0.
+\end{enumerate}
+\label{qe14}
+\end{blocoquestao}
+
+% ===== Questão 15 - [SAS/05/2026] - Questão 152 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q152/05/2026]}}\label{qs15}
+Em um centro de monitoramento ambiental, a qualidade da água de um reservatório é avaliada periodicamente a partir de diferentes indicadores físico-químicos. Cada indicador tem um peso específico conforme sua relevância para a segurança do consumo humano.
+
+Para compor um índice sintético de qualidade em determinado teste, foram considerados três indicadores: turbidez, concentração de oxigênio dissolvido e pH. O índice final foi calculado por meio da média ponderada dos resultados obtidos, de acordo com os pesos atribuídos a cada indicador.
+
+Os indicadores avaliados, os resultados obtidos e seus respectivos pesos estão apresentados no quadro a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Indicador} & \textbf{Resultado} & \textbf{Peso} \\ \hline
+Turbidez & 8{,}5 & 2 \\ \hline
+Concentração de oxigênio dissolvido & 5{,}0 & 3 \\ \hline
+pH & 7{,}5 & 5 \\ \hline
+\end{tabular}
+\end{center}
+
+Nesse teste, o valor do índice sintético de qualidade foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3{,}31.
+  \item 6{,}25.
+  \item 6{,}95.
+  \item 7{,}00.
+  \item 7{,}50.
+\end{enumerate}
+\label{qe15}
+\end{blocoquestao}
+
+% ===== Questão 16 - [SAS/06/2026] - Questão 167 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q167/06/2026]}}\label{qs16}
+Uma plataforma de vídeos, que oferece acesso a séries, novelas e programas exclusivos, realizou uma pesquisa cujo objetivo era identificar quantos dispositivos, em média, são utilizados por cada usuário em uma mesma conta. Os dados coletados foram organizados no quadro a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Quantidade de dispositivos} & \textbf{Número de usuários} \\ \hline
+2 & 1\,200 \\ \hline
+4 & 2\,800 \\ \hline
+6 & 2\,000 \\ \hline
+\end{tabular}
+\end{center}
+
+A média de dispositivos por usuário em uma mesma conta, segundo os dados apresentados, é mais próxima de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3{,}73.
+  \item 4{,}00.
+  \item 4{,}27.
+  \item 4{,}53.
+  \item 5{,}07.
+\end{enumerate}
+\label{qe16}
+\end{blocoquestao}
+
+% ===== Questão 17 - [Bernoulli/00/2025] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q142/00/2025]}}\label{qs17}
+Na tabela a seguir, apresentam-se alguns dados sobre o desempenho de três times de futebol, A, B e C, todos do mesmo estado, no campeonato nacional:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Times} & \textbf{Pontos} & \textbf{Nº jogos} & \textbf{Nº vitórias} & \textbf{Gols marcados} & \textbf{Gols sofridos} \\ \hline
+A & 63 & 37 & 19 & 61 & 42 \\ \hline
+B & 56 & 37 & 15 & 45 & 37 \\ \hline
+C & 52 & 36 & 14 & 43 & 40 \\ \hline
+\end{tabular}
+\end{center}
+
+Sabendo-se que não há outros times desse estado participando do torneio, o valor mais próximo do número médio de gols marcados por jogo, considerando-se as equipes desse estado, vale
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}12.
+  \item 1{,}35.
+  \item 1{,}47.
+  \item 1{,}64.
+  \item 1{,}81.
+\end{enumerate}
+\label{qe17}
+\end{blocoquestao}
+
+% ===== Questão 18 - [Bernoulli/00/2025] - Questão 174 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q174/00/2025]}}\label{qs18}
+Uma pessoa consultou um site especializado em automóveis a fim de decidir qual veículo adquiriria. Nesse site, havia uma avaliação feita por especialistas de cinco modelos de carro (I a V) com notas de 5 a 10, conforme o quadro a seguir:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Modelo} & \textbf{Potência} & \textbf{Conforto} & \textbf{Segurança} & \textbf{Consumo} & \textbf{Preço} \\ \hline
+I & 7 & 8 & 8 & 8 & 7 \\ \hline
+II & 6 & 8 & 6 & 7 & 8 \\ \hline
+III & 6 & 9 & 7 & 6 & 9 \\ \hline
+IV & 8 & 7 & 6 & 7 & 9 \\ \hline
+V & 8 & 7 & 6 & 8 & 7 \\ \hline
+\end{tabular}
+\end{center}
+
+Para escolher o seu carro entre os modelos apresentados, essa pessoa considerou a avaliação dos especialistas, optando por dar pesos para as características apresentadas de modo que o veículo escolhido fosse mais próximo de seu gosto. Para a potência, ela considerou peso 1, para o conforto, a segurança e o consumo, peso 2, e para o preço, peso 3. Sabendo que essa pessoa escolheu o veículo com a maior média ponderada das notas dadas às características, segundo os pesos apresentados, o veículo escolhido foi o do modelo
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe18}
+\end{blocoquestao}
+
+% ===== Questão 19 - [Bernoulli/00/2025] - Questão 175 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q175/00/2025]}}\label{qs19}
+Na avaliação de uma pedra preciosa, devem ser levados em conta: a cor, a pureza e a qualidade da lapidação. Sabe-se que, a cada um desses critérios, é dado um peso diferente, conforme apresentado na tabela a seguir:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Critério} & \textbf{Cor} & \textbf{Pureza} & \textbf{Qualidade da lapidação} \\ \hline
+Peso & 5 & 3 & 2 \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.sistemaajorio.com.br\textgreater{}. Acesso em: 6 ago. 2022. [Fragmento adaptado]\end{flushright}
+
+Em cada critério, devem ser dadas notas de 0 a 10. Uma determinada pedra recebeu nota média final de 7{,}9, sendo 6 a nota no critério pureza e 8 no critério qualidade da lapidação.
+
+Dessa maneira, a nota recebida no critério cor foi igual a:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6
+  \item 7
+  \item 8
+  \item 9
+  \item 10
+\end{enumerate}
+\label{qe19}
+\end{blocoquestao}
+
+% ===== Questão 20 - [Bernoulli/04/2025] - Questão 162 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q162/04/2025]}}\label{qs20}
+Uma empresa de alimentos está desenvolvendo três novos sabores de suco natural para avaliar qual deles terá maior aceitação no mercado. Durante o processo, 100 consumidores participaram de testes de degustação e foram divididos em três grupos com base em suas faixas etárias: jovens (até 25 anos), adultos (26 a 60 anos) e idosos (acima de 60 anos). Cada grupo atribuiu uma nota de aceitação aos sabores, variando de 0 a 10. As médias das notas dadas por cada grupo foram as seguintes:
+
+\begin{center}
+{\small\setlength{\tabcolsep}{3pt}\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+\hline
+\textbf{Grupo} & \textbf{Proporção} & \textbf{Nota média Sabor A} & \textbf{Nota média Sabor B} & \textbf{Nota média Sabor C} \\ \hline
+Jovem & 50\% & 7{,}5 & 8{,}2 & 7{,}0 \\ \hline
+Adulto & 30\% & 8{,}5 & 7{,}8 & 7{,}4 \\ \hline
+Idoso & 20\% & 6{,}8 & 7{,}0 & 8{,}0 \\ \hline
+\end{tabularx}}
+\end{center}
+
+A equipe de desenvolvimento estabeleceu que seria necessário que a média ponderada das notas de aceitação fosse igual ou superior a 7{,}5, a fim de que um sabor seja lançado no mercado.
+
+Com base nessas informações, após a análise do resultado da pesquisa a empresa deverá lançar apenas
+
+\begin{enumerate}[label=\Alph*)]
+  \item o sabor A.
+  \item o sabor B.
+  \item o sabor C.
+  \item os sabores A e B.
+  \item os sabores B e C.
+\end{enumerate}
+\label{qe20}
+\end{blocoquestao}
+
+% ===== Questão 21 - [Bernoulli/06/2025] - Questão 141 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q141/06/2025]}}\label{qs21}
+O prato principal vendido em um determinado restaurante popular é composto por macarrão, arroz, feijão, carne bovina e salada. As porcentagens de cada um desses itens, em relação ao prato completo, estão presentes na tabela a seguir. Nessa tabela, também estão listados os aumentos percentuais nos preços de cada um desses itens devido à inflação.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Item} & \textbf{Porcentagem do prato} & \textbf{Inflação} \\ \hline
+Macarrão & 10\% & 16\% \\ \hline
+Arroz & 4\% & 4\% \\ \hline
+Feijão & 16\% & 9\% \\ \hline
+Carne bovina & 40\% & 5\% \\ \hline
+Salada & 30\% & 4\% \\ \hline
+\end{tabular}
+\end{center}
+
+De acordo com os dados, a inflação média no preço do prato principal vendido nesse restaurante popular foi de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6{,}4\%.
+  \item 7{,}6\%.
+  \item 9{,}0\%.
+  \item 20{,}0\%.
+  \item 38{,}0\%.
+\end{enumerate}
+\label{qe21}
+\end{blocoquestao}
+
+% ===== Questão 22 - [Bernoulli/06/2025] - Questão 169 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q169/06/2025]}}\label{qs22}
+Uma organização não governamental (ONG) dedicada à coleta de materiais para reciclagem, em parceria com a prefeitura da cidade, lançou um programa para incentivar a coleta seletiva em duas regionais que estavam apresentando baixa adesão ao programa. Conforme as regras da competição, a região com melhor desempenho receberia como prêmio a revitalização de uma praça. Para determinar o desempenho dos bairros participantes, a pontuação de cada um foi calculada com base na média ponderada da quantidade de resíduos recicláveis coletados no mês da competição, utilizando pesos diferentes para cada resíduo, conforme a relevância ambiental de cada material, indicados na tabela a seguir:
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Material} & \textbf{Peso} \\ \hline
+Papel & 2 \\ \hline
+Plástico & 3 \\ \hline
+Vidro & 4 \\ \hline
+Metal & 5 \\ \hline
+\end{tabular}
+\end{center}
+
+Assim, os bairros da regional Jardim Esperança coletaram 10 toneladas de papel, 6 toneladas de plástico, 7 toneladas de vidro e 5 toneladas de metal, enquanto os bairros da regional Nova Vida coletaram 8 toneladas de papel, 5 toneladas de plástico, 5 toneladas de vidro e 6 toneladas de metal. Antes do encerramento da contabilização das coletas, porém, foi averiguado que a regional Jardim Esperança havia encerrado as coletas e faltava apurar apenas uma quantidade de metal coletado pelos participantes da regional Nova Vida que, devido a problemas de logística, seria contabilizada na próxima hora. Para que a regional Jardim Esperança ganhe a competição, a quantidade total de metal coletada pela regional Nova Vida, em tonelada, deve ser inferior a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2{,}0.
+  \item 6{,}5.
+  \item 7{,}0.
+  \item 8{,}0.
+  \item 8{,}5.
+\end{enumerate}
+\label{qe22}
+\end{blocoquestao}
+
+% ===== Questão 23 - [Bernoulli/06/2025] - Questão 172 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q172/06/2025]}}\label{qs23}
+O departamento de trânsito de determinada cidade realizou uma pesquisa sobre o tempo médio de deslocamento diário dos moradores de cinco bairros até o centro da cidade utilizando o transporte público. Os dados coletados, considerando o tempo informado pelos entrevistados e a estimativa de usuários de cada linha de ônibus, foram organizados na tabela a seguir:
+
+\begin{center}
+\begin{tabularx}{\linewidth}{|c|c|>{\centering\arraybackslash}X|}
+\hline
+\textbf{Bairro} & \textbf{Tempo médio de deslocamento do bairro ao centro (minuto)} & \textbf{Número estimado de usuários do transporte público por dia} \\ \hline
+X & 45 & 1\,500 \\ \hline
+Y & 60 & 2\,000 \\ \hline
+Z & 30 & 1\,000 \\ \hline
+W & 50 & 1\,200 \\ \hline
+V & 70 & 800 \\ \hline
+\end{tabularx}
+\end{center}
+
+Com base nos dados coletados, foi calculada a média do tempo de deslocamento para o conjunto dos bairros pesquisados e, assim, foi feita a proposta da construção de novas linhas de transporte com trajetos alternativos para atender os bairros onde o tempo médio de deslocamento é superior à média do conjunto destes bairros.
+
+A quantidade total estimada de usuários do transporte público dos bairros contemplados pela proposta é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1\,800.
+  \item 2\,800.
+  \item 4\,000.
+  \item 5\,500.
+  \item 6\,500.
+\end{enumerate}
+\label{qe23}
+\end{blocoquestao}
+
+% ===== Questão 24 - [Bernoulli/07/2025] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q142/07/2025]}}\label{qs24}
+Em uma determinada disciplina, são aplicadas três provas (I, II e III). Para ser aprovado, o aluno deve obter uma média entre as provas, considerando seus respectivos pesos, de, no mínimo, 60\% do total de 100 pontos disponíveis.
+
+As notas das provas I e II de determinado aluno já haviam sido lançadas no sistema e estão apresentadas no quadro a seguir:
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Prova} & \textbf{Peso} & \textbf{Nota} \\ \hline
+I & 1 & 66 \\ \hline
+II & 2 & 42 \\ \hline
+III & 3 &  \\ \hline
+\end{tabular}
+\end{center}
+
+Ao verificar as notas lançadas no sistema acadêmico, esse aluno indicou ao professor que as notas da primeira e segunda provas estavam invertidas.
+
+Após a modificação, a nota mínima que esse aluno deve obter na prova III para ser aprovado é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 62.
+  \item 64.
+  \item 66.
+  \item 70.
+  \item 72.
+\end{enumerate}
+\label{qe24}
+\end{blocoquestao}
+
+% ===== Questão 25 - [Bernoulli/07/2025] - Questão 165 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q165/07/2025]}}\label{qs25}
+Um investidor decidiu diversificar suas aplicações comprando ações de diferentes empresas. Ao longo de alguns meses, ele realizou diversas compras, adquirindo quantidades variadas de ações a preços distintos. Para auxiliar em suas análises financeiras, ele organizou essas informações em uma tabela, registrando a quantidade de ações compradas e o valor desembolsado por cada tipo de ação (I, II, III, IV) em diferentes momentos como apresentado a seguir:
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Tipo} & \textbf{Preço} & \textbf{Quantidade} \\ \hline
+I & R\$ 9{,}30 & 600 \\ \hline
+II & R\$ 12{,}00 & 300 \\ \hline
+III & R\$ 14{,}10 & 150 \\ \hline
+IV & R\$ 22{,}70 & 150 \\ \hline
+\end{tabular}
+\end{center}
+
+O valor médio, em real, gasto com a compra das ações desse investidor é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 11{,}98.
+  \item 12{,}25.
+  \item 14{,}53.
+  \item 16{,}00.
+  \item 20{,}65.
+\end{enumerate}
+\label{qe25}
+\end{blocoquestao}
+
+% ===== Questão 26 - [Bernoulli/07/2025] - Questão 175 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q175/07/2025]}}\label{qs26}
+Em um determinado aplicativo de transporte de passageiros, os motoristas são avaliados com notas de 1 a 5 estrelas de acordo com a experiência que o usuário teve durante a viagem. Um certo motorista, ao verificar o histórico das avaliações, identificou as seguintes notas recebidas:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Nota} & \textbf{5} & \textbf{4} & \textbf{3} & \textbf{2} & \textbf{1} \\ \hline
+Quantidade & 80 & 10 & 6 & 3 & 1 \\ \hline
+\end{tabular}
+\end{center}
+
+Para que a média das avaliações passe a ser de 4{,}80, o mínimo de viagens a mais com nota máxima que esse motorista deve fazer é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3.
+  \item 15.
+  \item 24.
+  \item 55.
+  \item 75.
+\end{enumerate}
+\label{qe26}
+\end{blocoquestao}
+
+% ===== Questão 27 - [Evolucional/03/2025] - Questão 142 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q142/03/2025]}}\label{qs27}
+Uma pessoa realizou um questionário com um grupo de 25 indivíduos, e uma das informações coletadas foi a quantidade de computadores que cada um possui. Ao analisar os resultados, percebeu-se que as respostas apresentam quantidades de computadores iguais a 0, 1, 2 ou 4. A partir das respostas, o seguinte gráfico foi elaborado, relacionando as quantidades respondidas à frequência de respostas.
+
+\begin{center}
+  \includegraphics[width=7.5cm]{figuras/Evolucional-03-2025-q142-enunciado.png}
+\end{center}
+
+Qual é a média de computadores desse grupo de pessoas?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}28
+  \item 1{,}60
+  \item 1{,}75
+  \item 2{,}20
+  \item 3{,}57
+\end{enumerate}
+\label{qe27}
+\end{blocoquestao}
+% ===== Questão 28 - [Evolucional/03/2025] - Questão 159 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q159/03/2025]}}\label{qs28}
+Um professor de educação física contabilizou a quantidade de gols que os 31 alunos de uma turma marcaram durante um campeonato, montando, dessa maneira, uma tabela de frequência, como a mostrada a seguir:
+
+\begin{center}
+  \includegraphics[width=7.5cm]{figuras/Evolucional-03-2025-q159-enunciado.png}
+\end{center}
+
+Qual é a média aproximada de gols feitos por aluno durante o campeonato?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}90
+  \item 1{,}11
+  \item 3{,}06
+  \item 3{,}39
+  \item 4{,}52
+\end{enumerate}
+\label{qe28}
+\end{blocoquestao}
+% ===== Questão 29 - [Evolucional/03/2025] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q177/03/2025]}}\label{qs29}
+Uma pessoa pretende ler com mais frequência e decide comprar um leitor de livro digital. Ao realizar uma pesquisa, encontrou cinco opções dentro do seu orçamento. As qualidades de cinco modelos de leitor de livro digital foram avaliadas em três categorias: armazenamento, preço e resolução da tela. Cada categoria foi classificada em 1, 2, 3, 4 ou 5. A classificação de cada modelo nas três categorias está apresentada na tabela a seguir:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Modelo} & \textbf{Armazenamento} & \textbf{Preço} & \textbf{Resolução} \\ \hline
+I & 4 & 3 & 3 \\ \hline
+II & 2 & 5 & 2 \\ \hline
+III & 1 & 4 & 4 \\ \hline
+IV & 3 & 4 & 1 \\ \hline
+V & 2 & 1 & 5 \\ \hline
+\end{tabular}
+\end{center}
+
+O modelo escolhido será aquele que obteve a maior média ponderada entre as classificações nas categorias: armazenamento, preço e resolução, de modo que o peso de cada categoria é, respectivamente, igual a um, dois e três.
+
+Qual é o modelo que deve ser escolhido para a compra?
+
+\begin{enumerate}[label=\Alph*)]
+  \item I
+  \item II
+  \item III
+  \item IV
+  \item V
+\end{enumerate}
+\label{qe29}
+\end{blocoquestao}
+% ===== Questão 30 - [Evolucional/04/2025] - Questão 176 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q176/04/2025]}}\label{qs30}
+Uma grande rede de supermercados adota um sistema de avaliação dos faturamentos de suas filiais, considerando a média de faturamento mensal em milhão. A matriz da rede paga uma comissão para os representantes dos supermercados que atingirem uma média de faturamento mensal ($M$), conforme apresentado no quadro.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Comissão} & \textbf{Média de faturamento mensal ($M$)} \\ \hline
+I & $1 \leq M < 2$ \\ \hline
+II & $2 \leq M < 4$ \\ \hline
+III & $4 \leq M < 5$ \\ \hline
+IV & $5 \leq M < 6$ \\ \hline
+V & $M \geq 6$ \\ \hline
+\end{tabular}
+\end{center}
+
+Um supermercado da rede obteve os faturamentos num dado ano, conforme apresentado no quadro.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Faturamento mensal (em milhão de real)} & \textbf{Quantidade de meses} \\ \hline
+3{,}5 & 3 \\ \hline
+2{,}5 & 2 \\ \hline
+5 & 2 \\ \hline
+3 & 4 \\ \hline
+7{,}5 & 1 \\ \hline
+\end{tabular}
+\end{center}
+
+Nas condições apresentadas, os representantes desse supermercado avaliam que receberão, no ano seguinte, a comissão de tipo
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe30}
+\end{blocoquestao}
+% ===== Questão 31 - [Evolucional/04/2025] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q180/04/2025]}}\label{qs31}
+O dono de um restaurante vende seus pratos por um aplicativo de entregas que permite aos clientes avaliarem a experiência gastronômica com notas de 1 a 5 estrelas, sendo 1 considerado péssimo e 5, excelente. Caso a média das notas caia abaixo de 4{,}0 estrelas, o aplicativo cobra taxas maiores para manter o cardápio ativo. A média das primeiras 50 avaliações foi 4{,}3 estrelas. Ao final do expediente, o restaurante recebeu mais duas avaliações de 1 estrela, cinco de 4 estrelas e três de 5 estrelas. Restam, ainda, 10 entregas aguardando pela avaliação dos clientes.
+
+Para manter o valor das taxas atuais, qual é a nota média mínima que o restaurante precisa receber das entregas restantes?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2{,}8
+  \item 3{,}2
+  \item 3{,}7
+  \item 4{,}0
+  \item 4{,}3
+\end{enumerate}
+\label{qe31}
+\end{blocoquestao}
+% ===== Questão 32 - [Evolucional/05/2025] - Questão 146 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q146/05/2025]}}\label{qs32}
+Um grupo de empresas realizará doações ao Fundo Amazônia, órgão responsável pelo monitoramento e combate ao desmatamento, como forma de contribuir para o equilíbrio do meio ambiente. As empresas realizarão o total de oito contribuições, de acordo com a distribuição apresentada na tabela abaixo.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Valor por contribuição (em milhão de R\$)} & \textbf{Quantidade de contribuições} \\ \hline
+1{,}8 & 3 \\ \hline
+2{,}2 & 4 \\ \hline
+5{,}0 & 1 \\ \hline
+\end{tabular}
+\end{center}
+
+O valor médio por contribuição, em milhão de reais, será aproximadamente
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}1.
+  \item 2{,}4.
+  \item 2{,}7.
+  \item 3{,}0.
+  \item 6{,}4.
+\end{enumerate}
+\label{qe32}
+\end{blocoquestao}
+% ===== Questão 33 - [Evolucional/06/2025] - Questão 152 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q152/06/2025]}}\label{qs33}
+Uma empresa de materiais para pets procura aumentar suas vendas e, para isso, realiza um estudo para descobrir quantos animais de estimação as pessoas têm. Para o estudo, 100 pessoas responderam quantos animais de estimação elas têm em casa, e o resultado está apresentado no gráfico abaixo.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Quantidade de animais} & \textbf{Quantidade de respostas} \\ \hline
+0 & 26 \\ \hline
+1 & 35 \\ \hline
+2 & 18 \\ \hline
+3 & 10 \\ \hline
+4 & 5 \\ \hline
+5 & 4 \\ \hline
+6 & 2 \\ \hline
+\end{tabular}
+\end{center}
+
+Após a pesquisa, a empresa concluiu que a média de pets por pessoa é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}65.
+  \item 0{,}83.
+  \item 1{,}21.
+  \item 1{,}53.
+  \item 2{,}07.
+\end{enumerate}
+\label{qe33}
+\end{blocoquestao}
+% ===== Questão 34 - [Evolucional/07/2025] - Questão 158 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q158/07/2025]}}\label{qs34}
+Um centro educacional para Educação de Jovens e Adultos (EJA) tem turmas nos períodos vespertino e noturno. No começo do semestre, 23 alunos, com uma idade média de 33{,}9 anos, estavam matriculados no período vespertino. Com o decorrer do semestre, quatro alunos precisaram mudar para o período noturno, alterando a idade média dos alunos do período vespertino para 36{,}5 anos.
+
+A idade média dos alunos que mudaram de turno é aproximadamente
+
+\begin{enumerate}[label=\Alph*)]
+  \item 19{,}0.
+  \item 21{,}6.
+  \item 35{,}2.
+  \item 48{,}9.
+  \item 51{,}5.
+\end{enumerate}
+\label{qe34}
+\end{blocoquestao}
+% ===== Questão 35 - [Poliedro/04/2025] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q137/04/2025]}}\label{qs35}
+Um aplicativo de hospedagem permite que o usuário avalie, com uma nota de 0 a 5 estrelas, os hotéis em que ele se hospedou por meio da ferramenta. Assim, ao lado do nome de cada hotel cadastrado no aplicativo é mostrada a respectiva média de estrelas atribuídas por usuário, a fim de servir de referência para as pessoas que procuram um local para se hospedarem.
+
+O quadro a seguir apresenta as porcentagens de usuários do aplicativo que deram cada valor de nota possível para determinado hotel.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+\textbf{Estrelas} & \textbf{0} & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} \\ \hline
+Porcentagem de usuários (\%) & 1 & 8 & 11 & 15 & 40 & 25 \\ \hline
+\end{tabular}
+\end{center}
+
+A nota média obtida por esse estabelecimento, em número de estrelas, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2{,}5.
+  \item 3{,}0.
+  \item 3{,}6.
+  \item 3{,}9.
+  \item 4{,}0.
+\end{enumerate}
+\label{qe35}
+\end{blocoquestao}
+
+% ===== Questão 36 - [Poliedro/04/2025] - Questão 162 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q162/04/2025]}}\label{qs36}
+O departamento de gestão de pessoas de uma empresa realizou uma pesquisa sobre o número de horas diárias dedicadas por 120 funcionários ao trabalho remoto. As respostas obtidas foram organizadas no gráfico a seguir, que relaciona o número de funcionários com o número de horas diárias que cada um trabalhou de maneira remota.
+
+\begin{center}
+  \includegraphics[width=10.9cm]{figuras/Poliedro-04-2025-q162-enunciado.png}
+\end{center}
+
+Com base na pesquisa realizada, o número médio de horas diárias dedicadas por funcionário ao trabalho remoto é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2{,}00.
+  \item 2{,}65.
+  \item 2{,}75.
+  \item 2{,}80.
+  \item 4{,}30.
+\end{enumerate}
+\label{qe36}
+\end{blocoquestao}
+
+% ===== Questão 37 - [SAS/04/2025] - Questão 167 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q167/04/2025]}}\label{qs37}
+Uma pessoa participou de um concurso de gastronomia apresentando um risoto de camarão. Nesse concurso, são analisados dois critérios: apresentação e sabor, cada um com um peso diferente. O quadro a seguir apresenta o peso dos critérios e as notas obtidas pelo risoto em cada um deles.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Critério} & \textbf{Peso} & \textbf{Nota} \\ \hline
+Apresentação & 4 & 9{,}0 \\ \hline
+Sabor & 6 & 7{,}0 \\ \hline
+\end{tabular}
+\end{center}
+
+A média obtida pelo risoto de camarão dessa pessoa foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3{,}2.
+  \item 5{,}0.
+  \item 7{,}8.
+  \item 8{,}0.
+  \item 8{,}2.
+\end{enumerate}
+\label{qe37}
+\end{blocoquestao}
+
+% ===== Questão 38 - [Somos/01/2025] - Questão 150 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q150/01/2025]}}\label{qs38}
+Em um condomínio com 25 apartamentos, foi necessário um serviço de manutenção na rede de água. Para calcular o valor da taxa que seria cobrada dos condôminos, foi feito um levantamento do consumo de água dos apartamentos no último mês. O resultado desse levantamento está mostrado na tabela.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Número de apartamentos} & \textbf{Consumo (em litros)} \\ \hline
+5 & 6\,000 \\ \hline
+4 & 8\,000 \\ \hline
+6 & 10\,000 \\ \hline
+5 & 12\,000 \\ \hline
+5 & 15\,000 \\ \hline
+\end{tabular}
+\end{center}
+
+Com base nesses dados será calculado o consumo médio por apartamento. A taxa será de R\$ 0{,}01 por litro de consumo médio, arredondando o valor para o inteiro mais próximo.
+
+O valor da taxa cobrada será, de aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 100{,}00.
+  \item R\$ 102{,}00.
+  \item R\$ 103{,}00.
+  \item R\$ 105{,}00.
+  \item R\$ 120{,}00.
+\end{enumerate}
+\label{qe38}
+\end{blocoquestao}
+
+% ===== Questão 39 - [Somos/01/2025] - Questão 172 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q172/01/2025]}}\label{qs39}
+Cinco amigos decidem praticar um esporte juntos, competindo entre si. Após quatro partidas, eles começam a discutir sobre qual a melhor maneira de avaliar o vencedor. Um amigo sugere calcular a média simples das pontuações de cada partida. Por sua vez, outro propõe uma média ponderada, considerando que, na primeira partida, estavam com menos prática. Como conclusão, eles entram em acordo e decidem somar as duas médias. O jogador com maior valor será o vencedor.
+
+As pontuações de cada partida, bem como os pesos escolhidos, estão representadas na tabela.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+ & \textbf{Jogador A} & \textbf{Jogador B} & \textbf{Jogador C} & \textbf{Jogador D} & \textbf{Jogador E} & \textbf{Pesos} \\ \hline
+Partida 1 & 10 & 5 & 6{,}5 & 8 & 10 & 4 \\ \hline
+Partida 2 & 8{,}5 & 8 & 9 & 6 & 7{,}5 & 3 \\ \hline
+Partida 3 & 5 & 8{,}5 & 9 & 9 & 8 & 2 \\ \hline
+Partida 4 & 7 & 7{,}5 & 8 & 4{,}5 & 6 & 1 \\ \hline
+\end{tabular}
+\end{center}
+
+Quem foi o vencedor da competição?
+
+\begin{enumerate}[label=\Alph*)]
+  \item Jogador A
+  \item Jogador B
+  \item Jogador C
+  \item Jogador D
+  \item Jogador E
+\end{enumerate}
+\label{qe39}
+\end{blocoquestao}
+
+% ===== Questão 40 - [Somos/02/2025] - Questão 175 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q175/02/2025]}}\label{qs40}
+O Brasil é o país em que as pessoas mais recebem ligações telefônicas indesejadas, classificadas como spam, de acordo com um relatório da empresa Truecaller, que verifica de números de telefone. São, em média, 49{,}9 chamadas de spam por mês. Dessas ligações, 48\% são tentativas de golpe. Em seguida, chamadas feitas por serviços financeiros somam 42\%, operadoras de telecomunicações, 6\% e telemarketing, 4\%.
+
+\begin{flushright}\footnotesize Disponível em: www.g1.globo.com. Acesso em: 15 mar. 2023.\end{flushright}
+
+Interessado em fazer uma análise acerca do tema, um grupo de jornalistas realizou uma pesquisa em sua cidade e perguntou aos entrevistados a quantidade de ligações consideradas spam que cada um havia recebido na última semana. Após um período nas ruas, o grupo voltou para o escritório com os dados da tabela:
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Quantidade de ligações} & \textbf{Frequência} \\ \hline
+5 & 7 \\ \hline
+8 & 10 \\ \hline
+11 & 3 \\ \hline
+15 & 8 \\ \hline
+18 & 4 \\ \hline
+20 & 8 \\ \hline
+\end{tabular}
+\end{center}
+
+Com base nessas informações, a média de ligações consideradas spam recebidas por entrevistado é, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6{,}5.
+  \item 6{,}7.
+  \item 9{,}75.
+  \item 12{,}5.
+  \item 12{,}8.
+\end{enumerate}
+\label{qe40}
+\end{blocoquestao}
+
+% ===== Questão 41 - [SAS/02/2025] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q150/02/2025]}}\label{qs41}
+Uma universidade realizou um levantamento das médias das notas finais obtidas pelos alunos de três turmas de certo curso no último semestre, visando analisar o desempenho dos alunos desse curso ao longo da graduação. O quadro a seguir apresenta os dados levantados.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Turma} & \textbf{Quantidade de alunos} & \textbf{Média das notas finais} \\ \hline
+2023.2 & 50 & 7{,}6 \\ \hline
+2024.1 & 60 & 7{,}0 \\ \hline
+2024.2 & 40 & 8{,}5 \\ \hline
+\end{tabular}
+\end{center}
+
+A média das notas finais dos alunos dessas três turmas juntas é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6{,}5.
+  \item 7{,}0.
+  \item 7{,}6.
+  \item 7{,}7.
+  \item 8{,}5.
+\end{enumerate}
+\label{qe41}
+\end{blocoquestao}
+
+% ===== Questão 42 - [SAS/02/2025] - Questão 162 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q162/02/2025]}}\label{qs42}
+Uma empresa de tecnologia está em processo de seleção para escolher o \textit{software} de segurança da sua rede de computadores. Após a primeira triagem, cinco programas foram selecionados para o teste final, que consiste em duas etapas: simulação de ataques de \textit{hackers} e tempo de inatividade.
+
+Na composição da nota final que será atribuída a cada programa ao final desse teste, a simulação de ataques de \textit{hackers} possui peso 7 e o tempo de inatividade, peso 3.
+
+As notas obtidas pelos programas em cada uma das etapas estão apresentadas no quadro a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{\textit{Software}} & \textbf{Simulação de ataques de \textit{hackers}} & \textbf{Tempo de inatividade} \\ \hline
+X & 2 & 5 \\ \hline
+Y & 3 & 3 \\ \hline
+Z & 5 & 0 \\ \hline
+W & 3 & 2 \\ \hline
+T & 4 & 3 \\ \hline
+\end{tabular}
+\end{center}
+
+O gestor da empresa de tecnologia escolherá o \textit{software} que obteve o melhor desempenho ao final do teste, isto é, aquele que alcançou a maior nota final.
+
+Nesse caso, qual é o \textit{software} a ser escolhido pelo gestor?
+
+\begin{enumerate}[label=\Alph*)]
+  \item X
+  \item Y
+  \item Z
+  \item W
+  \item T
+\end{enumerate}
+\label{qe42}
+\end{blocoquestao}
+
+% ===== Questão 43 - [SAS/02/2025] - Questão 165 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q165/02/2025]}}\label{qs43}
+Na reunião semestral sobre a economia de certo estado, foi apresentado o quadro a seguir com o índice de variação no custo dos principais serviços e o peso que cada uma dessas variações teve sobre o orçamento familiar, nos últimos seis meses, nessa localidade.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Serviço} & \textbf{Peso} & \textbf{Índice de variação (\%)} \\ \hline
+Habitação & 1 & 1{,}9 \\ \hline
+Alimentação & 2 & 0{,}9 \\ \hline
+Saúde & 5 & 1{,}2 \\ \hline
+Transporte & 2 & 0{,}3 \\ \hline
+\end{tabular}
+\end{center}
+
+Visando atenuar os efeitos do aumento do custo de vida, o governador desse estado criou uma política de subsídios diretamente ligada ao índice médio de variação semestral, calculado como a média ponderada entre os índices de variação dos preços dos serviços. A cada semestre, o índice médio será analisado para classificar o risco à população e definir o valor dos subsídios a serem concedidos, conforme o quadro a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Média do índice de variação (M)} & \textbf{Classificação de risco} \\ \hline
+$M \geq 1{,}8$ & Muito alto \\ \hline
+$1{,}1 \leq M < 1{,}8$ & Alto \\ \hline
+$1{,}04 \leq M < 1{,}1$ & Médio \\ \hline
+$0{,}9 \leq M < 1{,}04$ & Baixo \\ \hline
+$0{,}1 \leq M < 0{,}9$ & Muito baixo \\ \hline
+\end{tabular}
+\end{center}
+
+Para implementar rapidamente a nova política de subsídios, foi necessário calcular o índice de risco do semestre que teve os dados apresentados na reunião.
+
+Nesse contexto, qual foi a classificação encontrada?
+
+\begin{enumerate}[label=\Alph*)]
+  \item Muito alto
+  \item Alto
+  \item Médio
+  \item Baixo
+  \item Muito baixo
+\end{enumerate}
+\label{qe43}
+\end{blocoquestao}
+
+% ===== Questão 44 - [SAS/01/2025] - Questão 140 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q140/01/2025]}}\label{qs44}
+Uma escola, em parceria com um teatro, distribuirá 30 bolsas de estudo entre seus alunos, com o intuito de incentivar as artes cênicas. O quadro a seguir apresenta a quantidade de bolsas concedidas para cada uma das três modalidades disponíveis e o valor mensal de cada uma delas.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Arte cênica} & \textbf{Quantidade de bolsas} & \textbf{Valor da bolsa (R\$)} \\ \hline
+Música & 6 & 600{,}00 \\ \hline
+Dança & 10 & 750{,}00 \\ \hline
+Teatro & 14 & 900{,}00 \\ \hline
+\end{tabular}
+\end{center}
+
+A média do valor mensal das 30 bolsas distribuídas por essa escola é
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 900{,}00.
+  \item R\$ 790{,}00.
+  \item R\$ 750{,}00.
+  \item R\$ 717{,}00.
+  \item R\$ 600{,}00.
+\end{enumerate}
+\label{qe44}
+\end{blocoquestao}
+
+% ===== Questão 45 - [SAS/01/2025] - Questão 148 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q148/01/2025]}}\label{qs45}
+Uma empresa de telefonia móvel adota um sistema de avaliação da qualidade do sinal de suas torres de transmissão. Nesse sistema, a qualidade do sinal de uma torre é sinalizada por meio de um farol, cuja cor varia de acordo com a média das avaliações mensais (A) recebidas por ela, conforme apresentado no quadro a seguir.
+
+\begin{center}
+  \includegraphics[width=10.2cm]{figuras/SAS-01-2025-q148-enunciado.png}
+\end{center}
+
+Uma torre de transmissão dessa empresa obteve as seguintes avaliações em determinado mês.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Avaliação} & \textbf{Quantidade de avaliações} \\ \hline
+1 & 1 \\ \hline
+2 & 4 \\ \hline
+3 & 3 \\ \hline
+4 & 2 \\ \hline
+5 & 2 \\ \hline
+\end{tabular}
+\end{center}
+
+No mês citado, a qualidade do sinal dessa torre foi sinalizada por um farol
+
+\begin{enumerate}[label=\Alph*)]
+  \item vermelho.
+  \item laranja.
+  \item amarelo.
+  \item azul.
+  \item verde.
+\end{enumerate}
+\label{qe45}
+\end{blocoquestao}
+
+% ===== Questão 46 - [SAS/03/2025] - Questão 162 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q162/03/2025]}}\label{qs46}
+Um hospital utiliza dois sistemas de climatização, A e B, para manter as condições ideais de temperatura nos ambientes. O quadro a seguir mostra a quantidade de ares-condicionados de cada sistema e o consumo mensal de cada um desses equipamentos.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Sistema} & \textbf{Quantidade de ares-condicionados} & \textbf{Consumo mensal (em kWh)} \\ \hline
+A & 60 & 500 \\ \hline
+B & 40 & 700 \\ \hline
+\end{tabular}
+\end{center}
+
+Devido a ampliações estruturais, o hospital ganhará um terceiro sistema de climatização, que contará com 50 novos equipamentos idênticos entre si. Sabe-se que, para atender às metas de sustentabilidade, o consumo médio mensal por equipamento deve ser de, no máximo, 600 kWh.
+
+Mantendo-se o número de equipamentos dos sistemas já existentes, qual deve ser o consumo mensal máximo, em kWh, de cada equipamento do novo sistema para as metas de sustentabilidade serem atingidas?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 640.
+  \item 600.
+  \item 580.
+  \item 560.
+  \item 390.
+\end{enumerate}
+\label{qe46}
+\end{blocoquestao}
+
+% ===== Questão 47 - [SAS/03/2025] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q168/03/2025]}}\label{qs47}
+Uma fazenda produz dois tipos de grãos: milho e soja. O gráfico a seguir mostra, para cada tipo de grão produzido, a produção anual e o preço por tonelada.
+
+\begin{center}
+  \includegraphics[width=11.3cm]{figuras/SAS-03-2025-q168-enunciado.png}
+\end{center}
+
+O preço médio por tonelada de grão produzido nessa fazenda é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 170{,}00.
+  \item R\$ 160{,}00.
+  \item R\$ 150{,}00.
+  \item R\$ 140{,}00.
+  \item R\$ 120{,}00.
+\end{enumerate}
+\label{qe47}
+\end{blocoquestao}
+
+% ===== Questão 48 - [SAS/05/2025] - Questão 151 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q151/05/2025]}}\label{qs48}
+Em um condomínio, o valor do IPTU (Imposto Predial e Territorial Urbano) é pago pelos condôminos, sendo dividido de modo diretamente proporcional ao tamanho do apartamento em que eles residem. O condomínio conta com apartamentos de dois tipos: studio e padrão. O quadro a seguir apresenta o número de unidades de cada tipo de apartamento e o valor pago de IPTU por cada um deles.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Tipo de apartamento} & \textbf{Número de unidades} & \textbf{Valor pago de IPTU} \\ \hline
+Studio & 12 & R\$ 60{,}00 \\ \hline
+Padrão & 8 & R\$ 150{,}00 \\ \hline
+\end{tabular}
+\end{center}
+
+Nesse condomínio, a média do valor de IPTU pago por apartamento é, em real, de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 60{,}00.
+  \item 96{,}00.
+  \item 105{,}00.
+  \item 114{,}00.
+  \item 150{,}00.
+\end{enumerate}
+\label{qe48}
+\end{blocoquestao}
+
+% ===== Questão 49 - [SAS/05/2025] - Questão 167 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q167/05/2025]}}\label{qs49}
+Uma empresa possibilita a impressão 3D de peças personalizadas e precisa escolher um filamento plástico entre três disponíveis para suas encomendas. Para a decisão, foi estabelecido um índice de qualidade, calculado com base na resistência mecânica do material e na precisão de impressão dele por meio de uma média. O quadro a seguir apresenta os valores dessas variáveis para cada filamento plástico disponível, além do peso delas no cálculo do índice estabelecido.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Variável} & \textbf{Peso} & \textbf{Filamento X} & \textbf{Filamento Y} & \textbf{Filamento Z} \\ \hline
+Resistência mecânica & 3 & 8 & 6 & 9 \\ \hline
+Precisão de impressão & 2 & 7 & 9 & 5 \\ \hline
+\end{tabular}
+\end{center}
+
+O filamento escolhido foi o que apresentou o maior índice de qualidade.
+
+A empresa optou pelo filamento
+
+\begin{enumerate}[label=\Alph*)]
+  \item X, cujo índice de qualidade vale 7{,}6.
+  \item X, cujo índice de qualidade vale 7{,}4.
+  \item Y, cujo índice de qualidade vale 7{,}8.
+  \item Y, cujo índice de qualidade vale 7{,}2.
+  \item Z, cujo índice de qualidade vale 7{,}4.
+\end{enumerate}
+\label{qe49}
+\end{blocoquestao}
+
+% ===== Questão 50 - [Bernoulli/00/2024] - Questão 156 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q156/00/2024]}}\label{qs50}
+Uma empresa de construção de armários sob medida fez um pedido via internet de cinco tipos diferentes de puxadores para gavetas. Na tabela a seguir, estão apresentados os valores por tipo de puxador e as quantidades pedidas de cada modelo.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Tipo de puxador} & \textbf{Quantidade pedida} & \textbf{Valor unitário} \\ \hline
+1 & 200 & R\$ 2{,}80 \\ \hline
+2 & 80 & R\$ 2{,}13 \\ \hline
+3 & 300 & R\$ 3{,}59 \\ \hline
+4 & 50 & R\$ 5{,}21 \\ \hline
+5 & 50 & R\$ 6{,}17 \\ \hline
+\end{tabular}
+\end{center}
+
+Desconsiderando o frete e qualquer imposto cobrado fora dos preços apresentados na tabela, o preço médio pago pela empresa por cada puxador para gaveta foi de, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 3{,}49.
+  \item R\$ 3{,}59.
+  \item R\$ 3{,}98.
+  \item R\$ 4{,}15.
+  \item R\$ 5{,}89.
+\end{enumerate}
+\label{qe50}
+\end{blocoquestao}
+
+% ===== Questão 51 - [Bernoulli/06/2024] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q177/06/2024]}}\label{qs51}
+No decorrer de uma partida de um jogo de um tabuleiro, Rodolfo realizou 20 lançamentos de um dado de 6 faces. Conforme as regras do jogo, ele registrou todos os resultados dos lançamentos e os organizou em uma tabela com as respectivas frequências. A pontuação final do jogador é dada pelo total de pontos acumulados ao longo da partida multiplicado pelo valor k, dado pela média de todos os lançamentos realizados.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Valor sorteado no lançamento} & \textbf{Frequência} \\ \hline
+1 & 3 \\ \hline
+2 & 4 \\ \hline
+3 & 1 \\ \hline
+4 & 3 \\ \hline
+5 & 6 \\ \hline
+6 & 3 \\ \hline
+\end{tabular}
+\end{center}
+
+O valor k utilizado para calcular a pontuação final de Rodolfo nessa partida foi igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3{,}3.
+  \item 3{,}5.
+  \item 3{,}7.
+  \item 4{,}0.
+  \item 5{,}0.
+\end{enumerate}
+\label{qe51}
+\end{blocoquestao}
+
+% ===== Questão 52 - [Bernoulli/06/2024] - Questão 178 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q178/06/2024]}}\label{qs52}
+Ester estuda em uma escola em que cada tipo de avaliação possui um peso diferente na nota final, que é dada pela média ponderada de todas as notas. A tabela a seguir apresenta as notas obtidas por ela até então em uma determinada disciplina, com os seus respectivos pesos:
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Avaliação} & \textbf{Nota} & \textbf{Peso} \\ \hline
+Prova I & 8 & 3 \\ \hline
+Prova II & 6 & 3 \\ \hline
+Trabalho & 10 & 1 \\ \hline
+Seminário & 8 & 1 \\ \hline
+Simulado & – & 2 \\ \hline
+\end{tabular}
+\end{center}
+
+A última avaliação do ano é um simulado, que ainda não foi realizado. Sabe-se que nessa escola o aluno só é aprovado se obtiver uma nota final igual ou superior a 7 em todas as disciplinas.
+
+Considerando essas informações, a menor nota que Ester precisa tirar no simulado para ser aprovada é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}0.
+  \item 1{,}5.
+  \item 3{,}0.
+  \item 4{,}8.
+  \item 5{,}0.
+\end{enumerate}
+\label{qe52}
+\end{blocoquestao}
+
+% ===== Questão 53 - [Poliedro/05/2024] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q142/05/2024]}}\label{qs53}
+Em uma escola de aviação, cada aluno deve cumprir, no mínimo, 30 horas no simulador antes de ser submetido ao exame de proficiência em voo simulado. O gráfico a seguir apresenta a quantidade de horas cumpridas no simulador por uma turma de vinte alunos dessa escola.
+
+\begin{center}
+  \includegraphics[width=9.8cm]{figuras/Poliedro-05-2024-q142-enunciado.png}
+\end{center}
+
+Ao solicitar a aplicação do exame de proficiência para esse grupo de alunos, o professor responsável pela disciplina informou à coordenação da escola o tempo médio, em hora, que os alunos dessa turma dedicaram à prática do simulador.
+
+Qual foi o número de horas informado pelo professor?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 31{,}0
+  \item 31{,}5
+  \item 32{,}4
+  \item 33{,}0
+  \item 33{,}8
+\end{enumerate}
+\label{qe53}
+\end{blocoquestao}
+
+% ===== Questão 54 - [Somos/02/2024] - Questão 147 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q147/02/2024]}}\label{qs54}
+Uma Olimpíada de Matemática premia as escolas participantes de acordo com a média das notas de seus alunos. A tabela mostra as faixas de pontuação para cada prêmio.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Média de pontos da escola} & \textbf{Prêmio} \\ \hline
+De 6 a 6{,}99 & Menção honrosa \\ \hline
+De 7 a 7{,}99 & Medalha de bronze \\ \hline
+De 8 a 8{,}99 & Medalha de prata \\ \hline
+De 9 a 10 & Medalha de ouro \\ \hline
+\end{tabular}
+\end{center}
+
+O concurso é dividido em duas fases. Na primeira fase, 80\% dos alunos inscritos por cada escola resolve questões fechadas. Na segunda fase, o restante dos alunos faz uma prova com questões abertas.
+
+Uma escola que inscreveu 50 alunos teve, na primeira fase, uma nota média igual a 7{,}6. Para que essa escola consiga a medalha de prata, a nota média dos alunos que farão a segunda fase deve ser, pelo menos, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 8{,}10.
+  \item 8{,}40.
+  \item 9{,}50.
+  \item 9{,}60.
+  \item 9{,}92.
+\end{enumerate}
+\label{qe54}
+\end{blocoquestao}
+
+% ===== Questão 55 - [Somos/02/2024] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q179/02/2024]}}\label{qs55}
+A carreira de concursado em uma universidade é desejada por muitos brasileiros que pretendem seguir a área acadêmica com estabilidade profissional. Em determinado ano, uma universidade do interior de Minas Gerais divulgou em seu edital de contratação de professores e técnicos a remuneração por mês de um funcionário contratado. A remuneração e o número de vagas oferecidas dependem do nível de escolaridade e são descritas pela tabela.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Nível de escolaridade} & \textbf{Remuneração} & \textbf{Número de vagas} \\ \hline
+Graduação & R\$ 4\,500{,}00 & 4 \\ \hline
+Aperfeiçoamento & R\$ 5\,000{,}00 & 2 \\ \hline
+Especialização & R\$ 5\,500{,}00 & 1 \\ \hline
+Mestrado & R\$ 6\,700{,}00 & 5 \\ \hline
+Doutorado & R\$ 9\,500{,}00 & 2 \\ \hline
+\end{tabular}
+\end{center}
+
+Considerando as informações apresentadas na tabela, a média dos salários por vaga oferecidos por essa universidade é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 6\,100{,}00.
+  \item R\$ 6\,142{,}86.
+  \item R\$ 6\,178{,}57.
+  \item R\$ 6\,240{,}00.
+  \item R\$ 8\,178{,}57.
+\end{enumerate}
+\label{qe55}
+\end{blocoquestao}
+
+% ===== Questão 56 - [Somos/05/2024] - Questão 146 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q146/05/2024]}}\label{qs56}
+Uma franquia de vestuário forneceu a cada visitante de uma de suas unidades um formulário solicitando o grau de satisfação de seus clientes. As opções de resposta estavam dispostas em uma escala numerada: 1 (Péssimo), 2 (Ruim), 3 (Regular), 4 (Bom) e 5 (Excelente). Os dados foram apresentados na tabela a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Satisfação} & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} \\ \hline
+Frequência & 10 & 12 & 11 & 7 & 10 \\ \hline
+\end{tabular}
+\end{center}
+
+Para a média do grau de satisfação atingir 3, a menor quantidade de novos clientes com grau de satisfação 5 deve ser
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 2.
+  \item 3.
+  \item 10.
+  \item 17.
+\end{enumerate}
+\label{qe56}
+\end{blocoquestao}
+
+% ===== Questão 57 - [Somos/05/2024] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q155/05/2024]}}\label{qs57}
+Uma turma de 40 alunos foi submetida a uma avaliação contendo 10 questões. Nenhum aluno faltou à prova e o professor atribuiu uma de duas pontuações inteiras para cada questão: zero para o estudante que errasse determinado item e um para o que o acertasse. Depois de apresentar as notas para cada aluno individualmente, o professor preparou um gráfico de frequências no qual as alturas das barras verticais estão indicadas. Esse gráfico poderá ser de auxílio ao professor no cálculo das medidas de tendência central.
+
+\begin{center}
+  \includegraphics[width=10.7cm]{figuras/Somos-05-2024-q155-enunciado.png}
+\end{center}
+
+A média aritmética ponderada das notas obtidas pelos estudantes na avaliação foi de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4{,}7.
+  \item 5{,}0.
+  \item 5{,}4.
+  \item 6{,}0.
+  \item 8{,}0.
+\end{enumerate}
+\label{qe57}
+\end{blocoquestao}
+
+% ===== Questão 58 - [SAS/02/2024] - Questão 161 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q161/02/2024]}}\label{qs58}
+O técnico de uma equipe de futebol tem o objetivo de aumentar a média de gols de sua equipe de 1{,}75 gols por partida para, no mínimo, 2{,}0 gols por partida. As frequências das quantidades de gols marcados nas 20 partidas já finalizadas pela equipe em um campeonato estão indicadas no quadro a seguir. Sabe-se que nesse campeonato o time disputará um total de 25 partidas.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Gols} & \textbf{Frequência} \\ \hline
+0 & 2 \\ \hline
+1 & 6 \\ \hline
+2 & 8 \\ \hline
+3 & 3 \\ \hline
+4 & 1 \\ \hline
+\end{tabular}
+\end{center}
+
+Considerando-se as partidas restantes, qual é a média mínima de gols por partida que o técnico deverá estabelecer como meta para que sua equipe atinja o objetivo?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}25
+  \item 0{,}60
+  \item 1{,}40
+  \item 1{,}75
+  \item 3{,}00
+\end{enumerate}
+\label{qe58}
+\end{blocoquestao}
+
+% ===== Questão 59 - [SAS/03/2024] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q180/03/2024]}}\label{qs59}
+Um estudante está se preparando para um processo seletivo cuja pontuação final é composta da média aritmética ponderada dos pontos obtidos em quatro provas: redação (peso 1), raciocínio lógico (peso 1), conhecimentos específicos (peso 2) e prova prática (peso 3). Para ser aprovado, o candidato precisa obter uma média igual ou superior a 80 pontos.
+
+Durante os simulados realizados no curso preparatório, esse estudante obteve pontuações variadas na prova prática, mas manteve resultados regulares nos demais exames, atingindo, de forma recorrente, 75 pontos em redação, 90 em raciocínio lógico e 85 em conhecimentos específicos.
+
+Após a publicação do regulamento oficial referente a esse processo seletivo, o estudante verificou que houve uma mudança na composição da pontuação final do exame, de modo que apenas a prova de redação manterá seu peso atual na média ponderada; cada uma das demais receberá uma unidade de peso a mais no cálculo da média.
+
+Considere que, ao realizar o exame, o estudante manterá as três pontuações regulares que obteve durante os simulados.
+
+De acordo com a nova composição dos pontos desse exame, para atender ao critério de aprovação, o estudante deverá obter, na prova prática, uma pontuação inteira de, no mínimo,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 75 pontos.
+  \item 74 pontos.
+  \item 70 pontos.
+  \item 73 pontos.
+  \item 80 pontos.
+\end{enumerate}
+\label{qe59}
+\end{blocoquestao}
+
+% ===== Questão 60 - [SAS/05/2024] - Questão 178 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q178/05/2024]}}\label{qs60}
+Em uma empresa de \textit{call center}, o cliente é atendido inicialmente por um atendente virtual e, caso ele deseje ser atendido por um operador, a empresa deve realizar a transferência em no máximo 60 segundos, de acordo com a lei vigente no Brasil.
+
+Para ganhar a certificação de cumprimento da lei, a empresa procurou uma consultoria especializada para realizar uma pesquisa e informar como estava o atendimento quando o cliente solicitava a transferência. O resultado dessa pesquisa foi organizado no quadro a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Tempo máximo de transferência, em minuto} & \textbf{Quantidade de transferências} \\ \hline
+0{,}5 & 15 \\ \hline
+1{,}0 & 12 \\ \hline
+1{,}5 & 5 \\ \hline
+2{,}0 & 6 \\ \hline
+2{,}5 & 7 \\ \hline
+3{,}0 & 5 \\ \hline
+\end{tabular}
+\end{center}
+
+Após isso, a consultoria calculou o tempo médio de transferência e, com base no quadro a seguir, indicou o selo a ser recebido pela empresa.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Tempo médio de transferência, em minuto} & \textbf{Selo} \\ \hline
+Até 1{,}0 & Verde \\ \hline
+Acima de 1{,}0 até 1{,}5 & Azul \\ \hline
+Acima de 1{,}5 até 2{,}0 & Amarelo \\ \hline
+Acima de 2{,}0 até 2{,}5 & Laranja \\ \hline
+Acima de 2{,}5 & Vermelho \\ \hline
+\end{tabular}
+\end{center}
+
+Nessas condições, a empresa irá receber o selo
+
+\begin{enumerate}[label=\Alph*)]
+  \item verde.
+  \item azul.
+  \item amarelo.
+  \item laranja.
+  \item vermelho.
+\end{enumerate}
+\label{qe60}
+\end{blocoquestao}
+
+% ===== Questão 61 - [Bernoulli/00/2023] - Questão 164 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q164/00/2023]}}\label{qs61}
+A tabela a seguir apresenta os pesos para o cálculo da média no processo de admissão no curso de Direito na Universidade Federal de Ouro Preto (UFOP).
+
+\begin{center}\textbf{Pesos para o cálculo da média no processo}\end{center}
+
+O curso usa média ponderada para calcular a média do aluno.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Prova} & \textbf{Peso} \\ \hline
+Linguagens, Códigos e suas Tecnologias & 1{,}00 \\ \hline
+Matemática e suas Tecnologias & 1{,}00 \\ \hline
+Ciências Humanas e suas Tecnologias & 2{,}00 \\ \hline
+Ciências da Natureza e suas Tecnologias & 2{,}00 \\ \hline
+Prova de Redação & 1{,}00 \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://sisusimulator.com.br\textgreater{}. Acesso em: 02 ago. 2019.\end{flushright}
+
+Um aluno que espera obter uma média de 682 pontos nesse processo obteve as seguintes pontuações:
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+Linguagens, Códigos e suas Tecnologias & 550 \\ \hline
+Matemática e suas Tecnologias & 600 \\ \hline
+Ciências Humanas e suas Tecnologias & 650 \\ \hline
+Prova de Redação & 700 \\ \hline
+\end{tabular}
+\end{center}
+
+Para alcançar a média esperada, sua nota em Ciências da Natureza e suas Tecnologias deve ser, no mínimo, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 910.
+  \item 812.
+  \item 750.
+  \item 682
+  \item 662.
+\end{enumerate}
+\label{qe61}
+\end{blocoquestao}
+
+% ===== Questão 62 - [Bernoulli/02/2023] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q163/02/2023]}}\label{qs62}
+Para a composição de determinado tipo de combustível, um barril, que contém 40 litros de gasolina, receberá 10 litros de etanol. O preço do litro de gasolina é R\$ 4{,}00, e o do litro de etanol, R\$ 2{,}70.
+
+De acordo com as informações, o preço de cada litro da nova mistura contida no barril deve ser igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 3{,}38.
+  \item R\$ 3{,}50.
+  \item R\$ 3{,}68.
+  \item R\$ 3{,}74.
+  \item R\$ 3{,}87.
+\end{enumerate}
+\label{qe62}
+\end{blocoquestao}
+
+% ===== Questão 63 - [Poliedro/01/2023] - Questão 144 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q144/01/2023]}}\label{qs63}
+Um aluno do curso de Economia de uma faculdade tem algumas matérias ministradas em português e outras ministradas em inglês. Para calcular a média final do semestre, a instituição atribuiu pesos 2 e 1, respectivamente, para as matérias ministradas em português e inglês. O quadro a seguir apresenta as notas e as respectivas línguas em que as matérias foram ministradas.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Matéria} & \textbf{Nota} & \textbf{Língua da matéria} \\ \hline
+Cálculo & 10 & Português \\ \hline
+Relações Internacionais & 8 & Inglês \\ \hline
+Finanças & 9 & Português \\ \hline
+Política Exterior & 8 & Inglês \\ \hline
+Economia Nacional & 8 & Português \\ \hline
+Filosofia & 9 & Português \\ \hline
+\end{tabular}
+\end{center}
+
+Qual foi a média final desse aluno no semestre?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 8{,}0
+  \item 8{,}5
+  \item 8{,}7
+  \item 8{,}8
+  \item 9{,}0
+\end{enumerate}
+\label{qe63}
+\end{blocoquestao}
+
+% ===== Questão 64 - [Poliedro/01/2023] - Questão 180 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q180/01/2023]}}\label{qs64}
+O quadro a seguir indica o valor das diárias cobradas em um hotel, durante os quatro dias de um feriado prolongado, pela hospedagem em diferentes tipos de acomodações.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Quarto} & \textbf{Diária (R\$)} \\ \hline
+Individual & 75{,}00 \\ \hline
+Duplo & 105{,}00 \\ \hline
+Quádruplo & 180{,}00 \\ \hline
+\end{tabular}
+\end{center}
+
+Sabe-se que, nesse período, o hotel recebeu:
+
+\begin{itemize}
+  \item 10 hóspedes solteiros;
+  \item 7 casais sem filhos;
+  \item 4 casais com 1 filho pequeno;
+  \item 6 casais com 2 filhos pequenos.
+\end{itemize}
+
+Entre os hóspedes solteiros, sabe-se que:
+
+\begin{itemize}
+  \item 3 ficaram no hotel durante todo o feriado;
+  \item 6 ficaram no hotel por 3 dias;
+  \item 1 ficou no hotel por 2 dias.
+\end{itemize}
+
+Entre os casais sem filhos, sabe-se que:
+
+\begin{itemize}
+  \item 2 ficaram no hotel durante todo o feriado;
+  \item 3 ficaram no hotel por 2 dias;
+  \item 2 ficaram no hotel por 1 dia apenas.
+\end{itemize}
+
+Além disso, os casais com filhos se hospedaram em quartos quádruplos durante todo o feriado, sem exceção. Nessas condições, o valor médio, em real, pago por hóspede (inclusive as crianças) ao alugar um quarto desse hotel durante o feriado é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 120{,}00.
+  \item 121{,}00.
+  \item 128{,}00.
+  \item 188{,}00.
+  \item 256{,}00.
+\end{enumerate}
+\label{qe64}
+\end{blocoquestao}
+
+% ===== Questão 65 - [Poliedro/03/2023] - Questão 166 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q166/03/2023]}}\label{qs65}
+O time de marketing de uma multinacional tabelou o gasto médio, em real, representado por habitante de cada estado da região Sudeste que recebe as propagandas de sua marca. Além disso, o número total de pessoas que recebem algum tipo de propaganda da multinacional em cada um desses estados também foi incluído no quadro, conforme mostrado a seguir.
+
+\begin{center}
+{\small\setlength{\tabcolsep}{3pt}\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+\hline
+\textbf{Estado} & \textbf{Gasto médio por habitante alcançado (R\$)} & \textbf{Número de habitantes alcançados} \\ \hline
+São Paulo & 0{,}50 & 10\,000\,000 \\ \hline
+Minas Gerais & 0{,}80 & 5\,000\,000 \\ \hline
+Rio de Janeiro & 0{,}90 & 4\,000\,000 \\ \hline
+Espírito Santo & 1{,}00 & 1\,000\,000 \\ \hline
+\end{tabularx}}
+\end{center}
+
+Considere que o gasto dessa empresa com ações de marketing está relacionado apenas com o número de pessoas indicado no quadro.
+
+Qual é o gasto médio, em real, que cada habitante da região Sudeste alcançado por propagandas da marca representa para a multinacional?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}68
+  \item 0{,}70
+  \item 0{,}73
+  \item 0{,}80
+  \item 0{,}85
+\end{enumerate}
+\label{qe65}
+\end{blocoquestao}
+
+% ===== Questão 66 - [SAS/01/2023] - Questão 146 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q146/01/2023]}}\label{qs66}
+O ticket médio é o valor que cada cliente gasta, em média, em um estabelecimento comercial. O gráfico a seguir apresenta o valor gasto, em real, e a respectiva quantidade de clientes que gastou o referido valor ao final de um dia em um brechó.
+
+\begin{center}
+  \includegraphics[width=8.8cm]{figuras/SAS-01-2023-q146-enunciado.png}
+\end{center}
+
+Nesse dia, o valor do ticket médio desse brechó foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 25{,}00.
+  \item R\$ 28{,}00.
+  \item R\$ 30{,}00.
+  \item R\$ 35{,}00.
+  \item R\$ 40{,}00.
+\end{enumerate}
+\label{qe66}
+\end{blocoquestao}
+
+% ===== Questão 67 - [SAS/03/2023] - Questão 165 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q165/03/2023]}}\label{qs67}
+A Pesquisa Nacional por Amostra de Domicílios Contínua (PNAD Contínua) revelou que, em 2021, o rendimento médio mensal dos brasileiros caiu para o menor valor já registrado desde 2012. Nesse levantamento, foram considerados quaisquer tipos de rendimentos, como aqueles provenientes de trabalho, pensão alimentícia, doação, aposentadoria, entre outros.
+
+A tabela a seguir apresenta os resultados da pesquisa, bem como a população aproximada de cada região do Brasil em 2021.
+
+\begin{center}
+\textbf{População e renda das regiões brasileiras em 2021}
+
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Região} & \textbf{População aproximada} & \textbf{Rendimento médio mensal} \\ \hline
+Norte & 19 milhões & R\$ 871{,}00 \\ \hline
+Nordeste & 58 milhões & R\$ 843{,}00 \\ \hline
+Centro-Oeste & 17 milhões & R\$ 1\,534{,}00 \\ \hline
+Sudeste & 90 milhões & R\$ 1\,645{,}00 \\ \hline
+Sul & 30 milhões & R\$ 1\,656{,}00 \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https://www.ibge.gov.br. Acesso em: 9 fev. 2023.\end{flushright}
+
+Em 2021, o rendimento médio mensal da população do país foi de, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 813{,}00.
+  \item R\$ 1\,309{,}80.
+  \item R\$ 1\,351{,}64.
+  \item R\$ 1\,534{,}00.
+  \item R\$ 1\,645{,}00.
+\end{enumerate}
+\label{qe67}
+\end{blocoquestao}
+
+% ===== Questão 68 - [Bernoulli/03/2022] - Questão 157 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q157/03/2022]}}\label{qs68}
+Uma empresa encomendou uma pesquisa sobre o grau de satisfação de seus clientes. O instituto de estatística responsável por essa pesquisa entrevistou, no total, 80 clientes, que atribuíram uma nota de 0 a 100 para os serviços da empresa. A tabela a seguir mostra os resultados obtidos:
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Nota} & \textbf{Frequência absoluta} \\ \hline
+10 & 4 \\ \hline
+30 & 13 \\ \hline
+50 & 32 \\ \hline
+70 & 25 \\ \hline
+90 & 6 \\ \hline
+\end{tabular}
+\end{center}
+
+Em uma das etapas do processo de tratamento dos dados feito pelo instituto de estatística, foi determinada a nota média atribuída pelos clientes à empresa, cujo valor corresponde a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 54.
+  \item 60.
+  \item 62.
+  \item 70.
+  \item 81.
+\end{enumerate}
+\label{qe68}
+\end{blocoquestao}
+
+% ===== Questão 69 - [Bernoulli/04/2022] - Questão 141 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q141/04/2022]}}\label{qs69}
+Em uma escola de futebol, são realizados testes de atletas para integrarem as equipes que irão representá-la em competições. Em uma dessas seletivas, foram avaliados cinco atletas para a posição de meio-campo ofensivo, sendo dado um peso para cada um dos seguintes fundamentos: cabeceio, chute e passe. Na tabela a seguir, são apresentadas as notas dadas pelos técnicos e o peso adotado em cada item:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Atleta} & \textbf{Cabeceio - Peso 1} & \textbf{Chute - Peso 2} & \textbf{Passe - Peso 3} \\ \hline
+André & 10 & 5 & 5 \\ \hline
+Bruno & 10 & 7 & 4 \\ \hline
+Caio & 5 & 9 & 6 \\ \hline
+Douglas & 9 & 7 & 5 \\ \hline
+Enzo & 6 & 5 & 7 \\ \hline
+\end{tabular}
+\end{center}
+
+Sabe-se que a nota final de cada atleta é a média ponderada das notas obtidas em cada fundamento. Além disso, os dois atletas com as melhores notas foram selecionados.
+
+De acordo com o exposto, os dois atletas selecionados para representar essa escola de futebol nas competições foram
+
+\begin{enumerate}[label=\Alph*)]
+  \item André e Enzo.
+  \item André e Bruno.
+  \item Caio e Douglas.
+  \item Douglas e Enzo.
+  \item Douglas e André.
+\end{enumerate}
+\label{qe69}
+\end{blocoquestao}
+
+% ===== Questão 70 - [Bernoulli/04/2022] - Questão 155 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q155/04/2022]}}\label{qs70}
+As Unidades de Conservação (UC) podem ser classificadas em dois grandes grupos, de acordo com a forma de uso dos recursos naturais: Unidades de Proteção Integral e Unidades de Uso Sustentável.
+
+O quadro a seguir apresenta a quantidade de Unidades de Conservação no estado do Rio Grande do Sul referente ao ano de 2020:
+
+\begin{center}
+\begin{tabular}{|l|r|}
+\hline
+\multicolumn{2}{|l|}{\textbf{Proteção Integral}} \\ \hline
+Estação Ecológica & 3 \\ \hline
+Monumento Natural & 2 \\ \hline
+Parque Estadual & 12 \\ \hline
+Parque Nacional & 3 \\ \hline
+Parque Natural Municipal & 18 \\ \hline
+Refúgio de Vida Silvestre & 5 \\ \hline
+Reserva Biológica & 10 \\ \hline
+\multicolumn{2}{|l|}{\textbf{Uso Sustentável}} \\ \hline
+Área de Proteção Ambiental & 10 \\ \hline
+Área de Relevante Interesse Ecológico & 3 \\ \hline
+Floresta Nacional & 3 \\ \hline
+Reserva Particular do Patrimônio Natural & 39 \\ \hline
+\textbf{Total} & \textbf{108} \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://atlassocioeconomico.rs.gov.br\textgreater{}. Acesso em: 17 mar. 2022.\end{flushright}
+
+Sabe-se que um determinado pesquisador, em sua tese, para calcular a pontuação de cada estado no quesito preservação da biodiversidade, atribuiu peso 1 ao total de Unidades de Uso Sustentável e peso 2 ao total de Unidades de Proteção Integral.
+
+Dessa maneira, a pontuação obtida pelo Rio Grande do Sul está mais próxima de:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 53{,}0
+  \item 53{,}7
+  \item 54{,}0
+  \item 54{,}3
+  \item 55{,}0
+\end{enumerate}
+\label{qe70}
+\end{blocoquestao}
+
+% ===== Questão 71 - [Bernoulli/Extra/2022] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q180/Extra/2022]}}\label{qs71}
+Uma empresa de ônibus interestadual organiza algumas viagens simultâneas, com dois ônibus para um mesmo lugar. Para determinado destino, o ônibus A e o ônibus B partiram juntos e realizaram paradas juntos, nos mesmos locais. Sabe-se que, no ônibus A, havia, no total, 40 pessoas e a média de idade, nesse ônibus, era de 30 anos. Já no ônibus B, havia um total de 50 pessoas e a média de idade era de 48 anos.
+
+Durante essa viagem, esses dois ônibus fizeram uma parada em um restaurante para os passageiros fazerem um lanche. No momento em que todos os passageiros e os motoristas estavam dentro do restaurante, não havia outros clientes. Desconsiderando os funcionários do restaurante, a média de idades das pessoas dentro do restaurante no momento indicado era igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 40 anos.
+  \item 42 anos.
+  \item 44 anos.
+  \item 45 anos.
+  \item 46 anos.
+\end{enumerate}
+\label{qe71}
+\end{blocoquestao}
+
+% ===== Questão 72 - [Poliedro/03/2022] - Questão 142 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q142/03/2022]}}\label{qs72}
+Após a sua estreia nos cinemas, um filme nacional foi lançado em cinco plataformas de \textit{streaming} diferentes, representadas de 1 a 5. Em um primeiro momento, esse lançamento ficou restrito a uma pequena região, com o objetivo de encontrar amostralmente a avaliação ponderada do filme. A tabela a seguir apresenta o número de avaliações e a avaliação média individual em cada um dos serviços de \textit{streaming}.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{\textit{Streaming}} & \textbf{Número de avaliações} & \textbf{Avaliação média} \\ \hline
+1 & 1,000 & 6 \\ \hline
+2 & 2,000 & 8 \\ \hline
+3 & 2,000 & 9 \\ \hline
+4 & 3,000 & 8 \\ \hline
+5 & 2,000 & 7 \\ \hline
+\end{tabular}
+\end{center}
+
+Após alguns dias, foram acrescentadas mais 2,500 avaliações ao levantamento, uma parte no \textit{streaming} 2 e a outra parte no \textit{streaming} 5. Com isso, as novas avaliações médias desses \textit{streamings} passaram a ser de, respectivamente, 7 e 6. Assim, a avaliação ponderada entre as cinco plataformas de \textit{streaming} caiu 0{,}56.
+
+Nessas condições, o número final de avaliações do \textit{streaming} 5 é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2,500.
+  \item 3,000.
+  \item 3,250.
+  \item 3,500.
+  \item 4,000.
+\end{enumerate}
+\label{qe72}
+\end{blocoquestao}
+% ===== Questão 73 - [Poliedro/04/2022] - Questão 146 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q146/04/2022]}}\label{qs73}
+O analista comercial de um hotel analisou a popularidade da empresa em um \textit{site} de hospedagens em que os hotéis cadastrados são avaliados, pelos próprios hóspedes, com nota de 1 a 5. Para isso, ele construiu o gráfico a seguir, que apresenta o número de avaliações recebidas pelo hotel para cada uma das cinco notas.
+
+\begin{center}
+  \includegraphics[width=0.65\linewidth]{figuras/Poliedro-04-2022-q146-enunciado.png}
+\end{center}
+
+A avaliação média desse hotel no \textit{site} de hospedagens é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3{,}0.
+  \item 3{,}2.
+  \item 3{,}4.
+  \item 3{,}5.
+  \item 3{,}6.
+\end{enumerate}
+\label{qe73}
+\end{blocoquestao}
+% ===== Questão 74 - [Poliedro/04/2022] - Questão 156 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q156/04/2022]}}\label{qs74}
+A tabela a seguir apresenta, em relação aos meses de outubro e novembro de 2018, o valor descontado de cada mensalidade cobrada pelo transporte fretado de universitários residentes no município de Pomerode-SC e inscritos na Associação dos Estudantes Universitários de Pomerode (ASSEUP), entidade responsável por gerir o quadro social de beneficiários desse auxílio.
+
+\begin{center}
+\textbf{Auxílio-transporte 2018}\\
+(outubro e novembro)\\[0.3em]
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Modalidade} & \textbf{Desconto (R\$)} \\ \hline
+Semipresencial ida e volta & 46{,}00 \\ \hline
+Semipresencial ida ou volta & 38{,}00 \\ \hline
+Regular ida e volta & 98{,}00 \\ \hline
+Regular ida ou volta & 66{,}00 \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https://facebook.com/asseup. Acesso em: 28 mar. 2022. (Adaptado)\end{flushright}
+
+A tabela a seguir apresenta, para 2018, a divisão de um grupo de estudantes residentes em Pomerode e matriculados na principal universidade de um município vizinho, de acordo com a modalidade de contrato firmado com a empresa que realiza o serviço de transporte.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{} & \textbf{Ida e volta} & \textbf{Ida ou volta} \\ \hline
+\textbf{Semipresencial} & 12 & 4 \\ \hline
+\textbf{Regular} & 20 & 6 \\ \hline
+\end{tabular}
+\end{center}
+
+Suponha que, durante os 40 dias letivos do bimestre correspondente aos meses de outubro e novembro de 2018, a quantidade de viagens realizadas por estudantes que contrataram o mesmo número diário de transporte fretado foi, em média, duas vezes maior na modalidade regular, em comparação com a modalidade semipresencial. Suponha ainda que nenhum desses estudantes se absteve das aulas ao longo do período considerado. Por fim, considere que, durante o transporte fretado de passageiros, cada assento ocupado corresponde a uma viagem.
+
+Tendo em vista apenas o transporte fretado realizado com esse grupo de estudantes durante os dias letivos de outubro e novembro de 2018, o desconto médio, em real, concedido por viagem foi de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}12.
+  \item 1{,}28.
+  \item 1{,}48.
+  \item 2{,}25.
+  \item 2{,}55.
+\end{enumerate}
+\label{qe74}
+\end{blocoquestao}
+% ===== Questão 75 - [Poliedro/04/2022] - Questão 170 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q170/04/2022]}}\label{qs75}
+Os clientes de uma loja têm seus dados cadastrados na primeira vez em que realizam uma compra no estabelecimento e, a partir de então, eles recebem uma pesquisa de satisfação por \textit{e-mail} a cada compra realizada. Ao final da pesquisa, o cliente deve atribuir uma nota de 0 a 5 para avaliar, de maneira geral, sua experiência na loja. O gráfico a seguir mostra a distribuição, em valores percentuais, das notas atribuídas pelos clientes dessa loja nos últimos doze meses.
+
+\begin{center}
+  \includegraphics[width=0.55\linewidth]{figuras/Poliedro-04-2022-q170-enunciado.png}
+\end{center}
+
+De acordo com o gráfico, a nota média dada pelos clientes dessa loja no período analisado é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2{,}5.
+  \item 3{,}0.
+  \item 3{,}5.
+  \item 4{,}0.
+  \item 4{,}5.
+\end{enumerate}
+\label{qe75}
+\end{blocoquestao}
+% ===== Questão 76 - [Poliedro/05/2022] - Questão 144 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q144/05/2022]}}\label{qs76}
+O setor de relacionamento de uma editora realizou uma pesquisa com certa quantidade de clientes cadastrados que fizeram alguma compra pelo \textit{site} no último ano. A pesquisa foi realizada com pessoas associadas (que têm uma série de benefícios, por exemplo, ao comprar livros da editora) e não associadas. Com base nos dados coletados, foi elaborado o gráfico a seguir, que apresenta a média de compras no \textit{site} no último ano, por pessoa. Para facilitar a comparação entre associados e não associados, as médias foram calculadas para esses dois grupos de pessoas, separadamente, e também em relação ao total de clientes que participaram da pesquisa.
+
+\begin{center}\textbf{Média de compras no \textit{site} no último ano, por pessoa}\end{center}
+\begin{center}
+  \includegraphics[width=0.6\linewidth]{figuras/Poliedro-05-2022-q144-enunciado.png}
+\end{center}
+
+Entre os participantes dessa pesquisa, os associados da editora correspondem a um percentual de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 46{,}9\%.
+  \item 45{,}0\%.
+  \item 44{,}1\%.
+  \item 43{,}3\%.
+  \item 40{,}0\%.
+\end{enumerate}
+\label{qe76}
+\end{blocoquestao}
+% ===== Questão 77 - [SAS/02/2022] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q150/02/2022]}}\label{qs77}
+Em certo curso superior, a média mínima para a aprovação é de 7{,}0 pontos, e os alunos que não atingem essa média ao final do período letivo são submetidos à avaliação final. A nota obtida nessa avaliação, chamada de nota final (NF), e a média obtida pelo aluno ao final do período letivo, chamada de média das avaliações (MA), são utilizadas para o cálculo da média final (MF), indicador que aponta se o aluno será aprovado ou não. A média final é calculada por média ponderada, aplicando-se peso 2 sobre a nota final e peso 3 sobre a média das avaliações.
+
+Suponha que a média das avaliações de determinado aluno desse curso foi igual a 6{,}0.
+
+Nesse caso, qual deve ser a nota final mínima desse aluno para ele ser aprovado?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 9{,}0
+  \item 8{,}5
+  \item 8{,}0
+  \item 7{,}7
+  \item 6{,}0
+\end{enumerate}
+\label{qe77}
+\end{blocoquestao}
+
+% ===== Questão 78 - [SAS/03/2022] - Questão 159 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q159/03/2022]}}\label{qs78}
+O setor de relacionamento de uma editora realizou uma pesquisa com determinada quantidade de clientes cadastrados que fizeram alguma compra pelo site no último ano. A pesquisa foi realizada com pessoas associadas, que têm uma série de benefícios, e não associadas. A partir dos dados coletados, foi elaborado o gráfico a seguir, que apresenta a média de compras no site no último ano por pessoa.
+
+\begin{center}
+  \includegraphics[width=9.4cm]{figuras/SAS-03-2022-q159-enunciado.png}
+\end{center}
+
+Para facilitar a comparação entre associados e não associados, foram calculadas as médias de compras destes separadamente e do total de clientes que participaram da pesquisa.
+
+Entre os participantes dessa pesquisa, os associados da editora correspondem a um percentual de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 46{,}9\%.
+  \item 45{,}0\%.
+  \item 44{,}1\%.
+  \item 43{,}4\%.
+  \item 40{,}0\%.
+\end{enumerate}
+\label{qe78}
+\end{blocoquestao}
+
+% ===== Questão 79 - [SAS/03/2022] - Questão 168 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q168/03/2022]}}\label{qs79}
+O setor de Recursos Humanos de uma empresa realizou um processo seletivo com a finalidade de contratar um novo colaborador. Nesse processo, os candidatos foram submetidos a três provas escritas, I, II e III, cujas pontuações variavam de 0 a 100. O candidato contratado foi o que obteve a maior média ponderada. Na tabela a seguir, estão apresentadas as notas dos cinco candidatos que tiraram as maiores notas, bem como o peso de cada uma das três provas.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\multirow{3}{*}{\textbf{Candidato}} & \multicolumn{3}{c|}{\textbf{Prova}} \\ \cline{2-4}
+ & \textbf{I} & \textbf{II} & \textbf{III} \\ \cline{2-4}
+ & \textbf{(Peso 2)} & \textbf{(Peso 3)} & \textbf{(Peso 5)} \\ \hline
+P & 45 & 60 & 70 \\ \hline
+Q & 45 & 70 & 65 \\ \hline
+R & 80 & 50 & 55 \\ \hline
+S & 55 & 90 & 45 \\ \hline
+T & 65 & 50 & 65 \\ \hline
+\end{tabular}
+\end{center}
+
+Nessas condições, qual dos candidatos foi contratado pela empresa?
+
+\begin{enumerate}[label=\Alph*)]
+  \item P
+  \item Q
+  \item R
+  \item S
+  \item T
+\end{enumerate}
+\label{qe79}
+\end{blocoquestao}
+
+% ===== Questão 80 - [SAS/03/2022] - Questão 172 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q172/03/2022]}}\label{qs80}
+Um estudante está cursando um programa de mestrado e, ao final do terceiro semestre, deve prestar um exame de qualificação para prosseguir no curso. Contudo, caso consiga cursar pelo menos 15 créditos e obter um coeficiente de desempenho maior ou igual a 8 ao longo desse período, ele estará dispensado do exame.
+
+Sabe-se que cada disciplina desse programa possui 1, 2 ou 3 créditos, que correspondem às suas cargas horárias, indicando 40 h, 80 h ou 120 h, nessa ordem. O coeficiente de desempenho é dado pela média ponderada das notas obtidas nas disciplinas, em que os pesos correspondem a seus respectivos créditos. A tabela a seguir mostra as disciplinas cursadas por esse estudante, com suas respectivas notas nos dois primeiros semestres do curso.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Semestre} & \textbf{Disciplina} & \textbf{Crédito} & \textbf{Nota} \\ \hline
+1º & I & 3 & 7{,}0 \\ \hline
+1º & II & 2 & 10{,}0 \\ \hline
+1º & III & 2 & 9{,}0 \\ \hline
+2º & IV & 2 & 8{,}0 \\ \hline
+2º & V & 2 & 6{,}0 \\ \hline
+2º & VI & 1 & 6{,}0 \\ \hline
+\end{tabular}
+\end{center}
+
+No terceiro semestre, esse estudante pretende cursar duas disciplinas de 3 créditos cada.
+
+Qual deve ser a soma mínima das notas obtidas por ele no terceiro semestre para ser dispensado do exame de qualificação?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 16{,}0
+  \item 17{,}0
+  \item 18{,}0
+  \item 19{,}0
+  \item 20{,}0
+\end{enumerate}
+\label{qe80}
+\end{blocoquestao}
+
+% ===== Questão 81 - [SAS/05/2022] - Questão 180 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q180/05/2022]}}\label{qs81}
+Um investidor tem interesse em se tornar sócio de uma das empresas I, II, III, IV ou V. A empresa I iniciou suas atividades em 2017, a empresa II, em 2018, e as empresas III, IV e V iniciaram suas atividades em 2019. A tabela a seguir mostra o lucro bruto de cada uma dessas empresas nos anos de 2017 a 2021.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\multirow{2}{*}{\textbf{Empresa}} & \multicolumn{5}{c|}{\textbf{Lucro bruto (em milhar de real)}} \\ \cline{2-6}
+ & \textbf{2017} & \textbf{2018} & \textbf{2019} & \textbf{2020} & \textbf{2021} \\ \hline
+I & 300 & 250 & 400 & 320 & 360 \\ \hline
+II & - & 300 & 340 & 360 & 400 \\ \hline
+III & - & - & 300 & 500 & 200 \\ \hline
+IV & - & - & 200 & 400 & 420 \\ \hline
+V & - & - & 240 & 180 & 450 \\ \hline
+\end{tabular}
+\end{center}
+
+Ao avaliar os lucros das empresas, o investidor decidiu se tornar sócio daquela que tivesse a maior média ponderada dos lucros, da seguinte forma: os lucros de 2020 e 2021 têm peso 2, enquanto os dos demais anos têm peso 1. Além disso, no cálculo dessa média, são contados apenas os anos em que cada empresa esteve em atividade.
+
+De acordo com esse critério, a empresa que esse investidor deve escolher para se tornar sócio é a
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe81}
+\end{blocoquestao}
+
+% ===== Questão 82 - [Somos/01/2022] - Questão 147 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q147/01/2022]}}\label{qs82}
+Um professor de Matemática solicita a entrega das respostas de uma lista de exercícios aos alunos de uma turma. A nota atribuída a essa lista será uma das três incluídas por ele no cálculo da média final da disciplina.
+
+As duas primeiras avaliações já aconteceram, e um dos alunos, em uma escala de 0{,}0 a 10{,}0 pontos em cada prova, obteve as notas A1 = 7{,}8 e A2 = 5{,}8. A lista, que equivalerá à avaliação A3, possui dez problemas: os quatro primeiros valem 0{,}5 ponto cada, os próximos quatro valem 1{,}0 ponto cada e os dois últimos, 2{,}0 pontos cada (a nota da A3, portanto, também vai de 0{,}0 a 10{,}0).
+
+Na correção da lista, o professor não considerará questões parcialmente corretas, isto é, a pontuação atribuída a uma questão ou é total ou é nula.
+
+Para compor a média final, o professor atribuirá os pesos inteiros 3, 4 e 3 às avaliações A1, A2 e A3, respectivamente, e desprezará a segunda casa decimal do resultado da média ponderada. Ademais, o aluno deverá ter média final maior ou igual a 7{,}0 para ser aprovado em Matemática sem necessidade de exame de recuperação.
+
+Para conseguir a aprovação em Matemática sem exame, uma das possíveis combinações de problemas da lista de exercícios que o referido aluno deverá acertar é
+
+\begin{enumerate}[label=\Alph*)]
+  \item três de 0{,}5 ponto, três de 1{,}0 ponto e um de 2{,}0 pontos.
+  \item três de 0{,}5 ponto, quatro de 1{,}0 ponto e um de 2{,}0 pontos.
+  \item quatro de 0{,}5 ponto, um de 1{,}0 ponto e dois de 2{,}0 pontos.
+  \item quatro de 0{,}5 ponto, duas de 1{,}0 ponto e duas de 2{,}0 pontos.
+  \item quatro de 0{,}5 ponto, quatro de 1{,}0 ponto e zero de 2{,}0 pontos.
+\end{enumerate}
+\label{qe82}
+\end{blocoquestao}
+
+% ===== Questão 83 - [Somos/05/2022] - Questão 154 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q154/05/2022]}}\label{qs83}
+Um instituto de pesquisa está colhendo dados estatísticos relacionados ao número de eletrodomésticos que as famílias possuem em sua residência. Os dados colhidos foram dispostos na tabela.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Quantidade de eletrodomésticos} & \textbf{Número de famílias que possuem} \\ \hline
+5 & 1\,480 \\ \hline
+7 & 2\,380 \\ \hline
+10 & 2\,140 \\ \hline
+\end{tabular}
+\end{center}
+
+A média de eletrodomésticos por família, segundo os dados apresentados, é mais próximo de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6{,}23.
+  \item 7{,}33.
+  \item 7{,}50.
+  \item 7{,}58.
+  \item 8{,}50.
+\end{enumerate}
+\label{qe83}
+\end{blocoquestao}
+
+% ===== Questão 84 - [Bernoulli/04/2021] - Questão 157 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q157/04/2021]}}\label{qs84}
+Na realização de um treinamento de ciclismo, o atleta pode escolher a intensidade do esforço, de acordo com os seus objetivos. Nesse caso, o atleta precisa ficar atento ao valor da frequência cardíaca máxima (FC$_{\text{máx}}$) para não prejudicar a sua saúde. A tabela a seguir mostra o valor da frequência cardíaca máxima em cinco intensidades (Z1 a Z5) de treinamento de ciclismo.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Intensidade} & \textbf{Z1} & \textbf{Z2} & \textbf{Z3} & \textbf{Z4} & \textbf{Z5} \\ \hline
+\textbf{FC$_{\text{máx}}$ (\%)} & $<65$ & 66-75 & 76-85 & 86-90 & Acima de 90 \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https://altaperformanceciclismo.com.br. Acesso em: 20 jan. 2021 (Adaptação).\end{flushright}
+
+O treinador de um atleta de ciclismo registrou no gráfico a seguir a porcentagem da frequência cardíaca máxima atingida pelo atleta durante um treinamento e o tempo, em minuto, em que se manteve em cada uma delas.
+
+\begin{center}
+  \includegraphics[width=9cm]{figuras/Bernoulli-04-2021-q157-enunciado.png}
+\end{center}
+
+Considere desprezível o tempo em que o atleta permaneceu com a frequência cardíaca diferente das apresentadas no gráfico.
+
+A média ponderada das porcentagens da frequência cardíaca máxima observadas nesse treino, considerando o tempo em que o atleta permaneceu nelas, se encontra na intensidade
+
+\begin{enumerate}[label=\Alph*)]
+  \item Z1.
+  \item Z2.
+  \item Z3.
+  \item Z4.
+  \item Z5.
+\end{enumerate}
+\label{qe84}
+\end{blocoquestao}
+% ===== Questão 85 - [Bernoulli/04/2021] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q168/04/2021]}}\label{qs85}
+Em um curso de pós-graduação, os alunos são submetidos durante um semestre a quatro provas, no valor de 10 pontos cada uma e com pesos 1, 2, 3 e 4, respectivamente. Para ser aprovado no semestre, o aluno desse curso precisa obter média maior ou igual a 7.
+
+Considerando que uma aluna desse curso obteve, nas três primeiras provas, as notas 9, 4 e 3, respectivamente, então ela deve ser
+
+\begin{enumerate}[label=\Alph*)]
+  \item aprovada caso obtenha nota igual a 10 na última prova.
+  \item aprovada caso obtenha nota maior ou igual a 8 na última prova.
+  \item aprovada caso obtenha nota maior ou igual a 9 na última prova.
+  \item reprovada, pois precisa obter exatamente 1 ponto a mais que a nota máxima da prova.
+  \item reprovada, pois precisa obter exatamente 2 pontos a mais que a nota máxima da prova.
+\end{enumerate}
+\label{qe85}
+\end{blocoquestao}
+% ===== Questão 86 - [Bernoulli/04/2021] - Questão 178 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q178/04/2021]}}\label{qs86}
+O contador de uma empresa está fazendo o balanço anual e precisa determinar a média salarial dessa corporação. A empresa disponibilizou para ele a seguinte tabela, que mostra a distribuição dos salários.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Salário (R\$)} & \textbf{Número de empregados} \\ \hline
+1,250 & 8 \\ \hline 1,500 & 6 \\ \hline 2,000 & 5 \\ \hline 3,000 & 4 \\ \hline 4,000 & 2 \\ \hline
+\end{tabular}
+\end{center}
+
+A média salarial, em real, dessa empresa calculada pelo contador encontra-se no intervalo:
+
+\begin{enumerate}[label=\Alph*)]
+  \item {}[1,400; 1,950]
+  \item {}[1,951; 1,990]
+  \item {}[1,991; 2,030]
+  \item {}[2,031; 2,070]
+  \item {}[2,071; 2,750]
+\end{enumerate}
+\label{qe86}
+\end{blocoquestao}
+% ===== Questão 87 - [Bernoulli/05/2021] - Questão 167 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q167/05/2021]}}\label{qs87}
+Um processo seletivo de pós-graduação conta com três avaliações, Matemática, Português e Redação, que valem quatro pontos cada uma, com pesos, respectivamente, de 1{,}0, 1{,}5 e 2{,}5.
+
+Cinco candidatos participaram desse processo seletivo e, na data prevista, foi divulgado o resultado apresentado na tabela, em que o aprovado foi o candidato com a maior média ponderada, considerando as notas nas três avaliações.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Candidato} & \textbf{Matemática} & \textbf{Português} & \textbf{Redação} \\ \hline
+I & 2 & 2 & 3 \\ \hline
+II & 3 & 2 & 3 \\ \hline
+III & 1 & 2 & 3 \\ \hline
+IV & 2 & 1 & 3 \\ \hline
+V & 2 & 2 & 2 \\ \hline
+\end{tabular}
+\end{center}
+
+De acordo com as informações, o candidato aprovado nesse processo seletivo foi o
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe87}
+\end{blocoquestao}
+% ===== Questão 88 - [Bernoulli/06/2021] - Questão 171 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q171/06/2021]}}\label{qs88}
+Uma lanchonete possui apenas cinco funcionários, cujos salários estão destacados na tabela a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Cargo} & \textbf{Quantidade} & \textbf{Salário} \\ \hline
+Atendente & 2 & R\$ 1,800{,}00 \\ \hline
+Cozinheiro & 3 & R\$ 2,200{,}00 \\ \hline
+\end{tabular}
+\end{center}
+
+O dono do estabelecimento pretende contratar um gerente de forma que a média salarial da empresa não seja superior a R\$ 2,600{,}00.
+
+Nessas condições, o maior salário que ele pode oferecer para esse cargo é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 2,000{,}00.
+  \item R\$ 2,040{,}00.
+  \item R\$ 2,600{,}00.
+  \item R\$ 2,800{,}00.
+  \item R\$ 5,400{,}00.
+\end{enumerate}
+\label{qe88}
+\end{blocoquestao}
+% ===== Questão 89 - [Bernoulli/Extra/2021] - Questão 154 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q154/Extra/2021]}}\label{qs89}
+Um instituto de estatística fez uma pesquisa com um grupo de jovens, usando-os como amostra para estimar o tempo médio diário em que os jovens brasileiros usam as redes sociais. A tabela a seguir mostra os dados coletados nessa pesquisa:
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Idade dos entrevistados} & \textbf{Uso diário das redes sociais (horas)} & \textbf{Nº de jovens entrevistados} \\ \hline
+15 e 16 & 6 & 25 \\ \hline
+17 e 18 & 5 & 30 \\ \hline
+19 e 20 & 5 & 25 \\ \hline
+21 a 25 & 4 & 20 \\ \hline
+\end{tabular}
+\end{center}
+
+De acordo com essa pesquisa, o tempo médio diário de uso das redes sociais por jovens de 15 a 25 anos é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3{,}20 h.
+  \item 5{,}05 h.
+  \item 5{,}25 h.
+  \item 6{,}25 h.
+  \item 6{,}50 h.
+\end{enumerate}
+\label{qe89}
+\end{blocoquestao}
+% ===== Questão 90 - [Poliedro/01/2021] - Questão 56 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q56/01/2021]}}\label{qs90}
+Considere um investidor cujo patrimônio encontra-se aplicado em diferentes ativos. A tabela indica o percentual do patrimônio desse investidor alocado em cada tipo de aplicação, bem como a rentabilidade do ativo nos últimos doze meses. Utilizando esses dados, ele deseja obter, para esse período, o rendimento médio de seu portfólio (termo referente ao conjunto de todas as aplicações de um investidor).
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Ativo} & \textbf{Alocação patrimonial (\%)} & \textbf{Rendimento nos últimos 12 meses (\%)} \\ \hline
+Renda fixa & 10 & 3 \\ \hline
+Renda variável & 30 & $-4$ \\ \hline
+Fundo imobiliário & 20 & 7 \\ \hline
+Fundo multimercado & 20 & $-5$ \\ \hline
+Fundo cambial & 10 & 7 \\ \hline
+Ouro & 10 & 5 \\ \hline
+\end{tabular}
+\end{center}
+
+No último ano, o rendimento médio do portfólio desse investidor foi igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5{,}1\%.
+  \item 3{,}1\%.
+  \item 2{,}7\%.
+  \item 2{,}2\%.
+  \item 0{,}7\%.
+\end{enumerate}
+\label{qe90}
+\end{blocoquestao}
+% ===== Questão 91 - [Poliedro/03/2021] - Questão 160 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q160/03/2021]}}\label{qs91}
+A fim de ampliar sua fonte de renda, um brasileiro que mora nos Estados Unidos decidiu vender comidas típicas brasileiras em caixas de 250 g, 500 g e 1,000 g. A tabela apresenta, para cada tipo de caixa, o preço unitário, em dólar americano (USD), e a quantidade de unidades vendidas em determinado dia.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Tipo de caixa} & \textbf{Preço unitário (USD)} & \textbf{Número de unidades vendidas} \\ \hline
+250 g & 4 & 40 \\ \hline
+500 g & 7 & 25 \\ \hline
+1,000 g & 10 & 10 \\ \hline
+\end{tabular}
+\end{center}
+
+Nesse dia, o preço unitário médio, em dólar americano, das caixas vendidas foi igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4{,}0.
+  \item 5{,}8.
+  \item 6{,}4.
+  \item 7{,}0.
+  \item 8{,}2.
+\end{enumerate}
+\label{qe91}
+\end{blocoquestao}
+% ===== Questão 92 - [Poliedro/04/2021] - Questão 166 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q166/04/2021]}}\label{qs92}
+No 1º semestre de Engenharia de determinada universidade, um aluno matriculou-se em cinco disciplinas obrigatórias, que abordavam conhecimentos básicos para a sequência do curso. No encerramento do semestre, a média final desse aluno em cada disciplina foi calculada apenas com uma nota teórica, por meio de uma prova, e com uma nota prática, por meio de uma atividade extraclasse. Além disso, os pesos dessas notas na média final ficaram a critério dos docentes de cada disciplina. A tabela apresenta, para cada uma das cinco disciplinas obrigatórias, a nota teórica e a nota prática obtidas por esse aluno, além dos respectivos pesos utilizados na composição da média final.
+
+\begin{center}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{3.2cm}|c|c|c|c|}
+\hline
+\textbf{Disciplina} & \textbf{Nota teórica} & \textbf{Nota prática} & \textbf{Peso (teórica)} & \textbf{Peso (prática)} \\ \hline
+Introdução à Computação & 9 & 7 & 0{,}7 & 0{,}3 \\ \hline
+Cálculo I & 9 & 7 & 0{,}6 & 0{,}4 \\ \hline
+Química I & 7{,}5 & 9{,}5 & 0{,}8 & 0{,}2 \\ \hline
+Desenho técnico & 8 & 8 & 0{,}7 & 0{,}3 \\ \hline
+Introdução à Álgebra linear & 8{,}5 & 7{,}5 & 0{,}6 & 0{,}4 \\ \hline
+\end{tabular}
+\end{center}
+
+Em qual disciplina esse aluno obteve a maior média final?
+
+\begin{enumerate}[label=\Alph*)]
+  \item Introdução à Computação
+  \item Cálculo I
+  \item Química I
+  \item Desenho técnico
+  \item Introdução à Álgebra linear
+\end{enumerate}
+\label{qe92}
+\end{blocoquestao}
+% ===== Questão 93 - [Poliedro/05/2021] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q177/05/2021]}}\label{qs93}
+O cálculo da nota final de um estudante universitário na disciplina de Estatística depende das notas obtidas por ele nas provas $P_1$, $P_2$, $P_3$ e $P_4$. Essas quatro provas têm pesos distintos que, somados, resultam em 10. Além disso, sabe-se que o peso das provas $P_1$ e $P_4$ vale 3 e 2, respectivamente.
+
+Ao final do semestre, a nota desse aluno nas provas $P_1$, $P_2$, $P_3$ e $P_4$ foi 10, 9, 8 e 9, respectivamente. Porém, ao calcular a nota final do estudante, o professor responsável pela disciplina inverteu, por engano, o peso das provas $P_2$ e $P_3$, o que resultou em uma nota final 0{,}2 ponto menor do que deveria ser de fato.
+
+A nota final correta desse aluno deve ser igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 8{,}85.
+  \item 8{,}95.
+  \item 9{,}05.
+  \item 9{,}15.
+  \item 9{,}25.
+\end{enumerate}
+\label{qe93}
+\end{blocoquestao}
+% ===== Questão 94 - [Somos/02/2021] - Questão 153 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q153/02/2021]}}\label{qs94}
+Para compreenderem melhor o conceito de medidas de tendência central, um professor sugeriu aos alunos que fizessem uma pesquisa dentro da própria escola. A pesquisa consistia em apenas uma pergunta, na qual os entrevistados deveriam atribuir uma nota de 0 a 7 para um aplicativo de música amplamente utilizado entre os estudantes.
+
+Nos gráficos, estão organizados os dados coletados por 4 alunos. Neles, os eixos horizontal e vertical representam a nota atribuída e a frequência dessa resposta entre os entrevistados, respectivamente.
+
+\begin{center}
+  \includegraphics[width=13cm]{figuras/Somos-02-2021-q153-enunciado.png}
+\end{center}
+
+Após a análise dos dados, os alunos concluíram que as notas médias atribuídas ao aplicativo nas pesquisas
+
+\begin{enumerate}[label=\Alph*)]
+  \item I, II, III e IV são todas iguais entre si.
+  \item I, II, III e IV são todas diferentes entre si.
+  \item I e III são iguais, mas diferentes das demais.
+  \item II e IV são iguais, mas diferentes das demais.
+  \item III e IV são iguais, mas diferentes das demais.
+\end{enumerate}
+\label{qe94}
+\end{blocoquestao}
+% ===== Questão 95 - [Somos/05/2021] - Questão 171 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q171/05/2021]}}\label{qs95}
+Uma escola estava com problemas no ensino de língua estrangeira, e, por isso, o diretor, junto com os coordenadores e professores, decidiram criar projetos para auxiliar o estudo dos alunos. Os projetos serão dados de forma independente em cada classe de alunos e dependerão da média das notas obtidas na última prova de língua estrangeira, conforme apresentado no quadro.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Projeto} & \textbf{Média das notas dos alunos da classe (M)} \\ \hline
+A & $M\leq2$ \\ \hline
+B & $2<M\leq4$ \\ \hline
+C & $4<M\leq6$ \\ \hline
+D & $6<M\leq8$ \\ \hline
+E & $8<M\leq10$ \\ \hline
+\end{tabular}
+\end{center}
+
+Por causa do alagamento em algumas regiões da cidade no dia da aplicação da prova, em uma classe dessa escola, apenas 30\% dos alunos conseguiram comparecer, obtendo média 7{,}3. O restante dos alunos dessa turma realizou a prova no dia seguinte e obteve média 8{,}5.
+
+Considerando a média de notas dos alunos dessa classe, ela realizará o projeto
+
+\begin{enumerate}[label=\Alph*)]
+  \item A.
+  \item B.
+  \item C.
+  \item D.
+  \item E.
+\end{enumerate}
+\label{qe95}
+\end{blocoquestao}
+% ===== Questão 96 - [Somos/06/2021] - Questão 166 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q166/06/2021]}}\label{qs96}
+Um vendedor almeja conseguir uma promoção na empresa em que trabalha. Para isso, ele deve bater uma meta que é calculada como a média ponderada das quantidades de produtos vendidos pelas respectivas avaliações que os clientes atribuem à qualidade do atendimento prestado: nota 1{,}0 para péssimo, 2{,}0 para ruim, 3{,}0 para regular, 4{,}0 para bom e 5{,}0 para excelente. No fim do último período de vendas, no qual um total de 18 produtos foram vendidos, o vendedor teve o seguinte desempenho:
+
+\begin{center}
+\begin{tabular}{|>{\centering\arraybackslash}p{5cm}|>{\centering\arraybackslash}p{5cm}|}
+\hline
+\textbf{Quantidade de produtos vendidos pelo vendedor} & \textbf{Qualidade do atendimento prestado segundo os clientes} \\ \hline
+3 & Excelente (5{,}0) \\ \hline
+8 & Bom (4{,}0) \\ \hline
+6 & Regular (3{,}0) \\ \hline
+0 & Ruim (2{,}0) \\ \hline
+1 & Péssimo (1{,}0) \\ \hline
+\end{tabular}
+\end{center}
+
+Como critério para conceder a promoção, a empresa adota uma média ponderada de 4{,}6. Portanto, se o vendedor atinge ou ultrapassa essa média, considera-se que ele bateu a meta.
+
+Com base nas informações de desempenho no fim do último período, conclui-se que o vendedor
+
+\begin{enumerate}[label=\Alph*)]
+  \item recebeu a promoção, haja vista que a média ponderada obtida por ele foi igual a 4{,}8.
+  \item recebeu a promoção, haja vista que a média ponderada obtida por ele foi maior que 5{,}0.
+  \item não foi promovido, mas teria sido se um atendimento regular fosse qualificado como bom.
+  \item não foi promovido, mas teria sido se o atendimento péssimo fosse qualificado como regular.
+  \item não foi promovido, mas teria sido se o atendimento péssimo fosse qualificado como bom.
+\end{enumerate}
+\label{qe96}
+\end{blocoquestao}
+% ===== Questão 97 - [SAS/04/2021] - Questão 153 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q153/04/2021]}}\label{qs97}
+O teor de cloro ativo presente na água sanitária especifica a quantidade de hipoclorito de sódio ou cálcio presente na mistura com água. A Anvisa define um teor de cloro ativo de 2{,}0 a 2{,}5\% p/p (percentual em massa). A tabela a seguir mostra o resultado da análise da água sanitária de 13 marcas diferentes.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\multicolumn{2}{|c|}{\textbf{Resultados encontrados no ensaio de determinação de cloro ativo (\% em massa)}} \\ \hline
+\textbf{Marca} & \textbf{Valor médio obtido para as amostras} \\ \hline
+A & 0{,}2\% \\ \hline
+B & 0{,}2\% \\ \hline
+C & 1{,}9\% \\ \hline
+D & 2{,}5\% \\ \hline
+E & 2{,}3\% \\ \hline
+F & 2{,}2\% \\ \hline
+G & 2{,}5\% \\ \hline
+H & 2{,}2\% \\ \hline
+I & 2{,}4\% \\ \hline
+J & 2{,}3\% \\ \hline
+K & 2{,}3\% \\ \hline
+L & 2{,}5\% \\ \hline
+Garrafa PET (sem identificação) & -- \\ \hline
+\end{tabular}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: http://www.inmetro.gov.br. Acesso em: 3 mar. 2021. (adaptado)\end{flushright}
+
+Apesar de não estar sendo exibido na tabela, sabe-se que a água sanitária sem identificação apresentou um teor de cloro ativo dentro do definido pela Anvisa e que a média ponderada entre os valores médios apresentados pelas marcas que satisfazem aos limites legais é de 2{,}35\%.
+
+Nessas condições, qual é o teor de cloro ativo presente na água sanitária sem identificação?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}96\%
+  \item 2{,}30\%
+  \item 2{,}40\%
+  \item 2{,}75\%
+  \item 7{,}05\%
+\end{enumerate}
+\label{qe97}
+\end{blocoquestao}
+% ===== Questão 98 - [SAS/05/2021] - Questão 143 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q143/05/2021]}}\label{qs98}
+O ano letivo de certa escola é dividido em quatro bimestres, em que a pontuação máxima de cada um desses é de 10 pontos. A nota anual dos alunos dessa escola é dada pela média ponderada das notas obtidas ao longo dos quatro bimestres, aplicando-se peso 1 sobre a nota do 1º bimestre, peso 2 sobre a nota do 2º, peso 3 sobre a do 3º e peso 4 sobre a nota do 4º e último bimestre. Um aluno dessa escola é considerado aprovado caso a média anual obtida por ele seja igual ou superior a 6{,}0. Caso contrário, o aluno é considerado reprovado.
+
+A tabela a seguir apresenta as notas de cinco alunos dessa escola ao longo dos quatro bimestres de um ano letivo.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+ & \multicolumn{4}{c|}{\textbf{Bimestre}} \\ \hline
+\textbf{Aluno} & \textbf{1º} & \textbf{2º} & \textbf{3º} & \textbf{4º} \\ \hline
+1 & 8{,}0 & 7{,}0 & 5{,}5 & 5{,}0 \\ \hline
+2 & 6{,}0 & 5{,}0 & 7{,}0 & 6{,}5 \\ \hline
+3 & 9{,}0 & 8{,}5 & 5{,}0 & 5{,}5 \\ \hline
+4 & 5{,}5 & 6{,}0 & 5{,}5 & 6{,}5 \\ \hline
+5 & 6{,}0 & 6{,}5 & 5{,}5 & 5{,}0 \\ \hline
+\end{tabular}
+\end{center}
+
+Com base no texto e nos dados expressos na tabela, foram aprovados apenas os alunos
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2, 4 e 5.
+  \item 2, 3 e 4.
+  \item 1, 2 e 3.
+  \item 4 e 5.
+  \item 1 e 5.
+\end{enumerate}
+\label{qe98}
+\end{blocoquestao}
+% ===== Questão 99 - [Bernoulli/03/2020] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q145/03/2020]}}\label{qs99}
+Para repor alguns produtos que estavam em falta no estoque, um lojista fez uma pesquisa com cinco fornecedores, optando por escolher aquele com a menor média de preços por unidade. Os orçamentos estão apresentados na tabela.
+
+\begin{center}
+{\small
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+\textbf{Produtos} & \textbf{Quantidade} & \textbf{\begin{tabular}[c]{@{}c@{}}Fornecedor 1\\(Preço por\\unidade)\end{tabular}} & \textbf{\begin{tabular}[c]{@{}c@{}}Fornecedor 2\\(Preço por\\unidade)\end{tabular}} & \textbf{\begin{tabular}[c]{@{}c@{}}Fornecedor 3\\(Preço por\\unidade)\end{tabular}} & \textbf{\begin{tabular}[c]{@{}c@{}}Fornecedor 4\\(Preço por\\unidade)\end{tabular}} & \textbf{\begin{tabular}[c]{@{}c@{}}Fornecedor 5\\(Preço por\\unidade)\end{tabular}} \\ \hline
+Camiseta & 10 & R\$ 7{,}00 & R\$ 9{,}00 & R\$ 7{,}00 & R\$ 6{,}00 & R\$ 8{,}00 \\ \hline
+Calça & 10 & R\$ 20{,}00 & R\$ 18{,}00 & R\$ 19{,}00 & R\$ 20{,}00 & R\$ 19{,}00 \\ \hline
+Vestido & 12 & R\$ 13{,}00 & R\$ 11{,}00 & R\$ 12{,}00 & R\$ 11{,}00 & R\$ 12{,}00 \\ \hline
+Saia & 8 & R\$ 6{,}00 & R\$ 7{,}00 & R\$ 6{,}00 & R\$ 7{,}00 & R\$ 5{,}00 \\ \hline
+\end{tabular}}
+\end{center}
+
+De acordo com o critério determinado pelo lojista, o fornecedor que ele escolheu foi o
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 2.
+  \item 3.
+  \item 4.
+  \item 5.
+\end{enumerate}
+\label{qe99}
+\end{blocoquestao}
+% ===== Questão 100 - [Bernoulli/03/2020] - Questão 159 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q159/03/2020]}}\label{qs100}
+O açaí, fruto típico da Região Norte do Brasil, vem se popularizando bastante em outras regiões. A tabela apresenta o valor de diferentes opções de açaí, pago por um cliente a um fornecedor.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Código} & \textbf{Açaí cremoso -- Descrição} & \textbf{Preço por litro} \\ \hline
+01 & Açaí natural -- Pote de 10 litros & R\$ 14{,}50 \\ \hline
+02 & Açaí especial -- Pote de 3 litros & R\$ 9{,}00 \\ \hline
+03 & Açaí natural \textit{premium} -- Pote de 5 litros & R\$ 15{,}10 \\ \hline
+04 & Açaí especial \textit{premium} -- Pote de 1{,}5 litro & R\$ 17{,}00 \\ \hline
+\end{tabular}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: https://falpolpas.com.br. Acesso em: 15 dez. 2019 (Adaptação).\end{flushright}
+
+Sabendo que esse cliente adquiriu um item de cada código presente na tabela, a média ponderada do preço que ele pagou por litro de açaí foi de
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 13{,}00.
+  \item R\$ 13{,}90.
+  \item R\$ 14{,}00.
+  \item R\$ 14{,}50.
+  \item R\$ 17{,}00.
+\end{enumerate}
+\label{qe100}
+\end{blocoquestao}
+% ===== Questão 101 - [Bernoulli/04/2020] - Questão 164 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q164/04/2020]}}\label{qs101}
+A EJA, Educação de Jovens e Adultos, é uma modalidade de ensino voltada para pessoas que buscam iniciar, retomar ou concluir os estudos.
+
+Sabe-se que uma escola possui uma sala de aula com 15 alunos e a média de idade desses alunos é igual a 40 anos.
+
+Essa sala é dividida em três grupos, os grupos 1, 2 e 3, sendo que:
+\begin{itemize}
+  \item A média das idades dos 6 alunos do grupo 1 é igual a 37{,}50 anos;
+  \item A média das idades dos 4 alunos do grupo 2 é igual a 41{,}25 anos.
+\end{itemize}
+Com isso, a média das idades dos alunos do grupo 3 é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 38 anos.
+  \item 39 anos.
+  \item 40 anos.
+  \item 41 anos.
+  \item 42 anos.
+\end{enumerate}
+\label{qe101}
+\end{blocoquestao}
+% ===== Questão 102 - [Bernoulli/06/2020] - Questão 161 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q161/06/2020]}}\label{qs102}
+Raul é o responsável pelo levantamento orçamentário da empresa onde trabalha. Atualmente, a média salarial por departamento dessa empresa é dada pela tabela a seguir, na qual também está indicado o reajuste de salário que será dado para o próximo ano:
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Departamento} & \textbf{Média salarial} & \textbf{Reajuste} & \textbf{Quantidade de funcionários} \\ \hline
+Limpeza & 1,100 & 10\% & 2 \\ \hline
+Administrativo & x & 15\% & 3 \\ \hline
+Produção & 2,400 & 16\% & 4 \\ \hline
+Vendas & 2,600 & 18\% & 1 \\ \hline
+\end{tabular}
+\end{center}
+
+Ele sabia que, após o reajuste, a média salarial da empresa aumentaria R\$ 303{,}40.
+
+Com base nessas informações, pôde determinar a média salarial do departamento administrativo, que é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 1,700{,}00.
+  \item R\$ 1,750{,}00.
+  \item R\$ 1,800{,}00.
+  \item R\$ 2,000{,}00.
+  \item R\$ 2,100{,}00.
+\end{enumerate}
+\label{qe102}
+\end{blocoquestao}
+% ===== Questão 103 - [Bernoulli/06/2020] - Questão 176 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q176/06/2020]}}\label{qs103}
+A prefeitura de uma cidade realizou uma pesquisa com os turistas com o objetivo de avaliar a infraestrutura oferecida aos visitantes e investir no serviço com classificação mais baixa, sendo destacados cinco serviços: acesso à internet, segurança pública, sinalização turística, telefonia móvel e transporte.
+
+Cabia ao turista dar um conceito de péssimo, ruim, regular, bom ou ótimo, respectivamente, de acordo com a experiência que teve com determinado serviço. Esses dados foram organizados na tabela a seguir, com a porcentagem de pessoas que escolheram cada conceito para os serviços. Para possibilitar a análise, os conceitos de péssimo, ruim, regular, bom e ótimo foram associados, respectivamente, às notas 0, 4, 6, 8 e 10.
+\begin{center}
+\begin{tabular}{|l|c|c|c|c|c|}
+\hline
+\textbf{Conceitos / notas} & \textbf{Péssimo} & \textbf{Ruim} & \textbf{Regular} & \textbf{Bom} & \textbf{Ótimo} \\ \hline
+\textbf{Serviços} & \textbf{0} & \textbf{4} & \textbf{6} & \textbf{8} & \textbf{10} \\ \hline
+Acesso à internet & 6\% & 10\% & 22\% & 36\% & 26\% \\ \hline
+Segurança pública & 4\% & 4\% & 20\% & 40\% & 32\% \\ \hline
+Sinalização turística & 7\% & 6\% & 19\% & 35\% & 33\% \\ \hline
+Telefonia móvel & 4\% & 7\% & 30\% & 34\% & 25\% \\ \hline
+Transporte & 5\% & 6\% & 20\% & 42\% & 27\% \\ \hline
+\end{tabular}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: www.observatorioturismo.ms.gov.br. Acesso em: 15 abr. 2020 (Adaptação).\end{flushright}
+
+Sabe-se que, para determinar o serviço com classificação mais baixa, a prefeitura analisará a média ponderada de todos os serviços e investirá naquele com a menor média ponderada. Além disso, todas as pessoas que participaram da pesquisa atribuíram apenas uma nota para cada serviço e avaliaram todos os serviços.
+
+Após analisar os dados, em qual serviço a prefeitura deverá investir?
+
+\begin{enumerate}[label=\Alph*)]
+  \item Acesso à internet.
+  \item Segurança pública.
+  \item Sinalização turística.
+  \item Telefonia móvel.
+  \item Transporte.
+\end{enumerate}
+\label{qe103}
+\end{blocoquestao}
+% ===== Questão 104 - [Bernoulli/07/2020] - Questão 164 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q164/07/2020]}}\label{qs104}
+Para comemorar o dia da \textit{pizza} em 10 de julho de 2020, uma pizzaria anunciou que o preço da \textit{pizza} seria apenas em função do tamanho dela, não levando em consideração o sabor ou os acréscimos que o cliente pedisse. Sabe-se que nessa pizzaria há quatro tamanhos distintos de \textit{pizza}: pequena, média, grande e extragrande.
+
+Na tabela a seguir, têm-se os valores cobrados por cada tamanho de \textit{pizza} e a quantidade de cada uma vendida no dia 10 de julho por essa pizzaria.
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Tamanho} & \textbf{Pequena} & \textbf{Média} & \textbf{Grande} & \textbf{Extragrande} \\ \hline
+\textbf{Preço} & R\$ 8{,}00 & R\$ 15{,}50 & R\$ 24{,}50 & R\$ 37{,}00 \\ \hline
+\textbf{Nº de vendas} & 13 & 12 & 10 & 5 \\ \hline
+\end{tabular}
+\end{center}
+
+De acordo com as informações apresentadas, o valor médio de cada \textit{pizza} vendida naquele dia foi igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 11{,}75.
+  \item R\$ 14{,}50.
+  \item R\$ 18{,}00.
+  \item R\$ 20{,}00.
+  \item R\$ 21{,}25.
+\end{enumerate}
+\label{qe104}
+\end{blocoquestao}
+% ===== Questão 105 - [Bernoulli/07/2020] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q168/07/2020]}}\label{qs105}
+Augusto é um trabalhador autônomo, cujo salário mensal varia ao longo do ano. Em 2014, ele recebeu R\$ 1,000{,}00 por mês durante 6 meses; R\$ 1,200{,}00 por mês durante 4 meses e R\$ 1,500{,}00 por mês nos demais meses desse ano.
+
+De acordo com as informações, o salário mensal médio de Augusto em 2014 foi de
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 1,050{,}00.
+  \item R\$ 1,100{,}00.
+  \item R\$ 1,150{,}00.
+  \item R\$ 1,200{,}00.
+  \item R\$ 1,250{,}00.
+\end{enumerate}
+\label{qe105}
+\end{blocoquestao}
+% ===== Questão 106 - [Bernoulli/08/2020] - Questão 178 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q178/08/2020]}}\label{qs106}
+Em um determinado espaço cultural, há dois setores I e II, sendo que em ambos os setores são admitidos ingressos de meia-entrada, ou seja, com a metade do valor do ingresso do tipo inteira. A tabela a seguir apresenta o valor da inteira para cada setor e as quantidades de ingressos vendidos em cada modalidade para o \textit{show} de uma banda.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\multirow{2}{*}{\textbf{Setor}} & \multirow{2}{*}{\textbf{Valor inteira}} & \multicolumn{2}{c|}{\textbf{Quantidade de ingressos vendidos}} \\ \cline{3-4}
+ & & \textbf{Inteira} & \textbf{Meia-entrada} \\ \hline
+\textbf{I} & R\$ 100{,}00 & 500 & 100 \\ \hline
+\textbf{II} & R\$ 160{,}00 & 350 & 50 \\ \hline
+\end{tabular}
+\end{center}
+
+Dessa maneira, o valor médio pago por ingresso para esse \textit{show} foi igual a:
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 109{,}00
+  \item R\$ 115{,}00
+  \item R\$ 124{,}00
+  \item R\$ 130{,}00
+  \item R\$ 136{,}00
+\end{enumerate}
+\label{qe106}
+\end{blocoquestao}
+% ===== Questão 107 - [Bernoulli/Extra I/2020] - Questão 139 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q139/Extra I/2020]}}\label{qs107}
+Um cálculo matemático computa a quantidade de calorias perdidas em alguns exercícios usando a média ponderada do tempo de exercício com utilização de peso pela massa dos pesos, em quilograma.
+
+Em uma academia, dois atletas se exercitam usando pesos. O primeiro deles fez três desses exercícios, durante 19 min, 10 min e 15 min, usando os pesos de 5 kg, 10 kg e 15 kg, respectivamente. Já o outro atleta fez a mesma ordem de atividades, porém durante 20 min, 11 min e 12 min, e usando os pesos de 5 kg, 10 kg e 15 kg, respectivamente.
+
+O atleta que perdeu menos calorias obteve a média ponderada para os cálculos de calorias gastas igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 14.
+  \item 13.
+  \item 12.
+  \item 10.
+  \item 9.
+\end{enumerate}
+\label{qe107}
+\end{blocoquestao}
+% ===== Questão 108 - [Bernoulli/Extra II/2020] - Questão 154 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q154/Extra II/2020]}}\label{qs108}
+O valor de aluguel de uma loja em uma determinada região comercial depende do comprimento das fachadas que dão acesso à loja e da rua em que essas fachadas se situam. O mapa a seguir ilustra as três lojas retangulares que compõem um empreendimento, lojas 1, 2 e 3. O acesso à loja 1 é feito por meio das ruas B e C, a loja 2 tem entradas pela avenida A e pela rua C, e a loja 3 pode ser acessada pela avenida A e pela rua B.
+
+\begin{center}
+  \includegraphics[width=0.55\linewidth]{figuras/Bernoulli-Extra-II-2020-q154-enunciado.png}
+\end{center}
+
+Sabe-se que o aluguel mensal das lojas nessa região é dado por $V=500\cdot M$, em que $M=\dfrac{c_1\cdot p_1+c_2\cdot p_2+c_3\cdot p_3}{p_1+p_2+p_3}$ é a média ponderada do comprimento (c) de cada fachada que dá acesso à loja com pesos (p) dependendo das ruas que dão acesso a ela, sendo que a avenida A tem peso 3, a rua B tem peso 1 e a rua C tem peso 2. Quando uma rua não dá acesso a uma loja, o produto $c\cdot p$ é considerado nulo no cálculo do aluguel, mas o peso no denominador não é desconsiderado.
+
+Considerando que as lojas 1, 2 e 3 estão alugadas de acordo com o valor de aluguel das lojas dessa região e desconsiderando outros valores, o dono do empreendimento que compõe essas lojas recebe mensalmente o valor referente aos aluguéis de
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 10,500{,}00.
+  \item R\$ 17,750{,}00.
+  \item R\$ 63,000{,}00.
+  \item R\$ 108,000{,}00.
+  \item R\$ 159,000{,}00.
+\end{enumerate}
+\label{qe108}
+\end{blocoquestao}
+% ===== Questão 109 - [Poliedro/Digital 02/2020] - Questão 63 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q63/Digital 02/2020]}}\label{qs109}
+Em certa escola do Ensino Médio, o professor de Língua Portuguesa da 3ª série instituiu quatro avaliações no 4º bimestre: um trabalho com peso 15\%, um segundo trabalho com peso 20\%, uma prova objetiva com peso 25\% e uma prova dissertativa com peso 40\%, sendo que cada avaliação tem pontuação variando de zero até dez. Para não ficar em recuperação bimestral nessa disciplina, o aluno precisa conquistar, no mínimo, 6{,}0 pontos. Um dos alunos fez o 1º trabalho, o 2º trabalho e a prova objetiva, tendo pontuações, respectivamente, iguais a 4{,}0, 5{,}0 e 6{,}0.
+
+Para que esse aluno não fique em recuperação no 4º bimestre, ele precisa conseguir, na prova dissertativa, no mínimo
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2{,}90.
+  \item 7{,}00.
+  \item 7{,}25.
+  \item 7{,}50.
+  \item 9{,}00.
+\end{enumerate}
+\label{qe109}
+\end{blocoquestao}
+% ===== Questão 110 - [Poliedro/Digital 02/2020] - Questão 81 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q81/Digital 02/2020]}}\label{qs110}
+Cinco operadores de caixa de certo supermercado estão em fase de experiência e, durante 90 dias trabalhados, foram anotadas as quantidades de vezes em que se verificaram erros de contabilidade cometidos por algum deles no final do expediente. A tabela a seguir apresenta os resultados dos 90 dias avaliados.
+\begin{center}
+\begin{tabular}{|p{6cm}|c|}
+\hline
+\textbf{\centering Nº de operadores que apresentaram erros de contabilidade no final do expediente} & \textbf{Quantidade de dias} \\ \hline
+\centering 0 & 71 \\ \hline
+\centering 1 & 7 \\ \hline
+\centering 2 & 4 \\ \hline
+\centering 3 & 3 \\ \hline
+\centering 4 & 4 \\ \hline
+\centering 5 & 1 \\ \hline
+\end{tabular}
+\end{center}
+
+A média diária de operadores que apresentaram erros de contabilidade no final do expediente, no período considerado, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}17.
+  \item 0{,}50.
+  \item 2{,}37.
+  \item 5{,}00.
+  \item 7{,}50.
+\end{enumerate}
+\label{qe110}
+\end{blocoquestao}
+% ===== Questão 111 - [Poliedro/Digital 03/2020] - Questão 57 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q57/Digital 03/2020]}}\label{qs111}
+Em 2019, uma agência de \textit{marketing} digital investiu, mensalmente, R\$ 12 mil em anúncios veiculados em mídias sociais. No primeiro semestre do ano, a agência pagou, em média, R\$ 60{,}00 por anúncio publicado. Já no segundo semestre, o preço médio pago por anúncio publicado foi R\$ 90{,}00.
+
+No ano de 2019, o valor médio que essa agência pagou por anúncio publicado foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 66{,}00.
+  \item R\$ 72{,}00.
+  \item R\$ 75{,}00.
+  \item R\$ 80{,}00.
+  \item R\$ 84{,}00.
+\end{enumerate}
+\label{qe111}
+\end{blocoquestao}
+% ===== Questão 112 - [Poliedro/Digital 03/2020] - Questão 68 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q68/Digital 03/2020]}}\label{qs112}
+Uma discussão recorrente sobre as leis nacionais refere-se à meia-entrada de ingressos para eventos como \textit{shows} e cinemas. Supondo um novo cenário em que não houvesse meias-entradas nem ingressos promocionais oferecidos em parceria com outras empresas, uma rede de cinemas realizou um estudo para determinar o preço único de ingresso capaz de manter a receita total obtida com as vendas de ingressos em três categorias distintas: inteira, parceria e meia-entrada. A tabela a seguir, utilizada nesse estudo, apresenta as porcentagens de ingressos vendidos por essa rede em cada categoria e os seus respectivos preços.
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Categoria} & \textbf{Porcentagem} & \textbf{Preço (R\$)} \\ \hline
+Inteira & 50\% & 40{,}00 \\ \hline
+Parceria & 20\% & 25{,}00 \\ \hline
+Meia-entrada & 30\% & 20{,}00 \\ \hline
+\end{tabular}
+\end{center}
+
+Qual foi o preço único, em real, sugerido pelo estudo?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 26{,}5
+  \item 27{,}0
+  \item 28{,}0
+  \item 31{,}0
+  \item 31{,}5
+\end{enumerate}
+\label{qe112}
+\end{blocoquestao}
+% ===== Questão 113 - [Poliedro/Digital 05/2020] - Questão 149 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q149/Digital 05/2020]}}\label{qs113}
+Certa empresa de tecnologia realizou uma pesquisa com uma amostra de 150 pessoas com determinado perfil a fim de estimar uma média de quantos dispositivos com acesso à internet essas pessoas possuem. Os dispositivos considerados foram celular, computador e \textit{tablet}, incluindo múltiplos itens de um mesmo tipo. Os resultados são apresentados na tabela a seguir.
+
+\begin{center}
+{\small
+\begin{tabular}{|c|c|}
+\hline
+\textbf{\shortstack{Quantidade de dispositivos com\\acesso à internet por pessoa}} & \textbf{\shortstack{Quantidade\\de pessoas}} \\ \hline
+0 & 10 \\ \hline
+1 & 25 \\ \hline
+2 & 89 \\ \hline
+3 & 17 \\ \hline
+4 & 6 \\ \hline
+5 & 2 \\ \hline
+6 & 1 \\ \hline
+\end{tabular}}
+\end{center}
+
+Na amostra pesquisada, a média de dispositivos com acesso à internet por pessoa é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2{,}10.
+  \item 1{,}96.
+  \item 0{,}93.
+  \item 0{,}15.
+  \item 0{,}14.
+\end{enumerate}
+\label{qe113}
+\end{blocoquestao}
+% ===== Questão 114 - [SAS/01/2020] - Questão 175 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q175/01/2020]}}\label{qs114}
+Uma empresa do ramo de mineração possui um quadro de funcionários composto por 2,000 trabalhadores, dos quais 200 são mineradores. A média salarial mensal dos mineradores é de R\$ 1,700{,}00, enquanto a dos funcionários não mineradores é de R\$ 2,000{,}00.
+
+O setor financeiro da empresa estuda a possibilidade de conceder um aumento a todos os funcionários. Para isso, é necessário considerar, entre outros fatores, o gasto anual com o pagamento dos trabalhadores.
+
+Desconsiderando o 13\textsuperscript{o} salário e outros benefícios, o valor médio que essa empresa gasta, anualmente, com o pagamento de salário do quadro de funcionários é
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 3,700,000{,}00.
+  \item R\$ 3,940,000{,}00.
+  \item R\$ 44,400,000{,}00.
+  \item R\$ 47,280,000{,}00.
+  \item R\$ 48,840,000{,}00.
+\end{enumerate}
+\label{qe114}
+\end{blocoquestao}
+% ===== Questão 115 - [SAS/01/2020] - Questão 176 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q176/01/2020]}}\label{qs115}
+Em uma universidade, o cálculo da nota final (NF) de uma disciplina corresponde à média de duas notas parciais, N\textsubscript{1} e N\textsubscript{2}, que possuem pesos 2 e 3, respectivamente.
+
+Durante o semestre, o professor de uma disciplina de Matemática dessa universidade realiza três avaliações, cujas notas são A\textsubscript{1}, A\textsubscript{2} e A\textsubscript{3}. A nota da segunda avaliação (A\textsubscript{2}) é utilizada como ``curinga'', pois pode ser computada no cálculo de N\textsubscript{1} ou no de N\textsubscript{2}, de acordo com as seguintes situações.
+
+Situação I -- Se A\textsubscript{2} for utilizada no cálculo de N\textsubscript{1}, N\textsubscript{1} será a média aritmética simples de A\textsubscript{1} e A\textsubscript{2}, e N\textsubscript{2} será igual a A\textsubscript{3};
+
+Situação II -- Se A\textsubscript{2} for utilizada no cálculo de N\textsubscript{2}, N\textsubscript{1} será igual a A\textsubscript{1}, e N\textsubscript{2} será a média aritmética simples de A\textsubscript{2} e A\textsubscript{3}.
+
+Um estudante dessa disciplina obteve as notas 8{,}0, 6{,}0 e 7{,}5 nas avaliações A\textsubscript{1}, A\textsubscript{2} e A\textsubscript{3}, respectivamente.
+
+Sabendo que, entre as duas situações citadas, o professor escolhe sempre a mais vantajosa para o aluno, a nota final (NF) obtida por esse estudante foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item 7{,}25.
+  \item 7{,}30.
+  \item 7{,}70.
+  \item 7{,}75.
+  \item 7{,}80.
+\end{enumerate}
+\label{qe115}
+\end{blocoquestao}
+% ===== Questão 116 - [SAS/02/2020] - Questão 150 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q150/02/2020]}}\label{qs116}
+No Brasil, a evasão escolar é um problema que afeta tanto a rede pública quanto a rede privada de ensino. As causas da evasão escolar são complexas e variadas, por isso encontrar soluções para essa situação é um grande desafio para os gestores de ensino no país. Uma política que boa parte das instituições de ensino adota é a criação de uma comissão interna de acompanhamento e êxito dos discentes. Essa comissão é responsável por monitorar a frequência e o rendimento dos alunos. Caso seja detectada alguma situação de risco de evasão, a comissão informa aos setores competentes da instituição para que sejam avaliadas medidas que atenuem ou eliminem o risco.
+
+A comissão de certa escola realizou um levantamento em que se identifica a quantidade de alunos com risco de evasão por turma, e os dados obtidos foram compilados na tabela a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{\begin{tabular}[c]{@{}c@{}}Quantidade de alunos\\identificados com risco\\de evasão\end{tabular}} & \textbf{\begin{tabular}[c]{@{}c@{}}Quantidade de\\turmas\end{tabular}} \\ \hline
+1 & 1 \\ \hline
+2 & 5 \\ \hline
+3 & 4 \\ \hline
+4 & 2 \\ \hline
+5 & 4 \\ \hline
+6 & 4 \\ \hline
+\end{tabular}
+\end{center}
+
+A média aritmética da quantidade de alunos em risco de evasão por turma é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3{,}33.
+  \item 3{,}50.
+  \item 3{,}57.
+  \item 3{,}60.
+  \item 3{,}75.
+\end{enumerate}
+\label{qe116}
+\end{blocoquestao}
+% ===== Questão 117 - [SAS/04/2020] - Questão 152 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q152/04/2020]}}\label{qs117}
+Uma microempresa especializada em venda de \textit{smartphones} estuda a possibilidade de abertura de uma loja filial em uma determinada região. O analista de pesquisa de mercado dessa microempresa propôs a realização de uma pesquisa com 250 habitantes locais a fim de estimar a média de \textit{smartphones} consumidos. A tabela a seguir mostra os resultados obtidos.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Quantidade de \textit{smartphones} por pessoa} & \textbf{Quantidade de pessoas} \\ \hline
+0 & 10 \\ \hline
+1 & 162 \\ \hline
+2 & 56 \\ \hline
+3 & 18 \\ \hline
+4 & 3 \\ \hline
+5 & 1 \\ \hline
+\end{tabular}
+\end{center}
+
+De acordo com a pesquisa realizada, a média de \textit{smartphone} consumido por habitante é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}0600.
+  \item 0{,}0625.
+  \item 0{,}9600.
+  \item 1{,}3800.
+  \item 1{,}4375.
+\end{enumerate}
+\label{qe117}
+\end{blocoquestao}
+% ===== Questão 118 - [Bernoulli/03/2019] - Questão 154 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q154/03/2019]}}\label{qs118}
+Algumas universidades do Brasil estabelecem um pequeno, mas interessante, percentual de vagas para o Processo Seletivo Seriado, no qual se divide o conteúdo do Ensino Médio em três módulos, que são aplicados ao final de cada ano letivo, de acordo com a etapa de aprendizagem a qual o aluno esteja cursando. Para se candidatar à vaga pelo programa, é preciso participar de todos os módulos.
+
+O processo conta com provas objetivas e discursivas. Os módulos I, II e III valem 100 pontos cada um e possuem peso 2, 3 e 5, respectivamente. A escolha pelo curso deve ser indicada no módulo III, e a nota final é dada pela média ponderada obtida nos 3 módulos.
+
+Se uma aluna participou do processo corretamente, sem repetir nenhum módulo do Ensino Médio, e obteve 50 pontos no módulo I, 60 pontos no módulo II e 70 pontos no módulo III, qual a sua pontuação final?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 18{,}0
+  \item 63{,}0
+  \item 65{,}5
+  \item 80{,}0
+  \item 180{,}0
+\end{enumerate}
+\label{qe118}
+\end{blocoquestao}
+% ===== Questão 119 - [Bernoulli/03/2019] - Questão 156 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q156/03/2019]}}\label{qs119}
+Observe a tabela a seguir, em que estão representadas as notas de um candidato ao curso de Matemática de uma universidade, nas provas de Matemática, Física e Química.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Provas} & Matemática & Física & Química \\ \hline
+\textbf{Notas} & 8 & 2 & 5 \\ \hline
+\end{tabular}
+\end{center}
+
+Considere que cada prova possua um peso diferente, sendo eles iguais a 1, 2 ou 3, não necessariamente nessa ordem. Atribuindo esses pesos às provas, pode-se obter a maior nota média possível, denotada por M, e a menor nota média possível, denotada por m.
+
+O valor da diferença M -- m é exatamente igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}0.
+  \item 1{,}5.
+  \item 2{,}0.
+  \item 2{,}5.
+  \item 3{,}0.
+\end{enumerate}
+\label{qe119}
+\end{blocoquestao}
+% ===== Questão 120 - [Bernoulli/04/2019] - Questão 172 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q172/04/2019]}}\label{qs120}
+Um professor, antes de entregar as notas das provas de uma turma, explicou que a média de um conjunto de valores numéricos é dada somando todos os valores obtidos nelas e dividindo o resultado pelo número de elementos somados.
+
+Completou afirmando que nessa turma havia 30 homens e 20 mulheres, e a média das notas das mulheres era 8 e a dos homens 7 (a prova valia 10 pontos). Ele finalizou perguntando qual seria a média da turma.
+
+Com base nos dados fornecidos pelo professor, os alunos disseram corretamente que a média da turma é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 7{,}2.
+  \item 7{,}3.
+  \item 7{,}4.
+  \item 7{,}5.
+  \item 7{,}6.
+\end{enumerate}
+\label{qe120}
+\end{blocoquestao}
+% ===== Questão 121 - [Bernoulli/05/2019] - Questão 169 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q169/05/2019]}}\label{qs121}
+O dono de uma academia, no início do mês, levantou alguns dados entre os clientes de seu estabelecimento, constatando que:
+\begin{itemize}
+  \item O número de mulheres é o dobro do de homens;
+  \item A média das massas das mulheres é de 60 kg;
+  \item A média das massas dos homens é de 72 kg.
+\end{itemize}
+De acordo com as informações, a média das massas de todos os clientes dessa academia, em kg, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 60.
+  \item 62.
+  \item 64.
+  \item 66.
+  \item 68.
+\end{enumerate}
+\label{qe121}
+\end{blocoquestao}
+% ===== Questão 122 - [Poliedro/04/2018] - Questão 73 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q73/04/2018]}}\label{qs122}
+Em uma universidade, as mulheres representam 57\% da totalidade dos estudantes. Sabendo que a média aritmética das idades das estudantes do sexo feminino dessa universidade é de 22 anos e que a dos estudantes do sexo masculino é de 24, pode-se afirmar que a idade média, considerando a totalidade dos alunos, dos estudantes dessas instituições é de:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 22{,}50.
+  \item 22{,}68.
+  \item 22{,}86.
+  \item 23{,}00.
+  \item 23{,}14.
+\end{enumerate}
+\label{qe122}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Média Ponderada}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & C & 2 & B & 3 & A & 4 & C & 5 & A \\ \cline{1-10}
+6 & C & 7 & B & 8 & C & 9 & C & 10 & B \\ \cline{1-10}
+11 & C & 12 & B & 13 & C & 14 & B & 15 & C \\ \cline{1-10}
+16 & C & 17 & B & 18 & C & 19 & D & 20 & D \\ \cline{1-10}
+21 & D & 22 & D & 23 & B & 24 & A & 25 & B \\ \cline{1-10}
+26 & E & 27 & A & 28 & C & 29 & C & 30 & B \\ \cline{1-10}
+31 & A & 32 & B & 33 & D & 34 & B & 35 & C \\ \cline{1-10}
+36 & C & 37 & C & 38 & C & 39 & E & 40 & D \\ \cline{1-10}
+41 & C & 42 & E & 43 & D & 44 & B & 45 & C \\ \cline{1-10}
+46 & A & 47 & B & 48 & B & 49 & A & 50 & A \\ \cline{1-10}
+51 & C & 52 & E & 53 & C & 54 & D & 55 & B \\ \cline{1-10}
+56 & C & 57 & C & 58 & E & 59 & D & 60 & B \\ \cline{1-10}
+61 & B & 62 & D & 63 & D & 64 & D & 65 & A \\ \cline{1-10}
+66 & D & 67 & C & 68 & A & 69 & C & 70 & B \\ \cline{1-10}
+71 & A & 72 & B & 73 & E & 74 & E & 75 & C \\ \cline{1-10}
+76 & B & 77 & B & 78 & B & 79 & B & 80 & B \\ \cline{1-10}
+81 & D & 82 & D & 83 & D & 84 & B & 85 & D \\ \cline{1-10}
+86 & B & 87 & B & 88 & E & 89 & B & 90 & E \\ \cline{1-10}
+91 & B & 92 & A & 93 & D & 94 & A & 95 & E \\ \cline{1-10}
+96 & E & 97 & B & 98 & B & 99 & D & 100 & C \\ \cline{1-10}
+101 & E & 102 & C & 103 & A & 104 & C & 105 & C \\ \cline{1-10}
+106 & B & 107 & B & 108 & A & 109 & C & 110 & B \\ \cline{1-10}
+111 & B & 112 & D & 113 & B & 114 & D & 115 & B \\ \cline{1-10}
+116 & E & 117 & D & 118 & B & 119 & C & 120 & C \\ \cline{1-10}
+121 & C & 122 & C \\ \cline{1-4}
+\end{longtable}
+
+
+\end{document}

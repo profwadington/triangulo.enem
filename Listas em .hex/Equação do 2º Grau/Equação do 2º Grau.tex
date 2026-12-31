@@ -1,0 +1,884 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{noto}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Equação do 2º Grau - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Bernoulli/04/2026] - Questão 164 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q164/04/2026]}}\label{qs1}
+Uma empresa de transporte turístico organiza passeios em micro-ônibus, fretados no valor de R\$ 2\,400{,}00 por veículo, independentemente da quantidade de passageiros, desde que não seja ultrapassada a capacidade máxima estabelecida. Em um estudo de planejamento, a empresa observou que, se o grupo tiver 8 passageiros a mais que o inicialmente previsto, mantendo o valor total de R\$ 2\,400{,}00, o preço pago por pessoa diminui R\$ 25{,}00.
+
+Sabendo que o valor total arrecadado permanece o mesmo, o número de passageiros inicialmente previsto para o grupo é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12.
+  \item 16.
+  \item 24.
+  \item 28.
+  \item 32.
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [Bernoulli/07/2026] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q142/07/2026]}}\label{qs2}
+Para a análise do solo de uma região, um grupo de pesquisadores delimitou uma área para recolher amostras na forma de um quadrado de lado 5 metros. É comum, nesse tipo de estudo, refinar a área de amostras, isto é, demarcar uma área menor dentro da região já delimitada, reduzindo a área a ser pesquisada. Esse grupo de pesquisadores, para refinar o estudo, demarcou um outro quadrado dentro da área delimitada, conforme mostra a imagem a seguir:
+
+\begin{center}
+  \includegraphics[width=9.1cm]{figuras/Bernoulli-07-2026-q142-enunciado.png}
+\end{center}
+
+Sabe-se que, nesse refinamento feito por esse grupo de pesquisadores, a área do quadrado menor é 17 m$^2$, e a área que não entrará no estudo é composta por quatro triângulos iguais que possuem o menor lado de medida $x$ metros.
+
+De acordo com o exposto, a medida $x$ do menor lado dos triângulos, em metro, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 2.
+  \item 3.
+  \item 4.
+  \item 5.
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+
+% ===== Questão 3 - [Poliedro/05/2026] - Questão 177 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q177/05/2026]}}\label{qs3}
+Um atleta amador que mora a 20 km do local de trabalho começou a fazer o percurso de ida correndo, sempre saindo de casa no mesmo horário e percorrendo o mesmo trajeto. Com o passar dos dias, ele notou que estava chegando ao trabalho cada vez mais cedo. Em poucas semanas, a velocidade média do atleta para esse percurso já estava 1 km/h maior, reduzindo em 5 minutos o tempo que ele levava para chegar ao trabalho quando começou a correr.
+
+Quanto tempo esse atleta demorou para chegar ao trabalho na primeira vez em que fez esse percurso correndo?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1 hora e 10 minutos.
+  \item 1 hora e 15 minutos.
+  \item 1 hora e 16 minutos.
+  \item 1 hora e 20 minutos.
+  \item 1 hora e 25 minutos.
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+
+% ===== Questão 4 - [Somos/04/2026] - Questão 147 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q147/04/2026]}}\label{qs4}
+Uma banca examinadora de concurso dispõe de 1\,200 questões de Matemática que foram distribuídas igualmente em provas para a realização de testagem dos respectivos níveis de dificuldade. Após a primeira montagem, a quantidade de tipos de prova foi reduzida em cinco, ocasionando o acréscimo de oito questões em cada uma.
+
+Seguindo a solicitação, a impressão de cada prova terá
+
+\begin{enumerate}[label=\Alph*)]
+  \item 25 questões.
+  \item 30 questões.
+  \item 35 questões.
+  \item 38 questões.
+  \item 48 questões.
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+
+% ===== Questão 5 - [SAS/04/2026] - Questão 171 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q171/04/2026]}}\label{qs5}
+Um galpão tem uma cobertura em forma de laje retangular de 40 m de comprimento por 30 m de largura. Será instalada uma faixa técnica de largura uniforme ao redor de toda a borda dessa laje, destinada à circulação para manutenção. A região central restante será utilizada para a implantação de uma área verde para auxiliar a regulação térmica do local, cujo orçamento permite a instalação de uma região de até 600 m$^{2}$.
+
+Para aproveitar integralmente o orçamento disponível, qual deve ser o perímetro externo, em metro, da área verde?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 50
+  \item 60
+  \item 100
+  \item 120
+  \item 140
+\end{enumerate}
+\label{qe5}
+\end{blocoquestao}
+
+% ===== Questão 6 - [Bernoulli/06/2025] - Questão 164 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q164/06/2025]}}\label{qs6}
+Em um experimento controlado, foi elaborada uma solução química que deveria ter sua reação monitorada. Essa reação causa uma variação da pressão do sistema interno seguindo a função f(x) = 2x$^{2}$ – 35x + 125, sendo f(x) a variação de pressão em cPa (centipascal) em função do tempo x em minuto, entre os tempos de 2 a 15 minutos, contados a partir do início da reação. É de interesse dos pesquisadores responsáveis pelo experimento estudar os momentos em que a pressão do sistema interno é igual a 17 cPa, de modo que eles realizarão medições específicas nos momentos em que isso acontece.
+
+Contando a partir do início da reação, o primeiro momento em que a medição específica deve ser realizada, em minuto, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3{,}5.
+  \item 4{,}0.
+  \item 5{,}0.
+  \item 12{,}5.
+  \item 13{,}5.
+\end{enumerate}
+\label{qe6}
+\end{blocoquestao}
+
+% ===== Questão 7 - [Poliedro/01/2025] - Questão 138 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q138/01/2025]}}\label{qs7}
+Um painel com a logomarca de uma clínica odontológica será instalado na fachada do prédio dessa empresa. Sabe-se que a curva que representa a arte dessa logo é descrita pela função y = 4x$^{4}$ – 4x$^{2}$, como mostra o gráfico a seguir.
+
+\begin{center}
+  \includegraphics[width=8.1cm]{figuras/Poliedro-01-2025-q138-enunciado.png}
+\end{center}
+
+De acordo com o projeto, os parafusos de fixação do painel serão posicionados nos pontos que representam as raízes dessa função, sendo um parafuso em cada ponto. Quantos parafusos serão utilizados na fixação do painel?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2
+  \item 3
+  \item 4
+  \item 5
+  \item 6
+\end{enumerate}
+\label{qe7}
+\end{blocoquestao}
+
+% ===== Questão 8 - [Somos/06/2025] - Questão 152 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q152/06/2025]}}\label{qs8}
+Um terreno apresenta, inicialmente, comprimento e largura iguais entre si, sendo ambas as dimensões designadas por X (observe a figura a seguir), em metros. Visando à construção de um prédio nesse terreno, para se conseguir mais espaço, sua largura será aumentada de A = 8 m, ao passo que seu comprimento será aumentado de B, de modo que a área disponível para a execução da obra de construção civil será a máxima possível. Tendo em consideração limitações relacionadas à incorporação de partes dos terrenos vizinhos, cálculos indicaram que a área máxima do terreno deverá ser igual a 313 m$^{2}$, o que dita de quanto será o aumento B aplicado ao comprimento do terreno.
+
+\begin{center}
+  \includegraphics[width=11.1cm]{figuras/Somos-06-2025-q152-enunciado.png}
+\end{center}
+
+Qual é o valor de X, em metros?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 21
+  \item 29
+  \item 37
+  \item 66
+  \item 95
+\end{enumerate}
+\label{qe8}
+\end{blocoquestao}
+
+% ===== Questão 9 - [Bernoulli/04/2024] - Questão 172 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q172/04/2024]}}\label{qs9}
+A Taxa Interna de Retorno (TIR) é uma taxa de desconto hipotética, calculada a partir de uma projeção de fluxo de caixa (previsão de receitas geradas por um investimento ao longo de determinado período) quando se considera que seu Valor Presente Líquido (VPL) é igual a zero. Na prática, ela é usada por investidores para indicar se um projeto é viável ou não.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://warren.com.br\textgreater{}. Acesso em: 6 fev. 2024 (Adaptação).\end{flushright}
+
+A fim de calcular a TIR de um investimento, foi utilizado o VPL descrito pela seguinte expressão: 1{,}2m$^{2}$ – 4$\alpha$m + 0{,}003 = 0, em que m indica o valor da taxa calculada, na forma decimal, e $\alpha$ é uma constante real. Sabe-se que, para determinado VPL, foi encontrado apenas o valor de 5\% para essa taxa. Com base nessas informações, valor de $\alpha$ nessa expressão é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}030.
+  \item 0{,}025.
+  \item 0{,}012.
+  \item 0{,}008.
+  \item 0{,}002.
+\end{enumerate}
+\label{qe9}
+\end{blocoquestao}
+
+% ===== Questão 10 - [Somos/04/2024] - Questão 141 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q141/04/2024]}}\label{qs10}
+Um colecionador que possui mais de 150 livros, ao organizar seus 16n – 26 exemplares em sua estante, com n prateleiras, percebeu que conseguiria guardar todos os seus livros colocando n + 1 exemplares em cada prateleira e, com isso, lotaria sua estante.
+
+Após organizar todos os livros, lembrou que metade de seus livros eram autografados. Quantos livros autografados esse colecionador possui?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 75
+  \item 91
+  \item 150
+  \item 182
+  \item 200
+\end{enumerate}
+\label{qe10}
+\end{blocoquestao}
+
+% ===== Questão 11 - [Bernoulli/04/2023] - Questão 151 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q151/04/2023]}}\label{qs11}
+Um confeiteiro vai fazer um bolo ornamental, com formato retangular. Ele deseja colocar uma borda de pasta americana em três dimensões desse bolo, como na imagem a seguir.
+
+Borda com pasta americana
+
+com pasta com pasta
+
+\begin{center}
+  \includegraphics[width=9.3cm]{figuras/Bernoulli-04-2023-q151-enunciado.png}
+\end{center}
+
+Sabe-se que as dimensões do bolo são x e y para o comprimento e a largura, respectivamente, e que o estoque de pasta americana que o confeiteiro tem é de 140 cm de borda, ou seja, 2y + x = 140. Adicionalmente, o comprimento do bolo é o maior possível, e a área do topo desse bolo é dada por x . y = 2\,400 cm$^{2}$.
+
+Dessa maneira, a largura que deve ter esse bolo, em centímetro, é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 30.
+  \item 40.
+  \item 60.
+  \item 70.
+  \item 80.
+\end{enumerate}
+\label{qe11}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 12 - [SAS/02/2023] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q168/02/2023]}}\label{qs12}
+Um pequeno investidor havia reservado R\$ 500{,}00 para comprar ações de uma empresa no mês de janeiro. Porém, devido às instabilidades do mercado, a compra precisou ser adiada até o mês de julho, quando se constatou que o preço unitário dessas ações havia sofrido um decréscimo de R\$ 5{,}00. Com o novo preço, o investidor percebeu que, utilizando a mesma quantia reservada, seria possível comprar 5 ações a mais que o planejado inicialmente.
+
+A quantidade de ações compradas em julho em relação à que seria adquirida em janeiro equivale a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 105\%.
+  \item 120\%.
+  \item 125\%.
+  \item 150\%.
+  \item 200\%.
+\end{enumerate}
+\label{qe12}
+\end{blocoquestao}
+
+% ===== Questão 13 - [SAS/03/2023] - Questão 143 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q143/03/2023]}}\label{qs13}
+Com o objetivo de desenvolver as habilidades de oratória de seus alunos, um colégio resolveu promover um clube de debates. Uma das atividades realizadas consistia em debates realizados entre dois estudantes do clube acerca de assuntos que estavam em evidência. Após verificar o total de alunos inscritos nesse clube, o organizador dele estabeleceu que cada participante deveria debater duas vezes com todos os outros, totalizando 600 debates.
+
+A quantidade (x) de inscritos para esse clube pode ser determinada pela equação
+
+\begin{enumerate}[label=\Alph*)]
+  \item x$^{2}$ = 600
+  \item 2x = 600
+  \item x$^{2}$ – x – 600 = 0
+  \item x$^{2}$ – x – 1\,200 = 0
+  \item 2x$^{2}$ – 2x – 600 = 0
+\end{enumerate}
+\label{qe13}
+\end{blocoquestao}
+
+% ===== Questão 14 - [Bernoulli/03/2022] - Questão 170 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q170/03/2022]}}\label{qs14}
+Para a finalização de uma peça de roupa, uma costureira precisa costurar um forro quadrado de lado x metros nessa peça. Sabe-se que a área desse forro é igual a quatro vezes o valor de uma de suas dimensões e o metro quadrado do tecido para a confecção do forro custa R\$ 2{,}60.
+
+Considerando que a costureira comprou a quantidade exata de tecido para a confecção do forro, o valor que ela gastará com a compra desse tecido é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 10{,}40.
+  \item R\$ 12{,}80.
+  \item R\$ 16{,}00.
+  \item R\$ 20{,}80.
+  \item R\$ 41{,}60.
+\end{enumerate}
+\label{qe14}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 15 - [Bernoulli/03/2022] - Questão 173 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q173/03/2022]}}\label{qs15}
+Em um estádio de futebol, foram realizadas diversas reformas de acordo com as solicitações da federação local. Sabe-se que, em um dos setores desse estádio, havia 40 fileiras com 40 assentos em cada. Após a reforma nesse setor, foram acrescentadas n fileiras e retirados n assentos por fileira, de modo que esse setor ficou com 1\,536 assentos.
+
+Dessa maneira, o número de assentos por fileira nesse setor passou a ser de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 32.
+  \item 38.
+  \item 42.
+  \item 44.
+  \item 48.
+\end{enumerate}
+\label{qe15}
+\end{blocoquestao}
+
+% ===== Questão 16 - [Bernoulli/05/2022] - Questão 164 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q164/05/2022]}}\label{qs16}
+O coeficiente adimensional K é o coeficiente que mede a intensidade do momento fletor solicitante externo de cálculo. Essa etapa de cálculo precede o cálculo das áreas de aço em elementos de concreto armado.
+
+Para calcular o coeficiente adimensional K, utiliza-se a seguinte equação:
+
+$$K = \dfrac{M_{d}}{f_{c} \cdot b \cdot d^{2}}$$
+
+Na expressão, $M_{d}$ é o momento fletor solicitante de cálculo, $f_{c}$ é a resistência à compressão do concreto, b é a base da seção analisada e d é a altura útil.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.tudoengcivil.com.br\textgreater{}. Acesso em: 3 jun. 2022 (Adaptação).\end{flushright}
+
+Em determinada obra de uma laje, um engenheiro não dispunha da altura útil, porém dispunha dos dados a seguir:
+
+\begin{center}
+$b = 27$\\
+$f_{c} = 1$\\
+$K = 44$\\
+$M_{d} = 1\,024$
+\end{center}
+
+De acordo com as informações e sabendo que d é positivo, a altura útil d, em unidade de comprimento, é igual a:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{16}{3}$
+  \item $\dfrac{16}{99}$
+  \item $\dfrac{4\sqrt{33}}{33}$
+  \item $\dfrac{16\sqrt{33}}{99}$
+  \item $\dfrac{32\sqrt{33}}{99}$
+\end{enumerate}
+\label{qe16}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 17 - [Bernoulli/Extra/2022] - Questão 162 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q162/Extra/2022]}}\label{qs17}
+Um engenheiro elaborou o projeto de uma ponte cujos pontos inicial e final do arco são descritos pelas raízes da equação $-x^{2} + 25x - 100 = 0$ e coincidem com o início e o fim da ponte, conforme mostra a imagem a seguir:
+
+\begin{center}
+  \includegraphics[width=9.4cm]{figuras/Bernoulli-Extra-2022-q162-enunciado.png}
+\end{center}
+
+De acordo com o projeto do engenheiro, considerando todas as unidades em metro, a distância entre o início e o fim da ponte é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5 m.
+  \item 15 m.
+  \item 20 m.
+  \item 25 m.
+  \item 125 m.
+\end{enumerate}
+\label{qe17}
+\end{blocoquestao}
+
+% ===== Questão 18 - [Poliedro/01/2022] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q150/01/2022]}}\label{qs18}
+Um vendedor autônomo trabalha vendendo sucos, todos ofertados pelo mesmo preço. Em certo mês, ele obteve R\$ 1\,560{,}00 com a venda de sucos. No mês seguinte, devido a uma alta no preço das frutas, foi preciso aumentar em R\$ 0{,}25 o preço de venda dos sucos, o que levou a uma diminuição de 40 unidades no número de vendas do mês em questão.
+
+Sabendo que o valor obtido com as vendas foi o mesmo em ambos os meses, qual foi o número de sucos vendidos no segundo mês?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 390
+  \item 440
+  \item 480
+  \item 520
+  \item 560
+\end{enumerate}
+\label{qe18}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 19 - [Somos/01/2022] - Questão 165 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q165/01/2022]}}\label{qs19}
+Há 5 anos, Juliana tinha uma dívida de R\$ 2\,850{,}00 que devia ser paga em algumas parcelas de valor fixo. Como estava com algumas dificuldades financeiras, resolveu ir ao banco para renegociar o pagamento, acreditando que iria conseguir um abatimento na dívida. O banco, no entanto, negou qualquer alteração no valor original, mas propôs que fossem aumentadas em 4 o número de parcelas. Ao fazer as contas, Juliana resolveu aceitar, visto que o valor de cada parcela sofreria uma variação de R\$ 40{,}00, e quitou sua dívida conforme o combinado.
+
+Dessa forma, qual a quantidade de parcelas pagas por Juliana?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 11 parcelas.
+  \item 15 parcelas.
+  \item 19 parcelas.
+  \item 23 parcelas.
+  \item 55 parcelas.
+\end{enumerate}
+\label{qe19}
+\end{blocoquestao}
+
+% ===== Questão 20 - [Somos/03/2022] - Questão 154 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q154/03/2022]}}\label{qs20}
+Quase todo mundo que tem um pedaço de terra, quer fazer uma hortinha, criar umas galinhas caipiras... [...]
+
+Em Minas Gerais, com a ajuda de estudantes de veterinária, pequenos criadores estão aprendendo que algumas mudanças no manejo podem fazer uma grande diferença. [...]
+
+O ambiente ideal para abrigar as galinhas deve contar com pelo menos meio metro quadrado de pasto. O galinheiro deve receber cinco aves por metro quadrado.
+
+\begin{flushright}\footnotesize Disponível em: www.g1.globo.com. Acesso em: 16 dez. 2021.\end{flushright}
+
+Um sitiante resolveu construir um galinheiro, seguindo as orientações dos veterinários, para abrigar 100 galinhas. O espaço será retangular com lados medindo X e X + 1 metros. A cerca do galinheiro terá 2 metros de altura e será feita com tela, vendida em metros lineares com 2 metros de largura.
+
+A quantidade mínima de tela necessária para fechar as laterais e o teto desse galinheiro será
+
+\begin{enumerate}[label=\Alph*)]
+  \item 18 m
+  \item 19 m
+  \item 28 m
+  \item 38 m
+  \item 40 m
+\end{enumerate}
+\label{qe20}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 21 - [Somos/03/2022] - Questão 171 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q171/03/2022]}}\label{qs21}
+\textbf{TEXTO I}
+
+A topologia de rede é a forma como você organiza os elementos de uma rede de comunicação. A estrutura topológica pode ser representada física ou logicamente.
+
+\begin{flushright}\footnotesize Disponível em: www.internationalit.com/post/topologia-de-rede-conhe\%C3\%A7a-os-principais-tipos. Acesso em: 20 dez. 2021.\end{flushright}
+
+\textbf{TEXTO II}
+
+Uma topologia de malha pode ser completamente conectada ou parcialmente conectada. Em uma topologia de malha totalmente conectada, cada computador tem uma conexão com todos os outros computadores da rede.
+
+O número de conexões pode ser calculado usando a seguinte fórmula: $\dfrac{n(n-1)}{2}$, em que $n$ é o número de computadores na rede.
+
+\begin{flushright}\footnotesize Disponível em: https://maestrovirtuale.com/topologia-de-malha-recursos-vantagens-desvantagens/. Acesso em: 20 dez. 2021.\end{flushright}
+
+Em uma empresa será montada uma rede na qual a topologia utilizada será de malha totalmente conectada. Para essa empresa, calcula-se que o número máximo de conexões para um bom desempenho seja 21. O número máximo de computadores que podem ser ligados a essa rede é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5.
+  \item 6.
+  \item 7.
+  \item 210.
+  \item 231.
+\end{enumerate}
+\label{qe21}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 22 - [Somos/06/2022] - Questão 174 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q174/06/2022]}}\label{qs22}
+“Número de ouro” ($\phi$) é o nome dado a um valor que aparece com frequência na natureza: na formação das plantas, em obras de arte, na composição das galáxias e até nas proporções corporais dos seres humanos. Os primeiros registros acerca de sua utilização foram feitos ainda na Antiguidade, e sua influência em diversas áreas do conhecimento é tamanha que ele acabou atingindo o status de “mágico” ou “divino”.
+
+De forma geral, duas quantidades, a e b, a > b > 0, são ditas como obedecendo à proporção áurea se vale a seguinte relação:
+
+\[\dfrac{a+b}{a}=\dfrac{a}{b}=\varphi\]
+
+Analogamente, o “ângulo de ouro” é o menor dos dois ângulos criados ao seccionar o comprimento de uma circunferência de acordo com a proporção áurea, como mostra a figura.
+
+\begin{center}
+  \includegraphics[width=4.8cm]{figuras/Somos-06-2022-q174-enunciado.png}
+\end{center}
+
+Se o número de ouro é o valor positivo que equivale ao seu inverso acrescido de uma unidade, quanto mede o ângulo de ouro em graus?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $360(3-\sqrt{5})$
+  \item $180(\sqrt{5}-1)$
+  \item $180(3-\sqrt{5})$
+  \item $\dfrac{1+\sqrt{5}}{2}$
+  \item $\dfrac{1-\sqrt{5}}{2}$
+\end{enumerate}
+\label{qe22}
+\end{blocoquestao}
+
+% ===== Questão 23 - [Poliedro/02/2021] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q145/02/2021]}}\label{qs23}
+Um grupo de vendedores deseja comprar várias unidades de um mesmo produto em um site que oferece frete grátis para compras a partir de R\$ 300{,}00. Para aproveitar o frete grátis, eles fizeram um pedido único, no valor de R\$ 330{,}00, com o total de unidades desejadas pelo grupo. O valor da compra será dividido igualmente entre todos do grupo, de modo que cada um receberá o mesmo número de unidades do produto.
+
+No entanto, após o pedido ser fechado, quatro vendedores desistiram da compra e, para evitar o cancelamento do pedido, os demais concordaram em arcar com o custo total da aquisição, fazendo com que cada um tivesse que pagar R\$ 8{,}00 a mais que o previsto.
+
+A quantidade de vendedores que inicialmente desejavam efetuar a compra era
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10.
+  \item 11.
+  \item 14.
+  \item 15.
+  \item 22.
+\end{enumerate}
+\label{qe23}
+\end{blocoquestao}
+% ===== Questão 24 - [Poliedro/02/2021] - Questão 158 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q158/02/2021]}}\label{qs24}
+Durante o lançamento de um curso de teoria musical \textit{on-line}, o professor responsável por ministrar as aulas divulgou que, além de comprar individualmente o curso, os interessados também poderiam fechar grupos com até N alunos para realizar a compra no valor fixo de R\$ 450{,}00. Desse modo, esperava-se que os próprios interessados em adquirir o curso nessa modalidade de compra buscassem novos alunos para formar os grupos e, assim, reduzir o preço final pago por pessoa.
+
+Considere que, em um grupo inicialmente formado com o número máximo de alunos permitido, cinco integrantes tenham desistido de fazer o curso às vésperas do pagamento dos R\$ 450{,}00, o que aumentou em R\$ 3{,}00 o preço final para cada integrante que permaneceu no grupo de compra.
+
+O número máximo N de alunos permitido na modalidade de compra em grupo era igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 25.
+  \item 27.
+  \item 30.
+  \item 33.
+  \item 35.
+\end{enumerate}
+\label{qe24}
+\end{blocoquestao}
+% ===== Questão 25 - [Poliedro/04/2021] - Questão 141 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q141/04/2021]}}\label{qs25}
+Um retrato foi desenhado em uma tela de pintura com formato retangular e área de 2,400 cm$^2$, e o módulo da diferença entre as medidas de suas duas dimensões equivale a 20 cm. No acabamento do retrato, uma fina moldura metálica, de espessura desprezível e com formato também retangular, foi encaixada rente às bordas da tela, sem folgas.
+
+Qual é a medida, em centímetro, da maior dimensão da moldura metálica utilizada?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 40
+  \item 60
+  \item 80
+  \item 100
+  \item 120
+\end{enumerate}
+\label{qe25}
+\end{blocoquestao}
+% ===== Questão 26 - [Somos/02/2021] - Questão 146 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q146/02/2021]}}\label{qs26}
+Um decorador de eventos utilizou duas placas de madeira, uma no formato retangular e outra no formato triangular, todas de mesma área, na composição da decoração de um palco. As figuras indicam as dimensões, em metros, dessas placas.
+
+\begin{center}
+  \includegraphics[width=6cm]{figuras/Somos-02-2021-q146-enunciado.png}
+\end{center}
+
+A fim de uma decoração iluminada, o decorador utilizará uma fita de \textit{led} na placa retangular. A dimensão dessa fita está representada pela letra y. A quantidade mínima de fita de \textit{led} que ele deverá comprar encontra-se no intervalo
+
+\begin{enumerate}[label=\Alph*)]
+  \item $3<y<5$
+  \item $5<y<6$
+  \item $9<y<11$
+  \item $11<y<13$
+  \item $22<y<24$
+\end{enumerate}
+\label{qe26}
+\end{blocoquestao}
+% ===== Questão 27 - [SAS/02/2021] - Questão 138 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q138/02/2021]}}\label{qs27}
+Um vendedor de pastéis resolveu expandir suas vendas para aplicativos de \textit{delivery}. No primeiro mês, ele arrecadou R\$ 312{,}00 com a venda do seu principal produto. No mês seguinte, devido ao aumento no preço dos ingredientes necessários, ele precisou aumentar o preço desse item em R\$ 0{,}50, o que ocasionou uma redução de 4 unidades no número mensal de vendas.
+
+Sabendo que a arrecadação mensal foi a mesma nos dois meses, quantos pastéis foram vendidos no segundo mês?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 44
+  \item 48
+  \item 52
+  \item 56
+  \item 78
+\end{enumerate}
+\label{qe27}
+\end{blocoquestao}
+% ===== Questão 28 - [SAS/02/2021] - Questão 156 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q156/02/2021]}}\label{qs28}
+O maestro de uma banda marcial organiza os seus músicos em um formato quadrangular, de modo que eles, igualmente espaçados, ocupem filas paralelas aos lados do quadrado que dá forma a banda durante as apresentações, conforme indica a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=4.5cm]{figuras/SAS-02-2021-q156-enunciado.png}
+\end{center}
+
+Em certa apresentação, faltaram 68 músicos; assim, o maestro dividiu os músicos presentes em dois quadrados com 6 músicos a menos em cada fila.
+
+O maior número de integrantes dessa banda marcial que pode ter comparecido à apresentação é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 196.
+  \item 128.
+  \item 100.
+  \item 32.
+  \item 14.
+\end{enumerate}
+\label{qe28}
+\end{blocoquestao}
+% ===== Questão 29 - [SAS/03/2021] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q168/03/2021]}}\label{qs29}
+Durante um treinamento militar, dois projéteis foram lançados simultaneamente de um mesmo ponto, localizado a 120 m do solo, em direção a um alvo, fixado no chão. A trajetória seguida pelos projéteis foi tal que as suas alturas, $H_1$ e $H_2$, medidas em metro a partir do solo, em função do tempo t (em segundo), são descritas pelas seguintes expressões.
+\[H_1=-5t^2+50t+120\qquad H_2=-5t^2+25t+120\]
+
+A diferença, em módulo, entre os tempos que os projéteis demandam para atingir o alvo é, em segundo, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4.
+  \item 5.
+  \item 8.
+  \item 12.
+  \item 20.
+\end{enumerate}
+\label{qe29}
+\end{blocoquestao}
+% ===== Questão 30 - [Bernoulli/04/2020] - Questão 158 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q158/04/2020]}}\label{qs30}
+Ao multiplicar dois números positivos, um dos quais era maior do que o outro em 36 unidades, Joãozinho cometeu um erro, diminuindo 80 unidades no resultado.
+
+Em seguida, com o objetivo de tirar a prova da operação realizada, dividiu o resultado do produto equivocado pelo menor fator da multiplicação inicial e encontrou o quociente 53 e o resto 4.
+
+O valor correto do produto entre os dois números é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1,197
+  \item 1,045
+  \item 1,357
+  \item 1,120
+  \item 1,276
+\end{enumerate}
+\label{qe30}
+\end{blocoquestao}
+% ===== Questão 31 - [Bernoulli/Extra II/2020] - Questão 166 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q166/Extra II/2020]}}\label{qs31}
+Após muitos anos de experiência, os colegas de trabalho Juninho e Thales perceberam que, juntos, conseguiam realizar uma determinada atividade em 6 minutos.
+
+Perceberam também que Juninho, sozinho, devido a algumas limitações, gastaria 5 minutos a mais do que o tempo que Thales gastaria, também sozinho, para executar essa mesma atividade.
+
+Quantos minutos, sozinho, Thales gasta para fazer essa atividade?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 8
+  \item 10
+  \item 12
+  \item 15
+  \item 20
+\end{enumerate}
+\label{qe31}
+\end{blocoquestao}
+% ===== Questão 32 - [Poliedro/Digital 02/2020] - Questão 77 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q77/Digital 02/2020]}}\label{qs32}
+Em uma loja, um aparelho de ar-condicionado, no valor total de R\$ 1,800{,}00, estava à venda por certo número de parcelas fixas, sem acréscimos. Segundo o vendedor, aquele número de parcelas era o máximo que a loja poderia fazer sem acrescentar juros; contudo, o cliente pediu para falar com o gerente, que acabou concedendo o parcelamento em mais duas parcelas, sem aumentar o valor final do aparelho, e cada parcela ficou R\$ 30{,}00 menor que o valor de cada parcela na primeira situação.
+
+Após o acordo com o gerente, a soma dos algarismos do valor que o cliente pagará em cada parcela será igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 3.
+  \item 6.
+  \item 7.
+  \item 9.
+\end{enumerate}
+\label{qe32}
+\end{blocoquestao}
+% ===== Questão 33 - [SAS/01/2020] - Questão 167 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q167/01/2020]}}\label{qs33}
+Uma loja de roupas tem certo número de camisas de um modelo X no estoque. Todas as camisas desse modelo têm o mesmo preço, e o valor total arrecadado com a venda delas seria de R\$ 3,000{,}00. Porém, como as peças já estão paradas no estoque há algum tempo, a loja anunciará uma promoção com desconto de R\$ 10{,}00 no preço de cada camisa. Na condição promocional, se o estoque tivesse 15 camisas a mais e todas fossem vendidas, o valor total apurado com as vendas continuaria sendo de R\$ 3,000{,}00.
+
+O número de camisas do modelo X existentes no estoque da loja é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 50.
+  \item 60.
+  \item 75.
+  \item 285.
+  \item 300.
+\end{enumerate}
+\label{qe33}
+\end{blocoquestao}
+% ===== Questão 34 - [SAS/02/2020] - Questão 167 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q167/02/2020]}}\label{qs34}
+Algumas lojas de médio e pequeno porte costumam formar grupos para realizar compras de grandes lotes de mercadoria diretamente do fabricante. Desse modo, conseguem negociar bons preços, tornando-se competitivas frente a grandes redes de lojas.
+
+Considere que um desses grupos de pequenas lojas realizou um pedido que totalizou R\$ 400,000{,}00, de modo que o valor total foi igualmente dividido pelas lojas que formam o grupo.
+
+Faltando pouco tempo para a data do pagamento, seis lojas desse grupo desistiram da compra e saíram do grupo. Para manter o preço negociado com a fabricante, as demais lojas que permaneceram no grupo aceitaram assumir o custo total da compra, fazendo com que cada uma tivesse que contribuir adicionalmente com R\$ 15,000{,}00.
+
+A quantidade de lojas que formavam o grupo inicialmente era igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10.
+  \item 16.
+  \item 20.
+  \item 26.
+  \item 32.
+\end{enumerate}
+\label{qe34}
+\end{blocoquestao}
+% ===== Questão 35 - [Poliedro/02/2019] - Questão 74 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q74/02/2019]}}\label{qs35}
+Um estudante do Ensino Médio ficou encarregado de comprar, para si e mais alguns de seus colegas, exemplares de um dos livros de leitura obrigatória para o vestibular. O total arrecadado para a compra foi de R\$ 2,400{,}00, valor exato para adquirir um livro para cada um. Porém, na livraria, o estudante ficou sabendo que o vendedor daria R\$ 10{,}00 de desconto por livro, caso ele comprasse 20 livros a mais do que a quantidade que pretendia comprar inicialmente, o que faria com que o valor total da compra, já com o desconto, subisse para R\$ 2,660{,}00. Dessa forma, o estudante decidiu esperar e buscar 20 novos interessados em adquirir o livro, a fim de inteirar a compra com o número necessário de exemplares para que recebessem o desconto.
+
+O desconto dado pelo vendedor proporcionou ao grupo uma economia de
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 200{,}00.
+  \item R\$ 260{,}00.
+  \item R\$ 700{,}00.
+  \item R\$ 760{,}00.
+  \item R\$ 960{,}00.
+\end{enumerate}
+\label{qe35}
+\end{blocoquestao}
+% ===== Questão 36 - [SAS/01/2019] - Questão 178 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q178/01/2019]}}\label{qs36}
+Uma empresa de revestimentos cobra R\$ 18{,}00 por metro linear para a instalação de rodapés e R\$ 40{,}00 por metro quadrado para a instalação de porcelanato. Certo galpão com piso retangular possui apenas uma porta de entrada com 8 m de largura. A empresa de revestimentos foi contratada para instalar, nesse galpão, rodapé e piso porcelanato custando, respectivamente, R\$ 1,836{,}00 e R\$ 28,000{,}00.
+
+O valor absoluto da diferença entre as medidas das duas dimensões do piso desse galpão é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 7.
+  \item 12.
+  \item 15.
+  \item 22.
+  \item 27.
+\end{enumerate}
+\label{qe36}
+\end{blocoquestao}
+% ===== Questão 37 - [Poliedro/03/2018] - Questão 59 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q59/03/2018]}}\label{qs37}
+José tem como função abastecer as prateleiras do supermercado em que trabalha. Certo dia, ele recebeu 36 caixas, cada uma com 12 latas de óleo. Para atender as regras do estabelecimento, independentemente do número de prateleiras a serem usadas, as latas devem estar sempre igualmente distribuídas entre as prateleiras, sem que tenha sobras.
+
+A seção do supermercado onde fica esse tipo de produto possui N prateleiras disponíveis. Então, para se organizar, José guiou-se pela seguinte tabela:
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Nº de prateleiras a serem usadas} & \textbf{Nº de latas de óleo por prateleira} \\ \hline
+N & X \\ \hline
+N -- 2 & X + 18 \\ \hline
+\end{tabular}
+\end{center}
+
+A quantidade de prateleiras disponíveis da seção de óleo do supermercado é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3.
+  \item 6.
+  \item 8.
+  \item 24.
+  \item 50.
+\end{enumerate}
+\label{qe37}
+\end{blocoquestao}
+% ===== Questão 38 - [SAS/01/2018] - Questão 170 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q170/01/2018]}}\label{qs38}
+Em uma análise laboratorial, uma cultura de leveduras cresce de acordo com a função $f(t)=176+t^2$, sendo $t$ o tempo decorrido, em minuto, a partir do início do estudo. Certa quantidade de uma solução nutriente foi adicionada para alimentar as leveduras e decresce de acordo com a função $g(t)=2{,}200-2t-f(t)$.
+
+O tempo mínimo necessário para que a solução nutriente se esgote é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 22 minutos.
+  \item 23 minutos.
+  \item 44 minutos.
+  \item 45 minutos.
+  \item 46 minutos.
+\end{enumerate}
+\label{qe38}
+\end{blocoquestao}
+% ===== Questão 39 - [SAS/04/2018] - Questão 165 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q165/04/2018]}}\label{qs39}
+Um grupo de alunos planejou fazer uma excursão cujo custo era de R\$ 684{,}00. No dia do passeio, todos deveriam contribuir igualmente para arrecadar esse valor, no entanto, na data marcada, dois alunos faltaram, e a arrecadação ficou incompleta. Com isso, foi necessário que cada aluno presente contribuísse com mais R\$ 1{,}00. Desse modo, foi possível completar o custo da excursão.
+
+A quantidade de alunos que contribuíram para custear o passeio foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item 18.
+  \item 19.
+  \item 35.
+  \item 36.
+  \item 38.
+\end{enumerate}
+\label{qe39}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Equação do 2º Grau}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & C & 2 & A & 3 & D & 4 & E & 5 & C \\ \cline{1-10}
+6 & B & 7 & B & 8 & B & 9 & A & 10 & B \\ \cline{1-10}
+11 & A & 12 & C & 13 & C & 14 & E & 15 & A \\ \cline{1-10}
+16 & D & 17 & B & 18 & C & 19 & C & 20 & C \\ \cline{1-10}
+21 & C & 22 & C & 23 & D & 24 & C & 25 & B \\ \cline{1-10}
+26 & C & 27 & B & 28 & B & 29 & A & 30 & A \\ \cline{1-10}
+31 & B & 32 & C & 33 & B & 34 & B & 35 & C \\ \cline{1-10}
+36 & C & 37 & C & 38 & C & 39 & D \\ \cline{1-8}
+\end{longtable}
+
+
+\end{document}

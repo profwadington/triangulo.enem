@@ -1,0 +1,1127 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{noto}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Juros Simples - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Bernoulli/00/2026] - Questão 140 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q140/00/2026]}}\label{qs1}
+Renan está planejando uma viagem de férias com a família. A agência de viagens que ele escolheu para fechar um pacote oferece duas possibilidades de pagamento, à vista ou a prazo. No caso do pagamento a prazo, o total pode ser dividido em prestações até a data da viagem, sendo adotado o regime de juros simples a uma taxa de 2{,}5\% ao mês, sobre o valor total do pacote. Sabe-se que o contrato foi fechado 8 meses antes da realização da viagem e que, segundo as condições do contrato, por ter escolhido o pagamento parcelado, Renan deverá pagar R\$ 10\,800{,}00 de juros.
+
+Dessa maneira, caso tivesse optado pelo pagamento à vista, Renan teria pagado o valor de
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 27\,000{,}00.
+  \item R\$ 37\,800{,}00.
+  \item R\$ 46\,800{,}00.
+  \item R\$ 54\,000{,}00.
+  \item R\$ 64\,800{,}00.
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [Bernoulli/03/2026] - Questão 169 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q169/03/2026]}}\label{qs2}
+Um estudante planeja realizar um programa de intercâmbio cujo custo total é de R\$ 45\,000{,}00. Atualmente, ele possui R\$ 40\,000{,}00 e pretende investir esse dinheiro em uma aplicação que oferece um rendimento, a juros simples, de 2\% ao mês, até que o montante acumulado seja igual a quantia para realizar seu planejamento.
+
+O banco oferece cinco opções de planos de investimento, com diferentes prazos de carência, nas quais não é permitido o resgate antecipado do valor:
+\begin{itemize}
+  \item Opção I: 4 meses;
+  \item Opção II: 5 meses;
+  \item Opção III: 6 meses;
+  \item Opção IV: 7 meses;
+  \item Opção V: 8 meses.
+\end{itemize}
+
+O estudante pretende optar pelo plano que lhe garanta a quantia exata ou superior ao valor do intercâmbio até o fim da aplicação, mas com o menor tempo de resgate possível.
+
+Nessas condições, para atingir seu objetivo, ele deve aderir à opção
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+
+% ===== Questão 3 - [Bernoulli/04/2026] - Questão 162 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q162/04/2026]}}\label{qs3}
+No estado do Goiás, há a Taxa do Agro, imposto que incide sobre as diversas produções agrícolas e que deverá ser revertido em melhorias na infraestrutura desse estado. A tabela a seguir apresenta a alíquota para três produtos distintos:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Produto} & \textbf{Milho} & \textbf{Cana-de-açúcar} & \textbf{Soja} \\ \hline
+\textbf{Alíquota} & 1{,}1\% & 1{,}2\% & 1{,}65\% \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https://g1.globo.com. Acesso em: 28 fev. 2023 (adaptado).\end{flushright}
+
+Um determinado produtor de milho solicitou um empréstimo de R\$ 500\,000{,}00 a um produtor de cana-de-açúcar. Após a negociação, eles combinaram que o pagamento seria realizado após 18 meses, em regime de juros simples, com a taxa mensal igual à taxa da alíquota de maior valor entre estes dois produtores.
+
+Dessa maneira, o valor pago pelo produtor de milho para quitar o empréstimo será de
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 509\,900{,}00.
+  \item R\$ 510\,800{,}00.
+  \item R\$ 599\,000{,}00.
+  \item R\$ 608\,000{,}00.
+  \item R\$ 648\,500{,}00.
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+
+% ===== Questão 4 - [Bernoulli/00/2025] - Questão 138 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q138/00/2025]}}\label{qs4}
+Um ponto-base (pb), geralmente abreviado como 1 pb, corresponde a 0{,}01 ponto percentual, ou seja, 0{,}01\%. Também é chamado de “pip”, “bip”, ou “bp” em inglês. O termo é geralmente usado na comunidade de renda fixa para discutir rendimentos e taxas de juros.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://br.investing.com\textgreater{}. Acesso em: 9 ago. 2022. [Fragmento]\end{flushright}
+
+Carlos iria realizar um empréstimo de R\$ 10\,000{,}00 usando o regime de juros simples a uma taxa de 2{,}0\% ao mês. Porém, ao negociar na assinatura do contrato, ele obteve um desconto na taxa, que foi reduzida em 50 pontos-base. Sabe-se que o empréstimo foi quitado após 12 meses.
+
+Dessa maneira, o valor total pago foi de
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 11\,536{,}00.
+  \item R\$ 11\,800{,}00.
+  \item R\$ 12\,208{,}00.
+  \item R\$ 12\,400{,}00.
+  \item R\$ 13\,000{,}00.
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+
+% ===== Questão 5 - [Bernoulli/03/2025] - Questão 157 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q157/03/2025]}}\label{qs5}
+Uma determinada empresa cobra os atrasos em pagamentos de boletos da seguinte maneira: uma multa de 2\% do valor do boleto em virtude do atraso, mais juros de mora de 1\% ao mês em regime de juros simples atualizado a cada dia, de forma diretamente proporcional à quantidade de dias de atraso. Um cliente pretende verificar o valor a ser pago em um boleto de C reais e com n dias de atraso. Caso necessário, considere o mês comercial com 30 dias. A expressão que melhor indica o valor total a ser pago, nessas condições, é dada por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{C \cdot (6 + n)}{5}$
+  \item $\dfrac{C \cdot (80 + n)}{50}$
+  \item $\dfrac{C \cdot (2 + n)}{100}$
+  \item $\dfrac{C \cdot (60 + n)}{3\,000}$
+  \item $\dfrac{C \cdot (3\,060 + n)}{3\,000}$
+\end{enumerate}
+\label{qe5}
+\end{blocoquestao}
+
+% ===== Questão 6 - [Bernoulli/04/2025] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q155/04/2025]}}\label{qs6}
+Duas irmãs decidiram juntar dinheiro para uma viagem de férias. A primeira investiu R\$ 5\,000{,}00 em uma aplicação que rende juros simples a uma taxa de 1{,}2\% ao mês. Já a segunda guardou R\$ 4\,000{,}00 na sua casa, de modo que essa quantia não seria alterada ao longo do período, mas ambas combinaram que todo o valor acumulado ao final seria somado para pagar os custos da viagem. Após algum tempo, o valor total acumulado pelas duas foi de R\$ 10\,800{,}00.
+
+Ao todo, por quanto tempo o dinheiro da irmã que optou por investir ficou aplicado?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 30 meses.
+  \item 17 meses.
+  \item 10 meses.
+  \item 3 meses.
+  \item 2 meses.
+\end{enumerate}
+\label{qe6}
+\end{blocoquestao}
+
+% ===== Questão 7 - [Bernoulli/04/2025] - Questão 160 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q160/04/2025]}}\label{qs7}
+Jonas trabalha como investidor em um banco e diversifica seus investimentos em ativos de risco (I) e em títulos governamentais (II), que têm retorno quase garantido. Jonas dispõe de determinado capital, que deverá ser integralmente aplicado em apenas um desses dois investimentos.
+
+Os títulos governamentais (II) pagam anualmente uma taxa de juros de R, a juros compostos.
+
+A seguir, se encontra a estimativa do retorno mensal do ativo de risco (I), a juros simples, por dois anos subsequentes, realizada pela equipe de análise de risco do banco:
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Período (2 anos)} & \textbf{Taxa de juros mensal} \\ \hline
+Primeiros dez meses & 0{,}8\% \\ \hline
+11º e 12º meses & 0\% \\ \hline
+Últimos doze meses & 0{,}72\% \\ \hline
+\end{tabular}
+\end{center}
+
+Assim, o retorno sobre o capital investido será maior nos títulos governamentais (II) se, e somente se, a taxa de juros R, transformada em porcentagem, for maior que
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6{,}0.
+  \item 6{,}4.
+  \item 7{,}2.
+  \item 8{,}0.
+  \item 9{,}0.
+\end{enumerate}
+\label{qe7}
+\end{blocoquestao}
+
+% ===== Questão 8 - [Bernoulli/06/2025] - Questão 144 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q144/06/2025]}}\label{qs8}
+Uma lojista precisa investir em material para ajustes em sua loja e, para isso, necessita de um capital de R\$ 15\,000{,}00. Para tanto, ela optou por recorrer a um empréstimo junto a seus familiares, que, conforme acordo, cobrariam juros simples de 2{,}4\% ao mês. Considerando o retorno mensal de seu empreendimento e seus custos operacionais, essa lojista pretende guardar R\$ 1\,500{,}00 ao final de cada mês até juntar o montante total que deve à sua família e quitar, assim, a dívida integralmente, em um pagamento único, o mais rápido possível. Assim, foi feito o empréstimo de capitalização mensal com pagamento previsto para o último dia antes de aumentar o montante, no mês em que for atingido o valor acordado.
+
+O montante que a lojista pagará para quitar o empréstimo será igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 19\,500{,}00.
+  \item R\$ 19\,680{,}00.
+  \item R\$ 20\,040{,}00.
+  \item R\$ 20\,400{,}00.
+  \item R\$ 21\,000{,}00.
+\end{enumerate}
+\label{qe8}
+\end{blocoquestao}
+
+% ===== Questão 9 - [Bernoulli/07/2025] - Questão 172 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q172/07/2025]}}\label{qs9}
+Pretendendo comprar um notebook para uso pessoal e profissional, Carlos encontrou o modelo desejado com as seguintes opções de pagamento:
+
+\begin{itemize}
+  \item Opção 1: à vista por R\$ 5\,000{,}00.
+  \item Opção 2: entrada de R\$ 1\,000{,}00 mais 10 parcelas mensais de R\$ 480{,}00 em juros simples.
+\end{itemize}
+
+Conversando com o gerente da loja, Carlos conseguiu negociar uma forma de pagamento diferente e comprou o notebook. Ele assinou uma promessa de pagamento integral para 5 meses após a compra, mantendo como taxa de juros a mesma taxa cobrada sobre o valor financiado na opção 2, sob regime de juros simples.
+
+O valor da parcela única a ser paga por Carlos, em real, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5\,400.
+  \item 5\,500.
+  \item 5\,800.
+  \item 8\,000.
+  \item 9\,000.
+\end{enumerate}
+\label{qe9}
+\end{blocoquestao}
+
+% ===== Questão 10 - [Evolucional/01/2025] - Questão 172 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q172/01/2025]}}\label{qs10}
+Nos investimentos em renda fixa, o cálculo da remuneração é previamente definido e conhecido desde o momento da aplicação. Quem compra um título de renda fixa empresta dinheiro para alguém e, em troca, espera receber o valor aplicado de volta no futuro, acrescido de juros, sendo este o montante do investimento.
+
+Uma pessoa investiu um valor de R\$ 14,000{,}00 em um investimento de renda fixa, com juros simples, o qual foi referido à taxa de 1\% ao mês, ao longo de um ano. Ao fim do investimento, o montante foi resgatado e ela decidiu reinvestir o valor do montante em um investimento similar, de juros simples, porém nesse a taxa era referida à 2\% ao mês, ao longo de um ano.
+
+\begin{flushright}\footnotesize Disponível em: https://www.infomoney.com.br. Acesso em: 26 abr. 2023 (adaptado).\end{flushright}
+
+Qual é o valor, em real, do montante total obtido ao final dos investimentos?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 15,680{,}00
+  \item 17,360{,}00
+  \item 17,561{,}60
+  \item 19,040{,}00
+  \item 19,443{,}20
+\end{enumerate}
+\label{qe10}
+\end{blocoquestao}
+% ===== Questão 11 - [Bernoulli/00/2024] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q168/00/2024]}}\label{qs11}
+Roberto recebeu de aposentadoria a quantia de R\$ 40\,000{,}00 e aplicou todo esse valor em um fundo de investimento, a uma taxa de juros compostos de 2{,}0\% ao mês. Dois meses após o início da aplicação, Roberto resolveu retirar o rendimento gerado e emprestá-lo a um amigo, para ajudá-lo a abrir um negócio. Eles acordaram que o empréstimo seria feito no sistema de juros simples, a uma taxa anual de 60\%, e que seria integralmente quitado após 25 meses.
+
+O valor que o amigo de Roberto deve pagar para quitar o empréstimo no prazo combinado é, em reais,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 93\,636.
+  \item 66\,585.
+  \item 52\,020.
+  \item 25\,856.
+  \item 3\,636.
+\end{enumerate}
+\label{qe11}
+\end{blocoquestao}
+
+% ===== Questão 12 - [Bernoulli/02/2024] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q163/02/2024]}}\label{qs12}
+Paulo tem o costume de emprestar dinheiro a seu amigo Carlos a uma taxa mensal de 8\% no regime de juros simples. Para facilitar as contas no momento do acerto, Carlos solicitou a seu amigo que lhe fornecesse uma expressão algébrica que fosse útil para o cálculo do montante M a ser pago, em função do valor C que ele pegou emprestado e do tempo t, em mês, que demorou para quitar a dívida.
+
+Uma expressão algébrica que Paulo poderia enviar a Carlos, para esse fim, é dada por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $M = 0{,}08 \cdot C \cdot t$
+  \item $M = 1{,}08 \cdot C \cdot t$
+  \item $M = C + 0{,}08t$
+  \item $M = C \cdot (1 + 0{,}08t)$
+  \item $M = C \cdot (1 + 1{,}08t)$
+\end{enumerate}
+\label{qe12}
+\end{blocoquestao}
+
+% ===== Questão 13 - [Bernoulli/03/2024] - Questão 162 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q162/03/2024]}}\label{qs13}
+Joana, após receber R\$ 2\,000{,}00, relativos à participação de lucros de sua empresa, decidiu investi-los. Para isso, acionou a gerente de seu banco, que lhe ofereceu três planos de investimento diferentes, a juros simples:
+
+\begin{itemize}
+  \item Plano I: Taxa de 12{,}27\% a.m. menos um desconto de 10\% sobre o capital investido, se retirado antes de 6 meses.
+  \item Plano II: Taxa de 5\% a.m. menos um desconto de 3\% sobre o capital investido, se retirado antes de 6 meses.
+  \item Plano III: Taxa de 2{,}8\% a.m.
+\end{itemize}
+
+Após um mês, investida a quantia, Joana precisou retirar o valor, devido a um imprevisto.
+
+Sabendo-se que Joana investiu seu dinheiro no plano de melhor rendimento após um mês, o plano escolhido foi o
+
+\begin{enumerate}[label=\Alph*)]
+  \item I, com uma retirada total de R\$ 2\,020{,}86.
+  \item I, com uma retirada total de R\$ 2\,045{,}40.
+  \item II, com uma retirada total de R\$ 2\,040{,}00.
+  \item II, com uma retirada total de R\$ 2\,058{,}00.
+  \item III, com uma retirada total de R\$ 2\,056{,}00.
+\end{enumerate}
+\label{qe13}
+\end{blocoquestao}
+
+% ===== Questão 14 - [Bernoulli/04/2024] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q177/04/2024]}}\label{qs14}
+A taxa de saída é uma taxa cobrada em alguns fundos de investimento no momento do resgate dos valores. O percentual incide sobre o montante M e pode afetar bastante o resultado da aplicação. Em algumas instituições, o valor da taxa de saída decresce com o tempo a fim de estimular a permanência do investidor.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.onze.com.br\textgreater{}. Acesso em: 6 fev. 2024 (Adaptação).\end{flushright}
+
+Um determinado banco utiliza a seguinte regra para a cobrança da taxa de saída, em que $T_{S}$ indica a taxa de saída e r, a razão entre o tempo de resgate e o tempo previsto:
+
+\[
+T_{S}(r) = \begin{cases} 0{,}05\cdot M, & \text{se } 0 \leq r \leq 0{,}3 \\ M\cdot(0{,}065 - 0{,}05\cdot r), & \text{se } 0{,}3 < r \leq 1 \end{cases}
+\]
+
+Certo investidor obteve um montante de R\$ 200\,000{,}00 após 9 anos em um plano que previa inicialmente o tempo de 12 anos de investimento para se obter o valor máximo.
+
+Com base nas informações apresentadas, a taxa de saída a ser descontada será de
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 3\,000{,}00.
+  \item R\$ 5\,500{,}00.
+  \item R\$ 7\,500{,}00.
+  \item R\$ 10\,000{,}00.
+  \item R\$ 12\,000{,}00.
+\end{enumerate}
+\label{qe14}
+\end{blocoquestao}
+
+% ===== Questão 15 - [Bernoulli/05/2024] - Questão 154 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q154/05/2024]}}\label{qs15}
+Um empresário planeja investir um valor a juros simples para resgatar em 3 meses a uma taxa de 20\% ao mês. Ele verificou que o valor bruto ideal para resgatar ao final do prazo seria de R\$ 40\,000{,}00.
+
+Considerando a previsão do empresário, qual deve ser o valor que ele deve investir para obter o valor bruto ideal de resgate?
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 24\,000{,}00
+  \item R\$ 25\,000{,}00
+  \item R\$ 28\,571{,}43
+  \item R\$ 33\,333{,}33
+  \item R\$ 64\,000{,}00
+\end{enumerate}
+\label{qe15}
+\end{blocoquestao}
+
+% ===== Questão 16 - [Bernoulli/06/2024] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q179/06/2024]}}\label{qs16}
+Um determinado investimento funciona em um sistema de aplicação única, no qual, a cada dois meses completos em que a quantia aplicada permanece investida, o investidor recebe um depósito automático referente a um rendimento no valor fixo de 0{,}6\% do capital aplicado inicialmente.
+
+Roberto, no intuito de diversificar seus investimentos, considerou que seria atrativo receber uma quantia que agregasse mensalmente à sua renda e decidiu aplicar R\$ 5\,000{,}00 nesse investimento. Sabe-se que Roberto permaneceu com essa aplicação durante 10 meses.
+
+O valor total recebido por Roberto, em depósitos automáticos, durante todo o período dessa aplicação foi de
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 150{,}00.
+  \item R\$ 180{,}00.
+  \item R\$ 300{,}00.
+  \item R\$ 360{,}00.
+  \item R\$ 500{,}00.
+\end{enumerate}
+\label{qe16}
+\end{blocoquestao}
+
+% ===== Questão 17 - [Somos/01/2024] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q179/01/2024]}}\label{qs17}
+O cliente de certa loja, ao passar pelo setor de crédito da empresa, estuda pagar as compras realizadas usando boletos bancários previamente emitidos, assim não haveria cobrança de juros até a data do vencimento. Ao ler o regulamento sobre esse tipo de pagamento, esse cliente encontrou a seguinte informação: “Em uma compra no valor de v reais, se houver atraso, deverá ser cobrada uma multa de 5\% sobre o valor total da compra + 2\% sobre o valor total inicial por dia de atraso + 1{,}50 de encargos”. O valor que esse cliente pagará por atrasar x dias em uma das parcelas é dado pela expressão:
+
+\begin{enumerate}[label=\Alph*)]
+  \item (1{,}00 + 0{,}07x)v + 1{,}5
+  \item (1{,}02 + 0{,}05x)v + 1{,}5
+  \item (1{,}02 + 0{,}05x)v + 1{,}5x
+  \item (1{,}05 + 0{,}02x)v + 1{,}5
+  \item (1{,}05 + 0{,}02x)v + 1{,}5x
+\end{enumerate}
+\label{qe17}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 18 - [Somos/04/2023] - Questão 173 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q173/04/2023]}}\label{qs18}
+Em ano de Copa do Mundo, é comum aumentarem as buscas por televisores. Juca comprou uma TV usada do seu vizinho. Como o preço, à vista, era R\$ 900{,}00, e ele não tinha todo esse valor, comprou a TV em duas vezes, dando uma entrada de R\$ 500{,}00 e 30 dias depois pagou outra prestação de R\$ 500{,}00.
+
+Diante da escolha da forma de pagamento feita, quanto Juca pagou de juros na compra dessa TV?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 20\%
+  \item 25\%
+  \item 55\%
+  \item 90\%
+  \item 100\%
+\end{enumerate}
+\label{qe18}
+\end{blocoquestao}
+
+% ===== Questão 19 - [Somos/05/2023] - Questão 175 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q175/05/2023]}}\label{qs19}
+Os juros de mora são comuns quando ocorre algum atraso no pagamento de algum título de crédito.
+
+\begin{center}\textbf{Como são calculados os juros de mora}\end{center}
+
+Desde a data em que existe o incumprimento, os juros de mora começam a ser contados a uma razão que pode chegar a 1\% no mês.
+
+Até o dia do pagamento, os juros se acumulam proporcionalmente dentro do prazo mensal. Se for estipulado que será de 1\%, considerando 30 dias para o mês, a taxa diária fica em:
+
+\begin{itemize}
+  \item Taxa de juros de mora: 1\% $\div$ 30 = 0{,}033\% ao dia.
+\end{itemize}
+
+\begin{flushright}\footnotesize Disponível em: www.dicionariofinanceiro.com. Acesso em: 20 out. 2021.\end{flushright}
+
+Representando graficamente o valor y a ser pago por um boleto de valor A, em função do número x de dias de atraso, com a taxa máxima de juros em um mês de 30 dias, obtém-se um(a)
+
+\begin{enumerate}[label=\Alph*)]
+  \item semirreta horizontal de origem (0, A).
+  \item semirreta inclinada de origem em (0, 0).
+  \item semirreta inclinada de origem em (0, A).
+  \item ramo de parábola de origem em (0, 0).
+  \item ramo de parábola de origem em (0, A).
+\end{enumerate}
+\label{qe19}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 20 - [Bernoulli/02/2022] - Questão 149 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q149/02/2022]}}\label{qs20}
+Uma pessoa comprou uma moto a prazo no regime de juros simples, dividindo o valor em 12 vezes. Sabe-se que incidiram, sobre o valor à vista, juros de 2\% ao mês, sendo que essa pessoa pagou um total de R\$ 7\,464{,}80 ao final dos 12 meses.
+
+Se essa pessoa tivesse optado pela compra à vista, qual valor ela pagaria, desconsiderando quaisquer descontos?
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 1\,492{,}96
+  \item R\$ 2\,196{,}00
+  \item R\$ 3\,110{,}00
+  \item R\$ 3\,332{,}50
+  \item R\$ 6\,020{,}00
+\end{enumerate}
+\label{qe20}
+\end{blocoquestao}
+
+% ===== Questão 21 - [Bernoulli/04/2022] - Questão 140 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q140/04/2022]}}\label{qs21}
+Uma pessoa contratou um empréstimo de R\$ 20\,000{,}00 no dia 26 de fevereiro de 2014 em regime de juros simples. O pagamento desse empréstimo foi realizado em parcela única no dia 26 de julho de 2014. Após esse pagamento, no dia 31 de julho de 2014, foi contratado um novo empréstimo no valor de R\$ 30\,000{,}00 no regime de juros simples, quitado em parcela única no dia 31 de janeiro de 2015.
+
+Sabe-se que as taxas de juros adotadas foram aquelas vigentes no mês do pagamento, não sendo levadas em conta as demais taxas no intervalo desses períodos. As taxas de juros vigentes de novembro de 2013 a janeiro de 2015 estão apresentadas no gráfico a seguir.
+
+\begin{center}
+  \includegraphics[width=12.2cm]{figuras/Bernoulli-04-2022-q140-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://jornalggn.com.br\textgreater{}. Acesso em: 14 ago. 2020 (Adaptação).\end{flushright}
+
+Desconsiderando outros impostos sobre os empréstimos, o valor total pago por essa pessoa para quitar os dois empréstimos foi igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 73\,500{,}00.
+  \item R\$ 83\,050{,}00.
+  \item R\$ 88\,500{,}00.
+  \item R\$ 110\,500{,}00.
+  \item R\$ 117\,375{,}00.
+\end{enumerate}
+\label{qe21}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 22 - [Bernoulli/06/2022] - Questão 165 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q165/06/2022]}}\label{qs22}
+O Tesouro Selic é um título público cuja rentabilidade está indexada à taxa Selic. Quando a taxa Selic é reduzida, também fica menor a rentabilidade do título – e o mesmo vale para a situação contrária: um aumento na taxa Selic torna os títulos públicos mais vantajosos. Em maio de 2020, a taxa Selic ficou definida em 3\% ao ano.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://blog.nubank.com.br\textgreater{}. Acesso em: 12 jun. 2020. Um banco utiliza a mesma taxa de juros que o Tesouro Selic em seus investimentos, entretanto a taxa de juros vigente no mês em que a pessoa investe permanece fixa durante o tempo necessário para o resgate.\end{flushright}
+
+Sabe-se que uma pessoa investiu, em maio de 2020, no regime de juros simples, o valor de R\$ 1\,000{,}00 em um investimento desse banco para resgatar em 2023.
+
+O valor, em real, que a pessoa receberá além do valor investido inicialmente, no dia do resgate desse investimento, será
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1\,090{,}00.
+  \item 1\,009{,}03.
+  \item 1\,003{,}00.
+  \item 900{,}00.
+  \item 90{,}00.
+\end{enumerate}
+\label{qe22}
+\end{blocoquestao}
+
+% ===== Questão 23 - [Bernoulli/Extra/2022] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q148/Extra/2022]}}\label{qs23}
+Nos empréstimos e financiamentos bancários, geralmente existem dois prazos: a carência e a amortização. A carência é o período antes do pagamento da primeira parcela do empréstimo, em que são cobrados apenas os juros sobre o valor emprestado. A amortização, por sua vez, é o período em que o valor emprestado é quitado no banco. A tabela a seguir apresenta o valor máximo que pode ser contratado, os prazos de carência e amortização, além da taxa de juros, referentes ao porte da empresa que solicita o empréstimo.
+
+\begin{center}
+{\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|p{3.3cm}|p{2.6cm}|c|p{2.3cm}|c|}
+\hline
+\multicolumn{5}{|c|}{\textbf{Crédito Especial Empresa – Capital de Giro}} \\ \hline
+\multirow{2}{*}{\textbf{PORTE}} & \multicolumn{4}{c|}{\textbf{Crédito Especial Empresa – Condições Negociais}} \\ \cline{2-5}
+ & \textbf{Valor máximo contratado por CNPJ} & \textbf{Carência} & \textbf{Amortização após carência} & \textbf{Taxa de juros} \\ \hline
+\textbf{Microempreendedor Individual} & Até R\$ 12{,}5 mil & 9 meses & 24 meses & 1{,}59\% a.m. \\ \hline
+\textbf{Microempresa} & Até R\$ 75 mil & 12 meses & 30 meses & 1{,}39\% a.m. \\ \hline
+\textbf{Empresa de Pequeno Porte} & Até R\$ 125 mil & 12 meses & 36 meses & 1{,}19\% a.m. \\ \hline
+\end{tabular}}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://sebraers.com.br\textgreater{}. Acesso em: 25 maio 2020.\end{flushright}
+
+Após negociar com o gerente, um homem conseguiu que os juros durante o prazo de carência fossem cobrados em regime de juros simples.
+
+Sabendo que esse homem possui uma empresa de pequeno porte e tomou R\$ 50\,000{,}00 emprestado, o valor total a ser pago por ele no período de carência será de:
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 7\,140{,}00
+  \item R\$ 8\,340{,}00
+  \item R\$ 10\,710{,}00
+  \item R\$ 11\,400{,}00
+  \item R\$ 12\,510{,}00
+\end{enumerate}
+\label{qe23}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 24 - [Poliedro/04/2022] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q180/04/2022]}}\label{qs24}
+Em uma loja de aparelhos eletrônicos, determinado modelo de televisão custa R\$ 2,000{,}00 e pode ser parcelado em três vezes sem juros no cartão de crédito ou pago à vista com 10\% de desconto no cartão de débito. Um cliente interessado na compra do aparelho dispõe apenas de R\$ 600{,}00 em sua conta corrente; porém, ele tem a opção de inteirar o valor à vista do televisor por meio de um empréstimo a ser pago em três parcelas mensais a partir do mês seguinte. Cada parcela é resultado da soma de um terço do valor total do empréstimo com juros de 4\% sobre o saldo devedor do mês anterior. Cabe ressaltar que o valor pago como juros não reduz o saldo devedor.
+
+Considere que, após analisar as duas formas de pagamento da televisão e as condições para a quitação do empréstimo, o cliente fez a compra mais vantajosa financeiramente para ele.
+
+Nessas condições, o valor final, em real, pago por esse televisor é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1,800{,}00.
+  \item 1,872{,}00.
+  \item 1,896{,}00.
+  \item 1,944{,}00.
+  \item 2,000{,}00.
+\end{enumerate}
+\label{qe24}
+\end{blocoquestao}
+% ===== Questão 25 - [Somos/03/2022] - Questão 178 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q178/03/2022]}}\label{qs25}
+Uma investidora estuda entrar em um clube de investimento, associação de pessoas que investem certa quantia no mercado financeiro e distribuem o lucro igualmente entre seus associados. Clubes mais antigos tendem a ter participantes mais experientes, o que faz com que a taxa média de rendimento seja maior, entretanto, também tendem a ter maior valor de inscrição, conforme aponta a tabela.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Clube} & \textbf{Valor da inscrição} & \textbf{Taxa média de rendimento mensal} \\ \hline
+A & R\$ 1\,500{,}00 & 5\% \\ \hline
+B & R\$ 5\,000{,}00 & 10\% \\ \hline
+\end{tabular}
+\end{center}
+
+No primeiro mês de associação dessa investidora, qualquer um dos clubes exigirá a quantia de R\$ 4\,000{,}00 a ser investida sob regime de juros simples. A investidora escolherá o clube no qual ela conseguirá recuperar mais rapidamente o valor pago pela inscrição.
+
+No clube escolhido pela investidora, o valor pago pela inscrição será recuperado entre
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0 e 1 mês.
+  \item 2 e 3 meses.
+  \item 7 e 8 meses.
+  \item 8 e 9 meses.
+  \item 12 e 13 meses.
+\end{enumerate}
+\label{qe25}
+\end{blocoquestao}
+
+% ===== Questão 26 - [Somos/06/2022] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q150/06/2022]}}\label{qs26}
+Uma pessoa fez um empréstimo de R\$ 4\,000{,}00 para pagar em 30 parcelas de R\$ 330{,}00. Ao pagar 7 parcelas, a pessoa resolveu quitar a dívida e ligou para o banco. A gerente informou que o valor para quitação do restante das parcelas seria de R\$ 4\,001{,}00. Mas, se a pessoa quisesse, poderia antecipar 13 parcelas por R\$ 1\,536{,}00 e continuar pagando o restante das parcelas no valor estipulado previamente.
+
+Ao analisar as informações da gerente, a pessoa verificou que o menor valor a ser pago em juros, nesse empréstimo, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 2\,311{,}00.
+  \item R\$ 3\,146{,}00.
+  \item R\$ 4\,836{,}00.
+  \item R\$ 5\,900{,}00.
+  \item R\$ 6\,311{,}00.
+\end{enumerate}
+\label{qe26}
+\end{blocoquestao}
+
+% ===== Questão 27 - [Bernoulli/05/2021] - Questão 139 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q139/05/2021]}}\label{qs27}
+Uma pessoa precisava de dinheiro emprestado e, para isso, recorreu a um parente que lhe emprestou R\$ 5,000{,}00. Os termos do empréstimo definiram que os pagamentos seriam realizados em duas parcelas e que incidiria sobre o valor total emprestado uma taxa de 5\% ao mês, regida a juros simples.
+
+Após 30 dias de tomado o empréstimo, essa pessoa quitou R\$ 3,000{,}00 dele e, após 60 dias de recebido o empréstimo, quitou o restante devido ao seu parente.
+
+De acordo com as informações, o valor pago na última parcela do empréstimo foi igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 2,000{,}00.
+  \item R\$ 2,250{,}00.
+  \item R\$ 2,500{,}00.
+  \item R\$ 5,250{,}00.
+  \item R\$ 5,500{,}00.
+\end{enumerate}
+\label{qe27}
+\end{blocoquestao}
+% ===== Questão 28 - [Bernoulli/07/2021] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q137/07/2021]}}\label{qs28}
+Uma pessoa comprou uma churrasqueira elétrica, optando por pagar uma entrada no ato da compra, de R\$ 28{,}00, mais uma parcela, de R\$ 39{,}00, depois de 30 dias. No boleto de pagamento, foi informado que incidiria uma taxa mensal de 30\% de juros se o pagamento fosse parcelado.
+
+Qual seria o valor que essa pessoa economizaria na compra dessa churrasqueira elétrica se tivesse optado pelo pagamento à vista?
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 6{,}00
+  \item R\$ 7{,}00
+  \item R\$ 8{,}00
+  \item R\$ 9{,}00
+  \item R\$ 10{,}00
+\end{enumerate}
+\label{qe28}
+\end{blocoquestao}
+% ===== Questão 29 - [Bernoulli/08/2021] - Questão 144 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q144/08/2021]}}\label{qs29}
+Uma pessoa não pagou, durante quatro meses, as prestações mensais do condomínio de seu prédio no valor de R\$ 200{,}00. No contrato da administradora do prédio, é informado que, em caso de atraso mensal no pagamento do condomínio, o condômino deverá pagar, juros mensais de 5\%, em sistema de juros simples, e uma multa diretamente proporcional à quantidade de meses não pagos.
+
+No primeiro dia após completar quatro meses sem pagar as prestações do condomínio, essa pessoa quitou toda a dívida cumprindo as exigências do contrato com a administradora, pagando um total de R\$ 1,408{,}00.
+
+Nessas condições, o valor que a pessoa pagou referente à multa dos quatro meses foi de
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 368{,}00.
+  \item R\$ 568{,}00.
+  \item R\$ 840{,}00.
+  \item R\$ 1,040{,}00.
+  \item R\$ 1,640{,}00.
+\end{enumerate}
+\label{qe29}
+\end{blocoquestao}
+% ===== Questão 30 - [Bernoulli/Extra/2021] - Questão 175 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q175/Extra/2021]}}\label{qs30}
+João emprestou uma quantia C para o seu amigo Carlos a um regime de juros simples. Após t meses, Carlos quitou o empréstimo em parcela única. A tabela a seguir ilustra a quantia paga por Carlos.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Tempo (meses)} & \textbf{0} & \textbf{t} \\ \hline
+\textbf{Saldo devedor} & C & 1{,}6C \\ \hline
+\end{tabular}
+\end{center}
+
+Caso Carlos tivesse quitado esse empréstimo em um período igual a 2t meses, também em uma única parcela, o valor referente aos juros seria dado por
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}6C.
+  \item 1{,}2C.
+  \item 2{,}2C.
+  \item 3{,}2C.
+  \item 4{,}6C.
+\end{enumerate}
+\label{qe30}
+\end{blocoquestao}
+% ===== Questão 31 - [Bernoulli/02/2020] - Questão 154 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q154/02/2020]}}\label{qs31}
+Um investidor aplicou R\$ 42,000{,}00, esperando que essa quantia rendesse a uma taxa de 21{,}6\% ao ano de juros simples. No entanto, após certo período, a taxa mensal foi reduzida em $\dfrac{1}{3}$. Qual é o prazo, em meses, em que vigorou a 2ª taxa se, após 11 meses, o capital investido rendeu R\$ 7,560{,}00 de juros simples?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2
+  \item 3
+  \item 4
+  \item 5
+  \item 6
+\end{enumerate}
+\label{qe31}
+\end{blocoquestao}
+% ===== Questão 32 - [Bernoulli/02/2020] - Questão 174 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q174/02/2020]}}\label{qs32}
+A tabela a seguir sintetiza os dados relativos às aplicações financeiras realizadas por Marta e Valéria, no sistema de juros simples.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{} & \textbf{Capital} & \textbf{Taxa} & \textbf{Tempo} \\ \hline
+Marta & R\$ 8,000{,}00 & 0{,}9\% ao mês & 5 meses \\ \hline
+Valéria & x & 0{,}6\% ao mês & 8 meses \\ \hline
+\end{tabular}
+\end{center}
+
+Se, nessas aplicações, Marta e Valéria obtiveram exatamente os mesmos juros, o capital x aplicado por Valéria foi de
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 7,400{,}00.
+  \item R\$ 7,500{,}00.
+  \item R\$ 7,600{,}00.
+  \item R\$ 7,700{,}00.
+  \item R\$ 7,800{,}00.
+\end{enumerate}
+\label{qe32}
+\end{blocoquestao}
+% ===== Questão 33 - [Bernoulli/05/2020] - Questão 143 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q143/05/2020]}}\label{qs33}
+Uma pessoa realizou um empréstimo de valor $C$ em um banco a uma taxa inicial de 5\% ao trimestre em regime de juros simples, sendo o montante calculado ao final do período com a taxa vigente. Segundo o contrato, essa taxa seria ajustada a cada trimestre, sendo acrescido 0{,}5\% na taxa trimestral, a qual continuaria fixa até o próximo reajuste.
+
+Dessa forma, após $t$ trimestres, o montante a ser pago pela pessoa pode ser descrito pela expressão:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $C(1+0{,}05t)^t$
+  \item $C(t+0{,}05t^2)^t$
+  \item $C(1+0{,}1t+0{,}05t^2)$
+  \item $C(0{,}005t^2+0{,}045t)$
+  \item $C(1+0{,}045t+0{,}005t^2)$
+\end{enumerate}
+\label{qe33}
+\end{blocoquestao}
+% ===== Questão 34 - [Bernoulli/05/2020] - Questão 173 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q173/05/2020]}}\label{qs34}
+\begin{center}\textbf{Rebaixado há um ano, título americano é o ativo mais seguro}\end{center}
+
+Os títulos do Tesouro Americano são papéis emitidos pelo Governo Federal para financiar projetos e atividades, que remuneram seus investidores com juros simples e devolvem a quantia emprestada com o vencimento do título. ``Quem compra um título público americano tem apenas ganho nominal'', diz Rossano Oltramari, analista-chefe da XP Investimentos. ``Os títulos com vencimento em dez anos, por exemplo, já estão rendendo hoje na casa de 1{,}4\% ao ano. Como a inflação dos EUA fica em torno de 2\%, o ganho real dos títulos é negativo'', explica.
+
+\begin{flushright}\footnotesize Disponível em: https://www.terra.com.br. Acesso em: 21 nov. 2017 (Adaptação).\end{flushright}
+
+Considere um indivíduo estadunidense que está ponderando investir 10 mil dólares em títulos do Tesouro Americano com vencimento em 10 anos, sendo que os juros simples anuais são pagos sobre o valor inicialmente investido. Se o indivíduo estima que a inflação acumulada nos EUA nos próximos 10 anos será de 22\%, conclui que o valor esperado da sua perda real, caso efetivamente contrate o investimento, vale, em dólares,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 600.
+  \item 700.
+  \item 800.
+  \item 1,200.
+  \item 1,400.
+\end{enumerate}
+\label{qe34}
+\end{blocoquestao}
+% ===== Questão 35 - [Bernoulli/08/2020] - Questão 156 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q156/08/2020]}}\label{qs35}
+Dois produtores rurais, A e B, tomaram valores emprestados para investir em suas culturas. O produtor A recebeu R\$ 25,000{,}00; e o produtor B, R\$ 10,000{,}00. A instituição financeira escolhida por esses produtores oferece dois tipos de crédito rural para empréstimos a juros simples, o crédito rural com taxas reguladoras e o crédito rural com taxas de mercado. A tabela a seguir mostra a taxa anual cobrada pela instituição financeira nos dois tipos de crédito, no ano em que esses produtores tomaram os empréstimos.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\multicolumn{2}{|c|}{\textbf{Taxa anual do crédito rural}} \\ \hline
+\textbf{Taxas reguladoras} & \textbf{Taxas de mercado} \\ \hline
+5{,}86\% & 14{,}22\% \\ \hline
+\end{tabular}
+\end{center}
+
+Sabendo que o produtor A tomou o empréstimo de crédito rural com taxas reguladas; e o produtor B, com taxas de mercado, a diferença entre os montantes pagos ao final de um ano pelos dois produtores foi de
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 43{,}00.
+  \item R\$ 7,028{,}00.
+  \item R\$ 15,043{,}00.
+  \item R\$ 16,254{,}00.
+  \item R\$ 24,969{,}00.
+\end{enumerate}
+\label{qe35}
+\end{blocoquestao}
+% ===== Questão 36 - [Bernoulli/08/2020] - Questão 164 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q164/08/2020]}}\label{qs36}
+A taxa de juros real é dada pela diferença entre a taxa de juros nominal e a inflação em um determinado país. O quadro a seguir, com dados de junho de 2020, apresenta o \textit{ranking} dos países com as taxas de juros reais mais altas do mundo, sendo destacados os cinco primeiros e a posição do Brasil (8º).
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Posição} & \textbf{País} & \textbf{Taxa de juros real (ao ano)} \\ \hline
+1 & Indonésia & 2{,}77\% \\ \hline
+2 & Argentina & 2{,}07\% \\ \hline
+3 & Rússia & 2{,}04\% \\ \hline
+4 & México & 1{,}71\% \\ \hline
+5 & Turquia & 1{,}71\% \\ \hline
+8 & Brasil & 0{,}26\% \\ \hline
+\end{tabular}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: https://einvestidor.estadao.com.br. Acesso em: ago. 2020 (Adaptação).\end{flushright}
+
+Sabe-se que foi realizado um empréstimo de R\$ 50,000{,}00 na Argentina, a ser pago em 3 anos em regime de juros simples com a taxa de juros reais vigente no país, segundo a tabela apresentada.
+
+Caso o empréstimo tivesse sido realizado no Brasil, com o mesmo valor, mesmo regime e o mesmo tempo, porém, com a taxa de juros reais brasileira, a diferença entre os valores a serem pagos, em reais, para quitar o empréstimo seria de:
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 2,565{,}00
+  \item R\$ 2,715{,}00
+  \item R\$ 3,105{,}00
+  \item R\$ 3,495{,}00
+  \item R\$ 3,765{,}00
+\end{enumerate}
+\label{qe36}
+\end{blocoquestao}
+% ===== Questão 37 - [SAS/07/2020] - Questão 147 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q147/07/2020]}}\label{qs37}
+Uma loja de eletrônicos vende certo modelo de \textit{smartphone} por R\$ 2,000{,}00 à vista. Uma cliente, interessada nesse aparelho, não possuía todo o valor para comprá-lo à vista e negociou a venda com o gerente da loja. O gerente da loja propôs que o pagamento fosse realizado em duas vezes: uma entrada de R\$ 900{,}00 e uma parcela, paga 30 dias após a compra, no valor de R\$ 1,200{,}00.
+
+Considerando que a cliente aceitou a proposta do gerente, o percentual referente aos juros pago nessa compra foi de, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5{,}0\%.
+  \item 8{,}3\%.
+  \item 9{,}1\%.
+  \item 11{,}1\%.
+  \item 15{,}0\%.
+\end{enumerate}
+\label{qe37}
+\end{blocoquestao}
+% ===== Questão 38 - [Bernoulli/02/2019] - Questão 138 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q138/02/2019]}}\label{qs38}
+Geraldo pegou uma quantia emprestada com seu irmão a juros simples com taxa de 10\% ao mês. Após dois meses, pagou ao seu irmão o montante de R\$ 204{,}00.
+
+O valor do empréstimo solicitado, em reais, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 160.
+  \item 170.
+  \item 174.
+  \item 184.
+  \item 194.
+\end{enumerate}
+\label{qe38}
+\end{blocoquestao}
+% ===== Questão 39 - [Bernoulli/02/2019] - Questão 157 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q157/02/2019]}}\label{qs39}
+Uma geladeira está sendo vendida por R\$ 1 020{,}00 à vista ou em duas parcelas mensais, sem juros, de R\$ 510{,}00. Mário reservou R\$ 1 010{,}00 para comprar essa geladeira, quantia que não é suficiente para pagá-la à vista. No entanto, teve a seguinte ideia: pagaria a primeira parcela e nesse mesmo dia aplicaria o restante de seu dinheiro num fundo de investimento, de forma que, após um mês de aplicação, estaria com uma quantia igual ou superior ao valor da segunda parcela para quitar a geladeira.
+
+Para que sua ideia funcione, qual deve ser o rendimento mínimo mensal da aplicação financeira escolhida por Mário?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}9\%
+  \item 1\%
+  \item 1{,}5\%
+  \item 2\%
+  \item 2{,}5\%
+\end{enumerate}
+\label{qe39}
+\end{blocoquestao}
+% ===== Questão 40 - [Bernoulli/02/2019] - Questão 161 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q161/02/2019]}}\label{qs40}
+Com o intuito de ajudar seus funcionários, uma empresa sorteia, todo mês, um deles para lhe emprestar determinada quantia a juros simples de 1{,}5\% a.m.
+
+Eliseu foi o sorteado do mês, e decidiu pedir emprestado R\$ 3 000{,}00, que é o suficiente para quitar a reforma de sua casa. Ele decidiu pagar a dívida integralmente no dia em que o montante completasse o valor de R\$ 3 315{,}00.
+
+O número de meses decorridos até que Eliseu pague a dívida com sua empresa é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3.
+  \item 4.
+  \item 5.
+  \item 6.
+  \item 7.
+\end{enumerate}
+\label{qe40}
+\end{blocoquestao}
+% ===== Questão 41 - [Bernoulli/04/2019] - Questão 147 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q147/04/2019]}}\label{qs41}
+Paulo pediu certa quantia de dinheiro emprestada para seu pai, que lhe ofereceu a regime de juros simples com taxa mensal fixa de 5\%, para pagamento após 90 dias.
+
+Após esse período, Paulo pagou todo o montante devido, o que totalizou R\$ 1,035{,}00.
+
+A quantia, em reais, que Paulo pediu a seu pai era igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 900.
+  \item 600.
+  \item 450.
+  \item 315.
+  \item 300.
+\end{enumerate}
+\label{qe41}
+\end{blocoquestao}
+% ===== Questão 42 - [Bernoulli/05/2019] - Questão 162 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q162/05/2019]}}\label{qs42}
+Os juros de mora são uma pena ao devedor, calculada a juros simples, pelo atraso no pagamento. Eles atuam como uma indenização pelo não cumprimento de uma obrigação.
+
+Uma pessoa vai fazer o pagamento de um boleto no valor de R\$ 550{,}00, que está vencido há 20 dias. Sobre o valor do documento, há uma multa de 2\%, além de 1\% ao dia de juros de mora, como mostra a imagem a seguir:
+
+\begin{center}
+  \includegraphics[width=0.55\linewidth]{figuras/Bernoulli-05-2019-q162-enunciado.png}
+\end{center}
+
+Qual será o valor total pago em reais?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 561{,}00
+  \item 555{,}50
+  \item 566{,}50
+  \item 660{,}00
+  \item 671{,}00
+\end{enumerate}
+\label{qe42}
+\end{blocoquestao}
+% ===== Questão 43 - [Bernoulli/05/2019] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q163/05/2019]}}\label{qs43}
+Um empresário investiu R\$ 6,000{,}00 numa aplicação feita no sistema de juros simples, a uma taxa de juros de 18\% ao ano, durante um certo tempo t, em meses.
+
+Os juros dessa aplicação seriam usados para pagar uma viagem ao final do ano para ele e toda sua família.
+
+Para saber qual seria o montante final M da aplicação, o empresário elaborou uma expressão algébrica para descrever essa quantia em função do tempo t, em meses.
+
+Essa expressão é representada por
+
+\begin{enumerate}[label=\Alph*)]
+  \item $M=6{,}000\cdot(1{,}18)^t$
+  \item $M=6{,}000\cdot(1{,}015)^t$
+  \item $M=6{,}000+90t$
+  \item $M=6{,}000+1{,}080t$
+  \item $M=6{,}000+90^t$
+\end{enumerate}
+\label{qe43}
+\end{blocoquestao}
+% ===== Questão 44 - [SAS/03/2019] - Questão 167 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q167/03/2019]}}\label{qs44}
+Uma forma de otimizar investimentos é diversificar os tipos de aplicação. Um investidor que começou aplicando somente em Renda Fixa, investimento considerado seguro, pode diversificar aplicando em uma Renda Variável, que apesar de apresentar mais riscos, possui maior potencial lucrativo.
+
+Um investidor aplica a mesma quantia, em reais, em três investimentos diferentes por 1 ano. O primeiro rendeu R\$ 2,006{,}00, a uma taxa de 10{,}03\% ao ano. O segundo rendeu R\$ 3,994{,}00 a uma certa taxa ao ano. O terceiro investimento, feito a um risco maior, falhou e causou um prejuízo de R\$ 15,000{,}00.
+
+Após um ano de investimento, o capital total retirado por esse investidor foi de
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 45,000{,}00.
+  \item R\$ 51,000{,}00.
+  \item R\$ 60,000{,}00.
+  \item R\$ 66,000{,}00.
+  \item R\$ 81,000{,}00.
+\end{enumerate}
+\label{qe44}
+\end{blocoquestao}
+% ===== Questão 45 - [Poliedro/03/2018] - Questão 62 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q62/03/2018]}}\label{qs45}
+Daniela deseja aplicar R\$ 1,000{,}00, que economizou de seu último salário. Para isso, o banco disponibiliza as opções de investimento apresentadas a seguir, todas em regime de juros simples, com a cobrança de uma tarifa administrativa mensal diferente para cada uma delas.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Opção de investimento} & \textbf{Rentabilidade mensal} & \textbf{Tarifa mensal} \\ \hline
+Carteira A & 6{,}0\% & R\$ 10 \\ \hline
+Carteira B & 6{,}5\% & R\$ 20 \\ \hline
+Carteira C & 7{,}0\% & R\$ 15 \\ \hline
+Carteira D & 7{,}5\% & R\$ 30 \\ \hline
+Carteira E & 8{,}0\% & R\$ 27 \\ \hline
+\end{tabular}
+\end{center}
+
+Sabendo que Daniela quer aplicar o valor economizado exatamente por dois meses, a opção de investimento mais vantajosa é a
+
+\begin{enumerate}[label=\Alph*)]
+  \item carteira A.
+  \item carteira B.
+  \item carteira C.
+  \item carteira D.
+  \item carteira E.
+\end{enumerate}
+\label{qe45}
+\end{blocoquestao}
+% ===== Questão 46 - [Poliedro/03/2018] - Questão 77 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q77/03/2018]}}\label{qs46}
+Arthur adquiriu um pacote na academia que frequenta para obter preços mais vantajosos. Segundo o contrato, a mensalidade e as aulas avulsas devem ser quitadas sempre no dia 5 de cada mês. Em caso de atrasos, a academia cobrará dele, sobre o total da fatura, os seguintes valores:
+
+1) Multa de 5\% sobre o valor de cada fatura atrasada, independentemente do tempo de atraso;
+
+2) Juros simples de 0{,}1\% ao dia sobre o valor devido.
+
+Arthur atrasou o pagamento de duas faturas: a primeira, no valor de R\$ 100{,}00, com 60 dias de atraso; e a segunda, no valor de R\$ 200{,}00, com 30 dias de atraso. Para regularizar sua situação de inadimplência, Arthur calculou o valor a ser pago e procurou a academia para saldar, no mesmo dia, as duas faturas em atraso.
+
+Considerando a incidência de multa e juros simples sobre as faturas, o valor total a ser pago por Arthur para quitar suas duas dívidas, em reais, é igual a.
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 300{,}00
+  \item R\$ 312{,}00
+  \item R\$ 315{,}00
+  \item R\$ 327{,}00
+  \item R\$ 330{,}00
+\end{enumerate}
+\label{qe46}
+\end{blocoquestao}
+% ===== Questão 47 - [SAS/02/2018] - Questão 175 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q175/02/2018]}}\label{qs47}
+Uma moça foi a uma concessionária de automóveis negociar a compra de um carro recém-lançado, cujo preço promocional de lançamento é de R\$ 115,000{,}00, sujeito a aumento nos próximos meses. No momento, a jovem dispõe da quantia de R\$ 100,000{,}00, no entanto, o gerente da concessionária informou que conseguiria ``congelar'' o preço promocional do veículo por um prazo de até quatro meses.
+
+Suponha que, para comprar o carro pelo valor de lançamento, a moça aplicasse a quantia de que dispõe a uma taxa de juros simples de 2{,}5\% ao mês.
+
+Nessas condições, ela conseguiria comprar o carro
+
+\begin{enumerate}[label=\Alph*)]
+  \item somente se o prazo mínimo de congelamento fosse de 5 meses.
+  \item somente se o prazo mínimo de congelamento fosse de 6 meses.
+  \item logo após o fim do 1º mês da aplicação da quantia.
+  \item logo após o fim do 2º mês da aplicação da quantia.
+  \item logo após o fim do 4º mês da aplicação da quantia.
+\end{enumerate}
+\label{qe47}
+\end{blocoquestao}
+% ===== Questão 48 - [SAS/03/2018] - Questão 153 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q153/03/2018]}}\label{qs48}
+Para trocar de carro, Luís financiou parte do pagamento. Em determinado mês, ele atrasou o pagamento em 10 dias e teve que pagar uma multa de 2\% sobre o valor da prestação, acrescida de juro de 0{,}07\% por dia de atraso. O valor pago por ele, com multa e juro, foi de R\$ 1,417{,}26.
+
+O valor da prestação paga por Luís, sem multa ou juro, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 1,379{,}00.
+  \item R\$ 1,380{,}00.
+  \item R\$ 1,387{,}92.
+  \item R\$ 1,446{,}60.
+  \item R\$ 1,455{,}52.
+\end{enumerate}
+\label{qe48}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Juros Simples}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & D & 2 & D & 3 & D & 4 & B & 5 & E \\ \cline{1-10}
+6 & A & 7 & D & 8 & C & 9 & B & 10 & E \\ \cline{1-10}
+11 & E & 12 & D & 13 & E & 14 & B & 15 & B \\ \cline{1-10}
+16 & A & 17 & D & 18 & B & 19 & C & 20 & E \\ \cline{1-10}
+21 & B & 22 & E & 23 & A & 24 & C & 25 & C \\ \cline{1-10}
+26 & A & 27 & C & 28 & D & 29 & B & 30 & B \\ \cline{1-10}
+31 & B & 32 & B & 33 & E & 34 & C & 35 & C \\ \cline{1-10}
+36 & B & 37 & C & 38 & B & 39 & D & 40 & E \\ \cline{1-10}
+41 & A & 42 & E & 43 & C & 44 & B & 45 & C \\ \cline{1-10}
+46 & D & 47 & B & 48 & B \\ \cline{1-6}
+\end{longtable}
+
+
+\end{document}

@@ -1,0 +1,857 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{noto}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Distância entre Dois Pontos - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Bernoulli/02/2026] - Questão 149 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q149/02/2026]}}\label{qs1}
+Em uma das provas de uma competição de robótica, os alunos devem programar um robô para identificar objetos específicos em zonas de perigo e fazer a coleta de forma segura. Para a competição, a busca é feita em uma sala quadrada com 3 metros de lado, revestida com azulejos idênticos, na qual devem ser coletados três objetos (I, II, III) nessa ordem. Na imagem a seguir, está apresentada a sala da prova com a localização inicial do robô no ponto R e os 3 pontos de coleta I, II e III:
+
+\begin{center}
+  \includegraphics[width=7.0cm]{figuras/Bernoulli-02-2026-q149-enunciado.png}
+\end{center}
+
+Sabe-se que o robô pode se deslocar livremente na sala, no entanto, os deslocamentos entre o ponto inicial e o primeiro ponto de coleta e entre dois pontos de coleta consecutivos devem ser feitos pelo menor caminho possível. Caso necessário, nos cálculos, considere $\sqrt{2} = 1{,}4$. Ao coletar o terceiro objeto, a prova é concluída.
+
+A distância total, em metro, percorrida pelo robô do ponto inicial até concluir a prova está entre
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3 e 4.
+  \item 4 e 5.
+  \item 6 e 7.
+  \item 9 e 10.
+  \item 13 e 14.
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [Bernoulli/06/2026] - Questão 151 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q151/06/2026]}}\label{qs2}
+Uma determinada empresa do ramo de laticínios tem a sua fábrica em Belo Horizonte (MG) e duas lojas físicas nas cidades de Itaperuna (RJ) e de São Mateus (ES), como representado no mapa a seguir, no qual as coordenadas são dadas em quilômetros, e a fábrica se encontra na origem desse plano cartesiano:
+
+\begin{center}
+  \includegraphics[width=14.0cm]{figuras/Bernoulli-06-2026-q151-enunciado.png}
+\end{center}
+
+Para o transporte das mercadorias, com a devida refrigeração e acondicionamento, essa empresa tem um custo que varia de acordo com a distância em linha reta da fábrica até a cidade de destino. O trecho I é realizado saindo da fábrica de Belo Horizonte e se dirigindo até a loja em São Mateus (ES). De forma similar, o trecho II é realizado saindo da fábrica de Belo Horizonte e se dirigindo até a loja em Itaperuna (RJ). A transportadora apresentou as seguintes condições para os custos das viagens:
+
+Caso a distância, em linha reta, da fábrica até a cidade interestadual seja:
+\begin{itemize}
+  \item Até 450 km, então seu custo médio é de R\$ 20{,}00 para cada km de distância.
+  \item Superior a 450 km, então seu custo médio é de R\$ 25{,}00 para cada km de distância.
+\end{itemize}
+
+O custo total, considerando a soma dos custos das viagens apenas de ida, nos trechos I e II, é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 10\,400{,}00.
+  \item R\$ 12\,500{,}00.
+  \item R\$ 18\,000{,}00.
+  \item R\$ 20\,500{,}00.
+  \item R\$ 22\,500{,}00.
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+
+% ===== Questão 3 - [Poliedro/01/2026] - Questão 153 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q153/01/2026]}}\label{qs3}
+Após se mudar com a família para um novo bairro, uma mãe precisa definir em qual das cinco escolas da região seus filhos vão estudar, pois a antiga escola em que eles estavam matriculados é longe do condomínio em que a família mora atualmente. As duas escolas mais próximas de sua nova residência não foram bem recomendadas por pessoas que vivem há mais tempo no bairro, e as duas escolas mais distantes, apesar de serem boas, são muito caras. Em função disso, essa mãe decidiu matricular seus filhos na escola cuja distância até o condomínio em que mora, entre as cinco opções analisadas, é intermediária.
+
+O sistema cartesiano a seguir, com eixos cotados em quilômetro, representa a vista superior desse bairro. Nele, o ponto P corresponde ao condomínio em que reside a família dessa mãe, e os pontos de A a E correspondem às cinco escolas citadas.
+
+\begin{center}
+  \includegraphics[width=9.4cm]{figuras/Poliedro-01-2026-q153-enunciado.png}
+\end{center}
+
+No plano cartesiano apresentado, a escola escolhida pela mãe para matricular seus filhos está representada pelo ponto
+
+\begin{enumerate}[label=\Alph*)]
+  \item A.
+  \item B.
+  \item C.
+  \item D.
+  \item E.
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+
+% ===== Questão 4 - [Poliedro/03/2026] - Questão 146 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q146/03/2026]}}\label{qs4}
+Durante uma vistoria realizada no galpão de uma fábrica, um representante do corpo de bombeiros recomendou a distância máxima de 20 metros entre todos os postos de trabalho e o extintor de incêndio mais próximo. No plano cartesiano a seguir, que utiliza o metro como unidade de medida, os pontos R e S representam dois postos de trabalho na vista superior desse galpão, e os pontos I, II, III, IV e V representam cinco posições disponíveis para a alocação de um extintor de incêndio.
+
+\begin{center}
+  \includegraphics[width=8.3cm]{figuras/Poliedro-03-2026-q146-enunciado.png}
+\end{center}
+
+Sabe-se que a posição escolhida deverá cumprir a recomendação do bombeiro tanto para R como para S. Além disso, espera-se que a soma das distâncias do extintor para esses dois postos de trabalho seja a maior possível, para que, em caso de incêndio, o acesso ao equipamento de segurança não seja prejudicado pelos próprios postos de trabalho, compostos de mesas, cadeiras, arquivos e outros objetos que podem dificultar a circulação.
+
+Nessas condições, o extintor de incêndio deverá ser instalado na posição
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+
+% ===== Questão 5 - [Poliedro/03/2026] - Questão 170 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q170/03/2026]}}\label{qs5}
+Para pedir uma pizza em casa, uma pessoa consulta algumas opções de pizzarias em um aplicativo de entrega. No plano cartesiano a seguir, com eixos cotados em quilômetro, observa-se uma representação das posições que as cinco pizzarias (I, II, III, IV e V) consultadas ocupam nos arredores da casa dela.
+
+\begin{center}
+  \includegraphics[width=8.3cm]{figuras/Poliedro-03-2026-q170-enunciado.png}
+\end{center}
+
+O quadro a seguir mostra, para cada estabelecimento comercial, o valor da pizza que será encomendada e o do frete cobrado, que depende da distância, em linha reta, entre a pizzaria e o local de entrega do pedido, ou seja, a casa dessa pessoa.
+
+\begin{center}
+\begin{tabular}{|l|c|c|c|c|c|}
+\hline
+\textbf{Estabelecimento} & \textbf{I} & \textbf{II} & \textbf{III} & \textbf{IV} & \textbf{V} \\ \hline
+Valor da pizza (R\$) & 24,00 & 28,00 & 23,00 & 25,00 & 27,00 \\ \hline
+Frete para distâncias de até 2 km (R\$) & 3,00 & 1,00 & 5,00 & 3,00 & 2,00 \\ \hline
+Frete para distâncias acima de 2 km (R\$) & 6,00 & 3,00 & 8,00 & 5,00 & 4,00 \\ \hline
+\end{tabular}
+\end{center}
+
+Sabe-se que ela irá escolher, entre os cinco estabelecimentos verificados, aquele com o menor valor total do pedido (pizza + frete).
+
+Essa pessoa fará o pedido na pizzaria
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe5}
+\end{blocoquestao}
+
+% ===== Questão 6 - [Poliedro/04/2026] - Questão 147 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q147/04/2026]}}\label{qs6}
+Um depósito armazena encomendas de uma loja virtual antes de remetê-las aos compradores. As normas que regem esse processo determinam que, no caso de encomendas com ordens de envio programadas para a mesma data, a postagem deve ser feita em ordem decrescente das distâncias que separam os endereços das entregas do endereço do depósito. Se as distâncias forem iguais, a prioridade é dada para a encomenda armazenada antes no local.
+
+No plano cartesiano a seguir, em que os eixos coordenados são cotados em quilômetro, o ponto D situado na origem representa a posição do depósito e os pontos P, Q, R, S e T indicam os locais de entrega para cinco encomendas que precisam ser postadas no mesmo dia.
+
+\begin{center}
+  \includegraphics[width=10.0cm]{figuras/Poliedro-04-2026-q147-enunciado.png}
+\end{center}
+
+A primeira encomenda postada será entregue no local indicado pelo ponto
+
+\begin{enumerate}[label=\Alph*)]
+  \item P.
+  \item Q.
+  \item R.
+  \item S.
+  \item T.
+\end{enumerate}
+\label{qe6}
+\end{blocoquestao}
+
+% ===== Questão 7 - [Bernoulli/00/2025] - Questão 162 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q162/00/2025]}}\label{qs7}
+Um representante comercial de produtos hospitalares foi convidado para apresentar seus produtos em uma cidade para a qual ainda não havia viajado. Para conhecer a região, esse representante procurou o mapa dela em um site de buscas e encontrou uma representação da região em um plano cartesiano, conforme mostra a figura. Nessa representação, há duas rodovias retas, X e Y, perpendiculares entre si, que se cruzam no ponto O e passam ao lado da cidade, sendo o quilômetro a unidade de medida adotada:
+
+\begin{center}
+  \includegraphics[width=4.0cm]{figuras/Bernoulli-00-2025-q162-enunciado.png}
+\end{center}
+
+O representante apresentará seus produtos no prédio da prefeitura e no hospital municipal dessa cidade. No mapa, visto na figura, o prédio da prefeitura foi representado pelo ponto P, distante 4 km da rodovia X e 7 km da rodovia Y, e o hospital da cidade foi representado pelo ponto H, distante 8 km da rodovia X e 5 km da rodovia Y.
+
+Além das localizações da prefeitura e do hospital, o representante comercial procurou a localização de um posto de abastecimento de combustível, já que precisaria abastecer o carro antes de retornar após a apresentação. No mapa foi indicado que no ponto C havia um posto, na rodovia Y, equidistante do prédio da prefeitura e do hospital. Ao analisar as informações, o representante comercial verificou que, do cruzamento O das rodovias ao posto C, ele percorreria
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3{,}5 km.
+  \item 3{,}0 km.
+  \item 2{,}8 km.
+  \item 2{,}5 km.
+  \item 2{,}0 km.
+\end{enumerate}
+\label{qe7}
+\end{blocoquestao}
+
+% ===== Questão 8 - [Evolucional/05/2025] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q163/05/2025]}}\label{qs8}
+Uma empresa de telefonia possui 3 torres de sinal em uma determinada região e irá construir mais um prédio. As torres $A$, $B$ e $C$ possuem um raio de abrangência de sinal de, respectivamente, 2, 4 e 2 quilômetros, e a empresa deseja construir o prédio em uma localização que seja possível receber sinal das três torres simultaneamente.
+
+A empresa possui 5 possíveis localizações para a construção do prédio, indicadas abaixo por I, II, III, IV e V, juntamente com a localização das torres.
+
+\begin{center}
+  \includegraphics[width=7cm]{figuras/Evolucional-05-2025-q163-enunciado.png}
+\end{center}
+
+Para que a condição seja satisfeita, a empresa deve construir o prédio na localização indicada por
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe8}
+\end{blocoquestao}
+% ===== Questão 9 - [Poliedro/03/2025] - Questão 149 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q149/03/2025]}}\label{qs9}
+Na cidade gaúcha de Montenegro, a cerca de 80 km de Porto Alegre, existe um novo radar meteorológico que, entre outras funções, é capaz de monitorar em tempo real as chuvas na região metropolitana de Porto Alegre, Vale do Taquari e Serra Gaúcha. Com um alcance de 150 km, o radar foi instalado em Montenegro devido à posição estratégica da cidade, próxima a regiões populosas e que foram seriamente afetadas pelas chuvas e enchentes ocorridas no Rio Grande do Sul durante o segundo trimestre de 2024.
+
+Considere que a equipe de monitoramento que opera esse radar calcula distâncias no mapa do Rio Grande do Sul através de um plano cartesiano com origem (0, 0) situada sobre o ponto correspondente à cidade de Montenegro. Por meio desse sistema de coordenadas, cujos eixos (cotados em quilômetro) estão ajustados à escala e alinhados com as direções Norte-Sul e Leste-Oeste do mapa, a localização de cinco cidades gaúchas é feita conforme o quadro a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Cidade} & \textbf{Coordenadas} \\ \hline
+Caxias do Sul & (30, 60) \\ \hline
+Espumoso & (–130, 105) \\ \hline
+Marau & (–70, 135) \\ \hline
+Pântano Grande & (–85, –55) \\ \hline
+Vacaria & (50, 130) \\ \hline
+\end{tabular}
+\end{center}
+
+As cidades indicadas no quadro cujas chuvas podem ser monitoradas pelo novo radar são
+
+\begin{enumerate}[label=\Alph*)]
+  \item Espumoso e Marau.
+  \item Pântano Grande e Vacaria.
+  \item Caxias do Sul e Pântano Grande.
+  \item Caxias do Sul, Pântano Grande e Vacaria.
+  \item Caxias do Sul, Espumoso, Marau e Pântano Grande.
+\end{enumerate}
+\label{qe9}
+\end{blocoquestao}
+
+% ===== Questão 10 - [Poliedro/03/2025] - Questão 164 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q164/03/2025]}}\label{qs10}
+No alto de um edifício residencial, há um para-raios que tem um raio de alcance de 100 metros ao redor do prédio para a proteção contra descargas elétricas. Um empresário, dono de cinco lojas nos arredores desse edifício, está interessado em saber se a área de cobertura do para-raios garante proteção para os seus pontos comerciais. Desse modo, ele contratou um profissional para fazer o mapeamento do bairro em que os imóveis estão localizados. Para simplificar a representação do mapa e facilitar o cálculo da distância de cada ponto comercial até o edifício, utilizou-se o plano cartesiano mostrado a seguir, em que os pontos I, II, III, IV e V representam as lojas do empresário. Cada unidade do plano cartesiano equivale a 1 decâmetro.
+
+\begin{center}
+  \includegraphics[width=10.7cm]{figuras/Poliedro-03-2025-q164-enunciado.png}
+\end{center}
+
+Com base na distribuição dos pontos no mapa, o profissional contratado verificou que a coordenada do ponto correspondente ao edifício com o para-raios será (2, 3).
+
+A loja fora do alcance do para-raios é representada no plano cartesiano pelo ponto
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe10}
+\end{blocoquestao}
+
+% ===== Questão 11 - [Poliedro/04/2025] - Questão 178 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q178/04/2025]}}\label{qs11}
+Uma confeiteira fez cinco bolos de aniversário para serem entregues, no mesmo dia, em diferentes locais. Em um aplicativo que representa a posição do usuário como a origem de um plano cartesiano com eixos cotados em quilômetro, ela pesquisou os endereços das entregas, que foram identificados pelos pontos I, II, III, IV e V nesse mesmo sistema de coordenadas, como mostra a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=10.5cm]{figuras/Poliedro-04-2025-q178-enunciado.png}
+\end{center}
+
+A confeiteira decidiu iniciar as entregas pelo local que apresenta a maior distância, em linha reta, em relação à posição dela.
+
+As entregas serão iniciadas pelo endereço
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe11}
+\end{blocoquestao}
+
+% ===== Questão 12 - [Somos/02/2025] - Questão 156 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q156/02/2025]}}\label{qs12}
+Um atleta de triathlon treina semanalmente na praia de Copacabana, no Rio de Janeiro. Para se preparar para uma competição que está próxima, ele faz o percurso de natação saindo do ponto P até o ponto Q. Do ponto Q, começa o percurso de bicicleta até o ponto M e, por fim, do ponto M corre até o ponto N, como representado no gráfico abaixo, em km.
+
+\begin{center}
+  \includegraphics[width=9.6cm]{figuras/Somos-02-2025-q156-enunciado.png}
+\end{center}
+
+Ao final do treino, no ponto N, a menor distância que o atleta se encontra do ponto de partida P e a menor distância de Q a M em quilômetros são, respectivamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2$\sqrt{3}$ e 2$\sqrt{7}$.
+  \item 4 e 8.
+  \item 2$\sqrt{5}$ e 2$\sqrt{17}$.
+  \item 2$\sqrt{5}$ e 10.
+  \item 2 e 10.
+\end{enumerate}
+\label{qe12}
+\end{blocoquestao}
+
+% ===== Questão 13 - [Somos/02/2025] - Questão 162 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q162/02/2025]}}\label{qs13}
+Alice e Bruna moram em residências cujas coordenadas correspondem às dos pontos A e B assinalados no plano cartesiano a seguir, desenhado sobre um mapa cuja escala é 1 : 120, ou seja, em que cada unidade de comprimento no gráfico xy corresponde a 120 metros. Cássia é amiga das duas e combina um dia para ir visitá-las; entretanto, como vai de ônibus, ela não sabe em que parada deverá descer. Dessa forma, Bruna verifica, usando o mesmo mapa já referido, que o melhor ponto para Cássia desembarcar fica a uma distância que, com relação à casa de Alice, equivale a dois quintos da distância total entre as casas de Alice e Bruna. A parada de ônibus localiza-se sobre a linha que une os pontos que representam as casas de Alice e Bruna.
+
+\begin{center}
+  \includegraphics[width=9.6cm]{figuras/Somos-02-2025-q162-enunciado.png}
+\end{center}
+
+A distância da parada de ônibus até a casa de Bruna, em metros, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 144.
+  \item 216.
+  \item 360.
+  \item 432.
+  \item 576.
+\end{enumerate}
+\label{qe13}
+\end{blocoquestao}
+
+% ===== Questão 14 - [Bernoulli/00/2024] - Questão 174 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q174/00/2024]}}\label{qs14}
+Uma pessoa estava com uma viagem marcada para a Região Sul do Brasil. Para estimar a distância que percorreria, inseriu um mapa do Brasil de escala 1 : 50\,000\,000 em um sistema cartesiano, em que cada lado do quadrado menor mede 2 cm, conforme a ilustração a seguir:
+
+\begin{center}
+  \includegraphics[width=9.6cm]{figuras/Bernoulli-00-2024-q174-enunciado.png}
+\end{center}
+
+Para essa viagem, a pessoa sairá do ponto destacado do estado do Piauí e chegará ao ponto representado na Região Sul do Brasil, em Santa Catarina.
+
+A distância, em quilômetro, que a pessoa estimou que percorreria, com base em sua aproximação de $\sqrt{10} \cong$ 3{,}16, foi de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2\,840.
+  \item 2\,930.
+  \item 3\,160.
+  \item 3\,350.
+  \item 3\,680.
+\end{enumerate}
+\label{qe14}
+\end{blocoquestao}
+
+% ===== Questão 15 - [Bernoulli/05/2024] - Questão 176 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q176/05/2024]}}\label{qs15}
+Em um determinado parque municipal, há um gramado em formato triangular, como representado na figura a seguir, na qual os pontos A, B, C, D e E indicam o local onde ficam fontes de energia elétrica disponíveis nessa região do parque.
+
+\begin{center}
+  \includegraphics[width=10.8cm]{figuras/Bernoulli-05-2024-q176-enunciado.png}
+\end{center}
+
+Para a realização de um evento nesse parque, a prefeitura deseja fazer uma instalação elétrica temporária no meio do gramado, representada pelo ponto F, ligando-a à fonte de energia elétrica mais próxima disponível e percorrendo a menor distância possível, sendo que essa ligação pode passar por qualquer parte da superfície do gramado. Conforme a escala utilizada, o lado de cada quadrado da malha da representação apresentada corresponde a 10 m na realidade.
+
+Quantos metros de fio serão necessários para fazer a ligação dessa instalação à fonte de energia elétrica mais próxima?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $10\sqrt{7}$
+  \item $10\sqrt{37}$
+  \item $10\sqrt{41}$
+  \item $30\sqrt{5}$
+  \item $50\sqrt{2}$
+\end{enumerate}
+\label{qe15}
+\end{blocoquestao}
+
+% ===== Questão 16 - [Poliedro/01/2024] - Questão 161 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q161/01/2024]}}\label{qs16}
+Uma equipe de uma empresa de logística está trabalhando em um projeto para alterar a taxa de cobrança de frete de alguns clientes. O quadro a seguir apresenta as coordenadas cartesianas do centro de distribuição da empresa de logística e de quatro clientes para um plano cartesiano com eixos cotados em km.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Local} & \textbf{Coordenadas cartesianas} \\ \hline
+Centro de distribuição & (100, 200) \\ \hline
+Cliente A & (250, 300) \\ \hline
+Cliente B & (150, 350) \\ \hline
+Cliente C & (300, 150) \\ \hline
+Cliente D & (200, 100) \\ \hline
+\end{tabular}
+\end{center}
+
+Atualmente, cobram-se a taxa $T_{1}$ de clientes cuja distância ao centro de distribuição é menor do que 150 km e a taxa $T_{2}$ de clientes cuja distância é maior ou igual a 150 km. O projeto pretende estabelecer que a taxa $T_{1}$ seja cobrada para distâncias menores do que 200 km e a taxa $T_{2}$ para distâncias maiores ou iguais a 200 km. Nota-se que 150$^{2}$ = 22\,500 e 200$^{2}$ = 40\,000.
+
+Dos clientes indicados no quadro, quantos teriam as suas taxas afetadas pela mudança pretendida pelo projeto?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0
+  \item 1
+  \item 2
+  \item 3
+  \item 4
+\end{enumerate}
+\label{qe16}
+\end{blocoquestao}
+
+% ===== Questão 17 - [Poliedro/01/2024] - Questão 177 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q177/01/2024]}}\label{qs17}
+Todo ano, um grupo circense sai em turnê de janeiro a maio, antes de pausar as atividades em junho. A cada mês, as apresentações ocorrem em uma cidade diferente. O plano cartesiano a seguir, com eixos cotados em km, representa o mapa da região em que se localizam as cinco cidades visitadas durante a turnê, de modo que, no mês n, o circo está localizado na cidade com coordenadas (10n, 70 – 10n). Considere n = 1 correspondente a janeiro, n = 2 correspondente a fevereiro, e assim por diante.
+
+\begin{center}
+  \includegraphics[width=8.0cm]{figuras/Poliedro-01-2024-q177-enunciado.png}
+\end{center}
+
+Nesse sistema de coordenadas, o ponto destacado representa a cidade A, na qual reside uma família que deseja assistir a uma apresentação do grupo circense. Porém, isso deve ser feito no mês em que o circo estiver mais próximo da cidade A.
+
+Em qual mês essa família deve ir ao circo?
+
+\begin{enumerate}[label=\Alph*)]
+  \item Janeiro
+  \item Fevereiro
+  \item Março
+  \item Abril
+  \item Maio
+\end{enumerate}
+\label{qe17}
+\end{blocoquestao}
+
+% ===== Questão 18 - [Bernoulli/07/2024] - Questão 158 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q158/07/2024]}}\label{qs18}
+Nas redes de computadores, é muito comum a utilização de switches para concentrar os computadores em um único ponto. Todas as informações enviadas por um computador passam pelo switch antes de chegar ao destino. A imagem a seguir, fora de escala, apresenta a ligação de 5 computadores, A, B, C, D e E, a um switch (S).
+
+\begin{center}
+  \includegraphics[width=11.9cm]{figuras/Bernoulli-07-2024-q158-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.alura.com.br\textgreater{}. Acesso em: 14 jun. 2022.\end{flushright}
+
+Após analisar as posições dos computadores em um escritório, o setor de TI indicou as seguintes coordenadas em relação ao switch S(0, 0):
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Computador} & \textbf{A} & \textbf{B} & \textbf{C} & \textbf{D} & \textbf{E} \\ \hline
+Coordenadas & (–2, 1) & (3, 0) & (2, 2) & (3, –3) & (–1, –3) \\ \hline
+\end{tabular}
+\end{center}
+
+Sabe-se que a ligação entre cada computador e o switch será feita por um cabo em linha reta.
+
+Dessa maneira, o menor desses cabos será o que liga o switch ao computador
+
+\begin{enumerate}[label=\Alph*)]
+  \item A.
+  \item B.
+  \item C.
+  \item D.
+  \item E.
+\end{enumerate}
+\label{qe18}
+\end{blocoquestao}
+
+% ===== Questão 19 - [Somos/04/2024] - Questão 153 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q153/04/2024]}}\label{qs19}
+Para trabalhar, Marina usa todos os dias o serviço de um aplicativo de transporte urbano, instalado em seu celular, que conecta pessoas a motoristas particulares que se localizam próximo a quem utiliza o serviço.
+
+Ao usar o aplicativo, apareceu em sua tela um mapa que pode ser representado pelo seguinte plano cartesiano, em que M é o ponto onde se localiza Marina e A, B, C, D e E são as localizações dos 5 carros dos motoristas mais próximos.
+
+\begin{center}
+  \includegraphics[width=10.2cm]{figuras/Somos-04-2024-q153-enunciado.png}
+\end{center}
+
+Sabendo que os carros são acionados na sua ordem de proximidade, os que serão notificados simultaneamente em um primeiro acionamento serão os motoristas localizados nos pontos
+
+\begin{enumerate}[label=\Alph*)]
+  \item A e B.
+  \item B e C.
+  \item C e D.
+  \item D e E.
+  \item A, B e C.
+\end{enumerate}
+\label{qe19}
+\end{blocoquestao}
+
+% ===== Questão 20 - [Bernoulli/07/2023] - Questão 162 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q162/07/2023]}}\label{qs20}
+Uma cidade foi mapeada e representada num sistema cartesiano graduado em dezenas de quilômetros. A origem desse plano corresponde à praça principal, que fica no centro dessa cidade. Os eixos cartesianos, por sua vez, representam as duas principais vias perpendiculares de acesso à cidade. A localização dos principais pontos turísticos da cidade está descrita na tabela a seguir:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Ponto turístico} & \textbf{Centro cultural} & \textbf{Estádio} & \textbf{Museu} & \textbf{Parque} & \textbf{Zoológico} \\ \hline
+Localização & (4, 1) & (5, 2) & (–1, –3) & (6, 3) & (–4, –1) \\ \hline
+\end{tabular}
+\end{center}
+
+A pedido da população, uma empresa irá construir uma linha de trem que passará pelos pontos (0, –2) e (2, 0) do sistema cartesiano descrito anteriormente. Ficou decidido que haverá um ponto de embarque e desembarque do trem em um ponto turístico da cidade, pelo qual passará a linha de trem.
+
+De acordo com os dados, o único ponto turístico que terá um ponto de embarque e desembarque desse trem é o
+
+\begin{enumerate}[label=\Alph*)]
+  \item centro cultural.
+  \item estádio.
+  \item museu.
+  \item parque.
+  \item zoológico.
+\end{enumerate}
+\label{qe20}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 21 - [Bernoulli/06/2022] - Questão 162 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q162/06/2022]}}\label{qs21}
+Uma feira agropecuária ocorrerá em uma cidade e, para garantir a segurança dos visitantes, a equipe responsável pela segurança fez um esquema da área destinada à feira em um plano cartesiano. Sabe-se que os pontos A, B, C e D indicados no esquema correspondem às localizações dos postos policiais, e a feira ocorrerá no interior do quadrilátero formado por esses postos, conforme o esquema a seguir, em que todas as medidas estão em quilômetros:
+
+\begin{center}
+  \includegraphics[width=6.3cm]{figuras/Bernoulli-06-2022-q162-enunciado.png}
+\end{center}
+
+Para dividir os policiais no perímetro da feira, a equipe responsável calculou o perímetro do quadrilátero do esquema, encontrando um valor, em quilômetro, igual a:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $6\sqrt{2}$
+  \item $4\sqrt{5}$
+  \item $\sqrt{2} + \sqrt{13} + \sqrt{5}$
+  \item $\sqrt{3} + \sqrt{13} + \sqrt{5}$
+  \item $3\sqrt{2} + \sqrt{13} + \sqrt{5}$
+\end{enumerate}
+\label{qe21}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 22 - [Somos/05/2022] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q142/05/2022]}}\label{qs22}
+Dois amigos, A e B, entraram em um parque por duas entradas diferentes, conforme o gráfico.
+
+\begin{center}
+  \includegraphics[width=8.6cm]{figuras/Somos-05-2022-q142-enunciado.png}
+\end{center}
+
+O ponto C representa o local de encontro entre os amigos. Eles só podem caminhar na horizontal ou na vertical da malha. Considera-se cada abscissa ou ordenada como uma unidade de medida.
+
+Sabendo que A caminhou 5 casas para a direita e B caminhou 2 casas para a esquerda e 2 para baixo, qual será a menor distância em linha reta, nesse plano cartesiano, do novo local do amigo A até o local de encontro e a menor distância do novo local de B até C, respectivamente em unidades de medida?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2 e 3
+  \item 3 e 2
+  \item $\sqrt{2}$ e $\sqrt{5}$
+  \item $\sqrt{5}$ e $\sqrt{2}$
+  \item $\sqrt{18}$ e $\sqrt{29}$
+\end{enumerate}
+\label{qe22}
+\end{blocoquestao}
+
+% ===== Questão 23 - [Bernoulli/07/2021] - Questão 162 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q162/07/2021]}}\label{qs23}
+O guia responsável por um passeio entre duas cachoeiras de uma região elaborou um mapa, no plano cartesiano, para identificar as distâncias que percorreriam entre elas. A unidade padrão usada pelo guia foi de $10^2$ km para cada unidade no mapa. Sabe-se que, nesse mapa, a cachoeira G foi representada pelo ponto $G=(1,\,2)$ e a cachoeira H foi representada pelo ponto $H=\left(2,\,2\sqrt{2}+2\right)$.
+
+Considerando que a estrada entre as cachoeiras G e H é uma reta, qual é a distância entre elas que o guia percorrerá no passeio?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 89 km
+  \item 140 km
+  \item 300 km
+  \item 412 km
+  \item 659 km
+\end{enumerate}
+\label{qe23}
+\end{blocoquestao}
+% ===== Questão 24 - [Poliedro/01/2021] - Questão 76 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q76/01/2021]}}\label{qs24}
+Em um jogo de navegação marítima, o jogador explora o oceano e ilhas em busca de tesouros. A figura representa um mapa plano simplificado do jogo, com toda a extensão marítima que pode ser explorada pelo jogador. O mapa apresenta uma malha quadriculada bidimensional, com linhas e colunas uniformemente distribuídas, por meio da qual são localizados pontos de interesse.
+
+O jogador inicia o jogo em um porto, localizado na posição F6 do mapa, e existem cinco ilhas para exploração, $I_1$, $I_2$, $I_3$, $I_4$ e $I_5$, localizadas, respectivamente, nas posições: B6, H9, J5, E10 e C3.
+
+\begin{center}
+  \includegraphics[width=5.5cm]{figuras/Poliedro-01-2021-q76-enunciado.png}
+\end{center}
+
+Tendo como referência esse mapa, um jogador decidiu explorar as cinco ilhas, em sequência, da mais próxima para a mais distante em relação ao porto.
+
+A última ilha que será explorada por esse jogador é a ilha
+
+\begin{enumerate}[label=\Alph*)]
+  \item $I_1$.
+  \item $I_2$.
+  \item $I_3$.
+  \item $I_4$.
+  \item $I_5$.
+\end{enumerate}
+\label{qe24}
+\end{blocoquestao}
+% ===== Questão 25 - [Poliedro/04/2021] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q145/04/2021]}}\label{qs25}
+Um empresário pretende abrir três novas unidades da sua rede de restaurantes. A unidade A ficará localizada no centro de uma cidade, e as unidades B e C ficarão localizadas em duas estradas diferentes. Essas estradas são perpendiculares entre si, de modo que é possível supô-las coincidentes com eixos cartesianos, com a unidade B localizada sobre o eixo vertical e a unidade C localizada sobre o eixo horizontal. Nesse caso, as equações das retas definidas pelos pontos correspondentes aos restaurantes A e B e pelos pontos correspondentes aos restaurantes A e C são, respectivamente, $r_{AB}: x-3y+9=0$ e $r_{AC}: x+2y-1=0$, com cada unidade de comprimento no plano cartesiano equivalente a 80 km.
+
+Considere $\sqrt{5}=2{,}2$ e $\sqrt{10}=3{,}2$.
+
+Qual é o perímetro, em quilômetro, do triângulo ABC?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 528
+  \item 768
+  \item 864
+  \item 1,216
+  \item 1,376
+\end{enumerate}
+\label{qe25}
+\end{blocoquestao}
+% ===== Questão 26 - [Poliedro/05/2021] - Questão 143 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q143/05/2021]}}\label{qs26}
+Uma pessoa precisa escolher um restaurante para almoçar e, por isso, utiliza um aplicativo em que, ao selecionar o tipo de culinária desejada, um mapa com as cinco opções de restaurantes mais próximas é fornecido. O plano cartesiano da figura representa o mapa gerado pelo aplicativo nessa busca, em que P corresponde à posição atual da pessoa, e A, B, C, D e E correspondem às opções de restaurantes obtidas por ela.
+
+\begin{center}
+  \includegraphics[width=7cm]{figuras/Poliedro-05-2021-q143-enunciado.png}
+\end{center}
+
+Como a pessoa dispõe de pouco tempo para almoçar, ela decide ir ao restaurante mais próximo entre os cinco indicados pelo aplicativo.
+
+Com base nessas informações, essa pessoa deve ir ao restaurante
+
+\begin{enumerate}[label=\Alph*)]
+  \item A.
+  \item B.
+  \item C.
+  \item D.
+  \item E.
+\end{enumerate}
+\label{qe26}
+\end{blocoquestao}
+% ===== Questão 27 - [Poliedro/05/2021] - Questão 159 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q159/05/2021]}}\label{qs27}
+Durante um experimento laboratorial em que se analisou o movimento de uma partícula atômica, um cientista concluiu que o deslocamento dessa partícula pode ser expresso, em função do tempo t e sobre determinado sistema de coordenadas cartesianas, pelo sistema de equações paramétricas mostrado a seguir.
+\[\begin{cases}x=3(t+4)\\ y=4t-5\end{cases}\]
+
+Esse sistema foi obtido com base no seguinte gráfico, por meio do qual se constatou que o movimento da partícula P analisada se deu ao longo de um dos sentidos da reta r.
+
+\begin{center}
+  \includegraphics[width=6cm]{figuras/Poliedro-05-2021-q159-enunciado.png}
+\end{center}
+
+Com base nesses resultados, esse cientista precisa modelar uma expressão capaz de determinar, em função de t, a distância d da partícula P até a origem do sistema de coordenadas, para qualquer que seja a posição dessa partícula ao longo de sua trajetória retilínea.
+
+Dado que $d=\sqrt{x^2+y^2}$, uma expressão que serve ao propósito do cientista é dada por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $d=7t+7$
+  \item $d=5t+13$
+  \item $d=\sqrt{(5t+13)^2-98t}$
+  \item $d=\sqrt{19t^2-16t+73}$
+  \item $d=5t+13+4\sqrt{2t}$
+\end{enumerate}
+\label{qe27}
+\end{blocoquestao}
+% ===== Questão 28 - [Somos/04/2021] - Questão 172 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q172/04/2021]}}\label{qs28}
+A imagem mostra um manipulador, frequentemente encontrado em linhas de produção automatizadas, em determinada posição.
+
+\begin{center}
+  \includegraphics[width=4cm]{figuras/Somos-04-2021-q172-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: www.shutterstock.com. Acesso em: 17 mar. 2021 (adaptado).\end{flushright}
+
+O trecho \textbf{Elo 1} possui uma garra em sua extremidade, a qual se situa a 1 m de distância até a junção com o outro trecho. Na imagem, o \textbf{Elo 1} executou um giro de 45º em relação à vertical, mas é capaz de girar 360º em torno da junção. Os demais trechos são capazes de se movimentar para que o \textbf{Elo 1} se translade no espaço.
+
+Durante a programação dos movimentos do manipulador, o engenheiro responsável sabe que o trecho \textbf{Elo 1} precisa ser transladado para atingir um determinado objeto \textbf{P}. Modelando a situação com o objeto em um ponto arbitrário (a, b), ele posiciona o centro de rotação do trecho \textbf{Elo 1} no ponto (3, 4) de um plano cartesiano, em um sistema de coordenadas em que cada unidade vale 1 m.
+
+A partir da posição do manipulador com o giro de 45º, a equação que descreve a menor distância \textbf{d} a ser percorrida pela garra até o objeto é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $d=(a-3)^2+(b-4)^2$
+  \item $d=(a-1)^2+(b-1)^2$
+  \item $d=\sqrt{(a-3)^2+(b-4)^2}$
+  \item $d=\sqrt{\left(a-3+\dfrac{\sqrt{2}}{4}\right)^2+\left(b-4+\dfrac{\sqrt{2}}{4}\right)^2}$
+  \item $d=\sqrt{\left(a-3+\dfrac{\sqrt{2}}{2}\right)^2+\left(b-4+\dfrac{\sqrt{2}}{2}\right)^2}$
+\end{enumerate}
+\label{qe28}
+\end{blocoquestao}
+% ===== Questão 29 - [Poliedro/01/2019] - Questão 87 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q87/01/2019]}}\label{qs29}
+Em um jogo de futebol, o zagueiro A faz um passe longo para o atacante B, conforme ilustrado no sistema de coordenadas xOy da figura a seguir, em que a unidade de medida nos eixos é o metro.
+
+\begin{center}
+  \includegraphics[width=0.4\linewidth]{figuras/Poliedro-01-2019-q87-enunciado.png}
+\end{center}
+
+A extensão desse passe, em linha reta, foi de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 24 m.
+  \item 32 m.
+  \item 40 m.
+  \item 56 m.
+  \item 82 m.
+\end{enumerate}
+\label{qe29}
+\end{blocoquestao}
+% ===== Questão 30 - [SAS/03/2018] - Questão 141 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q141/03/2018]}}\label{qs30}
+Um jogo chamado ``Procurado'' é praticado em uma quadra com marcações que servem como referência para a localização dos participantes. A figura representa a quadra, sendo a distância entre linhas e colunas consecutivas equivalente a um metro.
+
+\begin{center}
+  \includegraphics[width=0.45\linewidth]{figuras/SAS-03-2018-q141-enunciado.png}
+\end{center}
+
+Uma bola é jogada ao alto, e o primeiro jogador a pegá-la deve contar até três, enquanto os demais se afastam. Ao fim da contagem, todos os oponentes devem parar imediatamente. Em seguida, o jogador que tem a bola deve acertá-la em um dos oponentes, eliminando-o do jogo.
+
+Paulo está na posição H7 da quadra, pronto para arremessar a bola. Ele sabe que tem mais chance de acertar um adversário que está mais próximo e observa que seus cinco oponentes estão parados nas seguintes coordenadas: Alan (E5), Bruno (F8), Carlos (H3), Daniel (J9) e Eduardo (J4).
+
+É mais provável que Paulo consiga acertar
+
+\begin{enumerate}[label=\Alph*)]
+  \item Alan.
+  \item Bruno.
+  \item Carlos.
+  \item Daniel.
+  \item Eduardo.
+\end{enumerate}
+\label{qe30}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Distância entre Dois Pontos}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & B & 2 & D & 3 & C & 4 & D & 5 & D \\ \cline{1-10}
+6 & E & 7 & B & 8 & A & 9 & D & 10 & A \\ \cline{1-10}
+11 & B & 12 & D & 13 & B & 14 & C & 15 & B \\ \cline{1-10}
+16 & C & 17 & C & 18 & A & 19 & B & 20 & C \\ \cline{1-10}
+21 & E & 22 & C & 23 & C & 24 & E & 25 & C \\ \cline{1-10}
+26 & D & 27 & C & 28 & E & 29 & C & 30 & B \\ \cline{1-10}
+\end{longtable}
+
+
+\end{document}

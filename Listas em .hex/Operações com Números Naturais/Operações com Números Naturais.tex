@@ -1,0 +1,2161 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Operações com Números Naturais - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Bernoulli/00/2026] - Questão 139 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q139/00/2026]}}\label{qs1}
+Na mitologia, um dos doze trabalhos de Hércules consistia em derrotar a Hidra de Lerna, um monstro de 7 cabeças. No entanto, quando o herói cortava uma cabeça da criatura, surgiam mais duas cabeças no lugar.
+
+Antes de pensar em outra estratégia, o herói havia cortado 3 cabeças da Hidra.
+
+Nesse momento, a quantidade de cabeças do monstro era exatamente igual a:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4
+  \item 6
+  \item 7
+  \item 10
+  \item 13
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [Bernoulli/01/2026] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q136/01/2026]}}\label{qs2}
+Uma bola de futebol americano oficial tem massa entre 397 e 425 g, valores correspondentes a ela completamente cheia. Já as bolas de futebol americano infantis têm um tamanho menor e são encontradas com a massa entre 250 e 350 g. Por questão de segurança, elas são sempre enviadas vazias.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://mybest-brazil.com.br\textgreater{}. Acesso em: 22 nov. 2021.\end{flushright}
+
+O dono de uma escola de futebol planeja inserir aulas de futebol americano para adultos e crianças, por isso comprou 5 bolas oficiais e 8 bolas infantis de futebol americano. Para verificar se as bolas compradas estavam de acordo com o pedido, o dono da escola encheu todas as bolas e mediu suas massas, verificando que a massa total estava correta.
+
+Considerando que todas as bolas compradas possuem a maior massa possível quando cheias, a massa total delas encontrada pelo dono da escola foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item 775 g.
+  \item 4\,925 g.
+  \item 5\,525 g.
+  \item 6\,200 g.
+  \item 10\,075 g.
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+
+% ===== Questão 3 - [Bernoulli/01/2026] - Questão 151 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q151/01/2026]}}\label{qs3}
+Um vendedor de planos telefônicos tem um bônus mensal que é composto por 50 reais para cada plano vendido, porém, são descontados 40 reais para cada plano cancelado no mês. Caso o valor final seja nulo ou negativo, não há bônus. A tabela a seguir mostra a quantidade de vendas e cancelamentos dos planos desse vendedor nos cinco primeiros meses de um determinado ano.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Mês} & \textbf{Vendas} & \textbf{Cancelamentos} \\ \hline
+\textbf{Janeiro} & 10 & 20 \\ \hline
+\textbf{Fevereiro} & 20 & 5 \\ \hline
+\textbf{Março} & 40 & 25 \\ \hline
+\textbf{Abril} & 35 & 15 \\ \hline
+\textbf{Maio} & 45 & 36 \\ \hline
+\end{tabular}
+\end{center}
+
+Considerando os meses apresentados, aquele no qual esse vendedor obteve o maior bônus foi o de
+
+\begin{enumerate}[label=\Alph*)]
+  \item janeiro.
+  \item fevereiro.
+  \item março.
+  \item abril.
+  \item maio.
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+
+% ===== Questão 4 - [Bernoulli/01/2026] - Questão 165 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q165/01/2026]}}\label{qs4}
+No Campeonato Brasileiro de 2025, o preço médio do ingresso para assistir a jogos do Palmeiras na capital paulista foi de R\$ 72{,}00 por ingresso, com média de público de 35 mil torcedores por jogo.
+
+\begin{flushright}\footnotesize Disponível em: https://ge.globo.com. Acesso em: 9 dez. 2025 (fragmento adaptado).\end{flushright}
+
+O estádio do Palmeiras tem capacidade para 43\,700 torcedores, sendo que o objetivo do setor financeiro é o de que, nesse ano, a média de público seja de 40\,000 torcedores, se aproximando da capacidade máxima do estádio, e que haja um aumento de R\$ 200\,000{,}00 em relação à arrecadação por partida do Campeonato Brasileiro de 2025.
+
+Para atender aos objetivos do setor financeiro, o valor médio do ingresso nesse ano, em relação a 2025, deve ser
+
+\begin{enumerate}[label=\Alph*)]
+  \item reduzido em R\$ 4{,}00.
+  \item reduzido em R\$ 5{,}00.
+  \item reduzido em R\$ 8{,}00.
+  \item aumentado em R\$ 3{,}00.
+  \item aumentado em R\$ 6{,}00.
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+
+% ===== Questão 5 - [Bernoulli/02/2026] - Questão 169 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q169/02/2026]}}\label{qs5}
+Em uma feira tecnológica, o ingresso custou R\$ 100{,}00 para não estudantes e metade desse valor para estudantes. Essa feira teve 400 participantes no total e os estudantes foram $\dfrac{3}{5}$ do público. Além da arrecadação com os ingressos, foram vendidos todos os 320 \textit{kits} de experimentos disponibilizados na feira, no valor de R\$ 50{,}00 a unidade. Os organizadores calcularam que, além do valor gasto na aquisição dos \textit{kits} vendidos, que tiveram custo de R\$ 30{,}00 cada, a feira teve um custo de organização de R\$ 12\,000{,}00. Sabe-se que o lucro obtido pelos organizadores dessa feira consiste na diferença entre a arrecadação total (ingressos e venda de \textit{kits}) e o custo total (custo de organização e custo dos \textit{kits}).
+
+Qual foi o lucro obtido, em real, pelos organizadores dessa feira?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 22\,400
+  \item 25\,600
+  \item 32\,000
+  \item 34\,400
+  \item 46\,400
+\end{enumerate}
+\label{qe5}
+\end{blocoquestao}
+
+% ===== Questão 6 - [Bernoulli/03/2026] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q136/03/2026]}}\label{qs6}
+A Tailândia, assim como alguns outros países, adota oficialmente o calendário budista, que é diferente do calendário gregoriano utilizado no Brasil. No calendário budista, o ano é contado a partir da morte de Buda, sendo 543 anos à frente do calendário gregoriano.
+
+\begin{flushright}\footnotesize Disponível em: https://experienciatailandia.com. Acesso em: 30 jan. 2026 (adaptado).\end{flushright}
+
+Um turista brasileiro, que visitou a Tailândia pela primeira vez no ano de 2016 do calendário gregoriano, planeja visitar o país pela segunda vez, exatamente, quando completar o décimo quinto aniversário dessa visita, de acordo com o calendário utilizado no Brasil.
+
+Considerando a correspondência entre os calendários, viajando conforme o planejado, a segunda visita desse turista à Tailândia será, de acordo com o calendário tailandês, no ano de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2543.
+  \item 2559.
+  \item 2569.
+  \item 2574.
+  \item 2584.
+\end{enumerate}
+\label{qe6}
+\end{blocoquestao}
+
+% ===== Questão 7 - [Bernoulli/03/2026] - Questão 159 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q159/03/2026]}}\label{qs7}
+Uma determinada empresa pretende promover um evento, ofertando ingressos em 2 valores distintos: um para ambiente interno e outro para a área externa. O ingresso para a área interna terá o valor de R\$ 150{,}00 enquanto o ingresso do espaço ao ar livre terá o valor de R\$ 100{,}00. Para manter o bom ambiente do evento, a quantidade de ingressos a serem disponibilizados respeitará o limite de 1{,}5 pessoa por m$^2$ na área interna e 3{,}0 pessoas por m$^2$ na área externa. Sabendo que o custo de organização do evento envolvendo alimentos e bebidas é de R\$ 50{,}00 por convidado, independentemente do espaço em que esse esteja alocado, a empresa analisa dois salões para realizar essa festa. As áreas e o preço cobrado pelo aluguel de cada salão estão no quadro a seguir:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Salão} & \textbf{Área interna} & \textbf{Área externa} & \textbf{Custo de aluguel} \\ \hline
+Salão I & 320 m$^2$ & 310 m$^2$ & R\$ 32\,000{,}00 \\ \hline
+Salão II & 280 m$^2$ & 340 m$^2$ & R\$ 27\,500{,}00 \\ \hline
+\end{tabular}
+\end{center}
+
+Com base nessas informações, a empresa decidiu em qual salão realizar o evento, tomando como base o maior lucro previsto mediante a venda de todos os ingressos possíveis.
+
+O salão escolhido e o lucro previsto que guiou a decisão da empresa são, respectivamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item I e R\$ 94\,500{,}00.
+  \item I e R\$ 102\,500{,}00.
+  \item I e R\$ 165\,000{,}00.
+  \item II e R\$ 65\,500{,}00.
+  \item II e R\$ 137\,500{,}00.
+\end{enumerate}
+\label{qe7}
+\end{blocoquestao}
+
+% ===== Questão 8 - [Bernoulli/03/2026] - Questão 166 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q166/03/2026]}}\label{qs8}
+Em um centro de distribuição de encomendas, um funcionário ficou responsável por organizar um galpão com uma certa quantidade de caixas, em pilhas. Conforme as regras de empilhamento, ele precisava formar pilhas com a mesma quantidade de caixas cada uma, com o número de caixas em cada pilha sendo igual ao número de pilhas completas formadas. A taxa de ocupação de cada galpão nesse centro de distribuição é classificada conforme o seguinte critério, que avalia a soma $S$ do número de pilhas completas formadas com o número de caixas em cada pilha:
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Soma S} & \textbf{Classificação} \\ \hline
+$S \leq 20$ & Disponível \\ \hline
+$20 < S \leq 80$ & Controlado \\ \hline
+$S > 80$ & Excedente \\ \hline
+\end{tabular}
+\end{center}
+
+Finalizada a tarefa, foram formadas 10 pilhas completas e uma quantidade de caixas ainda sobrou, sendo que essa sobra foi a maior possível, considerando o número de pilhas.
+
+Nessas condições, a classificação do galpão e a quantidade total de caixas que esse funcionário tinha para organizar eram, respectivamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item controlado e 109.
+  \item disponível e 109.
+  \item disponível e 119.
+  \item excedente e 109.
+  \item excedente e 119.
+\end{enumerate}
+\label{qe8}
+\end{blocoquestao}
+
+% ===== Questão 9 - [Bernoulli/03/2026] - Questão 178 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q178/03/2026]}}\label{qs9}
+Para a reforma hidráulica e elétrica de uma residência foram consultados dois especialistas diferentes, que entregaram planejamentos distintos com relação à metragem linear a ser utilizada, de cada material:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Planejamento} & \textbf{Cano de água} & \textbf{Tubo de esgoto} & \textbf{Mangueira elétrica} \\ \hline
+I & 12 m & 15 m & 4 m \\ \hline
+II & 18 m & 12 m & 3 m \\ \hline
+\end{tabular}
+\end{center}
+
+Ao orçar o material na casa de construção da sua confiança, a responsável pela residência conseguiu o preço de R\$ 10{,}00 para o metro linear do cano de água, R\$ 25{,}00 para o metro linear do tubo de esgoto e R\$ 2{,}00 para o metro linear da mangueira elétrica. Desejando gastar o mínimo possível com essa reforma, ela decidiu escolher o planejamento com o menor custo total dos três materiais.
+
+Sendo assim, o planejamento escolhido e o custo total da reforma com esses materiais, em real, foram
+
+\begin{enumerate}[label=\Alph*)]
+  \item I, com custo total de R\$ 426{,}00.
+  \item II, com custo total de R\$ 486{,}00.
+  \item I, com custo total de R\$ 503{,}00.
+  \item I, com custo total de R\$ 1\,147{,}00.
+  \item II, com custo total de R\$ 1\,221{,}00.
+\end{enumerate}
+\label{qe9}
+\end{blocoquestao}
+
+% ===== Questão 10 - [Bernoulli/05/2026] - Questão 166 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q166/05/2026]}}\label{qs10}
+O reservatório de água de determinada região tem capacidade máxima de 68\,000\,000 m$^3$. Certo dia, após um período de chuvas intensas, esse reservatório ficou a 5\,000\,000 m$^3$ de atingir sua capacidade máxima e suas duas comportas foram abertas para diminuir o volume de água do reservatório. No instante em que foram abertas, a torre de controle registrou que cada uma dessas comportas mantiveram um padrão de escoamento de 12\,000 m$^3$ de água por segundo durante os 164 segundos de operação. Sabe-se que, durante o processo de escoamento, não houve ocorrência de chuvas ou qualquer evento que adicionasse água ao reservatório.
+
+No instante em que a operação foi finalizada, o volume de água nesse reservatório, em metro cúbico, era igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 51\,000\,000.
+  \item 59\,064\,000.
+  \item 61\,032\,000.
+  \item 63\,000\,000.
+  \item 64\,064\,000.
+\end{enumerate}
+\label{qe10}
+\end{blocoquestao}
+
+% ===== Questão 11 - [Bernoulli/06/2026] - Questão 159 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q159/06/2026]}}\label{qs11}
+\begin{center}\textbf{Como utilizar a tabela de medidas em três passos simples}\end{center}
+
+I. Esteja de roupas leves no momento da medição;
+
+II. Com o corpo ereto, meça com fita métrica, sem apertar, o busto, a cintura e o quadril;
+
+III. Compare suas medidas com a tabela a seguir.
+
+\begin{center}
+  \includegraphics[width=17.0cm]{figuras/Bernoulli-06-2026-q159-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: www.moldesmodelagens.com.br. Acesso em: 13 jul. 2020 (adaptado).\end{flushright}
+
+Seguindo a orientação do texto, uma mulher mediu o seu busto, a sua cintura e o seu quadril, observando que os três medem 19 cm a mais do que uma mulher de manequim PP. Assim, o manequim dela se enquadra, segundo a tabela, em
+
+\begin{enumerate}[label=\Alph*)]
+  \item P.
+  \item M.
+  \item G.
+  \item GG.
+  \item XGG.
+\end{enumerate}
+\label{qe11}
+\end{blocoquestao}
+
+% ===== Questão 12 - [Bernoulli/08/2026] - Questão 174 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q174/08/2026]}}\label{qs12}
+Para cuidar de uma plantação de hortaliças com 450 m$^2$ de área, um agricultor vai verificar os custos para a compra de fertilizante em duas lojas distintas (I e II). As informações a respeito dos valores estão apresentadas no quadro:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Loja} & \textbf{Quantidade por pacote} & \textbf{Valor por pacote} & \textbf{Valor do frete} \\ \hline
+I & 10 kg & R\$ 40{,}00 & R\$ 60{,}00 \\ \hline
+II & 12 kg & R\$ 50{,}00 & R\$ 30{,}00 \\ \hline
+\end{tabular}
+\end{center}
+
+Em ambas as lojas, recomenda-se a aplicação de 50 g de fertilizante por metro quadrado de área e que o frete é cobrado por entrega, independentemente da quantidade de pacotes. Além disso, o agricultor comprará um número inteiro de pacotes, todos de uma única loja, suficientes para toda sua plantação. Sabe-se que a loja vai emitir a nota fiscal considerando o valor do produto acrescido do frete.
+
+Nessas condições, a loja a ser escolhida e o valor total da nota são, respectivamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item I e R\$ 140{,}00.
+  \item I e R\$ 180{,}00.
+  \item II e R\$ 100{,}00.
+  \item II e R\$ 130{,}00.
+  \item II e R\$ 160{,}00.
+\end{enumerate}
+\label{qe12}
+\end{blocoquestao}
+
+% ===== Questão 13 - [Bernoulli/Extra I/2026] - Questão 168 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q168/Extra I/2026]}}\label{qs13}
+Uma cooperativa agrícola está planejando diversificar suas culturas com o objetivo de aumentar seus lucros. Para isso, contratou uma consultoria especializada para auxiliar na seleção da nova cultura a ser implantada. A consultoria apresentou cinco alternativas de cultivo (I, II, III, IV e V), avaliadas com base em critérios como lucro líquido por hectare (ha), resistência à seca (com nota de 0 a 10) e quantidade de picos de maior demanda por mão de obra ao longo do ano, conforme apresentado no quadro.
+
+\begin{center}
+{\small\setlength{\tabcolsep}{3pt}\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+\hline
+\textbf{Cultivo} & \textbf{Lucro (R\$)} & \textbf{Resistência à seca} & \textbf{Picos de maior demanda de trabalho ao longo do ano} \\ \hline
+I & 4\,000 & 9 & 1 \\ \hline
+II & 4\,800 & 6 & 2 \\ \hline
+III & 4\,500 & 8 & 1 \\ \hline
+IV & 3\,900 & 9 & 1 \\ \hline
+V & 5\,200 & 7 & 3 \\ \hline
+\end{tabularx}}
+\end{center}
+
+Para garantir a viabilidade do projeto, a consultoria estabeleceu dois critérios eliminatórios: a nota de tolerância à seca deve ser igual ou superior a 7 e serão, no máximo, dois picos anuais de alta demanda de trabalho, a fim de evitar a sobrecarga dos produtores. Caso haja mais de um cultivo viável por atender os dois critérios, deverá ser escolhido o que proporcionar o maior lucro.
+
+O cultivo selecionado deve ser o
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe13}
+\end{blocoquestao}
+
+% ===== Questão 14 - [Poliedro/02/2026] - Questão 164 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q164/02/2026]}}\label{qs14}
+A capacidade adequada para um aquário pode ser calculada, de maneira simplificada, de acordo com a quantidade de peixes que serão comportados e com o tamanho deles. O quadro a seguir apresenta uma estimativa comumente utilizada nessa situação, que considera a soma dos comprimentos máximos (quando adultos) de todos os peixes inseridos no aquário.
+
+\begin{center}
+{\small\setlength{\tabcolsep}{3pt}\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+\hline
+\textbf{Soma dos comprimentos de todos os peixes no aquário} & \textbf{Volume de água por centímetro de peixe} \\ \hline
+Até 2 cm & 1 L \\ \hline
+Entre 2 cm e 5 cm & 1{,}5 L \\ \hline
+Entre 5 cm e 10 cm & 2 L \\ \hline
+Entre 10 cm e 15 cm & 3 L \\ \hline
+Mais de 15 cm & 4 L \\ \hline
+\end{tabularx}}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https://aquariosparapeixes.com. Acesso em: 2 out. 2025.\end{flushright}
+
+Uma pessoa comprou seis peixes em idade adulta, sendo o comprimento de quatro deles igual a 8 cm (cada) e o dos outros dois igual a 12 cm (cada). Além disso, ela irá escolher, entre três opções de aquário, aquela que, abastecida com a capacidade máxima, pode acomodar os seis peixes dentro dos limites estabelecidos pelo quadro anterior, utilizando, para isso, o menor volume de água. Os aquários disponíveis e suas respectivas capacidades são:
+\begin{itemize}
+  \item Opção I: 56 L;
+  \item Opção II: 140 L;
+  \item Opção III: 240 L.
+\end{itemize}
+
+Nessas condições, a opção escolhida pela pessoa será a
+
+\begin{enumerate}[label=\Alph*)]
+  \item I, pois tem a capacidade mais próxima do volume mínimo necessário de 24 L.
+  \item I, pois tem a capacidade exata para o volume mínimo necessário de 56 L.
+  \item II, pois tem a capacidade mais próxima do volume mínimo necessário de 136 L.
+  \item III, pois tem a capacidade mais próxima do volume mínimo necessário de 224 L.
+  \item III, pois tem a capacidade exata para o volume mínimo necessário de 240 L.
+\end{enumerate}
+\label{qe14}
+\end{blocoquestao}
+
+% ===== Questão 15 - [Poliedro/04/2026] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q150/04/2026]}}\label{qs15}
+Um supermercado está promovendo a venda de chá em pacotes de 250 g e 500 g. Sabendo que cada xícara da bebida exige 12 g de chá, um cliente deseja comprar o produto em quantidade suficiente para preparar 35 xícaras por dia durante cinco dias. As informações sobre peso líquido e preço unitário dos pacotes de chá disponíveis no supermercado são mostradas no quadro a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Tipo de pacote} & \textbf{Peso líquido (g)} & \textbf{Preço unitário (R\$)} \\ \hline
+I & 250 & 20,00 \\ \hline
+II & 500 & 36,00 \\ \hline
+\end{tabular}
+\end{center}
+
+Esse cliente pretende comprar a quantidade necessária de chá gastando o menor valor possível e aproveitando ao máximo os pacotes, ou seja, obtendo a menor quantidade possível de chá não utilizado ao final dos cinco dias.
+
+Nessas condições, o cliente deve comprar
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5 pacotes do tipo II.
+  \item 9 pacotes do tipo I.
+  \item 1 pacote do tipo I e 3 pacotes do tipo II.
+  \item 1 pacote do tipo I e 4 pacotes do tipo II.
+  \item 3 pacotes do tipo I e 3 pacotes do tipo II.
+\end{enumerate}
+\label{qe15}
+\end{blocoquestao}
+
+% ===== Questão 16 - [Poliedro/05/2026] - Questão 167 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q167/05/2026]}}\label{qs16}
+Em um laboratório de fisiologia do exercício, cinco atletas (I, II, III, IV e V) realizaram um teste de esforço em esteira ergométrica, com durações e intensidades diferentes. Durante o teste, o gasto energético médio, em quilocalorias por minuto (kcal/min), manteve-se constante para cada atleta. Os dados obtidos estão apresentados no quadro a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Atleta} & \textbf{Tempo de teste (min)} & \textbf{Gasto energético médio (kcal/min)} \\ \hline
+I & 18 & 12 \\ \hline
+II & 25 & 9 \\ \hline
+III & 15 & 15 \\ \hline
+IV & 14 & 16 \\ \hline
+V & 21 & 11 \\ \hline
+\end{tabular}
+\end{center}
+
+O gasto energético total de cada atleta é dado pelo produto entre o tempo de exercício e o gasto energético médio. Na avaliação feita por meio desse teste, considerou-se que, quanto maior o gasto energético total, melhor o desempenho do atleta.
+
+Nessas condições, o melhor desempenho durante o teste foi apresentado pelo atleta
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe16}
+\end{blocoquestao}
+
+% ===== Questão 17 - [Somos/04/2026] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q137/04/2026]}}\label{qs17}
+A família Souza está prestes a embarcar para suas tão esperadas férias internacionais. No entanto, para economizar com tarifas extras de bagagem despachada, eles querem levar o máximo possível de malas na cabine do avião. A companhia aérea pela qual voarão permite que cada passageiro leve uma mala de mão com dimensões máximas de 55 cm de altura, 35 cm de largura e 30 cm de profundidade. Além disso, a soma dessas três dimensões não pode ultrapassar 115 cm.
+
+Ao organizarem as bagagens, verificaram as dimensões das malas disponíveis:
+\begin{itemize}
+  \item Mala 1: 50 cm $\times$ 30 cm $\times$ 20 cm
+  \item Mala 2: 55 cm $\times$ 35 cm $\times$ 25 cm
+  \item Mala 3: 60 cm $\times$ 30 cm $\times$ 20 cm
+  \item Mala 4: 45 cm $\times$ 40 cm $\times$ 25 cm
+  \item Mala 5: 54 cm $\times$ 35 cm $\times$ 27 cm
+\end{itemize}
+
+Com base nessas informações, qual(is) mala(s) poderá(ão) ser levada(s) na cabine do avião, apenas, sem ultrapassar as restrições da companhia aérea?
+
+\begin{enumerate}[label=\Alph*)]
+  \item A mala 1.
+  \item As malas 1 e 2.
+  \item As malas 1, 2 e 5.
+  \item As malas 2 e 4.
+  \item As malas 2, 3 e 5.
+\end{enumerate}
+\label{qe17}
+\end{blocoquestao}
+
+% ===== Questão 18 - [Somos/05/2026] - Questão 154 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q154/05/2026]}}\label{qs18}
+Um senhor pretende comprar um veículo de determinado modelo e ficar com ele por um período de 10 anos. Para isso, ele analisa três opções disponíveis em uma loja de carros usados:
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Veículo} & \textbf{Anos de uso (recém-completados)} & \textbf{Preço (R\$)} \\ \hline
+A & 0 & R\$ 30.000,00 \\ \hline
+B & 5 & R\$ 20.000,00 \\ \hline
+C & 10 & R\$ 15.000,00 \\ \hline
+\end{tabular}
+\end{center}
+
+Modelos de 0 a 5 anos de uso têm gasto anual médio de manutenção em torno de R\$ 400,00; para modelos de 6 a 10 anos de uso, esse gasto médio gira em torno de R\$ 1.200,00; por fim, para modelos de 11 a 20 anos, o gasto anual médio passa para valor próximo de R\$ 2.500,00.
+
+Considerando-se os valores de compra e manutenção, o menor gasto que ele pode ter nesse período com a escolha de um desses modelos é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 32.000,00.
+  \item R\$ 34.000,00.
+  \item R\$ 38.000,00.
+  \item R\$ 38.500,00.
+  \item R\$ 40.000,00.
+\end{enumerate}
+\label{qe18}
+\end{blocoquestao}
+
+% ===== Questão 19 - [Somos/05/2026] - Questão 159 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q159/05/2026]}}\label{qs19}
+Um mochileiro pretende visitar dois continentes na sua próxima viagem, entre Europa, África, Oceania ou Ásia. Ele vai sair do Brasil e retornar para o mesmo país, e já está pesquisando o preço médio da passagem entre os continentes.
+\begin{itemize}
+  \item Saindo do Brasil: R\$ 2\,000 para a Europa, R\$ 3\,000 para a África, R\$ 4\,500 para a Oceania e R\$ 3\,500 para a Ásia.
+  \item Saindo da Europa: R\$ 500 para a África, R\$ 3\,000 para a Oceania e R\$ 1\,000 para a Ásia.
+  \item Saindo da África: R\$ 4\,000 para a Oceania e R\$ 2\,500 para a Ásia.
+  \item Saindo da Oceania: R\$ 1\,500 para a Ásia.
+\end{itemize}
+
+Considere que o preço da passagem de ida é o mesmo preço da passagem de volta.
+
+O roteiro mais barato custará, em reais,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3\,000.
+  \item 4\,000.
+  \item 5\,000.
+  \item 5\,500.
+  \item 6\,500.
+\end{enumerate}
+\label{qe19}
+\end{blocoquestao}
+
+% ===== Questão 20 - [SAS/03/2026] - Questão 178 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q178/03/2026]}}\label{qs20}
+Na emergência de um hospital, será alocada uma equipe de auxiliares de enfermagem para otimizar o fluxo de pacientes em espera de atendimento. O sistema exibe, para cada setor, o tempo médio para se concluir o atendimento de cada paciente e a quantidade de pacientes aguardando na fila.
+
+A seguir, estão apresentadas as informações exibidas pelo sistema.
+
+\begin{itemize}
+  \item Traumatologia: Tempo médio por paciente: 12 minutos; Fila: 5 pacientes.
+  \item Clínica médica: Tempo médio por paciente: 6 minutos; Fila: 9 pacientes.
+  \item Cardiologia: Tempo médio por paciente: 5 minutos; Fila: 6 pacientes.
+  \item Ortopedia: Tempo médio por paciente: 15 minutos; Fila: 2 pacientes.
+  \item Pediatria: Tempo médio por paciente: 8 minutos; Fila: 3 pacientes.
+\end{itemize}
+
+O tempo total de espera de cada setor é determinado pela soma da duração de todos os atendimentos dos pacientes aguardando na fila. A alocação da equipe de auxiliares de enfermagem será feita no setor com o maior tempo total de espera.
+
+Com base nessas informações, o setor que deverá receber a equipe de auxiliares de enfermagem é o de
+
+\begin{enumerate}[label=\Alph*)]
+  \item traumatologia.
+  \item clínica médica.
+  \item cardiologia.
+  \item ortopedia.
+  \item pediatria.
+\end{enumerate}
+\label{qe20}
+\end{blocoquestao}
+
+% ===== Questão 21 - [Bernoulli/00/2025] - Questão 144 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q144/00/2025]}}\label{qs21}
+TEXTO I
+
+O Braille é um sistema de escrita tátil utilizado por pessoas cegas ou com baixa visão. É tradicionalmente escrito em papel relevo. O Braille recebeu esse nome devido ao seu criador Louis Braille, que perdeu a visão em um acidente na infância.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://pt.wikipedia.org\textgreater{}. Acesso em: 24 ago. 2022. [Fragmento adaptado]\end{flushright}
+
+TEXTO II
+
+A imagem a seguir mostra os números e alguns símbolos matemáticos na linguagem Braille:
+
+\begin{center}
+  \includegraphics[width=8.0cm]{figuras/Bernoulli-00-2025-q144-enunciado1.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://pt.depositphotos.com\textgreater{}. Acesso em: 24 ago. 2022 (Adaptação).\end{flushright}
+
+Um estudante usou a linguagem Braille e escreveu a seguinte expressão numérica:
+
+\begin{center}
+  \includegraphics[width=6.7cm]{figuras/Bernoulli-00-2025-q144-enunciado2.png}
+\end{center}
+
+O resultado da expressão criada pelo estudante é:
+
+% Alternativas em figura (A a E)
+\begin{center}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=1.4cm]{figuras/Bernoulli-00-2025-q144-alternativaA.png}} \hfill
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=1.4cm]{figuras/Bernoulli-00-2025-q144-alternativaB.png}} \hfill
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=1.4cm]{figuras/Bernoulli-00-2025-q144-alternativaC.png}} \hfill
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=1.4cm]{figuras/Bernoulli-00-2025-q144-alternativaD.png}} \hfill
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=1.4cm]{figuras/Bernoulli-00-2025-q144-alternativaE.png}}
+\end{center}
+\label{qe21}
+\end{blocoquestao}
+
+% ===== Questão 22 - [Bernoulli/01/2025] - Questão 164 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q164/01/2025]}}\label{qs22}
+Uma ONG que resgata animais de rua está realizando uma campanha de arrecadação de verbas para castração dos quatro novos filhotes do abrigo. Cada castração custa R\$ 120{,}00, porém, ainda será necessário gastar um total de R\$ 600{,}00 para custear remédios e demais cuidados do pós-operatório. Com isso, os responsáveis pela ONG decidiram vender cinco rifas com quantidades de cotas, valores e prêmios distintos, que apenas serão finalizadas ao terem vendidos todas as cotas. Para tanto, os valores de cada prêmio serão descontados da arrecadação de cada rifa, conforme apresentado na tabela a seguir:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+ & \textbf{Quantidade de cota} & \textbf{Valor por cota} & \textbf{Valor do prêmio} \\ \hline
+Rifa 1 & 120 unidades & R\$ 9{,}00 & 180{,}00 \\ \hline
+Rifa 2 & 150 unidades & R\$ 8{,}00 & 120{,}00 \\ \hline
+Rifa 3 & 250 unidades & R\$ 4{,}00 & 110{,}00 \\ \hline
+Rifa 4 & 150 unidades & R\$ 7{,}00 & 130{,}00 \\ \hline
+Rifa 5 & 200 unidades & R\$ 6{,}00 & 200{,}00 \\ \hline
+\end{tabular}
+\end{center}
+
+Nesta campanha, com qual rifa será possível quitar o valor total dos gastos que a ONG terá com as castrações dos novos filhotes?
+
+\begin{enumerate}[label=\Alph*)]
+  \item Rifa 1.
+  \item Rifa 2.
+  \item Rifa 3.
+  \item Rifa 4.
+  \item Rifa 5.
+\end{enumerate}
+\label{qe22}
+\end{blocoquestao}
+
+% ===== Questão 23 - [Bernoulli/02/2025] - Questão 164 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q164/02/2025]}}\label{qs23}
+Em uma determinada linha de produção, a cada 40 peças produzidas, uma peça desse grupo é retirada aleatoriamente para inspeção por parte do controle de qualidade, sendo necessários 2 dias para a fabricação de um lote completo de peças. Além disso, cada grupo de 40 peças só pode conter peças produzidas em um mesmo dia. Um dos funcionários do setor anotou a quantidade de inspeções realizadas em dois dias consecutivos, sendo 8 inspeções no primeiro dia e 6 inspeções no segundo dia. No entanto, não registrou o total de peças produzidas nos dois dias e estimou que foi produzido o máximo possível de peças que permitissem aquelas quantidades de inspeções a cada dia. Em outra oportunidade, ao conferir o relatório da produção, esse funcionário identificou que sua estimativa superou a produção real dos dois dias em 60 unidades. Com base nas informações apresentadas, a quantidade de peças no lote completo era igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 539.
+  \item 560.
+  \item 578.
+  \item 600.
+  \item 658.
+\end{enumerate}
+\label{qe23}
+\end{blocoquestao}
+
+% ===== Questão 24 - [Bernoulli/02/2025] - Questão 172 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q172/02/2025]}}\label{qs24}
+Diferentemente da maior parte das modalidades esportivas, a vela possui um sistema de pontuação invertido: o campeão é aquele que acumular menos pontos, sendo a quantidade de pontos dada pela posição do competidor no final de cada prova: o primeiro ganha 1 ponto, o segundo, 2 pontos e assim sucessivamente. São realizadas diversas regatas ao longo da competição, sendo que os atletas descartam o seu pior resultado antes da última regata do circuito. Na quinta regata, os pontos são dobrados e contam para a classificação final.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://ge.globo.com\textgreater{}. Acesso em: 7 nov. 2024. [Fragmento adaptado]\end{flushright}
+
+O quadro a seguir apresenta as colocações de cinco atletas de vela (I, II, III, IV, V) em cinco regatas:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+ & \multicolumn{5}{c|}{\textbf{Classificação em cada regata}} \\ \hline
+\textbf{Atleta} & \textbf{Regata 1} & \textbf{Regata 2} & \textbf{Regata 3} & \textbf{Regata 4} & \textbf{Regata 5} \\ \hline
+I & 2º & 4º & 3º & 1º & 3º \\ \hline
+II & 4º & 2º & 5º & 3º & 1º \\ \hline
+III & 1º & 3º & 4º & 5º & 4º \\ \hline
+IV & 5º & 1º & 2º & 4º & 5º \\ \hline
+V & 3º & 5º & 1º & 2º & 2º \\ \hline
+\end{tabular}
+\end{center}
+
+Entre esses atletas, aquele que obteve o melhor desempenho geral nesse conjunto de regatas, considerando as regras estabelecidas, foi o atleta
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe24}
+\end{blocoquestao}
+
+% ===== Questão 25 - [Bernoulli/03/2025] - Questão 154 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q154/03/2025]}}\label{qs25}
+Uma análise da Universidade de Stanford, nos EUA, apontou que o número médio de passos que alguém dá por dia é de 4\,961. Hong Kong saiu em primeiro lugar no ranking com uma média de 6\,880 passos por dia, enquanto a Indonésia ficou na lanterna, com 3\,513. O Brasil ficou entre os últimos colocados e atingiu uma média de 4\,289 passos diários.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.bbc.com/\textgreater{}. Acesso em: 16 dez. 2024. [Fragmento]\end{flushright}
+
+Um professor de Educação Física utilizou algumas informações da análise feita pela equipe de Stanford para indicar os benefícios da atividade física para o bem-estar das pessoas. Um dos valores apresentados pelo professor foi a diferença entre as quantidades de passos dados por um morador de Hong Kong e por um brasileiro, em média, durante um mês de 30 dias.
+
+A diferença indicada pelo professor, em unidade de passo, foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item 20\,160.
+  \item 43\,440.
+  \item 77\,730.
+  \item 101\,010.
+  \item 128\,670.
+\end{enumerate}
+\label{qe25}
+\end{blocoquestao}
+
+% ===== Questão 26 - [Bernoulli/03/2025] - Questão 159 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q159/03/2025]}}\label{qs26}
+Dados levantados pelo Ministério das Relações Exteriores (MRE) apontam que 4\,598\,735 brasileiros vivem no exterior, sendo que os principais destinos deles são a América do Norte (2\,078\,170) e a Europa (1\,490\,745).
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.gov.br\textgreater{}. Acesso em: 15 jan. 2025. [Fragmento adaptado]\end{flushright}
+
+Em um documentário a respeito de emigrantes brasileiros, os dois primeiros blocos se referiram aos brasileiros na América do Norte e na Europa. O terceiro bloco, por sua vez, foi dedicado a uma visão geral dos emigrantes brasileiros nas demais regiões do planeta, sendo que, logo no início, essa quantidade de emigrantes foi comparada à da capital de um estado do Nordeste cuja população estivesse mais próxima desse valor. A tabela a seguir apresenta a quantidade de habitantes em cada uma dessas capitais, de acordo com o Censo 2022 do IBGE:
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\multicolumn{2}{|c|}{\textbf{População das capitais nordestinas (2022)}} \\ \hline
+\textbf{Cidade} & \textbf{Habitantes} \\ \hline
+Aracaju (SE) & 602\,757 \\ \hline
+Natal (RN) & 751\,300 \\ \hline
+João Pessoa (PB) & 833\,932 \\ \hline
+Teresina (PI) & 866\,300 \\ \hline
+Maceió (AL) & 957\,916 \\ \hline
+São Luís (MA) & 1\,037\,775 \\ \hline
+Recife (PE) & 1\,488\,920 \\ \hline
+Salvador (BA) & 2\,417\,678 \\ \hline
+Fortaleza (CE) & 2\,428\,708 \\ \hline
+\end{tabular}
+\end{center}
+
+A cidade mencionada no terceiro bloco do programa foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item Recife.
+  \item Maceió.
+  \item Aracaju.
+  \item São Luís.
+  \item João Pessoa.
+\end{enumerate}
+\label{qe26}
+\end{blocoquestao}
+
+% ===== Questão 27 - [Evolucional/03/2025] - Questão 146 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q146/03/2025]}}\label{qs27}
+Determinado produto farmacêutico é vendido em caixas contendo 14 ou 26 comprimidos.
+
+Após uma consulta, uma pessoa deverá utilizar esse produto durante 12 dias, consumindo um comprimido a cada 8 horas.
+
+Para que essa pessoa compre a quantidade de caixas que minimize a sobra de comprimidos, ela deve adquirir
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1 caixa de 26 comprimidos.
+  \item 2 caixas de 14 comprimidos.
+  \item 2 caixas de 26 comprimidos.
+  \item 3 caixas de 14 comprimidos.
+  \item 1 caixa de 14 e 1 caixa de 26 comprimidos.
+\end{enumerate}
+\label{qe27}
+\end{blocoquestao}
+% ===== Questão 28 - [Evolucional/06/2025] - Questão 171 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q171/06/2025]}}\label{qs28}
+A final da Copa do Mundo do Catar aconteceu no estádio Lusail e teve um público de 88,966 pessoas, tornando a Copa do Catar a terceira maior Copa do Mundo da história em quesito público total, com 3,404,252 pessoas presentes. A maior referência é a Copa nos Estados Unidos, que contou com um público total de 3,587,538 pessoas.
+
+Contudo, quando se analisa a média de público por jogo, o Catar fica na quarta posição do ranking geral, tendo uma média aproximada de 53,191 pessoas por jogo.
+
+\begin{flushright}\footnotesize \textbf{Copa do Catar é a terceira maior em público da história; veja detalhes}. Disponível em: https://www.gazetaesportiva.com. Acesso em: 02 mar. 2023 (adaptado).\end{flushright}
+
+Antes do jogo da final da Copa do Mundo no Catar, o total de pessoas presentes que assistiram aos demais jogos dessa Copa foi igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3,315,286.
+  \item 3,351,061.
+  \item 3,493,218.
+  \item 3,498,572.
+  \item 3,534,347.
+\end{enumerate}
+\label{qe28}
+\end{blocoquestao}
+% ===== Questão 29 - [Evolucional/06/2025] - Questão 176 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q176/06/2025]}}\label{qs29}
+Com o intuito de fazer seus tradicionais ovos de Páscoa, uma confeitaria precisa comprar os três ingredientes que são a base dos seus produtos. Assim, após fazer uma análise do seu estoque, foi verificado que são necessários, no mínimo, 2,400 g de chocolate, 500 g de leite condensado e 300 g de manteiga. Ao contatar seu fornecedor, a confeitaria recebeu cinco opções de combos que podem ser comprados, cujos preços e quantidades dos ingredientes são apresentados a seguir:
+
+\begin{itemize}
+  \item Combo I: 800 g de chocolate, 75 g de leite condensado e 300 g de manteiga; seu valor total é R\$ 7{,}00;
+  \item Combo II: 600 g de chocolate, 100 g de leite condensado e 75 g de manteiga; seu valor total é R\$ 15{,}00;
+  \item Combo III: 480 g de chocolate, 500 g de leite condensado e 50 g de manteiga; seu valor total é R\$ 9{,}00;
+  \item Combo IV: 2,400 g de chocolate, 200 g de leite condensado e 90 g de manteiga; seu valor total é R\$ 11{,}00;
+  \item Combo V: 1,000 g de chocolate, 400 g de leite condensado e 150 g de manteiga; seu valor total é R\$ 12{,}00.
+\end{itemize}
+
+A confeitaria decidiu comprar os pacotes de todos os produtos em um mesmo combo, no qual gastasse a menor quantia e ainda suprisse suas necessidades.
+
+Dessa maneira, a confeitaria deverá comprar os pacotes do combo
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe29}
+\end{blocoquestao}
+% ===== Questão 30 - [Evolucional/06/2025] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q180/06/2025]}}\label{qs30}
+Uma distribuidora de água vende diversos pacotes de água, que são organizados de acordo com a quantidade de garrafas presentes, sendo que, em cada pacote, todas as garrafas têm a mesma capacidade. Os cinco pacotes vendidos nessa distribuidora são apresentados na lista abaixo.
+
+\begin{itemize}
+  \item I: 13 garrafas de 200 mL;
+  \item II: 12 garrafas de 195 mL;
+  \item III: 8 garrafas de 290 mL;
+  \item IV: 7 garrafas de 500 mL;
+  \item V: 4 garrafas de 800 mL.
+\end{itemize}
+
+Um comprador foi à distribuidora e escolheu o pacote que tem a maior quantidade total de água.
+
+Qual foi o pacote escolhido por esse comprador?
+
+\begin{enumerate}[label=\Alph*)]
+  \item I
+  \item II
+  \item III
+  \item IV
+  \item V
+\end{enumerate}
+\label{qe30}
+\end{blocoquestao}
+% ===== Questão 31 - [Poliedro/03/2025] - Questão 153 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q153/03/2025]}}\label{qs31}
+Um motorista de caminhão viaja por uma rodovia. Ao se aproximar de um pedágio, ele se depara com sete cabines, I, II, III, IV, V, VI e VII, todas com filas de veículos esperando pelo atendimento. O quadro a seguir apresenta essa e outras informações sobre as especificidades de cada cabine no momento da aproximação do caminhão.
+
+\begin{center}
+{\small\setlength{\tabcolsep}{3pt}\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+\hline
+\textbf{Cabine} & \textbf{Tipo de veículo} & \textbf{Método de pagamento} & \textbf{Tempo médio de atendimento} & \textbf{Número de veículos na fila} \\ \hline
+I & Todos & Cartão/dinheiro & 45 s & 8 \\ \hline
+II & Carros/motos & Cartão/automático & 22 s & 14 \\ \hline
+III & Caminhões & Dinheiro & 60 s & 5 \\ \hline
+IV & Todos & Cartão/dinheiro & 35 s & 10 \\ \hline
+V & Carros/caminhões & Cartão/automático & 30 s & 9 \\ \hline
+VI & Caminhões & Automático & 25 s & 12 \\ \hline
+VII & Todos & Dinheiro/automático & 40 s & 7 \\ \hline
+\end{tabularx}}
+\end{center}
+
+O motorista do caminhão não quer permanecer mais do que cinco minutos na fila de espera. Além disso, ele tem dinheiro (em espécie) suficiente para pagar o pedágio, está com o cartão de crédito e não possui o aparelho que efetua o pagamento automático do pedágio. O motorista irá entrar na fila de uma das cabines apropriadas para o seu tipo de veículo e para as formas de pagamento de que dispõe, no exato momento em que todas as cabines iniciam, ao mesmo tempo, um atendimento. Considere que as filas incluem os veículos cujos atendimentos são iniciados no momento em que o caminhão para em uma delas.
+
+Nessas condições, o motorista do caminhão ficará na fila por mais tempo do que deseja apenas se escolher
+
+\begin{enumerate}[label=\Alph*)]
+  \item a cabine I ou a cabine IV.
+  \item a cabine III ou a cabine VI.
+  \item a cabine V ou a cabine VII.
+  \item a cabine I, a cabine II ou a cabine IV.
+  \item a cabine II, a cabine V ou a cabine VII.
+\end{enumerate}
+\label{qe31}
+\end{blocoquestao}
+
+% ===== Questão 32 - [Poliedro/01/2025] - Questão 158 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q158/01/2025]}}\label{qs32}
+Em algumas empresas, é comum o uso das terminologias júnior, pleno e sênior para a diferenciação de cargos. Em uma empresa de tecnologia, foram abertas uma vaga para programador sênior, três vagas para programador pleno e seis vagas para programador júnior. A impressão dos três tipos de prova utilizados no processo seletivo foi encomendada de uma gráfica digital em quantidades que atenderam exatamente ao número de candidatos inscritos. O custo unitário de impressão foi de R\$ 6{,}00 para provas do nível júnior, R\$ 8{,}00 para provas do nível pleno e R\$ 10{,}00 para provas do nível sênior. Ao todo, 90 candidatos participaram desse processo seletivo, sendo que metade disputou vagas de programador júnior e cada vaga de programador pleno foi disputada por 12 candidatos.
+
+O custo total, em real, para a impressão das provas utilizadas no processo seletivo das vagas abertas nessa empresa é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 648{,}00.
+  \item 696{,}00.
+  \item 720{,}00.
+  \item 810{,}00.
+  \item 840{,}00.
+\end{enumerate}
+\label{qe32}
+\end{blocoquestao}
+
+% ===== Questão 33 - [Poliedro/04/2025] - Questão 160 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q160/04/2025]}}\label{qs33}
+Para atender à solicitação dos clientes, a área de recreação de um restaurante será revestida com grama sintética. Essa área é retangular e tem 4{,}8 m de largura por 7{,}2 m de comprimento. A grama sintética é vendida na forma de tapetes que não podem ser cortados, dobrados ou sobrepostos durante a instalação, e sim justapostos (sem deixar espaço entre eles) em uma superfície preparada para a fixação desse material. Os tapetes de grama sintética são retangulares, com 1{,}2 m de largura por 1{,}8 m de comprimento cada, e podem ser adquiridos em dois tipos de lotes, A e B, cujos preços e quantidades de tapetes são indicados a seguir:
+
+\begin{itemize}
+  \item Lote A: 6 tapetes pelo total de R\$ 540{,}00;
+  \item Lote B: 4 tapetes pelo total de R\$ 380{,}00.
+\end{itemize}
+
+A compra que atende às necessidades do restaurante, proporciona a menor sobra de tapetes e resulta no menor preço é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2 lotes do tipo A.
+  \item 3 lotes do tipo A.
+  \item 4 lotes do tipo B.
+  \item 1 lote do tipo A e 2 lotes do tipo B.
+  \item 2 lotes do tipo A e 1 lote do tipo B.
+\end{enumerate}
+\label{qe33}
+\end{blocoquestao}
+
+% ===== Questão 34 - [Somos/01/2025] - Questão 146 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q146/01/2025]}}\label{qs34}
+Aline tem duas plantas em sua casa. Ela pretende viajar por 30 dias, mas não quer que suas plantas morram durante o período em que ela estará fora. Pesquisando na internet, ela descobriu que sua planta menor precisa de 18 mL de água por dia para sobreviver, enquanto a sua planta maior precisa de 44 mL por dia.
+
+Aline comprou um dispositivo automático que rega as duas plantas diariamente. Agora, ela só precisa encher um cilindro com a quantidade de água necessária para que as plantas sejam regadas. O volume total do cilindro é 1\,550 mL.
+
+A quantidade de água que cabe no cilindro utilizado no dispositivo automático será
+
+\begin{enumerate}[label=\Alph*)]
+  \item insuficiente, e será necessário reduzir a viagem em 5 dias.
+  \item insuficiente, e será necessário reduzir a viagem em 13 dias.
+  \item suficiente, e ainda poderia estender a viagem por mais 5 dias.
+  \item suficiente, e ainda poderia estender a viagem por mais 13 dias.
+  \item suficiente, e ainda poderia estender a viagem por mais 29 dias.
+\end{enumerate}
+\label{qe34}
+\end{blocoquestao}
+
+% ===== Questão 35 - [Somos/03/2025] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q155/03/2025]}}\label{qs35}
+A Caixa Econômica Federal sorteou na última segunda-feira (27) prêmio válido pelo concurso 2\,964 da Lotofácil. Dez apostas acertaram 15 dezenas e levaram R\$ 291 mil cada uma. Os números sorteados foram: 01-03-04-05-07-09-10-11-12-14-18-20-22-23-25.
+
+\begin{flushright}\footnotesize Disponível em: www.einvestidor.estadao.com.br. Acesso em: 28 nov. 2023.\end{flushright}
+
+Um dos ganhadores resolveu resgatar o prêmio em dinheiro, porém com o menor número possível de cédulas e moedas.
+
+A quantidade de cédulas que ele vai sacar será
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1\,455.
+  \item 1\,460.
+  \item 1\,466.
+  \item 2\,910.
+  \item 5\,820.
+\end{enumerate}
+\label{qe35}
+\end{blocoquestao}
+
+% ===== Questão 36 - [SAS/05/2025] - Questão 165 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q165/05/2025]}}\label{qs36}
+Uma hamburgueria é famosa por seu molho especial, o qual é adicionado a cada hambúrguer do tipo 1, quando escolhido pelo cliente. Para garantir a padronização, utiliza-se uma máquina de dispersão, que aplica 25 mL de molho especial em cada hambúrguer desse tipo.
+
+Sabe-se que o molho é preparado e armazenado em potes de 2{,}5 L e que, após a abertura de um pote, o conteúdo que não for utilizado até o final do dia de trabalho é descartado.
+
+Em determinado dia, a hamburgueria vendeu 445 hambúrgueres do tipo 1 com a quantidade habitual de molho especial aplicada. Considere que foi aberta apenas a quantidade mínima necessária de potes de armazenamento de molho.
+
+Desse modo, quantos mililitros do molho foram descartados ao fim do dia de trabalho considerado?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 450
+  \item 875
+  \item 1\,125
+  \item 1\,250
+  \item 1\,375
+\end{enumerate}
+\label{qe36}
+\end{blocoquestao}
+
+% ===== Questão 37 - [SAS/05/2025] - Questão 174 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q174/05/2025]}}\label{qs37}
+Em uma clínica médica, há cinco médicos disponíveis para realizar as consultas. O quadro a seguir apresenta a duração média da consulta de cada médico, bem como o número de pacientes que estavam à espera de cada um para serem atendidos em certo dia.
+
+\begin{center}
+{\small\setlength{\tabcolsep}{3pt}\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+\hline
+\textbf{Médico} & \textbf{Duração média da consulta (em minuto)} & \textbf{Quantidade de pacientes à sua espera} \\ \hline
+X & 25 & 7 \\ \hline
+Y & 20 & 9 \\ \hline
+Z & 45 & 4 \\ \hline
+W & 23 & 12 \\ \hline
+T & 21 & 11 \\ \hline
+\end{tabularx}}
+\end{center}
+
+Considere que apenas os pacientes citados no quadro foram atendidos nesse dia, que cada médico encerrou seu expediente na clínica assim que terminou de atender todos os pacientes à sua espera e que todos iniciaram os atendimentos no mesmo horário. Além disso, admita que os pacientes foram atendidos seguidamente, sem intervalos entre um e outro.
+
+Com base nessas informações, o médico que encerrou primeiro seu expediente na clínica nesse dia foi o
+
+\begin{enumerate}[label=\Alph*)]
+  \item X.
+  \item Y.
+  \item Z.
+  \item W.
+  \item T.
+\end{enumerate}
+\label{qe37}
+\end{blocoquestao}
+
+% ===== Questão 38 - [Bernoulli/00/2024] - Questão 144 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q144/00/2024]}}\label{qs38}
+A editora Panini do Brasil foi a responsável pela impressão dos álbuns da Copa do Mundo do ano de 2014. Ela produziu 8{,}5 milhões de álbuns, cada um composto por 200 cromos (figurinhas), sendo R\$ 1{,}00 o preço de cada envelope com 5 cromos. A editora deseja fazer um cálculo aproximado da receita total com a venda das figurinhas, estimando que, do total de álbuns vendidos, 80\% tenham sido completados.
+
+Suponha que, para completar um álbum, uma pessoa precisa do dobro do número de cromos que o compõem. Nesse caso, o valor arrecadado, em milhões de reais, para os álbuns completados com todos os cromos vendidos foi de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 450.
+  \item 479.
+  \item 498.
+  \item 544.
+  \item 578.
+\end{enumerate}
+\label{qe38}
+\end{blocoquestao}
+
+% ===== Questão 39 - [Somos/01/2024] - Questão 167 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q167/01/2024]}}\label{qs39}
+Em um hospital de determinada cidade, os enfermeiros e médicos são divididos em grupos, de acordo com o número fixo de horas que trabalham por dia. A tabela apresenta a distribuição desses grupos.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Grupo} & \textbf{Quantidade de funcionários} & \textbf{Horas trabalhadas diariamente por pessoa} \\ \hline
+A & 16 & 6 \\ \hline
+B & 20 & 8 \\ \hline
+C & 21 & 10 \\ \hline
+D & 19 & 12 \\ \hline
+E & 12 & 18 \\ \hline
+F & 3 & 24 \\ \hline
+\end{tabular}
+\end{center}
+
+Certo dia, por conta de um surto de uma doença na cidade, o hospital precisará atender uma grande quantidade de pessoas. Para isso, serão escalados dois grupos de funcionários para trabalhar simultaneamente, de forma que a soma das horas trabalhadas por todos os servidores no dia seja a maior possível.
+
+Para atender a essa especificação, os grupos escalados devem ser
+
+\begin{enumerate}[label=\Alph*)]
+  \item A e B.
+  \item B e C.
+  \item C e D.
+  \item D e E.
+  \item E e F.
+\end{enumerate}
+\label{qe39}
+\end{blocoquestao}
+
+% ===== Questão 40 - [Somos/03/2024] - Questão 160 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q160/03/2024]}}\label{qs40}
+Um medicamento prescrito pelo médico a um paciente é vendido em caixas contendo 10 ou 28 comprimidos. Segundo as orientações médicas, esse paciente deve tomar 1 comprimido desse medicamento de 8 em 8 horas durante 12 dias.
+
+Avaliando a prescrição do médico e visando evitar o desperdício de comprimidos, o paciente deve comprar
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2 caixas de 28 comprimidos, apenas.
+  \item 4 caixas de 10 comprimidos, apenas.
+  \item 1 caixa de 28 comprimidos e 1 caixa de 10 comprimidos.
+  \item 1 caixa de 28 comprimidos e 2 caixas de 10 comprimidos.
+  \item 2 caixas de 28 comprimidos e 4 caixas de 10 comprimidos.
+\end{enumerate}
+\label{qe40}
+\end{blocoquestao}
+
+% ===== Questão 41 - [SAS/02/2024] - Questão 155 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q155/02/2024]}}\label{qs41}
+Um marceneiro foi contratado para construir oito exemplares de pirâmide alimentar utilizando placas de madeira. Cada um deles deve conter seis compartimentos, conforme indicado na figura a seguir.
+
+\begin{center}
+  \includegraphics[width=7.1cm]{figuras/SAS-02-2024-q155-enunciado.png}
+\end{center}
+
+Em algum momento, os oito exemplares serão desmontados e guardados, então os compartimentos devem ser construídos separadamente. Para isso, o marceneiro iniciou a construção recortando as peças que serão utilizadas como faces de cada compartimento. Considerando que cada compartimento é vazado na parte da frente, se cada face for composta de uma única peça, o total de peças de madeira que o marceneiro deve utilizar para construir os oito exemplares é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 29.
+  \item 40.
+  \item 184.
+  \item 232.
+  \item 280.
+\end{enumerate}
+\label{qe41}
+\end{blocoquestao}
+
+% ===== Questão 42 - [SAS/03/2024] - Questão 155 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q155/03/2024]}}\label{qs42}
+O Campeonato Brasileiro de Futebol possui um regulamento em que os times disputam entre si, rodada a rodada, por pontos. Nesse campeonato, cada vitória resulta em 3 pontos, e empate e derrota resultam em 1 ponto e nenhum ponto, respectivamente. Ganha o campeonato o time que tiver mais pontos ao final da última rodada.
+
+O quadro a seguir mostra as pontuações obtidas pelos seis primeiros colocados no Campeonato Brasileiro de Futebol de 2022.
+
+\begin{center}
+  \includegraphics[width=17.0cm]{figuras/SAS-03-2024-q155-enunciado.png}
+\end{center}
+
+Suponha que haverá mais quatro rodadas extras somente entre os seis primeiros colocados e que o Palmeiras não consegue pontuar em nenhuma delas.
+
+Qual(is) time(s) listado(s) no quadro poderia(m) ser campeão(ões) após as rodadas extras?
+
+\begin{enumerate}[label=\Alph*)]
+  \item Fluminense e Corinthians.
+  \item Internacional e Fluminense.
+  \item Internacional.
+  \item Fluminense.
+  \item Fluminense, Corinthians e Flamengo.
+\end{enumerate}
+\label{qe42}
+\end{blocoquestao}
+
+% ===== Questão 43 - [SAS/01/2024] - Questão 168 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q168/01/2024]}}\label{qs43}
+A pirâmide alimentar foi criada nos Estados Unidos no início da década de 1990. Como os hábitos de consumo alimentar entre as pessoas são diferentes, nutricionistas brasileiros montaram uma pirâmide alimentar adaptada à realidade local. A pirâmide brasileira é dividida em 8 grupos de alimentos. A tabela a seguir reúne esses grupos, a quantidade de calorias por porção e o número de porções diárias.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{|c|>{\centering\arraybackslash}X|c|c|}
+\hline
+\textbf{Pirâmide alimentar} &  &  &  \\ \hline
+Grupo & Tipos de alimentos & Calorias por porção (kcal) & Número de porções diárias \\ \hline
+1 & Cereais, pães, raízes e tubérculos & 150 & 8 \\ \hline
+2 & Hortaliças & 15 & 3 \\ \hline
+3 & Frutas e sucos de frutas & 70 & 3 \\ \hline
+4 & Leites, queijos e iogurtes & 120 & 3 \\ \hline
+5 & Carnes e ovos & 130 & 2 \\ \hline
+6 & Leguminosas & 55 & 1 \\ \hline
+7 & Óleos e gorduras & 120 & 2 \\ \hline
+8 & Açúcares, balas, chocolates e salgadinhos & 80 & 2 \\ \hline
+\end{tabularx}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https://www2.ibb.unesp.br. Acesso em: 19 out. 2023. (adaptado)\end{flushright}
+
+Ao analisar os hábitos de um de seus pacientes, um nutricionista recomendou, com base na pirâmide alimentar, que metade das porções dos grupos 7 e 8 fossem trocadas por uma porção do grupo 2 e outra do 3.
+
+Com base nas modificações sugeridas, o consumo diário de calorias desse paciente foi reduzido em
+
+\begin{enumerate}[label=\Alph*)]
+  \item 285 kcal.
+  \item 200 kcal.
+  \item 115 kcal.
+  \item 145 kcal.
+  \item 400 kcal.
+\end{enumerate}
+\label{qe43}
+\end{blocoquestao}
+
+% ===== Questão 44 - [SAS/04/2024] - Questão 167 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q167/04/2024]}}\label{qs44}
+Uma pessoa está seguindo uma dieta em que deve consumir de 650 a 750 calorias no almoço. Certo dia, ao chegar a um restaurante, ela se deparou com cinco opções de pratos feitos, cujos alimentos e valor energético estão descritos nos quadros a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Prato I} &  \\ \hline
+Alimento & Valor energético (kcal) \\ \hline
+Arroz branco & 129 \\ \hline
+Feijão-preto & 91 \\ \hline
+Contrafilé grelhado & 187 \\ \hline
+Vinagrete & 89 \\ \hline
+Total & 496 \\ \hline
+\end{tabular}
+\end{center}
+
+Todos os pratos contêm 100 g de cada alimento que o compõe, e os clientes podem solicitar um aumento na quantidade dos alimentos, pagando um acréscimo no preço do prato.
+
+Considere que a pessoa analisou qual(is) dos pratos feitos poderia pedir de modo a ficar dentro dos limites da dieta e que, no almoço desse dia, solicitou 200 g de arroz em seu prato e pediu um copo de suco, cujo valor energético era de 102 kcal.
+
+Sendo assim, quantas das opções de pratos feitos essa pessoa poderia pedir de forma a manter-se nos limites da dieta?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2
+  \item 4
+  \item 3
+  \item 0
+  \item 1
+\end{enumerate}
+\label{qe44}
+\end{blocoquestao}
+
+% ===== Questão 45 - [SAS/06/2024] - Questão 167 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q167/06/2024]}}\label{qs45}
+Uma pesquisa colheu dados sobre o consumo mensal de energia elétrica das residências de cinco cidades. Os resultados obtidos estão registrados no quadro a seguir.
+
+\begin{center}
+{\small\setlength{\tabcolsep}{3pt}\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+\hline
+\textbf{Cidade} & \textbf{Número de residências pesquisadas} & \textbf{Consumo mensal médio por residência (kWh)} \\ \hline
+A & 500 & 300 \\ \hline
+B & 700 & 250 \\ \hline
+C & 600 & 400 \\ \hline
+D & 800 & 350 \\ \hline
+E & 550 & 200 \\ \hline
+\end{tabularx}}
+\end{center}
+
+Com base nos dados fornecidos, qual é o consumo mensal total de energia elétrica, em kWh, de todas as residências pesquisadas?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1\,500
+  \item 7\,500
+  \item 189\,000
+  \item 945\,000
+  \item 955\,000
+\end{enumerate}
+\label{qe45}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 46 - [Bernoulli/01/2023] - Questão 141 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q141/01/2023]}}\label{qs46}
+\begin{center}\textbf{Saiba pedir o tipo certo de café}\end{center}
+
+Você sabe a diferença entre um café carioca e um café filtrado? Ou o que é um ristretto? Se você também se perde com essa nomenclatura, preparamos o infográfico a seguir com os diferentes tipos de café.
+
+\begin{center}
+  \includegraphics[width=17.0cm]{figuras/Bernoulli-01-2023-q141-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.mexidodeideias.com.br\textgreater{}. Acesso em: 23 nov. 2020 (Adaptação).\end{flushright}
+
+A tabela a seguir mostra a quantidade de pedidos feitos em uma cafeteria em uma determinada manhã por tipo de café, sendo que os cafés carioca e longo foram diluídos em 20 mL de água, ou seja, subtraindo-se essa quantidade de água do total, encontra-se a quantidade de café puro nesses dois tipos que são diluídos.
+
+\begin{center}
+{\small\setlength{\tabcolsep}{3pt}\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+\hline
+\textbf{Tipo de café} & \textbf{Espresso} & \textbf{Café curto} & \textbf{Ristretto} & \textbf{Espresso italiano} & \textbf{Café carioca} & \textbf{Café longo} & \textbf{Café filtrado} \\ \hline
+Quantidade pedida & 5 & 10 & 8 & 2 & 15 & 3 & 2 \\ \hline
+\end{tabularx}}
+\end{center}
+
+Considerando que a quantidade de café em cada pedido foi a máxima possível de acordo com o infográfico, a quantidade total de café puro servido pela cafeteria para atender aos pedidos dessa manhã foi de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1\,530 mL.
+  \item 1\,650 mL.
+  \item 1\,830 mL.
+  \item 2\,010 mL.
+  \item 2\,040 mL.
+\end{enumerate}
+\label{qe46}
+\end{blocoquestao}
+
+% ===== Questão 47 - [Bernoulli/02/2023] - Questão 153 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q153/02/2023]}}\label{qs47}
+Uma pessoa realizou uma compra e, ao efetuar o pagamento com uma nota de R\$ 100{,}00, recebeu de troco um valor inteiro de real menor do que R\$ 10{,}00, percebendo que o valor estava incorreto. Logo em seguida, falou com o vendedor, o qual informou que realizaria o estorno e que o erro ocorreu porque ele trocou os dígitos do valor da compra, de modo que a diferença entre o valor cobrado e o valor correto da compra era de R\$ 45{,}00.
+
+De acordo com as informações, o valor correto da compra feita pela pessoa, em real, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 38.
+  \item 45.
+  \item 49.
+  \item 51.
+  \item 94.
+\end{enumerate}
+\label{qe47}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 48 - [Poliedro/05/2023] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q150/05/2023]}}\label{qs48}
+Um restaurante localizado em uma praia turística tem dois ambientes para acomodar os clientes, um interno, com mesas normais e com mesas \textit{premium}, e um externo, com mesas na areia e com bangalôs. O quadro a seguir apresenta o número de acomodações disponíveis para cada um dos quatro tipos citados e o número máximo de pessoas permitido por tipo de acomodação.
+
+\begin{center}
+\begin{tabular}{|>{\centering\arraybackslash}p{4cm}|>{\centering\arraybackslash}p{4cm}|>{\centering\arraybackslash}p{4.5cm}|}
+\hline
+\textbf{Tipo de acomodação} & \textbf{Acomodações disponíveis} & \textbf{Número de pessoas por acomodação} \\
+\hline
+Mesa normal & 30 & 4 \\
+Mesa \textit{premium} & 4 & 6 \\
+Mesa na areia & 20 & 4 \\
+Bangalô & 5 & 8 \\
+\hline
+\end{tabular}
+\end{center}
+
+Qual é o número de clientes presentes no restaurante em um dia em que todas as acomodações estão ocupadas com as suas respectivas capacidades máximas?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 144
+  \item 200
+  \item 264
+  \item 320
+  \item 324
+\end{enumerate}
+\label{qe48}
+\end{blocoquestao}
+
+% ===== Questão 49 - [Poliedro/05/2023] - Questão 171 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q171/05/2023]}}\label{qs49}
+O coordenador de operações de uma lanchonete do tipo \textit{fast-food} analisou a produtividade, em número de atendimentos por hora, de um funcionário experiente e de um funcionário em treinamento. Os resultados que ele obteve ao longo de uma semana são apresentados no quadro a seguir.
+
+\begin{center}
+\begin{tabular}{|l|c|c|}
+\hline
+\multirow{2}{*}{\textbf{Dia da semana}} & \multicolumn{2}{c|}{\textbf{Produtividade (nº de atendimentos/hora)}} \\
+\cline{2-3}
+ & \textbf{Funcionário experiente} & \textbf{Funcionário em treinamento} \\
+\hline
+Segunda-feira & 20 & 12 \\
+Terça-feira & 18 & 15 \\
+Quarta-feira & 25 & 10 \\
+Quinta-feira & Folga & Folga \\
+Sexta-feira & 20 & 15 \\
+Sábado & Folga & Folga \\
+Domingo & 15 & 12 \\
+\hline
+\end{tabular}
+\end{center}
+
+Sabe-se ainda que o funcionário experiente e o funcionário em treinamento trabalham, respectivamente, seis e quatro horas por dia.
+
+Quantos atendimentos o funcionário experiente realizou a mais do que o funcionário em treinamento nessa semana?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 8.
+  \item 34.
+  \item 170.
+  \item 290.
+  \item 332.
+\end{enumerate}
+\label{qe49}
+\end{blocoquestao}
+
+% ===== Questão 50 - [Somos/02/2023] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q142/02/2023]}}\label{qs50}
+Hagrid ajudou Harry a guardar um pouco do dinheiro em uma saca.
+
+— As moedas de ouro são galeões – explicou ele. — Dezessete sicles de prata fazem um galeão e vinte e nove nuques fazem um sicle, é bem simples. Certo, isto deverá ser suficiente para uns dois períodos letivos, guardaremos o resto bem guardado para você.
+
+\begin{flushright}\footnotesize ROWLING, J. K. Harry Potter e a Pedra Filosofal. Rio de Janeiro: Rocco, 2000. p. 59.\end{flushright}
+
+Nessas condições, um galeão equivale a exatamente
+
+\begin{enumerate}[label=\Alph*)]
+  \item 29 sicles.
+  \item 17 nuques.
+  \item 17 $\cdot$ 29 sicles.
+  \item 17 + 29 sicles.
+  \item 17 $\cdot$ 29 nuques.
+\end{enumerate}
+\label{qe50}
+\end{blocoquestao}
+
+% ===== Questão 51 - [Bernoulli/04/2022] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q137/04/2022]}}\label{qs51}
+\begin{center}\textbf{CW Bill Young Tampa, o maior reservatório de água potável acima do solo na América do Norte}\end{center}
+
+O reservatório de água potável CW Bill Young Regional, em Tampa Bay, Estados Unidos, começou a operar em 2005. Com capacidade para 56 bilhões de litros de água, o suficiente para sustentar dois milhões de moradores da região central da Flórida por mais de 200 dias, CW Bill Young Regional é o maior reservatório acima do solo na América do Norte.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.votorantimcimentos.com.br\textgreater{}. Acesso em: 29 nov. 2019 (Adaptação).\end{flushright}
+
+De acordo com os dados disponíveis no texto, o consumo médio diário de água de cada morador da região central da Flórida, em litro, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 120.
+  \item 140.
+  \item 160.
+  \item 180.
+  \item 200.
+\end{enumerate}
+\label{qe51}
+\end{blocoquestao}
+
+% ===== Questão 52 - [Bernoulli/05/2022] - Questão 175 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q175/05/2022]}}\label{qs52}
+Para o tratamento de determinada condição respiratória, um paciente deve tomar, durante 7 dias, duas vezes ao dia, 5 mL de um determinado antialérgico. Em vez de comprar um novo remédio com a quantidade exata que ele precisaria para os 7 dias, o paciente decidiu comprar uma quantidade menor do medicamento, pois sabia que, em sua residência, ele já tinha 22 mL do remédio.
+
+O total exato de medicamento que o paciente deve comprar, para que ele possa realizar o tratamento durante os 7 dias de acordo com as recomendações, em mililitro, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 13.
+  \item 22.
+  \item 35.
+  \item 48.
+  \item 70.
+\end{enumerate}
+\label{qe52}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 53 - [Bernoulli/Extra/2022] - Questão 160 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q160/Extra/2022]}}\label{qs53}
+A versão mais conhecida dos jogos de tabuleiro de origem escandinava é o HNEFATAFL, que é jogado em um tabuleiro gradeado de tamanho 11 $\times$ 11, com duas equipes com forças desiguais e objetivos diferentes. O jogador defensor tem a metade da quantidade de peças do jogador atacante e, além dessas peças, controla o rei, a peça central do jogo. O jogador atacante controla quatro grupos de guerreiros com quantidades iguais em cada.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.ludopedia.com\textgreater{}. Acesso em: 18 abr. 2022. [Fragmento]\end{flushright}
+
+No início de uma partida desse jogo, cada grupo do time atacante tinha 8 guerreiros, sendo que cada peça ocupava uma casa do tabuleiro.
+
+Dessa maneira, a quantidade de casas vazias no tabuleiro, no início dessa partida, é exatamente igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 48.
+  \item 57.
+  \item 64.
+  \item 72.
+  \item 89.
+\end{enumerate}
+\label{qe53}
+\end{blocoquestao}
+
+% ===== Questão 54 - [Bernoulli/01/2021] - Questão 152 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q152/01/2021]}}\label{qs54}
+Uma instituição de caridade resolveu montar cestas para famílias carentes com os alimentos recebidos de doações. A instituição recebeu, no total, 339 pacotes de arroz, 668 pacotes de feijão e 1,312 pacotes de macarrão. Os voluntários dessa instituição perceberam que a melhor maneira de montar cada cesta seria colocando um pacote de arroz, dois pacotes de feijão e quatro pacotes de macarrão.
+
+Após montar as cestas, eles contabilizaram
+
+\begin{enumerate}[label=\Alph*)]
+  \item 339 cestas completas, 10 pacotes de feijão e 44 pacotes de macarrão sobressalentes.
+  \item 339 cestas completas, 12 pacotes de feijão e 11 pacotes de macarrão sobressalentes.
+  \item 339 cestas completas, 5 pacotes de feijão e 11 pacotes de macarrão sobressalentes.
+  \item 328 cestas completas, 11 pacotes de arroz e 12 pacotes de feijão sobressalentes.
+  \item 328 cestas completas, 11 pacotes de arroz e 6 pacotes de feijão sobressalentes.
+\end{enumerate}
+\label{qe54}
+\end{blocoquestao}
+% ===== Questão 55 - [Bernoulli/02/2021] - Questão 152 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q152/02/2021]}}\label{qs55}
+Uma instituição de proteção aos animais abrirá uma filial em uma cidade próxima. Sabe-se que a sede dessa instituição resgata 240 cães em um mês, e dois funcionários são responsáveis pela vacinação desses animais assim que eles chegam à instituição. A previsão da diretoria dessa instituição é que a filial resgatará 180 cães por mês.
+
+A quantidade de funcionários que a instituição deverá contratar para trabalhar na filial vacinando os cães resgatados, considerando a previsão de cães que serão resgatados e o número de funcionários que trabalham na sede desempenhando essa função, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 2.
+  \item 3.
+  \item 4.
+  \item 5.
+\end{enumerate}
+\label{qe55}
+\end{blocoquestao}
+% ===== Questão 56 - [Bernoulli/02/2021] - Questão 159 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q159/02/2021]}}\label{qs56}
+Um grupo de três amigos arrecadou blusas e sapatos para doar para crianças de um bairro carente. Fernanda arrecadou 15 blusas e 6 pares de sapatos; Bruno arrecadou 12 blusas e 7 pares de sapatos; e Pedro arrecadou 3 blusas e 2 pares de sapatos para doação. Eles decidiram que cada criança receberá um conjunto com duas blusas e um par de sapatos.
+
+Considerando-se as arrecadações, a quantidade de crianças que os amigos conseguirão presentear será
+
+\begin{enumerate}[label=\Alph*)]
+  \item 7.
+  \item 15.
+  \item 21.
+  \item 30.
+  \item 45.
+\end{enumerate}
+\label{qe56}
+\end{blocoquestao}
+% ===== Questão 57 - [Bernoulli/02/2021] - Questão 161 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q161/02/2021]}}\label{qs57}
+A tabela a seguir mostra os quatro países com a maior quantidade de vencedores do Prêmio Nobel.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{País} & \begin{tabular}[c]{@{}c@{}}\textbf{Número de laureados}\\ \textbf{com o Nobel}\end{tabular} \\ \hline
+Estados Unidos & 375 \\ \hline
+Reino Unido & 131 \\ \hline
+Alemanha & 108 \\ \hline
+França & 69 \\ \hline
+\end{tabular}
+\end{center}
+
+Se a quantidade de laureados no Reino Unido, Alemanha e França for somada, o número de ganhadores que os Estados Unidos terão a mais que esses três países juntos será
+
+\begin{enumerate}[label=\Alph*)]
+  \item 683.
+  \item 308.
+  \item 306.
+  \item 244.
+  \item 67.
+\end{enumerate}
+\label{qe57}
+\end{blocoquestao}
+% ===== Questão 58 - [Bernoulli/03/2021] - Questão 153 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q153/03/2021]}}\label{qs58}
+Na região do Rio de Janeiro, estão localizados três campos de extração de petróleo, Campo do Polvo, Campo do Frade e Campo Manati, que são explorados por uma empresa local. O quadro a seguir apresenta a produção de janeiro e de fevereiro de barris de petróleo nesses campos:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\multicolumn{5}{|c|}{\textbf{Produção diária (barris de petróleo)}} \\ \hline
+\textbf{Mês} & \textbf{Campo do Polvo} & \textbf{Campo do Frade} & \textbf{Campo Manati} & \textbf{Total} \\ \hline
+\textbf{Janeiro} & 8,290 & 13,438 & 2,226 & 23,954 \\ \hline
+\textbf{Fevereiro} & 8,103 & 13,403 & 1,552 & 23,058 \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: www.moneytimes.com.br. Acesso em: 4 nov. 2020 (Adaptação).\end{flushright}
+
+Sabe-se que a cotação do barril de petróleo era de R\$ 320{,}00 no mês de janeiro e de R\$ 280{,}00 no mês de fevereiro.
+
+Dessa maneira, a diferença de faturamento entre os meses de janeiro e de fevereiro foi igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 28,672{,}00.
+  \item R\$ 547,320{,}00.
+  \item R\$ 766,528{,}00.
+  \item R\$ 1,209,040{,}00.
+  \item R\$ 1,412,152{,}00.
+\end{enumerate}
+\label{qe58}
+\end{blocoquestao}
+% ===== Questão 59 - [Bernoulli/03/2021] - Questão 178 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q178/03/2021]}}\label{qs59}
+Um agricultor dividiu sua área cultivável em 5 áreas retangulares de 5 metros quadrados cada. Em cada metro quadrado, ele deveria fazer uma correção no solo com 5 kg de composto orgânico, o que lhe daria uma produtividade de 5 caixas de morangos por quilograma de composto utilizado.
+
+Se o agricultor entrega cada caixa de morangos na cooperativa a R\$ 5{,}00, quanto receberá, em reais, com esse planejamento?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 25
+  \item 625
+  \item 3,125
+  \item 3,905
+  \item 15,625
+\end{enumerate}
+\label{qe59}
+\end{blocoquestao}
+% ===== Questão 60 - [Bernoulli/07/2021] - Questão 149 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q149/07/2021]}}\label{qs60}
+O módulo fiscal corresponde à área mínima necessária a uma propriedade rural para que sua exploração seja economicamente viável. A depender do município, um módulo fiscal varia de 5 a 110 hectares, sendo de 5 hectares em Belém (PA) e de 110 hectares em Coari (AM).
+
+\begin{flushright}\footnotesize Disponível em: <https://pt.wikipedia.org>. Acesso em: 16 ago. 2021 (Adaptação).\end{flushright}
+
+O módulo da diferença entre o tamanho, em módulo fiscal, de duas fazendas de 220 hectares cada situadas nos munícipios de Belém (PA) e Coari (AM) é dado por
+
+\begin{enumerate}[label=\Alph*)]
+  \item 42.
+  \item 44.
+  \item 46.
+  \item 88.
+  \item 105.
+\end{enumerate}
+\label{qe60}
+\end{blocoquestao}
+% ===== Questão 61 - [Bernoulli/Extra/2021] - Questão 161 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q161/Extra/2021]}}\label{qs61}
+Scrabble, também conhecido como Palavras Cruzadas no Brasil, é um jogo de palavras clássico e divertido em um tabuleiro $15\times15$. O objetivo é fazer mais pontos jogando palavras na horizontal, vertical ou diagonal que se conectam às jogadas dos outros jogadores no tabuleiro. No canto inferior de cada peça, é indicada a pontuação da letra, sendo que letras menos frequentes possuem pontuações mais altas. A pontuação de uma palavra é dada pela soma das pontuações das letras. Caso uma das letras da palavra seja colocada no tabuleiro nas casas especiais TP (triplica a pontuação da palavra), DP (duplica a pontuação da palavra), TL (triplica o valor da letra) ou DL (duplica o valor da letra), o valor final da palavra aumenta conforme a casa usada.
+
+\begin{flushright}\footnotesize Disponível em: <https://pt.wikihow.com>. Acesso em: 26 abr. 2021 (Adaptação).\end{flushright}
+
+Dois amigos estavam jogando Scrabble em uma versão reduzida em um tabuleiro $8\times8$, em que as palavras são jogadas na ordem da escrita. A imagem a seguir mostra esse jogo em andamento, em que as casas cinzas indicam as casas especiais.
+
+\begin{center}
+  \includegraphics[width=11cm]{figuras/Bernoulli-Extra-2021-q161-enunciado.png}
+\end{center}
+
+Na sua vez, um dos amigos deseja formar a palavra PAZ com as letras P e Z que estão em sua posse de maneira que obtenha a maior pontuação possível. Sabe-se que a letra P vale 2 pontos e a letra Z vale 8 pontos.
+
+A maior pontuação que esse jogador poderá obter ao formar a palavra PAZ seguindo as regras indicadas é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 24.
+  \item 22.
+  \item 20.
+  \item 11.
+  \item 10.
+\end{enumerate}
+\label{qe61}
+\end{blocoquestao}
+% ===== Questão 62 - [Poliedro/04/2021] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q163/04/2021]}}\label{qs62}
+Na mudança que uma família fará de sua casa atual para um apartamento, três camas e um sofá precisarão ser transportados por uma empresa especializada. Porém, esses itens não cabem no elevador do edifício, de modo que deverão ser transportados pelas escadas, um móvel por vez. O andar do apartamento para o qual a família vai se mudar é o 14º. Além disso, logo acima do térreo desse prédio, que não tem subsolo, há três andares com garagens antes do pavimento em que estão os apartamentos do 1º andar. Por fim, sabe-se que, nesse edifício, os caminhões de mudança têm uma área de carga e descarga própria, localizada no térreo.
+
+Ao fazer o orçamento com a empresa especializada, a família foi informada de que uma taxa de R\$ 5{,}00 será cobrada, por item transportado, para cada andar que os transportadores precisarem subir pelas escadas.
+
+Nesse caso, quanto a família gastará, em real, para pagar pelo transporte das três camas e do sofá?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 210
+  \item 255
+  \item 280
+  \item 320
+  \item 340
+\end{enumerate}
+\label{qe62}
+\end{blocoquestao}
+% ===== Questão 63 - [Poliedro/04/2021] - Questão 174 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q174/04/2021]}}\label{qs63}
+Durante o planejamento de uma viagem de negócios, um empresário fez cotações de preços com cinco companhias aéreas, representadas por A, B, C, D e E. Sabe-se que, tanto para a ida como para a volta, ele deseja adquirir a passagem, a marcação antecipada do assento, o direito para despachar duas bagagens e um \textit{kit} de lanches. A tabela apresenta, para cada companhia aérea, o preço cobrado pela passagem, pela marcação do assento, pelo despacho de uma bagagem e pelo \textit{kit} de lanches.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Companhia} & \textbf{Passagem (R\$)} & \textbf{Assento (R\$)} & \textbf{Bagagem (R\$)} & \textbf{Lanches (R\$)} \\ \hline
+A & 450 & 30 & 60 & 15 \\ \hline
+B & 400 & 35 & 75 & 20 \\ \hline
+C & 450 & 35 & 50 & 15 \\ \hline
+D & 500 & 30 & 40 & 10 \\ \hline
+E & 425 & 25 & 60 & 25 \\ \hline
+\end{tabular}
+\end{center}
+
+Considere que os preços indicados na tabela são diretamente proporcionais ao número de unidades contratadas dos respectivos serviços. Além disso, considere que as cinco companhias aéreas analisadas atendem os seus passageiros com padrões de qualidade similares.
+
+Com base nessas informações, a companhia aérea mais vantajosa financeiramente para o empresário é a
+
+\begin{enumerate}[label=\Alph*)]
+  \item A.
+  \item B.
+  \item C.
+  \item D.
+  \item E.
+\end{enumerate}
+\label{qe63}
+\end{blocoquestao}
+% ===== Questão 64 - [Somos/04/2021] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q145/04/2021]}}\label{qs64}
+Os alunos de uma escola de Minas Gerais classificaram-se para as finais de uma competição de robótica, que será realizada em Brasília. A escola vai enviar três professores para acompanhar os estudantes, montando assim uma delegação com 51 pessoas. Para acomodar os membros da delegação, será feita uma reserva em um hotel da cidade. Ficou definido que os professores deveriam ocupar um dos quartos e, nos demais, deveria haver um mínimo de 4 e um máximo de 6 alunos por quarto.
+
+Para acomodar essa delegação, o número de quartos necessários será de no mínimo
+
+\begin{enumerate}[label=\Alph*)]
+  \item 8 e no máximo 12.
+  \item 8 e no máximo 13.
+  \item 9 e no máximo 12.
+  \item 9 e no máximo 13.
+  \item 10 e no máximo 11.
+\end{enumerate}
+\label{qe64}
+\end{blocoquestao}
+% ===== Questão 65 - [SAS/01/2021] - Questão 146 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q146/01/2021]}}\label{qs65}
+O dominó é um jogo composto por 28 peças. Cada peça é formada pela combinação de duas pontuações, inclusive com repetição, que variam de zero a seis e que são representadas por certa quantidade de pontos marcados.
+
+Somando-se os pontos de todas as peças de um jogo de dominó, o total obtido é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 42.
+  \item 126.
+  \item 168.
+  \item 294.
+  \item 406.
+\end{enumerate}
+\label{qe65}
+\end{blocoquestao}
+% ===== Questão 66 - [SAS/05/2021] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q163/05/2021]}}\label{qs66}
+O valor cobrado por uma determinada emissora para a exibição de um comercial varia de acordo com o horário e a frequência de exibição deste, conforme indica a tabela a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Horário} & \textbf{Frequência} & \textbf{Preço (R\$/hora)} \\ \hline
+Normal (0h -- 17h59min) & A cada 30 minutos & 1,000{,}00 \\ \hline
+Normal (0h -- 17h59min) & A cada 1 hora & 600{,}00 \\ \hline
+Nobre (18h -- 23h59min) & A cada 30 minutos & 1,500{,}00 \\ \hline
+Nobre (18h -- 23h59min) & A cada 1 hora & 900{,}00 \\ \hline
+\end{tabular}
+\end{center}
+
+Uma empresa decidiu exibir o comercial de um produto ao longo de 1 semana nessa emissora, de modo que, de segunda-feira a sexta-feira, as exibições ocorram das 19h às 22h e sejam intervaladas em 30 min e que, durante o fim de semana, as exibições ocorram das 9h às 14h e sejam intervaladas em 1 hora.
+
+Qual foi o valor pago, em real, pela empresa para a exibição de seu comercial ao longo dessa semana?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6,000{,}00
+  \item 7,500{,}00
+  \item 8,700{,}00
+  \item 22,500{,}00
+  \item 28,500{,}00
+\end{enumerate}
+\label{qe66}
+\end{blocoquestao}
+% ===== Questão 67 - [Bernoulli/01/2020] - Questão 143 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q143/01/2020]}}\label{qs67}
+Em certa gráfica, foram feitas cópias de algumas páginas de um livro para se preparar uma apostila de Matemática com quatro capítulos. As páginas do livro que correspondem a cada capítulo da apostila estão apresentadas no quadro a seguir:
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Capítulo} & \textbf{Páginas} \\ \hline
+1 & 1 a 35 \\ \hline
+2 & 46 a 70 \\ \hline
+3 & 78 a 96 \\ \hline
+4 & 117 a 127 \\ \hline
+\end{tabular}
+\end{center}
+
+Sabendo que foi realizada apenas uma cópia de cada página solicitada, essa apostila de Matemática terá um número de páginas igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 82.
+  \item 86.
+  \item 90.
+  \item 92.
+  \item 98.
+\end{enumerate}
+\label{qe67}
+\end{blocoquestao}
+% ===== Questão 68 - [Bernoulli/01/2020] - Questão 144 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q144/01/2020]}}\label{qs68}
+Em uma determinada fábrica, um AGV (veículo autoguiado) deve transportar as peças metálicas produzidas de um lado para o outro do galpão.
+
+A capacidade desse veículo é de 50 kg e nele cabem até quatro peças. Contudo, para diminuir o número de manutenções do AGV, a fábrica não utiliza a carga máxima. As peças que são fabricadas e carregadas são de 5, 11, 14 e 16 kg.
+
+A carga máxima, em quilos, que pode ser efetivamente colocada sobre esse AGV, nessa fábrica, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 44.
+  \item 46.
+  \item 47.
+  \item 48.
+  \item 49.
+\end{enumerate}
+\label{qe68}
+\end{blocoquestao}
+% ===== Questão 69 - [Bernoulli/06/2020] - Questão 143 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q143/06/2020]}}\label{qs69}
+Em uma determinada oficina mecânica, os serviços mais frequentes são classificados como lanternagem, isto é, conserto da lataria de um automóvel, e troca de óleo, sendo os demais serviços classificados por essa oficina como ``outros''. Em certo mês, nessa oficina, foram feitas 18 trocas de óleo e 42 consertos na lataria, sendo 75 o total de serviços prestados nesse período.
+
+Dessa maneira, naquele mês, o total de serviços na categoria ``outros'' foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item 15.
+  \item 24.
+  \item 33.
+  \item 51.
+  \item 60.
+\end{enumerate}
+\label{qe69}
+\end{blocoquestao}
+% ===== Questão 70 - [Bernoulli/07/2020] - Questão 149 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q149/07/2020]}}\label{qs70}
+João utiliza um gerador de energia a \textit{diesel} em sua propriedade, assim, caso o fornecimento de energia elétrica seja interrompido por quaisquer motivos, o gerador é acionado. Sabe-se que a capacidade do tanque ligado a esse gerador é de 3,000 litros de \textit{diesel}. Quando o gerador está em funcionamento, são consumidos 50 litros de \textit{diesel} por hora.
+
+Por motivos de segurança, João instalou um tanque reserva de 500 litros de \textit{diesel}, que é utilizado quando o outro se encontra vazio, sendo que um alarme é acionado enquanto a capacidade do segundo reservatório for menor ou igual a 250 litros de \textit{diesel}.
+
+Considerando que ambos os tanques se encontram completamente cheios, a quantidade mínima de horas sem energia elétrica necessárias para que o alarme seja acionado é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 55.
+  \item 60.
+  \item 65.
+  \item 70.
+  \item 75.
+\end{enumerate}
+\label{qe70}
+\end{blocoquestao}
+% ===== Questão 71 - [Bernoulli/07/2020] - Questão 178 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q178/07/2020]}}\label{qs71}
+Uma emissora de rádio oferece diversos planos de publicidade para seus anunciantes. Em um deles, é disponibilizada até 1 hora de veiculação de anúncios durante a semana, para cada anunciante. Sabe-se que cada anúncio tem a duração de 30 segundos e que o cliente pode escolher o horário exato de 8 desses anúncios, podendo, inclusive, ser todos em um mesmo dia da semana. Os demais anúncios são distribuídos igualmente ao longo da semana, sendo garantido um mínimo de 10 anúncios diários, para cada cliente.
+
+Dessa maneira, o número máximo de anúncios que podem ser veiculados em um mesmo dia, para cada anunciante que adquire o plano em questão, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12.
+  \item 14.
+  \item 16.
+  \item 24.
+  \item 28.
+\end{enumerate}
+\label{qe71}
+\end{blocoquestao}
+% ===== Questão 72 - [Bernoulli/09/2020] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q180/09/2020]}}\label{qs72}
+Uma pessoa construiu dois dados de seis faces cada, o primeiro numerado de 1 a 6 e o segundo numerado com os seis primeiros números primos. Usando esses dois dados, essa pessoa criou um jogo com as seguintes regras: em cada rodada, os dois dados devem ser lançados juntos, sendo que, para se obter a pontuação, os resultados observados na face superior de cada um dos dados serão somados caso os números sejam diferentes, ou multiplicados caso os números sejam iguais. As pontuações de cada rodada são somadas para definir a pontuação final.
+
+Dessa maneira, a maior pontuação que pode ser obtida após três rodadas nesse jogo é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 51.
+  \item 57.
+  \item 66.
+  \item 75.
+  \item 78.
+\end{enumerate}
+\label{qe72}
+\end{blocoquestao}
+% ===== Questão 73 - [Bernoulli/Extra I/2020] - Questão 141 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q141/Extra I/2020]}}\label{qs73}
+Na primeira semana deste ano, um estudante foi a uma papelaria para comprar blocos de notas adesivas, sendo que os blocos têm a mesma quantidade de folhas e cada bloco é composto por papéis de uma única cor. A loja disponibiliza dois conjuntos de blocos de notas adesivas: o primeiro com quatro blocos nas cores laranja, amarelo, rosa e azul, com um total de 200 folhas, e o segundo com cinco blocos, sendo dois na cor laranja e os demais nas cores amarelo, rosa e verde, com um total de 250 folhas.
+
+O estudante comprou a mesma quantidade dos dois conjuntos de notas adesivas, e essa quantidade foi definida de maneira que ele tivesse folhas suficientes para fazer anotações de Química durante um ano. Sabe-se que o estudante só utiliza os blocos na cor laranja para anotar lembretes quando estuda Química, e ele estuda Química dois dias na semana utilizando três folhas do bloco de nota adesiva por dia de estudo, mantendo essa rotina desde a primeira semana do ano.
+
+Como um ano tem, aproximadamente, 52 semanas, quantos conjuntos de notas adesivas o estudante comprou na primeira semana deste ano?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 9
+  \item 8
+  \item 6
+  \item 5
+  \item 4
+\end{enumerate}
+\label{qe73}
+\end{blocoquestao}
+% ===== Questão 74 - [Bernoulli/Extra II/2020] - Questão 143 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q143/Extra II/2020]}}\label{qs74}
+Em uma escola, foi realizada uma pesquisa com os alunos a respeito da qualidade das refeições oferecidas pela instituição. A tabela a seguir apresenta a distribuição de todos os estudantes da escola divididos de acordo com o turno e a faixa etária.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\multirow{2}{*}{\textbf{Idade}} & \multicolumn{2}{c|}{\textbf{Turno}} \\ \cline{2-3}
+ & \textbf{Manhã} & \textbf{Tarde} \\ \hline
+7 a 9 anos & 71 & 63 \\ \hline
+10 a 12 anos & 88 & 69 \\ \hline
+13 a 15 anos & 50 & 75 \\ \hline
+16 a 18 anos & 67 & 70 \\ \hline
+\end{tabular}
+\end{center}
+
+A equipe responsável pela coleta de dados dessa pesquisa selecionou como amostra as turmas com menor quantidade de alunos, sendo duas turmas da manhã e duas turmas da tarde.
+
+Dessa maneira, a quantidade de alunos que fizeram parte da amostra dessa pesquisa foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item 117.
+  \item 132.
+  \item 249.
+  \item 262.
+  \item 304.
+\end{enumerate}
+\label{qe74}
+\end{blocoquestao}
+% ===== Questão 75 - [Bernoulli/Extra II/2020] - Questão 158 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q158/Extra II/2020]}}\label{qs75}
+\begin{center}\textbf{Como utilizar a tabela de medidas em três passos simples}\end{center}
+\begin{enumerate}[label=\Roman*.]
+  \item Esteja de roupas leves no momento da medição;
+  \item Com o corpo ereto, meça com fita métrica, sem apertar, o busto, a cintura e o quadril;
+  \item Compare suas medidas com a tabela a seguir.
+\end{enumerate}
+\begin{center}
+{\small
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|}
+\hline
+\multicolumn{12}{|c|}{\textbf{Tabela de Medidas -- Feminino}} \\ \hline
+\multirow{2}{*}{\textbf{Manequim}} & \textbf{PP} & \multicolumn{2}{c|}{\textbf{P}} & \multicolumn{2}{c|}{\textbf{M}} & \multicolumn{2}{c|}{\textbf{G}} & \multicolumn{2}{c|}{\textbf{GG}} & \multicolumn{2}{c|}{\textbf{XGG}} \\ \cline{2-12}
+ & 36 & 38 & 40 & 42 & 44 & 46 & 48 & 50 & 52 & 54 & 56 \\ \hline
+\textbf{Busto (cm)} & 79 & 82 & 86 & 90 & 94 & 98 & 104 & 110 & 116 & 122 & 128 \\ \hline
+\textbf{Cintura (cm)} & 61 & 64 & 68 & 72 & 76 & 80 & 86 & 92 & 98 & 104 & 110 \\ \hline
+\textbf{Quadril (cm)} & 85 & 88 & 92 & 96 & 100 & 104 & 110 & 116 & 122 & 128 & 134 \\ \hline
+\end{tabular}}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: www.moldesmodelagens.com.br. Acesso em: 13 jul. 2020 (Adaptação).\end{flushright}
+
+Seguindo a orientação do texto, uma mulher mediu o seu busto, a sua cintura e o seu quadril, observando que os três medem 19 cm a mais do que uma mulher de manequim PP. Assim, o manequim dela se enquadra, segundo a tabela, em
+
+\begin{enumerate}[label=\Alph*)]
+  \item P.
+  \item M.
+  \item G.
+  \item GG.
+  \item XGG.
+\end{enumerate}
+\label{qe75}
+\end{blocoquestao}
+% ===== Questão 76 - [Poliedro/Digital 01/2020] - Questão 46 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q46/Digital 01/2020]}}\label{qs76}
+Uma fotógrafa de casamentos cobra R\$ 1,000{,}00 por 8 horas de trabalho e 100 fotos editadas entregues aos clientes em arquivos digitais. Para cada hora completa de trabalho além das 8 horas iniciais, ela cobra uma taxa extra de R\$ 200{,}00. Além disso, os clientes ainda podem solicitar mais fotos editadas a um valor de R\$ 10{,}00 por foto adicional.
+
+Um casal de noivos contratou 10 horas de trabalho dessa fotógrafa e, após escolher as fotos de que mais gostou, recebeu um \textit{pen drive} com 150 fotos editadas.
+
+O valor, em real, que esse casal deverá pagar pelos serviços da fotógrafa é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1,000{,}00.
+  \item 1,400{,}00.
+  \item 1,500{,}00.
+  \item 1,900{,}00.
+  \item 2,000{,}00.
+\end{enumerate}
+\label{qe76}
+\end{blocoquestao}
+% ===== Questão 77 - [Poliedro/Digital 02/2020] - Questão 85 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q85/Digital 02/2020]}}\label{qs77}
+Em certo dia e horário, cinco emissoras de televisão, A, B, C, D e E, de transmissão aberta, transmitem filmes. O número de propagandas e o intervalo de tempo em que elas ocorrem estão apresentados na tabela a seguir.
+\begin{center}
+{\small
+\begin{tabular}{|p{2.4cm}|p{2.2cm}|p{2.2cm}|p{2.2cm}|p{2.2cm}|p{2.2cm}|}
+\hline
+\textbf{\centering Emissoras} & \textbf{\centering A} & \textbf{\centering B} & \textbf{\centering C} & \textbf{\centering D} & \textbf{\centering\arraybackslash E} \\ \hline
+\centering Número de propagandas e intervalo de tempo em que ocorrem. & \centering Três propagandas a cada 15 minutos de filme & \centering Quatro propagandas a cada 18 minutos de filme & \centering Duas propagandas a cada 10 minutos de filme & \centering Cinco propagandas a cada 20 minutos de filme & \centering\arraybackslash Sete propagandas a cada 30 minutos de filme \\ \hline
+\end{tabular}}
+\end{center}
+
+Suponha que todos os filmes têm duração de 180 minutos, isto é, o tempo de filme sem intervalos comerciais, e que cada propaganda dura exatamente 30 segundos.
+
+Uma pessoa que queira assistir a um dos filmes, independentemente do gênero, no menor tempo, deverá escolher a emissora
+
+\begin{enumerate}[label=\Alph*)]
+  \item A.
+  \item B.
+  \item C.
+  \item D.
+  \item E.
+\end{enumerate}
+\label{qe77}
+\end{blocoquestao}
+% ===== Questão 78 - [Bernoulli/02/2019] - Questão 169 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q169/02/2019]}}\label{qs78}
+A cada mês, um hipermercado adquire 144 bandejas de ovos que comportam 30 unidades cada uma. O próprio estabelecimento divide cada bandeja em duas caixas de uma dúzia e em uma caixa de meia dúzia.
+
+O sistema que controla o estoque do hipermercado mostra que, a cada compra mensal, o número de caixas de uma dúzia e o número de caixas de meia dúzia, disponíveis para a venda, respectivamente, são
+
+\begin{enumerate}[label=\Alph*)]
+  \item 144 e 288.
+  \item 288 e 144.
+  \item 288 e 360.
+  \item 360 e 144.
+  \item 360 e 720.
+\end{enumerate}
+\label{qe78}
+\end{blocoquestao}
+% ===== Questão 79 - [Bernoulli/03/2019] - Questão 166 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q166/03/2019]}}\label{qs79}
+\begin{center}\textbf{Como decifrar um cartão de crédito?}\end{center}
+
+Um jeito simples para tentar evitar falcatruas e clonagens é prestar atenção aos dados impressos no plástico. Assim como notas de dinheiro legítimas contêm marcas-d'água e letras minúsculas que só podem ser identificadas com lupa, cartões também vêm com informações para provar sua autenticidade. Confira, a seguir, que o dígito verificador, o último dígito, mostrará -- por meio de uma fórmula -- se o número do cartão é verdadeiro. Este exemplo foi realizado com um cartão de números 4417 1234 5678 9113.
+
+\begin{center}
+  \includegraphics[width=0.88\linewidth]{figuras/Bernoulli-03-2019-q166-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: <http://revistapegn.globo.com/>. Acesso em: 26 dez. 2018 (Adaptação).\end{flushright}
+
+Um lojista se depara com um cartão que contém números muito suspeitos de ser uma fraude. Com as informações da reportagem, ele decide fazer o teste. O número do cartão suspeito, sem o dígito verificador, é 5555 1234 1111 567\_.
+
+Para ser um cartão verdadeiro, o número verificador desse cartão deve ser
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0.
+  \item 3.
+  \item 4.
+  \item 6.
+  \item 7.
+\end{enumerate}
+\label{qe79}
+\end{blocoquestao}
+% ===== Questão 80 - [SAS/02/2019] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q150/02/2019]}}\label{qs80}
+O famoso e apocalíptico calendário maia divide-se em dois: o \textit{tzolk'in} e o \textit{haab'}. O \textit{tzolk'in} era um calendário de 260 dias divididos em 20 meses, utilizado para marcar rituais e datas festivas ou religiosas. O calendário \textit{haab'} era utilizado no cotidiano maia e servia para marcar as estações para uso na agricultura. Era composto por dezoito meses de vinte dias e um período de cinco dias conhecido como \textit{Wayeb'}, em que os maias acreditavam que os portais entre os mundos dos vivos e dos mortos se dissolviam e que toda a sorte de coisas ruins poderia acontecer.
+
+\begin{flushright}\footnotesize Disponível em: <https://revistagalileu.globo.com>. Acesso em: 28 set. 2018. (adaptado)\end{flushright}
+
+No calendário maia, a diferença entre o número de dias do \textit{haab'} e o \textit{tzolk'in} é, em dias, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 35.
+  \item 95.
+  \item 100.
+  \item 105.
+  \item 625.
+\end{enumerate}
+\label{qe80}
+\end{blocoquestao}
+% ===== Questão 81 - [SAS/03/2019] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q142/03/2019]}}\label{qs81}
+\begin{center}\textbf{Veja dicas para trocar a marcha do carro na hora certa}\end{center}
+
+Não existe uma regra geral, mas de qualquer modo precisamos ficar atentos aos limites de velocidade. Assim, para uma via cujo limite de velocidade é 60 km/h, o mais apropriado para a maioria dos carros é acelerar a primeira marcha até algo em torno de 2,500 giros do motor ou rpm (rotações por minuto) e passar para a segunda. Assim, você deve acelerar até os 2,500 giros novamente e passar para a terceira, seguindo assim por diante até a quinta marcha.
+
+\begin{flushright}\footnotesize Disponível em: http://g1.globo.com. Acesso em: 16 nov. 2018.\end{flushright}
+
+Considerando um veículo que possui um giro ideal de 3,000 rpm e que o motorista troca a marcha a cada minuto, para passar da primeira marcha até a quinta, o motor fará um total de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 7,500 giros.
+  \item 9,000 giros.
+  \item 10,000 giros.
+  \item 12,000 giros.
+  \item 15,000 giros.
+\end{enumerate}
+\label{qe81}
+\end{blocoquestao}
+% ===== Questão 82 - [SAS/06/2019] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q179/06/2019]}}\label{qs82}
+Certo jogo digital exige que o jogador utilize unidades de deslocamento para se mover no ambiente do jogo. As unidades de deslocamento são dadas em números naturais. Dependendo do tipo de terreno que irá explorar, o jogador pode ter diferentes unidades de deslocamento descontadas. Por exemplo, para se deslocar por uma planície, por um bosque e por um córrego, gastam-se, respectivamente, 1, 2 e 3 unidades de deslocamento.
+
+Um jogador que deseja se deslocar por uma planície, dois córregos, um bosque e, por fim, por mais dois segmentos de planícies gastará quantas unidades de deslocamento?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6
+  \item 9
+  \item 10
+  \item 11
+  \item 12
+\end{enumerate}
+\label{qe82}
+\end{blocoquestao}
+% ===== Questão 83 - [Poliedro/01/2018] - Questão 47 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q47/01/2018]}}\label{qs83}
+Armando está organizando um evento musical e espera por um público de 100 mil pagantes. De acordo com o orçamento calculado, o valor total das bandas contratadas será de R\$ 11\,000\,000{,}00, e o valor da infraestrutura necessária para o show será de R\$ 30{,}00 por pessoa. Além disso, serão vendidos 100 \textit{stands} ao preço médio de R\$ 15\,000{,}00, destinados ao comércio de alimentos, bebidas etc.
+
+Após esse planejamento, Armando e seus sócios decidiram vender os primeiros 30 mil ingressos a R\$ 120{,}00, os 10 mil últimos a R\$ 200{,}00 e os demais a R\$ 150{,}00.
+
+Desse modo, os organizadores esperam obter um lucro aproximado de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2 mil reais.
+  \item 20 mil reais.
+  \item 200 mil reais.
+  \item 2 milhões de reais.
+  \item 20 milhões de reais.
+\end{enumerate}
+\label{qe83}
+\end{blocoquestao}
+% ===== Questão 84 - [SAS/05/2018] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q150/05/2018]}}\label{qs84}
+Um professor de Educação Física organizará a quadra da escola para um exercício com cones esportivos. A quadra tem formato retangular e é delimitada pelas grades da arquibancada, como mostra a figura.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/SAS-05-2018-q150-enunciado.png}
+\end{center}
+
+Os cones serão enfileirados em cima das linhas de quadra e na região delimitada por elas, em um arranjo retangular, de modo que a distância entre dois cones consecutivos, em uma mesma linha ou coluna, seja sempre igual a três metros. A distância entre uma grade e a linha de quadra paralela mais próxima também mede três metros.
+
+Nessas condições, quantos cones esportivos o professor deverá utilizar?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 21
+  \item 32
+  \item 45
+  \item 60
+  \item 77
+\end{enumerate}
+\label{qe84}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Operações com Números Naturais}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & D & 2 & B & 3 & D & 4 & A & 5 & A \\ \cline{1-10}
+6 & D & 7 & D & 8 & B & 9 & B & 10 & B \\ \cline{1-10}
+11 & C & 12 & D & 13 & C & 14 & D & 15 & D \\ \cline{1-10}
+16 & E & 17 & B & 18 & C & 19 & D & 20 & A \\ \cline{1-10}
+21 & B & 22 & B & 23 & C & 24 & E & 25 & C \\ \cline{1-10}
+26 & D & 27 & E & 28 & A & 29 & E & 30 & D \\ \cline{1-10}
+31 & A & 32 & A & 33 & E & 34 & A & 35 & A \\ \cline{1-10}
+36 & E & 37 & A & 38 & D & 39 & D & 40 & C \\ \cline{1-10}
+41 & D & 42 & B & 43 & C & 44 & C & 45 & E \\ \cline{1-10}
+46 & B & 47 & C & 48 & C & 49 & E & 50 & E \\ \cline{1-10}
+51 & B & 52 & D & 53 & D & 54 & D & 55 & B \\ \cline{1-10}
+56 & B & 57 & E & 58 & D & 59 & C & 60 & A \\ \cline{1-10}
+61 & B & 62 & E & 63 & E & 64 & D & 65 & C \\ \cline{1-10}
+66 & E & 67 & C & 68 & E & 69 & A & 70 & C \\ \cline{1-10}
+71 & D & 72 & D & 73 & C & 74 & C & 75 & C \\ \cline{1-10}
+76 & D & 77 & A & 78 & B & 79 & D & 80 & D \\ \cline{1-10}
+81 & D & 82 & D & 83 & D & 84 & C \\ \cline{1-8}
+\end{longtable}
+
+
+\end{document}

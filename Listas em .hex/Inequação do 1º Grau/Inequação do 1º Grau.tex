@@ -1,0 +1,1246 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{noto}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Inequação do 1º Grau - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Bernoulli/00/2026] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q168/00/2026]}}\label{qs1}
+Em uma indústria de peças eletrônicas, são produzidas placas retangulares com dimensões 20 mm $\times$ 30 mm. Com o intuito de diminuir o espaço ocupado por essas placas nos circuitos, a equipe responsável reduziu as dimensões da placa de modo que a sua nova área passasse a ser dada pelo produto $(20 - x)(30 - 2x)$. Sabe-se que tanto a área quanto as dimensões dessa placa após a redução são positivas.
+
+Nessas condições, o valor de $x$, em milímetro, que atende às condições apresentadas, se encontrará necessariamente no intervalo:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $0 < x < 15$
+  \item $0 < x < 20$
+  \item $10 < x < 15$
+  \item $15 < x < 20$
+  \item $20 < x < 30$
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [Poliedro/01/2026] - Questão 162 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q162/01/2026]}}\label{qs2}
+Uma empresária trabalha com revenda de determinado tipo de peça de vestuário. Com o objetivo de ampliar seus negócios, ela negocia a compra das peças com duas empresas fabricantes, A e B, que apresentam as seguintes propostas para o preço de produção:
+\begin{itemize}
+  \item Empresa A: Valor fixo de R\$ 150,00, com acréscimo de R\$ 4,00 por peça produzida.
+  \item Empresa B: Valor fixo de R\$ 60,00, com acréscimo de R\$ 6,00 por peça produzida.
+\end{itemize}
+
+Naturalmente, a empresária optará por fazer o pedido de compra das peças com o fornecedor mais vantajoso, tendo em vista o preço de produção.
+
+Nesse caso, ela deverá realizar o pedido de compra na empresa
+
+\begin{enumerate}[label=\Alph*)]
+  \item A, se, e somente se, produzir mais de 45 peças.
+  \item B, se, e somente se, produzir mais de 45 peças.
+  \item B, se, e somente se, produzir mais de 21 peças.
+  \item A, independentemente da quantidade de peças.
+  \item B, independentemente da quantidade de peças.
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+
+% ===== Questão 3 - [Poliedro/05/2026] - Questão 138 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q138/05/2026]}}\label{qs3}
+Na última etapa de seleção de um espaço para a realização de um evento com 40 participantes, duas propostas estão sendo analisadas. O valor de cada uma delas é composto de uma parte fixa, referente ao aluguel do espaço, e de duas partes variáveis, que correspondem ao valor cobrado por participante do evento e ao valor cobrado por funcionário terceirizado da equipe de apoio. O quadro a seguir apresenta os valores em questão.
+
+\begin{center}
+{\small\setlength{\tabcolsep}{3pt}\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+\hline
+\textbf{Proposta} & \textbf{Aluguel (R\$)} & \textbf{Valor por participante (R\$)} & \textbf{Valor por funcionário terceirizado (R\$)} \\ \hline
+I & 3\,500,00 & 75,00 & 320,00 \\ \hline
+II & 2\,800,00 & 100,00 & 300,00 \\ \hline
+\end{tabularx}}
+\end{center}
+
+De acordo com o orçamento do contratante, o custo total da proposta escolhida deve ser, no máximo, de R\$ 10\,000,00. Além disso, para que o evento possa transcorrer normalmente, ele considera que ao menos dez funcionários terceirizados devem integrar a equipe de apoio. Por fim, o contratante planeja escolher a proposta financeiramente mais vantajosa, ou seja, aquela que apresenta o menor custo total, respeitando as condições impostas.
+
+Das duas propostas analisadas, a mais vantajosa para o contratante é a
+
+\begin{enumerate}[label=\Alph*)]
+  \item I, com custo total de R\$ 6\,500,00.
+  \item I, com custo total de R\$ 9\,700,00.
+  \item II, com custo total de R\$ 3\,200,00.
+  \item II, com custo total de R\$ 6\,800,00.
+  \item II, com custo total de R\$ 9\,800,00.
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+
+% ===== Questão 4 - [Somos/01/2026] - Questão 172 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q172/01/2026]}}\label{qs4}
+Dona Maria decidiu pintar a casa. Para isso, ela fez dois orçamentos com pintores diferentes. O primeiro, o Sr. Manoel, cobrava R\$ 150,00 por dia mais R\$ 12,00 a cada metro quadrado pintado. O segundo, o Sr. João, cobrava R\$ 120,00 por dia mais R\$ 15,00 a cada metro quadrado pintado.
+
+Se $x$, um valor maior que zero, for a área, em m$^2$, que dona Maria deseja pintar, a metragem de área para que seja mais vantajoso contratar os serviços do Sr. João é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $x < 10$
+  \item $x \geq 10$
+  \item $x > 90$
+  \item $x \leq 90$
+  \item $x \geq 90$
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+
+% ===== Questão 5 - [Somos/03/2026] - Questão 166 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q166/03/2026]}}\label{qs5}
+Veja a seguir os valores cobrados pelos ingressos no estádio do Mineirão, em Belo Horizonte, durante o Campeonato Mineiro.
+
+Os preços das entradas:
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+ & \textbf{Inteira} & \textbf{Meia} \\ \hline
+\textbf{Laranja Superior e Inferior (portão F)} & R\$ 100,00 & R\$ 50,00 \\ \hline
+\textbf{Amarelo Superior e Inferior (portão C)} & R\$ 100,00 & R\$ 50,00 \\ \hline
+\textbf{Vermelho Superior e Inferior} & R\$ 150,00 & R\$ 75,00 \\ \hline
+\textbf{Roxo Superior} & R\$ 200,00 & R\$ 100,00 \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: www.ge.globo.com. Acesso em: 10 set. 2022.\end{flushright}
+
+No primeiro dia de vendas para um certo jogo, foram comercializados bilhetes apenas dos setores Laranja e Amarelo, totalizando 21\,000 ingressos, sendo R\$ 1.800.000,00 o valor da arrecadação.
+
+Em uma ação de \textit{marketing}, os times definiram que a quantidade de ingressos de meia-entrada deveria representar, pelo menos, 50\% da quantidade de ingressos de inteira. Assim, para atingir a meta, a quantidade de ingressos de meia-entrada que ainda precisa ser vendida é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1\,000.
+  \item 1\,500.
+  \item 2\,720.
+  \item 6\,720.
+  \item 7\,000.
+\end{enumerate}
+\label{qe5}
+\end{blocoquestao}
+
+% ===== Questão 6 - [Somos/04/2026] - Questão 157 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q157/04/2026]}}\label{qs6}
+O valor de 1{,}5 kWh da conta de energia elétrica de uma determinada empresa é de R\$ 0,90 (impostos incluídos), e a bandeira tarifária atual é amarela, que adiciona um custo extra de R\$ 0,03 por kWh consumido. Essa mesma empresa irá instalar ``N'' sistemas de iluminação, que usam 1{,}5 kWh de energia cada, desde que o aumento total da conta não ultrapasse R\$ 2.650,00, e o sistema de iluminação ficará ligado 8 horas por dia.
+
+Considerando 30 dias para cada mês, qual deve ser esse número ``N'' de sistemas de iluminação que a empresa deve instalar para que a conta de energia elétrica não ultrapasse tal valor?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6
+  \item 7
+  \item 8
+  \item 11
+  \item 13
+\end{enumerate}
+\label{qe6}
+\end{blocoquestao}
+
+% ===== Questão 7 - [Somos/05/2026] - Questão 158 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q158/05/2026]}}\label{qs7}
+Uma empresa produz três tipos de vestido: A, B e C. Cada tipo de vestido usa diferentes quantidades de materiais para produzir uma unidade:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Vestido} & \textbf{Náilon} & \textbf{Plástico} & \textbf{Tecido} \\ \hline
+A & 1 metro & 1 metro & 3 metros \\ \hline
+B & 1 metro & 4 metros & 3 metros \\ \hline
+C & 3 metros & 2 metros & 4 metros \\ \hline
+\end{tabular}
+\end{center}
+
+Em estoque, essa empresa possui 15 metros de náilon, 18 metros de plástico e 30 metros de tecido disponíveis.
+
+Com o material disponível, produzindo pelo menos um vestido de cada tipo, qual é o número máximo de vestidos que essa empresa consegue produzir?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 9 vestidos
+  \item 10 vestidos
+  \item 11 vestidos
+  \item 22 vestidos
+  \item 30 vestidos
+\end{enumerate}
+\label{qe7}
+\end{blocoquestao}
+
+% ===== Questão 8 - [SAS/02/2026] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q150/02/2026]}}\label{qs8}
+O quadro a seguir apresenta a evolução mensal das assinaturas ativas de dois serviços digitais, A e B, de certa plataforma de streaming, nos três primeiros meses do ano vigente.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Serviços} & \textbf{Quantidade de assinaturas ativas (em milhar)} &  &  \\ \hline
+ & Janeiro & Fevereiro & Março \\ \hline
+A & 5 & 8 & 11 \\ \hline
+B & 15 & 14 & 13 \\ \hline
+\end{tabular}
+\end{center}
+
+Uma equipe de análise de mercado foi contratada para acompanhar o desempenho desses serviços e prever tendências de variação ao longo do ano. O estudo indicou que o comportamento observado nos primeiros meses se manterá até o fim do ano.
+
+Considerando essa tendência, a partir de que mês o número de assinaturas ativas do serviço A ultrapassará o dobro do número de assinaturas ativas do serviço B?
+
+\begin{enumerate}[label=\Alph*)]
+  \item Abril.
+  \item Junho.
+  \item Julho.
+  \item Agosto.
+  \item Dezembro.
+\end{enumerate}
+\label{qe8}
+\end{blocoquestao}
+
+% ===== Questão 9 - [SAS/03/2026] - Questão 137 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q137/03/2026]}}\label{qs9}
+Um artista plástico foi contratado para restaurar um mural de 830 m$^{2}$ pintado na lateral de um prédio histórico. Ele, então, decidiu construir duas propostas de pagamento para apresentar à prefeitura. A primeira proposta já foi concluída e considera a cobrança de um valor fixo de R\$ 7\,500{,}00, acrescido de R\$ 75{,}00 por cada metro quadrado a ser restaurado. Já a segunda proposta ainda está em construção, de modo que, até o momento, foi estabelecido apenas o valor fixo a ser cobrado, que será de R\$ 12\,480{,}00.
+
+Para não ter prejuízo, a segunda proposta deve considerar um valor total equivalente a, pelo menos, o valor total da primeira proposta.
+
+Nessas condições, o menor valor a ser cobrado por metro quadrado na segunda proposta deve ser, em real, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 45{,}00.
+  \item 56{,}00.
+  \item 60{,}00.
+  \item 66{,}00.
+  \item 69{,}00.
+\end{enumerate}
+\label{qe9}
+\end{blocoquestao}
+
+% ===== Questão 10 - [SAS/03/2026] - Questão 161 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q161/03/2026]}}\label{qs10}
+Uma construtora, após monitorar a geração de entulho em suas obras, identificou uma média de 0{,}2 tonelada de resíduos por metro quadrado construído. Para reduzir esse índice, ela propôs implantar um novo sistema de reciclagem em um canteiro cuja área total construída é de 5\,000 m$^{2}$, com o objetivo de avaliar a eficácia da medida.
+
+A iniciativa será considerada eficiente se a geração total de entulho for, no mínimo, 20 toneladas menor do que o valor estimado pela média.
+
+Nessas condições, qual deve ser a quantidade máxima de entulho gerada nesse canteiro, em tonelada, para que a medida seja considerada eficiente?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1\,250
+  \item 1\,020
+  \item 1\,004
+  \item 996
+  \item 980
+\end{enumerate}
+\label{qe10}
+\end{blocoquestao}
+
+% ===== Questão 11 - [SAS/04/2026] - Questão 166 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q166/04/2026]}}\label{qs11}
+Com o objetivo de reduzir gastos com energia elétrica, a prefeitura de um município lançou um programa de modernização da iluminação pública. O programa será iniciado pelo bairro X, que conta com 150 postes de iluminação, todos contendo atualmente lâmpadas de vapor de sódio de 150 W cada uma.
+
+A intervenção prevê a substituição dessas lâmpadas por luminárias LED de 50 W. Segundo o estudo técnico, cada substituição completa, incluindo fornecimento do equipamento, materiais e instalação, tem custo médio estimado em R\$ 400{,}00 por poste.
+
+O contrato exige que a proposta vencedora atenda simultaneamente às duas condições a seguir:
+
+\begin{itemize}
+  \item garanta um consumo total, após a intervenção, inferior a 12\,000 W;
+  \item assegure um valor total investido nas substituições inferior a R\$ 44\,000{,}00.
+\end{itemize}
+
+As empresas concorrentes apresentaram as seguintes propostas para o número de postes que teriam suas lâmpadas substituídas:
+
+\begin{itemize}
+  \item Empresa P: 101 postes;
+  \item Empresa Q: 105 postes;
+  \item Empresa R: 108 postes;
+  \item Empresa S: 110 postes;
+  \item Empresa T: 112 postes.
+\end{itemize}
+
+A proposta que atende às exigências contratuais é a da empresa
+
+\begin{enumerate}[label=\Alph*)]
+  \item P.
+  \item Q.
+  \item R.
+  \item S.
+  \item T.
+\end{enumerate}
+\label{qe11}
+\end{blocoquestao}
+
+% ===== Questão 12 - [SAS/05/2026] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q179/05/2026]}}\label{qs12}
+Com o objetivo de reduzir o consumo de energia elétrica, um município iniciou um programa de sustentabilidade voltado às edificações públicas. Entre as ações previstas nesse programa, está a instalação de painéis solares nos telhados desses edifícios.
+
+Durante o levantamento inicial realizado pela equipe responsável, verificou-se que um dos edifícios atendidos pelo programa consome 2\,000 kWh de energia elétrica por mês, provenientes da rede de distribuição.
+
+Como alternativa para reduzir essa dependência energética, foi proposto instalar painéis solares capazes de gerar parte da eletricidade consumida no local. Cada painel instalado nesse sistema produz 60 kWh de energia por mês, reduzindo na mesma quantidade o consumo de energia proveniente da rede elétrica.
+
+Para avaliar a efetividade dessa medida, foi estabelecida uma meta segundo a qual o consumo mensal de energia da rede nesse edifício não deve ultrapassar 1\,360 kWh.
+
+O programa atingirá essa meta quando a quantidade de painéis atender à condição estabelecida.
+
+Nessas condições, o número mínimo de painéis solares que devem ser instalados é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 11.
+  \item 23.
+  \item 34.
+  \item 44.
+  \item 56.
+\end{enumerate}
+\label{qe12}
+\end{blocoquestao}
+
+% ===== Questão 13 - [Bernoulli/01/2025] - Questão 141 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q141/01/2025]}}\label{qs13}
+O dono de uma loja de celulares compra e vende aparelhos de dois modelos diferentes. O aparelho do modelo A é adquirido pelo dono da loja por R\$ 560{,}00 e revendido por R\$ 640{,}00, enquanto o aparelho do modelo B é adquirido por R\$ 990{,}00 e revendido por R\$ 1\,010{,}00, sem que haja nenhum desconto ou promoção.
+
+Em um dia de queima de estoques, a loja vendeu apenas os modelos A e B de celulares, obtendo um lucro de R\$ 1\,700{,}00 exclusivamente com a compra e venda desses aparelhos, nos valores anunciados, sem que sejam considerados outros custos.
+
+O número mínimo de aparelhos vendidos nesse dia é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 21.
+  \item 22.
+  \item 25.
+  \item 82.
+  \item 85.
+\end{enumerate}
+\label{qe13}
+\end{blocoquestao}
+
+% ===== Questão 14 - [Bernoulli/05/2025] - Questão 141 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q141/05/2025]}}\label{qs14}
+O arejador é uma peça que pode ser acoplada nas torneiras, que tem como função misturar ar à água, ajudando a diminuir o seu fluxo, ao mesmo tempo que dá a sensação de maior volume de água e direcionamento do jato.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.daev.org.br\textgreater{}. Acesso em: 25 fev. 2025. [Fragmento adaptado]\end{flushright}
+
+Na área de serviço de uma empresa há duas torneiras sem arejador com a vazão fixa de 20 litros por minuto cada, e serão instaladas mais 8 torneiras nesse local, todas com arejador e de mesmo modelo. De acordo com o planejamento, estimou-se que a vazão ideal do conjunto, com todas as torneiras da área de serviço ligadas simultaneamente, deveria estar entre 96 e 120 litros por minuto.
+
+Para se manter dentro da vazão ideal, a vazão média (v), em litro por minuto, de cada uma das torneiras com arejador deve estar no intervalo dado por
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4 < v < 6.
+  \item 7 < v < 10.
+  \item 10 < v < 12.
+  \item 12 < v < 15.
+  \item 15 < v < 20.
+\end{enumerate}
+\label{qe14}
+\end{blocoquestao}
+
+% ===== Questão 15 - [Evolucional/02/2025] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q148/02/2025]}}\label{qs15}
+O quadro de empregados de uma empresa é composto atualmente por $N$ pessoas, que recebem o mesmo salário $S$. A empresa deseja contratar $n$ estagiários, de modo que cada um receba 40\% do salário individual dos funcionários atuais, e que a remuneração de todos os trabalhadores não ultrapasse o orçamento $O$, em reais.
+
+Qual é a expressão que representa a quantidade $n$ de estagiários que poderão ser contratados, em função do orçamento $O$, da quantidade atual $N$ de profissionais e dos salário $S$ que recebem?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $n \leq \dfrac{O - N \cdot S}{0{,}4 \cdot S}$
+  \item $n \leq \dfrac{O - N \cdot S}{1{,}4 \cdot S}$
+  \item $n \leq \dfrac{0{,}4 \cdot O - N \cdot S}{S}$
+  \item $n \leq \dfrac{O - 0{,}4 \cdot N \cdot S}{S}$
+  \item $n \leq \dfrac{O - 1{,}4 \cdot N \cdot S}{S}$
+\end{enumerate}
+\label{qe15}
+\end{blocoquestao}
+% ===== Questão 16 - [Evolucional/02/2025] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q168/02/2025]}}\label{qs16}
+O ganho de um motorista de aplicativo pode variar bastante, dependendo da cidade, da demanda e do horário de trabalho. Em média, o valor bruto recebido por hora de trabalho desse profissional é igual a R\$ 25{,}00, sem considerar a dedução de despesas como combustível, manutenção do veículo e taxas da plataforma.
+
+Um motorista trabalha 8 horas por dia, de segunda a domingo, e tem um custo semanal médio de R\$ 700{,}00. Ele deseja deixar de trabalhar aos domingos, o que resultaria em uma redução de 10\% em seu custo semanal, mas quer manter o seu lucro semanal médio.
+
+Em relação à rotina antiga, qual é a quantidade mínima de horas inteiras que ele deve aumentar em sua rotina semanal de segunda a sábado?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5
+  \item 6
+  \item 8
+  \item 10
+  \item 11
+\end{enumerate}
+\label{qe16}
+\end{blocoquestao}
+% ===== Questão 17 - [Evolucional/06/2025] - Questão 173 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q173/06/2025]}}\label{qs17}
+A glicose no sangue é medida em mg dL$^{-1}$, ou seja, a quantidade de glicose $G$, em miligrama, contida em $S$ decilitros de sangue. De acordo com o CDC (\textit{Centers for Disease Control and Prevention}), órgão de saúde dos EUA, se o resultado dessa concentração estiver entre 100 mg dL$^{-1}$ e 125 mg dL$^{-1}$, significa que a pessoa está com a glicemia alterada. Se a quantidade for acima dos 125 mg dL$^{-1}$, é ainda mais preocupante: a medicina considera oficialmente como diabetes.
+
+\begin{flushright}\footnotesize VIEIRA, N. \textbf{Qual é a quantidade de açúcar no sangue considerada normal?} Disponível em: http://www.canaltech.com.br. Acesso em: 27 out. 2022 (adaptado).\end{flushright}
+
+Qual é a expressão que melhor representa a quantidade de glicose no sangue de uma pessoa diagnosticada com diabetes?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $100 < \dfrac{G}{S} < 125$
+  \item $100 < \dfrac{S}{G} < 125$
+  \item $\dfrac{G}{S} < 125$
+  \item $\dfrac{S}{G} > 125$
+  \item $\dfrac{G}{S} > 125$
+\end{enumerate}
+\label{qe17}
+\end{blocoquestao}
+% ===== Questão 18 - [Evolucional/06/2025] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q179/06/2025]}}\label{qs18}
+Uma empresa recém-formada tem como principal atividade a montagem e venda de pacotes de brindes para festas. Inicialmente, foram produzidos dois tipos de pacotes, pequenos e grandes, custando para a empresa 50{,}00 e 100{,}00 reais, respectivamente. Em abril, foram produzidos 60 pacotes grandes e 40 pequenos, já em maio, 50 pacotes grandes e 50 pequenos.
+
+Com o objetivo de aumentar a oferta de produtos, um novo pacote de tamanho médio será produzido em junho. Como é uma novidade, apenas dez unidades serão montadas, cada uma custando 80{,}00 reais. Além disso, a empresa pretende manter a quantidade total de pacotes produzidos a cada mês e ter custo inferior ao mês anterior.
+
+Nessas condições, qual é a maior quantidade de pacotes de tamanho grande que poderão ser produzidos no mês de junho?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 33
+  \item 37
+  \item 43
+  \item 47
+  \item 53
+\end{enumerate}
+\label{qe18}
+\end{blocoquestao}
+% ===== Questão 19 - [Poliedro/01/2025] - Questão 151 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q151/01/2025]}}\label{qs19}
+A área de lazer de uma casa será reformada. O dono da residência pesquisou os valores cobrados por dois pedreiros, como mostra o quadro a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Pedreiro} & \textbf{Custo fixo (R\$)} & \textbf{Valor da diária (R\$)} \\ \hline
+I & 500{,}00 & 150{,}00 \\ \hline
+II & 400{,}00 & 170{,}00 \\ \hline
+\end{tabular}
+\end{center}
+
+Ambos os pedreiros estimaram o prazo para conclusão da obra em 10 dias. O proprietário da casa pretende fazer a contratação financeiramente mais vantajosa para ele, ou seja, que resulte no menor valor final cobrado.
+
+Com base nessa estimativa, a partir de qual dia de trabalho a contratação do pedreiro I se torna mais vantajosa do que a contratação do pedreiro II?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1$^{o}$ dia
+  \item 4$^{o}$ dia
+  \item 5$^{o}$ dia
+  \item 6$^{o}$ dia
+  \item 10$^{o}$ dia
+\end{enumerate}
+\label{qe19}
+\end{blocoquestao}
+
+% ===== Questão 20 - [SAS/04/2025] - Questão 159 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q159/04/2025]}}\label{qs20}
+Uma pessoa decidiu produzir e vender brigadeiros para aumentar sua renda. Fazendo um estudo de custo, ela descobriu que terá uma despesa fixa de R\$ 48{,}00 adicionada de R\$ 0{,}50 por unidade de doce produzida e que o preço de venda praticado em sua região é de R\$ 2{,}00 por unidade.
+
+Considerando o preço de venda praticado, quantos doces, no mínimo, ela deverá produzir e vender para obter lucro?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 32
+  \item 33
+  \item 72
+  \item 73
+  \item 96
+\end{enumerate}
+\label{qe20}
+\end{blocoquestao}
+
+% ===== Questão 21 - [Somos/06/2025] - Questão 160 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q160/06/2025]}}\label{qs21}
+No Brasil, um doce muito popular e fácil de fazer é o suspiro. Seus ingredientes básicos são apenas três: ovos (as claras são utilizadas na receita), açúcar e limão (são utilizadas raspas da casca da fruta). Um confeiteiro que ficou encarregado de entregar uma encomenda de suspiros precisa calcular o custo associado aos ingredientes necessários à preparação do doce e também garantir que esse custo não exceda R\$ 500{,}00. Para isso, ele estipula que os custos do açúcar e do limão sejam x e y, respectivamente, ambos em reais por quilograma (R\$/kg), e estima que serão necessárias quinze caixas de ovos a um preço de R\$ 9{,}60 por caixa. Ademais, serão requeridos 4{,}0 kg de açúcar e 0{,}5 kg de limão para completar a receita da encomenda de suspiros.
+
+Tendo em vista o custo que não deve ser excedido, a inequação que o confeiteiro deverá escrever para relacionar x e y corretamente é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $x + \dfrac{y}{8} \leq 125$
+  \item $x + \dfrac{y}{8} \leq 161$
+  \item $4x + \dfrac{y}{2} \leq 178$
+  \item $2x + \dfrac{y}{4} \leq 178$
+  \item $4x + \dfrac{y}{2} \leq 144$
+\end{enumerate}
+\label{qe21}
+\end{blocoquestao}
+
+% ===== Questão 22 - [SAS/02/2025] - Questão 171 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q171/02/2025]}}\label{qs22}
+Uma pessoa comprou um lote em um condomínio fechado e decidiu construir um jardim em uma parte dele. Para isso, buscou indicação de profissionais que fazem esse tipo de serviço e recebeu a recomendação de dois jardineiros. Ambos cobram um valor fixo inicial e uma tarifa variável pelo serviço, a qual depende da área do jardim. Os valores cobrados pelos dois jardineiros recomendados são os seguintes:
+
+\begin{itemize}
+  \item \textbf{Jardineiro 1:} R\$ 300{,}00 mais R\$ 12{,}50 por m$^{2}$.
+  \item \textbf{Jardineiro 2:} R\$ 400{,}00 mais R\$ 7{,}50 por m$^{2}$.
+\end{itemize}
+
+Considerando que os dois profissionais oferecem ótimos serviços, essa pessoa decidiu contratar o jardineiro que cobra o menor valor final, com o intuito de economizar e, consequentemente, investir em produtos de qualidade para o seu jardim.
+
+Qual é o intervalo mais abrangente ao qual a área, em metro quadrado, do jardim a ser construído deve pertencer para o jardineiro 2 ser contratado?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $(140, +\infty)$
+  \item $(100, +\infty)$
+  \item $(35, +\infty)$
+  \item $(20, +\infty)$
+  \item $(5, +\infty)$
+\end{enumerate}
+\label{qe22}
+\end{blocoquestao}
+
+% ===== Questão 23 - [SAS/05/2025] - Questão 159 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q159/05/2025]}}\label{qs23}
+Em 2023, uma fábrica de equipamentos eletrônicos planejava lançar um novo produto. Uma análise de mercado revelou que, para assegurar a viabilidade econômica do lançamento nesse ano, cada unidade vendida deveria gerar uma receita de R\$ 400{,}00. Nesse período, o custo mensal de produção do produto era composto de um custo fixo de R\$ 10\,000{,}00, somado a um custo variável de R\$ 50{,}00 por unidade produzida.
+
+No entanto, devido a fatores externos, o lançamento do produto foi adiado para 2025, o que exigiu um novo estudo de mercado. Esse novo estudo identificou um aumento de 15\% no custo fixo de produção e uma redução de 10\% no custo variável. Adicionalmente, para garantir a viabilidade do lançamento em 2025, a receita gerada por unidade vendida precisaria ser aumentada em 20\%.
+
+Considere que a fábrica espera, com o lançamento do produto, obter um lucro mensal igual ou superior a R\$ 58\,100{,}00.
+
+Com base no estudo realizado em 2025, a quantidade mínima de unidades do produto que devem ser vendidas por mês para atingir o lucro mensal esperado é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 108.
+  \item 138.
+  \item 160.
+  \item 164.
+  \item 195.
+\end{enumerate}
+\label{qe23}
+\end{blocoquestao}
+
+% ===== Questão 24 - [Bernoulli/05/2024] - Questão 177 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q177/05/2024]}}\label{qs24}
+Um aluno do 3º ano do Ensino Médio estava conversando com seu colega de turma sobre a prova de Matemática que eles tinham acabado de fazer. Uma das questões envolvia uma inequação produto f(x) . g(x) . h(x) < 0, para a qual os alunos lembram de ter encontrado como resposta o conjunto vazio. Eles se recordam de que g(x) = –x$^{2}$ – x + 12 e h(x) = x – 3, mas, a respeito da função f(x), eles lembram apenas que era uma função afim e que o coeficiente linear era –12, de modo que f(x) = ax – 12.
+
+Qual é o valor do coeficiente a de f(x) que faz com que a resposta encontrada seja verdadeira?
+
+\begin{enumerate}[label=\Alph*)]
+  \item –4
+  \item –3
+  \item 0
+  \item 3
+  \item 4
+\end{enumerate}
+\label{qe24}
+\end{blocoquestao}
+
+% ===== Questão 25 - [Bernoulli/03/2023] - Questão 154 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q154/03/2023]}}\label{qs25}
+Jonas trabalha como investidor em um banco e diversifica seus investimentos em ativos de risco (I) e em títulos governamentais (II), que têm retorno quase garantido. Jonas dispõe de determinado capital, que deverá ser integralmente aplicado em apenas um desses dois investimentos.
+
+Os títulos governamentais (II) pagam anualmente uma taxa de juros de R, a juros compostos.
+
+A seguir, se encontra a estimativa do retorno mensal do ativo de risco (I), a juros simples, por dois anos subsequentes, realizada pela equipe de análise de risco do banco:
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Período (2 anos)} & \textbf{Taxa de juros mensal} \\ \hline
+Primeiros dez meses & 0{,}8\% \\ \hline
+11º e 12º meses & 0\% \\ \hline
+Últimos doze meses & 0{,}72\% \\ \hline
+\end{tabular}
+\end{center}
+
+Assim, o retorno sobre o capital investido será maior nos títulos governamentais (II) se, e somente se, a taxa de juros R, transformada em porcentagem, for maior que
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6{,}0.
+  \item 6{,}4.
+  \item 7{,}2.
+  \item 8{,}0.
+  \item 9{,}0.
+\end{enumerate}
+\label{qe25}
+\end{blocoquestao}
+
+% ===== Questão 26 - [Bernoulli/05/2023] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q179/05/2023]}}\label{qs26}
+Um lojista separou certa quantidade do seu estoque de uma mercadoria do tipo 1, cujo valor de custo é de R\$ 1\,000{,}00 no total, e outra quantidade do seu estoque de uma mercadoria do tipo 2, cujo valor de custo é de R\$ 3\,000{,}00 no total. Seu objetivo é, durante o período de Natal, criar combos contendo um item de cada tipo. Cada combo será vendido por R\$ 25{,}00, dos quais R\$ 10{,}00 correspondem à mercadoria do tipo 1 e R\$ 15{,}00 correspondem à mercadoria do tipo 2. De acordo com as informações, o número mínimo de combos que o lojista precisa vender para que o lucro obtido com a mercadoria tipo 2 seja maior do que com a do tipo 1 é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 160.
+  \item 300.
+  \item 301.
+  \item 400.
+  \item 401.
+\end{enumerate}
+\label{qe26}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 27 - [Bernoulli/07/2023] - Questão 169 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q169/07/2023]}}\label{qs27}
+Para um determinado estudo, um técnico de um laboratório estava analisando as temperaturas $T_{1}$ e $T_{2}$ de duas substâncias em um período de tempo, e encontrou as seguintes relações para representá-las: $T_{1}$(t) = – t$^{2}$ + 8t – 15 e $T_{2}$(t) = t$^{2}$ – 11t + 28, em que t é o tempo em minuto variando de 0 a 10.
+
+Uma das análises necessárias para o estudo era avaliar a razão entre as temperaturas dessas substâncias, $T_{1}$ e $T_{2}$, nessa ordem, para determinar o intervalo em que essa razão era positiva.
+
+De acordo com as informações, o intervalo de tempo em que a razão estudada é positiva é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item {}[3, 5]
+  \item {}[5, 7]
+  \item ]3, 7[
+  \item {}[3, 4] $\cup$ [5, 7]
+  \item ]3, 4[ $\cup$ ]5, 7[
+\end{enumerate}
+\label{qe27}
+\end{blocoquestao}
+
+% ===== Questão 28 - [Somos/04/2023] - Questão 174 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q174/04/2023]}}\label{qs28}
+Visando incrementar suas equipes, duas empresas apresentam propostas de emprego a um mesmo profissional de vendas. A primeira empresa oferece ao profissional uma remuneração fixa de R\$ 1\,800{,}00 acrescida de R\$ 60{,}00 por venda realizada no período de um mês. A segunda empresa, por sua vez, oferece uma remuneração fixa de R\$ 2\,200{,}00 e um adicional de R\$ 40{,}00 por venda efetuada no mês. Antes de aceitar uma das propostas, o profissional deve avaliá-las a fim de decidir qual é a mais interessante sob a perspectiva salarial.
+
+A menor quantidade de vendas que devem ser realizadas por mês para que a proposta da primeira empresa seja mais interessante que a da segunda é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 19.
+  \item 20.
+  \item 21.
+  \item 22.
+  \item 23.
+\end{enumerate}
+\label{qe28}
+\end{blocoquestao}
+
+% ===== Questão 29 - [SAS/01/2023] - Questão 153 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q153/01/2023]}}\label{qs29}
+Uma empresa organizadora de corridas de rua oferece kits com produtos fundamentais aos participantes. Os kits são vendidos em dois lotes. No 1$^{o}$ lote, cada kit custa R\$ 90{,}00, e, no 2$^{o}$ lote, cada kit passa a custar R\$ 110{,}00. A fim de cobrir todas as despesas para a realização do evento, a empresa deve obter uma receita mínima de R\$ 330\,000{,}00 com as vendas dos kits. Nessas condições, a quantidade mínima de kits que a empresa deve vender para cobrir todas as despesas é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1\,650.
+  \item 1\,833.
+  \item 3\,000.
+  \item 3\,300.
+  \item 3\,667.
+\end{enumerate}
+\label{qe29}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 30 - [SAS/04/2023] - Questão 167 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q167/04/2023]}}\label{qs30}
+Segundo a ANAC – Agência Nacional de Aviação Civil, as pistas de decolagem podem ser classificadas de acordo com o seu comprimento, conforme a tabela a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Classificação} & \textbf{Comprimento básico} \\ \hline
+I & Menor que 800 m \\ \hline
+II & Maior ou igual a 800 m e menor que 1\,200 m \\ \hline
+III & Maior ou igual a 1\,200 m e menor que 1\,800 m \\ \hline
+IV & Maior ou igual a 1\,800 m \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https://www.anac.gov.br. Acesso em: 1 mar. 2023.\end{flushright}
+
+A pista de decolagem do aeroporto de uma cidade possui formato retangular, com 70 m de largura e 720 m de comprimento, e será reformada para se encaixar na classificação II da ANAC. A imagem a seguir mostra a pista atual e a medida linear (x) que se pretende acrescentar às dimensões.
+
+\begin{center}
+  \includegraphics[width=8.7cm]{figuras/SAS-04-2023-q167-enunciado.png}
+\end{center}
+
+Sabendo-se que o aumento linear deverá garantir a mudança de classificação, qual inequação determina a área da nova pista?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $x^{2} + 395x \geq 0$
+  \item $x^{2} + 790x \geq 0$
+  \item $0 \leq 140x - 69\,600 < 540\,000$
+  \item $0 \leq x^{2} + 790x - 69\,600 < 540\,000$
+  \item $0 \leq 4x^{2} + 1\,580x - 69\,600 < 540\,000$
+\end{enumerate}
+\label{qe30}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 31 - [SAS/04/2023] - Questão 175 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q175/04/2023]}}\label{qs31}
+Há diversas maneiras de calcular a emissão de gases do efeito estufa em frotas de veículos. Uma delas é por meio da fórmula E = n $\cdot$ f $\cdot$ d, em que E fornece a emissão; n indica o número de veículos; f, o fator de emissão do gás CO$_{2}$; e d, a distância média anual, em quilômetro, percorrida por cada veículo da frota.
+
+Em uma pequena transportadora, há 50 caminhões que percorrem, cada um, 120 mil km por ano. O proprietário dessa transportadora recebeu uma proposta para trocar sua frota por veículos menos poluentes e adquirir diesel de uma distribuidora cujo fator de emissão de CO$_{2}$ é reduzido, deixando de corresponder aos atuais 280 g/km e passando a ser de 230 g/km. Com a atual emissão, a transportadora está no limite máximo que garante à empresa o selo verde, uma certificação dada às transportadoras que têm ações redutoras do impacto ao meio ambiente.
+
+Ao analisar a proposta recebida, o proprietário observou que, após a troca dos veículos, ainda é possível aumentar a frota, mantendo a atual distância média anual percorrida e sem ultrapassar a atual emissão, o que significaria um aumento no faturamento e a manutenção do selo verde da empresa.
+
+Caso o proprietário aceite a proposta, o número máximo de caminhões que ele poderá adicionar à sua frota será
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10.
+  \item 11.
+  \item 41.
+  \item 60.
+  \item 61.
+\end{enumerate}
+\label{qe31}
+\end{blocoquestao}
+
+% ===== Questão 32 - [SAS/05/2023] - Questão 141 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q141/05/2023]}}\label{qs32}
+Certo estádio de futebol é dividido em dois setores: o geral e o de arquibancada. Devido à localização dos assentos, os ingressos destinados a esses setores têm preços distintos, sendo o primeiro o serviço com bilhetes mais baratos.
+
+O quadro a seguir apresenta os valores pagos por dois torcedores que adquiriram um conjunto de ingressos para determinada partida de futebol.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Torcedor} & \textbf{Quantidade de ingressos} &  & \textbf{Valor total pago} \\ \hline
+ & Geral & Arquibancada &  \\ \hline
+I & 7 & 3 & R\$ 360{,}00 \\ \hline
+II & 6 & 2 & R\$ 280{,}00 \\ \hline
+\end{tabular}
+\end{center}
+
+Um terceiro torcedor tem R\$ 500{,}00 disponíveis para comprar quantidades iguais de ingressos para ambos os setores e, assim, levar alguns amigos para o estádio. De acordo com as informações do quadro, qual é a quantidade máxima de ingressos que esse terceiro torcedor pode comprar com o valor disponível?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10
+  \item 12
+  \item 13
+  \item 14
+  \item 16
+\end{enumerate}
+\label{qe32}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 33 - [SAS/05/2023] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q168/05/2023]}}\label{qs33}
+Os aplicativos de transporte particular vêm se popularizando a cada ano. O quadro a seguir apresenta como os valores são calculados em dois aplicativos distintos nas modalidades comum e VIP ofertadas por cada um deles.
+
+\begin{center}
+\begin{tabular}{|c|p{4cm}|p{4cm}|}
+\hline
+\multirow{2}{*}{\textbf{Aplicativo}} & \multicolumn{2}{c|}{\textbf{Valor cobrado por modalidade}} \\ \cline{2-3}
+ & \textbf{Comum} & \textbf{VIP} \\ \hline
+A & Fixo de R\$ 4{,}00 mais R\$ 2{,}00 por quilômetro rodado & Fixo de R\$ 8{,}00 mais R\$ 0{,}60 por quilômetro rodado \\ \hline
+B & Fixo de R\$ 5{,}00 mais R\$ 1{,}00 por quilômetro rodado & Fixo de R\$ 6{,}00 mais R\$ 1{,}60 por quilômetro rodado \\ \hline
+\end{tabular}
+\end{center}
+
+Para uma viagem pelo aplicativo A ter valor mais alto que pelo B, considerando-se a mesma modalidade, o número de quilômetros rodados deve pertencer ao intervalo
+
+\begin{enumerate}[label=\Alph*)]
+  \item (0, 1).
+  \item (1, 2).
+  \item (2, 3).
+  \item (3, 6).
+  \item (6, 8).
+\end{enumerate}
+\label{qe33}
+\end{blocoquestao}
+
+% ===== Questão 34 - [Bernoulli/06/2022] - Questão 140 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q140/06/2022]}}\label{qs34}
+Dois indicadores utilizados no mercado imobiliário podem ter seus valores representados ao longo do tempo pelas expressões:
+
+\begin{center}
+$I_{1}(t) = x^{2} - 6x - 16$\\
+$I_{2}(t) = x^{2} - 9x$
+\end{center}
+
+Um corretor de imóveis, para realizar o estudo de uma carteira de investimentos em imóveis, precisa saber quando a razão é negativa.
+
+O intervalo em que isso ocorre é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item {}[– 2, 0[ $\cup$ [8, 9[
+  \item ]– 2, 0] $\cup$ ]8, 9]
+  \item {}[– 2, 0[ $\cup$ [8, 9]
+  \item {}[– 2, 0] $\cup$ [8, 9]
+  \item ]– 2, 0[ $\cup$ ]8, 9[
+\end{enumerate}
+\label{qe34}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 35 - [Bernoulli/Extra/2022] - Questão 144 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q144/Extra/2022]}}\label{qs35}
+Uma empresa fez uma pesquisa com seus funcionários para saber o nível de satisfação deles com o trabalho. O responsável pela análise dos dados dessa pesquisa anexou em seu relatório que a nota x atribuída por cada funcionário satisfazia a inequação $(x - 1)(5 - x) \geq 0$, e que, portanto, o nível de satisfação dos funcionários era positivo.
+
+De acordo com a inequação apresentada pelo responsável, as notas atribuídas pelos funcionários dessa empresa se encontram necessariamente no intervalo:
+
+\begin{enumerate}[label=\Alph*)]
+  \item {}[1, 5]
+  \item (1, 5)
+  \item $(-\infty, 1]$
+  \item $[5, +\infty)$
+  \item $(-\infty, 1] \cup [5, +\infty)$
+\end{enumerate}
+\label{qe35}
+\end{blocoquestao}
+
+% ===== Questão 36 - [Poliedro/05/2022] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q148/05/2022]}}\label{qs36}
+Em um curso universitário, o desempenho do aluno em cada matéria é avaliado durante quatro etapas, e sua média final na disciplina (MFD) é obtida por meio da equação $\text{MFD}=\dfrac{2N_1+2N_2+2N_3+3N_4}{9}$, em que $N_1$, $N_2$, $N_3$ e $N_4$ correspondem às notas obtidas nas etapas I, II, III e IV, respectivamente. Cada nota pode variar de 0 a 100, e, para ser aprovado na disciplina, o aluno deve obter $\text{MFD}\geq60$; caso contrário, sua aprovação fica condicionada ao resultado obtido em uma avaliação final sobre todo o conteúdo ministrado na disciplina.
+
+Seja S a média aritmética simples das notas obtidas nas etapas I, II e III por um aluno que, apesar de não ter feito a avaliação final, conseguiu ser aprovado apenas depois de obter a nota referente à etapa IV.
+
+Nessas condições, o intervalo que contém todos os possíveis valores de S é expresso por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $40\leq S\leq100$
+  \item $40\leq S<90$
+  \item $40\leq S<60$
+  \item $60\leq S\leq100$
+  \item $60\leq S\leq90$
+\end{enumerate}
+\label{qe36}
+\end{blocoquestao}
+% ===== Questão 37 - [SAS/05/2022] - Questão 170 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q170/05/2022]}}\label{qs37}
+Em um estabelecimento de assistência técnica em informática, são ofertados, entre outros serviços, dois tipos de manutenção em gabinetes de computador: o básico, que custa R\$ 40{,}00, e o avançado, que custa R\$ 70{,}00. A receita semanal mínima do estabelecimento, com relação a essas manutenções, deve ser de R\$ 900{,}00, a fim de que sejam cobertas todas as despesas de serviço.
+
+A quantidade semanal mínima de manutenções que esse estabelecimento deve executar para não ter prejuízo é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3.
+  \item 5.
+  \item 12.
+  \item 13.
+  \item 23.
+\end{enumerate}
+\label{qe37}
+\end{blocoquestao}
+
+% ===== Questão 38 - [SAS/05/2022] - Questão 175 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q175/05/2022]}}\label{qs38}
+O salário mensal de dois vendedores, A e B, é composto por um valor fixo acrescido de um percentual de comissão aplicado sobre o valor total das vendas efetuadas no mês por cada um deles. O vendedor A ganha R\$ 1\,250{,}00 fixos mais 5\% de comissão, e o vendedor B ganha R\$ 1\,400{,}00 fixos mais 3\% de comissão.
+
+A partir de qual valor de venda o vendedor A passa a ganhar um valor equivalente ou maior que o B?
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 150{,}00
+  \item R\$ 250{,}00
+  \item R\$ 280{,}00
+  \item R\$ 2\,650{,}00
+  \item R\$ 7\,500{,}00
+\end{enumerate}
+\label{qe38}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 39 - [Somos/06/2022] - Questão 159 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q159/06/2022]}}\label{qs39}
+Uma empresa tem duas máquinas que produzem o mesmo tipo de peça. O custo para produção de x peças na máquina A varia conforme a seguinte função $F(x)=\dfrac{1}{2}x^{2}$, e o custo para produção de x peças na máquina B varia conforme a seguinte função: G(x) = 95x + 1\,000.
+
+Para quais quantidades de peças será mais vantajoso usar a máquina A?
+
+\begin{enumerate}[label=\Alph*)]
+  \item Apenas para exatamente 200 peças.
+  \item Apenas para quantidades inferiores a 18 peças.
+  \item Apenas para quantidades inferiores a 200 peças.
+  \item Apenas para quantidades inferiores a 105 peças.
+  \item Apenas para quantidades superiores a 200 peças.
+\end{enumerate}
+\label{qe39}
+\end{blocoquestao}
+
+% ===== Questão 40 - [Bernoulli/04/2021] - Questão 175 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q175/04/2021]}}\label{qs40}
+O responsável financeiro de uma associação de artesãos verificou que, mensalmente, havia um custo fixo médio de R\$ 500{,}00 na instituição e, para a produção de cada peça artesanal, um custo de R\$ 10{,}00. Sabe-se que cada peça artesanal dessa associação é vendida por R\$ 30{,}00.
+
+De acordo com as informações, a desigualdade que permite calcular o número N de peças a serem vendidas mensalmente por essa associação para que se tenha um lucro mínimo R\$ 2,000{,}00 é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $30N-10\cdot(50+N)\ge 2,000$
+  \item $30N-10\cdot(50+N)<2,000$
+  \item $20N-50\cdot(10+N)\ge 2,000$
+  \item $10N-50\cdot(10+N)\ge 2,000$
+  \item $30N-30\cdot(20+N)<2,000$
+\end{enumerate}
+\label{qe40}
+\end{blocoquestao}
+% ===== Questão 41 - [Bernoulli/07/2021] - Questão 174 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q174/07/2021]}}\label{qs41}
+Uma empresa especializada em jogos e desafios pedagógicos desenvolveu um programa para auxiliar professores e estudantes do Ensino Médio no ensino-aprendizagem do conceito de função. Basicamente, esse programa cria, aleatoriamente, um exemplo de uma função, que pode ser de qualquer tipo, e, em seguida, o aluno pode testar valores para essa função. Quando a função é definida naquele valor, o programa gera automaticamente a correspondência do valor informado, e quando a função não é definida, o programa apresenta um erro como resposta ao número informado. A função $f(x)=\sqrt{\dfrac{x-2}{1-x}}$ foi criada nesse programa.
+
+Os valores de x para os quais esse programa geraria uma correspondência automaticamente para essa função são:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $x<1$
+  \item $x\le2$
+  \item $1\le x\le2$
+  \item $1\le x<2$
+  \item $1<x\le2$
+\end{enumerate}
+\label{qe41}
+\end{blocoquestao}
+% ===== Questão 42 - [Somos/01/2021] - Questão 146 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q146/01/2021]}}\label{qs42}
+Uma indústria fabrica um único tipo de produto e sempre vende tudo o que produz. O custo total para fabricar uma quantidade q de produtos é dado por uma função, simbolizada por \textit{CT}, enquanto o faturamento que a empresa obtém com a venda da quantidade q também é uma função, simbolizada por \textit{FT}. O lucro total (\textit{LT}) obtido pela venda da quantidade q de produtos é dado pela expressão $LT(q)=FT(q)-CT(q)$.
+
+Considerando as funções $FT(q)=5q$ e $CT(q)=2q+12$ como faturamento e custo, qual a quantidade mínima de produtos que a indústria terá de fabricar para não ter prejuízo?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0
+  \item 1
+  \item 3
+  \item 4
+  \item 5
+\end{enumerate}
+\label{qe42}
+\end{blocoquestao}
+% ===== Questão 43 - [Somos/03/2021] - Questão 171 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q171/03/2021]}}\label{qs43}
+O IMC, ou índice de massa corpórea, é um indicativo usado para verificar se uma pessoa está em seu peso ideal. É calculado pela equação $IMC=\dfrac{M}{H^2}$, em que M é massa em quilograma, e H, a altura em metro. Uma vez calculado, o valor é comparado com a tabela a seguir para verificação da condição do peso.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{IMC} & \textbf{Situação} \\ \hline
+Abaixo de 17 & Muito abaixo do peso \\ \hline
+De 17 a 18{,}49 & Abaixo do peso \\ \hline
+De 18{,}5 a 24{,}99 & Peso normal \\ \hline
+De 25 a 29{,}99 & Sobrepeso \\ \hline
+De 30 a 34{,}99 & Obesidade grau I \\ \hline
+De 35 a 39{,}99 & Obesidade grau II \\ \hline
+Acima de 40 & Obesidade grau III ou mórbida \\ \hline
+\end{tabular}
+\end{center}
+
+Uma pessoa de 1{,}70 m de altura com 80 kg de massa, para ser classificada na categoria peso normal, precisa perder um mínimo aproximado de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2{,}69 kg.
+  \item 3{,}20 kg.
+  \item 4{,}56 kg.
+  \item 5{,}00 kg.
+  \item 7{,}78 kg.
+\end{enumerate}
+\label{qe43}
+\end{blocoquestao}
+% ===== Questão 44 - [SAS/03/2021] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q145/03/2021]}}\label{qs44}
+Embora o Sistema Internacional de Unidades adote a escala Kelvin como a escala padrão para se medir temperaturas, a maioria dos países utiliza a escala Celsius em seu dia a dia, e alguns países de língua inglesa utilizam a escala Fahrenheit. A relação entre essas escalas é expressa pela equação $\dfrac{T_C}{5}=\dfrac{T_K-273}{5}=\dfrac{T_F-32}{9}$, em que $T_C$, $T_F$ e $T_K$ representam, respectivamente, as medidas das temperaturas nas escalas Celsius, Fahrenheit e Kelvin.
+
+Um fato curioso é que, para a maior parte das temperaturas medidas no dia a dia, a medida na escala Kelvin é a maior de todas, entretanto, em temperaturas extremas, a medida na escala Fahrenheit pode se tornar maior.
+
+A partir de que medida inteira de temperatura na escala Celsius a medida equivalente na escala Fahrenheit passa a ser maior do que a na escala Kelvin?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $-272$
+  \item $-39$
+  \item $-17$
+  \item 302
+  \item 575
+\end{enumerate}
+\label{qe44}
+\end{blocoquestao}
+% ===== Questão 45 - [Bernoulli/08/2020] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q137/08/2020]}}\label{qs45}
+Para complementar a renda familiar, Astolfo decidiu fabricar e vender brigadeiros perto de uma universidade. Para isso, ele alugou uma loja, e com os gastos com aluguel, luz, gás, energia e impostos, ele tem um custo fixo de R\$ 720{,}00 por mês. Além disso, a fabricação dos doces implica em um custo variável que depende da quantidade de brigadeiros produzidos. De acordo com os cálculos, Astolfo estimou o custo variável em cerca de R\$ 0{,}60 por cada unidade produzida. O preço de venda de cada brigadeiro é R\$ 3{,}00.
+
+Sendo assim, para que Astolfo tenha lucro, ele deve vender mensalmente, pelo menos,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 201 brigadeiros.
+  \item 301 brigadeiros.
+  \item 401 brigadeiros.
+  \item 501 brigadeiros.
+  \item 601 brigadeiros.
+\end{enumerate}
+\label{qe45}
+\end{blocoquestao}
+% ===== Questão 46 - [Poliedro/Digital 01/2020] - Questão 53 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q53/Digital 01/2020]}}\label{qs46}
+Um estudo verificou a distribuição territorial de determinada espécie de tartaruga bastante comum no litoral de Pernambuco, além de aspectos de sua biologia reprodutiva, como tempo de incubação, sucesso reprodutivo, biometria das fêmeas, número de ninhos e fecundidade. Entre os objetos dessa pesquisa, destaca-se a investigação de uma possível relação linear entre a fecundidade e o comprimento curvilíneo da carapaça das fêmeas da espécie analisada.
+
+De acordo com essa relação, o número $y$ de ovos por ninho de uma fêmea dessa espécie poderia ser estimado em função do comprimento curvilíneo $x$, em centímetro, de sua carapaça, por meio da seguinte equação:
+\[
+y = 80 + 0{,}08\cdot x
+\]
+Um biólogo deseja examinar uma fêmea adulta dessa espécie com fecundidade de 92 a 96 ovos por ninho. Para isso, baseando-se na equação dada, é necessário que ele examine uma tartaruga cujo comprimento curvilíneo $x$ da carapaça seja
+
+\begin{enumerate}[label=\Alph*)]
+  \item menor do que 50 cm.
+  \item de 50 cm a 100 cm.
+  \item de 100 cm a 150 cm.
+  \item de 150 cm a 200 cm.
+  \item maior do que 200 cm.
+\end{enumerate}
+\label{qe46}
+\end{blocoquestao}
+% ===== Questão 47 - [Poliedro/Digital 05/2020] - Questão 144 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q144/Digital 05/2020]}}\label{qs47}
+Em um parque de diversões, foi realizada uma promoção de verão para a venda de raspadinhas de frutas (bebidas feitas com gelo em raspas e um concentrado de determinado sabor), de tal forma que os clientes tinham duas opções de compra, ambas relativas ao uso de copos personalizados do parque com capacidade para 200 mL:
+\begin{itemize}
+  \item opção 1: pagar R\$ 21{,}90 e abastecer o copo quantas vezes quiser;
+  \item opção 2: pagar R\$ 8{,}35 pelo primeiro copo cheio de bebida e R\$ 3{,}55 para cada abastecimento subsequente.
+\end{itemize}
+Qual é o número mínimo de copos que uma pessoa deve tomar para que a opção 1 seja mais vantajosa?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3
+  \item 4
+  \item 5
+  \item 6
+  \item 7
+\end{enumerate}
+\label{qe47}
+\end{blocoquestao}
+% ===== Questão 48 - [SAS/01/2020] - Questão 178 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q178/01/2020]}}\label{qs48}
+Os centros universitários são instituições de ensino superior pluricurriculares, que se caracterizam pela excelência do ensino oferecido. Classificam-se como centros universitários as instituições de ensino superior que atendam aos seguintes requisitos.
+\begin{itemize}
+  \item um quinto do corpo docente, pelo menos, em regime de tempo integral; e
+  \item um terço do corpo docente, pelo menos, com titulação acadêmica de mestrado ou doutorado.
+\end{itemize}
+\begin{flushright}\footnotesize Disponível em: http://www2.mec.gov.br. Acesso em: 4 set. 2019.\end{flushright}
+
+Uma faculdade possui 210 professores em seu quadro docente, sendo que 42 deles trabalham em regime integral, e 60 têm mestrado ou doutorado.
+
+Para que essa faculdade seja considerada um centro universitário, ela deverá contratar, no mínimo,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10 professores com mestrado ou doutorado sem regime de tempo integral.
+  \item 15 professores com mestrado ou doutorado sem regime de tempo integral.
+  \item 10 professores com mestrado ou doutorado, e 2 deles em regime de tempo integral.
+  \item 15 professores com mestrado ou doutorado, e 3 deles em regime de tempo integral.
+  \item 15 professores com mestrado ou doutorado e mais 3 em regime de tempo integral.
+\end{enumerate}
+\label{qe48}
+\end{blocoquestao}
+% ===== Questão 49 - [SAS/03/2020] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q179/03/2020]}}\label{qs49}
+Uma empresa de turismo aluga carros para seus clientes. Ela oferece dois tipos de pacotes, A e B, cujos custos variam de acordo com a distância percorrida. Para o Pacote A, são cobrados R\$ 30{,}00 de taxa de administração, com acréscimo de R\$ 1{,}20 por quilômetro rodado. Já para o Pacote B, são cobrados R\$ 90{,}00 de taxa de administração; esse valor mais alto dá direito a percorrer os primeiros 100 km sem custo adicional, porém, para cada quilômetro extra, cobra-se uma taxa de R\$ 1{,}50.
+
+O Pacote B se torna mais econômico que o pacote A se, e somente se, a distância percorrida, em quilômetro, estiver no intervalo
+
+\begin{enumerate}[label=\Alph*)]
+  \item $(50,\ 100)$.
+  \item $(50,\ 200)$.
+  \item $(50,\ 300)$.
+  \item $(100,\ 200)$.
+  \item $(100,\ 300)$.
+\end{enumerate}
+\label{qe49}
+\end{blocoquestao}
+% ===== Questão 50 - [Bernoulli/05/2019] - Questão 172 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q172/05/2019]}}\label{qs50}
+Certo estacionamento, com o intuito de aumentar o número de clientes, decide oferecer uma promoção. Serão cobrados R\$ 8{,}00 pela primeira hora de permanência do veículo e R\$ 2{,}00 a cada hora adicional. Porém, o estacionamento não contabiliza intervalos de tempo fracionados, ou seja, se o usuário utilizar o estacionamento por uma hora e um minuto, ele pagará R\$ 10{,}00 (valor equivalente a 2 horas de permanência).
+
+Os proprietários do estacionamento sabem que o gasto diário para mantê-lo funcionando é de R\$ 550{,}00. Em um determinado dia, com pouco movimento, o estacionamento contabilizou 110 horas de utilização. Ao conferir os dados, o gerente percebeu que não houve prejuízo para o estabelecimento.
+
+O número mínimo de veículos que passaram pelo estacionamento nesse dia foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item 48.
+  \item 52.
+  \item 54.
+  \item 55.
+  \item 56.
+\end{enumerate}
+\label{qe50}
+\end{blocoquestao}
+% ===== Questão 51 - [SAS/02/2019] - Questão 167 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q167/02/2019]}}\label{qs51}
+Uma fábrica de pneus, especializada na produção e venda desse produto para um modelo específico de motocicletas, possui um custo fixo mensal de R\$ 132,000{,}00. Cada pneu fabricado custa R\$ 48{,}00 e é vendido por R\$ 128{,}00.
+
+No mínimo, quantos pneus a fábrica deverá produzir e vender para obter um lucro superior a R\$ 320,000{,}00?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1,469
+  \item 2,351
+  \item 2,500
+  \item 3,532
+  \item 5,651
+\end{enumerate}
+\label{qe51}
+\end{blocoquestao}
+% ===== Questão 52 - [SAS/02/2018] - Questão 167 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q167/02/2018]}}\label{qs52}
+No jogo de basquete, podem ser marcadas cestas de 1, 2 ou 3 pontos. Em uma partida, um jogador marcou um total de 66 pontos, dos quais seis foram em cestas de 1 ponto. Sabe-se que seu número de cestas de 2 pontos é maior que o dobro e menor que o triplo da sua quantidade de cestas de 3 pontos.
+
+O número de cestas de 2 pontos que o jogador marcou na partida é um
+
+\begin{enumerate}[label=\Alph*)]
+  \item múltiplo de 7.
+  \item múltiplo de 9.
+  \item múltiplo de 10.
+  \item número primo.
+  \item cubo perfeito.
+\end{enumerate}
+\label{qe52}
+\end{blocoquestao}
+% ===== Questão 53 - [SAS/01/2017] - Questão 173 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q173/01/2017]}}\label{qs53}
+\begin{center}\textbf{O telefone carrega mais rápido no modo avião?}\end{center}
+
+Se você colocar um celular para carregar no modo avião, o processo será um pouco mais rápido do que o normal. Isso porque o modo avião desativa as opções de acesso à rede 3G e ao Wi-Fi, e, assim, o telefone utiliza menos bateria durante o carregamento. A desvantagem desse truque é que, enquanto o aparelho estiver no modo avião, não pode receber ligações ou acessar a internet.
+
+A reportagem da \textit{BBC Mundo} colocou o mito à prova e comprovou que carregar 10\% do celular com o modo avião ativado é 1 minuto mais rápido do que pelo método tradicional.
+
+\begin{flushright}\footnotesize 6 MITOS sobre as melhores maneiras de carregar o celular. Disponível em: http://www.bbc.com. Acesso em: 19 set. 2016.\end{flushright}
+
+Além da diferença de tempo ao carregar o celular no modo avião, há diferença entre carregá-lo conectado ao computador ou diretamente à tomada. Para um determinado modelo de \textit{smartphone}, carregá-lo conectado ao computador demora o dobro do tempo em relação a carregá-lo conectado diretamente à tomada. Esse mesmo celular demora um tempo $t$, em minutos, para carregar estando conectado diretamente à tomada e com o modo avião desligado.
+
+Para que seja mais vantajoso carregar totalmente o modelo de \textit{smartphone} citado conectado ao computador e com o modo avião ligado, o tempo $t$ deve ser, necessariamente, qualquer valor
+
+\begin{enumerate}[label=\Alph*)]
+  \item entre 0 e 100 min.
+  \item entre 0 e 20 min.
+  \item entre 0 e 10 min.
+  \item maior que 10 min.
+  \item maior que 1 min.
+\end{enumerate}
+\label{qe53}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Inequação do 1º Grau}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & A & 2 & A & 3 & B & 4 & A & 5 & B \\ \cline{1-10}
+6 & D & 7 & A & 8 & C & 9 & E & 10 & E \\ \cline{1-10}
+11 & C & 12 & A & 13 & B & 14 & B & 15 & A \\ \cline{1-10}
+16 & B & 17 & E & 18 & C & 19 & D & 20 & B \\ \cline{1-10}
+21 & D & 22 & D & 23 & C & 24 & B & 25 & D \\ \cline{1-10}
+26 & E & 27 & E & 28 & C & 29 & C & 30 & E \\ \cline{1-10}
+31 & A & 32 & B & 33 & B & 34 & E & 35 & A \\ \cline{1-10}
+36 & B & 37 & D & 38 & E & 39 & C & 40 & A \\ \cline{1-10}
+41 & E & 42 & D & 43 & E & 44 & D & 45 & B \\ \cline{1-10}
+46 & D & 47 & C & 48 & D & 49 & C & 50 & D \\ \cline{1-10}
+51 & E & 52 & B & 53 & C \\ \cline{1-6}
+\end{longtable}
+
+
+\end{document}

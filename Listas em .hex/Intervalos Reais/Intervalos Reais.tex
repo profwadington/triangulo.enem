@@ -1,0 +1,596 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{noto}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Intervalos Reais - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Bernoulli/00/2026] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q163/00/2026]}}\label{qs1}
+Em uma atividade interdisciplinar envolvendo Matemática e Educação Física, a trave de futebol da quadra de uma escola foi dividida em seis regiões, indicadas pelos algarismos romanos I até VI, sendo que cada uma delas possui um valor representado por um número real diferente. O objetivo da atividade era que os alunos acertassem as regiões do gol e realizassem operações matemáticas com os valores obtidos. As operações eram definidas previamente pelo professor de Matemática. A figura a seguir ilustra as posições desses números definidas pelos professores responsáveis pela atividade.
+
+\begin{center}
+  \includegraphics[width=11.6cm]{figuras/Bernoulli-00-2026-q163-enunciado.png}
+\end{center}
+
+Em determinado momento da atividade, os professores pediram que, em dois chutes, os alunos acertassem as regiões cuja soma dos números estivesse entre 6{,}5 e 9{,}5.
+
+Se um aluno acertou a região I no primeiro chute, em qual região ele deve acertar a bola no segundo chute para satisfazer o comando fornecido?
+
+\begin{enumerate}[label=\Alph*)]
+  \item II
+  \item III
+  \item IV
+  \item V
+  \item VI
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [Bernoulli/04/2026] - Questão 166 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q166/04/2026]}}\label{qs2}
+Uma indústria farmacêutica produz cápsulas de um medicamento cuja massa ideal do princípio ativo é de 200 mg. No processo de controle de qualidade, as amostras produzidas são classificadas em três categorias, de acordo com sua massa.
+\begin{itemize}
+  \item Categoria I (ideal): amostras com massa maior que 199{,}5 mg e menor que 200{,}5 mg;
+  \item Categoria II (para ajuste): amostras com massa a partir de 199{,}0 mg até 199{,}5 mg, incluindo os limites ou a partir de 200{,}5 mg até 201{,}0 mg, incluindo os limites;
+  \item Categoria III (rejeitada): amostras com massa menor que 199{,}0 mg ou maior que 201{,}0 mg.
+\end{itemize}
+
+O gráfico a seguir apresenta as medições das massas de cinco amostras pertencentes a um lote desse medicamento.
+
+\begin{center}
+  \includegraphics[width=9.8cm]{figuras/Bernoulli-04-2026-q166-enunciado.png}
+\end{center}
+
+Quantas amostras desse lote precisarão de ajuste?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1
+  \item 2
+  \item 3
+  \item 4
+  \item 5
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+
+% ===== Questão 3 - [Bernoulli/02/2025] - Questão 144 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q144/02/2025]}}\label{qs3}
+Um dos sinais vitais mais importantes para o exame do estado de saúde de uma pessoa é a frequência dos batimentos cardíacos, medida em batimentos por minuto (bpm), que representa a quantidade de batidas do coração de uma pessoa no período de um minuto. A tabela a seguir, de uma clínica de cardiologia pediátrica, apresenta a frequência cardíaca ideal para crianças de diferentes idades em estado de vigília (acordadas) ou em estado de sono (dormindo):
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Idade} & \textbf{Frequência em vigília (bpm)} & \textbf{Frequência em sono (bpm)} \\ \hline
+0 a 3 meses & 85 a 205 & 80 a 160 \\ \hline
+3 meses a 2 anos & 100 a 190 & 75 a 160 \\ \hline
+2 a 10 anos & 60 a 140 & 60 a 90 \\ \hline
+Acima de 10 anos & 60 a 100 & 50 a 90 \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{flushright}\footnotesize TREMPER, I. Arritmia cardíaca: o estímulo elétrico anormal do coração. Disponível em: \textless{}http://pueritia.com.br\textgreater{}. Acesso em: 30 out. 2024. [Fragmento]\end{flushright}
+
+Os pais de uma criança de 1 ano de idade querem medir os batimentos cardíacos dela em casa, enquanto ela estiver dormindo, mas não possuem os instrumentos adequados para isso. Então, decidiram cronometrar o tempo de 20 batidas consecutivas e fazer o registro.
+
+De acordo com a tabela, para que o ritmo cardíaco dessa criança seja considerado normal, o tempo (k), em segundo, de 20 batimentos deve pertencer, necessariamente, ao intervalo
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}7 $\leq$ k $\leq$ 3{,}2.
+  \item 3{,}8 $\leq$ k $\leq$ 8{,}0.
+  \item 5{,}0 $\leq$ k $\leq$ 9{,}5.
+  \item 6{,}3 $\leq$ k $\leq$ 12{,}0.
+  \item 7{,}5 $\leq$ k $\leq$ 16{,}0.
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+
+% ===== Questão 4 - [Bernoulli/08/2025] - Questão 163 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q163/08/2025]}}\label{qs4}
+Na fabricação de chapas metálicas, as faixas de tolerâncias de fabricação estabelecem os limites máximo e mínimo permitidos para as variações dimensionais no projeto das peças. As tolerâncias são fundamentais para assegurar a precisão e a qualidade das peças de chapa metálica, sendo amplamente aplicadas nesse tipo de fabricação. Esses limites podem variar conforme o tipo e a espessura do material utilizado. O quadro a seguir apresenta alguns exemplos comuns de faixas de tolerância que são adotados por certa empresa do ramo metal mecânico:
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Espessura da chapa (mm)} & \textbf{Faixa de tolerância (mm)} \\ \hline
+0{,}5 a 1{,}0 & $\pm$ 0{,}10 \\ \hline
+1{,}1 a 2{,}0 & $\pm$ 0{,}15 \\ \hline
+2{,}1 a 3{,}0 & $\pm$ 0{,}20 \\ \hline
+3{,}1 a 5{,}0 & $\pm$ 0{,}25 \\ \hline
+5{,}1 a 8{,}0 & $\pm$ 0{,}30 \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://www.adhmt.com/\textgreater{}. Acesso em: 26 maio 2025 (Adaptação).\end{flushright}
+
+No controle de qualidade dessa empresa estão sendo avaliadas quatro chapas metálicas que deveriam ter 4{,}5 mm de espessura. As medidas verificadas pelo técnico para esse grupo de chapas foram as seguintes:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Chapa} & \textbf{I} & \textbf{II} & \textbf{III} & \textbf{IV} \\ \hline
+Medida (mm) & 3{,}95 & 3{,}80 & 4{,}70 & 4{,}20 \\ \hline
+\end{tabular}
+\end{center}
+
+Quantas chapas ao todo desse grupo estão dentro da tolerância especificada?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0
+  \item 1
+  \item 2
+  \item 3
+  \item 4
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+
+% ===== Questão 5 - [Bernoulli/01/2024] - Questão 138 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q138/01/2024]}}\label{qs5}
+Em uma partida de basquete, os jogadores podem marcar um, dois ou três pontos a cada cesta, dependendo do tipo de lance. Ao analisar as pontuações de três jogadores de seu time de basquete, o treinador fez um estudo considerando as cestas marcadas por eles ao longo de alguns jogos e registrou que suas pontuações são valores inteiros que estavam dentro de certos intervalos numéricos. A tabela a seguir apresenta esses intervalos de pontuações de cada jogador:
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Jogador} & \textbf{Pontuações} \\ \hline
+I & ]18, 24[ \\ \hline
+II & [19, 26[ \\ \hline
+III & [21, 27[ \\ \hline
+\end{tabular}
+\end{center}
+
+Na última partida, ainda respeitando os intervalos apresentados pelo treinador, os três jogadores alcançaram a mesma pontuação.
+
+O intervalo numérico que contempla todas as possibilidades de pontuação desses três jogadores nessa partida, e somente essas possibilidades, é dado por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item ]18, 21[
+  \item {}[19, 22]
+  \item ]20, 24[
+  \item {}[22, 25[
+  \item {}[25, 27]
+\end{enumerate}
+\label{qe5}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 6 - [Bernoulli/05/2023] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q168/05/2023]}}\label{qs6}
+Durante uma aula sobre os números reais, um professor entregou uma tira de papel a cada um de seus alunos. Nessa tira, havia a representação de parte da semirreta numérica positiva e ela continha 4 pontos destacados (A, B, C e D), conforme mostrado na figura a seguir.
+
+\begin{center}
+  \includegraphics[width=9.6cm]{figuras/Bernoulli-05-2023-q168-enunciado.png}
+\end{center}
+
+Em seguida, o professor escreveu a tabela a seguir com 4 medidas (I, II, III, IV) a serem determinadas e pediu que os alunos associassem cada medida aos pontos marcados na reta.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{I} & \textbf{Diagonal de um quadrado de lado igual a 2.} \\ \hline
+II & Perímetro de um quadrado de lado igual a 0{,}8. \\ \hline
+III & Diagonal de um retângulo com dimensões iguais a 1 e 2. \\ \hline
+IV & Perímetro de um hexágono regular de lado igual a 0{,}3. \\ \hline
+\end{tabular}
+\end{center}
+
+Para que um aluno tenha 100\% de aproveitamento nessa atividade, ele deve associar
+
+\begin{enumerate}[label=\Alph*)]
+  \item I – C, II – B, III – D, IV – A.
+  \item I – D, II – C, III – B, IV – A.
+  \item I – A, II – D, III – B, IV – C.
+  \item I – C, II – D, III – A, IV – B.
+  \item I – C, II – D, III – B, IV – A.
+\end{enumerate}
+\label{qe6}
+\end{blocoquestao}
+
+% ===== Questão 7 - [Poliedro/02/2023] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q180/02/2023]}}\label{qs7}
+Durante certo período, o deslocamento de um objeto móvel dotado de velocímetro gerou o gráfico de sua velocidade, em m/s, em função do tempo, em segundo, como mostra a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=10.1cm]{figuras/Poliedro-02-2023-q180-enunciado.png}
+\end{center}
+
+No período analisado pelo gráfico, o conjunto-imagem da função v(t) corresponde ao intervalo
+
+\begin{enumerate}[label=\Alph*)]
+  \item {}[0, 3].
+  \item {}[0, 5].
+  \item {}[1, 5].
+  \item {}[0, 9].
+  \item {}[0, 11].
+\end{enumerate}
+\label{qe7}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 8 - [Bernoulli/01/2022] - Questão 156 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q156/01/2022]}}\label{qs8}
+Na parte interna de uma geladeira doméstica, alcançam-se temperaturas entre 6 e 10 °C na parte inferior e de 2 a –2 °C na parte superior. No congelador, podem-se alcançar temperaturas entre –1 °C e –4 °C.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://www.agencia.cnptia.embrapa.brhtml\textgreater{}. Acesso em: 9 nov. 2021 (Adaptação).\end{flushright}
+
+Sabe-se que o termostato reduz ou aumenta a temperatura caso ela ultrapasse os limites apresentados, mantendo a temperatura dentro da faixa.
+
+De acordo com o texto, considerando um refrigerador composto pela parte interna da geladeira mais o congelador, o intervalo de temperaturas que podem ser encontradas nesse refrigerador, em grau, é dado por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item {}[6, 10]
+  \item {}[2, 10[
+  \item ]–1, 6[
+  \item ]–2, 0]
+  \item {}[–4, 10]
+\end{enumerate}
+\label{qe8}
+\end{blocoquestao}
+
+% ===== Questão 9 - [Bernoulli/Extra/2022] - Questão 153 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q153/Extra/2022]}}\label{qs9}
+Perto da casa de Raquel, há uma padaria, uma farmácia e um pequeno restaurante. Diariamente, a padaria fica aberta das 6 às 18 horas; a farmácia, das 8 às 19 horas; o restaurante, das 11 às 23 horas.
+
+O número de horas, por dia, que a padaria e a farmácia ficam abertas, simultaneamente, enquanto o restaurante está fechado é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3.
+  \item 5.
+  \item 6.
+  \item 8.
+  \item 9.
+\end{enumerate}
+\label{qe9}
+\end{blocoquestao}
+
+% ===== Questão 10 - [Bernoulli/01/2021] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q150/01/2021]}}\label{qs10}
+O caminho que liga o portão ao casarão de um sítio tem 24 metros de extensão e nele serão plantadas algumas palmeiras. Por causa de suas raízes, cada uma delas precisa ter, pelo menos, 6 metros livres ao seu redor.
+
+As diversas palmeiras possuem alturas diferentes, inclusive dentro da mesma espécie, e a ideia da paisagista é plantá-las da menor para a maior, de modo que, mesmo que algumas dessas plantas cresçam no decorrer do tempo, elas permaneçam em ordem crescente.
+
+As espécies disponíveis e suas respectivas alturas, em metros, estão descritas a seguir:
+\begin{itemize}
+\item Palmeira-imperial: de 12{,}0 m até 40{,}0 m;
+\item Palmeira-azul: de 12{,}0 m até 25{,}0 m;
+\item Palmeira-real: de 12{,}0 m até 20{,}0 m;
+\item Palmeira-washingtônia: de 12{,}0 m a 20{,}0 m;
+\item Palmeira-rabo-de-raposa: de 6{,}0 m a 9{,}0 m;
+\item Palmeira-areca: de 3{,}0 m a 3{,}6 m; 3{,}6 m a 4{,}7 m; 4{,}7 m a 6{,}0 m; 6{,}0 m a 9{,}0 m;
+\item Palmeira-fênix: de 3{,}0 m a 4{,}0 m;
+\item Palmeira-leque: de 1{,}8 m a 2{,}4 m; 2{,}4 m a 3{,}0 m; 3{,}0 m a 3{,}6 m;
+\item Palmeira-garrafa: de 1{,}8 m a 2{,}4 m; 2{,}4 m a 3{,}0 m; 3{,}0 m a 3{,}6 m;
+\end{itemize}
+
+Para garantir o efeito esperado, utilizando uma palmeira de cada espécie, qual conjunto de palmeiras a paisagista escolheria?
+
+\begin{enumerate}[label=\Alph*)]
+  \item Palmeira-azul, palmeira-rabo-de-raposa, palmeira-areca e palmeira-fênix.
+  \item Palmeira-washingtônia, palmeira-real, palmeira-azul e palmeira-imperial.
+  \item Palmeira-garrafa, palmeira-fênix, palmeira-real e palmeira-imperial.
+  \item Palmeira-leque, palmeira-rabo-de-raposa e palmeira-washingtônia.
+  \item Palmeira-fênix, palmeira-areca e palmeira-azul.
+\end{enumerate}
+\label{qe10}
+\end{blocoquestao}
+% ===== Questão 11 - [Bernoulli/06/2021] - Questão 151 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q151/06/2021]}}\label{qs11}
+Um engenheiro recebeu o projeto para a construção de uma piscina em uma área plana de 500 m$^2$. Além da área de banho, o projeto incluía a construção de duas ilhas dentro da piscina, conforme ilustração a seguir, fora de escala.
+
+\begin{center}
+  \includegraphics[width=8cm]{figuras/Bernoulli-06-2021-q151-enunciado.png}
+\end{center}
+
+No projeto foi especificado que a ilha 1 deveria ter área plana de 100 m$^2$, e a ilha 2 deveria ter área plana pelo menos 50\% maior do que a ilha 1. Entretanto, a área plana das duas ilhas juntas não poderia ultrapassar 60\% da área plana da piscina.
+
+Nessas condições, a área plana ocupada pelas duas ilhas, em metro quadrado, deve estar no maior intervalo de
+
+\begin{enumerate}[label=\Alph*)]
+  \item {}[100, 150].
+  \item {}[100, 200].
+  \item {}[150, 200].
+  \item {}[150, 250].
+  \item {}[250, 300].
+\end{enumerate}
+\label{qe11}
+\end{blocoquestao}
+% ===== Questão 12 - [Bernoulli/Extra/2021] - Questão 158 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q158/Extra/2021]}}\label{qs12}
+\begin{center}\textbf{Prédios agora também têm selo Procel}\end{center}
+
+Olhar o selo Procel, aquele que indica o consumo de energia, já é hábito consolidado entre os brasileiros ao comprar aparelhos elétricos.
+
+Agora, quem está atrás de imóveis para comprar ou alugar pode se surpreender: aquela construção na qual está de olho também pode ter selo de eficiência energética. No início do mês, o Inmetro e a Eletrobrás lançaram a Etiqueta de Eficiência Energética de Edificações Comerciais, de Serviços e Públicos.
+
+Cada edifício recebe uma classificação entre A (o melhor nível de eficiência) e E (o pior nível). Os prédios que receberem classificação A ganharão o selo Procel Edifica.
+
+\begin{center}
+  \includegraphics[width=6cm]{figuras/Bernoulli-Extra-2021-q158-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: <www.clicrbs.com.br>. Acesso em: 27 abr. 2021 (Adaptação).\end{flushright}
+
+Ao analisar imóveis para alugar, uma pessoa encontrou três imóveis com as seguintes eficiências energéticas:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Imóvel} & \textbf{Eficiência} \\ \hline
+I & $\dfrac{7}{8}$ \\ \hline
+II & $\dfrac{11}{12}$ \\ \hline
+III & $\dfrac{23}{25}$ \\ \hline
+\end{tabular}
+\end{center}
+
+Sabendo que essa pessoa pretende visitar, antes de alugar, apenas imóveis com eficiência A ou B, o(s) imóvel(is) que será(ão) visitado(s) por ela é(são):
+
+\begin{enumerate}[label=\Alph*)]
+  \item I
+  \item II
+  \item III
+  \item I e II
+  \item II e III
+\end{enumerate}
+\label{qe12}
+\end{blocoquestao}
+% ===== Questão 13 - [Somos/03/2021] - Questão 164 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q164/03/2021]}}\label{qs13}
+Uma empresa de engenharia está produzindo determinada peça para seu cliente. A peça precisa ter o comprimento de $100{,}00\pm0{,}03$ mm, ou seja, tem de ser no mínimo igual a 99{,}97 mm e no máximo igual a 100{,}03 mm. O instrumento de medição utilizado para verificar as peças produzidas é o paquímetro, cuja imprecisão é de $\pm0{,}02$ mm em todas as medidas realizadas, o que significa que, caso ele meça 50{,}00 mm, o valor real será um valor entre 49{,}98 mm e 50{,}02 mm.
+
+A tabela mostra a medição de cinco peças diferentes:
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Peça} & \textbf{Medição (mm)} \\ \hline
+A & 100{,}02 \\ \hline
+B & 100{,}03 \\ \hline
+C & 99{,}99 \\ \hline
+D & 99{,}98 \\ \hline
+E & 99{,}97 \\ \hline
+\end{tabular}
+\end{center}
+
+Quantas dessas peças podem ser aprovadas pelo setor de qualidade de modo a garantir que o seu comprimento estará com certeza dentro da tolerância permitida?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0
+  \item 1
+  \item 2
+  \item 3
+  \item 5
+\end{enumerate}
+\label{qe13}
+\end{blocoquestao}
+% ===== Questão 14 - [Bernoulli/02/2020] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q137/02/2020]}}\label{qs14}
+O hemograma completo é um tipo de exame de sangue feito para medir a saúde geral do paciente. É muito usado para diagnosticar distúrbios como anemia, doenças autoimunes e leucemia. O exame consiste na medição dos níveis de glóbulos vermelhos (hemácias), brancos (leucócitos) e plaquetas.
+
+\begin{flushright}\footnotesize Disponível em: https://minutosaudavel.com.br. Acesso em: 07 dez. 2017.\end{flushright}
+
+Na tabela a seguir tem-se parte do resultado do hemograma de uma paciente.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Hemograma} & \textbf{Resultado} & \textbf{Valores de referência} \\ \hline
+Hemácias & 4,140,000 / mm$^3$ & De 3,800 mil a 5{,}8 milhões / mm$^3$ \\ \hline
+\end{tabular}
+\end{center}
+
+Qual intervalo de x representa os valores de referência das hemácias?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\{x\in\mathbb{N}\ /\ 3\,800<x<5\,800\,000\}$
+  \item $\{x\in\mathbb{N}\ /\ 38\,000\leq x\leq 58\,000\}$
+  \item $\{x\in\mathbb{N}\ /\ 3\,800\,000\leq x<5\,800\,000\}$
+  \item $\{x\in\mathbb{N}\ /\ 3\,800\leq x\leq 5\,800\}$
+  \item $\{x\in\mathbb{N}\ /\ 3\,800\,000\leq x\leq 5\,800\,000\}$
+\end{enumerate}
+\label{qe14}
+\end{blocoquestao}
+% ===== Questão 15 - [Bernoulli/06/2020] - Questão 162 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q162/06/2020]}}\label{qs15}
+Uma fábrica produz peças em formato cilíndrico e utiliza a polegada como unidade de comprimento. Sabe-se que a dimensão padrão para o diâmetro das peças é de $\dfrac{1}{2}$ polegada. Porém, há uma tolerância, de modo que a peça pode ficar com a medida do diâmetro inferior à dimensão padrão em $\dfrac{1}{16}$ polegada e superior à dimensão padrão em $\dfrac{1}{8}$ polegada, sendo necessários ajustes caso esteja fora desse intervalo.
+
+Dessa maneira, o intervalo de tolerância para a medida do diâmetro das peças produzidas nessa empresa é, em polegada:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\left[\dfrac{3}{8},\dfrac{7}{8}\right]$
+  \item $\left[\dfrac{9}{16},\dfrac{7}{8}\right]$
+  \item $\left[\dfrac{3}{16},\dfrac{5}{8}\right]$
+  \item $\left[\dfrac{7}{16},\dfrac{5}{8}\right]$
+  \item $\left[\dfrac{9}{16},\dfrac{15}{16}\right]$
+\end{enumerate}
+\label{qe15}
+\end{blocoquestao}
+% ===== Questão 16 - [Bernoulli/08/2020] - Questão 157 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q157/08/2020]}}\label{qs16}
+Considere a seguinte tabela, que apresenta as categorias de peso de boxe adotadas pela Associação Mundial de Boxe.
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Limite de peso (kg)} & \textbf{Categoria} \\ \hline
+Sem limite & Peso pesado \\ \hline
+90{,}72 & Peso cruzador \\ \hline
+79{,}38 & Meio pesado \\ \hline
+76{,}2 & Super médio \\ \hline
+73{,}03 & Peso médio \\ \hline
+69{,}85 & Super meio-médio \\ \hline
+66{,}68 & Meio-médio \\ \hline
+\end{tabular}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: https://pt.wikipedia.org/wiki/Categorias\_de\_peso\_do\_boxe. Acesso em: 28 out. 2017.\end{flushright}
+
+Seja x o número real que representa o peso em kg de um lutador que pode competir no peso cruzador, mas não pode lutar como peso médio. O intervalo que representa essas condições é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $x \in [73{,}03;\ 90{,}72]$
+  \item $x \in [76{,}2;\ 90{,}72[$
+  \item $x \in\ ]73{,}03;\ 90{,}72[$
+  \item $x \in\ ]76{,}2;\ 90{,}72]$
+  \item $x \in\ ]73{,}03;\ 90{,}72]$
+\end{enumerate}
+\label{qe16}
+\end{blocoquestao}
+% ===== Questão 17 - [Poliedro/02/2018] - Questão 60 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q60/02/2018]}}\label{qs17}
+De cada canto de um pedaço de cartolina quadrada de lado 2 cm foram retirados quadrados de lado $x$ cm. A área da região que sobrou, em função de $x$, está representada no gráfico a seguir.
+
+\begin{center}
+  \includegraphics[width=0.45\linewidth]{figuras/Poliedro-02-2018-q60-enunciado.png}
+\end{center}
+
+Com base nas informações do gráfico, o domínio e o conjunto imagem da função $A(x)$ são, respectivamente, iguais a
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\{x \in \mathbb{R} \mid 0 \leq x \leq 1\}$ e $\{x \in \mathbb{R} \mid 0 \leq x \leq 4\}$.
+  \item $\{x \in \mathbb{R} \mid 0 \leq x \leq 4\}$ e $\{x \in \mathbb{R} \mid 0 \leq x \leq 1\}$.
+  \item $\{x \in \mathbb{R} \mid 0 \leq x \leq 4\}$ e $\mathbb{R}$.
+  \item $\{x \in \mathbb{R} \mid 0 \leq x \leq 1\}$ e $\mathbb{R}$.
+  \item $\mathbb{R}$ e $\{x \in \mathbb{R} \mid 0 \leq x \leq 4\}$.
+\end{enumerate}
+\label{qe17}
+\end{blocoquestao}
+% ===== Questão 18 - [Poliedro/02/2018] - Questão 68 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q68/02/2018]}}\label{qs18}
+Certo fabricante de pisos atendia a cinco construtoras, e cada uma delas exigia uma faixa de coeficiente de atrito diferente para o produto. A primeira construtora exigia um coeficiente entre 0{,}40 e 0{,}70, a segunda entre 0{,}65 e 0{,}70, a terceira entre 0{,}42 e 0{,}68, a quarta entre 0{,}45 e 0{,}66, e a quinta construtora exigia um coeficiente entre 0{,}48 e 0{,}69.
+
+Para atender simultaneamente às exigências técnicas das cinco construtoras, o piso fabricado deveria ter um coeficiente de atrito entre
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}40 e 0{,}70.
+  \item 0{,}48 e 0{,}65.
+  \item 0{,}55 e 0{,}68.
+  \item 0{,}65 e 0{,}66.
+  \item 0{,}66 e 0{,}68.
+\end{enumerate}
+\label{qe18}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Intervalos Reais}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & E & 2 & B & 3 & E & 4 & B & 5 & C \\ \cline{1-10}
+6 & E & 7 & B & 8 & E & 9 & A & 10 & D \\ \cline{1-10}
+11 & E & 12 & E & 13 & B & 14 & E & 15 & D \\ \cline{1-10}
+16 & E & 17 & A & 18 & D \\ \cline{1-6}
+\end{longtable}
+
+
+\end{document}

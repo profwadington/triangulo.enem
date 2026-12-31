@@ -1,0 +1,1954 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{noto}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Função Exponencial - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Bernoulli/00/2026] - Questão 149 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q149/00/2026]}}\label{qs1}
+Uma cidade do interior realizou uma pesquisa para conhecer melhor o crescimento de sua população e constatou que, de 2013 a 2019, o total de habitantes após $t$ anos, em que $t \geq 0$, foi dado pela função:
+\[ P(t) = \left(20 - \frac{1}{2^t}\right) \cdot 1\,000 \]
+
+Na função dada, $t = 0$ era a população no final de 2013, $t = 1$ no final de 2014 e assim por diante.
+
+Qual foi o crescimento da população em 2016, em relação à população de 2015?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 125 habitantes.
+  \item 150 habitantes.
+  \item 175 habitantes.
+  \item 19\,750 habitantes.
+  \item 19\,875 habitantes.
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [Bernoulli/03/2026] - Questão 144 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q144/03/2026]}}\label{qs2}
+Os aguapés são plantas aquáticas que se desenvolvem rapidamente em águas ricas em certos tipos de nutrientes que são, muitas vezes, provenientes de poluição. Em uma capital brasileira, a principal lagoa foi infestada por essas plantas que, em abril de 2025, ocupavam uma área de 15\,625 m$^2$. Para controlar a infestação, estratégias de despoluição foram adotadas, fazendo com que a área ocupada por essas plantas diminuísse mensalmente.
+
+Em outubro de 2025, a área ocupada pelos aguapés caiu para 4\,096 m$^2$. Para o acompanhamento da eficácia das medidas adotadas, notou-se que a redução da área ocupada seguiu um padrão de decaimento exponencial ao longo dos meses, representado pela função $A = A_0 \cdot b^t$, em que $t$ é o tempo, em mês, após o início das observações, em abril, $A_0$ é a taxa inicial, medida em abril de 2025, e $b$ é a taxa de proliferação mensal da espécie.
+
+Considerando o modelo proposto, a taxa de proliferação mensal, nesse período, foi de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}3.
+  \item 0{,}5.
+  \item 0{,}8.
+  \item 1{,}2.
+  \item 3{,}8.
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+
+% ===== Questão 3 - [Bernoulli/06/2026] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q137/06/2026]}}\label{qs3}
+Em um projeto de conservação ambiental, uma equipe de biólogos passou a monitorar a proliferação de uma espécie de planta aquática na superfície de um lago. No início do monitoramento, constatou-se que essas plantas já ocupavam uma área de 50 m$^2$. Devido à alta concentração de nutrientes na água e à ausência de predadores naturais, os dados mostraram que a área coberta por essa espécie aumentava em 80\% a cada mês.
+
+Nessas condições, a expressão que descreve a área ocupada pelas plantas $n$ meses após o início da observação é dada por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $A(n) = 50 + 0{,}8n$
+  \item $A(n) = 50 + 1{,}8n$
+  \item $A(n) = 50 \cdot 1{,}8n$
+  \item $A(n) = 50 \cdot (0{,}8)^n$
+  \item $A(n) = 50 \cdot (1{,}8)^n$
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+
+% ===== Questão 4 - [Bernoulli/07/2026] - Questão 136 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q136/07/2026]}}\label{qs4}
+Uma equipe de pesquisadores ambientais estuda uma caverna aberta à visitação turística. Para preservar o ecossistema local e garantir a segurança dos visitantes, serão instalados pontos de iluminação artificial apenas nas regiões em que a luz natural não é suficiente. Os pesquisadores verificaram que a intensidade luminosa $I(x)$, em lux, a uma profundidade $x$, em metro, é dada por:
+\[ I(x) = 800 \cdot \left(\frac{1}{2}\right)^{\frac{x}{10}} \]
+
+Segundo a equipe técnica, a circulação segura exige iluminação artificial sempre que a intensidade da luz natural for menor ou igual a 100 lux. Por isso, os responsáveis pelo parque vão instalar uma placa indicando a profundidade mínima da caverna a partir da qual a iluminação artificial torna-se obrigatória.
+
+Nessas condições, a profundidade, em metro, que deve constar nessa placa é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10.
+  \item 30.
+  \item 40.
+  \item 70.
+  \item 80.
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+
+% ===== Questão 5 - [Bernoulli/Extra I/2026] - Questão 147 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q147/Extra I/2026]}}\label{qs5}
+A forma de reprodução assexuada das bactérias recebe o nome de divisão binária ou cissiparidade. Nesse tipo de reprodução ocorre a duplicação do material genético e a posterior divisão de uma bactéria em duas. Para que ocorra a divisão, há a formação de um septo na região equatorial e das células-filhas, também chamadas de clones. Esse processo dura, em média, 20 minutos, sendo esse período chamado de tempo de geração.
+
+\begin{flushright}\footnotesize Disponível em: www.biologianet.com. Acesso em: 2 ago. 2024 (adaptado).\end{flushright}
+
+Para um trabalho escolar, um estudante precisa encontrar a expressão que calcula o número $N$ de bactérias em função do tempo $t$, em hora, em uma cultura inicialmente com 120 bactérias.
+
+A expressão encontrada pelo estudante é dada por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $N(t) = 120 \cdot 2^{t}$
+  \item $N(t) = 120 \cdot 2^{3t}$
+  \item $N(t) = 120 \cdot 2^{\frac{t}{3}}$
+  \item $N(t) = 120 \cdot 2^{20t}$
+  \item $N(t) = 120 \cdot 2^{\frac{t}{20}}$
+\end{enumerate}
+\label{qe5}
+\end{blocoquestao}
+
+% ===== Questão 6 - [Bernoulli/Extra I/2026] - Questão 173 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q173/Extra I/2026]}}\label{qs6}
+Após um desastre ambiental, um lago entrou em desequilíbrio ecológico, o que resultou na proliferação de algas que passaram a cobrir parte de sua superfície. Um biólogo iniciou o monitoramento desse crescimento e constatou que, no início da observação (dia 0), a área atingida correspondia a 3\,500 cm$^2$. A extensão da região coberta pelas algas foi modelada pela função $f(x) = 500 \cdot 2^{\frac{x}{4}} + 3\,000$, em que $f(x)$ representa a área, em centímetro quadrado, coberta pelas algas, e $x$ corresponde ao número de dias decorridos desde o início da análise.
+
+A escolha do tratamento adequado para a água desse lago depende do tempo necessário para que a área ocupada pelas algas atinja um valor equivalente a 10 vezes a área inicial. De acordo com os critérios estabelecidos, a classificação dos tratamentos é feita da seguinte forma:
+\begin{itemize}
+  \item Tratamento I: até 20 dias;
+  \item Tratamento II: de 21 dias a 30 dias;
+  \item Tratamento III: de 31 a 60 dias;
+  \item Tratamento IV: de 61 a 360 dias;
+  \item Tratamento V: mais de 361 dias.
+\end{itemize}
+
+Nessas condições, o tratamento que deve ser indicado pelo biólogo é o
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe6}
+\end{blocoquestao}
+
+% ===== Questão 7 - [Bernoulli/Extra I/2026] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q179/Extra I/2026]}}\label{qs7}
+Pesquisadores da área de comunicação digital analisam a disseminação de alertas de utilidade pública em redes sociais e aplicativos de mensagens instantâneas. Em situações de emergência, como eventos climáticos extremos ou falhas em serviços essenciais, a rapidez com que uma informação se espalha pode ser determinante para reduzir riscos à população. Estudos mostram que, quando usuários compartilham uma mensagem com seus contatos de forma espontânea, o alcance da informação pode crescer de maneira exponencial ao longo do tempo.
+
+Em um experimento controlado, um alerta digital é inicialmente enviado a 50 pessoas cadastradas em uma plataforma de mensagens. Observa-se que, a cada hora, o número de pessoas que recebem o alerta dobra em relação à hora anterior, mantendo-se esse padrão de compartilhamento. O total de pessoas que receberam o alerta após $t$ horas é modelado pela função $N(t) = 50 \cdot 2^t$.
+
+Considerando esse modelo, em quantas horas o número de pessoas que receberam o alerta será de 1\,600?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5
+  \item 6
+  \item 9
+  \item 16
+  \item 32
+\end{enumerate}
+\label{qe7}
+\end{blocoquestao}
+
+% ===== Questão 8 - [Poliedro/02/2026] - Questão 142 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q142/02/2026]}}\label{qs8}
+A capacidade de uma bateria refere-se à quantidade de energia que ela consegue armazenar e disponibilizar a um circuito elétrico antes de uma nova recarga ser necessária. Em um teste de qualidade, cinco baterias externas de \textit{smartphone} (I, II, III, IV e V) foram comparadas, em relação às respectivas capacidades, após serem utilizadas por 12 meses. Sabe-se que a capacidade $C(t)$ da bateria, em função do tempo $t$, é expressa por $C(t) = C_0 \cdot 2^{-\frac{t}{A}}$, em que $C_0$ é a capacidade inicial da bateria e $A$ é o tempo para que a capacidade seja reduzida pela metade. O quadro a seguir apresenta, para as cinco baterias, os valores de $C_0$, em unidades de carga elétrica, e $A$, em meses.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Bateria} & $\boldsymbol{C_0}$ & $\boldsymbol{A}$ \\ \hline
+I & 10\,000 & 4 \\ \hline
+II & 70\,000 & 3 \\ \hline
+III & 80\,000 & 2 \\ \hline
+IV & 25\,000 & 4 \\ \hline
+V & 15\,000 & 6 \\ \hline
+\end{tabular}
+\end{center}
+
+Para o tempo de uso considerado nesse teste, a maior capacidade deve ser obtida pela bateria
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe8}
+\end{blocoquestao}
+
+% ===== Questão 9 - [Poliedro/03/2026] - Questão 157 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q157/03/2026]}}\label{qs9}
+O tempo de duplicação de células é o tempo que uma cultura de células leva para se duplicar. Cada tipo de célula tem seu tempo de duplicação específico, que depende das condições da cultura de células. O acesso ao ar e aos nutrientes, a temperatura e a pressão são apenas alguns dos fatores que afetam a taxa de crescimento celular.
+
+Por exemplo, em laboratório, a bactéria \textit{E. Coli} pode se duplicar a cada 20 minutos, ao passo que, no intestino humano, onde ela ocorre naturalmente, essa bactéria necessita de várias horas para realizar o mesmo processo.
+
+\begin{flushright}\footnotesize Disponível em: www.omnicalculator.com. Acesso em: 12 nov. 2025 (adaptado).\end{flushright}
+
+Considere uma cultura de bactérias \textit{E. Coli} feita em laboratório e com população inicial de 5 organismos. Além disso, seja $t$ o tempo, em hora, decorrido desde o início dessa cultura.
+
+O número de bactérias nessa cultura é expresso, em função de $t$, por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $5 \cdot (2)^{t}$
+  \item $5 \cdot (2)^{\frac{t}{3}}$
+  \item $30t$
+  \item $5 \cdot (8)^{t}$
+  \item $40t$
+\end{enumerate}
+\label{qe9}
+\end{blocoquestao}
+
+% ===== Questão 10 - [Poliedro/04/2026] - Questão 172 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q172/04/2026]}}\label{qs10}
+Durante determinada prova de uma competição de robótica, cinco equipes apresentaram protótipos de baterias inteligentes que se descarregam de maneira controlada. Cada bateria foi programada para descarregar metade de sua carga em intervalos de quatro horas, seguindo um padrão de decaimento exponencial. A fórmula utilizada para calcular a carga restante depois de certo tempo é dada por $C(t) = C_0 \cdot 2^{-\frac{t}{4}}$, em que $C(t)$ representa a carga restante após $t$ horas, $C_0$ é a carga inicial da bateria e $t$ é o tempo decorrido, em hora.
+
+As cargas são expressas em miliampère-hora (mAh), unidade que indica a capacidade de uma bateria de fornecer corrente elétrica durante certo tempo. Em um determinado momento da prova, os organizadores mediram, simultaneamente, as cargas restantes das cinco baterias. O quadro a seguir apresenta os dados obtidos.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Protótipo} & $\boldsymbol{C_0}$ \textbf{(mAh)} & $\boldsymbol{C(t)}$ \textbf{(mAh)} \\ \hline
+I & 600 & 75 \\ \hline
+II & 800 & 50 \\ \hline
+III & 1\,000 & 500 \\ \hline
+IV & 1\,200 & 300 \\ \hline
+V & 1\,600 & 400 \\ \hline
+\end{tabular}
+\end{center}
+
+Com base nessas informações, qual das baterias estava funcionando há mais tempo no momento da medição?
+
+\begin{enumerate}[label=\Alph*)]
+  \item I
+  \item II
+  \item III
+  \item IV
+  \item V
+\end{enumerate}
+\label{qe10}
+\end{blocoquestao}
+
+% ===== Questão 11 - [Somos/01/2026] - Questão 144 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q144/01/2026]}}\label{qs11}
+Ao emitirem radiação alfa ou beta, átomos de um elemento radioativo sofrem decaimento e transformam-se em átomos de um novo elemento, o que ocorre espontaneamente até que sejam obtidos átomos estáveis, isto é, de um elemento não radioativo. Nesse processo, denomina-se tempo de meia-vida o período necessário para que o número de átomos inicial decaia exatamente à metade. Considere uma amostra de átomos de um elemento radioativo que apresenta o seguinte perfil de decaimento exponencial, o qual segue uma lei matemática na forma $P = \dfrac{P_0}{2^{\frac{t}{m}}}$, em que $P$ é a porcentagem de átomos do elemento, $P_0$ é a porcentagem inicial de átomos do elemento, $t$ é o tempo decorrido, em minuto, $m$ é o tempo de meia-vida, em minuto:
+
+Para a amostra em questão, qual o número $n$ de períodos de meia-vida requeridos para reduzir o número de átomos a 12{,}5\% da quantidade inicial?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1
+  \item 2
+  \item 3
+  \item 4
+  \item 5
+\end{enumerate}
+\label{qe11}
+\end{blocoquestao}
+
+% ===== Questão 12 - [Somos/02/2026] - Questão 138 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q138/02/2026]}}\label{qs12}
+Pesquisadores modelaram, em laboratório, que determinada população de vírus cresce de acordo com a expressão $f(x) = 2^{kx + \alpha}$, sendo $x$ o tempo em horas, $f(x)$ a população em milhares e $k$ e $\alpha$ constantes.
+
+Durante os estudos, foi observado que $f(0) = 0{,}5$ e $f(4) = 2$.
+
+A representação gráfica do modelo é:
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-02-2026-q138-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-02-2026-q138-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-02-2026-q138-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-02-2026-q138-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-02-2026-q138-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe12}
+\end{blocoquestao}
+
+% ===== Questão 13 - [Somos/04/2026] - Questão 170 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q170/04/2026]}}\label{qs13}
+Pesquisando sobre o crescimento de uma espécie de planta medicinal amazônica, um biólogo registra semanalmente, após inserção da semente na terra de plantio, as seguintes características:
+\begin{itemize}
+  \item Nas duas primeiras semanas, não há germinação aparente;
+  \item Na terceira e quarta semanas, ocorre crescimento linear, atingindo 1 cm e 2 cm, respectivamente;
+  \item A partir da quarta semana, ocorre crescimento de 10\% na altura em comparação com a semana anterior;
+  \item Na 40ª semana, a planta atinge o ápice de sua altura.
+\end{itemize}
+
+Para criar um modelo matemático a partir das anotações que melhor represente a altura $h(t)$, em centímetro, após $t$ semanas, o biólogo deve considerar:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $h(t) = \begin{cases} 0, & \text{para } t \leq 2 \\ t - 2, & \text{para } 2 < t \leq 4 \\ 2 \cdot \left(\dfrac{10}{100}\right) \cdot t, & \text{para } 4 < t \leq 40 \end{cases}$
+  \item $h(t) = \begin{cases} 0, & \text{para } t \leq 2 \\ t - 2, & \text{para } 2 < t \leq 4 \\ 2 \cdot (1{,}1)^{t}, & \text{para } 4 < t \leq 40 \end{cases}$
+  \item $h(t) = \begin{cases} 0, & \text{para } t \leq 2 \\ t - 2, & \text{para } 2 < t \leq 4 \\ 2 \cdot (1{,}1)^{t-4}, & \text{para } 4 < t \leq 40 \end{cases}$
+  \item $h(t) = \begin{cases} 0, & \text{para } t \leq 2 \\ \dfrac{t}{2}, & \text{para } 2 < t \leq 4 \\ 2 \cdot (1{,}1)^{t-4}, & \text{para } 4 < t \leq 40 \end{cases}$
+  \item $h(t) = \begin{cases} 0, & \text{para } t \leq 2 \\ \dfrac{t}{2}, & \text{para } 2 < t \leq 4 \\ 2 \cdot \left(\dfrac{10}{100}\right)^{t-4}, & \text{para } 4 < t \leq 40 \end{cases}$
+\end{enumerate}
+\label{qe13}
+\end{blocoquestao}
+
+% ===== Questão 14 - [Somos/05/2026] - Questão 164 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q164/05/2026]}}\label{qs14}
+Com frequência, solos usados para plantação precisam ter seus teores de íons ajustados a fim de que as culturas vegetais possam se desenvolver neles sem problemas de déficit nutricional. Para isso, doses de substâncias químicas, geralmente minerais, são aplicadas e espalham-se ao longo das camadas de solo, atingindo certa profundidade. Uma dessas substâncias, depois de ter sido aplicada, teve sua concentração $C$ medida perto da superfície e ao longo da profundidade $p$ (isto é, em camadas progressivamente mais fundas) do solo, o que permitiu que o seguinte perfil de $C$ versus $p$ fosse preparado:
+
+\begin{center}
+  \includegraphics[width=13.6cm]{figuras/Somos-05-2026-q164-enunciado.png}
+\end{center}
+
+A representação algébrica que relaciona $C$ e $p$ é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $C = p$
+  \item $C = p^2$
+  \item $C = \dfrac{1}{p}$
+  \item $C = \dfrac{1}{p^2}$
+  \item $C = -\dfrac{1}{p}$
+\end{enumerate}
+\label{qe14}
+\end{blocoquestao}
+
+% ===== Questão 15 - [Somos/05/2026] - Questão 176 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q176/05/2026]}}\label{qs15}
+O organismo de um ser humano excreta o medicamento consumido de diferentes formas, como suor e urina, por exemplo. Dessa forma, todo fabricante de remédio de uso interno indica uma regularidade na administração, de modo que a concentração nunca esteja abaixo da mínima recomendável para manter o efeito no tratamento.
+
+Um paciente estuda a bula de seu medicamento e descobre que a cada 8 horas a concentração do medicamento reduz-se à metade, havendo a necessidade de nova administração. Ele ingere apenas a primeira dose, um comprimido de 200 mg e interrompe o tratamento.
+
+Desconsiderando outras variáveis ou acontecimentos possíveis, o modelo matemático que representa a quantidade de medicamento $Q(t)$, em miligrama, no organismo após $t$ horas da administração da primeira dose é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $Q(t) = 200 \cdot \left(\dfrac{1}{2}\right)^{t}$
+  \item $Q(t) = 200 \cdot \left(\dfrac{1}{16}\right)^{t}$
+  \item $Q(t) = 200 \cdot \left(\dfrac{1}{2}\right)^{8t}$
+  \item $Q(t) = 200 \cdot 2^{\frac{t}{8}}$
+  \item $Q(t) = 200 \cdot 2^{-\frac{t}{8}}$
+\end{enumerate}
+\label{qe15}
+\end{blocoquestao}
+
+% ===== Questão 16 - [SAS/01/2026] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q142/01/2026]}}\label{qs16}
+Uma indústria farmacêutica produz vitaminas em cápsulas a partir de uma cultura de leveduras geneticamente modificada. Inicia-se o processo com 6\,000 colônias, e o controle de qualidade exige interromper o crescimento quando a população atingir 162\,000 colônias, para iniciar o protocolo de extração. Sabe-se por estudos prévios que, em condições otimizadas de temperatura e pH, a população de leveduras triplica a cada 6 horas.
+
+Considerando essas condições, o protocolo de extração deverá ser iniciado após exatamente quantas horas do início do processo?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3
+  \item 6
+  \item 9
+  \item 18
+  \item 27
+\end{enumerate}
+\label{qe16}
+\end{blocoquestao}
+
+% ===== Questão 17 - [SAS/06/2026] - Questão 164 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q164/06/2026]}}\label{qs17}
+Pesquisadores de uma indústria farmacêutica testaram a eficácia de um novo agente inibidor no controle de uma cepa bacteriana. O objetivo do estudo era avaliar se a introdução dessa substância seria capaz de frear a proliferação da bactéria in vitro.
+
+No experimento, a população da cultura foi monitorada ao longo de 8 horas. Durante as 4 primeiras horas, devido à abundância de nutrientes e à ausência do inibidor, o número de bactérias dobrou a cada hora. Exatamente ao final da 4ª hora, o agente limitante foi adicionado ao meio de cultura. A partir desse instante até o final do período de observação, constatou-se que o inibidor não interrompeu a reprodução, mas alterou sua dinâmica estrutural: a população continuou a crescer, mas passou a aumentar em uma quantidade constante de indivíduos a cada hora.
+
+O gráfico que representa o comportamento da população de bactérias em função do tempo de duração desse experimento é
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-06-2026-q164-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-06-2026-q164-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-06-2026-q164-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-06-2026-q164-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-06-2026-q164-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe17}
+\end{blocoquestao}
+
+% ===== Questão 18 - [SAS/06/2026] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q179/06/2026]}}\label{qs18}
+A quantidade de usuários de uma plataforma de \textit{delivery} apresentou crescimento linear ao longo dos 12 primeiros meses de operação. Após esse período, a plataforma passou a oferecer cupons de desconto, o que fez o número de usuários crescer de forma exponencial ao longo dos 12 meses seguintes.
+
+O gráfico que melhor relaciona a quantidade de usuários ao tempo decorrido desde o início da operação da plataforma de \textit{delivery} é
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-06-2026-q179-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-06-2026-q179-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-06-2026-q179-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-06-2026-q179-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-06-2026-q179-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe18}
+\end{blocoquestao}
+
+% ===== Questão 19 - [Bernoulli/00/2025] - Questão 165 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q165/00/2025]}}\label{qs19}
+Um pesquisador constatou que a quantidade de um certo tipo de bactéria presente em uma cultura pode ser descrita pela função Q(t) = $10^{0,4t} + 2\,000$, na qual Q é a quantidade de bactérias na cultura, e t é o tempo, em horas. Após dez horas da cultura iniciada, foi aplicada uma dose de antibiótico que matou três em cada quatro bactérias presentes naquele momento.
+
+A quantidade de bactérias restante na cultura após a aplicação do antibiótico é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12\,000.
+  \item 10\,000.
+  \item 9\,000.
+  \item 6\,000.
+  \item 3\,000.
+\end{enumerate}
+\label{qe19}
+\end{blocoquestao}
+
+% ===== Questão 20 - [Bernoulli/07/2025] - Questão 153 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q153/07/2025]}}\label{qs20}
+Uma empresa de tecnologia lançou um aplicativo de mensagens e decidiu monitorar sua aceitação no mercado em duas fases: a primeira, de identificação da modelagem de crescimento do número de usuários ativos, e a segunda, de consolidação desse crescimento. Assim, constatou-se que o número N de usuários ativos, após t meses do lançamento, pode ser modelado pela seguinte função:
+
+$$N(t) = 50 \cdot 2^{0{,}8t}$$
+
+Na segunda fase, o número de usuários ativos do aplicativo aumentou de 800 (obtidos na primeira fase) para 204\,800, mantendo-se a tendência de crescimento modelada pela função.
+
+A duração da segunda fase de monitoramento, em meses, foi igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5.
+  \item 8.
+  \item 10.
+  \item 12.
+  \item 15.
+\end{enumerate}
+\label{qe20}
+\end{blocoquestao}
+
+% ===== Questão 21 - [Bernoulli/08/2025] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q155/08/2025]}}\label{qs21}
+Em um experimento envolvendo o crescimento de uma cultura de bactérias, a quantidade total de bactérias (N) após t horas de observação foi modelada pela expressão: $N(t) = 500 \cdot (1 + k)^{t}$, em que a constante k representa a eficiência, influenciada pelas características do meio. Para k = 1, por exemplo, a população dobra a cada t horas. Após t horas de observação nesse experimento modelado, uma cientista registrou que a população na cultura passou a ser de 2\,916 bactérias com uma eficiência de 80\%.
+
+Quantas horas ao todo foram necessárias para essa população de bactérias atingir a quantidade apresentada?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2{,}0
+  \item 2{,}4
+  \item 3{,}0
+  \item 3{,}2
+  \item 5{,}8
+\end{enumerate}
+\label{qe21}
+\end{blocoquestao}
+
+% ===== Questão 22 - [Evolucional/02/2025] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q180/02/2025]}}\label{qs22}
+Uma empresa de tecnologia está desenvolvendo um novo tipo de bateria para dispositivos eletrônicos. A fim de aumentar o tempo de duração da bateria, a equipe de engenharia dessa empresa está estudando possíveis soluções eletrolíticas. Em uma das análises, foi utilizada uma bateria constituída por uma solução de NH$_4$C$\ell$, e nas condições em que esse teste foi realizado, verificou-se que a carga inicial da bateria era 81\% da esperada e que, a cada ciclo de uso contínuo, a carga reduzia até atingir um terço da carga inicial. Para entender melhor o funcionamento desse tipo de bateria e completar a análise, é necessário verificar quando a bateria atinge uma carga abaixo de 1\%.
+
+Quantos ciclos serão necessários, no mínimo, para completar a análise?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2
+  \item 3
+  \item 4
+  \item 5
+  \item 6
+\end{enumerate}
+\label{qe22}
+\end{blocoquestao}
+% ===== Questão 23 - [Evolucional/03/2025] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q136/03/2025]}}\label{qs23}
+A cafeína é uma planta alcaloide que, em sua forma pura, é um pó amargo. Além disso, ela possui uma meia-vida plasmática, em indivíduos saudáveis, de 5 horas, em média.
+
+A partir dessas informações, um estudante deseja encontrar uma maneira de determinar a quantidade de cafeína presente em seu corpo com base na média do tempo de meia-vida plasmática da cafeína.
+
+\begin{flushright}\footnotesize Caffeine for the Sustainment of Mental Task Performance: Formulations for Military Operations. Disponível em: https://www.ncbi.nlm.nih.gov. Acesso em: 04 mar. 2024 (adaptado).\end{flushright}
+
+Qual é a representação algébrica da quantidade $Q$ de cafeína em função do tempo $t$, em hora, e da quantidade inicial $Q_0$?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $Q(t) = Q_0 \cdot 2^{t}$
+  \item $Q(t) = Q_0 \cdot 2^{\frac{t}{5}}$
+  \item $Q(t) = Q_0 \cdot 2^{-t}$
+  \item $Q(t) = Q_0 \cdot 2^{5t}$
+  \item $Q(t) = Q_0 \cdot 2^{-\frac{t}{5}}$
+\end{enumerate}
+\label{qe23}
+\end{blocoquestao}
+% ===== Questão 24 - [Evolucional/03/2025] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q163/03/2025]}}\label{qs24}
+Uma pessoa está avaliando a quantidade de nutrientes em uma determinada propriedade rural. Durante a análise das amostras, foi possível modelar a seguinte função exponencial: $f(x) = 100 \cdot 0{,}64^x$, em que $f(x)$ indica a porcentagem esperada de nutrientes em relação à superfície e $x$ indica, em metro, a profundidade na qual essa amostra foi obtida. Utilizando a função encontrada, essa pessoa pretende calcular a porcentagem esperada de nutrientes em uma amostra obtida a 1{,}5 metros de profundidade.
+
+Com base nas informações apresentadas, a porcentagem calculada para essa amostra é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 42{,}7\%.
+  \item 51{,}2\%.
+  \item 64{,}0\%.
+  \item 80{,}0\%.
+  \item 96{,}0\%.
+\end{enumerate}
+\label{qe24}
+\end{blocoquestao}
+% ===== Questão 25 - [Evolucional/04/2025] - Questão 173 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q173/04/2025]}}\label{qs25}
+Devido à propagação de uma espécie invasora em uma região, a população de um determinado inseto cresceu em quantidades anormais. Após uma série de estudos, decidiu-se que a quantidade atual de insetos, $A_0$, será reduzida com a implementação de uma proposta que fará com que a população diminua para um quarto de sua quantidade a cada 3 meses.
+
+Qual é a representação algébrica da quantidade de insetos $A$, em relação ao tempo $t$, em mês?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $A(t) = A_0 \cdot \left(\dfrac{1}{4}\right)^{3t}$
+  \item $A(t) = A_0 \cdot \left(\dfrac{1}{4}\right)^{\frac{t}{3}}$
+  \item $A(t) = A_0 \cdot \left(\dfrac{1}{4}\right)^{t}$
+  \item $A(t) = A_0 \cdot 4^{\frac{t}{3}}$
+  \item $A(t) = A_0 \cdot 4t$
+\end{enumerate}
+\label{qe25}
+\end{blocoquestao}
+% ===== Questão 26 - [Evolucional/07/2025] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q145/07/2025]}}\label{qs26}
+A datação por carbono-14 é um processo utilizado para estimar a idade de fósseis de até 50 mil anos, com base na quantidade de carbono-14 presente neles. Todos os organismos vivos apresentam uma determinada quantidade desse isótopo, que começa a diminuir a partir do momento em que morrem, reduzindo-se pela metade a cada 5,700 anos.
+
+\begin{flushright}\footnotesize \textbf{Datação por carbono 14}. Disponível em: https://www.lac.uff.br. Acesso em: 27 fev. 2025 (adaptado).\end{flushright}
+
+A expressão algébrica que representa a quantidade de carbono-14 presente no fóssil, $Q(t)$, em função da quantidade inicial, $Q_0$, após $t$ séculos, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $Q(t)=Q_0\cdot 2^{-t}$
+  \item $Q(t)=Q_0\cdot 2^{-57t}$
+  \item $Q(t)=Q_0\cdot 2^{-\frac{t}{57}}$
+  \item $Q(t)=Q_0\cdot 2^{-5700t}$
+  \item $Q(t)=Q_0\cdot 2^{-\frac{t}{5700}}$
+\end{enumerate}
+\label{qe26}
+\end{blocoquestao}
+% ===== Questão 27 - [Poliedro/02/2025] - Questão 158 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q158/02/2025]}}\label{qs27}
+Um pesquisador analisou a taxa de decaimento de um material radioativo e coletou dados sobre a quantidade restante desse material (em grama) ao longo do tempo de observação (em dia), como mostra o quadro a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Tempo de observação (dia)} & \textbf{Quantidade de material restante (g)} \\ \hline
+0 & 120{,}00 \\ \hline
+5 & 84{,}85 \\ \hline
+10 & 60{,}00 \\ \hline
+15 & 42{,}43 \\ \hline
+20 & 30{,}00 \\ \hline
+\end{tabular}
+\end{center}
+
+Com base nesse quadro, o pesquisador notou que a quantidade de material radioativo é reduzida pela metade em intervalos de tempo constantes, conhecidos como tempos de meia-vida. Essa redução na quantidade de material provocada pelo decaimento radioativo pode ser descrita pela função $Q = Q_{0} \cdot \left(\dfrac{1}{2}\right)^{\frac{t}{T}}$, em que Q é a quantidade de material restante, $Q_{0}$ é a quantidade de material inicial, t é o tempo decorrido, em dia, desde o início da observação e T é o tempo de meia-vida do material. Utilize 0{,}177 como aproximação para $\sqrt[10]{\left(\dfrac{1}{2}\right)^{25}}$.
+
+A quantidade, em grama, de material radioativo restante 25 dias após o início da observação é de, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4{,}43.
+  \item 5{,}31.
+  \item 12{,}43.
+  \item 17{,}57.
+  \item 21{,}24.
+\end{enumerate}
+\label{qe27}
+\end{blocoquestao}
+
+% ===== Questão 28 - [Poliedro/02/2025] - Questão 174 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q174/02/2025]}}\label{qs28}
+A insulina é um hormônio essencial para o metabolismo da glicose no organismo. Em pacientes diabéticos, a produção ou a ação da insulina pode ficar comprometida e levar ao aumento dos níveis de glicose no sangue. Para controlar essa condição, muitos pacientes dependem da administração de insulina exógena por meio de injeções diárias do hormônio.
+
+A concentração de insulina no sangue após a aplicação de uma injeção pode ser modelada matematicamente. Considere que, para um determinado paciente diabético, a concentração sanguínea de insulina C(t), em unidade internacional por mililitro (UI/mL), no instante t, em hora, após uma injeção, pode ser descrita pela função
+
+$C(t) = C_{0} \cdot 3^{-\frac{t}{2}}$, em que $C_{0}$ representa a concentração inicial de insulina no sangue.
+
+A concentração, em UI/mL, de insulina no sangue desse paciente seis horas após a última injeção aplicada é expressa por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{1}{5}C_{0}$
+  \item $\dfrac{1}{6}C_{0}$
+  \item $\dfrac{1}{9}C_{0}$
+  \item $\dfrac{1}{27}C_{0}$
+  \item $\dfrac{1}{81}C_{0}$
+\end{enumerate}
+\label{qe28}
+\end{blocoquestao}
+
+% ===== Questão 29 - [SAS/04/2025] - Questão 174 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q174/04/2025]}}\label{qs29}
+Uma cidade implementou um programa de racionamento de água, no qual a população era incentivada a diminuir progressivamente o consumo de água em suas residências. O consumo médio da população dessa cidade era de 10\,000 litros por residência e, durante o período em que o programa esteve em vigor, foi reduzido em 20\% a cada mês. O programa teve duração de t meses.
+
+Com base nessas informações, o gráfico que melhor relaciona o consumo médio de água de cada residência dessa cidade ao longo do tempo de vigência do programa de racionamento de água é
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-04-2025-q174-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-04-2025-q174-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-04-2025-q174-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-04-2025-q174-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-04-2025-q174-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe29}
+\end{blocoquestao}
+
+% ===== Questão 30 - [Somos/06/2025] - Questão 144 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q144/06/2025]}}\label{qs30}
+A partir do instante zero (x = 0), a temperatura interna (y) de um forno, em graus Celsius, é representada pelo seguinte gráfico:
+
+\begin{center}
+  \includegraphics[width=8.1cm]{figuras/Somos-06-2025-q144-enunciado.png}
+\end{center}
+
+Assim, a função associada a esse gráfico que representa a relação entre as variáveis y e x é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $y = 4x + 114$
+  \item $y = x^{2} - 10x + 114$
+  \item $y = 2 \cdot 2^{x} + 84$
+  \item $y = 2 \cdot 2^{\frac{x}{2}} + 156$
+  \item $y = 2 \cdot 2^{\frac{x}{4}} + 112$
+\end{enumerate}
+\label{qe30}
+\end{blocoquestao}
+
+% ===== Questão 31 - [Somos/03/2025] - Questão 167 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q167/03/2025]}}\label{qs31}
+Um jogador de futebol sofreu uma lesão e, após sua recuperação, recebeu a recomendação do fisioterapeuta do seu clube para voltar aos jogos gradativamente, começando a jogar no primeiro jogo da volta por 10 minutos; no segundo, por 20 minutos; e assim sucessivamente, segundo o modelo y = A $\cdot$ B$^{x}$, sendo y o tempo do jogador em campo e x $\geq$ 1 o número de jogos após a lesão. Em um campeonato de futebol, considere que todos os jogos têm exatamente 90 minutos.
+
+Depois da recuperação, o atleta poderá atuar durante toda partida no jogo de número
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1
+  \item 4
+  \item 5
+  \item 6
+  \item 9
+\end{enumerate}
+\label{qe31}
+\end{blocoquestao}
+
+% ===== Questão 32 - [SAS/05/2025] - Questão 170 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q170/05/2025]}}\label{qs32}
+Um biólogo passou a acompanhar o crescimento de uma planta após as três primeiras semanas do seu plantio, momento em que ela estava com 10 cm de altura. Ele observou que a altura (h) da planta variava ao longo tempo (t) por meio de uma função da forma h(t) = a $\cdot$ b$^{t}$, em que h é medida em centímetro e t é medido em semana. O gráfico a seguir mostra o comportamento dessa função.
+
+\begin{center}
+  \includegraphics[width=9.6cm]{figuras/SAS-05-2025-q170-enunciado.png}
+\end{center}
+
+A altura da planta ao final da quinta semana após o seu plantio era, em centímetro, de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 14{,}0.
+  \item 14{,}4.
+  \item 17{,}0.
+  \item 20{,}0.
+  \item 25{,}0.
+\end{enumerate}
+\label{qe32}
+\end{blocoquestao}
+
+% ===== Questão 33 - [SAS/06/2025] - Questão 159 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q159/06/2025]}}\label{qs33}
+Para analisar o processo de resfriamento de determinado material metálico, pesquisadores aqueceram uma barra até certa temperatura e, após intervalos regulares de tempo, mediram e registraram a nova temperatura dela. Os dados mostraram que a temperatura da barra diminuía pela metade a cada 20 minutos. Ao final de 1 hora, foi medida e registrada a temperatura de 5 °C para a barra.
+
+Suponha que essa relação de decaimento exponencial se manteve durante todo o experimento.
+
+Com base nesses dados, a temperatura à qual a barra foi aquecida, em grau Celsius, era de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12.
+  \item 20.
+  \item 40.
+  \item 100.
+  \item 125.
+\end{enumerate}
+\label{qe33}
+\end{blocoquestao}
+
+% ===== Questão 34 - [Bernoulli/00/2024] - Questão 165 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q165/00/2024]}}\label{qs34}
+Para facilitar o levantamento de uma carga com peso de 4\,800 newtons, em uma obra, um engenheiro vai utilizar o sistema de polias móveis. Sabe-se que a força que deve ser feita para suspender a carga pode ser representada por uma função F(n) = a . b$^{n}$, em que n é o número de polias móveis do sistema e F(n) tem o gráfico a seguir:
+
+\begin{center}
+  \includegraphics[width=9.2cm]{figuras/Bernoulli-00-2024-q165-enunciado.png}
+\end{center}
+
+A pessoa responsável subirá a carga sozinha e consegue fazer uma força máxima de 150 N.
+
+Sendo assim, a quantidade de polias móveis que essa pessoa utilizará é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 2.
+  \item 3.
+  \item 4.
+  \item 5.
+\end{enumerate}
+\label{qe34}
+\end{blocoquestao}
+
+% ===== Questão 35 - [Bernoulli/06/2024] - Questão 145 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q145/06/2024]}}\label{qs35}
+\begin{center}\textbf{Cálculo da confiabilidade}\end{center}
+
+Confiabilidade é a probabilidade de um item desempenhar sua função especificada no projeto de acordo com as condições de operação e durante um intervalo específico de tempo. Assim, para calcular a probabilidade de um motor funcionar em perfeito estado durante certo tempo, basta usar o cálculo da confiabilidade R a seguir:
+
+$$R(t) = 100 \cdot e^{-\lambda t}$$
+
+Em que o tempo é dado em dias, $\lambda$ é a taxa de falha do aparelho especificada no projeto e R é dada em porcentagem.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.abecom.com.br\textgreater{}. Acesso em: jun. 2024 (Adaptação).\end{flushright}
+
+Ao catalogar as máquinas de sua empresa, um diretor industrial verificou que determinado aparelho, cuja taxa de falha especificada no projeto é $\lambda = 0{,}005$, precisa ter sua confiabilidade calculada para o período de 100 dias, que é o tempo de garantia prometido pela sua revendedora. Feito o cálculo considerando $\sqrt{e} \cong 1{,}65$, a probabilidade de confiabilidade (R) do aparelho encontrada será classificada em uma das categorias a seguir:
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Categoria} & \textbf{R (\%)} \\ \hline
+I & Até 20\% \\ \hline
+II & $20\% < R \leq 40\%$ \\ \hline
+III & $40\% < R \leq 60\%$ \\ \hline
+IV & $60\% < R \leq 80\%$ \\ \hline
+V & $80\% < R \leq 100\%$ \\ \hline
+\end{tabular}
+\end{center}
+
+Considerando as informações, a categoria de confiabilidade desse aparelho é a
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe35}
+\end{blocoquestao}
+
+% ===== Questão 36 - [Bernoulli/06/2024] - Questão 150 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q150/06/2024]}}\label{qs36}
+\begin{center}\textbf{Triplica o número de seguidores dos influenciadores digitais de investimentos em três anos}\end{center}
+
+A três semanas de começar a valer as normas para a contratação de influenciadores digitais para publicidade de produtos de investimentos, a Anbima, Associação Brasileira das Entidades dos Mercados Financeiro e de Capitais, apresentou um estudo que mostra que esses personagens estão aumentando a difusão da educação financeira.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://valorinveste.globo.com/\textgreater{}. Acesso em: maio 2024.\end{flushright}
+
+Considerando-se $N_{0}$ o número de seguidores dos influenciadores digitais de investimentos de três anos atrás, quando t = 0, sendo t dado em anos, um estudo de mídia estima que esse número vai seguir a mesma taxa de crescimento nos anos seguintes. Nessas condições, é possível determinar a expressão que calcula o número N de seguidores em função do tempo t.
+
+Essa expressão é dada por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $N = N_{0} \cdot 3^{t}$
+  \item $N = N_{0} \cdot 3^{3t}$
+  \item $N = N_{0} \cdot 3^{\frac{t}{3}}$
+  \item $N = N_{0} + 3t$
+  \item $N = N_{0} + \dfrac{t}{3}$
+\end{enumerate}
+\label{qe36}
+\end{blocoquestao}
+
+% ===== Questão 37 - [Poliedro/04/2024] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q148/04/2024]}}\label{qs37}
+Em um aviário, os biólogos responsáveis pelo monitoramento das aves observaram que, em um ano, a população inicial de determinada espécie saltou de 60 para 75 indivíduos. Eles observaram, ainda, que o crescimento dessa população em função do tempo ocorre de maneira exponencial.
+
+Nessas condições, para um número x de anos decorridos a partir do momento em que a população inicial passou a ser monitorada, uma função capaz de modelar o número y de indivíduos dessa espécie de ave é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $y = 15x + 60$
+  \item $y = 60 \cdot 1{,}25^{x}$
+  \item $y = 60 \cdot 0{,}25^{x}$
+  \item $y = 60 \cdot 15^{x}$
+  \item $y = 15x^{2} + 60$
+\end{enumerate}
+\label{qe37}
+\end{blocoquestao}
+
+% ===== Questão 38 - [Somos/04/2024] - Questão 173 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q173/04/2024]}}\label{qs38}
+Uma indústria metalúrgica aquece, em temperaturas altas, as barras de ferro que fabricam. Em seguida, essas barras são submetidas a temperaturas mais frias para que possam ser desaquecidas. O gráfico a seguir mostra uma curva de uma função exponencial R(t), que fornece o Resfriamento R (medido em graus Celsius) em função do tempo t, medido em minutos, em que as barras permanecem em processo de resfriamento.
+
+\begin{center}
+  \includegraphics[width=6.3cm]{figuras/Somos-04-2024-q173-enunciado.png}
+\end{center}
+
+A representação algébrica da função de R(t) é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $R(t)=5\left(2^{4-\frac{t}{6}}\right)$
+  \item $R(t)=20^{\frac{t}{12}}$
+  \item $R(t)=160^{-\frac{t}{6}}$
+  \item $R(t)=80^{t}$
+  \item $R(t)=16^{(4+t)}$
+\end{enumerate}
+\label{qe38}
+\end{blocoquestao}
+
+% ===== Questão 39 - [SAS/02/2024] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q168/02/2024]}}\label{qs39}
+Com o objetivo de controlar uma infecção causada por determinado vírus, um laboratório desenvolveu quatro fármacos que diminuem gradativamente a carga viral até zerá-la. O decaimento dessa carga ocorre segundo uma função em que p(t) é a carga viral, $p_{0}$ é a carga viral inicial e t é o tempo, em hora, após a administração do fármaco. O quadro a seguir indica a função de decaimento do vírus no organismo após a administração de cada tipo de fármaco desenvolvido.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Tipo de fármaco} & \textbf{Decaimento da carga viral} \\ \hline
+1 & $p(t)=p_{0}\cdot 2^{-\left(\frac{t}{2}+1\right)}$ \\ \hline
+2 & $p(t)=p_{0}\cdot 3^{-t+6}$ \\ \hline
+3 & $p(t)=p_{0}\cdot 2^{-t}$ \\ \hline
+4 & $p(t)=p_{0}\cdot 7^{\frac{-t}{5}}$ \\ \hline
+\end{tabular}
+\end{center}
+
+Considere que a carga viral inicial ($p_{0}$) é a mesma para todos os fármacos.
+
+Na fase 1 dos testes, foi determinado que a evolução das amostras seria verificada após 10 horas da administração dos fármacos. Após isso, só seguirão para a fase 2 os dois fármacos que apresentarem as menores cargas virais após esse tempo.
+
+Os fármacos que farão parte dos testes na fase 2 serão
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1 e 2.
+  \item 1 e 3.
+  \item 1 e 4.
+  \item 2 e 3.
+  \item 3 e 4.
+\end{enumerate}
+\label{qe39}
+\end{blocoquestao}
+
+% ===== Questão 40 - [SAS/02/2024] - Questão 178 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q178/02/2024]}}\label{qs40}
+A Lei de Moore é uma observação feita por Gordon E. Moore, em 1965, que previa que o número de transistores – dispositivos usados em circuitos eletrônicos – em um processador dobraria a cada dois anos. A previsão funcionou por mais de cinco décadas. Por exemplo, Moore especulou que, em 1975, um processador conseguiria comportar cerca de 65 mil transistores.
+
+\begin{flushright}\footnotesize Disponível em: https://tecnoblog.net. Acesso em: 23 nov. 2023. (adaptado)\end{flushright}
+
+Nos gráficos apresentados a seguir, o ano 1965 corresponde ao ano zero de observação, 1967 é o segundo ano de observação, e assim sucessivamente.
+
+Considerando um recorte temporal em que a Lei de Moore se mostrou verdadeira, o gráfico que melhor representa a quantidade de transistores (T(t)) em um processador em função do ano de observação (t) é
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-02-2024-q178-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-02-2024-q178-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-02-2024-q178-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-02-2024-q178-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-02-2024-q178-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe40}
+\end{blocoquestao}
+
+% ===== Questão 41 - [Bernoulli/06/2023] - Questão 161 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q161/06/2023]}}\label{qs41}
+Meia-vida é o tempo necessário para que a massa da amostra de um elemento radioativo seja reduzida à metade. Essa redução também é conhecida como período de semidesintegração. Com o passar do tempo, quando os elementos radioativos se desintegram, a sua atividade e quantidade também reduzem, ao ponto de diminuir consequentemente o valor de energia emitida.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://fisicadasradiacoes.org\textgreater{}. Acesso em: 5 jul. 2023 (Adaptação).\end{flushright}
+
+Considera-se determinado elemento radioativo cuja massa M, em grama, é dada por M(t) = A . 2$^{kt}$, em que A e k são constantes reais e t é o tempo decorrido, em ano, desde o início da observação da desintegração desse elemento. Sabendo que a meia-vida desse elemento é de 20 anos e que sua massa inicial, em t = 0, era de 1\,024 g, o valor da constante k é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $-\dfrac{1}{2}$
+  \item $-\dfrac{1}{5}$
+  \item $-\dfrac{1}{10}$
+  \item $-\dfrac{1}{20}$
+  \item $-\dfrac{1}{40}$
+\end{enumerate}
+\label{qe41}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 42 - [Bernoulli/06/2023] - Questão 176 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q176/06/2023]}}\label{qs42}
+Um biólogo está estudando uma cultura de bactérias e, de acordo com os dados analisados, ele descobriu que o crescimento dessas bactérias obedecia à lei $N(t) = k \cdot 2^{\frac{t}{2} + 1}$, em que N representa o número de bactérias no instante t, em hora, contado a partir do início do estudo, e k é uma constante positiva. Ao começar o monitoramento dessa cultura, o biólogo registrou que havia 250 bactérias.
+
+Dessa maneira, o instante t, em hora, no qual a cultura atingiu o total de 8\,000 bactérias foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item 8.
+  \item 9.
+  \item 10.
+  \item 11.
+  \item 12.
+\end{enumerate}
+\label{qe42}
+\end{blocoquestao}
+
+% ===== Questão 43 - [Bernoulli/07/2023] - Questão 151 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q151/07/2023]}}\label{qs43}
+De acordo com a Lei de Fechner, ao se deslocar entre dois ambientes, uma pessoa só percebe que houve uma mudança de luminosidade caso essa diferença seja maior do que 2\%.
+
+Em uma exposição de arte, a proposta era a de que o espectador transitasse por um circuito de ambientes com variação de 2\% na luminosidade entre cada ambiente. Desse modo, ao passar por n ambientes consecutivos, a partir do primeiro, com luminosidade $L_{0}$, apesar de a pessoa não perceber a mudança, a taxa de percepção da luminosidade poderia ser dada pela expressão $L = L_{0} \cdot (1{,}02)^{n}$. Sabe-se que, ao final do circuito, a taxa de percepção da luminosidade era de $L = (1{,}2)^{3} L_{0}$.
+
+Considerando, então, $(1{,}02)^{9} = 1{,}2$, o total de ambientes nesse circuito era igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3.
+  \item 6.
+  \item 9.
+  \item 27.
+  \item 54.
+\end{enumerate}
+\label{qe43}
+\end{blocoquestao}
+
+% ===== Questão 44 - [Poliedro/01/2023] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q150/01/2023]}}\label{qs44}
+Dois empreendedores desenvolveram o protótipo de uma nova rede social. Para implementar a ideia, eles procuraram investidores dispostos a financiar o projeto. Em uma das reuniões em busca de investimentos, eles utilizaram um gráfico para projetar o número N de usuários no primeiro ano de funcionamento da rede social, em função do tempo t transcorrido, em meses, desde o seu lançamento. O gráfico é representado algebricamente por N = a$\cdot$2$^{bt}$, e, de acordo com esse modelo, um mês após o lançamento, a rede social atingiria a marca de 10\,000 usuários, número que é acrescido de 150\,000 usuários dois meses após o registro da primeira marca.
+
+Nessas condições, qual é o número de usuários esperado quatro meses após o lançamento da rede social?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 300\,000
+  \item 320\,000
+  \item 512\,000
+  \item 625\,000
+  \item 640\,000
+\end{enumerate}
+\label{qe44}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 45 - [Poliedro/02/2023] - Questão 164 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q164/02/2023]}}\label{qs45}
+Um grupo de cientistas estudou o resfriamento de uma determinada substância e descobriu que sua temperatura T, em graus Celsius, em função do tempo de resfriamento t, em minuto, poderia ser modelada pela função T(t) = A + B $\cdot$ C$^{t}$, em que A, B e C são números reais. Após realizar alguns testes, o grupo decidiu representar o gráfico da função T em um programa de computador. Porém, por causa de um erro na digitação dos dados dessa função, os cientistas obtiveram o gráfico de sua função inversa, como mostra a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=10.1cm]{figuras/Poliedro-02-2023-q164-enunciado.png}
+\end{center}
+
+Com base nessas informações, qual era a temperatura da substância cinco minutos após o início do resfriamento?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 16 °C
+  \item 17 °C
+  \item 18 °C
+  \item 20 °C
+  \item 24 °C
+\end{enumerate}
+\label{qe45}
+\end{blocoquestao}
+
+% ===== Questão 46 - [Poliedro/03/2023] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q148/03/2023]}}\label{qs46}
+Em sua primeira edição, um evento anual de cultura pop reuniu o total de 250 pessoas. Nos anos seguintes, com o aumento do interesse por temas relacionados ao universo geek e com o uso de novas plataformas de divulgação, o público desse evento cresceu rapidamente, de modo que, em sua sétima edição, 6\,750 pessoas estiveram presentes.
+
+Considere que, ao longo da primeira década de realização do evento, o número de visitantes por edição pode ser aproximado pela função $N(t) = a \cdot (3)^{\frac{t}{b}}$, em que N é o total de visitantes, t é o tempo, em ano, transcorrido a partir da edição inaugural e tanto a como b são parâmetros reais positivos e diferentes de zero.
+
+Com base nessas informações, aproximadamente quantas pessoas participaram da 11$^{a}$ edição do evento?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 35\,075
+  \item 60\,750
+  \item 91\,125
+  \item 101\,250
+  \item 105\,220
+\end{enumerate}
+\label{qe46}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 47 - [Poliedro/04/2023] - Questão 172 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q172/04/2023]}}\label{qs47}
+Em uma região de florestas está sendo construído um polo industrial. Um cientista estimou que, se nenhuma atitude de preservação for implantada para preservação dos micos-leões-dourados existentes nessa região, a quantidade desse animal vai diminuir segundo a lei $N(t) = N_{0} \cdot 5^{-\frac{t}{4}}$, em que $N_{0}$ é a quantidade de micos-leões-dourados antes da construção desse polo industrial e N(t) a quantidade de micos-leões-dourados t anos após o início da construção desse polo industrial.
+
+Considerando que nenhuma atitude de preservação seja implantada, qual é o tempo necessário, desde o início das construções, para que o número de micos-leões-dourados
+
+1
+
+existentes nessa região se reduza a da população
+
+25
+
+inicial?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2 anos
+  \item 4 anos
+  \item 8 anos
+  \item 16 anos
+  \item 20 anos
+\end{enumerate}
+\label{qe47}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 48 - [SAS/02/2023] - Questão 176 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q176/02/2023]}}\label{qs48}
+Uma pessoa que pretende comprar um novo modelo de carro selecionou alguns de seu interesse e, pensando em uma possível troca futura, pesquisou o preço de venda de cada um deles com base no tempo decorrido após a compra. A partir de sua pesquisa, escolheu aquele cuja depreciação era a menor. O preço de venda (P), em real, do modelo de carro escolhido por essa pessoa nos primeiros 20 anos é dado pela seguinte função, em que t representa o tempo, em ano, decorrido após a compra.
+
+$$P(t) = \begin{cases} 50\,000 - 750t, & \text{para } t \leq 5 \\ 46\,250 \cdot \left(\dfrac{49}{50}\right)^{t}, & \text{para } 5 < t \leq 20 \end{cases}$$
+
+Utilize 0{,}98$^{5}$ $\cong$ 0{,}9.
+
+Com base na função, essa pessoa constatou que, 10 anos após a compra, o carro sofrerá uma desvalorização aproximada de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 15\%.
+  \item 19\%.
+  \item 25\%.
+  \item 75\%.
+  \item 85\%.
+\end{enumerate}
+\label{qe48}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 49 - [Bernoulli/06/2022] - Questão 149 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q149/06/2022]}}\label{qs49}
+Em uma pesquisa, verificou-se que a quantidade de bactérias, Q(t), em uma colônia, crescia exponencialmente conforme a expressão a seguir, em que t é o tempo, em horas, e k é uma constante:
+
+$$Q(t) = k \cdot 2^{t}$$
+
+Sabe-se que, no início da pesquisa, havia 17 bactérias nessa colônia.
+
+Desse modo, o valor da constante k é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}0.
+  \item 1{,}0.
+  \item 8{,}5.
+  \item 15{,}0.
+  \item 17{,}0.
+\end{enumerate}
+\label{qe49}
+\end{blocoquestao}
+
+% ===== Questão 50 - [Bernoulli/06/2022] - Questão 175 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q175/06/2022]}}\label{qs50}
+Um animal recebeu, em uma clínica veterinária, a aplicação de um analgésico no dia 1º de maio. Sabe-se que a concentração desse medicamento, t dias depois de sua aplicação no organismo do animal, em grama, a cada 100 mL de sangue, é dada por:
+
+$$C(t) = \dfrac{256}{2^{t}}$$
+
+O veterinário responsável pelo tratamento desse animal especificou que o responsável pelo animal deveria levá-lo à clínica após a concentração desse analgésico no organismo do animal, a cada 100 mL de sangue, ser de 16 g.
+
+Dessa maneira, após quantos dias da aplicação do analgésico o responsável pelo animal deve levá-lo à clínica?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2
+  \item 3
+  \item 4
+  \item 8
+  \item 16
+\end{enumerate}
+\label{qe50}
+\end{blocoquestao}
+
+% ===== Questão 51 - [Poliedro/01/2022] - Questão 143 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q143/01/2022]}}\label{qs51}
+Os materiais utilizados em diversos produtos do dia a dia apresentam uma estrutura bem definida, que está diretamente relacionada com o arranjo dos átomos que os formam. Porém, é possível modificar a estrutura de determinados materiais por meio da alteração da temperatura à qual eles são submetidos.
+
+Considere a amostra de um material que foi submetida a um resfriamento contínuo, de modo que sua temperatura T, em grau Celsius, em função do tempo t, em hora, pôde ser expressa por $T(t) = 900 - 25 \cdot 2^{t}$. No instante t = 0, a amostra apresentava um tipo de estrutura representada genericamente por A. Quando a temperatura atingiu 850 °C, a estrutura da amostra passou a ser do tipo B. A partir desse instante, quando a temperatura caiu mais 150 °C, a estrutura da amostra passou a ser do tipo C e assim permaneceu até a conclusão do processo de resfriamento, que se deu com a temperatura de 100 °C.
+
+O intervalo de tempo, em hora, durante o qual a amostra permaneceu com a estrutura do tipo B é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 2.
+  \item 3.
+  \item 4.
+  \item 5.
+\end{enumerate}
+\label{qe51}
+\end{blocoquestao}
+
+% ===== Questão 52 - [Poliedro/02/2022] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q145/02/2022]}}\label{qs52}
+\begin{center}\textbf{Antibióticos: evite cinco erros comuns}\end{center}
+
+\begin{center}\textbf{que prejudicam o tratamento}\end{center}
+
+[...] Não tomar o remédio no horário certo
+
+O intervalo entre as doses é calculado de acordo com a chamada meia-vida do remédio – tempo que leva para que a concentração da droga no organismo seja reduzida pela metade. Uma dose ingerida antes da hora pode causar intoxicação ou, simplesmente, pode não ser absorvida pelo organismo.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://www.uol.com.br\textgreater{}. Acesso em: 23 nov. 2021. (Adaptado)\end{flushright}
+
+Sabe-se que a absorção de determinado medicamento ocorre de acordo com um modelo exponencial. Considere que, 40 minutos após a ingestão desse medicamento, a quantidade da substância presente no organismo seja de 21 mg e que, 220 minutos após a ingestão, ainda restem 5{,}25 mg da substância no organismo.
+
+Nessas condições, o tempo de meia-vida, em minuto, desse medicamento é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 25.
+  \item 45.
+  \item 90.
+  \item 130.
+  \item 180.
+\end{enumerate}
+\label{qe52}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 53 - [SAS/04/2022] - Questão 165 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q165/04/2022]}}\label{qs53}
+Como decorrência da Lei de Boyle, comprova-se que a pressão atmosférica a uma altitude h, em km, pode ser descrita pela função exponencial p(h) = $p_{0}$ $\cdot$ e$^{-\alpha h}$, em que $p_{0}$ é a pressão atmosférica ao nível do mar, em atm; $\alpha$ é uma constante; e e, o número de Euler.
+
+Considere que a pressão atmosférica, ao nível do mar, é de 1 atm e que, para cada quilômetro acima desse nível, a pressão diminui 10\%.
+
+\begin{flushright}\footnotesize Disponível em: https://uenf.br. Acesso em: 10 mar. 2022. (adaptado)\end{flushright}
+
+Caso necessário, utilize ln 0{,}9 = –0{,}11 e ln 0{,}1 = –2{,}30. Dessa forma, qual é o valor aproximado da constante $\alpha$?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}04
+  \item 0{,}11
+  \item 0{,}90
+  \item 2{,}30
+  \item 2{,}72
+\end{enumerate}
+\label{qe53}
+\end{blocoquestao}
+
+% ===== Questão 54 - [SAS/05/2022] - Questão 162 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q162/05/2022]}}\label{qs54}
+Em determinada indústria de produtos alimentícios, foi realizada uma análise, e verificou-se que a produção mensal é dada por N(t) = 20 $\cdot$ 2$^{1,5t}$, em que N representa o número de unidades produzidas, em milhar de unidade, e t representa o tempo, em hora, transcorrido desde o início da análise.
+
+Nessas condições, quantas unidades foram produzidas após 4 horas do início da análise?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2\,560
+  \item 1\,280
+  \item 640
+  \item 64
+  \item 40
+\end{enumerate}
+\label{qe54}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 55 - [SAS/06/2022] - Questão 169 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q169/06/2022]}}\label{qs55}
+Um cuidado da indústria de produtos químicos é garantir a segurança a quem os utiliza. Certa indústria está desenvolvendo um novo produto, e a proposta é de que, havendo contato com o corpo humano, seja possível garantir que dois terços do total absorvido sejam eliminados pelo próprio organismo a cada dois dias. Dessa forma, na absorção de uma quantidade $Q_{0}$, em mg, desse produto, a quantidade Q, também em mg, presente no organismo após n dias do contato será dada pela função $Q(n) = Q_{0} \cdot 3^{-\frac{n}{2}}$.
+
+Seguindo essa condição, a indústria desenvolveu cinco protótipos do produto, a fim de realizar testes laboratoriais simultaneamente e decidir qual seria lançado de forma oficial. A tabela a seguir exibe parte dos registros desses testes, indicando as quantidades utilizadas em cada interação ($Q_{0}$) e os valores $Q_{S}$, que são as “quantidades seguras” estabelecidas para cada protótipo, ou seja, os valores de concentração no organismo a partir dos quais não há mais perigo à saúde de uma pessoa intoxicada.
+
+\begin{center}
+{\small\setlength{\tabcolsep}{3pt}\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+\hline
+\textbf{Protótipo} & \textbf{Quantidade utilizada na interação ($Q_{0}$)} & \textbf{Quantidade segura ($Q_{S}$)} & $\boldsymbol{\dfrac{Q_{0}}{Q_{S}}}$ \\ \hline
+X & 729 mg & 9 mg & 81 \\ \hline
+Y & 2\,187 mg & 3 mg & 729 \\ \hline
+Z & 6\,561 mg & 243 mg & 27 \\ \hline
+W & 19\,683 mg & 81 mg & 243 \\ \hline
+T & 59\,049 mg & 729 mg & 81 \\ \hline
+\end{tabularx}}
+\end{center}
+
+Sabe-se que a indústria escolherá para lançamento o protótipo que apresentou, nos testes, o menor número de dias necessários para as substâncias tóxicas no organismo serem reduzidas à quantidade segura estabelecida. O protótipo escolhido para o lançamento do novo produto deve ser o
+
+\begin{enumerate}[label=\Alph*)]
+  \item X.
+  \item Y.
+  \item Z.
+  \item W.
+  \item T.
+\end{enumerate}
+\label{qe55}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 56 - [Somos/04/2022] - Questão 147 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q147/04/2022]}}\label{qs56}
+\begin{center}\textbf{PIB acumulou alta de 0{,}5\% no}\end{center}
+
+\begin{center}\textbf{primeiro trimestre de 2019}\end{center}
+
+Comparado a igual período de 2018, o PIB avançou 0{,}5\% no primeiro trimestre de 2019. O valor adicionado a preços básicos teve variação positiva de 0{,}5\% e os Impostos sobre Produtos Líquidos de Subsídios avançaram em 0{,}1\%.
+
+A agropecuária registrou variação negativa em relação a igual período do ano anterior. Este resultado se explica, principalmente, pelo desempenho de produtos da lavoura com safra relevante no primeiro trimestre e pela produtividade, visível na estimativa de variação da quantidade produzida vis-à-vis a área plantada.
+
+A indústria teve retração. A maior queda foi nas indústrias extrativas, puxada principalmente pelo recuo da extração de minérios ferrosos. Houve queda também na construção, a vigésima consecutiva da atividade.
+
+A indústria de transformação teve retração, influenciada, principalmente, pela queda da fabricação de equipamentos de transportes; indústria farmacêutica; fabricação de máquinas e equipamentos e fabricação de produtos alimentícios.
+
+\begin{flushright}\footnotesize Disponível em: www.agenciadenoticias.ibge.gov.br. Acesso em: 2 jun. 2019.\end{flushright}
+
+Sejam $P_{i}$ o valor do PIB brasileiro no início de 2019 e $P_{f}$ o valor do PIB brasileiro ao final de n trimestres, e considerando que a taxa de variação do PIB seja a mesma e permaneça constante durante os n trimestres, a função que modela o PIB brasileiro ao final dos n trimestres é dada por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $P_{f}=(0{,}995)^{n}\cdot P_{i}$
+  \item $P_{f}=0{,}995n-P_{i}$
+  \item $P_{f}=(1{,}005)\cdot n\cdot P_{i}$
+  \item $P_{f}=1{,}005n+P_{i}$
+  \item $P_{f}=(1{,}005P_{i})\cdot n$
+\end{enumerate}
+\label{qe56}
+\end{blocoquestao}
+
+% ===== Questão 57 - [Somos/06/2022] - Questão 164 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q164/06/2022]}}\label{qs57}
+Em 14 de abril de 1965, o fundador da Intel, o norte-americano Gordon Moore, publicou, na revista Electronics Magazine, um artigo sobre o aumento da capacidade de processamento dos computadores.
+
+Moore achava que o crescimento seria constante, mas não cravou um período no artigo Cramming more components onto integrated circuits (Comprimindo mais componentes em circuitos integrados). Não se sabe bem por que – nem por quem –, mas o artigo acabou resumido na frase “a capacidade de processamento dos computadores dobra a cada 18 meses”, que ficou conhecida como a Lei de Moore.
+
+\begin{flushright}\footnotesize Disponível em: www.agencia.fapesp.br. Acesso em: 8 fev. 2020 (adaptado).\end{flushright}
+
+Sendo a função y(x) a capacidade de processamento dos computadores, que inicialmente possuíam seus processamentos iguais a uma unidade, e a variável x o tempo em meses, como a Lei de Moore poderia ser representada na forma de função y(x)?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $y(x)=\dfrac{2x}{18}$
+  \item $y(x)=\left(\dfrac{x}{18}\right)^{2}$
+  \item $y(x)=2^{\frac{x}{18}}$
+  \item $y(x)=\dfrac{x}{18}+2$
+  \item $y(x)=\log 2^{\frac{x}{18}}$
+\end{enumerate}
+\label{qe57}
+\end{blocoquestao}
+
+% ===== Questão 58 - [Bernoulli/06/2021] - Questão 143 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q143/06/2021]}}\label{qs58}
+Um pesquisador estava analisando o crescimento de uma população de bactérias e calculou que a quantidade, em bilhão, dessa população no decorrer dos dias era dada pela função $f(x)=2^x+\left(\dfrac{1}{2}\right)^x+3$, em que x representa o dia de observação, ou seja, $x=1$ é o primeiro dia de observação, $x=2$ é o segundo dia, e assim sucessivamente.
+
+Segundo o cálculo desse pesquisador, no quarto dia de observação, a quantidade aproximada, em bilhão, de bactérias nessa população era
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3.
+  \item 16.
+  \item 19.
+  \item 52.
+  \item 260.
+\end{enumerate}
+\label{qe58}
+\end{blocoquestao}
+% ===== Questão 59 - [Bernoulli/07/2021] - Questão 138 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q138/07/2021]}}\label{qs59}
+Poço artesiano é um poço vertical e profundo que é feito no solo para fins de extração de água. Eles são construídos com perfuradoras, que são máquinas que perfuram o solo e que precisam ser trocadas de acordo com o tipo de solo ou a profundidade do poço, características que influenciam também no tempo de perfuração.
+
+Para a perfuração de um determinado poço artesiano que terá 622 m de profundidade, os técnicos responsáveis estimaram que a profundidade de perfuração diária será dada pela função $P(t)=110+2^t$, sendo t em dias.
+
+Segundo essa estimativa, o número de dias necessários para que a perfuração seja concluída é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 7.
+  \item 8.
+  \item 9.
+  \item 10.
+  \item 11.
+\end{enumerate}
+\label{qe59}
+\end{blocoquestao}
+% ===== Questão 60 - [Bernoulli/07/2021] - Questão 156 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q156/07/2021]}}\label{qs60}
+Um professor de Matemática, depois de analisar as interações nas redes sociais de um grupo de alunos, elaborou uma fórmula que apresenta o provável número de pessoas (P) que interagirão com uma publicação em função do número de contatos do aluno (N) e do horário da postagem (H). Na tabela a seguir, são apresentados os dados referentes à última publicação de cinco alunos.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Aluno} & \textbf{Número de contatos (N)} & \textbf{Horário da postagem (H)} \\ \hline
+André & 1,000 & 23 \\ \hline
+Bruno & 1,200 & 15 \\ \hline
+Cássio & 2,000 & 7 \\ \hline
+Douglas & 2,500 & 11 \\ \hline
+Edson & 3,000 & 5 \\ \hline
+\end{tabular}
+\end{center}
+
+A fórmula elaborada pelo professor é $P=0{,}15N\cdot2^{\frac{H+1}{12}}$, considerando que o horário de postagem varia de 0 a 23 horas e que $\sqrt[3]{16}\cong2{,}5$, $\sqrt[3]{4}\cong1{,}6$, $\sqrt{2}\cong1{,}4$.
+
+O aluno que obteve o maior número de interações em sua publicação foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item André.
+  \item Bruno.
+  \item Cássio.
+  \item Douglas.
+  \item Edson.
+\end{enumerate}
+\label{qe60}
+\end{blocoquestao}
+% ===== Questão 61 - [Bernoulli/07/2021] - Questão 161 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q161/07/2021]}}\label{qs61}
+Um \textit{e-commerce}, isto é, loja que vende seus produtos pela internet, decidiu investir diariamente em propagandas patrocinadas nas redes sociais para aumentar as suas vendas. A partir desse investimento, o gerente dessa loja percebeu que, a cada real a mais que era investido por dia, a quantidade de produtos vendidos naquele dia crescia conforme a função $f(x)=2^x$, em que x se refere ao valor investido no dia.
+
+Segundo as informações, no dia em que essa loja investiu R\$ 10{,}00 em propagandas patrocinadas nas redes sociais, qual foi a quantidade de produtos vendidos?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12
+  \item 20
+  \item 100
+  \item 512
+  \item 1,024
+\end{enumerate}
+\label{qe61}
+\end{blocoquestao}
+% ===== Questão 62 - [Bernoulli/07/2021] - Questão 175 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q175/07/2021]}}\label{qs62}
+Em um laboratório, 5,120 insetos transmissores de doenças foram submetidos a testes de um novo inseticida. De acordo com os resultados, os cientistas encontraram um modelo matemático que apresentava o número de insetos vivos em função do tempo, após a aplicação do inseticida, dado pela fórmula $N(t)=C\cdot B^t$, em que t é o tempo em minutos após a aplicação do pesticida, e C e B são constantes positivas relacionadas ao inseticida aplicado.
+
+Após algumas análises, os cientistas definiram que o tempo em que o ambiente deveria ficar fechado e isolado após a aplicação desse inseticida, para não ocorrer reações alérgicas nas pessoas ou animais domésticos próximos, é o mesmo tempo para que, segundo o modelo matemático, fiquem vivos menos de 10 insetos após a aplicação do produto.
+
+Sabendo que, pelo modelo matemático, dois minutos após a aplicação desse inseticida, 25\% dos insetos permaneceram vivos, qual deve ser o tempo de espera t, em minuto, seguro para utilização do ambiente após a aplicação do inseticida?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $t>8$
+  \item $t\le8$
+  \item $t<9$
+  \item $t>9$
+  \item $t\le9$
+\end{enumerate}
+\label{qe62}
+\end{blocoquestao}
+% ===== Questão 63 - [Poliedro/03/2021] - Questão 158 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q158/03/2021]}}\label{qs63}
+Dois veículos, A e B, trafegam em uma mesma rodovia, em sentidos contrários. O veículo A parte com velocidade inicial maior e está desacelerando, por conta de um trecho sinuoso da pista. Já o veículo B, que está saindo desse mesmo trecho, parte com velocidade inicial menor e está acelerando. As respectivas velocidades dos veículos, $v_A$ e $v_B$, são expressas, em metro por minuto, de acordo com as funções $v_A(t)=715+2^{8-t}$ e $v_B(t)=725-2^{6-t}$, em que t representa o tempo, em minuto, contado desde a partida de ambos os veículos.
+
+O tempo decorrido, em minuto, até que os dois veículos atinjam a mesma velocidade é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 7{,}5.
+  \item 7{,}0.
+  \item 6{,}0.
+  \item 5{,}0.
+  \item 4{,}5.
+\end{enumerate}
+\label{qe63}
+\end{blocoquestao}
+% ===== Questão 64 - [Poliedro/05/2021] - Questão 156 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q156/05/2021]}}\label{qs64}
+Um tratamento de saúde experimental realizado em determinado país utiliza diversos medicamentos importados. Em função disso, devido a uma forte desvalorização da moeda local, o custo do tratamento aumentou de forma exponencial, o que pôde ser percebido por uma pessoa ao longo dos anos durante os quais ela realizou esse tratamento.
+
+Sejam C e t, respectivamente, o custo do tratamento e o respectivo ano de realização por essa pessoa, com t inteiro e não negativo. Assim, a expressão que fornece C em função de t é dada por $C(t)=a\cdot 2^{b+ct}$. Além disso, sabe-se que, no início do tratamento, correspondente a t = 0, o custo foi de 7,500 unidades monetárias (u.m.). Dois anos depois, o custo passou a ser de 15,000 u.m.
+
+Quatro anos após o custo do tratamento atingir 15,000 u.m., essa pessoa passou a pagar, pelo mesmo tratamento, o valor, em u.m., de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 30,000.
+  \item 45,000.
+  \item 60,000.
+  \item 75,000.
+  \item 120,000.
+\end{enumerate}
+\label{qe64}
+\end{blocoquestao}
+% ===== Questão 65 - [Somos/04/2021] - Questão 141 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q141/04/2021]}}\label{qs65}
+\begin{center}\textbf{Consequências da tragédia de Chernobyl persistem mesmo após 25 anos}\end{center}
+
+O acidente em Chernobyl lançou na atmosfera grande quantidade de césio 137 (Cs137), elemento radioativo que apresenta risco à saúde quando liberado para o meio ambiente, cuja meia-vida é de, aproximadamente, 30 anos. Chamamos de meia-vida o tempo que o elemento radioativo leva para desintegrar metade de sua massa radioativa.
+
+A lei de decaimento radioativo pode ser expressa por $M_t=M_0\cdot e^{-\lambda t}$, em que $M_t$ representa a massa radioativa no estado atual, $M_0$ a massa radioativa no estado inicial, e a constante de Euler, $\lambda$ a constante de decaimento do material e t o tempo em anos após o estado inicial.
+
+\begin{flushright}\footnotesize Disponível em: www.dw.com. Acesso em: 20 jan. 2019.\end{flushright}
+
+Considere $e=2$.
+
+Qual é o valor da constante de decaimento do Cs137?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $-30$
+  \item $-\dfrac{5}{6}$
+  \item $-\dfrac{1}{30}$
+  \item $\dfrac{1}{30}$
+  \item 30
+\end{enumerate}
+\label{qe65}
+\end{blocoquestao}
+% ===== Questão 66 - [SAS/01/2021] - Questão 175 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q175/01/2021]}}\label{qs66}
+Para lançar um novo produto no mercado, uma empresa contratou uma equipe comercial para desenvolver uma estratégia de \textit{marketing} visando divulgar a marca da empresa e impulsionar as vendas do novo produto. De acordo com a estratégia apresentada pela equipe comercial, a quantidade de unidades vendidas do novo produto, em milhar, é dada em função do dia d da campanha por $Q(d)=\dfrac{50}{2^{0{,}1d^2-2d+7}}+20$.
+
+De acordo com a estratégia apresentada, a quantidade máxima de unidades do novo produto que poderão ser vendidas em um único dia é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 300,000.
+  \item 320,000.
+  \item 420,000.
+  \item 450,000.
+  \item 470,000.
+\end{enumerate}
+\label{qe66}
+\end{blocoquestao}
+% ===== Questão 67 - [SAS/03/2021] - Questão 174 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q174/03/2021]}}\label{qs67}
+Um estudo desenvolvido na UFMG (Universidade Federal de Minas Gerais) descobriu uma nova espécie fóssil de peixe-boi que viveu há, aproximadamente, 40{,}11 mil anos no território onde hoje fica o estado de Rondônia.
+
+Mas como os cientistas conseguem determinar a idade de um fóssil ou artefato antigo? Para esse objetivo, tem-se o caso do carbono-14, comumente utilizado para determinar a idade de materiais orgânicos e que tem o nitrogênio como produto do seu decaimento.
+
+``Vamos imaginar uma quantidade de 30 g desse material. Após os primeiros 5,730 anos, que é a meia-vida dele, teríamos 15 g de carbono-14. Depois de mais 5,730 anos, esses 15 g seriam 7{,}5 g. Passados mais 5,730 anos, seriam 3{,}75 g, e assim por diante. Nesse caso, o crítico é ter instrumentos que possam medir os vestígios do carbono-14, mas a sua análise pode determinar a idade de amostras de cerca de 70 mil anos'', afirma um professor da UFMG.
+
+\begin{flushright}\footnotesize Disponível em: https://www.uol.com.br. Acesso em: 12 jan. 2020. (adaptado)\end{flushright}
+
+Considerando que o estudo referente ao peixe-boi, citado na reportagem, tenha utilizado a datação por carbono-14, o percentual desse isótopo ainda existente no fóssil deveria ser de, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}8\%.
+  \item 1{,}3\%.
+  \item 3{,}5\%.
+  \item 7{,}0\%.
+  \item 7{,}1\%.
+\end{enumerate}
+\label{qe67}
+\end{blocoquestao}
+% ===== Questão 68 - [SAS/04/2021] - Questão 164 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q164/04/2021]}}\label{qs68}
+Um dos primeiros modelos matemáticos elaborados para descrever o crescimento de uma população foi o modelo de Malthus, que parte do pressuposto de que o número de indivíduos em um determinado instante t é proporcional ao quanto a população aumentou (ou diminuiu) do instante anterior para o atual.
+
+\begin{flushright}\footnotesize Disponível em: http://www.rc.unesp.br. Acesso em: 24 fev. 2021. (adaptado)\end{flushright}
+
+Considere que o crescimento de certa população de bactérias é descrito de acordo com o modelo de Malthus e que o número (N) de bactérias dessa população, após t meses, é dado por $N(t)=250\cdot3^{\frac{t}{3}}$.
+
+Nesse contexto, após quantos meses o número de bactérias dessa população será 2,250?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2
+  \item 3
+  \item 5
+  \item 6
+  \item 9
+\end{enumerate}
+\label{qe68}
+\end{blocoquestao}
+% ===== Questão 69 - [SAS/05/2021] - Questão 167 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q167/05/2021]}}\label{qs69}
+Em determinado município, o número de infectados (I) por certa doença é dado pela relação $I(t)=k_0\cdot n^t$, sendo $k_0$ o número inicial de infectados e t o tempo, em dia, após a contaminação dos indivíduos do grupo inicial. Nesse município, um casal testou positivo para essa doença. Sabe-se que, quando ações para impedir a contaminação não são tomadas, cada doente infecta o maior número possível de indivíduos, calculado com base em dados anteriores. De acordo com esses dados, cada doente infecta de dois a três outros indivíduos, aproximadamente.
+
+Se nenhuma providência tivesse sido tomada, o número de indivíduos infectados, após uma semana da contaminação do casal, seria de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4,374.
+  \item 2,187.
+  \item 1,221.
+  \item 610.
+  \item 384.
+\end{enumerate}
+\label{qe69}
+\end{blocoquestao}
+% ===== Questão 70 - [SAS/06/2021] - Questão 164 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q164/06/2021]}}\label{qs70}
+Avaliando o mercado financeiro durante o ano de 2020, um investidor observou que o valor médio mensal (V), em real, de um lote de ações de duas empresas, A e B, podia ser modelado por meio das funções $V_A(t)=4^t+20$ e $V_B(t)=6\cdot2^t+36$, em que t = 1 corresponde ao mês de janeiro, t = 2 ao mês de fevereiro e assim sucessivamente.
+
+Com base na análise desse investidor, o mês em que os lotes de ações dessas duas empresas tiveram o mesmo valor médio foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item março.
+  \item abril.
+  \item maio.
+  \item junho.
+  \item agosto.
+\end{enumerate}
+\label{qe70}
+\end{blocoquestao}
+% ===== Questão 71 - [Bernoulli/05/2020] - Questão 158 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q158/05/2020]}}\label{qs71}
+Se colocarmos 1 L de água a 80 °C num recipiente aberto e estivermos em um inverno rigoroso com temperatura ambiente de 0 °C, vemos que a temperatura vai gradativamente aproximando-se da temperatura ambiente, conforme mostra o gráfico.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/Bernoulli-05-2020-q158-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: www.if.ufrgs.br. Acesso em: 2 jan. 2020 (Adaptação).\end{flushright}
+
+Considere uma escala A de temperatura que é dada somando 20 unidades à escala Celsius.
+
+Por quanto tempo a água a 80 °C ficará esfriando até que a temperatura na escala A seja 25 °A?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 7 min
+  \item 10 min
+  \item 13 min
+  \item 20 min
+  \item 27 min
+\end{enumerate}
+\label{qe71}
+\end{blocoquestao}
+% ===== Questão 72 - [SAS/02/2020] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q148/02/2020]}}\label{qs72}
+\begin{center}\textbf{Beta HCG: o que o exame revela sobre a gravidez}\end{center}
+
+O beta HCG consiste em uma fração do hormônio que recebeu o nome de gonadotrofina coriônica humana. [...] Ele atua na implantação do embrião, além de ter um papel preponderante na manutenção da gestação. Por se tratar do único hormônio exclusivo da gravidez, a presença dele na urina ou no sangue é capaz de revelar essa condição com elevado índice de acerto.
+
+\begin{flushright}\footnotesize TOLEDO, Adriana. Beta HCG: o que o exame revela sobre a gravidez. \textit{Crescer}, 26 out. 2015. Disponível em: https://revistacrescer.globo.com. Acesso em: 26 set. 2019. (adaptado)\end{flushright}
+
+No início de uma gestação, os níveis do hormônio HCG (medidos em $\mu$L/mL) podem ser modelados por meio da função exponencial $f(x) = a \cdot b^x$, em que $x$ é o número de dias após a ovulação, e as constantes $a$ e $b$ são números positivos que variam conforme cada mulher.
+
+Considere que uma gestante coletou, a partir de seus exames médicos, os dados mostrados na tabela.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Dias após a ovulação} & \textbf{Níveis de HCG, em $\mu$L/mL} \\ \hline
+15 & 80 \\ \hline
+18 & 270 \\ \hline
+\end{tabular}
+\end{center}
+
+Para a função que descreve os níveis de HCG dessa gestante, o valor da constante $b$ é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{16}{3}$
+  \item $\dfrac{3}{2}$
+  \item $\dfrac{9}{8}$
+  \item $\dfrac{8}{9}$
+  \item $\dfrac{2}{3}$
+\end{enumerate}
+\label{qe72}
+\end{blocoquestao}
+% ===== Questão 73 - [SAS/03/2020] - Questão 140 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q140/03/2020]}}\label{qs73}
+Uma pessoa com infecção aguda das vias urinárias ingeriu um comprimido com 3 g de determinado medicamento, conforme indicação médica. Sabe-se que esse medicamento é eliminado pelo organismo à razão de um quarto da quantidade existente a cada 5 horas.
+
+A função que relaciona a quantidade Q, em miligrama, desse medicamento no organismo \textit{t} horas após a ingestão é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $Q(t)=3\cdot(0{,}75)^{0{,}2t}$
+  \item $Q(t)=3\cdot(1-0{,}25t)$
+  \item $Q(t)=3\,000\cdot(0{,}75)^{t}$
+  \item $Q(t)=3\,000\cdot(0{,}75)^{0{,}2t}$
+  \item $Q(t)=3\,000\cdot(0{,}75)^{5t}$
+\end{enumerate}
+\label{qe73}
+\end{blocoquestao}
+% ===== Questão 74 - [SAS/04/2020] - Questão 164 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q164/04/2020]}}\label{qs74}
+A cafeína é um estimulante do sistema nervoso central que ocorre naturalmente em 60 espécies de plantas e é usada em diversos alimentos, bebidas e medicamentações. Em adultos saudáveis, a meia-vida da cafeína, ou seja, o tempo necessário para que o corpo elimine metade da quantidade ingerida desse estimulante, é de, aproximadamente, 5 horas.
+\begin{flushright}\footnotesize MANDAL, Ananya. Farmacologia da cafeína. \textit{New Medical}. 26 fev. 2019. Disponível em: https://www.news-medical.net. Acesso em: 31 jan. 2020. (adaptado)\end{flushright}
+
+Considerando que um adulto saudável tenha ingerido 400 mg de cafeína em um determinado dia, o tempo necessário, em hora, para que a quantidade ingerida seja reduzida a 25 mg é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4.
+  \item 16.
+  \item 20.
+  \item 40.
+  \item 80.
+\end{enumerate}
+\label{qe74}
+\end{blocoquestao}
+% ===== Questão 75 - [SAS/07/2020] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q168/07/2020]}}\label{qs75}
+Durante um experimento controlado, dois líquidos, A e B, inicialmente em temperaturas diferentes, foram postos em contato, e suas temperaturas, T$_A$ e T$_B$, variaram em função do tempo (t) até que os dois líquidos atingissem o equilíbrio térmico, conforme ilustra o gráfico a seguir.
+
+\begin{center}
+  \includegraphics[width=0.45\linewidth]{figuras/SAS-07-2020-q168-enunciado.png}
+\end{center}
+
+O instante, em hora, em que ocorreu o equilíbrio térmico foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}6.
+  \item 2{,}7.
+  \item 5{,}0.
+  \item 6{,}0.
+  \item 7{,}0.
+\end{enumerate}
+\label{qe75}
+\end{blocoquestao}
+% ===== Questão 76 - [SAS/03/2019] - Questão 169 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q169/03/2019]}}\label{qs76}
+\begin{center}\textbf{Governo abrirá consulta para novas normativas de qualidade para lácteos}\end{center}
+
+Para a contagem bacteriana total (CBT) -- que detecta o nível de contaminação do leite por bactérias e consequentemente sua qualidade --, a contagem máxima permitida permanecerá em 300 mil UFC/mL, ou seja, unidades formadoras de colônias por mililitro de leite.
+
+\begin{flushright}\footnotesize Disponível em: https://revistagloborural.globo.com. Acesso em: 30 nov. 2018.\end{flushright}
+
+Em determinado momento, amostras laboratoriais revelaram que em 1 mL de leite havia 9,375 UFC. Após uma maior observação da amostra, concluiu-se que a população das unidades de bactérias formadoras de colônia dobrava a cada 20 minutos.
+
+Após quanto tempo a população de UFC presentes nessa amostra alcançou a contagem máxima permitida pela CBT?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1 hora.
+  \item 1 hora e 20 minutos.
+  \item 1 hora e 40 minutos.
+  \item 2 horas.
+  \item 2 horas e 40 minutos.
+\end{enumerate}
+\label{qe76}
+\end{blocoquestao}
+% ===== Questão 77 - [Poliedro/01/2018] - Questão 70 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q70/01/2018]}}\label{qs77}
+Certo sistema de plano de saúde determina a mensalidade ($m$) de seus associados de acordo com a idade ($i$, em anos completos), segundo a equação $m(i)=m_0\cdot(1{,}01)^i$, em que $m_0$ é um valor base para o cálculo.
+
+Sr. Onofre tem 40 anos e paga 100{,}00 unidades monetárias (u.m.) de mensalidade por sua esposa, que tem 38 anos.
+
+Assim, o Sr. Onofre paga ao sistema de plano de saúde, por ele e pela esposa, um valor total de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 202{,}01 u.m.
+  \item 202{,}10 u.m.
+  \item 203{,}01 u.m.
+  \item 203{,}10 u.m.
+  \item 204{,}00 u.m.
+\end{enumerate}
+\label{qe77}
+\end{blocoquestao}
+% ===== Questão 78 - [Poliedro/01/2018] - Questão 90 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q90/01/2018]}}\label{qs78}
+Para realizar alguns investimentos, um casal decidiu analisar determinada taxa do mercado financeiro. Inicialmente, essa taxa era de 50\%, mas, devido a problemas macroeconômicos, após uma semana, o valor passou a ser 25\%. Sabe-se que a taxa cai, exponencialmente, segundo a lei $T(x)=a\cdot b^x$, na qual $x$ é o tempo em semanas.
+
+Supondo que o cenário econômico não se altere nos próximos meses, após quantas semanas, a partir da análise inicial, a taxa estará em 6{,}25\%?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2
+  \item 3
+  \item 4
+  \item 5
+  \item 6
+\end{enumerate}
+\label{qe78}
+\end{blocoquestao}
+% ===== Questão 79 - [Poliedro/03/2018] - Questão 58 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q58/03/2018]}}\label{qs79}
+Certa bactéria está causando uma epidemia em determinada região. Para encontrar um antibiótico adequado ao combate dessa bactéria, os biólogos de um laboratório estão estudando o crescimento de uma cultura da espécie em questão. Durante o estudo, concluiu-se que a quantidade de bactérias pode ser expressa por uma função definida por $q(t) = N \cdot 2^{kt}$, em que t é o tempo, em horas, contado a partir do início do estudo ($t = 0$), e $q(t)$ é a quantidade de bactérias na cultura, em milhares de bactérias, no instante t. O gráfico e a tabela a seguir estão relacionados à função $q(t)$.
+
+\begin{center}
+  \includegraphics[width=0.4\linewidth]{figuras/Poliedro-03-2018-q58-enunciado.png}
+\end{center}
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{t (horas)} & \textbf{q(t)} \\ \hline
+0 & 50 \\ \hline
+3 & 204,800 \\ \hline
+4 & 3,276,800 \\ \hline
+7 & 13,421,772,800 \\ \hline
+\end{tabular}
+\end{center}
+
+A quantidade de bactérias após exatamente 2 horas do início do estudo da cultura, em milhares de bactérias, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 800.
+  \item 3,200.
+  \item 12,800.
+  \item 68,283.
+  \item 136,550.
+\end{enumerate}
+\label{qe79}
+\end{blocoquestao}
+% ===== Questão 80 - [Poliedro/03/2018] - Questão 79 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q79/03/2018]}}\label{qs80}
+A população de uma dada cidade em área de conflitos armados sofre decréscimo exponencial de sua população a uma taxa constante de 10\% ao ano. No momento do início do conflito, a cidade possuía 10,000 habitantes. Sabe-se que, a cada ano, o número de habitantes dessa cidade pode ser calculado pela equação exponencial $P(t) = 0{,}9^t \cdot 10,000$, com t representando o número de anos decorridos a partir do início do conflito, e P a população, em número de habitantes.
+
+Com base nos dados, pode-se afirmar que, quatro anos após o início do conflito, a população dessa cidade, em número de habitantes, será de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 9,000.
+  \item 8,100.
+  \item 7,290.
+  \item 6,561.
+  \item 5,905.
+\end{enumerate}
+\label{qe80}
+\end{blocoquestao}
+% ===== Questão 81 - [Poliedro/04/2018] - Questão 89 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q89/04/2018]}}\label{qs81}
+Autoridades ambientais especialistas no estudo de uma determinada espécie, representada aqui genericamente por A, estão preocupadas com o crescimento de certa espécie predadora, representada genericamente por B. Esta espécie predadora tem praticamente triplicado de população a cada 10 anos, conforme os dados coletados por um instituto de meio ambiente. Tendo isso em vista, considere os dados a seguir:
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Ano} & \textbf{População aproximada (em milhares)} \\ \hline
+1990 & 1 \\ \hline
+2000 & 3 \\ \hline
+2010 & 9 \\ \hline
+\end{tabular}
+\end{center}
+
+Considere que, em virtude dos efeitos no ecossistema que são causados pelo crescimento exagerado do predador, o instituto, em 2030, liberará a caça da espécie B, fazendo com que, a partir desse ano, o crescimento populacional passe a duplicar a cada 30 anos.
+
+Assim, em 2390, espera-se que a população da espécie predadora seja, em milhares, de
+
+\begin{enumerate}[label=\Alph*)]
+  \item $648 \cdot 2^6$.
+  \item $648 \cdot 2^7$.
+  \item $648 \cdot 2^8$.
+  \item $648 \cdot 2^9$.
+  \item $648 \cdot 2^{10}$.
+\end{enumerate}
+\label{qe81}
+\end{blocoquestao}
+% ===== Questão 82 - [SAS/01/2018] - Questão 139 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q139/01/2018]}}\label{qs82}
+\begin{center}\textbf{A curva do esquecimento}\end{center}
+
+No final do século XIX, o psicólogo alemão Hermann Ebbinghaus fez uma série de estudos sobre a memória humana. Uma das suas descobertas mais importantes foi ``a curva do esquecimento'', que descreve a perda exponencial de informação que segue a aquisição de informação.
+
+\begin{flushright}\footnotesize A CURVA do esquecimento. \textit{Zinplez}, 5 fev. 2015. Disponível em: http://www.zinplez.com/. Acesso em: 14 nov. 2017. (adaptado)\end{flushright}
+
+Com base na curva do esquecimento de Ebbinghaus, criou-se um modelo matemático para estimar o percentual $P$ da quantidade de informação que permanece na memória decorrido um período de tempo $t$ após sua aquisição. O modelo é descrito pela função
+\[P(t)=0{,}9\cdot 10^{-kt}+0{,}1,\]
+sendo $k$ uma constante positiva.
+
+O gráfico que melhor descreve a função $P$ da curva do esquecimento de Ebbinghaus é
+
+\begin{center}
+\begin{tabular}{ccc}
+\textbf{A)} \includegraphics[height=2.4cm]{figuras/SAS-01-2018-q139-alternativaA.png} & \textbf{B)} \includegraphics[height=2.4cm]{figuras/SAS-01-2018-q139-alternativaB.png} & \textbf{C)} \includegraphics[height=2.4cm]{figuras/SAS-01-2018-q139-alternativaC.png} \\[1.2em]
+\textbf{D)} \includegraphics[height=2.4cm]{figuras/SAS-01-2018-q139-alternativaD.png} & \textbf{E)} \includegraphics[height=2.4cm]{figuras/SAS-01-2018-q139-alternativaE.png} & 
+\end{tabular}
+\end{center}
+\label{qe82}
+\end{blocoquestao}
+% ===== Questão 83 - [SAS/01/2018] - Questão 169 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q169/01/2018]}}\label{qs83}
+Ao estudar uma cultura de micro-organismos, um pesquisador observou que, uma hora após o início do estudo, a população era de 600 indivíduos. Três horas após essa primeira observação, a população passou a 75,000 indivíduos. O crescimento populacional dessa cultura é dado pela função $P(t)=P_0\cdot C^t$, em que $P(t)$ é a população $t$ horas após o início do estudo, $P_0$ é a população inicial e $C$ é a taxa de crescimento (constante positiva).
+
+O número de indivíduos na população inicial do estudo era
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5.
+  \item 20.
+  \item 120.
+  \item 125.
+  \item 500.
+\end{enumerate}
+\label{qe83}
+\end{blocoquestao}
+% ===== Questão 84 - [SAS/02/2018] - Questão 139 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q139/02/2018]}}\label{qs84}
+A densidade das paredes de alvenaria, que usam tijolos e cimento, diminui drasticamente a potência das ondas de rádio. Quando a espessura é muito grande ou existe uma série de obstáculos a vencer, o sinal simplesmente fica sem força em um determinado ponto [...].
+
+\begin{flushright}\footnotesize OS INIMIGOS do Wi-Fi. \textit{O Estado de S. Paulo}, 6 abr. 2009. Disponível em: <http://www.estadao.com.br>. Acesso em: 30 jan. 2018.\end{flushright}
+
+Sob certas condições, a intensidade do sinal de rádio fica reduzida à metade a cada 3 cm de parede de alvenaria que as ondas atravessam. Considere que $I_0$ representa a intensidade do sinal que incide na parede e $I$ representa a intensidade do sinal que emerge do outro lado.
+
+Para uma parede de alvenaria com $x$ centímetros de espessura, a expressão que fornece $I$ em função de $x$ e $I_0$ é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $I=\dfrac{1}{2}(I_0-3x)$
+  \item $I=\dfrac{1}{2}\left(I_0-\dfrac{x}{3}\right)$
+  \item $I=I_0-\dfrac{3x}{2}$
+  \item $I=I_0\cdot 2^{-3x}$
+  \item $I=I_0\cdot 2^{-\frac{x}{3}}$
+\end{enumerate}
+\label{qe84}
+\end{blocoquestao}
+% ===== Questão 85 - [SAS/05/2018] - Questão 167 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q167/05/2018]}}\label{qs85}
+Uma epidemia de virose atingiu uma pequena comunidade isolada, no norte do país, com apenas 500 habitantes. Um estudo modelou a quantidade P de infectados dessa população, por meio da função $P(t) = \dfrac{500}{1 + 8\cdot 2^{-t+1}}$, em que \textit{t} representa o tempo, medido em meses, decorrido após a identificação do primeiro infectado.
+
+As autoridades colocaram em prática um plano de ação que visa extinguir a presença do vírus antes que ele atinja 400 habitantes.
+
+Considerando o modelo descrito, o tempo máximo disponível, em meses, para que o plano tenha sucesso é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3.
+  \item 4.
+  \item 5.
+  \item 6.
+  \item 7.
+\end{enumerate}
+\label{qe85}
+\end{blocoquestao}
+% ===== Questão 86 - [SAS/02/2017] - Questão 129 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q129/02/2017]}}\label{qs86}
+Em setembro de 1987, ocorreu o acidente com o elemento radioativo césio-137, em Goiânia, no qual cerca de 19 gramas de cloreto de césio-137 (CsC$\ell$) foram expostos ao ambiente, causando a morte de centenas de pessoas.
+
+O decaimento radioativo dessa amostra de césio pode ser expresso pela relação $Q(t)=19\cdot\left(\dfrac{1}{2}\right)^{\frac{t-1\,987}{30}}$, em que $Q(t)$ é a quantidade, em gramas, de césio-137 no ano $t$.
+
+De acordo com essa relação, em 2017, a amostra de césio-137 exposta no acidente de Goiânia será
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}5\% da amostra original.
+  \item 2{,}0\% da amostra original.
+  \item 5{,}0\% da amostra original.
+  \item 9{,}5\% da amostra original.
+  \item 50\% da amostra original.
+\end{enumerate}
+\label{qe86}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Função Exponencial}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & A & 2 & C & 3 & E & 4 & B & 5 & B \\ \cline{1-10}
+6 & B & 7 & A & 8 & B & 9 & D & 10 & B \\ \cline{1-10}
+11 & C & 12 & D & 13 & C & 14 & C & 15 & E \\ \cline{1-10}
+16 & D & 17 & A & 18 & D & 19 & E & 20 & C \\ \cline{1-10}
+21 & C & 22 & D & 23 & E & 24 & B & 25 & B \\ \cline{1-10}
+26 & C & 27 & E & 28 & D & 29 & E & 30 & E \\ \cline{1-10}
+31 & C & 32 & B & 33 & C & 34 & E & 35 & D \\ \cline{1-10}
+36 & C & 37 & B & 38 & A & 39 & D & 40 & A \\ \cline{1-10}
+41 & D & 42 & C & 43 & D & 44 & E & 45 & C \\ \cline{1-10}
+46 & B & 47 & C & 48 & C & 49 & E & 50 & C \\ \cline{1-10}
+51 & B & 52 & C & 53 & B & 54 & B & 55 & C \\ \cline{1-10}
+56 & C & 57 & C & 58 & C & 59 & C & 60 & D \\ \cline{1-10}
+61 & E & 62 & D & 63 & D & 64 & C & 65 & D \\ \cline{1-10}
+66 & C & 67 & A & 68 & D & 69 & A & 70 & A \\ \cline{1-10}
+71 & D & 72 & B & 73 & D & 74 & C & 75 & C \\ \cline{1-10}
+76 & C & 77 & A & 78 & B & 79 & C & 80 & D \\ \cline{1-10}
+81 & D & 82 & A & 83 & C & 84 & E & 85 & D \\ \cline{1-10}
+86 & E \\ \cline{1-2}
+\end{longtable}
+
+
+\end{document}

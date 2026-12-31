@@ -1,0 +1,1479 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Poliedros - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Bernoulli/08/2026] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q180/08/2026]}}\label{qs1}
+A biblioteca nacional da Bielorrússia tem a parte superior com o formato de um poliedro que possui faces triangulares e faces quadradas. Na imagem está apresentada uma configuração na qual parte das faces quadrangulares foi iluminada.
+
+\begin{center}
+  \includegraphics[width=8.5cm]{figuras/Bernoulli-08-2026-q180-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https:/\allowbreak{}/\allowbreak{}archello.\allowbreak{}com/\allowbreak{}project/\allowbreak{}national-library-belarus.\allowbreak{} Acesso em: 24 jun. 2026.\end{flushright}
+
+Sabe-se que, tanto a vista frontal quanto a vista superior dessa estrutura, têm o mesmo formato e padrão de iluminação.
+
+Nessas condições, a quantidade de faces iluminadas no momento dessa configuração nessa biblioteca é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4.
+  \item 8.
+  \item 12.
+  \item 18.
+  \item 26.
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [Bernoulli/Extra I/2026] - Questão 158 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q158/Extra I/2026]}}\label{qs2}
+O modelo clássico da bola de futebol é baseado em um icosaedro truncado, um poliedro formado pela combinação de pentágonos e hexágonos. Na fabricação da bola, essas peças são costuradas entre si para formar o revestimento do objeto. Nesse modelo de poliedro, cada aresta corresponde, na prática, à costura que une dois lados das peças poligonais.
+
+O molde planificado do revestimento de uma bola e a forma final que ele assume após a montagem estão apresentados nas figuras a seguir:
+
+\begin{center}
+  \includegraphics[width=6.9cm]{figuras/Bernoulli-Extra-I-2026-q158-enunciado1.png}
+\end{center}
+
+\begin{center}
+  \includegraphics[width=4.6cm]{figuras/Bernoulli-Extra-I-2026-q158-enunciado2.png}
+\end{center}
+
+Qual é o número total de costuras necessárias para fabricar uma bola desse tipo?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 32
+  \item 60
+  \item 90
+  \item 120
+  \item 180
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+
+% ===== Questão 3 - [Poliedro/02/2026] - Questão 155 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q155/02/2026]}}\label{qs3}
+A forma geométrica de um troféu corresponde a um octaedro irregular ABCDEF seccionado a partir de um plano paralelo ao quadrado ABCD, a fim de gerar uma base com formato de polígono regular para esse objeto, como mostra a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=7.0cm]{figuras/Poliedro-02-2026-q155-enunciado.png}
+\end{center}
+
+Sabe-se que, no octaedro original, há somente dois comprimentos possíveis para as arestas, sendo $AE = BE = CE = DE$ as arestas de maior comprimento e $AB = BC = CD = AD = AF = BF = CF = DF$ as arestas de menor comprimento. Após a secção que formou a base do troféu, aumentaram para quatro os conjuntos de arestas de tamanhos distintos no sólido geométrico obtido.
+
+Ao quantificar e nomear todos os polígonos que constituem as faces do poliedro representado pelo troféu, obtêm-se
+
+\begin{enumerate}[label=\Alph*)]
+  \item 8 triângulos equiláteros.
+  \item 4 triângulos equiláteros e 5 quadrados.
+  \item 4 triângulos equiláteros e 4 triângulos isósceles.
+  \item 4 triângulos isósceles, 4 trapézios isósceles e 1 quadrado.
+  \item 4 triângulos isósceles, 4 trapézios isósceles e 2 quadrados.
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+
+% ===== Questão 4 - [Poliedro/03/2026] - Questão 138 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q138/03/2026]}}\label{qs4}
+O rombicuboctaedro é um sólido arquimediano, ou seja, tem suas faces compostas de, pelo menos, dois tipos distintos de polígonos regulares. A figura a seguir mostra o processo de obtenção desse poliedro por meio da expansão das faces de um cubo.
+
+\begin{center}
+  \includegraphics[width=9.9cm]{figuras/Poliedro-03-2026-q138-enunciado.png}
+\end{center}
+
+Nessa expansão, as faces opostas afastam-se mutuamente, mantendo-se paralelas entre si e equidistantes em relação ao centro do cubo original. Esse afastamento das faces é feito até que a distância entre os pontos que antes formavam cada vértice do cubo iguale o comprimento dos lados dessas faces. Por fim, os pontos que anteriormente coincidiam em cada vértice do cubo são conectados por arestas, definindo novas faces e a forma final do rombicuboctaedro.
+
+Com base nessas informações, as faces que formam o rombicuboctaedro são constituídas, em sua totalidade, de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6 triângulos e 18 quadrados.
+  \item 6 triângulos e 24 quadrados.
+  \item 8 triângulos e 12 quadrados.
+  \item 8 triângulos e 18 quadrados.
+  \item 8 triângulos e 24 quadrados.
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+
+% ===== Questão 5 - [Poliedro/05/2026] - Questão 140 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q140/05/2026]}}\label{qs5}
+Em uma atividade interdisciplinar envolvendo Matemática e Arte, uma turma foi dividida nos grupos I e II. Cada grupo recebeu o modelo de um poliedro junto com a respectiva planificação, como mostram as figuras a seguir.
+
+\begin{center}\textbf{Grupo I -- Grande rombicosidodecaedro}\end{center}
+
+\begin{center}
+  \includegraphics[width=10.1cm]{figuras/Poliedro-05-2026-q140-enunciado1.png}
+\end{center}
+
+\begin{center}\textbf{Grupo II -- Pequeno rombicosidodecaedro}\end{center}
+
+\begin{center}
+  \includegraphics[width=10.3cm]{figuras/Poliedro-05-2026-q140-enunciado2.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: www.emersonteixeira.com.br. Acesso em: 20 jan. 2026 (adaptado).\end{flushright}
+
+Os dois poliedros serão montados com peças de material reciclável recortadas nos formatos de suas faces. Além disso, estabeleceu-se que faces definidas por polígonos com o mesmo número de lados devem ter a mesma cor, em ambos os sólidos geométricos, ao passo que faces representadas por polígonos com números de lados distintos devem ter, considerando também os dois poliedros, cores diferentes.
+
+Qual é o número de cores distintas necessárias para a pintura das peças que formarão os poliedros dos grupos I e II?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2
+  \item 3
+  \item 4
+  \item 5
+  \item 6
+\end{enumerate}
+\label{qe5}
+\end{blocoquestao}
+
+% ===== Questão 6 - [Somos/02/2026] - Questão 176 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q176/02/2026]}}\label{qs6}
+``Outro ingrediente tradicional das festas juninas, os balões não esportivos movidos a fogo são uma fonte de risco de incêndio para edificações, aviões, florestas e plantações, pondo em perigo a saúde e a vida de pessoas e animais.
+
+Fabricar, vender, transportar ou soltar balões são delitos previstos na Lei de Crimes Ambientais (Lei 9.605). Apesar da proibição, esses artefatos têm dimensões cada vez maiores [\ldots]''
+
+\begin{flushright}\footnotesize Disponível em: https:/\allowbreak{}/\allowbreak{}www12.\allowbreak{}senado.\allowbreak{}leg.\allowbreak{}br/\allowbreak{}noticias/\allowbreak{}especiais/\allowbreak{}especial-cidadania/\allowbreak{}junho-aumenta-riscos-de-acidente-com-fogos-e-baloes.\allowbreak{} Acesso em: 29 set. 2022.\end{flushright}
+
+Comumente os balões de festas juninas apresentam uma forma muito similar à seguinte:
+
+\begin{center}
+  \includegraphics[width=5.4cm]{figuras/Somos-02-2026-q176-enunciado.png}
+\end{center}
+
+Os balões mencionados no texto se assemelham a um
+
+\begin{enumerate}[label=\Alph*)]
+  \item heptaedro.
+  \item nonaedro.
+  \item tetraedro.
+  \item hexaedro.
+  \item octaedro.
+\end{enumerate}
+\label{qe6}
+\end{blocoquestao}
+
+% ===== Questão 7 - [Somos/05/2026] - Questão 153 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q153/05/2026]}}\label{qs7}
+\begin{center}
+  \includegraphics[width=4.9cm]{figuras/Somos-05-2026-q153-enunciado.png}
+\end{center}
+
+O goleiro dinamarquês Eigil Nielsen, medalhista de bronze em Londres, em 1948, trabalhava numa fábrica de sapatos e couro para ganhar um dinheiro extra. Aprendeu o ofício e montou sua própria empresa, onde, em 1962, criou a primeira bola montada com 32 gomos (20 hexágonos e 12 pentágonos). A estrutura associa equilíbrio com redondeza, aumentando a performance e a qualidade do jogo, pois, como a bola tem lados mais semelhantes, seu comportamento depende menos de onde o chute é aplicado nela [\ldots]. Anos mais tarde, cientistas descobriram que o Carbono 60, uma estável molécula do carbono, tinha o mesmo formato tridimensional desta bola e ganhou dois nomes: ``Fulereno'', em homenagem a B. Fuller.
+
+\begin{flushright}\footnotesize Disponível em: www.interativos.ge.globo.com. Acesso em: 29 nov. 2022.\end{flushright}
+
+O Carbono 60, uma estável molécula do carbono, possui o mesmo formato de um poliedro cujo número de vértices é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 34.
+  \item 56.
+  \item 58.
+  \item 60.
+  \item 90.
+\end{enumerate}
+\label{qe7}
+\end{blocoquestao}
+
+% ===== Questão 8 - [SAS/01/2026] - Questão 147 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q147/01/2026]}}\label{qs8}
+Um escritório de design de interiores foi contratado para desenvolver uma luminária suspensa. Como ponto de partida, os profissionais escolheram utilizar um tetraedro regular (Figura 1) como base para o projeto. Para conferir leveza e originalidade à peça, eles optaram por realizar o truncamento do poliedro – isto é, cortar pequenas pirâmides de base triangular de cada um de seus vértices (Figura 2). Esse processo de truncamento dá origem a um novo poliedro, cuja forma será utilizada como estrutura final da luminária.
+
+\begin{center}
+  \includegraphics[width=8.6cm]{figuras/SAS-01-2026-q147-enunciado.png}
+\end{center}
+
+Desconsidere a parte vazada para a inserção da lâmpada. Quantas faces planas de cada tipo compõem esse novo poliedro que dará forma à luminária suspensa?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2 hexágonos e 2 triângulos.
+  \item 3 hexágonos e 4 triângulos.
+  \item 3 hexágonos e 4 quadrados.
+  \item 4 hexágonos e 4 triângulos.
+  \item 4 hexágonos e 4 quadrados.
+\end{enumerate}
+\label{qe8}
+\end{blocoquestao}
+
+% ===== Questão 9 - [SAS/04/2026] - Questão 143 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q143/04/2026]}}\label{qs9}
+Um observatório terá sua estrutura modelada por uma cúpula geodésica, a qual é formada por triângulos e pentágonos, como mostrado a seguir.
+
+\begin{center}
+  \includegraphics[width=10.1cm]{figuras/SAS-04-2026-q143-enunciado.png}
+\end{center}
+
+Em todos os vértices dessa cúpula serão instalados nós estruturais para garantir a estabilidade da edificação.
+
+Desse modo, quantos nós estruturais terá a estrutura desse observatório?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10
+  \item 15
+  \item 17
+  \item 20
+  \item 35
+\end{enumerate}
+\label{qe9}
+\end{blocoquestao}
+
+% ===== Questão 10 - [SAS/05/2026] - Questão 145 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q145/05/2026]}}\label{qs10}
+Para compor a decoração de uma festa com tema de jogos digitais, a equipe responsável decidiu criar uma réplica ampliada de um item colecionável. O objeto, que no universo do jogo tem o formato de um poliedro convexo, será construído a partir da planificação apresentada na figura a seguir.
+
+\begin{center}
+  \includegraphics[width=5.3cm]{figuras/SAS-05-2026-q145-enunciado.png}
+\end{center}
+
+O número de vértices do poliedro convexo que dá forma ao item colecionável é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 16.
+  \item 18.
+  \item 28.
+  \item 34.
+  \item 46.
+\end{enumerate}
+\label{qe10}
+\end{blocoquestao}
+
+% ===== Questão 11 - [Bernoulli/07/2025] - Questão 136 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q136/07/2025]}}\label{qs11}
+Nos jogos de RPG (Role-Playing Game, Jogo de Interpretação de Papéis, em tradução livre), são utilizados dados para auxiliar o mestre a contar a história. Além do dado comum de 6 faces (conhecido como D6), também podem ser utilizados dados com mais faces. Em certa partida, um dado D60 foi utilizado para indicar o tempo em minutos que certo personagem ficou paralisado após sofrer um ataque. Esse dado tem 60 faces e o formato apresentado a seguir:
+
+\begin{center}
+  \includegraphics[width=8.9cm]{figuras/Bernoulli-07-2025-q136-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://repositorio.ufpb.br\textgreater{} e \textless{}www.nerdbemtrajado.com.br\textgreater{}. Acesso em: 3 jul. 2023.\end{flushright}
+
+Sabe-se que esse dado possui 62 vértices e que as suas faces são congruentes.
+
+Dessa maneira, a quantidade de arestas no dado do tipo D60 é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 120.
+  \item 122.
+  \item 124.
+  \item 240.
+  \item 242.
+\end{enumerate}
+\label{qe11}
+\end{blocoquestao}
+
+% ===== Questão 12 - [Poliedro/01/2025] - Questão 175 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q175/01/2025]}}\label{qs12}
+O cuboctaedro truncado, também chamado de grande rombicuboctaedro, é um sólido geométrico especial que pertence à família dos sólidos de Arquimedes, que, entre outras características, apresentam faces formadas por dois ou mais tipos de polígonos regulares. O sólido mencionado apresenta 26 faces, as quais são constituídas de polígonos regulares de três tipos diferentes, como mostra a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=5.3cm]{figuras/Poliedro-01-2025-q175-enunciado.png}
+\end{center}
+
+Os polígonos regulares que dão formato às faces do cuboctaedro truncado são
+
+\begin{enumerate}[label=\Alph*)]
+  \item quadrados, pentágonos e hexágonos.
+  \item quadrados, pentágonos e heptágonos.
+  \item quadrados, hexágonos e heptágonos.
+  \item quadrados, hexágonos e octógonos.
+  \item pentágonos, hexágonos e octógonos.
+\end{enumerate}
+\label{qe12}
+\end{blocoquestao}
+
+% ===== Questão 13 - [Poliedro/02/2025] - Questão 150 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q150/02/2025]}}\label{qs13}
+Uma pessoa planeja construir uma pequena casa de madeira para pendurar em uma árvore no jardim de sua residência. Quando estiver pronta, ela irá abastecer a casa diariamente com água e pedaços de fruta, a fim de atrair passarinhos. A figura a seguir mostra o modelo projetado da casa. Com exceção de uma abertura retangular na parte frontal, o restante da estrutura será inteiramente fechado e não haverá divisórias em seu espaço interno.
+
+\begin{center}
+  \includegraphics[width=8.0cm]{figuras/Poliedro-02-2025-q150-enunciado.png}
+\end{center}
+
+Na madeireira em que essa pessoa comprou o material necessário para o projeto, são vendidos apenas cortes de madeira com formato de polígonos convexos. Mesmo assim, ela conseguiu comprar o número mínimo de peças de madeira necessário para construir uma casa com as características informadas anteriormente sem que, para isso, fosse preciso fazer qualquer corte ou ajuste adicional em alguma das peças compradas.
+
+Quantas peças de madeira essa pessoa comprou?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 7
+  \item 8
+  \item 9
+  \item 10
+  \item 11
+\end{enumerate}
+\label{qe13}
+\end{blocoquestao}
+
+% ===== Questão 14 - [Poliedro/04/2025] - Questão 180 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q180/04/2025]}}\label{qs14}
+A imagem a seguir mostra um terrário feito de vidro e hastes retilíneas de metal soldadas. Com exceção de uma abertura definida por quatro hastes, por meio da qual o interior do terrário pode ser acessado, cada uma das demais áreas delimitadas pelo encontro de hastes é coberta com uma placa de vidro em formato de polígono convexo.
+
+\begin{center}
+  \includegraphics[width=8.5cm]{figuras/Poliedro-04-2025-q180-enunciado1.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: www.ebay.com. Acesso em: 17 fev. 2025.\end{flushright}
+
+A figura a seguir ilustra o projeto desse terrário, em que segmentos de mesma cor (vermelho, azul ou laranja) representam hastes de metal com comprimentos iguais. Além disso, todos os ângulos convexos formados na junção de uma haste azul e uma haste laranja ou na junção de duas hastes laranjas são retos.
+
+\begin{center}
+  \includegraphics[width=4.9cm]{figuras/Poliedro-04-2025-q180-enunciado2.png}
+\end{center}
+
+Considerando que uma das regiões delimitadas por quatro hastes permanece sempre aberta, quantas figuras geométricas planas de cada tipo são representadas pela totalidade das placas de vidro utilizadas na montagem desse terrário?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1 triângulo escaleno, 6 quadrados e 6 pentágonos irregulares.
+  \item 1 triângulo escaleno, 3 quadrados e 3 pentágonos regulares.
+  \item 1 triângulo equilátero, 3 quadrados e 2 pentágonos irregulares.
+  \item 1 triângulo equilátero, 2 quadrados e 3 pentágonos regulares.
+  \item 1 triângulo equilátero, 2 quadrados e 3 pentágonos irregulares.
+\end{enumerate}
+\label{qe14}
+\end{blocoquestao}
+
+% ===== Questão 15 - [Somos/02/2025] - Questão 146 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q146/02/2025]}}\label{qs15}
+Em uma gincana estudantil, uma das provas consistia em construir um sólido geométrico, em forma de poliedro convexo, usando papelão. As equipes deveriam recortar pedaços de papelão em forma de quadrados, triângulos e pentágonos para as faces. O número de faces de dois desses tipos seria sorteado entre as equipes, que deveriam calcular quantas faces do outro tipo iriam precisar.
+
+Feito o sorteio, a equipe Super Ação foi incumbida de montar um sólido com 20 vértices, 7 faces quadradas, 6 faces pentagonais e as demais, triangulares.
+
+Quantas faces, ao todo, o sólido da equipe Super Ação terá depois de montado?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12
+  \item 17
+  \item 27
+  \item 40
+  \item 81
+\end{enumerate}
+\label{qe15}
+\end{blocoquestao}
+
+% ===== Questão 16 - [Somos/06/2025] - Questão 138 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q138/06/2025]}}\label{qs16}
+Um artista plástico vai construir uma luminária com a forma de uma figura geométrica. A figura 1 mostra como ficará essa luminária.
+
+\begin{center}
+  \includegraphics[width=5.3cm]{figuras/Somos-06-2025-q138-enunciado1.png}
+\end{center}
+
+\begin{center}
+  \includegraphics[width=9.6cm]{figuras/Somos-06-2025-q138-enunciado2.png}
+\end{center}
+
+O artesão irá cortar uma chapa de acrílico no formato mostrado na figura 2 e depois colará as peças de modo que as faces superior e inferior fiquem paralelas e a face inferior seja transparente. Além disso, todas as faces serão exatamente iguais.
+
+A luminária criada por esse artesão tem a forma de um sólido geométrico chamado
+
+\begin{enumerate}[label=\Alph*)]
+  \item dodecaedro regular.
+  \item icosaedro regular.
+  \item pentaedro regular.
+  \item prisma pentagonal.
+  \item tronco de pirâmide.
+\end{enumerate}
+\label{qe16}
+\end{blocoquestao}
+
+% ===== Questão 17 - [SAS/03/2025] - Questão 170 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q170/03/2025]}}\label{qs17}
+Um artesão recebeu uma encomenda para confeccionar um pingente a partir de um tetraedro regular, como o da figura a seguir, feito de cristal.
+
+\begin{center}
+  \includegraphics[width=4.6cm]{figuras/SAS-03-2025-q170-enunciado.png}
+\end{center}
+
+O pingente será produzido cortando-se cuidadosamente o cristal nos pontos médios das três arestas que partem de um mesmo vértice do tetraedro. Depois dos cortes, o pingente formado terá por faces apenas
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4 triângulos.
+  \item 8 triângulos.
+  \item 8 hexágonos.
+  \item 4 triângulos e 3 quadrados.
+  \item 4 triângulos e 4 hexágonos.
+\end{enumerate}
+\label{qe17}
+\end{blocoquestao}
+
+% ===== Questão 18 - [SAS/06/2025] - Questão 166 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q166/06/2025]}}\label{qs18}
+Um designer de interiores decidiu criar uma peça decorativa com o formato de um dodecaedro truncado (Figura 1). Essa forma é obtida de um dodecaedro regular (Figura 2) a partir da remoção de seus vértices por meio de cortes que tocam as arestas à mesma distância do vértice cortado.
+
+\begin{center}
+  \includegraphics[width=5.3cm]{figuras/SAS-06-2025-q166-enunciado1.png}
+\end{center}
+
+\begin{center}
+  \includegraphics[width=5.1cm]{figuras/SAS-06-2025-q166-enunciado2.png}
+\end{center}
+
+Ao observar o objeto pronto, o designer percebeu que os cortes geraram novas figuras planas e transformaram também as faces originais do sólido.
+
+Para cobrir toda a superfície externa da peça com tecido de linho, uma artesã foi contratada e precisará cortar o tecido nas quantidades e nos formatos exatos de cada tipo de face plana da estrutura.
+
+Desse modo, quais quantidades de cada tipo de face a artesã precisará cortar para cobrir a peça decorativa?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12 triângulos e 12 decágonos.
+  \item 12 hexágonos e 20 pentágonos.
+  \item 12 hexágonos e 20 decágonos.
+  \item 20 triângulos e 12 pentágonos.
+  \item 20 triângulos e 12 decágonos.
+\end{enumerate}
+\label{qe18}
+\end{blocoquestao}
+
+% ===== Questão 19 - [Poliedro/03/2024] - Questão 136 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q136/03/2024]}}\label{qs19}
+Uma fábrica de embalagens iniciou a produção de um novo tipo de caixa para presentes, cuja planificação é mostrada a seguir.
+
+\begin{center}
+  \includegraphics[width=6.2cm]{figuras/Poliedro-03-2024-q136-enunciado.png}
+\end{center}
+
+Após a montagem da caixa, qual será o número de vértices da forma obtida?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 7
+  \item 8
+  \item 10
+  \item 15
+  \item 18
+\end{enumerate}
+\label{qe19}
+\end{blocoquestao}
+
+% ===== Questão 20 - [Bernoulli/07/2024] - Questão 162 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q162/07/2024]}}\label{qs20}
+Uma escola de samba construiu, para um dos seus carros alegóricos, uma grande estrutura em formato de poliedro convexo, sendo que foram utilizadas 12 esferas metálicas para formar cada um dos vértices, e cada uma das suas 20 faces foram revestidas com algum tipo de material transparente. Para fixar as faces da estrutura e ligar as esferas de metal foram utilizadas conexões de PVC, no valor de R\$ 250{,}00 cada uma. A estrutura do poliedro nesse carro alegórico está ilustrada a seguir:
+
+\begin{center}
+  \includegraphics[width=7.5cm]{figuras/Bernoulli-07-2024-q162-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://stock.adobe.com/br\textgreater{}. Acesso em: 11 jun. 2024 (Adaptação).\end{flushright}
+
+O valor pago apenas nas conexões de PVC que foram utilizadas nessa estrutura é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 5\,000{,}00.
+  \item R\$ 6\,500{,}00.
+  \item R\$ 7\,500{,}00.
+  \item R\$ 8\,000{,}00.
+  \item R\$ 8\,500{,}00.
+\end{enumerate}
+\label{qe20}
+\end{blocoquestao}
+
+% ===== Questão 21 - [Somos/02/2024] - Questão 164 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q164/02/2024]}}\label{qs21}
+Uma indústria fabrica sólidos de plástico para fornecimento de matéria-prima para uma diversidade de usinas. A partir de um cubo ABCDEFGH, efetua secções no sólido, fornecendo três peças distintas para seus clientes. Na sequência de imagens são apresentados a peça cúbica e os cortes realizados sobre ela.
+
+\begin{center}
+  \includegraphics[width=17.0cm]{figuras/Somos-02-2024-q164-enunciado.png}
+\end{center}
+
+Após aplicar as duas secções, serão formados
+
+\begin{enumerate}[label=\Alph*)]
+  \item duas pirâmides de base quadrangular e um tetraedro.
+  \item um prisma triangular e duas pirâmides quadrangulares.
+  \item dois prismas triangulares e uma pirâmide quadrangular.
+  \item um prisma triangular, uma pirâmide quadrangular e um tetraedro.
+  \item um tetraedro, uma pirâmide quadrangular e um prisma de base quadrangular.
+\end{enumerate}
+\label{qe21}
+\end{blocoquestao}
+
+% ===== Questão 22 - [SAS/03/2024] - Questão 146 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q146/03/2024]}}\label{qs22}
+O design de produtos está intrinsecamente ligado à Geometria. Desde a concepção inicial até a produção final, os sólidos geométricos servem como base para a criação de objetos funcionais, estéticos e inovadores. Um exemplo disso é o vaso de vidro transparente usado para criar o terrário representado a seguir.
+
+\begin{center}
+  \includegraphics[width=8.2cm]{figuras/SAS-03-2024-q146-enunciado1.png}
+\end{center}
+
+O sólido que dá forma ao terrário da imagem anterior é o cuboctaedro.
+
+\begin{center}
+  \includegraphics[width=8.1cm]{figuras/SAS-03-2024-q146-enunciado2.png}
+\end{center}
+
+Sabe-se que um cuboctraedro, como o da imagem, é um dos sólidos arquimedianos, cujas faces apresentam mais de um tipo de polígono regular.
+
+Quantas figuras geométricas de cada tipo compõem o sólido que deu forma a esse vaso?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6 pentágonos e 6 triângulos isósceles.
+  \item 6 quadrados e 8 triângulos equiláteros.
+  \item 6 quadrados e 6 triângulos isósceles.
+  \item 6 quadrados e 6 triângulos equiláteros.
+  \item 6 pentágonos e 8 triângulos equiláteros.
+\end{enumerate}
+\label{qe22}
+\end{blocoquestao}
+
+% ===== Questão 23 - [SAS/05/2024] - Questão 162 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q162/05/2024]}}\label{qs23}
+Alguns objetos de decoração de um parque temático foram projetados no formato de sólidos geométricos variados. Um desses objetos tem o formato de um icosaedro truncado, o qual é obtido por meio de cortes no icosaedro regular. Cada um dos cortes remove uma pirâmide regular de base pentagonal, cujo vértice coincide com o vértice anterior correspondente do icosaedro. A figura a seguir mostra um desses cortes.
+
+\begin{center}
+  \includegraphics[width=7.0cm]{figuras/SAS-05-2024-q162-enunciado.png}
+\end{center}
+
+Sendo assim, as faces de um icosaedro truncado consistem em
+
+\begin{enumerate}[label=\Alph*)]
+  \item 20 hexágonos.
+  \item 32 hexágonos.
+  \item 12 pentágonos e 20 hexágonos.
+  \item 20 pentágonos e 12 hexágonos.
+  \item 20 pentágonos e 20 hexágonos.
+\end{enumerate}
+\label{qe23}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 24 - [Bernoulli/06/2023] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q150/06/2023]}}\label{qs24}
+Na decoração da festa de formatura do curso de Matemática, será utilizado um icosaedro regular, poliedro de Platão com 20 faces e 12 vértices. Para montar o icosaedro, serão utilizadas placas triangulares de vidro, no valor de R\$ 2{,}00 cada, e fitas de LED para revestir as arestas desse poliedro, a R\$ 25{,}00 o metro, sendo que cada aresta desse icosaedro terá 10 cm de comprimento. A ilustração do modelo do icosaedro da decoração está mostrada a seguir:
+
+\begin{center}
+  \includegraphics[width=9.3cm]{figuras/Bernoulli-06-2023-q150-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://br.freepik.com\textgreater{}. Acesso em: 19 jun. 2023 (Adaptação).\end{flushright}
+
+Sabe-se que a comissão de formatura dividiu os recursos disponíveis para pagar os gastos com a festa em cinco fontes distintas, a serem utilizadas de acordo com a faixa de valor de cada gasto, conforme apresentado a seguir:
+
+\begin{center}
+{\small\setlength{\tabcolsep}{3pt}\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+\hline
+\textbf{Fonte} & \textbf{I} & \textbf{II} & \textbf{III} & \textbf{IV} & \textbf{V} \\ \hline
+Faixa (em real) & Até 80{,}99 & De 81 a 100{,}99 & De 101 a 115{,}99 & De 116 a 130{,}99 & A partir de 131 \\ \hline
+\end{tabularx}}
+\end{center}
+
+Dessa maneira, para a comissão de formatura pagar o material utilizado para a fabricação do icosaedro, deverão ser retirados recursos da fonte
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe24}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 25 - [Poliedro/05/2023] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q177/05/2023]}}\label{qs25}
+Um artesão inicia a confecção de um brinquedo por um paralelepípedo de madeira maciça colocado sobre a sua mesa de trabalho. Em seguida, ele realiza cortes planos próximos aos vértices existentes na parte superior do paralelepípedo, a fim de remover quatro tetraedros congruentes, como mostra a figura a seguir, em que a superfície hachurada corresponde à face em contato com a mesa.
+
+\begin{center}
+  \includegraphics[width=7cm]{figuras/Poliedro-05-2023-q177-enunciado.png}
+\end{center}
+
+Em função desses cortes, o sólido resultante da extração dos tetraedros passa a ter mais faces e arestas do que o paralelepípedo original.
+
+Qual é a diferença entre o acréscimo no número de arestas e o acréscimo no número de faces do sólido que recebeu os quatro cortes?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4.
+  \item 8.
+  \item 10.
+  \item 12.
+  \item 16.
+\end{enumerate}
+\label{qe25}
+\end{blocoquestao}
+
+% ===== Questão 26 - [SAS/01/2023] - Questão 164 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q164/01/2023]}}\label{qs26}
+Um artesão produz brincos com formato de poliedros regulares. Um de seus modelos possui formato cúbico, com aresta medindo 1 cm, e foi representado na figura 1 por meio do cubo ABCDEFGH. Para construir um novo modelo, esse artesão realizou um corte transversal no cubo, eliminando o vértice D, conforme indicado na figura 2.
+
+\begin{center}
+  \includegraphics[width=9.0cm]{figuras/SAS-01-2023-q164-enunciado.png}
+\end{center}
+
+Ele pretende realizar um segundo corte, nas mesmas proporções, para eliminar também o vértice A.
+
+A peça final obtida após o segundo corte do artesão terá por faces
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4 trapézios, 2 quadrados e 2 triângulos isósceles.
+  \item 3 pentágonos, 3 quadrados e 1 triângulo equilátero.
+  \item 4 pentágonos, 2 quadrados e 2 triângulos equiláteros.
+  \item 2 pentágonos, 2 trapézios, 2 quadrados e 2 triângulos equiláteros.
+  \item 3 trapézios, 2 quadrados, 1 triângulo retângulo e 1 triângulo isósceles.
+\end{enumerate}
+\label{qe26}
+\end{blocoquestao}
+
+% ===== Questão 27 - [SAS/05/2023] - Questão 139 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q139/05/2023]}}\label{qs27}
+Em 1966, Norman Johnson apresentou uma lista de sólidos convexos com faces regulares que não eram platônicos, arquimedianos, prismas ou antiprismas. Eram os, posteriormente chamados, sólidos de Johnson, os quais totalizam 92 sólidos derivados por adição ou remoção de partes dos citados anteriormente.
+
+A figura apresentada a seguir é um sólido de Johnson chamado J5 e representa uma cúpula pentagonal alongada.
+
+\begin{center}
+  \includegraphics[width=4.8cm]{figuras/SAS-05-2023-q139-enunciado.png}
+\end{center}
+
+As figuras planas necessárias para formar esse sólido são
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1 decágono, 15 quadriláteros e 5 triângulos.
+  \item 1 decágono, 1 pentágono e 15 quadriláteros.
+  \item 1 pentágono, 15 quadriláteros e 5 triângulos.
+  \item 1 decágono, 1 pentágono, 5 quadriláteros e 5 triângulos.
+  \item 1 decágono, 1 pentágono, 15 quadriláteros e 5 triângulos.
+\end{enumerate}
+\label{qe27}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 28 - [Bernoulli/06/2022] - Questão 161 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q161/06/2022]}}\label{qs28}
+Buckminsterfulereno (ou bucky-bola) é uma molécula de fulereno esférica. Ele possui uma estrutura de anel fundido tipo gaiola (icosaedro truncado), que se assemelha a uma bola de futebol, feito de vinte hexágonos e doze pentágonos, conforme a imagem, tendo um carbono em cada vértice.
+
+\begin{center}
+  \includegraphics[width=4.1cm]{figuras/Bernoulli-06-2022-q161-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://pt.wikipedia.org\textgreater{}. Acesso em: 30 jun. 2022.\end{flushright}
+
+De acordo com o texto, o número de carbonos do bucky-bola é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 90.
+  \item 70.
+  \item 60.
+  \item 50.
+  \item 32.
+\end{enumerate}
+\label{qe28}
+\end{blocoquestao}
+
+% ===== Questão 29 - [Bernoulli/06/2022] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q168/06/2022]}}\label{qs29}
+Platão desenvolveu uma teoria em que os quatro “elementos” – o fogo, o ar, a água e a terra – eram todos sólidos minúsculos, sendo o fogo um tetraedro, o ar um octaedro, a água um icosaedro e a terra um cubo. Para o universo, ele atribuiu o dodecaedro.
+
+\begin{center}
+  \includegraphics[width=16.7cm]{figuras/Bernoulli-06-2022-q168-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://www.ime.unicamp.br\textgreater{}. Acesso em: 30 jun. 2022 (Adaptação).\end{flushright}
+
+De acordo com a teoria de Platão, qual dos elementos, incluindo o universo, foi representado por um prisma?
+
+\begin{enumerate}[label=\Alph*)]
+  \item Fogo.
+  \item Ar.
+  \item Água.
+  \item Terra.
+  \item Universo.
+\end{enumerate}
+\label{qe29}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 30 - [Poliedro/02/2022] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q168/02/2022]}}\label{qs30}
+Uma empresa especializada na limpeza de cristais utiliza um produto específico nesse tipo de serviço, cuja quantidade empregada depende exclusivamente da área em que será aplicado. Certo dia, um funcionário dessa empresa foi designado para ir até a casa de um cliente fazer a limpeza de um cristal com a forma de um poliedro regular. Porém, a atendente que lhe reportou o serviço não soube confirmar se o cristal era um octaedro regular com volume de 288 mL ou um tetraedro regular com volume de 243 mL. Como o cliente não pôde ser contatado novamente para esclarecer a dúvida, o funcionário decidiu levar uma quantidade do produto de limpeza que fosse suficiente para realizar o serviço em qualquer uma das peças.
+
+Nessas condições, qual deve ser a área mínima de cristal, em centímetro quadrado, que esse funcionário deve considerar para determinar a quantidade do produto de limpeza a ser levada?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $144\sqrt{2}$
+  \item $162\sqrt{2}$
+  \item $144\sqrt{3}$
+  \item $162\sqrt{3}$
+  \item $306\sqrt{3}$
+\end{enumerate}
+\label{qe30}
+\end{blocoquestao}
+
+% ===== Questão 31 - [Poliedro/05/2022] - Questão 167 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q167/05/2022]}}\label{qs31}
+As imagens a seguir mostram, em tamanho ampliado, um molde de silicone maciço com a forma de um poliedro côncavo e, em tamanho reduzido, pirâmides decorativas de resina produzidas com esse molde. No processo de confecção dessas pirâmides, uma mistura líquida composta de resina, endurecedor e corante é despejada no interior do molde, que é, então, mantido em repouso por cerca de 48 horas (a depender do tipo de resina e das características da peça produzida), até que a pirâmide fique totalmente sólida. Atente-se para o fato de que, na imagem, o molde aparece apoiado em uma superfície plana sobre uma de suas faces laterais externas e desconsidere, apenas na região da borda que forma a abertura desse molde, a espessura das paredes de silicone.
+
+\begin{center}
+  \includegraphics[width=0.45\linewidth]{figuras/Poliedro-05-2022-q167-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: https://pt.aliexpress.com/item/32824121116.html. Acesso em: 16 jul. 2022.\end{flushright}
+
+Sejam V, A e F, respectivamente, o número de vértices, arestas e faces do poliedro correspondente ao molde.
+
+Nessas condições, o valor da expressão $V-A+F$ é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2.
+  \item 3.
+  \item 4.
+  \item 5.
+  \item 6.
+\end{enumerate}
+\label{qe31}
+\end{blocoquestao}
+% ===== Questão 32 - [SAS/02/2022] - Questão 160 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q160/02/2022]}}\label{qs32}
+O projeto elétrico de uma residência prevê a captação de energia por meio de placas solares dispostas em uma estrutura de formato poliédrico com 35 faces, das quais uma tem a forma de um pentágono regular e é utilizada como abertura de acesso interno à estrutura, outra tem formato icosagonal regular e serve como base e as demais faces são as placas solares com formato triangular. Para o projeto funcionar adequadamente, é necessária a instalação de conectores em cada um dos vértices da estrutura, de modo que serão instalados dois conectores em 10 deles e apenas um nos demais. Dessa forma, a quantidade de conectores necessária para o funcionamento adequado do projeto é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 25.
+  \item 29.
+  \item 31.
+  \item 39.
+  \item 43.
+\end{enumerate}
+\label{qe32}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 33 - [SAS/03/2022] - Questão 151 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q151/03/2022]}}\label{qs33}
+A figura a seguir mostra a escultura tridimensional do artista Manolo Eirin. A obra foi produzida com varetas de ferro, e suas medidas obedecem à proporção áurea.
+
+\begin{center}
+  \includegraphics[width=9.9cm]{figuras/SAS-03-2022-q151-enunciado.png}
+\end{center}
+
+Os polígonos formados pelas varetas que compõem essa escultura contabilizam
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6 triângulos, 3 quadriláteros e 1 hexágono.
+  \item 6 triângulos, 2 quadriláteros e 1 hexágono.
+  \item 5 triângulos, 3 quadriláteros e 1 hexágono.
+  \item 5 triângulos, 3 quadriláteros e 1 pentágono.
+  \item 5 triângulos, 2 quadriláteros e 1 pentágono.
+\end{enumerate}
+\label{qe33}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 34 - [SAS/04/2022] - Questão 154 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q154/04/2022]}}\label{qs34}
+Uma loja utiliza caixas de diversos formatos para embalar seus produtos. Para otimizar a utilização do espaço e o controle de estoque das caixas, elas são armazenadas desmontadas e em pilhas, de modo que caixas de mesmo formato compõem uma mesma pilha. A figura a seguir apresenta a vista superior das pilhas construídas no estoque dessa loja.
+
+\begin{center}
+  \includegraphics[width=17.0cm]{figuras/SAS-04-2022-q154-enunciado.png}
+\end{center}
+
+Após determinado período, o gerente de estoque dessa loja identificou que as caixas com formato de prisma pentagonal estavam com a quantidade bastante reduzida e, por isso, encomendou uma remessa dessas caixas. Após a chegada dessa remessa, as embalagens encomendadas deverão ser empilhadas na pilha de número
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 2.
+  \item 3.
+  \item 4.
+  \item 5.
+\end{enumerate}
+\label{qe34}
+\end{blocoquestao}
+
+% ===== Questão 35 - [SAS/05/2022] - Questão 158 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q158/05/2022]}}\label{qs35}
+Um joalheiro esculpiu um pingente de esmeralda no formato de um octaedro regular, conforme indica a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=4.0cm]{figuras/SAS-05-2022-q158-enunciado.png}
+\end{center}
+
+Os números de arestas, faces e vértices do poliedro que dá forma a esse pingente são, respectivamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12, 6 e 6.
+  \item 12, 8 e 4.
+  \item 12, 8 e 6.
+  \item 14, 6 e 8.
+  \item 14, 8 e 6.
+\end{enumerate}
+\label{qe35}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 36 - [SAS/06/2022] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q148/06/2022]}}\label{qs36}
+Durante uma oficina de treinamento para impressões 3-D, um dos estudantes decidiu projetar um peso de papel. Para isso, ele esboçou, no software da impressora, um octaedro regular ABCDEF, conforme ilustrado na figura a seguir.
+
+\begin{center}
+  \includegraphics[width=5.7cm]{figuras/SAS-06-2022-q148-enunciado.png}
+\end{center}
+
+Após imprimir um protótipo, o estudante percebeu que o formato escolhido não proporcionava apoio suficiente no papel e decidiu alterá-lo secionando o octaedro pelo plano que contém o triângulo ACE. Após esse ajuste, ele obteve dois pesos de papel com formatos e dimensões semelhantes.
+
+Cada peso de papel obtido tem por faces
+
+\begin{enumerate}[label=\Alph*)]
+  \item 8 triângulos equiláteros.
+  \item 1 trapézio e 4 triângulos equiláteros.
+  \item 1 quadrado e 4 triângulos equiláteros.
+  \item 1 losango, 2 triângulos equiláteros e 4 triângulos retângulos.
+  \item 1 trapézio, 2 triângulos equiláteros e 4 triângulos retângulos.
+\end{enumerate}
+\label{qe36}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 37 - [Somos/02/2022] - Questão 151 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q151/02/2022]}}\label{qs37}
+Uma indústria de insumos para construção desenvolveu uma campanha publicitária na qual oferece ao comprador que adquire um \textit{kit} completo de construção de uma casa, como brinde, uma casa de cachorro. O \textit{designer} da empresa elaborou um projeto para fabricação e comercialização dessas edificações miniaturizadas, baseado em junções de sólidos geométricos.
+
+Para aprovação da presidência, levou uma foto do modelo construído, conforme figura a seguir.
+
+\begin{center}
+  \includegraphics[width=8.1cm]{figuras/Somos-02-2022-q151-enunciado.png}
+\end{center}
+
+As figuras geométricas espaciais que podem ser vistas na casa da foto são
+
+\begin{enumerate}[label=\Alph*)]
+  \item três paralelepípedos reto-retângulos não cúbicos.
+  \item dois paralelepípedos reto-retângulos não cúbicos e uma pirâmide.
+  \item um paralelepípedo reto-retângulo não cúbico, um cubo e uma pirâmide.
+  \item dois paralelepípedos reto-retângulos não cúbicos e um prisma de base triangular.
+  \item um paralelepípedo reto-retângulo não cúbico, um cubo e um prisma de base triangular.
+\end{enumerate}
+\label{qe37}
+\end{blocoquestao}
+
+% ===== Questão 38 - [Somos/04/2022] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q145/04/2022]}}\label{qs38}
+Uma marca de consoles de jogos eletrônicos está desenvolvendo um novo formato para o seu protótipo. O principal objetivo do formato do console é que a maioria dos lados do sólido geométrico selecionado possa ser usada como base de apoio, de modo que o protótipo possa ser colocado no armário em diferentes posições. Um dos engenheiros da empresa projetou o console no formato mostrado na figura.
+
+\begin{center}
+  \includegraphics[width=8.1cm]{figuras/Somos-04-2022-q145-enunciado.png}
+\end{center}
+
+A forma geométrica do console projetado pelo engenheiro é um(a)
+
+\begin{enumerate}[label=\Alph*)]
+  \item pentaedro.
+  \item prisma pentagonal.
+  \item prisma quadrangular.
+  \item pirâmide pentagonal.
+  \item pirâmide quadrangular.
+\end{enumerate}
+\label{qe38}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 39 - [Somos/06/2022] - Questão 169 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q169/06/2022]}}\label{qs39}
+Uma pessoa comprou um vaso de vidro colorido para montar um jardim com flores artificiais em seu interior. O vaso tem o formato da figura a seguir.
+
+\begin{center}
+  \includegraphics[width=5.5cm]{figuras/Somos-06-2022-q169-enunciado.png}
+\end{center}
+
+O poliedro que representa o formato do vaso de vidro em que o jardim será construído é o
+
+\begin{enumerate}[label=\Alph*)]
+  \item decágono.
+  \item hexágono.
+  \item icosaedro.
+  \item dodecaedro.
+  \item undecágono.
+\end{enumerate}
+\label{qe39}
+\end{blocoquestao}
+
+% ===== Questão 40 - [Poliedro/01/2021] - Questão 72 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q72/01/2021]}}\label{qs40}
+A estrutura de uma barraca de \textit{camping} projetada por um montanhista é composta de tubos de alumínio que, após serem montados, conferem ao abrigo o formato de um poliedro convexo formado por 1 face pentagonal, correspondente à base da barraca, e 15 faces triangulares.
+
+Para manter a estabilidade da estrutura, cada vértice do poliedro formado pela barraca receberá um conector de fibra de carbono, utilizado tanto nas junções entre 4 tubos quanto nas junções entre 5 tubos.
+
+A quantidade total de conectores de fibra de carbono necessários para a conclusão dessa estrutura é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 8.
+  \item 9.
+  \item 10.
+  \item 11.
+  \item 12.
+\end{enumerate}
+\label{qe40}
+\end{blocoquestao}
+% ===== Questão 41 - [Poliedro/03/2021] - Questão 147 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q147/03/2021]}}\label{qs41}
+O buckminsterfulereno é uma molécula de 60 átomos composta unicamente de carbono. Com formato semelhante ao de uma bola de futebol, a estrutura da molécula é um arranjo em que cada átomo de carbono corresponde a um vértice de um poliedro convexo formado, exclusivamente, por faces pentagonais e hexagonais. Além disso, todos os ângulos desse poliedro são triedros, ou seja, são formados pela interseção de três arestas.
+
+O número de faces hexagonais na estrutura do buckminsterfulereno é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5.
+  \item 10.
+  \item 12.
+  \item 20.
+  \item 30.
+\end{enumerate}
+\label{qe41}
+\end{blocoquestao}
+% ===== Questão 42 - [Somos/02/2021] - Questão 147 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q147/02/2021]}}\label{qs42}
+Um escultor está montando uma peça em forma de poliedro convexo usando quatro chapas de aço quadradas e oito chapas em forma de triângulo equilátero, todas com os lados de mesma medida.
+
+O número de vértices que essa escultura terá depois de pronta será
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10.
+  \item 12.
+  \item 20.
+  \item 30.
+  \item 40.
+\end{enumerate}
+\label{qe42}
+\end{blocoquestao}
+% ===== Questão 43 - [SAS/03/2021] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q142/03/2021]}}\label{qs43}
+O \textit{buckminsterfulereno} é uma molécula de fulereno composta unicamente por átomos de carbono, sendo 60 no total. Com formato semelhante ao de uma bola de futebol, a estrutura da molécula é um arranjo em que cada átomo de carbono corresponde a um vértice de um poliedro convexo formado, exclusivamente, por faces pentagonais e hexagonais. Além disso, todos os ângulos desse poliedro são triedros, ou seja, são formados pela interseção de três arestas.
+
+O número de faces hexagonais na estrutura do \textit{buckminsterfulereno} é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 30.
+  \item 20.
+  \item 12.
+  \item 10.
+  \item 5.
+\end{enumerate}
+\label{qe43}
+\end{blocoquestao}
+% ===== Questão 44 - [SAS/04/2021] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q137/04/2021]}}\label{qs44}
+O sólido geométrico apresentado a seguir foi construído pela justaposição de dois poliedros convexos: uma pirâmide regular e um tronco de pirâmide regular.
+
+\begin{center}
+  \includegraphics[width=4cm]{figuras/SAS-04-2021-q137-enunciado.png}
+\end{center}
+
+Acerca das faces que compõem esse sólido, é possível identificar
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4 triângulos, 2 quadrados e 4 trapézios isósceles.
+  \item 4 triângulos, 1 quadrado e 4 retângulos.
+  \item 4 triângulos, 1 quadrado e 4 trapézios isósceles.
+  \item 4 triângulos, 2 quadrados e 4 retângulos.
+  \item 4 triângulos, 3 quadrados e 4 trapézios isósceles.
+\end{enumerate}
+\label{qe44}
+\end{blocoquestao}
+% ===== Questão 45 - [SAS/04/2021] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q168/04/2021]}}\label{qs45}
+Mineradores da república russa de Iacútia encontraram dois diamantes gigantes. Os diamantes são transparentes com um tom amarelado e têm forma de octaedro. A maior das duas pedras preciosas encontradas tem dimensões de $28\times27{,}2\times27{,}1$ mm, enquanto a menor apresenta dimensões de $26\times17\times21$ mm.
+
+\begin{flushright}\footnotesize Disponível em: https://noticias.uol.com.br. Acesso em: 1 mar. 2021. (adaptado)\end{flushright}
+
+Entre as figuras a seguir, qual é a que melhor representa o maior diamante encontrado?
+
+\begin{center}
+\textbf{A)} \includegraphics[height=2.6cm]{figuras/SAS-04-2021-q168-alternativaA.png} \hspace{0.3cm}
+\textbf{B)} \includegraphics[height=2.6cm]{figuras/SAS-04-2021-q168-alternativaB.png} \hspace{0.3cm}
+\textbf{C)} \includegraphics[height=2.6cm]{figuras/SAS-04-2021-q168-alternativaC.png} \hspace{0.3cm}
+\textbf{D)} \includegraphics[height=2.6cm]{figuras/SAS-04-2021-q168-alternativaD.png} \hspace{0.3cm}
+\textbf{E)} \includegraphics[height=2.6cm]{figuras/SAS-04-2021-q168-alternativaE.png}
+\end{center}
+\label{qe45}
+\end{blocoquestao}
+% ===== Questão 46 - [Bernoulli/09/2020] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q150/09/2020]}}\label{qs46}
+Comumente utilizados como suportes de armazenamento para mercadorias em estoques de supermercados e feiras livres, os paletes têm como característica a versatilidade, e, após inutilização em sua função primária, é cada vez mais comum sua reutilização para outros fins. O pavilhão de paletes reciclados criado pela Avatar Architettura nos jardins da Villa Romana, no Instituto Alemão de Cultura em Florença, Itália, é um exemplo da reutilização desses materiais. A estrutura é composta por paletes organizados em formato de losangos e triângulos, conforme mostra a imagem, sendo formada por 101 losangos e 16 triângulos.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/Bernoulli-09-2020-q150-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: www.archdaily.com.br. Acesso em: 9 out. 2020 (Adaptação).\end{flushright}
+
+Baseado no pavilhão de paletes reciclados, o centro de artes de uma cidade irá construir uma estrutura de paletes em formato de poliedro convexo composto por um retângulo na base, e pela mesma quantidade de losangos e triângulos do pavilhão de paletes, de maneira que o poliedro tenha 228 arestas.
+
+Na estrutura que será criada pelo centro de artes, a soma dos ângulos de todas as faces do poliedro é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 19,440°.
+  \item 19,800°.
+  \item 20,160°.
+  \item 38,880°.
+  \item 39,600°.
+\end{enumerate}
+\label{qe46}
+\end{blocoquestao}
+% ===== Questão 47 - [Poliedro/Digital 02/2020] - Questão 75 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q75/Digital 02/2020]}}\label{qs47}
+Uma pessoa tem um ornamento, feito em madeira, que tem a forma de um cubo. Algumas pontas (vértices) se desgastaram com o tempo, e, para não se desfazer do ornamento, ela pediu a um carpinteiro que fizesse cortes planos em cada um dos vértices do cubo, retirando um tetraedro tri-retângulo de arestas medindo um quinto da aresta do cubo, considerando como modelo a peça original, para que a forma final fosse de um hexaedro truncado. Na figura a seguir, está indicado um dos tetraedros retirados, imaginando a peça original.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/Poliedro-Digital-02-2020-q75-enunciado.png}
+\end{center}
+
+A peça final terá seis faces que serão
+
+\begin{enumerate}[label=\Alph*)]
+  \item hexágonos não regulares e seis faces que serão triângulos equiláteros.
+  \item hexágonos não regulares e oito faces que serão triângulos equiláteros.
+  \item octógonos regulares e oito faces que serão triângulos equiláteros.
+  \item octógonos não regulares e oito faces que serão triângulos retângulos.
+  \item octógonos não regulares e oito faces que serão triângulos equiláteros.
+\end{enumerate}
+\label{qe47}
+\end{blocoquestao}
+% ===== Questão 48 - [Poliedro/Digital 03/2020] - Questão 60 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q60/Digital 03/2020]}}\label{qs48}
+Em jogos de RPG (\textit{Role-playing Game}), é comum o uso de dados com formatos poliédricos diversos, além do tradicional dado de seis faces. A imagem mostra um dado de RPG de oito faces que tem o formato de um octaedro regular com aresta de 15 mm.
+
+\begin{center}
+  \includegraphics[width=0.2\linewidth]{figuras/Poliedro-Digital-03-2020-q60-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: https://www.ludeka.com.br. Acesso em: 11 mar. 2020.\end{flushright}
+
+O dado é maciço, com sua massa distribuída uniformemente, e é feito de um material cuja densidade é 0{,}008 g/mm$^3$. Utilize 1{,}4 como aproximação para $\sqrt{2}$.
+
+A massa desse dado, em grama, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6{,}3.
+  \item 9{,}0.
+  \item 12{,}6.
+  \item 18{,}0.
+  \item 37{,}8.
+\end{enumerate}
+\label{qe48}
+\end{blocoquestao}
+% ===== Questão 49 - [SAS/02/2020] - Questão 175 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q175/02/2020]}}\label{qs49}
+O processo de truncamento de um cubo consiste em dividir cada uma de suas arestas em três partes iguais; em seguida, retirar as pirâmides destacadas em cada um dos vértices e, desse modo, obter um novo tipo de poliedro, conforme as ilustrações a seguir.
+
+\begin{center}
+  \includegraphics[width=0.55\linewidth]{figuras/SAS-02-2020-q175-enunciado1.png}
+\end{center}
+
+Considere que o mesmo procedimento de truncamento foi realizado sobre um octaedro regular como o da imagem a seguir.
+
+\begin{center}
+  \includegraphics[width=0.28\linewidth]{figuras/SAS-02-2020-q175-enunciado2.png}
+\end{center}
+
+No passo 3, a quantidade de vértices do poliedro convexo resultante do truncamento do octaedro deve ser
+
+\begin{enumerate}[label=\Alph*)]
+  \item 14.
+  \item 18.
+  \item 24.
+  \item 36.
+  \item 48.
+\end{enumerate}
+\label{qe49}
+\end{blocoquestao}
+% ===== Questão 50 - [SAS/03/2020] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q148/03/2020]}}\label{qs50}
+O icosaedro regular é um sólido de Platão cujas faces são triângulos equiláteros, como na Figura 1.
+
+\begin{center}
+  \includegraphics[width=0.2\linewidth]{figuras/SAS-03-2020-q148-enunciado1.png}
+\end{center}
+
+A bola de futebol, como é conhecida hoje, foi inspirada no icosaedro truncado, um poliedro convexo obtido a partir do icosaedro regular quando se retira de cada vértice uma pirâmide de base pentagonal. Na Figura 2, é possível perceber a semelhança entre o icosaedro truncado e uma bola de futebol.
+
+\begin{center}
+  \includegraphics[width=0.4\linewidth]{figuras/SAS-03-2020-q148-enunciado2.png}
+\end{center}
+
+O número de faces, bem como os formatos delas, e as quantidades de arestas e vértices do icosaedro truncado correspondem a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12 faces pentagonais, 12 faces hexagonais, 66 arestas e 44 vértices.
+  \item 12 faces pentagonais, 20 faces hexagonais, 90 arestas e 60 vértices.
+  \item 12 faces pentagonais, 20 faces hexagonais, 180 arestas e 150 vértices.
+  \item 20 faces pentagonais, 12 faces hexagonais, 86 arestas e 56 vértices.
+  \item 20 faces pentagonais, 12 faces hexagonais, 172 arestas e 142 vértices.
+\end{enumerate}
+\label{qe50}
+\end{blocoquestao}
+% ===== Questão 51 - [SAS/05/2020] - Questão 170 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q170/05/2020]}}\label{qs51}
+Um determinado modelo de luminária é confeccionado retirando-se uma pirâmide de arestas medindo 20 cm de um dos vértices de um octaedro regular de 30 cm de aresta, conforme indicado na figura a seguir.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/SAS-05-2020-q170-enunciado.png}
+\end{center}
+
+Sabe-se que a parte interna desse modelo de luminária será pintada com uma tinta refletiva cujo custo é de R\$ 0{,}25 por decímetro quadrado pintado.
+
+Utilize 1{,}7 como aproximação para $\sqrt{3}$.
+
+Considerando desprezível a espessura do material, o valor gasto para pintar a parte interna de uma luminária desse modelo é
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 7{,}65.
+  \item R\$ 5{,}95.
+  \item R\$ 3{,}83.
+  \item R\$ 3{,}40.
+  \item R\$ 2{,}13.
+\end{enumerate}
+\label{qe51}
+\end{blocoquestao}
+% ===== Questão 52 - [SAS/06/2020] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q142/06/2020]}}\label{qs52}
+Os vírus têm camadas ou cápsulas de proteínas altamente organizadas que protegem seu material genético no trajeto até o interior de uma célula. As camadas proteicas apresentam estruturas simétricas conhecidas pelos matemáticos. A maioria dos vírus, como o da hepatite e o HIV, são icosaedros. O icosaedro é um poliedro regular formado por 20 faces triangulares.
+
+\begin{flushright}\footnotesize Disponível em: https://www.ime.unicamp.br. Acesso em: 21 abr. 2020. (adaptado)\end{flushright}
+
+Quantos vértices tem um icosaedro?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 60
+  \item 42
+  \item 30
+  \item 12
+  \item 6
+\end{enumerate}
+\label{qe52}
+\end{blocoquestao}
+% ===== Questão 53 - [SAS/07/2020] - Questão 152 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q152/07/2020]}}\label{qs53}
+Uma artesã produz certo modelo de peça decorativa para ambientes residenciais. Esse modelo, cuja forma estrelada se baseia em dois tetraedros posicionados de modo que suas arestas se intersectem no ponto médio de cada uma delas, possui um pingente localizado ao centro, conforme indicado na figura a seguir.
+
+\begin{center}
+  \includegraphics[width=0.35\linewidth]{figuras/SAS-07-2020-q152-enunciado.png}
+\end{center}
+
+A região de interseção entre os dois tetraedros corresponde a um sólido na forma de um
+
+\begin{enumerate}[label=\Alph*)]
+  \item octaedro regular.
+  \item tetraedro regular.
+  \item hexaedro regular.
+  \item prisma reto de base triangular.
+  \item tronco de pirâmide de base triangular.
+\end{enumerate}
+\label{qe53}
+\end{blocoquestao}
+% ===== Questão 54 - [Poliedro/01/2019] - Questão 58 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q58/01/2019]}}\label{qs54}
+Nos terminais de ônibus urbanos, é muito comum o uso de estruturas geométricas para a sustentação de proteções laterais e coberturas, as quais protegem, do sol e da chuva, os cidadãos que esperam suas conduções.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/Poliedro-01-2019-q58-enunciado1.png}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: <http://engcivilupfaco.blogspot.com/>. Acesso em: 31 out. 2018.\end{flushright}
+
+Uma observação atenta da composição geométrica de uma dessas estruturas revela formas geométricas tridimensionais denominadas poliedros. A figura a seguir destaca dois tipos de poliedro usados na formação dessa estrutura de sustentação, mas sem a cobertura e por outro ponto de vista.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/Poliedro-01-2019-q58-enunciado2.png}
+\end{center}
+
+Se todas as arestas das formas geométricas usadas na estrutura têm o mesmo comprimento, os poliedros I e II em destaque na figura anterior são, respectivamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item uma pirâmide triangular e um tetraedro regular.
+  \item uma pirâmide quadrangular e um tetraedro regular.
+  \item um octaedro regular e um hexaedro regular.
+  \item um prisma quadrangular e um prisma triangular.
+  \item um octaedro regular e uma pirâmide triangular.
+\end{enumerate}
+\label{qe54}
+\end{blocoquestao}
+% ===== Questão 55 - [SAS/01/2019] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q155/01/2019]}}\label{qs55}
+Uma empresa está arquitetando a criação de um jogo de tabuleiro no qual será fundamental um novo tipo de dado. Para criar esse dado, é necessário cortar os vértices de um cubo e, em cada face resultante, colocar o respectivo número de vértices dela.
+
+Qual é o maior valor possível para a soma de todos os números que compõem esse dado?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 80
+  \item 72
+  \item 56
+  \item 48
+  \item 24
+\end{enumerate}
+\label{qe55}
+\end{blocoquestao}
+% ===== Questão 56 - [SAS/04/2019] - Questão 153 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q153/04/2019]}}\label{qs56}
+Atualmente, o uso de poliedros como inspiração em arquitetura, paisagismo e decoração de interiores está em alta. Uma das aplicações mais utilizadas é na composição de luminárias.
+
+Uma arquiteta deseja fazer uma luminária baseada em um poliedro convexo cuja planificação está representada a seguir.
+
+\begin{center}
+  \includegraphics[width=0.35\linewidth]{figuras/SAS-04-2019-q153-enunciado.png}
+\end{center}
+
+O projeto prevê que seja colocada uma pequena lâmpada de LED em cada vértice do poliedro. Para isso, a quantidade de lâmpadas necessárias é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 20.
+  \item 24.
+  \item 26.
+  \item 48.
+  \item 72.
+\end{enumerate}
+\label{qe56}
+\end{blocoquestao}
+% ===== Questão 57 - [SAS/06/2019] - Questão 141 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q141/06/2019]}}\label{qs57}
+Uma professora utiliza brinquedos educativos para ajudar seus alunos a compreenderem as formas tridimensionais. O brinquedo é constituído de barras e esferas imantadas, que, quando agrupadas adequadamente, formam ``esqueletos'' de sólidos geométricos. As barras representam as arestas, e as esferas representam os vértices, como na imagem a seguir.
+
+\begin{center}
+  \includegraphics[width=0.28\linewidth]{figuras/SAS-06-2019-q141-enunciado.png}
+\end{center}
+
+Uma aluna dessa professora utilizou 24 barras de mesmo tamanho e 14 esferas idênticas para construir o esqueleto de um poliedro convexo formado apenas por faces heptagonais e triangulares.
+
+A quantidade de faces heptagonais do poliedro produzido pela aluna é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3.
+  \item 4.
+  \item 6.
+  \item 7.
+  \item 9.
+\end{enumerate}
+\label{qe57}
+\end{blocoquestao}
+% ===== Questão 58 - [SAS/05/2018] - Questão 147 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q147/05/2018]}}\label{qs58}
+O dodecaedro truncado é um sólido de Arquimedes, conhecido também por ser um poliedro semirregular. É composto por 12 faces decagonais e 20 faces triangulares, sendo todas regulares. O sólido e sua planificação estão representados a seguir.
+
+\begin{center}
+  \includegraphics[width=0.55\linewidth]{figuras/SAS-05-2018-q147-enunciado.png}
+\end{center}
+
+A soma das medidas dos ângulos internos das faces de um dodecaedro truncado é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10,440°.
+  \item 15,840°.
+  \item 17,280°.
+  \item 20,880°.
+  \item 53,280°.
+\end{enumerate}
+\label{qe58}
+\end{blocoquestao}
+% ===== Questão 59 - [SAS/01/2017] - Questão 154 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q154/01/2017]}}\label{qs59}
+Em uma aula sobre poliedros, foram apresentadas as planificações de quatro dos cinco poliedros regulares que existem, conforme a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/SAS-01-2017-q154-enunciado.png}
+\end{center}
+
+Debatendo sobre o poliedro que estava faltando, cinco colegas disseram:
+\begin{itemize}
+  \item Ana: Está faltando o octaedro regular.
+  \item Bruno: Creio que falta o dodecaedro regular.
+  \item Célio: Na verdade, falta o tetraedro regular.
+  \item Diogo: Está faltando o icosaedro regular.
+  \item Estela: Falta o hexaedro regular.
+\end{itemize}
+A resposta correta foi dada por
+
+\begin{enumerate}[label=\Alph*)]
+  \item Ana.
+  \item Bruno.
+  \item Célio.
+  \item Diogo.
+  \item Estela.
+\end{enumerate}
+\label{qe59}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Poliedros}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & C & 2 & C & 3 & D & 4 & D & 5 & D \\ \cline{1-10}
+6 & E & 7 & D & 8 & D & 9 & D & 10 & B \\ \cline{1-10}
+11 & A & 12 & D & 13 & D & 14 & E & 15 & B \\ \cline{1-10}
+16 & A & 17 & B & 18 & E & 19 & C & 20 & C \\ \cline{1-10}
+21 & D & 22 & B & 23 & C & 24 & C & 25 & B \\ \cline{1-10}
+26 & C & 27 & E & 28 & C & 29 & D & 30 & D \\ \cline{1-10}
+31 & A & 32 & D & 33 & D & 34 & D & 35 & C \\ \cline{1-10}
+36 & C & 37 & D & 38 & B & 39 & D & 40 & D \\ \cline{1-10}
+41 & D & 42 & A & 43 & B & 44 & C & 45 & A \\ \cline{1-10}
+46 & E & 47 & E & 48 & C & 49 & C & 50 & B \\ \cline{1-10}
+51 & B & 52 & D & 53 & A & 54 & B & 55 & B \\ \cline{1-10}
+56 & B & 57 & A & 58 & D & 59 & B \\ \cline{1-8}
+\end{longtable}
+
+
+\end{document}

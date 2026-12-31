@@ -1,0 +1,3792 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Mediana - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Bernoulli/01/2026] - Questão 154 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q154/01/2026]}}\label{qs1}
+O volume de perdas no sistema de abastecimento de água no Brasil ainda é muito elevado. Essas perdas trazem impactos negativos para o meio ambiente, para o planejamento dos recursos hídricos e para as empresas do setor, onerando o sistema como um todo, e em última instância, afetando todos os consumidores. No gráfico a seguir, está apresentada a evolução das perdas hídricas no saneamento no país de 2010 a 2019:
+
+\begin{center}
+  \includegraphics[width=12.5cm]{figuras/Bernoulli-01-2026-q154-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Portal da indústria. Disponível em: https://noticias.portaldaindustria.com.br. Acesso em: 11 nov. 2025 (fragmento).\end{flushright}
+
+Considerando o período apresentado no gráfico, a mediana do volume de água perdido na distribuição (em porcentagem em relação à água produzida) é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 36{,}7.
+  \item 37{,}9.
+  \item 38{,}2.
+  \item 38{,}8.
+  \item 39{,}0.
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [Bernoulli/02/2026] - Questão 148 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q148/02/2026]}}\label{qs2}
+O Instituto Nacional de Meteorologia, INMET, registrou a precipitação acumulada entre os dias 26 de abril e 15 de maio de 2024 na Bacia Hidrográfica Litorânea (RS), considerando os dados das 6 estações dessa região. Os dados foram registrados no gráfico a seguir.
+
+\begin{center}
+  \includegraphics[width=13.2cm]{figuras/Bernoulli-02-2026-q148-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https://www.ufsm.br. Acesso em: 13 jan. 2026.\end{flushright}
+
+Esse gráfico foi utilizado em uma notícia na mídia e, na ocasião, foi acrescentada uma linha ao gráfico representando o valor da mediana da precipitação nesse período.
+
+Quantos milímetros de chuva essa linha indicou nesse gráfico?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 295{,}1
+  \item 302{,}2
+  \item 311{,}8
+  \item 342{,}6
+  \item 488{,}6
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+
+% ===== Questão 3 - [Bernoulli/03/2026] - Questão 160 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q160/03/2026]}}\label{qs3}
+Apesar de haver um Piso Nacional do Magistério, definido pelo Ministério da Educação (MEC), cada unidade federativa pode determinar o valor da remuneração dos professores da rede estadual, desde que igual ou superior ao piso nacional. O quadro, a seguir, apresenta os maiores salários para uma jornada de 40 horas semanais entre as redes estaduais brasileiras em 2025:
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Unidade Federativa} & \textbf{Salário} \\ \hline
+Ceará & R\$ 6\,460{,}00 \\ \hline
+Distrito Federal & R\$ 6\,000{,}00 \\ \hline
+Mato Grosso & R\$ 7\,000{,}00 \\ \hline
+Mato Grosso do Sul & R\$ 12\,380{,}00 \\ \hline
+Minas Gerais & R\$ 4\,833{,}00 \\ \hline
+Pará & R\$ 9\,790{,}00 \\ \hline
+São Paulo & R\$ 5\,565{,}00 \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{flushright}\footnotesize Veja o Ranking dos 8 Estados com os maiores salários para Professores em Redes Estaduais em 2025. Disponível em: https://www.pebsp.com/. Acesso em: 13 dez. 2025 (adaptado).\end{flushright}
+
+O estado que possui o valor salarial equivalente a mediana dos salários registrados no quadro é
+
+\begin{enumerate}[label=\Alph*)]
+  \item Ceará.
+  \item Distrito Federal.
+  \item Mato Grosso.
+  \item Mato Grosso do Sul.
+  \item Minas Gerais.
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+
+% ===== Questão 4 - [Bernoulli/05/2026] - Questão 153 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q153/05/2026]}}\label{qs4}
+Uma empresa implementou um novo software de gestão de tarefas para otimizar e acompanhar a produtividade de sua equipe de funcionários. Durante a fase experimental, o gestor de projetos monitorou o tempo diário, em minuto, que cada um dos oito integrantes da equipe permaneceu focado em um tipo de atividade utilizando essa nova ferramenta. Os dados coletados estão apresentados no quadro a seguir:
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Funcionário} & \textbf{Tempo de foco (min)} \\ \hline
+A & 240 \\ \hline
+B & 218 \\ \hline
+C & 260 \\ \hline
+D & 225 \\ \hline
+E & 275 \\ \hline
+F & 232 \\ \hline
+G & 252 \\ \hline
+H & 245 \\ \hline
+\end{tabular}
+\end{center}
+
+Para definir metas futuras de produtividade, a diretoria da empresa optou por utilizar a mediana desse conjunto de dados como o valor representativo do tempo de foco do grupo de oito funcionários.
+
+Com base nos dados apresentados, o valor da mediana do tempo diário de foco desse grupo, em minuto, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 242{,}5.
+  \item 243{,}4.
+  \item 246{,}5.
+  \item 250{,}0.
+  \item 257{,}0.
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+
+% ===== Questão 5 - [Bernoulli/07/2026] - Questão 152 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q152/07/2026]}}\label{qs5}
+Cristiano Ronaldo está entre os maiores jogadores da história do futebol e no ano de 2026 estava próximo da marca dos mil gols na carreira. O quadro a seguir demonstra a quantidade de gols marcados pelo atleta nas temporadas de 2018/19 a 2025/26.
+
+\begin{center}
+\small
+{\small\setlength{\tabcolsep}{3pt}\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+\hline
+\textbf{Temporada} & 2018/19 & 2019/20 & 2020/21 & 2021/22 & 2022/23 & 2023/24 & 2024/25 & 2025/26 \\ \hline
+\textbf{Nº de Gols} & 42 & 38 & 51 & 24 & 30 & 52 & 42 & 37 \\ \hline
+\end{tabularx}}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https://www.olympics.com. Acesso em: 4 maio 2026.\end{flushright}
+
+A fim de estabelecer um critério de meta para os jogadores destaque do seu clube na temporada, um técnico calculou a mediana do número de gols feitos por Cristiano Ronaldo por temporada, conforme apresentado no quadro e a utilizou como esse critério.
+
+A meta de gols na temporada estabelecida pelo técnico é dada por
+
+\begin{enumerate}[label=\Alph*)]
+  \item 24.
+  \item 27.
+  \item 28.
+  \item 40.
+  \item 42.
+\end{enumerate}
+\label{qe5}
+\end{blocoquestao}
+
+% ===== Questão 6 - [Bernoulli/08/2026] - Questão 177 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q177/08/2026]}}\label{qs6}
+O gráfico apresenta a evolução do total de medalhas do Brasil nos Jogos Paralímpicos de Verão desde a estreia em Heidelberg 1972 (sem pódios) até Paris 2024, quando o país alcançou sua melhor campanha, dentro da meta de 70 a 90 medalhas estabelecida pelo Comitê Paralímpico Brasileiro (CPB).
+
+\begin{center}
+  \includegraphics[width=16.3cm]{figuras/Bernoulli-08-2026-q177-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https:/\allowbreak{}/\allowbreak{}cpb.\allowbreak{}org.\allowbreak{}br/\allowbreak{}competicoes/\allowbreak{}jogos-paralimpicos-de-verao/\allowbreak{}resultados-do-brasil/\allowbreak{}.\allowbreak{} Acesso em: 12 maio 2026 (adaptado).\end{flushright}
+
+Para avaliar o desempenho do Brasil em cada edição, o CPB utiliza uma tabela de classificação baseada em quantas medalhas o país conquista acima da mediana histórica de suas participações, medida usada como referência.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Classificação} & \textbf{Unidades acima} \\ \hline
+Baixo & Até 17 \\ \hline
+Regular & Entre 18 e 21 \\ \hline
+Bom & Entre 22 e 28 \\ \hline
+Ótimo & Entre 29 e 61 \\ \hline
+Excelente & 62 ou mais \\ \hline
+\end{tabular}
+\end{center}
+
+Caso a meta do CPB para 2024 tivesse sido a mediana das edições de 1972 a 2020, em qual classificação se enquadraria o resultado obtido pelo Brasil em Paris 2024?
+
+\begin{enumerate}[label=\Alph*)]
+  \item Baixo.
+  \item Regular.
+  \item Bom.
+  \item Ótimo.
+  \item Excelente.
+\end{enumerate}
+\label{qe6}
+\end{blocoquestao}
+
+% ===== Questão 7 - [Poliedro/01/2026] - Questão 172 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q172/01/2026]}}\label{qs7}
+Uma companhia aérea instituiu o preço variável de bagagem em vez de utilizar um valor fixo. Ao longo do primeiro ano com adoção dessa medida, monitorou-se o valor mensal médio do preço da bagagem, conforme apresentado no gráfico.
+
+\begin{center}
+  \includegraphics[width=9.6cm]{figuras/Poliedro-01-2026-q172-enunciado.png}
+\end{center}
+
+Qual é a mediana, em real, dos preços mensais médios das bagagens?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 61{,}9
+  \item 64{,}4
+  \item 64{,}8
+  \item 65{,}4
+  \item 68{,}3
+\end{enumerate}
+\label{qe7}
+\end{blocoquestao}
+
+% ===== Questão 8 - [Poliedro/02/2026] - Questão 163 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q163/02/2026]}}\label{qs8}
+O aço bruto, também chamado de aço cru ou aço primário, é o primeiro tipo de aço produzido nas usinas siderúrgicas, antes de ser transformado em chapas, barras, fios ou peças específicas. O gráfico a seguir apresenta a quantidade de aço bruto produzido na América Latina (em milhões de toneladas) de janeiro a agosto de 2020, segundo dados da Alacero (Associação Latino-Americana do Aço).
+
+\begin{center}
+  \includegraphics[width=10.4cm]{figuras/Poliedro-02-2026-q163-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https://siderurgiabrasil.com.br. Acesso em: 30 set. 2025 (adaptado).\end{flushright}
+
+A mediana da produção de aço bruto no período apresentado, em milhões de toneladas, foi de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3\,600.
+  \item 3\,700.
+  \item 4\,300.
+  \item 4\,390.
+  \item 4\,650.
+\end{enumerate}
+\label{qe8}
+\end{blocoquestao}
+
+% ===== Questão 9 - [Poliedro/03/2026] - Questão 176 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q176/03/2026]}}\label{qs9}
+Nos boletins meteorológicos, a amplitude térmica diária relaciona-se com as temperaturas máxima e mínima previstas para cada dia, sendo calculada como a diferença dessas medidas. O quadro a seguir mostra as previsões máxima e mínima para a temperatura local de uma cidade durante seis dias consecutivos.
+
+\begin{center}
+\textbf{PREVISÃO DE TEMPERATURAS MÁXIMAS E MÍNIMAS PARA OS PRÓXIMOS DIAS}\\[4pt]
+\begin{tabular}{|l|c|c|}
+\hline
+\textbf{Dia da semana} & \textbf{Máxima} & \textbf{Mínima} \\ \hline
+Sábado & 26 °C & 4 °C \\ \hline
+Domingo & 22 °C & 12 °C \\ \hline
+Segunda & 19 °C & 4 °C \\ \hline
+Terça & 23 °C & 4 °C \\ \hline
+Quarta & 27 °C & 8 °C \\ \hline
+Quinta & 30 °C & 12 °C \\ \hline
+\end{tabular}
+\end{center}
+
+Nessa cidade, a mediana das amplitudes térmicas diárias previstas para o período considerado foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item 19{,}0 °C.
+  \item 18{,}5 °C.
+  \item 17{,}2 °C.
+  \item 17{,}0 °C.
+  \item 16{,}0 °C.
+\end{enumerate}
+\label{qe9}
+\end{blocoquestao}
+
+% ===== Questão 10 - [Poliedro/05/2026] - Questão 178 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q178/05/2026]}}\label{qs10}
+O quadro a seguir mostra as medidas dos diferentes tamanhos das calças produzidas por uma alfaiataria e comercializadas pela internet.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Tamanho} & \textbf{Cintura/cós} & \textbf{Comprimento} & \textbf{Tornozelo} & \textbf{Quadril} \\ \hline
+38 & 38 cm & 103 cm & 16 cm & 52 cm \\ \hline
+40 & 40 cm & 104 cm & 16 cm & 54 cm \\ \hline
+42 & 42 cm & 105 cm & 16 cm & 56 cm \\ \hline
+44 & 44 cm & 106 cm & 17 cm & 58 cm \\ \hline
+46 & 46 cm & 107 cm & 17 cm & 60 cm \\ \hline
+48 & 48 cm & 108 cm & 18 cm & 62 cm \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{center}
+  \includegraphics[width=4.0cm]{figuras/Poliedro-05-2026-q178-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https://bentstore.com.br. Acesso em: 4 mar. 2026 (adaptado).\end{flushright}
+
+Considere um determinado dia em que exatamente 12 dessas calças foram vendidas, sendo duas de tamanho 38, uma de tamanho 42, duas de tamanho 44, uma de tamanho 46 e seis de tamanho 48. Considere, ainda, a amostra das medidas de tornozelo das calças vendidas nesse dia.
+
+A medida, em centímetro, correspondente à mediana dessa amostra é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 16{,}50.
+  \item 17{,}00.
+  \item 17{,}25.
+  \item 17{,}50.
+  \item 18{,}00.
+\end{enumerate}
+\label{qe10}
+\end{blocoquestao}
+
+% ===== Questão 11 - [Somos/02/2026] - Questão 144 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q144/02/2026]}}\label{qs11}
+Um treinador realiza um levantamento das alturas (m) e dos pesos (kg) dos alunos interessados em fazer parte da equipe de voleibol de uma escola. Para isso, ele avalia uma dúzia de candidatos, os quais são identificados pelos números inteiros de 1 a 12. De posse das informações necessárias, o treinador constrói o seguinte gráfico:
+
+\begin{center}
+  \includegraphics[width=10.5cm]{figuras/Somos-02-2026-q144-enunciado.png}
+\end{center}
+
+As medianas da altura e do peso dos alunos interessados em compor a equipe de voleibol são, respectivamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}84 m e 61 kg.
+  \item 1{,}82 m e 60 kg.
+  \item 1{,}86 m e 62 kg.
+  \item 1{,}84 m e 60 kg.
+  \item 1{,}86 m e 61 kg.
+\end{enumerate}
+\label{qe11}
+\end{blocoquestao}
+
+% ===== Questão 12 - [Somos/03/2026] - Questão 175 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q175/03/2026]}}\label{qs12}
+Uma empresa vai investir na formação técnica de seus funcionários através da EaD e contratará um \textit{designer} instrucional para realizar esse treinamento.
+
+Por não ter ainda uma política de cargos e salários definida e precisando determinar qual salário será oferecido para esse cargo, o setor de recursos fez uma pesquisa de mercado para saber qual a faixa salarial do cargo.
+
+O resultado da pesquisa, organizado por nível do profissional e porte da empresa, está no quadro a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\multirow{2}{*}{\textbf{Nível/ Salário}} & \multicolumn{3}{c|}{\textbf{Porte da empresa}} \\ \cline{2-4}
+ & \textbf{Pequena} & \textbf{Média} & \textbf{Grande} \\ \hline
+\textbf{Trainee} & R\$ 2.100,00 & R\$ 2.500,00 & R\$ 4.000,00 \\ \hline
+\textbf{Júnior} & R\$ 2.400,00 & R\$ 3.000,00 & R\$ 4.500,00 \\ \hline
+\textbf{Pleno} & R\$ 2.800,00 & R\$ 3.300,00 & R\$ 5.400,00 \\ \hline
+\textbf{Sênior} & R\$ 3.400,00 & R\$ 4.000,00 & R\$ 6.800,00 \\ \hline
+\end{tabular}
+\end{center}
+
+Após a analisar as informações, definiu-se que o salário oferecido seria igual à mediana dos dados.
+
+O salário que o \textit{designer} instrucional vai receber nessa empresa será de, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 2.350,00.
+  \item R\$ 3.300,00.
+  \item R\$ 3.350,00.
+  \item R\$ 3.650,00.
+  \item R\$ 4.000,00.
+\end{enumerate}
+\label{qe12}
+\end{blocoquestao}
+
+% ===== Questão 13 - [SAS/01/2026] - Questão 166 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q166/01/2026]}}\label{qs13}
+O quadro a seguir apresenta o tempo diário que uma pessoa gastou usando fones de ouvido ao longo de oito dias consecutivos.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Dia} & \textbf{Tempo de uso de fones de ouvido (em minuto)} \\ \hline
+Domingo & 95 \\ \hline
+Segunda-feira & 82 \\ \hline
+Terça-feira & 78 \\ \hline
+Quarta-feira & 88 \\ \hline
+Quinta-feira & 105 \\ \hline
+Sexta-feira & 120 \\ \hline
+Sábado & 82 \\ \hline
+Domingo & 125 \\ \hline
+\end{tabular}
+\end{center}
+
+A mediana do tempo diário que essa pessoa gastou nesses oito dias usando fones de ouvido é, em minuto, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 80{,}0.
+  \item 82{,}0.
+  \item 91{,}5.
+  \item 96{,}5.
+  \item 96{,}9.
+\end{enumerate}
+\label{qe13}
+\end{blocoquestao}
+
+% ===== Questão 14 - [SAS/03/2026] - Questão 160 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q160/03/2026]}}\label{qs14}
+Uma empresa de educação ao ar livre oferece um curso sobre os princípios do Leave No Trace a gestores de parques e profissionais da área, com foco na minimização de impactos ambientais.
+
+Na última turma desse curso, foi realizada uma pesquisa de satisfação com os participantes, os quais deveriam atribuir uma nota de 0 a 10 ao curso. Os dados coletados estão dispostos no quadro a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Participante} & \textbf{Nota de satisfação (0 a 10)} \\ \hline
+1 & 8{,}5 \\ \hline
+2 & 7{,}5 \\ \hline
+3 & 9 \\ \hline
+4 & 7{,}5 \\ \hline
+5 & 10 \\ \hline
+6 & 8 \\ \hline
+7 & 9{,}5 \\ \hline
+8 & 6{,}5 \\ \hline
+9 & 9 \\ \hline
+10 & 8{,}5 \\ \hline
+11 & 7{,}5 \\ \hline
+12 & 10 \\ \hline
+\end{tabular}
+\end{center}
+
+A mediana das notas recebidas por esse curso nessa pesquisa de satisfação é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6{,}5.
+  \item 7{,}5.
+  \item 8{,}0.
+  \item 8{,}5.
+  \item 9{,}5.
+\end{enumerate}
+\label{qe14}
+\end{blocoquestao}
+
+% ===== Questão 15 - [SAS/04/2026] - Questão 180 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q180/04/2026]}}\label{qs15}
+A prefeitura de uma cidade organiza anualmente um evento aos cidadãos composto de cinco etapas. Ao término de cada uma, cada participante recebe pontos para concorrer a brindes e se torna apto a participar da etapa seguinte. As etapas concedem pontuações distintas: 100 pontos na 1ª etapa, 200 pontos na 2ª e na 3ª (cada) e 300 pontos na 4ª e na 5ª (cada).
+
+Com base nas edições anteriores, a organização do evento estimou o percentual acumulado de participantes que concluiriam cada uma das cinco etapas. O quadro a seguir exibe os percentuais acumulados estimados.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Etapa concluída} & \textbf{Percentual de participantes} \\ \hline
+1 & 100\% \\ \hline
+2 & 70\% \\ \hline
+3 & 40\% \\ \hline
+4 & 30\% \\ \hline
+5 & 10\% \\ \hline
+\end{tabular}
+\end{center}
+
+A partir dos dados desse quadro, foi estimado o nível de engajamento do público, o qual é calculado pela mediana das pontuações totais obtidas pelos participantes, considerando as seguintes categorias:
+
+\begin{itemize}
+  \item Muito baixo: até 150 pontos;
+  \item Baixo: de 151 a 350 pontos;
+  \item Moderado: de 351 a 550 pontos;
+  \item Alto: de 551 a 750 pontos;
+  \item Muito alto: acima de 750 pontos.
+\end{itemize}
+
+Nessas condições, o nível de engajamento previsto para esse evento é
+
+\begin{enumerate}[label=\Alph*)]
+  \item muito baixo.
+  \item baixo.
+  \item moderado.
+  \item alto.
+  \item muito alto.
+\end{enumerate}
+\label{qe15}
+\end{blocoquestao}
+
+% ===== Questão 16 - [SAS/05/2026] - Questão 174 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q174/05/2026]}}\label{qs16}
+Um levantamento acerca das idades dos pacientes atendidos durante um turno de seis horas foi realizado em uma unidade básica de saúde. O objetivo era conhecer o perfil etário dos atendimentos para auxiliar no planejamento de ações de saúde.
+
+Os dados coletados foram organizados no quadro de frequências a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Faixa etária (em ano)} & \textbf{Número de pacientes} \\ \hline
+0 a 20 & 5 \\ \hline
+21 a 30 & 12 \\ \hline
+31 a 40 & 15 \\ \hline
+41 a 50 & 10 \\ \hline
+51 ou mais & 8 \\ \hline
+\end{tabular}
+\end{center}
+
+Com base nesses dados, a faixa etária que contém a mediana das idades dos pacientes atendidos nesse turno é a de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0 a 20 anos.
+  \item 21 a 30 anos.
+  \item 31 a 40 anos.
+  \item 41 a 50 anos.
+  \item 51 anos ou mais.
+\end{enumerate}
+\label{qe16}
+\end{blocoquestao}
+
+% ===== Questão 17 - [SAS/06/2026] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q177/06/2026]}}\label{qs17}
+Uma cooperativa de catadores de materiais recicláveis monitorou a produtividade diária de seus membros visando otimizar a logística de coleta. O gestor da unidade registrou, durante um turno de trabalho, a massa total de alumínio, em quilograma, coletada individualmente por cada um dos nove cooperados. Os dados obtidos foram organizados no quadro a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Cooperado} & \textbf{Massa de alumínio (kg)} \\ \hline
+1 & 31 \\ \hline
+2 & 52 \\ \hline
+3 & 45 \\ \hline
+4 & 58 \\ \hline
+5 & 40 \\ \hline
+6 & 55 \\ \hline
+7 & 50 \\ \hline
+8 & 45 \\ \hline
+9 & 65 \\ \hline
+\end{tabular}
+\end{center}
+
+Para fins de balanço produtivo, o gestor utilizou a mediana dessa distribuição.
+
+A mediana da massa total de alumínio coletada individualmente por cada um dos nove cooperados é, em quilograma, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 40.
+  \item 45.
+  \item 48.
+  \item 49.
+  \item 50.
+\end{enumerate}
+\label{qe17}
+\end{blocoquestao}
+
+% ===== Questão 18 - [Bernoulli/00/2025] - Questão 149 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q149/00/2025]}}\label{qs18}
+A Copa Libertadores da América é a principal competição de futebol entre clubes profissionais da América do Sul, realizada desde 1960. Um jornalista esportivo estava fazendo uma pesquisa para uma reportagem sobre essa competição e encontrou que a média de gols marcados pelos artilheiros da Copa Libertadores entre 2009 e 2018 é de 7{,}8 gols. Entretanto, ao procurar a quantidade de gols marcados pelos artilheiros em cada ano, ele não encontrou a quantidade de gols marcados pelo artilheiro de 2015, representando-a por x. A quantidade de gols marcados pelos artilheiros da Copa Libertadores na época pesquisada é vista na tabela a seguir:
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Anos} & \textbf{Gols marcados} \\ \hline
+2009 & 8 \\ \hline
+2010 & 8 \\ \hline
+2011 & 7 \\ \hline
+2012 & 8 \\ \hline
+2013 & 7 \\ \hline
+2014 & 5 \\ \hline
+2015 & x \\ \hline
+2016 & 9 \\ \hline
+2017 & 9 \\ \hline
+2018 & 9 \\ \hline
+\end{tabular}
+\end{center}
+
+Ao escrever a reportagem, o jornalista informou corretamente que a mediana de gols na Copa Libertadores da América no período de 2009 a 2018 é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 9.
+  \item 8.
+  \item 7.
+  \item 6.
+  \item 5.
+\end{enumerate}
+\label{qe18}
+\end{blocoquestao}
+
+% ===== Questão 19 - [Bernoulli/04/2025] - Questão 141 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q141/04/2025]}}\label{qs19}
+Pela segurança do trabalho, é obrigatório que os empregadores notifiquem os acidentes que ocorrem com seus funcionários formais por meio da Comunicação de Acidente do Trabalho (CAT), que então é registrada pelo INSS. O gráfico a seguir apresenta o número de acidentes de trabalho notificados no Brasil, entre os anos de 2011 e 2020:
+
+\begin{center}
+  \includegraphics[width=14.2cm]{figuras/Bernoulli-04-2025-q141-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://g1.globo.com\textgreater{}. Acesso em: 23 jan. 2025. [Fragmento adaptado]\end{flushright}
+
+No período apresentado no gráfico, a mediana da quantidade de notificações de acidentes de trabalho no Brasil foi de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 583\,755{,}0.
+  \item 585\,626{,}0.
+  \item 604\,002{,}5.
+  \item 622\,379{,}0.
+  \item 631\,556{,}5.
+\end{enumerate}
+\label{qe19}
+\end{blocoquestao}
+
+% ===== Questão 20 - [Bernoulli/04/2025] - Questão 179 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q179/04/2025]}}\label{qs20}
+A rede InterPIG envolve instituições de 17 países produtores de carne suína, sendo 14 europeus, dois norte-americanos e o Brasil. A tabela a seguir apresenta os preços médios das rações (em dólar por tonelada) em seis desses países no ano de 2021: Dinamarca, Alemanha, Estados Unidos, Países Baixos, Espanha e Canadá.
+
+\begin{center}
+{\small\setlength{\tabcolsep}{3pt}\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+\hline
+\textbf{País} & \textbf{Dinamarca} & \textbf{Alemanha} & \textbf{Estados Unidos} & \textbf{Países Baixos} & \textbf{Espanha} & \textbf{Canadá} \\ \hline
+Preço ração (dólar/tonelada) & 1\,456 & 1\,330 & 1\,275 & 1\,363 & 1\,174 & 1\,166 \\ \hline
+\end{tabularx}}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.embrapa.br\textgreater{}. Acesso em: 10 ago. 2023. [Fragmento adaptado]\end{flushright}
+
+De acordo com os dados da tabela, a mediana dos preços das rações apresentadas, em dólar por tonelada, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1\,275{,}0.
+  \item 1\,294{,}0.
+  \item 1\,302{,}5.
+  \item 1\,319{,}0.
+  \item 1\,346{,}5.
+\end{enumerate}
+\label{qe20}
+\end{blocoquestao}
+
+% ===== Questão 21 - [Bernoulli/06/2025] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q148/06/2025]}}\label{qs21}
+A seção de recursos humanos de uma clínica, como parte da estratégia de monitoramento da percepção da equipe pelos pacientes, registrou a mediana das idades dos enfermeiros que fazem o acolhimento e o acompanhamento na clínica. Assim, registrou-se para a equipe de 19 enfermeiros uma mediana de 34 anos. Porém, foi apurado que os dois enfermeiros mais velhos da equipe poderiam se aposentar pelo tempo de serviço. Assim, considerando as duas aposentadorias, a mediana das idades da equipe de enfermeiros passou a ser de 28 anos. No mesmo mês das aposentadorias, em que não houve nenhum aniversário, para repor a equipe, foi contratada uma profissional de 45 anos e nenhuma outra alteração ocorreu. Após a nova contratação, a mediana das idades da equipe, em ano, é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 30{,}0.
+  \item 31{,}0.
+  \item 36{,}5.
+  \item 39{,}0.
+  \item 39{,}5.
+\end{enumerate}
+\label{qe21}
+\end{blocoquestao}
+
+% ===== Questão 22 - [Bernoulli/07/2025] - Questão 140 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q140/07/2025]}}\label{qs22}
+Ao realizar uma pesquisa de preço para a cesta básica, um supermercado da cidade de Belo Horizonte utilizou dados de um levantamento do Departamento Intersindical de Estatísticas e Estudos Socioeconômicos (Dieese). Nesse levantamento estão registrados os preços médios da cesta básica em 17 capitais brasileiras, referentes a dezembro de 2020, como apresentado no gráfico a seguir:
+
+
+
+\begin{center}
+  \includegraphics[width=12.3cm]{figuras/Bernoulli-07-2025-q140-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://g1.globo.com/\textgreater{}. Acesso em: 27 maio 2025. [Fragmento adaptado]\end{flushright}
+
+Para a elaboração de um dos tópicos da pesquisa, será necessário determinar a diferença do valor do preço médio da cesta básica na cidade em que se encontra o supermercado em relação à mediana do conjunto de capitais apresentado no gráfico.
+
+Ao determinar a diferença desejada, o supermercado encontrou o valor, em real, de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4{,}73.
+  \item 7{,}95.
+  \item 21{,}71.
+  \item 26{,}22.
+  \item 41{,}81.
+\end{enumerate}
+\label{qe22}
+\end{blocoquestao}
+
+% ===== Questão 23 - [Evolucional/01/2025] - Questão 157 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q157/01/2025]}}\label{qs23}
+A tabela a seguir ilustra o percentual disponível de água dos mananciais da região metropolitana de São Paulo entre os anos de 2004 e 2019.
+
+\begin{center}
+  \includegraphics[width=11cm]{figuras/Evolucional-01-2025-q157-enunciado.png}
+\end{center}
+
+A mediana do volume total disponível, no período de 2004 a 2019, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 47{,}5\%.
+  \item 48{,}0\%.
+  \item 48{,}5\%.
+  \item 49{,}0\%.
+  \item 55{,}5\%.
+\end{enumerate}
+\label{qe23}
+\end{blocoquestao}
+% ===== Questão 24 - [Evolucional/02/2025] - Questão 171 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q171/02/2025]}}\label{qs24}
+Em uma academia, o acesso dos clientes é realizado por meio de um sistema de registro de chegada, que pode ser feito via aplicativo de celular. Durante a última semana, foram identificados os seguintes números de acessos:
+
+\begin{itemize}
+  \item Segunda-feira: 115;
+  \item Terça-feira: 115;
+  \item Quarta-feira: 72;
+  \item Quinta-feira: 107;
+  \item Sexta-feira: 92;
+  \item Sábado: 85;
+  \item Domingo: 104.
+\end{itemize}
+
+O gerente dessa unidade pretende aumentar a quantidade de acessos de forma que a mediana dos valores registrados seja igual a 110 e se repita em 3 dias da semana.
+
+Qual é a quantidade mínima de acessos adicionais por semana necessária para alcançar a meta?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 27
+  \item 60
+  \item 81
+  \item 82
+  \item 91
+\end{enumerate}
+\label{qe24}
+\end{blocoquestao}
+% ===== Questão 25 - [Evolucional/02/2025] - Questão 175 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q175/02/2025]}}\label{qs25}
+Uma loja de eletrodomésticos deseja atualizar gradualmente o preço de venda de seus modelos de televisores. Os primeiros valores atualizados serão os que estiverem abaixo de um valor parâmetro, calculado pela mediana dos preços de todos os produtos vendidos no último mês.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Preço (em milhar de real)} & \textbf{Frequência} \\ \hline
+1{,}8 & 12 \\ \hline
+2{,}4 & 28 \\ \hline
+5{,}2 & 18 \\ \hline
+8{,}6 & 16 \\ \hline
+12{,}0 & 6 \\ \hline
+\end{tabular}
+\end{center}
+
+Qual é o valor, em real, do parâmetro da atualização?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2,400
+  \item 3,800
+  \item 4,900
+  \item 5,200
+  \item 6,000
+\end{enumerate}
+\label{qe25}
+\end{blocoquestao}
+% ===== Questão 26 - [Evolucional/04/2025] - Questão 140 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q140/04/2025]}}\label{qs26}
+Para analisar o perfil de utilização dos serviços disponíveis, a administração de uma clínica de fisioterapia realizou o levantamento de alguns dados. Um dos parâmetros estudados foi a quantidade de sessões realizadas por semana em que cada paciente compareceu à clínica no último mês, representada na tabela de frequência a seguir:
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Quantidade de sessões por semana} & \textbf{Frequência (\%)} \\ \hline
+1 & 26 \\ \hline
+2 & 25 \\ \hline
+3 & 29 \\ \hline
+4 & 15 \\ \hline
+5 & 3 \\ \hline
+6 & 2 \\ \hline
+\end{tabular}
+\end{center}
+
+Qual é a mediana da quantidade de sessões, por semana, realizadas no último mês?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2{,}0
+  \item 2{,}5
+  \item 3{,}0
+  \item 3{,}5
+  \item 4{,}0
+\end{enumerate}
+\label{qe26}
+\end{blocoquestao}
+% ===== Questão 27 - [Evolucional/05/2025] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q168/05/2025]}}\label{qs27}
+Uma doceria realiza o registro mensal do custo para produzir uma porção de um doce específico, de modo a entender a variação de custo e lucro desse doce ao longo do ano. O gráfico a seguir apresenta o custo, em real, da produção de uma porção de brigadeiro durante cada mês do ano.
+
+\begin{center}
+  \includegraphics[width=8cm]{figuras/Evolucional-05-2025-q168-enunciado.png}
+\end{center}
+
+De acordo com o gráfico, a mediana do custo de produção de uma porção de brigadeiro durante um ano, em real, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 14{,}2.
+  \item 14{,}3.
+  \item 14{,}4.
+  \item 14{,}5.
+  \item 14{,}6.
+\end{enumerate}
+\label{qe27}
+\end{blocoquestao}
+% ===== Questão 28 - [Evolucional/08/2025] - Questão 170 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q170/08/2025]}}\label{qs28}
+Uma pessoa tem o hábito de leitura constante e, por conta disso, consegue ler uma quantidade anual considerável de livros dos mais diferentes gêneros. Entre os anos de 2011 e 2024, ela registrou a quantidade total de livros lidos no ano corrente e dispôs os dados coletados na tabela abaixo.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Ano} & \textbf{Quantidade de livros} \\ \hline
+2011 & 22 \\ \hline
+2012 & 54 \\ \hline
+2013 & 78 \\ \hline
+2014 & 101 \\ \hline
+2015 & 103 \\ \hline
+2016 & 68 \\ \hline
+2017 & 47 \\ \hline
+2018 & 54 \\ \hline
+2019 & 35 \\ \hline
+2020 & 11 \\ \hline
+2021 & 31 \\ \hline
+2022 & 34 \\ \hline
+2023 & 36 \\ \hline
+2024 & 40 \\ \hline
+\end{tabular}
+\end{center}
+
+Com bases nos dados apresentados, qual é o valor da mediana da quantidade de livros lidos pela pessoa entre os anos 2011 e 2024?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 40{,}0
+  \item 43{,}5
+  \item 50{,}5
+  \item 51{,}0
+  \item 54{,}0
+\end{enumerate}
+\label{qe28}
+\end{blocoquestao}
+% ===== Questão 29 - [SAS/04/2025] - Questão 137 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q137/04/2025]}}\label{qs29}
+Uma fábrica de eletrodomésticos realiza testes de qualidade em todos os produtos antes de lançá-los no mercado, visando identificar e corrigir possíveis defeitos. O gráfico a seguir apresenta o número de produtos defeituosos (em mil unidades) que foram identificados nos nove testes realizados em 2024.
+
+\begin{center}
+  \includegraphics[width=10.2cm]{figuras/SAS-04-2025-q137-enunciado.png}
+\end{center}
+
+A mediana desses números é, em mil unidades, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5{,}0.
+  \item 6{,}0.
+  \item 7{,}0.
+  \item 8{,}0.
+  \item 9{,}0.
+\end{enumerate}
+\label{qe29}
+\end{blocoquestao}
+
+% ===== Questão 30 - [Somos/01/2025] - Questão 160 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q160/01/2025]}}\label{qs30}
+O período da pandemia foi difícil para vários setores, mas um dos mais afetados foi o da aviação. De acordo com um estudo feito por uma empresa, comparando com o ano de 2019, indicou que alguns países sofreram uma redução de assentos reservados de mais de 50\% em 2021. A tabela mostra os valores para os países mais afetados.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Países} & \textbf{Assentos reservados 2021} & \textbf{Assentos reservados 2019} & \textbf{Variação} \\ \hline
+Tailândia & 23\,392\,628 & 101\,521\,116 & − 77{,}0\% \\ \hline
+Reino Unido & 58\,874\,780 & 179\,201\,756 & − 67{,}1\% \\ \hline
+Canadá & 38\,099\,332 & 105\,189\,697 & − 63{,}8\% \\ \hline
+Alemanha & 60\,513\,654 & 161\,038\,045 & − 62{,}4\% \\ \hline
+Austrália & 48\,505\,837 & 107\,561\,242 & − 54{,}9\% \\ \hline
+Japão & 102\,665\,588 & 211\,697\,679 & − 51{,}5\% \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: www.cirium.com. Acesso em: 2 mar. 2022.\end{flushright}
+
+Em relação aos assentos reservados em 2021 nesses seis países, a mediana dos valores será igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 48\,505\,836.
+  \item 49\,306\,493.
+  \item 53\,690\,308{,}5.
+  \item 58\,874\,780.
+  \item 66\,410\,364{,}8.
+\end{enumerate}
+\label{qe30}
+\end{blocoquestao}
+
+% ===== Questão 31 - [Somos/02/2025] - Questão 176 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q176/02/2025]}}\label{qs31}
+Em uma escola, determinou-se que os alunos que conseguissem uma média geral igual ou superior a 8 poderiam participar de uma competição ao final do ano e concorrer a um prêmio. Cinco alunos atenderam ao requisito, porém, por razões técnicas, a competição não pôde ser realizada. O professor então decidiu que, entre os cinco alunos, seria mais justo premiar aquele com a maior mediana das notas nos quatro bimestres letivos. As notas desses cinco alunos estão apresentadas na tabela.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Bimestre} & \textbf{Aluno A} & \textbf{Aluno B} & \textbf{Aluno C} & \textbf{Aluno D} & \textbf{Aluno E} \\ \hline
+1o & 8{,}5 & 8{,}5 & 9{,}5 & 8{,}5 & 9{,}0 \\ \hline
+2o & 10{,}0 & 6{,}0 & 6{,}0 & 8{,}0 & 8{,}0 \\ \hline
+3o & 8{,}0 & 9{,}5 & 9{,}5 & 7{,}5 & 9{,}0 \\ \hline
+4o & 7{,}0 & 9{,}0 & 7{,}0 & 10{,}0 & 8{,}0 \\ \hline
+\end{tabular}
+\end{center}
+
+O prêmio será recebido pelo aluno
+
+\begin{enumerate}[label=\Alph*)]
+  \item A.
+  \item B.
+  \item C.
+  \item D.
+  \item E.
+\end{enumerate}
+\label{qe31}
+\end{blocoquestao}
+
+% ===== Questão 32 - [Somos/05/2025] - Questão 143 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q143/05/2025]}}\label{qs32}
+Um estudo sobre engajamento digital monitora o tempo que cada internauta gasta navegando nas páginas de um site de uma loja virtual (e-commerce). Os dados da tabela representam o tempo, em minutos, de uma amostra de 50 usuários que utilizaram esse site:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|}
+\hline
+\textbf{2} & \textbf{2} & \textbf{3} & \textbf{10} & \textbf{13} & \textbf{14} & \textbf{15} & \textbf{15} & \textbf{16} & \textbf{16} \\ \hline
+18 & 18 & 18 & 21 & 22 & 22 & 23 & 24 & 25 & 25 \\ \hline
+26 & 27 & 29 & 29 & 30 & 32 & 36 & 42 & 44 & 45 \\ \hline
+45 & 46 & 50 & 52 & 56 & 59 & 60 & 61 & 61 & 65 \\ \hline
+66 & 66 & 68 & 71 & 78 & 80 & 84 & 85 & 92 & 93 \\ \hline
+\end{tabular}
+\end{center}
+
+A mediana, em minutos, dos dados apresentados corresponde a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 18.
+  \item 30.
+  \item 31.
+  \item 32.
+  \item 40.
+\end{enumerate}
+\label{qe32}
+\end{blocoquestao}
+
+% ===== Questão 33 - [Somos/06/2025] - Questão 153 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q153/06/2025]}}\label{qs33}
+A tabela a seguir apresenta os 10 maiores salários dos jogadores de um time de futebol brasileiro, de acordo com o site Salary Sport.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+ & \textbf{Salário mensal} & \textbf{Salário anual} \\ \hline
+10o & R\$ 693\,680{,}00 & R\$ 9\,017\,840{,}00 \\ \hline
+9o & R\$ 904\,800{,}00 & R\$ 11\,762\,400{,}00 \\ \hline
+8o & R\$ 934\,960{,}00 & R\$ 12\,154\,480{,}00 \\ \hline
+7o & R\$ 979\,280{,}00 & R\$ 12\,938\,640{,}00 \\ \hline
+6o & R\$ 979\,280{,}00 & R\$ 12\,938\,640{,}00 \\ \hline
+5o & R\$ 1\,236\,560{,}00 & R\$ 16\,075\,280{,}00 \\ \hline
+4o & R\$ 1\,266\,720{,}00 & R\$ 16\,467\,360{,}00 \\ \hline
+3o & R\$ 1\,296\,880{,}00 & R\$16\,859\,440{,}00 \\ \hline
+2o & R\$ 1\,357\,200{,}00 & R\$ 17\,643\,600{,}00 \\ \hline
+1o & R\$ 1\,779\,440{,}00 & R\$ 23\,132\,720{,}00 \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: www.br.futboo.com. Acesso em: 8 set. 2023.\end{flushright}
+
+De acordo com os dados apresentados, a mediana dos
+
+salários anuais desses 10 atletas é, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 11{,}8 milhões.
+  \item 12{,}9 milhões.
+  \item 13{,}1 milhões.
+  \item 14{,}4 milhões.
+  \item 16{,}0 milhões.
+\end{enumerate}
+\label{qe33}
+\end{blocoquestao}
+
+% ===== Questão 34 - [SAS/02/2025] - Questão 157 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q157/02/2025]}}\label{qs34}
+Uma comerciante analisou o quanto os seus clientes costumam gastar em seu estabelecimento a cada visita durante o período de 1 ano. Para isso, ela montou um quadro que agrupa os valores aproximados das compras e o respectivo número, ou frequência, de vendas feitas nesses valores, conforme indicado a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Valor aproximado} & \textbf{Número de vendas} \\ \hline
+R\$ 25{,}00 & 5\,000 \\ \hline
+R\$ 75{,}00 & 3\,000 \\ \hline
+R\$ 125{,}00 & 2\,600 \\ \hline
+R\$ 175{,}00 & 3\,250 \\ \hline
+R\$ 225{,}00 & 2\,150 \\ \hline
+\end{tabular}
+\end{center}
+
+A mediana do valor aproximado gasto por cliente no estabelecimento dessa comerciante é
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 25{,}00.
+  \item R\$ 50{,}00.
+  \item R\$ 75{,}00.
+  \item R\$ 100{,}00.
+  \item R\$ 125{,}00.
+\end{enumerate}
+\label{qe34}
+\end{blocoquestao}
+
+% ===== Questão 35 - [Somos/03/2025] - Questão 156 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q156/03/2025]}}\label{qs35}
+Para promover sua marca, uma empresa almeja investir em uma das arenas que foram construídas ou reformadas no Brasil para a Copa do Mundo de 2014. Para tanto, ela decide selecionar o local cujo valor total seja a mediana dos valores totais dos estádios que utilizaram fundos do BNDES.
+
+\begin{flushright}\footnotesize Disponível em: http:/\allowbreak{}/\allowbreak{}globoesporte.\allowbreak{}globo.\allowbreak{}com/\allowbreak{}futebol/\allowbreak{}copa-do-mundo/\allowbreak{}noticia/\allowbreak{}2015/\allowbreak{}01/\allowbreak{}governo- divulga-valores-finais-da-copa-r-83-bilhoes-em-estadios.html. Acesso em: 15 mar. 2021.\end{flushright}
+
+\begin{center}\textbf{As arenas da Copa de 2014}\end{center}
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Estádio} & \textbf{Cidade} & \textbf{BNDES} & \textbf{Valor total} \\ \hline
+Arena Pantanal & Cuiabá & R\$ 337{,}9 milhões & R\$ 583 milhões \\ \hline
+Arena das Dunas & Natal & R\$ 396{,}6 milhões & R\$ 400 milhões \\ \hline
+Arena Amazônia & Manaus & R\$ 400 milhões & R\$ 660{,}5 milhões \\ \hline
+Beira-Rio & Porto Alegre & R\$ 275{,}1 milhões & R\$ 330 milhões \\ \hline
+Castelão & Fortaleza & R\$ 351{,}5 milhões & R\$ 518{,}6 milhões \\ \hline
+Fonte Nova & Bahia & R\$ 323{,}6 milhões & R\$ 684{,}4 milhões \\ \hline
+Arena da Baixada & Curitiba & R\$ 131{,}16 milhões & R\$ 391{,}5 milhões \\ \hline
+Arena Pernambuco & Recife & R\$ 400 milhões & R\$ 532{,}6 milhões \\ \hline
+Maracanã & Rio de Janeiro & R\$ 400 milhões & R\$ 1{,}050 bilhão \\ \hline
+Mineirão & Belo Horizonte & R\$ 400 milhões & R\$ 695 milhões \\ \hline
+Arena Corinthians & São Paulo & R\$ 400 milhões & R\$ 1{,}080 bilhão \\ \hline
+Mané Garrincha & Brasília & Não utilizou & R\$ 1{,}403 bilhão \\ \hline
+TOTAL &  & R\$ 3{,}815 bilhões & R\$ 8{,}333 bilhões \\ \hline
+\end{tabular}
+\end{center}
+
+Assim, o estádio escolhido está situado na cidade de
+
+\begin{enumerate}[label=\Alph*)]
+  \item Brasília.
+  \item Cuiabá.
+  \item Bahia.
+  \item Manaus.
+  \item Natal.
+\end{enumerate}
+\label{qe35}
+\end{blocoquestao}
+
+% ===== Questão 36 - [Somos/03/2025] - Questão 180 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q180/03/2025]}}\label{qs36}
+Para dimensionar corretamente um sistema de saneamento, é necessário estudar os volumes de chuvas susceptíveis de acontecer no local. Isso permite que a rede de coleta de águas pluviais seja dimensionada corretamente e que as inundações sejam evitadas. Uma das formas de analisar isso é estudar o histórico de intensidade das chuvas que já ocorreram. No gráfico a seguir tem-se os valores máximos de intensidade de chuva, em mm/h, durante 10 dias numa cidade.
+
+\begin{center}
+  \includegraphics[width=14.6cm]{figuras/Somos-03-2025-q180-enunciado.png}
+\end{center}
+
+Considerando que a intensidade mostrada em uma previsão seria a mediana dos 10 dias, quantos milímetros de chuva cairia em meia hora nessa cidade?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 42{,}5
+  \item 47{,}5
+  \item 55{,}0
+  \item 95{,}0
+  \item 150{,}0
+\end{enumerate}
+\label{qe36}
+\end{blocoquestao}
+
+% ===== Questão 37 - [Somos/04/2025] - Questão 169 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q169/04/2025]}}\label{qs37}
+O gráfico representa as taxas de crescimento do PIB no setor agropecuário para determinado ano no Brasil:
+
+\begin{center}
+  \includegraphics[width=17.0cm]{figuras/Somos-04-2025-q169-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize BARBOSA, F. A.; GRAÇA, D. S.; SOUZA, G. M. Planejamento e estratégias na nutrição de bovinos a pasto. Disponível em: www.\allowbreak{}agronomia.\allowbreak{}com.\allowbreak{}br/\allowbreak{}conteudo/\allowbreak{}artigos/\allowbreak{}artigos\_planejamento\_estrategias\_nutricao\_bovinos\_pasto.\allowbreak{}htm.\allowbreak{} Acesso em: 26 nov. 2021.\end{flushright}
+
+Com esse gráfico em mãos, uma empresa de máquinas agrícolas decide lançar uma campanha publicitária elogiando o crescimento do setor agropecuário brasileiro. Dentro desse rol formado pelas taxas expostas pela empresa, a mediana das quatro maiores taxas é dada por
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2{,}26.
+  \item 2{,}445.
+  \item 2{,}46.
+  \item 2{,}48.
+  \item 2{,}50.
+\end{enumerate}
+\label{qe37}
+\end{blocoquestao}
+
+% ===== Questão 38 - [SAS/01/2025] - Questão 174 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q174/01/2025]}}\label{qs38}
+Uma rede de supermercados realizou uma pesquisa com 200 clientes acerca da quantidade de vezes que eles haviam visitado o supermercado durante determinado mês do ano. Os dados obtidos estão apresentados no quadro a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Número de visitas no mês} & \textbf{Número de clientes} \\ \hline
+1 & 60 \\ \hline
+2 & 50 \\ \hline
+3 & 40 \\ \hline
+4 & 30 \\ \hline
+5 & 20 \\ \hline
+\end{tabular}
+\end{center}
+
+A mediana do número de visitas no mês realizadas pelos clientes que participaram da pesquisa é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}0.
+  \item 1{,}5.
+  \item 2{,}0.
+  \item 3{,}0.
+  \item 4{,}5.
+\end{enumerate}
+\label{qe38}
+\end{blocoquestao}
+
+% ===== Questão 39 - [SAS/03/2025] - Questão 159 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q159/03/2025]}}\label{qs39}
+Uma influenciadora digital está analisando o engajamento de seu perfil em uma rede social. Para isso, ela anotou o número de curtidas recebidas em cada uma das suas dez últimas fotos postadas e anotou no quadro a seguir.
+
+\begin{center}
+{\small\setlength{\tabcolsep}{3pt}\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+\hline
+\textbf{Foto} & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} & \textbf{9} & \textbf{10} \\ \hline
+Número de curtidas & 850 & 920 & 1\,100 & 860 & 950 & 1\,050 & 920 & 1\,200 & 980 & 1\,020 \\ \hline
+\end{tabularx}}
+\end{center}
+
+Sabe‑se que cada seguidor dessa influenciadora só pode curtir uma única vez cada foto.
+
+A mediana do número de curtidas recebidas por foto postada pela influenciadora é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1\,025.
+  \item 1\,000.
+  \item 985.
+  \item 965.
+  \item 920.
+\end{enumerate}
+\label{qe39}
+\end{blocoquestao}
+
+% ===== Questão 40 - [SAS/05/2025] - Questão 169 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q169/05/2025]}}\label{qs40}
+A balança comercial brasileira registrou superávit de US\$ 4{,}8 bilhões em dezembro, o que levou o saldo do país a fechar 2024 em US\$ 74{,}5 bilhões, 24{,}6\% menor que o acumulado em 2023, quando o resultado havia sido recorde.
+
+\begin{center}
+  \includegraphics[width=10.5cm]{figuras/SAS-05-2025-q169-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https://jornaldocomercio.com. Acesso em: 20 fev. 2025 (adaptado).\end{flushright}
+
+A mediana, em US\$ bilhões, dos saldos da balança comercial brasileira no período analisado no gráfico é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 35{,}10.
+  \item 42{,}65.
+  \item 44{,}05.
+  \item 50{,}30.
+  \item 53{,}15.
+\end{enumerate}
+\label{qe40}
+\end{blocoquestao}
+
+% ===== Questão 41 - [SAS/06/2025] - Questão 157 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q157/06/2025]}}\label{qs41}
+Sete equipes inscreveram seus projetos em uma competição de robótica, na qual são avaliados dois critérios: eficiência e criatividade, cada um valendo de 0 a 5 pontos. A nota final de cada equipe dessa competição corresponde à soma das notas obtidas nos dois critérios avaliados. O quadro a seguir apresenta as notas recebidas por cada equipe em cada um dos dois critérios.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Equipe} & \textbf{Eficiência} & \textbf{Criatividade} \\ \hline
+I & 4{,}5 & 4{,}0 \\ \hline
+II & 3{,}0 & 2{,}0 \\ \hline
+III & 4{,}5 & 3{,}0 \\ \hline
+IV & 5{,}0 & 4{,}0 \\ \hline
+V & 3{,}0 & 3{,}0 \\ \hline
+VI & 4{,}5 & 2{,}0 \\ \hline
+VII & 4{,}0 & 4{,}5 \\ \hline
+\end{tabular}
+\end{center}
+
+A mediana das notas finais dessas equipes é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4{,}5.
+  \item 5{,}0.
+  \item 7{,}5.
+  \item 8{,}5.
+  \item 9{,}0.
+\end{enumerate}
+\label{qe41}
+\end{blocoquestao}
+
+% ===== Questão 42 - [Bernoulli/03/2024] - Questão 153 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q153/03/2024]}}\label{qs42}
+A fim de conscientizar os consumidores acerca do desperdício de energia elétrica, uma companhia energética fornece mensalmente aos clientes o histórico de consumo, no qual são evidenciados o consumo mensal ao longo dos últimos 12 meses, bem como a média de consumo diário e os dias de faturamento.
+
+O quadro a seguir mostra o histórico de consumo de uma família de quatro pessoas, considerando o consumo mensal em determinado ano.
+
+\begin{center}\textbf{Histórico de consumo}\end{center}
+
+\begin{center}
+{\small\setlength{\tabcolsep}{3pt}\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+\hline
+\textbf{Mês} & \textbf{Consumo mensal (kWh)} & \textbf{Consumo médio diário (kWh/dia)} & \textbf{Dias de faturamento} \\ \hline
+Janeiro & 171 & 5{,}93 & 29 \\ \hline
+Fevereiro & 207 & 6{,}21 & 33 \\ \hline
+Março & 169 & 5{,}86 & 29 \\ \hline
+Abril & 154 & 4{,}93 & 30 \\ \hline
+Maio & 171 & 5{,}21 & 33 \\ \hline
+Junho & 165 & 5{,}83 & 29 \\ \hline
+Julho & 169 & 5{,}34 & 32 \\ \hline
+Agosto & 165 & 5{,}50 & 30 \\ \hline
+Setembro & 194 & 6{,}43 & 30 \\ \hline
+Outubro & 208 & 6{,}30 & 33 \\ \hline
+Novembro & 165 & 5{,}69 & 29 \\ \hline
+Dezembro & 186 & 6{,}41 & 29 \\ \hline
+\end{tabularx}}
+\end{center}
+
+De acordo com o histórico, a mediana dos consumos mensais dessa família foi igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 165 kWh.
+  \item 169 kWh.
+  \item 170 kWh.
+  \item 171 kWh.
+  \item 177 kWh.
+\end{enumerate}
+\label{qe42}
+\end{blocoquestao}
+
+% ===== Questão 43 - [Bernoulli/04/2024] - Questão 163 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q163/04/2024]}}\label{qs43}
+Segundo dados da OCDE (Organização para a Cooperação e Desenvolvimento Econômico), a jornada média de trabalho semanal no Brasil é de 39{,}5 horas. De acordo com a legislação brasileira, a recomendação é que essa jornada seja, no máximo, de 44 horas por semana. O gráfico a seguir apresenta a média de jornada semanal em 10 países ao redor do mundo:
+
+\begin{center}\textbf{Jornada de trabalho semanal (em hora)}\end{center}
+
+60
+
+\begin{center}
+  \includegraphics[width=17.0cm]{figuras/Bernoulli-04-2024-q163-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://sperling.adv.br\textgreater{}. Acesso em: 6 fev. 2024 (Adaptação).\end{flushright}
+
+Entre os países que se encontram com a jornada semanal de trabalho acima do recomendado pela legislação brasileira, a mediana das horas semanais de trabalho é aproximadamente
+
+\begin{enumerate}[label=\Alph*)]
+  \item 45{,}1.
+  \item 46{,}1.
+  \item 46{,}6.
+  \item 47{,}0.
+  \item 47{,}7.
+\end{enumerate}
+\label{qe43}
+\end{blocoquestao}
+
+% ===== Questão 44 - [Bernoulli/05/2024] - Questão 179 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q179/05/2024]}}\label{qs44}
+No gráfico a seguir, estão registrados os números de nascimentos e mortes ocorridos no Brasil de 2015 a 2020.
+
+\begin{center}
+  \includegraphics[width=14.3cm]{figuras/Bernoulli-05-2024-q179-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://super.abril.com.br\textgreater{}. Acesso em: 20 mar. 2024 (Adaptação).\end{flushright}
+
+A mediana do número de nascimentos no Brasil no período apresentado é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2\,558\,516{,}0.
+  \item 2\,573\,454{,}3.
+  \item 2\,580\,729{,}5.
+  \item 2\,659\,571{,}5.
+  \item 2\,760\,627{,}0.
+\end{enumerate}
+\label{qe44}
+\end{blocoquestao}
+
+% ===== Questão 45 - [Poliedro/03/2024] - Questão 151 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q151/03/2024]}}\label{qs45}
+Com o objetivo de melhorar os serviços oferecidos em seu estabelecimento, o dono de um restaurante decidiu colocar um QR code em cada mesa do salão, a fim de que os clientes possam responder com o próprio celular a uma rápida pesquisa de satisfação sobre o atendimento. O quadro a seguir reúne o número mensal de pesquisas respondidas que atestaram alguma insatisfação dos clientes ao longo de 2023.
+
+\begin{center}
+{\small\setlength{\tabcolsep}{3pt}\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}X|c|c|c|c|c|c|c|c|c|c|c|c|}
+\hline
+\textbf{Mês} & \textbf{Jan.} & \textbf{Fev.} & \textbf{Mar.} & \textbf{Abr.} & \textbf{Maio} & \textbf{Jun.} & \textbf{Jul.} & \textbf{Ago.} & \textbf{Set.} & \textbf{Out.} & \textbf{Nov.} & \textbf{Dez.} \\ \hline
+Número de pesquisas que relataram insatisfação & 12 & 18 & 12 & 20 & 28 & 12 & 16 & 20 & 15 & 16 & 20 & 24 \\ \hline
+\end{tabularx}}
+\end{center}
+
+Com base nas informações do quadro, a mediana do número mensal de pesquisas que relataram insatisfação dos clientes durante o ano de 2023 é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12.
+  \item 16.
+  \item 17.
+  \item 18.
+  \item 20.
+\end{enumerate}
+\label{qe45}
+\end{blocoquestao}
+
+% ===== Questão 46 - [Poliedro/01/2024] - Questão 170 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q170/01/2024]}}\label{qs46}
+De acordo com um instituto de pesquisa, a taxa anual de desemprego em uma cidade variou de 2019 a 2023, conforme os dados do quadro a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Ano} & \textbf{Taxa de desemprego (\%)} \\ \hline
+2019 & 11{,}9 \\ \hline
+2020 & 13{,}5 \\ \hline
+2021 & 14{,}7 \\ \hline
+2022 & 13{,}3 \\ \hline
+2023 & 12{,}4 \\ \hline
+\end{tabular}
+\end{center}
+
+Um estudante de Economia dessa cidade utilizou as informações do quadro anterior em seu trabalho de conclusão de curso, com o objetivo de discorrer sobre a situação econômica atual do município. Para isso, ele precisou calcular a mediana das taxas de desemprego do período abordado pelo quadro.
+
+A mediana dos dados analisados por esse estudante é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 11{,}9\%.
+  \item 13{,}0\%.
+  \item 13{,}1\%.
+  \item 13{,}3\%.
+  \item 14{,}7\%.
+\end{enumerate}
+\label{qe46}
+\end{blocoquestao}
+
+% ===== Questão 47 - [Poliedro/05/2024] - Questão 177 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q177/05/2024]}}\label{qs47}
+A organização de um torneio esportivo escolar requer a análise de diversas informações para planejar as atividades adequadamente. Uma dessas informações é a idade dos participantes, necessária para a divisão das categorias da competição. O quadro a seguir mostra a distribuição das frequências das idades dos alunos inscritos nesse torneio.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Idade (anos)} & \textbf{Frequência (número de alunos)} \\ \hline
+10 & 30 \\ \hline
+11 & 40 \\ \hline
+12 & 25 \\ \hline
+13 & 45 \\ \hline
+14 & 60 \\ \hline
+\end{tabular}
+\end{center}
+
+Os responsáveis pela organização pretendem utilizar a mediana das idades dos alunos para separá-los em duas categorias: a primeira formada por alunos com idade inferior à mediana; a segunda, por alunos com idade igual ou superior à mediana.
+
+Quantos alunos integrarão a segunda categoria do torneio?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 70
+  \item 95
+  \item 105
+  \item 130
+  \item 140
+\end{enumerate}
+\label{qe47}
+\end{blocoquestao}
+
+% ===== Questão 48 - [Somos/02/2024] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q137/02/2024]}}\label{qs48}
+Carlos é profissional de RH e está elaborando um relatório sobre uma pesquisa salarial na empresa em que trabalha. Depois de coletar os dados referentes aos salários de operador de telemarketing, elaborou a seguinte tabela:
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Salário} & \textbf{Quantidade de profissionais} \\ \hline
+R\$ 1\,000{,}00 & 1 \\ \hline
+R\$ 1\,200{,}00 & 1 \\ \hline
+R\$ 1\,300{,}00 & 2 \\ \hline
+R\$ 1\,400{,}00 & 2 \\ \hline
+R\$ 1\,600{,}00 & 4 \\ \hline
+Total & 10 \\ \hline
+\end{tabular}
+\end{center}
+
+Para sintetizar esses dados, ele determinou a mediana dos valores de todos os salários e irá colocar essa informação em seu relatório.
+
+O valor da mediana que Carlos colocou em seu relatório foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 1\,280{,}00.
+  \item R\$ 1\,300{,}00.
+  \item R\$ 1\,360{,}00.
+  \item R\$ 1\,400{,}00.
+  \item R\$ 1\,600{,}00.
+\end{enumerate}
+\label{qe48}
+\end{blocoquestao}
+
+% ===== Questão 49 - [Somos/03/2024] - Questão 141 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q141/03/2024]}}\label{qs49}
+O gráfico mostra a quantidade de passageiros transportados por mês pelo metrô de Salvador, entre janeiro de 2017 e abril de 2019.
+
+\begin{center}\textbf{Demonstrativo mensal de passageiros transportados – Metrô 2017/2018/2019}\end{center}
+
+\begin{center}
+  \includegraphics[width=17.0cm]{figuras/Somos-03-2024-q141-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: www.ctb.ba.gov.br. Acesso em: 31 maio 2019 (adaptado).\end{flushright}
+
+Analisando o gráfico, é possível verificar que o(a)
+
+\begin{enumerate}[label=\Alph*)]
+  \item quantidade de passageiros transportados em março de 2019 é igual à de agosto de 2018.
+  \item mediana de passageiros transportados entre janeiro e abril de 2018 é menor que 6\,500\,000.
+  \item mediana de passageiros transportados nos meses registrados de 2019 é menor que 8\,400\,207.
+  \item mês de janeiro corresponde à menor quantidade de passageiros transportados no ano de 2018.
+  \item quantidade de passageiros transportados apenas aumentou no decorrer dos meses do ano de 2017.
+\end{enumerate}
+\label{qe49}
+\end{blocoquestao}
+
+% ===== Questão 50 - [Somos/04/2024] - Questão 164 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q164/04/2024]}}\label{qs50}
+Atualmente, os departamentos de futebol dos grandes clubes contam com profissionais que monitoram todos os dados sobre os atletas: número de jogos, performance, dados médios, entre outros. Esses dados são repassados aos treinadores para que eles escolham os jogadores em melhores condições para os jogos.
+
+A tabela a seguir apresenta dados sobre os goleiros inscritos pelo Flamengo para a temporada de 2022.
+
+\begin{center}\textbf{Elenco – Flamengo}\end{center}
+
+\begin{center}
+{\small\setlength{\tabcolsep}{3pt}\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+\hline
+\textbf{Goleiros} &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+Nome & Posição & Idade & Altura & Peso & Nacionalidade & J & SUB & D & GS & A & FC & FS & CA & CV \\ \hline
+Diego Alves & G & 37 & 1{,}91 m & 88 kg & Brasil & 3 & 0 & 0 & 5 & 0 & 0 & 0 & 0 & 0 \\ \hline
+Dyogo & G & 18 & – & – & Brasil & – & – & – & – & – & – & – & – & – \\ \hline
+Santos & G & 32 & 1{,}93 m & 82 kg & Brasil & 13 & 0 & 0 & 6 & 0 & 0 & 2 & 0 & 0 \\ \hline
+Gabriel Batista & G & 24 & 1{,}88 m & 78 kg & Brasil & – & – & – & – & – & – & – & – & – \\ \hline
+Kauã Santos & G & 19 & – & – & Brasil & – & – & – & – & – & – & – & – & – \\ \hline
+Matheus Cunha & G & 21 & 1{,}80 m & 78 kg & Brasil & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\ \hline
+Hugo Souza & G & 23 & 1{,}98 m & 93 kg & Brasil & 10 & 0 & 0 & 10 & 0 & 0 & 1 & 3 & 0 \\ \hline
+\end{tabularx}}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: www.espn.com.br. Acesso em: 15 set. 2022.\end{flushright}
+
+A mediana das idades dos goleiros apresentados na tabela é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 22{,}0.
+  \item 23{,}0.
+  \item 23{,}5.
+  \item 24{,}0.
+  \item 24{,}8.
+\end{enumerate}
+\label{qe50}
+\end{blocoquestao}
+
+% ===== Questão 51 - [Somos/05/2024] - Questão 160 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q160/05/2024]}}\label{qs51}
+A primeira etapa de um campeonato de futebol é composta de 20 clubes participantes. Durante essa etapa, todos os times jogam uns contra os outros uma única vez, e os dez mais bem classificados passam para a próxima etapa da competição. Os dez mais mal classificados são rebaixados para uma divisão inferior, e, no ano seguinte, dez novos clubes ocupam os seus lugares no campeonato.
+
+Nesse torneio, a pontuação é crítica quando o clube que tenha obtido esse valor ou um superior se classifica para próxima etapa, enquanto times com pontuações abaixo são rebaixados.
+
+Para anunciar a pontuação crítica do torneio em um programa de TV, um repórter dispõe de uma tabela com dados estatísticos das pontuações dos clubes na primeira etapa do campeonato. Nesse ano específico, apenas dois clubes apresentaram pontuações iguais na primeira etapa.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Média} & \textbf{Moda} & \textbf{Mediana} & \textbf{Desvio padrão} & \textbf{Amplitude} \\ \hline
+30{,}9 & 39 & 32 & 9{,}7 & 29 \\ \hline
+\end{tabular}
+\end{center}
+
+De acordo com as regras do campeonato, o conceito utilizado para a pontuação crítica é o(a)
+
+\begin{enumerate}[label=\Alph*)]
+  \item desvio padrão de 9{,}7.
+  \item amplitude de 29.
+  \item média de 30{,}9.
+  \item mediana de 32.
+  \item moda de 39.
+\end{enumerate}
+\label{qe51}
+\end{blocoquestao}
+
+% ===== Questão 52 - [SAS/02/2024] - Questão 146 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q146/02/2024]}}\label{qs52}
+Para verificar se é necessário comprar mais esteiras para uma academia, foram coletadas informações sobre o tempo, em minuto, que os 250 usuários passam utilizando o aparelho semanalmente.
+
+No quadro, há informações sobre o tempo semanal de utilização do aparelho e a quantidade de pessoas que fazem uso dele nesse tempo.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Tempo (minuto)} & \textbf{Quantidade de pessoas} \\ \hline
+10 & 50 \\ \hline
+20 & 80 \\ \hline
+30 & 20 \\ \hline
+40 & 90 \\ \hline
+50 & 10 \\ \hline
+Total & 250 \\ \hline
+\end{tabular}
+\end{center}
+
+A mediana dos tempos semanais de utilização do aparelho pelos usuários dessa academia é, em minuto, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10.
+  \item 20.
+  \item 30.
+  \item 40.
+  \item 50.
+\end{enumerate}
+\label{qe52}
+\end{blocoquestao}
+
+% ===== Questão 53 - [SAS/02/2024] - Questão 160 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q160/02/2024]}}\label{qs53}
+Um treinador mediu a massa dos atletas de uma equipe de judô a fim de classificá-los nas categorias de um campeonato.
+
+A tabela a seguir apresenta a distribuição da massa desses atletas.
+
+\begin{center}
+{\small\setlength{\tabcolsep}{3pt}\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+\hline
+\textbf{Massa do atleta (em quilograma)} & \textbf{f i (frequência)} & \textbf{F i (frequência acumulada)} \\ \hline
+70 & 2 & 2 \\ \hline
+72 & 1 & 3 \\ \hline
+74 & 1 & 4 \\ \hline
+75 & 2 & 6 \\ \hline
+76 & 1 & 7 \\ \hline
+77 & 3 & 10 \\ \hline
+78 & 1 & 11 \\ \hline
+80 & 1 & 12 \\ \hline
+82 & 1 & 13 \\ \hline
+83 & 1 & 14 \\ \hline
+84 & 2 & 16 \\ \hline
+85 & 2 & 18 \\ \hline
+86 & 1 & 19 \\ \hline
+88 & 1 & 20 \\ \hline
+\end{tabularx}}
+\end{center}
+
+A mediana das massas dos atletas dessa equipe de judô, em quilograma, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 77{,}0.
+  \item 77{,}5.
+  \item 78{,}9.
+  \item 79{,}0.
+  \item 79{,}3.
+\end{enumerate}
+\label{qe53}
+\end{blocoquestao}
+
+% ===== Questão 54 - [SAS/03/2024] - Questão 149 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q149/03/2024]}}\label{qs54}
+Uma pesquisa foi realizada para analisar o tempo, em minuto, que um grupo de dez estudantes universitários gasta diariamente em atividades on-line não relacionadas a estudos. Os resultados foram registrados e estão apresentados no gráfico a seguir.
+
+\begin{center}
+  \includegraphics[width=9.4cm]{figuras/SAS-03-2024-q149-enunciado.png}
+\end{center}
+
+Qual é a mediana do tempo diário, em minuto, que os estudantes gastam em atividades on-line não relacionadas a estudos?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 60
+  \item 55
+  \item 30
+  \item 45
+  \item 62
+\end{enumerate}
+\label{qe54}
+\end{blocoquestao}
+
+% ===== Questão 55 - [SAS/01/2024] - Questão 149 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q149/01/2024]}}\label{qs55}
+Em uma empresa de telemarketing, os operadores têm o seu atendimento avaliado pelo cliente, o qual pode atribuir uma nota de 1 a 5. O cliente que dá nota 1 indica estar muito insatisfeito com o atendimento recebido, enquanto aquele que dá nota 5 manifesta estar muito satisfeito.
+
+Ao final de cada semana, a mediana das notas obtidas pelos operadores é calculada como um indicador da satisfação do cliente em relação ao atendimento da empresa.
+
+A tabela a seguir apresenta a frequência das notas obtidas pelos operadores ao longo de determinada semana.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Nota} & \textbf{Frequência} \\ \hline
+1 & 70 \\ \hline
+2 & 130 \\ \hline
+3 & 300 \\ \hline
+4 & 380 \\ \hline
+5 & 120 \\ \hline
+\end{tabular}
+\end{center}
+
+Com base na tabela, a mediana das notas obtidas pelos operadores ao longo dessa semana foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3{,}50.
+  \item 3{,}35.
+  \item 2{,}65.
+  \item 3{,}00.
+  \item 4{,}00.
+\end{enumerate}
+\label{qe55}
+\end{blocoquestao}
+
+% ===== Questão 56 - [SAS/04/2024] - Questão 154 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q154/04/2024]}}\label{qs56}
+Uma empresa realizou uma pesquisa sobre o ambiente de trabalho na qual os colaboradores responderam a várias perguntas. A tabela a seguir mostra a distribuição de funcionários e as notas atribuídas para o tópico: comunicação interna entre os colaboradores.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Nota atribuída} & \textbf{Quantidade de colaboradores} \\ \hline
+1 & 130 \\ \hline
+2 & 170 \\ \hline
+3 & 110 \\ \hline
+4 & 150 \\ \hline
+5 & 90 \\ \hline
+\end{tabular}
+\end{center}
+
+A mediana das notas atribuídas para a comunicação interna entre os colaboradores é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3.
+  \item 5.
+  \item 4.
+  \item 1.
+  \item 2.
+\end{enumerate}
+\label{qe56}
+\end{blocoquestao}
+
+% ===== Questão 57 - [SAS/05/2024] - Questão 159 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q159/05/2024]}}\label{qs57}
+Segundo o Painel de Monitoramento de Arboviroses do Ministério da Saúde, houve mais de 3 milhões de casos prováveis de dengue no país até a vigésima semana do ano de 2024. O gráfico apresenta a incidência de casos de dengue no Brasil em sete semanas desse ano.
+
+\begin{center}
+  \includegraphics[width=11.1cm]{figuras/SAS-05-2024-q159-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https://www.gov.br. Acesso em: 25 maio 2024.\end{flushright}
+
+Segundo o gráfico, a mediana do número de casos por semana epidemiológica é, em milhar,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 289{,}9.
+  \item 263{,}1.
+  \item 256{,}3.
+  \item 253{,}5.
+  \item 250{,}2.
+\end{enumerate}
+\label{qe57}
+\end{blocoquestao}
+
+% ===== Questão 58 - [SAS/05/2024] - Questão 174 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q174/05/2024]}}\label{qs58}
+O setor de recursos humanos de uma empresa fez o levantamento dos salários dos cargos de assistentes de acordo com o nível e o tempo de serviço. Para cada nível com tempo de serviço diferente, há um único funcionário. O resultado desse levantamento está apresentado no gráfico a seguir.
+
+\begin{center}
+  \includegraphics[width=16.8cm]{figuras/SAS-05-2024-q174-enunciado.png}
+\end{center}
+
+Nessas condições, a mediana do valor, em real, do salário desses doze colaboradores é
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 2\,300{,}00.
+  \item R\$ 2\,800{,}00.
+  \item R\$ 3\,000{,}00.
+  \item R\$ 3\,200{,}00.
+  \item R\$ 3\,700{,}00.
+\end{enumerate}
+\label{qe58}
+\end{blocoquestao}
+
+% ===== Questão 59 - [SAS/06/2024] - Questão 171 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q171/06/2024]}}\label{qs59}
+Durante um treino de arremesso de pesos, foram registrados os dados dos lançamentos de cada um dos atletas. Para classificar os participantes, foi anotado quantos deles superaram cada marca de distância nos arremessos. Na classificação, cada atleta foi contabilizado uma única vez, considerando a maior marca que ele superou.
+
+O quadro a seguir mostra a quantidade de atletas que superou cada marca.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+\textbf{Marca (metro)} & \textbf{14} & \textbf{15} & \textbf{16} & \textbf{17} & \textbf{18} & \textbf{19} & \textbf{20} \\ \hline
+Quantidade de atletas & 25 & 19 & 12 & 11 & 11 & 3 & 3 \\ \hline
+\end{tabular}
+\end{center}
+
+A mediana da marca superada por esses atletas é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 14.
+  \item 15.
+  \item 16.
+  \item 17.
+  \item 18.
+\end{enumerate}
+\label{qe59}
+\end{blocoquestao}
+
+% ===== Questão 60 - [Bernoulli/00/2023] - Questão 161 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q161/00/2023]}}\label{qs60}
+A tabela a seguir apresenta os dez municípios com maior número de beneficiários do Programa Bolsa Família no estado da Bahia.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+\textbf{Métricas} & \textbf{Quantidade de benefícios} &  &  &  &  &  &  \\ \hline
+Município & 2009 & 2010 & 2011 & 2012 & 2013 & 2014 & 2015 \\ \hline
+Salvador & 198\,302 & 225\,104 & 203\,789 & 203\,201 & 224\,139 & 195\,247 & 218\,599 \\ \hline
+Feira de Santana & 49\,324 & 51\,898 & 53\,809 & 54\,791 & 58\,018 & 49\,645 & 48\,119 \\ \hline
+Vitória da Conquista & 28\,634 & 28\,573 & 30\,229 & 30\,699 & 33\,969 & 32\,481 & 32\,094 \\ \hline
+Juazeiro & 24\,421 & 25\,646 & 28\,979 & 27\,388 & 28\,406 & 28\,731 & 26\,908 \\ \hline
+Ilhéus & 24\,980 & 24\,942 & 25\,221 & 24\,461 & 23\,838 & 23\,920 & 22\,484 \\ \hline
+Itabuna & 24\,726 & 23\,091 & 24\,684 & 22\,290 & 23\,326 & 21\,273 & 21\,348 \\ \hline
+Camaçari & 20\,183 & 21\,228 & 26\,238 & 27\,159 & 29\,092 & 29\,467 & 28\,731 \\ \hline
+Jequié & 19\,781 & 18\,630 & 18\,792 & 18\,634 & 19\,946 & 18\,125 & 19\,038 \\ \hline
+Lauro de Freitas & 16\,747 & 17\,051 & 17\,529 & 17\,034 & 16\,753 & 14\,977 & 14\,384 \\ \hline
+Teixeira de Freitas & 17\,115 & 15\,956 & 13\,979 & 13\,797 & 14\,939 & 13\,702 & 14\,197 \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://cdn.jornalgrandebahia.com.br\textgreater{}. Acesso em: 02 ago. 2019.\end{flushright}
+
+De acordo com as informações da tabela, a mediana da quantidade de beneficiários no ano de 2015 é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 44\,590{,}2.
+  \item 24\,696{,}0.
+  \item 22\,484{,}0.
+  \item 21\,916{,}0.
+  \item 21\,348{,}0.
+\end{enumerate}
+\label{qe60}
+\end{blocoquestao}
+
+% ===== Questão 61 - [Bernoulli/04/2023] - Questão 136 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q136/04/2023]}}\label{qs61}
+A razão entre a quantidade de habitantes e o número de veículos vem decrescendo com o passar dos anos no Brasil, conforme pode ser observado no gráfico a seguir, referente ao período de 2004 a 2014:
+
+\begin{center}
+  \includegraphics[width=13.3cm]{figuras/Bernoulli-04-2023-q136-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}http://carro100.com.br\textgreater{}. Acesso em: 20 jan. 2021.\end{flushright}
+
+De acordo com o gráfico, a mediana dos anos pares é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5{,}30.
+  \item 5{,}65.
+  \item 6{,}00.
+  \item 6{,}45.
+  \item 6{,}90.
+\end{enumerate}
+\label{qe61}
+\end{blocoquestao}
+
+% ===== Questão 62 - [Bernoulli/05/2023] - Questão 146 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q146/05/2023]}}\label{qs62}
+Para popularizar e incentivar a instalação e utilização de painéis solares em residências, uma distribuidora de energia oferece descontos em suas tarifas.
+
+O sistema se baseia no cálculo percentual do consumo de energia solar em relação à energia elétrica, nessa ordem, em um determinado mês. E, assim, a porcentagem de consumo é atribuída a uma faixa enumerada de 1 a 5. Dessa forma, quanto mais energia solar for utilizada em relação à energia elétrica, menor a tarifa a ser paga.
+
+As faixas percentuais do consumo e o consumo de energia anual de um morador estão representados a seguir:
+
+\begin{center}
+{\small\setlength{\tabcolsep}{3pt}\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+\hline
+ & \textbf{Faixa 1} & \textbf{Faixa 2} & \textbf{Faixa 3} & \textbf{Faixa 4} & \textbf{Faixa 5} \\ \hline
+Porcentagem & 5 a 10\% & 10{,}1 a 16\% & 16{,}1 a 20\% & 20{,}1 a 24\% & Acima de 24\% \\ \hline
+\end{tabularx}}
+\end{center}
+
+\begin{center}
+  \includegraphics[width=17.0cm]{figuras/Bernoulli-05-2023-q146-enunciado.png}
+\end{center}
+
+Em qual faixa se encontra a mediana das porcentagens do consumo do morador no primeiro semestre?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1
+  \item 2
+  \item 3
+  \item 4
+  \item 5
+\end{enumerate}
+\label{qe62}
+\end{blocoquestao}
+
+% ===== Questão 63 - [Bernoulli/06/2023] - Questão 162 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q162/06/2023]}}\label{qs63}
+\begin{center}\textbf{Inventário Florestal do Estado de São Paulo}\end{center}
+
+Para a cobertura vegetal de matas e campos naturais, o ideal seria uma área verde mínima de 20\% em cada município para que a vegetação pudesse prestar serviços ambientais, como regular a temperatura, a umidade e os estoques de água e proteger o espaço urbano contra inundações e deslizamentos de encostas. No entanto, segundo dados do Inventário Florestal do Estado de São Paulo, os municípios paulistas possuem diferentes porcentagens de cobertura vegetal nativa, como apresentado no gráfico a seguir:
+
+\begin{center}
+  \includegraphics[width=12.9cm]{figuras/Bernoulli-06-2023-q162-enunciado.png}
+\end{center}
+
+Fonte: Inventário Florestal do Estado de São Paulo
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://ciclovivo.com.br\textgreater{}. Acesso em: 15 jun. 2023 (Adaptação).\end{flushright}
+
+De acordo com as informações apresentadas, a mediana das porcentagens de coberturas vegetais nos 645 municípios paulistas se encontra no intervalo
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0-10\%.
+  \item 10-15\%.
+  \item 15-20\%.
+  \item 20-50\%.
+  \item maior que 50\%.
+\end{enumerate}
+\label{qe63}
+\end{blocoquestao}
+
+% ===== Questão 64 - [Bernoulli/07/2023] - Questão 167 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q167/07/2023]}}\label{qs64}
+O preço médio do barril de petróleo é calculado pela OPEP (Organização de Países Exportadores de Petróleo) levando-se em conta uma cesta com 12 tipos de petróleo distintos. O gráfico a seguir apresenta o preço médio do barril de petróleo (em dólares americanos) dos anos 2000 a 2017:
+
+\begin{center}
+  \includegraphics[width=16.5cm]{figuras/Bernoulli-07-2023-q167-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.fieb.org.br\textgreater{}. Acesso em: 30 jun. 2023.\end{flushright}
+
+A mediana dos valores apresentados no gráfico, em dólar por barril, é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 52{,}0.
+  \item 56{,}5.
+  \item 61{,}0.
+  \item 77{,}5.
+  \item 94{,}0.
+\end{enumerate}
+\label{qe64}
+\end{blocoquestao}
+
+% ===== Questão 65 - [Poliedro/05/2023] - Questão 172 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q172/05/2023]}}\label{qs65}
+O gráfico a seguir mostra a distribuição dos jogadores que compõem o elenco de um time de futebol, de acordo com o tamanho da chuteira que utilizaram durante um campeonato.
+
+\begin{center}
+  \includegraphics[width=10cm]{figuras/Poliedro-05-2023-q172-enunciado.png}
+\end{center}
+
+A mediana do número da chuteira dos jogadores desse elenco é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 42{,}0.
+  \item 42{,}5.
+  \item 42{,}6.
+  \item 43{,}0.
+  \item 45{,}0.
+\end{enumerate}
+\label{qe65}
+\end{blocoquestao}
+
+% ===== Questão 66 - [Somos/02/2023] - Questão 139 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q139/02/2023]}}\label{qs66}
+\begin{center}\textbf{IPVA 2021 no Ceará fica 4{,}95\% mais barato;}\end{center}
+
+\begin{center}\textbf{veja a tabela completa [...] Redução média por tipo e ano de fabricação}\end{center}
+
+Ano Fabricação 2006 a 2019
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Tipo} & \textbf{Redução Média} & \textbf{Frota} \\ \hline
+Ciclomotor & -5{,}47\% & 7\,617 \\ \hline
+Motoneta & -3{,}76\% & 62\,636 \\ \hline
+Motocicleta & -3{,}32\% & 1\,001\,740 \\ \hline
+Triciclo & -3{,}91\% & 1\,982 \\ \hline
+Automóvel & -6{,}08\% & 730\,740 \\ \hline
+Micro Ônibus & -3{,}22\% & 5\,934 \\ \hline
+Ônibus & -2{,}69\% & 4\,141 \\ \hline
+Camioneta & -7{,}94\% & 42\,015 \\ \hline
+Caminhão & -2{,}64\% & 31\,543 \\ \hline
+Caminhão trator & -3{,}26\% & 5\,866 \\ \hline
+Chassi Plataforma & -2{,}00\% & 2 \\ \hline
+Caminhonete & -3{,}83\% & 107\,175 \\ \hline
+Utilitário & -8{,}08\% & 30\,940 \\ \hline
+Motor Home & -2{,}31\% & 16 \\ \hline
+Média & -4{,}95\% & 2\,032\,347 \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Ano Fabricação} & \textbf{Redução Média} & \textbf{Frota} \\ \hline
+2006 & -4{,}05\% & 74\,448 \\ \hline
+2007 & -4{,}10\% & 101\,758 \\ \hline
+2008 & -4{,}08\% & 129\,978 \\ \hline
+2009 & -4{,}16\% & 151\,991 \\ \hline
+2010 & -4{,}36\% & 191\,806 \\ \hline
+2011 & -4{,}64\% & 222\,344 \\ \hline
+2012 & -4{,}59\% & 193\,908 \\ \hline
+2013 & -4{,}84\% & 196\,144 \\ \hline
+2014 & -4{,}99\% & 180\,342 \\ \hline
+2015 & -5{,}70\% & 146\,971 \\ \hline
+2016 & -6{,}16\% & 111\,468 \\ \hline
+2017 & -6{,}35\% & 101\,072 \\ \hline
+2018 & -5{,}94\% & 112\,406 \\ \hline
+2019 & -5{,}36\% & 117\,711 \\ \hline
+Média & -4{,}95\% & 2\,032\,347 \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: www.focus.jor.br. Acesso em: 28 dez. 2021.\end{flushright}
+
+Com relação ao tipo de veículo, a mediana do desconto foi de, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3{,}32\%
+  \item 3{,}54\%
+  \item 4{,}18\%
+  \item 4{,}95\%
+  \item 5{,}31\%
+\end{enumerate}
+\label{qe66}
+\end{blocoquestao}
+
+% ===== Questão 67 - [Somos/03/2023] - Questão 179 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q179/03/2023]}}\label{qs67}
+O gráfico mostra a evolução da taxa de desemprego no Brasil, por trimestre, até a metade do ano de 2021.
+
+\begin{center}\textbf{Evolução da taxa de desemprego}\end{center}
+
+Índice no trimestre
+
+\begin{center}
+  \includegraphics[width=7.3cm]{figuras/Somos-03-2023-q179-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: www.g1.globo.com. Acesso em: 25 out. 2021 (adaptado).\end{flushright}
+
+A mediana dessa taxa de desemprego é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 14{,}1.
+  \item 14{,}4.
+  \item 14{,}5.
+  \item 14{,}6.
+  \item 14{,}7.
+\end{enumerate}
+\label{qe67}
+\end{blocoquestao}
+
+% ===== Questão 68 - [SAS/01/2023] - Questão 159 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q159/01/2023]}}\label{qs68}
+A tabela a seguir apresenta o número de casos confirmados de dengue ao longo dos meses de 2021 em Belo Horizonte (MG) e sua distribuição percentual.
+
+Casos confirmados de dengue por mês, residentes
+
+\begin{center}\textbf{em Belo Horizonte, 2021}\end{center}
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Mês} & \textbf{Casos confirmados} & \textbf{\% de confirmados} \\ \hline
+Janeiro & 136 & 13{,}5 \\ \hline
+Fevereiro & 153 & 15{,}2 \\ \hline
+Março & 224 & 22{,}2 \\ \hline
+Abril & 133 & 13{,}2 \\ \hline
+Maio & 90 & 8{,}9 \\ \hline
+Junho & 62 & 6{,}1 \\ \hline
+Julho & 34 & 3{,}4 \\ \hline
+Agosto & 44 & 4{,}4 \\ \hline
+Setembro & 60 & 6 \\ \hline
+Outubro & 25 & 2{,}5 \\ \hline
+Novembro & 40 & 4 \\ \hline
+Dezembro & 6 & 0{,}6 \\ \hline
+Total & 1\,007 & 100 \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https://prefeitura.pbh.gov.br. Acesso em: 27 set. 2022.\end{flushright}
+
+A mediana do número de casos confirmados de dengue em Belo Horizonte, no ano de 2021, é de, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 48.
+  \item 61.
+  \item 71.
+  \item 115.
+  \item 218.
+\end{enumerate}
+\label{qe68}
+\end{blocoquestao}
+
+% ===== Questão 69 - [SAS/02/2023] - Questão 144 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q144/02/2023]}}\label{qs69}
+Com o objetivo de melhor direcionar sua próxima campanha de marketing para potenciais clientes, uma empresa realizou um levantamento do percentual médio de compras feitas no site no último ano de acordo com a faixa etária dos clientes. O resultado desse levantamento foi compilado no histograma a seguir.
+
+\begin{center}\textbf{Percentual médio de compras feitas no site}\end{center}
+
+\begin{center}
+  \includegraphics[width=10.2cm]{figuras/SAS-02-2023-q144-enunciado.png}
+\end{center}
+
+Uma das medidas de tendência central que a equipe de marketing utilizou para escolher o público-alvo da campanha foi a mediana, pois esta corresponde ao percentual de compras para o qual pelo menos 50\% dos clientes está abaixo ou equiparado.
+
+Desse modo, a campanha foi direcionada para a faixa etária
+
+\begin{enumerate}[label=\Alph*)]
+  \item {}[18, 28].
+  \item (28, 38].
+  \item (38, 48].
+  \item (48, 58].
+  \item (58, 68].
+\end{enumerate}
+\label{qe69}
+\end{blocoquestao}
+
+% ===== Questão 70 - [SAS/03/2023] - Questão 158 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q158/03/2023]}}\label{qs70}
+O Selo Verde é uma certificação dada para instituições que operam de forma sustentável. A preocupação com o meio ambiente e, em alguns casos, a possibilidade de se qualificar para receber esse selo têm levado empresas de diversos segmentos a implementar a chamada logística reversa de seus produtos, que consiste em ações de restituição de resíduos sólidos para o setor empresarial, visando ao reaproveitamento.
+
+Uma fábrica de óleo lubrificante automotivo implementou, em 2010, a logística reversa das embalagens de seus produtos. A tabela a seguir apresenta a quantidade anual, em quilograma, de embalagens recebidas pela empresa no período de 2010 a 2021 e de quantas delas foram recicladas.
+
+\begin{center}
+{\small\setlength{\tabcolsep}{3pt}\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+\hline
+\textbf{Logística reversa – de 2010 a 2021 Quantidade anual, em kg, de embalagens de óleo lubrificante} &  &  \\ \hline
+Ano & Quantidade recebida & Quantidade reciclada \\ \hline
+2010 & 1\,000 & 950 \\ \hline
+2011 & 2\,200 & 1\,920 \\ \hline
+2012 & 2\,870 & 2\,800 \\ \hline
+2013 & 3\,450 & 3\,350 \\ \hline
+2014 & 4\,530 & 4\,400 \\ \hline
+2015 & 4\,980 & 4\,850 \\ \hline
+2016 & 4\,700 & 4\,600 \\ \hline
+2017 & 4\,800 & 4\,600 \\ \hline
+2018 & 4\,980 & 4\,800 \\ \hline
+2019 & 5\,100 & 5\,000 \\ \hline
+2020 & 4\,815 & 4\,700 \\ \hline
+2021 & 5\,010 & 4\,980 \\ \hline
+\end{tabularx}}
+\end{center}
+
+Para mensurar a eficiência da política, um dos indicadores utilizados na análise dos dados apresentados é a mediana, pois ela não sofre influência dos valores extremos – muito baixos ou muito altos – em uma série de dados. A diferença, em kg, entre a mediana da quantidade de embalagens recebidas e a mediana da quantidade de embalagens recicladas é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 100.
+  \item 130.
+  \item 150.
+  \item 250.
+  \item 380.
+\end{enumerate}
+\label{qe70}
+\end{blocoquestao}
+
+% ===== Questão 71 - [SAS/06/2023] - Questão 157 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q157/06/2023]}}\label{qs71}
+Uma escola implementou um projeto de leitura para incentivar a prática entre seus alunos. Para avaliar a efetividade do projeto, ao final de cada bimestre, é feito um levantamento acerca do número de livros lidos por cada aluno participante. O quadro a seguir apresenta os resultados obtidos no levantamento realizado no 1$^{o}$ bimestre do ano de início do projeto.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Número de livros} & \textbf{Quantidade de alunos} \\ \hline
+1 & 24 \\ \hline
+2 & 41 \\ \hline
+3 & 33 \\ \hline
+4 & 22 \\ \hline
+5 & 10 \\ \hline
+\end{tabular}
+\end{center}
+
+A partir dos resultados do primeiro levantamento, foi estabelecida uma meta de leitura mínima, correspondente à mediana dos dados obtidos nele.
+
+Assim, a meta mínima estabelecida foi, em número de livros, de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}0.
+  \item 2{,}0.
+  \item 2{,}5.
+  \item 3{,}0.
+  \item 3{,}5.
+\end{enumerate}
+\label{qe71}
+\end{blocoquestao}
+
+% ===== Questão 72 - [Bernoulli/05/2022] - Questão 167 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q167/05/2022]}}\label{qs72}
+Com Santa Catarina responsável por quase dois terços dos embarques, os três estados do Sul firmaram seu amplo domínio nas exportações de carne suína, totalizando 96{,}7\% de todos os embarques de carne suína no Brasil, conforme mostra a tabela a seguir:
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Estado} & \textbf{Toneladas exportadas} \\ \hline
+Acre & 790 \\ \hline
+Espírito Santo & 70 \\ \hline
+Mato Grosso & 6\,722 \\ \hline
+Mato Grosso do Sul & 10\,516 \\ \hline
+Minas Gerais & 13\,427 \\ \hline
+Outros & 233 \\ \hline
+Paraná & 140\,921 \\ \hline
+Rio Grande do Sul & 187\,449 \\ \hline
+Santa Catarina & 653\,645 \\ \hline
+São Paulo & 1\,609 \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.suinoculturaindustrial.com.br\textgreater{}. Acesso em: 25 maio 2022 (Adaptação).\end{flushright}
+
+De acordo com os dados da tabela, a mediana de toneladas de carne suína exportada pelo Brasil é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6\,722.
+  \item 6\,830.
+  \item 8\,619.
+  \item 10\,516.
+  \item 101\,538.
+\end{enumerate}
+\label{qe72}
+\end{blocoquestao}
+
+% ===== Questão 73 - [Bernoulli/07/2022] - Questão 140 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q140/07/2022]}}\label{qs73}
+A falta de chuvas, nos três primeiros meses do segundo semestre de 2019, na Região Metropolitana de Belo Horizonte, causou uma queda nos níveis dos reservatórios de água que abastecem a região.
+
+O gráfico mostra o volume dos reservatórios do Sistema Paraopeba entre os dias 06 e 21 de outubro de 2019.
+
+\begin{center}
+  \includegraphics[width=14.9cm]{figuras/Bernoulli-07-2022-q140-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}http://www.copasa.com.br/\textgreater{}. Acesso em: 05 nov. 2019.\end{flushright}
+
+Suponha que um representante da prefeitura irá apresentar esses dados em uma entrevista para o jornal local. Ele decidiu mostrar a redução usando o primeiro e o último volume do gráfico e a mediana em sua explicação à repórter.
+
+Considerando o volume dos reservatórios registrados, a mediana desses dados estatísticos é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 49{,}10\%.
+  \item 49{,}20\%.
+  \item 49{,}25\%.
+  \item 49{,}30\%.
+  \item 49{,}50\%.
+\end{enumerate}
+\label{qe73}
+\end{blocoquestao}
+
+% ===== Questão 74 - [Bernoulli/07/2022] - Questão 165 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q165/07/2022]}}\label{qs74}
+\begin{center}\textbf{Balança comercial de produtos do setor elétrico e eletrônico}\\\textbf{Junho/2022}\end{center}
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\multicolumn{2}{|c|}{\textbf{2022}} \\ \hline
+\textbf{Área} & \textbf{Exportações do setor eletrônico (US\$ milhões)} \\ \hline
+Automação industrial & 47{,}1 \\ \hline
+Componentes & 258{,}2 \\ \hline
+Equipamentos industriais & 121{,}8 \\ \hline
+GTD & 69{,}4 \\ \hline
+Informática & 32{,}5 \\ \hline
+Material de instalação & 10{,}5 \\ \hline
+Telecomunicações & 28{,}3 \\ \hline
+Utilidades domésticas & 31{,}0 \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{flushright}\footnotesize BALANÇA COMERCIAL DE PRODUTOS DO SETOR ELÉTRICO E ELETRÔNICO – Janeiro/Junho/2022 – DECON – Abinee.\end{flushright}
+
+De acordo com os dados da tabela, a mediana das exportações do setor eletrônico, em milhões de dólares, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 74{,}85.
+  \item 51{,}00.
+  \item 47{,}10.
+  \item 39{,}80.
+  \item 32{,}50.
+\end{enumerate}
+\label{qe74}
+\end{blocoquestao}
+
+% ===== Questão 75 - [Poliedro/02/2022] - Questão 176 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q176/02/2022]}}\label{qs75}
+As taxas de vitórias dos jogadores que disputam o campeonato de um jogo on-line foram tabuladas pela equipe de balanceamento da empresa provedora do jogo na internet. Esses dados serão analisados com o objetivo de encontrar possíveis fraudes eletrônicas e, assim, proporcionar uma experiência justa para os jogadores honestos.
+
+\begin{center}
+  \includegraphics[width=9.4cm]{figuras/Poliedro-02-2022-q176-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://playvalorant.com\textgreater{}. Acesso em: 17 nov. 2021. (Adaptado)\end{flushright}
+
+A mediana das taxas de vitórias dos jogadores considerados no gráfico vale
+
+\begin{enumerate}[label=\Alph*)]
+  \item 49{,}30.
+  \item 49{,}45.
+  \item 49{,}60.
+  \item 50{,}07.
+  \item 51{,}25.
+\end{enumerate}
+\label{qe75}
+\end{blocoquestao}
+
+% ===== Questão 76 - [Poliedro/03/2022] - Questão 168 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q168/03/2022]}}\label{qs76}
+A última década foi a pior da história para o PIB \textit{per capita} brasileiro, em um movimento na contramão do mundo, uma vez que a riqueza mundial apresentou crescimento no período.
+
+\begin{center}
+  \includegraphics[width=0.55\linewidth]{figuras/Poliedro-03-2022-q168-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: https://g1.globo.com. Acesso em: 17 dez. 2021. (Adaptado)\end{flushright}
+
+Com base nas informações do gráfico, o valor mediano da taxa de crescimento anual médio, por década, no período de 1901 a 2020, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2{,}60\%.
+  \item 2{,}82\%.
+  \item 2{,}85\%.
+  \item 3{,}20\%.
+  \item 3{,}60\%.
+\end{enumerate}
+\label{qe76}
+\end{blocoquestao}
+% ===== Questão 77 - [Poliedro/04/2022] - Questão 136 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q136/04/2022]}}\label{qs77}
+Durante um evento escolar que simulava uma conferência da ONU, os estudantes foram divididos em dez salas numeradas de 1 a 10. O gráfico a seguir apresenta o número de alunos em cada uma dessas salas.
+
+\begin{center}
+  \includegraphics[width=0.75\linewidth]{figuras/Poliedro-04-2022-q136-enunciado.png}
+\end{center}
+
+Qual é a mediana do número de estudantes nas salas?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 32
+  \item 33
+  \item 37
+  \item 38
+  \item 41
+\end{enumerate}
+\label{qe77}
+\end{blocoquestao}
+% ===== Questão 78 - [Poliedro/05/2022] - Questão 154 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q154/05/2022]}}\label{qs78}
+No final do ano, uma escola de Ensino Fundamental aplicou uma prova para avaliar a qualidade do ensino oferecido pela instituição. Cada aluno que fez a prova recebeu uma nota de desempenho geral como um número inteiro de 0 a 10. Para avaliar a qualidade do ensino com base nos resultados obtidos, determinou-se a nota N, que corresponde à menor nota contida no grupo que obteve os melhores resultados e que representa metade dos alunos que fizeram a prova. A tabela a seguir indica os critérios de avaliação do ensino na escola de acordo com o valor de N.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Avaliação do ensino na escola} & \textbf{Intervalo de notas a que N pertence} \\ \hline
+Péssimo & {}[0, 4) \\ \hline
+Ruim & {}[4, 5) \\ \hline
+Regular & {}[5, 6) \\ \hline
+Bom & {}[6, 7) \\ \hline
+Ótimo & {}[7, 10] \\ \hline
+\end{tabular}
+\end{center}
+
+O gráfico a seguir mostra a distribuição dos alunos que fizeram a prova de acordo com as notas obtidas por eles. Sabe-se que as notas zero e três não foram obtidas por nenhum aluno.
+
+\begin{center}\textbf{Desempenho dos alunos}\end{center}
+\begin{center}
+  \includegraphics[width=0.55\linewidth]{figuras/Poliedro-05-2022-q154-enunciado.png}
+\end{center}
+
+Com base nessas informações, o ensino dessa escola foi avaliado como
+
+\begin{enumerate}[label=\Alph*)]
+  \item péssimo.
+  \item ruim.
+  \item regular.
+  \item bom.
+  \item ótimo.
+\end{enumerate}
+\label{qe78}
+\end{blocoquestao}
+% ===== Questão 79 - [SAS/01/2022] - Questão 171 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q171/01/2022]}}\label{qs79}
+Na temporada 2020/2021 do Novo Basquete Brasil (NBB), a final foi disputada entre Flamengo e São Paulo. A tabela a seguir exibe o número de pontos marcados por cada um dos dois times em cada um dos 4 quartos do jogo que concedeu a vitória ao Flamengo.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Quarto} & \textbf{Flamengo} & \textbf{São Paulo} \\ \hline
+1º & 24 & 25 \\ \hline
+2º & 18 & 21 \\ \hline
+3º & 30 & 20 \\ \hline
+4º & 24 & 27 \\ \hline
+Placar final & 96 & 93 \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https://lnb.com.br. Acesso em: 26 out. 2021. (adaptado)\end{flushright}
+
+A mediana dos pontos marcados pelo Flamengo é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 20.
+  \item 23.
+  \item 24.
+  \item 25.
+  \item 30.
+\end{enumerate}
+\label{qe79}
+\end{blocoquestao}
+
+% ===== Questão 80 - [SAS/03/2022] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q150/03/2022]}}\label{qs80}
+O gráfico a seguir apresenta a média diária do número de voos domésticos realizados entre abril de 2020 e agosto de 2021.
+
+\begin{center}
+  \includegraphics[width=10.4cm]{figuras/SAS-03-2022-q150-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https://www.panrotas.com.br. Acesso em: 28 jan. 2022. (adaptado)\end{flushright}
+
+A mediana do número de voos domésticos realizados no período apresentado no gráfico é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1\,099.
+  \item 1\,172.
+  \item 1\,526.
+  \item 1\,661.
+  \item 1\,739.
+\end{enumerate}
+\label{qe80}
+\end{blocoquestao}
+
+% ===== Questão 81 - [SAS/04/2022] - Questão 169 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q169/04/2022]}}\label{qs81}
+A tabela a seguir apresenta o quadro de medalhas dos dez países mais bem colocados nas Olimpíadas de Tóquio 2020/2021.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Posição} & \textbf{País} & \textbf{Ouro} & \textbf{Prata} & \textbf{Bronze} & \textbf{Total} \\ \hline
+1 & Estados Unidos & 39 & 41 & 33 & 113 \\ \hline
+2 & China & 38 & 32 & 18 & 88 \\ \hline
+3 & Japão & 27 & 14 & 17 & 58 \\ \hline
+4 & Grã-Bretanha & 22 & 21 & 22 & 65 \\ \hline
+5 & Comitê Olímpico Russo & 20 & 28 & 23 & 71 \\ \hline
+6 & Austrália & 17 & 7 & 22 & 46 \\ \hline
+7 & Holanda & 10 & 12 & 14 & 36 \\ \hline
+8 & França & 10 & 12 & 11 & 33 \\ \hline
+9 & Alemanha & 10 & 11 & 16 & 37 \\ \hline
+10 & Itália & 10 & 10 & 20 & 40 \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: www.olimpiadatododia.com.br. Acesso em: 15 mar. 2022. (adaptado)\end{flushright}
+
+A mediana do total de medalhas desses dez países é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 18{,}5.
+  \item 46{,}0.
+  \item 52{,}0.
+  \item 58{,}0.
+  \item 58{,}5.
+\end{enumerate}
+\label{qe81}
+\end{blocoquestao}
+
+% ===== Questão 82 - [SAS/04/2022] - Questão 171 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q171/04/2022]}}\label{qs82}
+Certa plataforma conecta empresas em processo de recrutamento de funcionários a candidatos que buscam por vagas de emprego. Essa plataforma possui um plano premium, em que o candidato paga uma quantia mensal e recebe um relatório detalhado das empresas que estão nesse processo. Nesse relatório, são indicadas a composição salarial da empresa e a classificação dela em relação ao maior valor salarial p para o qual pelo menos 50\% dos funcionários recebem salário superior a p, segundo a tabela a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Classificação} & \textbf{Valor p} \\ \hline
+Ruim & p < R\$ 3\,000{,}00 \\ \hline
+Regular & R\$ 3\,000{,}00 $\leq$ p < R\$ 6\,000{,}00 \\ \hline
+Boa & R\$ 6\,000{,}00 $\leq$ p < R\$ 8\,000{,}00 \\ \hline
+Ótima & R\$ 8\,000{,}00 $\leq$ p < R\$ 10\,000{,}00 \\ \hline
+Excelente & p $\geq$ R\$ 10\,000{,}00 \\ \hline
+\end{tabular}
+\end{center}
+
+Essa métrica aponta de que forma o salário é distribuído na empresa, indicando se a progressão de carreira dela valoriza o funcionário financeiramente.
+
+Um candidato assinante do plano premium dessa plataforma recebeu a seguinte tabela com a composição salarial de uma empresa em processo de recrutamento de funcionários.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Faixa salarial (R\$)} & \textbf{Número de funcionários} \\ \hline
+2\,000{,}00 $\vdash$ 3\,000{,}00 & 1\,050 \\ \hline
+3\,000{,}00 $\vdash$ 4\,000{,}00 & 100 \\ \hline
+4\,000{,}00 $\vdash$ 5\,000{,}00 & 100 \\ \hline
+5\,000{,}00 $\vdash$ 6\,000{,}00 & 100 \\ \hline
+6\,000{,}00 $\vdash$ 8\,000{,}00 & 150 \\ \hline
+8\,000{,}00 $\vdash$ 10\,000{,}00 & 900 \\ \hline
+10\,000{,}00 $\vdash$ 15\,000{,}00 & 350 \\ \hline
+15\,000{,}00 $\vdash$ 20\,000{,}00 & 250 \\ \hline
+\end{tabular}
+\end{center}
+
+Com base nessas informações, a classificação dada a essa empresa pela plataforma é
+
+\begin{enumerate}[label=\Alph*)]
+  \item ruim.
+  \item regular.
+  \item boa.
+  \item ótima.
+  \item excelente.
+\end{enumerate}
+\label{qe82}
+\end{blocoquestao}
+
+% ===== Questão 83 - [SAS/05/2022] - Questão 149 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q149/05/2022]}}\label{qs83}
+Em uma escola de Ensino Médio, foi realizado um levantamento que visava revelar a menor idade i para a qual ao menos metade dos alunos tem idade menor ou igual a i. A tabela a seguir apresenta o resultado obtido nesse levantamento.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Idade (ano)} & \textbf{Frequência absoluta} \\ \hline
+13 & 2 \\ \hline
+14 & 87 \\ \hline
+15 & 53 \\ \hline
+16 & 12 \\ \hline
+17 & 21 \\ \hline
+18 & 5 \\ \hline
+Total & 180 \\ \hline
+\end{tabular}
+\end{center}
+
+Nessas condições, a idade i buscada vale
+
+\begin{enumerate}[label=\Alph*)]
+  \item 13.
+  \item 14.
+  \item 15.
+  \item 16.
+  \item 18.
+\end{enumerate}
+\label{qe83}
+\end{blocoquestao}
+
+% ===== Questão 84 - [SAS/05/2022] - Questão 173 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q173/05/2022]}}\label{qs84}
+Um casal desejava adquirir um carro seminovo e, para isso, consultou a página de uma revendedora, encontrando 66 modelos que lhes interessavam. Acessando a página, era possível visualizar a tabela a seguir, com a distribuição dos preços dos veículos selecionados.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Preço do veículo (em milhar de real)} & \textbf{Quantidade de veículos} \\ \hline
+15 $\vdash$ 20 & 3 \\ \hline
+20 $\vdash$ 25 & 6 \\ \hline
+25 $\vdash$ 30 & 3 \\ \hline
+30 $\vdash$ 35 & 9 \\ \hline
+35 $\vdash$ 40 & 18 \\ \hline
+40 $\vdash$ 45 & 12 \\ \hline
+45 $\vdash$ 50 & 12 \\ \hline
+50 $\vdash$ 55 & 3 \\ \hline
+\end{tabular}
+\end{center}
+
+Sabe-se que a pretensão do casal era a de adquirir um veículo com preço máximo igual ao limite superior do intervalo que contém a mediana dos preços dos veículos que lhes interessavam.
+
+Nesse caso, o preço máximo do veículo que atende às condições impostas pelo casal é
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 35\,000{,}00.
+  \item R\$ 37\,500{,}00.
+  \item R\$ 40\,000{,}00.
+  \item R\$ 50\,000{,}00.
+  \item R\$ 55\,000{,}00.
+\end{enumerate}
+\label{qe84}
+\end{blocoquestao}
+
+% ===== Questão 85 - [Somos/03/2022] - Questão 159 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q159/03/2022]}}\label{qs85}
+O índice utilizado oficialmente para medição da inflação no país é o IPCA (Índice Nacional de Preços ao Consumidor Amplo), aferido pelo IBGE (Instituto Brasileiro de Geografia e Estatística).
+
+\begin{center}\textbf{Série histórica dos acumulados no ano – IPCA}\end{center}
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Ano} & \textbf{Variação acumulada no ano (\%) – IPCA} \\ \hline
+Jul. a Dez./94 & 18{,}57 \\ \hline
+1995 & 22{,}41 \\ \hline
+1996 & 9{,}56 \\ \hline
+1997 & 5{,}22 \\ \hline
+1998 & 1{,}65 \\ \hline
+1999 & 8{,}94 \\ \hline
+2000 & 5{,}97 \\ \hline
+2001 & 7{,}67 \\ \hline
+2002 & 12{,}53 \\ \hline
+2003 & 9{,}30 \\ \hline
+2004 & 7{,}60 \\ \hline
+2005 & 5{,}69 \\ \hline
+2006 & 3{,}14 \\ \hline
+2007 & 4{,}46 \\ \hline
+2008 & 5{,}90 \\ \hline
+2009 & 4{,}31 \\ \hline
+2010 & 5{,}91 \\ \hline
+2011 & 6{,}50 \\ \hline
+2012 & 5{,}84 \\ \hline
+2013 & 5{,}91 \\ \hline
+2014 & 6{,}41 \\ \hline
+2015 & 10{,}67 \\ \hline
+2016 & 6{,}29 \\ \hline
+2017 & 2{,}95 \\ \hline
+2018 & 3{,}81 \\ \hline
+Acumulado no real & 495{,}33 \\ \hline
+\end{tabular}
+\end{center}
+
+A mediana dos valores do IPCA entre os anos de 2004 e 2018 é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5{,}69\%
+  \item 5{,}90\%
+  \item 6{,}50\%
+  \item 6{,}81\%
+  \item 7{,}72\%
+\end{enumerate}
+\label{qe85}
+\end{blocoquestao}
+
+% ===== Questão 86 - [Poliedro/04/2021] - Questão 161 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q161/04/2021]}}\label{qs86}
+Uma companhia aérea realizou uma pesquisa de satisfação com os passageiros de determinado voo. A Tabela 1 mostra os dados brutos dessa pesquisa recebidos pelo analista de dados da empresa. Porém, ao organizar esses dados, problemas em sua planilha fizeram com que o analista mudasse, sem querer, os dados iniciais da pesquisa. A Tabela 2 mostra os dados finais obtidos por ele. Nas duas tabelas, as linhas indicam a frequência com que determinada nota apareceu na pesquisa.
+
+\begin{center}
+\begin{tabular}{cc}
+\textbf{Tabela 1} & \textbf{Tabela 2} \\[2pt]
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Nota} & \textbf{Frequência} \\ \hline
+2 & 15 \\ \hline 5 & 5 \\ \hline 7 & 35 \\ \hline 8 & 40 \\ \hline 6 & 30 \\ \hline 9 & 30 \\ \hline 4 & 20 \\ \hline 1 & 15 \\ \hline 10 & 20 \\ \hline 3 & 10 \\ \hline
+\end{tabular}
+&
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Nota} & \textbf{Frequência} \\ \hline
+1 & 4 \\ \hline 2 & 4 \\ \hline 3 & 2 \\ \hline 4 & 3 \\ \hline 5 & 7 \\ \hline 6 & 15 \\ \hline 7 & 35 \\ \hline 8 & 45 \\ \hline 9 & 80 \\ \hline 10 & 25 \\ \hline
+\end{tabular}
+\end{tabular}
+\end{center}
+
+A diferença, em módulo, entre as notas medianas das tabelas 1 e 2 é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0.
+  \item 1.
+  \item 2.
+  \item 3.
+  \item 4.
+\end{enumerate}
+\label{qe86}
+\end{blocoquestao}
+% ===== Questão 87 - [Poliedro/05/2021] - Questão 168 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q168/05/2021]}}\label{qs87}
+Ao ser notificada sobre a falta de espaço de armazenamento em seu \textit{smartphone}, uma pessoa acessou as configurações de um aplicativo de mensagens e verificou a quantidade de \textit{megabytes} (MB) armazenados nas dez conversas mais recentes, conforme mostrado na tabela.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Conversa} & \textbf{MB armazenados} \\ \hline
+1 & 1,000 \\ \hline 2 & 650 \\ \hline 3 & 2,500 \\ \hline 4 & 300 \\ \hline 5 & 100 \\ \hline
+6 & 420 \\ \hline 7 & 950 \\ \hline 8 & 1,200 \\ \hline 9 & 950 \\ \hline 10 & 300 \\ \hline
+\end{tabular}
+\end{center}
+
+Qual é a mediana dos números de MB armazenados?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 260
+  \item 625
+  \item 800
+  \item 837
+  \item 1,300
+\end{enumerate}
+\label{qe87}
+\end{blocoquestao}
+% ===== Questão 88 - [Somos/05/2021] - Questão 160 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q160/05/2021]}}\label{qs88}
+O gráfico a seguir representa a produção de etanol das safras anuais no Brasil (em milhões de m$^3$) no período de 1994 a 2018.
+
+\begin{center}
+  \includegraphics[width=12cm]{figuras/Somos-05-2021-q160-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: www.investe.sp.gov.br. Acesso em: 1 fev. 2019 (adaptado).\end{flushright}
+
+Considerando o gráfico, em quantas safras a produção de etanol esteve igual ou abaixo da mediana de produção de etanol no Brasil, em milhões de m$^3$, deste período?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 11
+  \item 12
+  \item 13
+  \item 14
+  \item 22
+\end{enumerate}
+\label{qe88}
+\end{blocoquestao}
+% ===== Questão 89 - [SAS/01/2021] - Questão 141 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q141/01/2021]}}\label{qs89}
+Os valores do Seguro de Danos Pessoais Causados por Veículos Automotores de Via Terrestre (DPVAT) 2020 foram divulgados pelo Conselho Nacional de Seguros Privados (CNSP), vinculado ao Ministério da Economia. Veja os valores na tabela a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Tipo de veículo} & \textbf{Valor} \\ \hline
+Automóvel, táxi e carro de aluguel & R\$ 5{,}23 \\ \hline
+Ciclomotor & R\$ 5{,}67 \\ \hline
+Caminhão & R\$ 5{,}78 \\ \hline
+Ônibus e micro-ônibus (sem frete) & R\$ 8{,}11 \\ \hline
+Ônibus e micro-ônibus (com frete) & R\$ 10{,}57 \\ \hline
+Moto & R\$ 12{,}30 \\ \hline
+\end{tabular}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: https://www.g1.globo.com. Acesso em: 21 set. 2020. (adaptado)\end{flushright}
+
+A mediana, em real, dos valores do DPVAT 2020 é de, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5{,}56.
+  \item 6{,}95.
+  \item 7{,}07.
+  \item 7{,}94.
+  \item 8{,}77.
+\end{enumerate}
+\label{qe89}
+\end{blocoquestao}
+% ===== Questão 90 - [SAS/02/2021] - Questão 161 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q161/02/2021]}}\label{qs90}
+A taxa oficial de desemprego no Brasil subiu para 13{,}3\% no trimestre encerrado em junho, atingindo 12{,}8 milhões de pessoas. Trata-se da maior taxa de desemprego desde o trimestre terminado em maio de 2017, quando também ficou em 13{,}3\%.
+
+\begin{center}
+  \includegraphics[width=8cm]{figuras/SAS-02-2021-q161-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: https://g1.globo.com. Acesso em: 16 nov. 2020.\end{flushright}
+
+Considerando os dados apresentados no gráfico, o valor mediano entre os doze menores índices trimestrais de desemprego é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 11{,}0\%.
+  \item 11{,}1\%.
+  \item 11{,}8\%.
+  \item 11{,}9\%.
+  \item 12{,}0\%.
+\end{enumerate}
+\label{qe90}
+\end{blocoquestao}
+% ===== Questão 91 - [SAS/03/2021] - Questão 163 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q163/03/2021]}}\label{qs91}
+A economia brasileira voltou a gerar empregos com carteira assinada em fevereiro de 2017. Foi a primeira vez em 22 meses que o país registrou abertura de postos de trabalho. A geração de empregos com carteira assinada em fevereiro também representou o melhor resultado para este mês desde 2014. Foi o melhor mês de fevereiro em três anos.
+
+\begin{center}
+  \includegraphics[width=8cm]{figuras/SAS-03-2021-q163-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: http://agoranews.com.br. Acesso em: 12 jan. 2021. (adaptado)\end{flushright}
+
+Considerando o período analisado no gráfico, o valor mediano da quantidade de empregos gerados para meses de fevereiro, em milhar, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 116{,}4.
+  \item 136{,}5.
+  \item 137{,}6.
+  \item 158{,}8.
+  \item 177{,}0.
+\end{enumerate}
+\label{qe91}
+\end{blocoquestao}
+% ===== Questão 92 - [Bernoulli/03/2020] - Questão 176 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q176/03/2020]}}\label{qs92}
+Um lojista, com o objetivo de verificar em qual produto deveria investir mais em propaganda, analisou a venda de dois produtos nos quatro primeiros bimestres do ano, conforme o gráfico.
+
+\begin{center}
+  \includegraphics[width=0.55\linewidth]{figuras/Bernoulli-03-2020-q176-enunciado.png}
+\end{center}
+
+Para definir qual seria o produto que teria mais investimento, o lojista calculou a média de vendas de cada produto, substituindo o bimestre com menos vendas pela mediana das vendas de cada produto. O produto que obtivesse o menor resultado seria o mais divulgado nos canais de \textit{marketing} da loja.
+
+O valor encontrado pelo lojista para definir qual produto teria mais investimento de propaganda foi, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 22{,}50.
+  \item 23{,}75.
+  \item 24{,}38.
+  \item 25{,}00.
+  \item 26{,}25.
+\end{enumerate}
+\label{qe92}
+\end{blocoquestao}
+% ===== Questão 93 - [Bernoulli/04/2020] - Questão 176 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q176/04/2020]}}\label{qs93}
+Após quatro anos seguidos de queda e ``finais infelizes'', o mercado de livros no Brasil registrou resultado positivo em 2017: o faturamento do setor subiu de R\$ 1{,}6 bilhão para R\$ 1{,}7 bilhão -- ou 3{,}2\% (considerando a inflação).
+
+\begin{flushright}\footnotesize Disponível em: https://g1.globo.com/. Acesso em: 13 jun. 2018.\end{flushright}
+
+O gráfico a seguir representa o número de livros vendidos por uma livraria no primeiro semestre de 2017.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/Bernoulli-04-2020-q176-enunciado.png}
+\end{center}
+
+Considerando a série numérica dadas pelos números do gráfico, qual o valor da mediana de livros vendidos nesse período?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 350
+  \item 400
+  \item 425
+  \item 450
+  \item 500
+\end{enumerate}
+\label{qe93}
+\end{blocoquestao}
+% ===== Questão 94 - [Bernoulli/04/2020] - Questão 180 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q180/04/2020]}}\label{qs94}
+O preço médio da gasolina e do \textit{diesel} terminou o ano de 2018 em alta para o consumidor final. Segundo dados divulgados pela Agência Nacional do Petróleo, do Gás Natural e dos Biocombustíveis (ANP), na última semana de 2018 o preço médio da gasolina nas bombas ficou em R\$ 4{,}344 por litro, e o do \textit{diesel}, em R\$ 3{,}451.
+
+\begin{center}
+  \includegraphics[width=0.45\linewidth]{figuras/Bernoulli-04-2020-q180-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: http://g1.globo.com. Acesso em: 2 jan. 2019 (Adaptação).\end{flushright}
+
+De acordo com os dados informados no gráfico pela ANP, em 2018 a mediana dos preços médios por litro nas bombas da gasolina foi de
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 4{,}247.
+  \item R\$ 4{,}418.
+  \item R\$ 4{,}425.
+  \item R\$ 4{,}553.
+  \item R\$ 4{,}614.
+\end{enumerate}
+\label{qe94}
+\end{blocoquestao}
+% ===== Questão 95 - [Bernoulli/05/2020] - Questão 137 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q137/05/2020]}}\label{qs95}
+O Setor de Recursos Humanos de uma empresa elaborou um quadro com as cinco faixas salariais -- F1, F2, F3, F4 e F5 -- dos funcionários de determinado setor, indicando o número de funcionários em cada faixa. Na coluna central desse quadro, os salários estão em ordem decrescente, de cima para baixo:
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Faixa salarial} & \textbf{Salário} & \textbf{Número de funcionários} \\ \hline
+F1 & R\$ 6,800{,}00 & 1 \\ \hline
+F2 & R\$ 5,000{,}00 & 3 \\ \hline
+F3 & R\$ 3,600{,}00 & 6 \\ \hline
+F4 &  & 6 \\ \hline
+F5 & R\$ 2,000{,}00 &  \\ \hline
+\end{tabular}
+\end{center}
+
+Por problemas de impressão, o quadro não contém o salário relativo à faixa F4, nem o número de funcionários na faixa F5.
+
+Sabe-se que a mediana da distribuição de frequências dos salários é de R\$ 3,000{,}00 e que esse não é o salário correspondente à faixa F4.
+
+O salário relativo à faixa F4 e o número de funcionários da faixa F5 são, respectivamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 2,800{,}00 e 5.
+  \item R\$ 2,800{,}00 e 4.
+  \item R\$ 2,600{,}00 e 4.
+  \item R\$ 2,400{,}00 e 5.
+  \item R\$ 2,400{,}00 e 4.
+\end{enumerate}
+\label{qe95}
+\end{blocoquestao}
+% ===== Questão 96 - [Bernoulli/05/2020] - Questão 174 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q174/05/2020]}}\label{qs96}
+O IPCA -- Índice Nacional de Preços ao Consumidor Amplo -- é um dos principais índices utilizados para se determinar a tendência da inflação no Brasil, influenciando diretamente nos preços de mercado para o consumidor final e também em alguns tipos de investimentos, ou seja, quanto maior o IPCA, maiores são os preços praticados no mercado. O gráfico a seguir exibe a série histórica da variação do IPCA acumulada na primeira década do Plano Real, no período de 1995 a 2004:
+
+\begin{center}\textbf{Variação do IPCA na primeira década do Plano Real}\end{center}
+\begin{center}
+  \includegraphics[width=0.65\linewidth]{figuras/Bernoulli-05-2020-q174-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: www.ibge.gov.br. Acesso em: 28 mar. 2020 (Adaptação).\end{flushright}
+
+Sabendo que um pesquisador pretende utilizar em sua tese a respeito do Plano Real a mediana da variação do IPCA no período dado no gráfico, o valor a ser adotado por ele, em porcentagem, é de, aproximadamente:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 7{,}46
+  \item 8{,}31
+  \item 9{,}09
+  \item 12{,}03
+  \item 15{,}01
+\end{enumerate}
+\label{qe96}
+\end{blocoquestao}
+% ===== Questão 97 - [Bernoulli/06/2020] - Questão 136 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q136/06/2020]}}\label{qs97}
+As alturas, em metros, dos 11 jogadores de um time de futebol estão retratadas na tabela a seguir:
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Jogadores} & \textbf{Altura} \\ \hline
+Jogador 1 & 2{,}03 \\ \hline
+Jogador 2 & 1{,}70 \\ \hline
+Jogador 3 & 1{,}72 \\ \hline
+Jogador 4 & 1{,}68 \\ \hline
+Jogador 5 & 1{,}84 \\ \hline
+Jogador 6 & 1{,}76 \\ \hline
+Jogador 7 & 1{,}71 \\ \hline
+Jogador 8 & 1{,}74 \\ \hline
+Jogador 9 & 1{,}96 \\ \hline
+Jogador 10 & 1{,}75 \\ \hline
+Jogador 11 & 1{,}80 \\ \hline
+\end{tabular}
+\end{center}
+
+A próxima partida desse time será contra um time que tem no jogo aéreo seu ponto forte. Sabendo disso, o técnico decide realizar algumas análises a respeito da altura dos jogadores do seu time.
+
+Uma das medidas de tendência central que foi calculada por ele foi a mediana, que no caso do seu time, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}79.
+  \item 1{,}76.
+  \item 1{,}75.
+  \item 1{,}73.
+  \item 1{,}71.
+\end{enumerate}
+\label{qe97}
+\end{blocoquestao}
+% ===== Questão 98 - [Bernoulli/08/2020] - Questão 147 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q147/08/2020]}}\label{qs98}
+Os voos domésticos são aqueles que ocorrem dentro de um mesmo país, isto é, tanto o ponto de partida quanto as escalas e o destino final se encontram em território nacional. O gráfico a seguir apresenta o número de passageiros, em milhões, que utilizaram voos domésticos no Brasil anualmente de 2007 a 2016:
+
+\begin{center}
+  \includegraphics[width=0.6\linewidth]{figuras/Bernoulli-08-2020-q147-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: https://g1.globo.com. Acesso em: set. 2020 (Adaptação).\end{flushright}
+
+Dessa maneira, a mediana dos dados apresentados no gráfico, em milhões, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 71{,}8.
+  \item 76{,}7.
+  \item 82{,}1.
+  \item 85{,}4.
+  \item 88{,}7.
+\end{enumerate}
+\label{qe98}
+\end{blocoquestao}
+% ===== Questão 99 - [Bernoulli/08/2020] - Questão 165 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q165/08/2020]}}\label{qs99}
+\begin{center}\textbf{Turismo reúne números da Copa do Mundo}\end{center}
+
+\begin{center}
+  \includegraphics[width=0.7\linewidth]{figuras/Bernoulli-08-2020-q165-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: http://www.turismo.gov.br. Acesso em: 16 set. 2020 (Adaptação).\end{flushright}
+
+De acordo com o texto, a mediana dos visitantes de cada estado, em milhar, e a mediana dos valores gastos por eles em cada estado na Copa do Mundo, em milhão, são, respectivamente, iguais a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 260{,}40 e 470{,}90.
+  \item 280{,}20 e 507{,}15.
+  \item 300{,}00 e 543{,}40.
+  \item 470{,}90 e 260{,}40.
+  \item 507{,}15 e 280{,}20.
+\end{enumerate}
+\label{qe99}
+\end{blocoquestao}
+% ===== Questão 100 - [Bernoulli/Extra I/2020] - Questão 148 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q148/Extra I/2020]}}\label{qs100}
+Uma padaria fabrica panetones de acordo com a demanda anual. Os salários de seus 16 funcionários estão representados na tabela abaixo.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Nº de funcionários} & \textbf{Salário em R\$} \\ \hline
+6 & 1,200 \\ \hline
+4 & 1,600 \\ \hline
+3 & 2,000 \\ \hline
+2 & 2,400 \\ \hline
+1 & 3,000 \\ \hline
+\end{tabular}
+\end{center}
+
+Para as festas de final de ano, essa empresa pretende contratar mais alguns funcionários temporários com salário de 1,200 reais.
+
+O número mínimo desses funcionários que deverão ser contratados para que a mediana dessa distribuição seja de 1,400 reais deverá ser igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1
+  \item 2
+  \item 4
+  \item 6
+  \item 8
+\end{enumerate}
+\label{qe100}
+\end{blocoquestao}
+% ===== Questão 101 - [Bernoulli/Extra I/2020] - Questão 156 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q156/Extra I/2020]}}\label{qs101}
+O mercado cinematográfico brasileiro apresentou crescimento no período de 2009 a 2017, sendo que o número de filmes nacionais lançados praticamente duplicou nesse período, segundo dados da Ancine (Agência Nacional do Cinema), indicados no gráfico a seguir.
+
+\begin{center}
+  \includegraphics[width=0.55\linewidth]{figuras/Bernoulli-Extra-I-2020-q156-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: <www.ancine.gov.br>. Acesso em: 25 maio 2020.\end{flushright}
+
+Um pesquisador, concluindo sua tese a respeito do cinema nacional, usou a mediana dos dados apresentados como o valor que representa a quantidade de lançamentos de filmes brasileiros por ano no período indicado.
+
+Assim, segundo a tese do pesquisador, a quantidade de filmes brasileiros lançados por ano de 2009 a 2017 foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item 113.
+  \item 114.
+  \item 121.
+  \item 125.
+  \item 129.
+\end{enumerate}
+\label{qe101}
+\end{blocoquestao}
+% ===== Questão 102 - [Bernoulli/Extra II/2020] - Questão 140 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q140/Extra II/2020]}}\label{qs102}
+A figura a seguir mostra a pirâmide etária da população da Etiópia no ano de 2016.
+
+\begin{center}
+  \includegraphics[width=0.75\linewidth]{figuras/Bernoulli-Extra-II-2020-q140-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: https://www.populationpyramid.net. Acesso em: 22 nov. 2017 (Adaptação).\end{flushright}
+
+Considerando-se que a soma dos valores percentuais mostrados dos grupos masculino e feminino, em cada faixa etária, se refere à porcentagem populacional etíope nos respectivos intervalos de idades, a mediana da idade da população etíope está entre
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10 e 14 anos.
+  \item 15 e 19 anos.
+  \item 20 e 24 anos.
+  \item 25 e 29 anos.
+  \item 30 e 34 anos.
+\end{enumerate}
+\label{qe102}
+\end{blocoquestao}
+% ===== Questão 103 - [Poliedro/Digital 02/2020] - Questão 51 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q51/Digital 02/2020]}}\label{qs103}
+\begin{center}\textbf{Perfil da indústria brasileira de celulose e papel}\end{center}
+
+O setor de papel e celulose é bastante representativo para a economia nacional e também para o cenário mundial.
+
+No gráfico, verifica-se que o Brasil tem o menor preço por tonelada, US\$ 463{,}10. A Alemanha ficou em primeiro lugar, com o preço de US\$ 666{,}58, empatada com os Estados Unidos.
+
+\begin{center}\textbf{Preço da celulose por tonelada exportada -- 2015 (em US\$)}\end{center}
+
+\begin{center}
+  \includegraphics[width=0.6\linewidth]{figuras/Poliedro-Digital-02-2020-q51-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize Fonte: GEDF-CD/FIEP (2016) com base nos dados da FAO (2016).\end{flushright}
+
+Considerando a distribuição de dados dos preços por tonelada de papel e celulose, apresentados no gráfico anterior, o preço mediano, em US\$, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 565{,}690.
+  \item 582{,}473.
+  \item 592{,}240.
+  \item 598{,}605.
+  \item 604{,}970.
+\end{enumerate}
+\label{qe103}
+\end{blocoquestao}
+% ===== Questão 104 - [Poliedro/Digital 03/2020] - Questão 81 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q81/Digital 03/2020]}}\label{qs104}
+Assim como ocorreu em anos anteriores, as expectativas para o crescimento do produto interno bruto (PIB) do Brasil reduziram-se ao longo do ano de 2019. Em janeiro, os analistas consultados pelo relatório Focus, do Banco Central, esperavam que o PIB chegasse ao final do ano com uma alta de cerca de 2{,}5\%.
+
+\begin{center}\textbf{Estimativas de crescimento do PIB 2019 em \%}\end{center}
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/Poliedro-Digital-03-2020-q81-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize ``Retrospectiva 2019: a economia brasileira em sete gráficos. \textit{G1}, 17 dez. 2019. Disponível em: https://g1.globo.com. Acesso em: 20 fev. 2020 (Adaptado).\end{flushright}
+
+De acordo com os dados registrados no gráfico, a mediana (em \%) das estimativas de crescimento do PIB em 2019 foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}050.
+  \item 1{,}175.
+  \item 1{,}428.
+  \item 1{,}675.
+  \item 1{,}750.
+\end{enumerate}
+\label{qe104}
+\end{blocoquestao}
+% ===== Questão 105 - [SAS/02/2020] - Questão 145 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q145/02/2020]}}\label{qs105}
+O ensaio de capacidade de escrita consiste em submeter amostras de canetas, simultaneamente, nas mesmas condições de operação de certa máquina de escrita, visando medir a quantidade de escrita em metro. A verificação é realizada a cada 150 metros de escrita, com parada da máquina por alguns minutos, para o esfriamento da ponta da caneta, observando possíveis falhas na escrita e esgotamento da tinta.
+
+Para esse ensaio, foram selecionadas 10 marcas de caneta. Os resultados podem ser visualizados no gráfico.
+
+\begin{center}
+  \includegraphics[width=0.55\linewidth]{figuras/SAS-02-2020-q145-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize PROGRAMA de análise de produtos: Relatório sobre análise em canetas esferográficas. \textit{Inmetro}. Disponível em: http://www.inmetro.gov.br. Acesso em: 27 set. 2019. (adaptado)\end{flushright}
+
+Se uma caneta tiver capacidade de escrita de, no mínimo, 100 metros a mais que a mediana das capacidades de escrita das marcas avaliadas, seu desempenho será classificado como ótimo.
+
+De acordo com o gráfico, o total de marcas com desempenho classificado como ótimo foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6.
+  \item 4.
+  \item 3.
+  \item 2.
+  \item 1.
+\end{enumerate}
+\label{qe105}
+\end{blocoquestao}
+% ===== Questão 106 - [SAS/03/2020] - Questão 175 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q175/03/2020]}}\label{qs106}
+Ações da bolsa brasileira B3 atingiram o maior volume financeiro de 2018. O levantamento que traz o recorde histórico aponta também que, dentre as empresas listadas na bolsa brasileira B3, as ações da Petrobras PN (PETR4) foram aquelas que apresentaram o maior volume financeiro de 2018. O gráfico mostra a movimentação média diária anual da PETR4 desde 1995.
+
+\begin{center}
+  \includegraphics[width=0.9\linewidth]{figuras/SAS-03-2020-q175-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize NEVES, Luana. \textit{André Bona}, 21 dez. 2018. Disponível em: https://andrebona.com.br. Acesso em: 6 dez. 2019. (adaptado)\end{flushright}
+
+O valor mediano, em milhões de reais, da movimentação média diária anual da PETR4, desde 1995 até 2018, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 566.
+  \item 575.
+  \item 768.
+  \item 822.
+  \item 826.
+\end{enumerate}
+\label{qe106}
+\end{blocoquestao}
+% ===== Questão 107 - [SAS/04/2020] - Questão 175 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q175/04/2020]}}\label{qs107}
+O gráfico a seguir apresenta a evolução anual da taxa de inflação no Brasil, no período de 1998 a 2017.
+
+\begin{center}
+  \includegraphics[width=0.9\linewidth]{figuras/SAS-04-2020-q175-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: https://exame.abril.com.br. Acesso em: 26 dez. 2019.\end{flushright}
+
+Considerando o período de 1998 a 2017, a mediana entre as taxas de inflação anuais no Brasil é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5{,}18.
+  \item 5{,}91.
+  \item 5{,}94.
+  \item 6{,}39.
+  \item 7{,}09.
+\end{enumerate}
+\label{qe107}
+\end{blocoquestao}
+% ===== Questão 108 - [SAS/05/2020] - Questão 173 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q173/05/2020]}}\label{qs108}
+O valor do Produto Interno Bruto (PIB), em 2016, foi 6{,}9\% menor do que em 2014, mas cresceu 1\% em 2017, e a estimativa é que cresça 1{,}7\% em 2018, e 2{,}9\% em 2019. Porém, a recuperação é desigual e será suficiente para que apenas 8 estados brasileiros atinjam finalmente, em 2019, o nível de atividade registrado em 2014.
+
+No mapa a seguir estão indicadas as variações percentuais do PIB, de 2014 a 2019, em todos os estados brasileiros.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/SAS-05-2020-q173-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: https://exame.abril.com.br. Acesso em: 3 mar. 2020. (adaptado)\end{flushright}
+
+Considerando o período de 2014 a 2019, segundo a previsão apontada, a mediana dos percentuais de variação do PIB dos estados brasileiros mais suscetíveis a apresentar crescimento é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}7\%.
+  \item 2{,}0\%.
+  \item 2{,}1\%.
+  \item 3{,}8\%.
+  \item 5{,}9\%.
+\end{enumerate}
+\label{qe108}
+\end{blocoquestao}
+% ===== Questão 109 - [SAS/07/2020] - Questão 141 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q141/07/2020]}}\label{qs109}
+A crise das queimadas na Amazônia em 2019 levantou diversas discussões, no Brasil e no mundo, acerca da destruição da maior floresta tropical do planeta. O programa Queimadas, desenvolvido pelo Instituto Nacional de Pesquisas Espaciais (INPE), apresenta dados do monitoramento operacional de focos de queimadas e de incêndios florestais detectados por satélites. O gráfico a seguir mostra dados da série histórica dos focos de queimadas no Brasil, de 2010 a 2019.
+
+\begin{center}\textbf{Série histórica do Brasil: total de focos de queimadas ativos detectados pelo satélite de referência, no período de 2010 até 2019}\end{center}
+\begin{center}
+  \includegraphics[width=0.6\linewidth]{figuras/SAS-07-2020-q141-enunciado.png}
+\end{center}
+
+A mediana do total de focos de queimadas ativos detectados no Brasil no período de 2010 a 2019 é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 190,926{,}0.
+  \item 193,779{,}2.
+  \item 196,341{,}0.
+  \item 223,767{,}5.
+  \item 258,510{,}0.
+\end{enumerate}
+\label{qe109}
+\end{blocoquestao}
+% ===== Questão 110 - [SAS/07/2020] - Questão 160 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q160/07/2020]}}\label{qs110}
+A crise na economia brasileira e o aumento do desemprego continuaram a se refletir na arrecadação federal em 2016, que registrou recuo real pelo terceiro ano seguido, conforme o gráfico a seguir.
+
+\begin{center}\textbf{Arrecadação}\\{\footnotesize Em R\$ trilhão, valores corrigidos pela inflação}\end{center}
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/SAS-07-2020-q160-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: https://g1.globo.com. Acesso em: 19 jun. 2020. (adaptado)\end{flushright}
+
+Considerando o gráfico apresentado, o valor mediano, em trilhão de real, entre a arrecadação federal de impostos no período de 2009 a 2016 é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}31.
+  \item 1{,}35.
+  \item 1{,}37.
+  \item 1{,}43.
+  \item 1{,}46.
+\end{enumerate}
+\label{qe110}
+\end{blocoquestao}
+% ===== Questão 111 - [SAS/07/2020] - Questão 166 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q166/07/2020]}}\label{qs111}
+Um projeto objetiva estimular a leitura entre os estudantes de uma escola. Durante a fase inicial desse projeto, foi realizado um levantamento da quantidade anual de livros lidos pelos estudantes dessa escola, cujos dados foram compilados na seguinte tabela.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Quantidade anual de livros lidos} & \textbf{Quantidade de estudantes} \\ \hline
+0 & 25 \\ \hline
+1 & 35 \\ \hline
+2 & 50 \\ \hline
+3 & 45 \\ \hline
+4 & 40 \\ \hline
+5 & 25 \\ \hline
+6 & 15 \\ \hline
+7 & 10 \\ \hline
+8 & 25 \\ \hline
+9 & 30 \\ \hline
+10 ou mais & 0 \\ \hline
+\end{tabular}
+\end{center}
+
+A quantidade mediana de livros lidos pelos estudantes pesquisados dessa escola é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2.
+  \item 3.
+  \item 4.
+  \item 5.
+  \item 6.
+\end{enumerate}
+\label{qe111}
+\end{blocoquestao}
+% ===== Questão 112 - [Bernoulli/02/2019] - Questão 151 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q151/02/2019]}}\label{qs112}
+O gráfico a seguir mostra a distribuição dos funcionários de uma empresa em relação à quantidade de horas que trabalham diariamente.
+
+\begin{center}\textbf{Quantidade de trabalhadores $\times$ Horas trabalhadas diariamente}\end{center}
+\begin{center}
+  \includegraphics[width=0.85\linewidth]{figuras/Bernoulli-02-2019-q151-enunciado.png}
+\end{center}
+
+Em relação a essa distribuição, a mediana das horas trabalhadas por dia dos funcionários dessa empresa é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4.
+  \item 6
+  \item 8.
+  \item 10.
+  \item 12.
+\end{enumerate}
+\label{qe112}
+\end{blocoquestao}
+% ===== Questão 113 - [Bernoulli/03/2019] - Questão 178 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q178/03/2019]}}\label{qs113}
+\begin{center}\textbf{Quanto custa o Big Mac no Brasil quando comparado a outros países?}\end{center}
+
+A revista britânica \textit{The Economist} transformou o preço do Big Mac, da rede de \textit{fast-food} americana McDonald's, em um índice econômico. No Brasil, um dos países onde o lanche é mais caro, ele é vendido por 5{,}28 dólares, enquanto na Índia custa somente 1{,}50 dólares. Os números são de 2013.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{País} & \textbf{Preço (\$)} \\ \hline
+Argentina & 3{,}88 \\ \hline
+Brasil & 5{,}28 \\ \hline
+Espanha & 4{,}50 \\ \hline
+EUA & 4{,}56 \\ \hline
+Índia & 1{,}50 \\ \hline
+Japão & 3{,}20 \\ \hline
+Rússia & 2{,}64 \\ \hline
+\end{tabular}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: <https://veja.abril.com.br/>. Acesso em: 18 dez. 2018 (Adaptação).\end{flushright}
+
+De acordo com as informações da tabela, a mediana dos preços, em dólares, do Big Mac, nos países pesquisados, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3{,}65.
+  \item 3{,}88.
+  \item 4{,}28.
+  \item 4{,}56.
+  \item 5{,}28.
+\end{enumerate}
+\label{qe113}
+\end{blocoquestao}
+% ===== Questão 114 - [Bernoulli/04/2019] - Questão 145 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q145/04/2019]}}\label{qs114}
+\begin{center}\textbf{Exportação de carne bovina brasileira cresce em volume no mês de setembro}\end{center}
+
+No acumulado de janeiro a setembro de 2016, as exportações brasileiras de carne bovina registram um crescimento de 8\% no volume embarcado, atingindo mais de 1{,}080 milhão de toneladas, com um faturamento de US\$ 4{,}187 bilhões.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{País} & \textbf{\begin{tabular}[c]{@{}c@{}}Volume em toneladas\\(jan-set / 2016)\end{tabular}} \\ \hline
+Hong Kong & 256,673{,}84 \\ \hline
+União Europeia & 89,162{,}08 \\ \hline
+Egito & 162,792{,}90 \\ \hline
+China & 112,054{,}72 \\ \hline
+Rússia & 103,893{,}70 \\ \hline
+Irã & 61,223{,}35 \\ \hline
+Chile & 53,436{,}35 \\ \hline
+Estados Unidos & 24,798{,}93 \\ \hline
+Venezuela & 21,155{,}28 \\ \hline
+Arábia Saudita & 22,495{,}41 \\ \hline
+\end{tabular}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: http://www.sindicarnegoias.org.br. Acesso em: 03 jan. 2019 (Adaptação).\end{flushright}
+
+De acordo com os dados da tabela, a mediana dos volumes exportados, em toneladas, é, aproximadamente, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 103,893{,}70.
+  \item 82,558{,}53.
+  \item 80,300{,}31.
+  \item 75,192{,}72.
+  \item 61,223{,}35.
+\end{enumerate}
+\label{qe114}
+\end{blocoquestao}
+% ===== Questão 115 - [Bernoulli/05/2019] - Questão 144 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q144/05/2019]}}\label{qs115}
+De acordo com um levantamento da Associação Brasileira de Telecomunicações, o Brasil tem a maior carga tributária nos serviços de Internet móvel entre os 18 países pesquisados, representando 43\% da receita líquida.
+
+\begin{center}
+  \includegraphics[width=0.75\linewidth]{figuras/Bernoulli-05-2019-q144-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: http://www.telebrasil.org.br. Acesso em: 02 abr. 2019 (Adaptação).\end{flushright}
+
+De acordo com o gráfico, a mediana dos valores percentuais de tributo por receita líquida dos países pesquisados é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 16{,}0.
+  \item 17{,}6.
+  \item 18{,}0.
+  \item 18{,}5.
+  \item 19{,}0.
+\end{enumerate}
+\label{qe115}
+\end{blocoquestao}
+% ===== Questão 116 - [SAS/01/2019] - Questão 165 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q165/01/2019]}}\label{qs116}
+Um vendedor ambulante varia os preços de sua mercadoria de acordo com o fluxo de pessoas no local, durante o dia. A tabela a seguir relaciona a quantidade de vendas de um produto em um dia.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Fluxo} & \textbf{Quantidade} & \textbf{Preço} \\ \hline
+Alto & 15 & R\$ 25{,}00 \\ \hline
+Médio & 9 & R\$ 20{,}00 \\ \hline
+Baixo & 6 & R\$ 18{,}00 \\ \hline
+\end{tabular}
+\end{center}
+
+Qual é o preço que representa a mediana dos valores de venda desse ambulante ao longo deste dia?
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 25{,}00
+  \item R\$ 22{,}50
+  \item R\$ 21{,}50
+  \item R\$ 21{,}00
+  \item R\$ 20{,}00
+\end{enumerate}
+\label{qe116}
+\end{blocoquestao}
+% ===== Questão 117 - [SAS/02/2019] - Questão 141 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q141/02/2019]}}\label{qs117}
+\begin{center}\textbf{Potencialidades da mineração no Brasil}\end{center}
+
+A valorização das cotações das \textit{commodities} minerais, na primeira década do século XXI, provocou um ``superciclo'' da mineração, atraindo um enorme fluxo de investimentos em pesquisa mineral, novos projetos e expansão das minas ativas no Brasil.
+
+\begin{center}
+  \includegraphics[width=0.85\linewidth]{figuras/SAS-02-2019-q141-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: <https://inthemine.com.br>. Acesso em: 12 set. 2018.\end{flushright}
+
+Em relação aos dados apresentados no gráfico, o valor mediano do quantitativo de requerimentos de lavra é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 754{,}8.
+  \item 809.
+  \item 810.
+  \item 911.
+  \item 955{,}5.
+\end{enumerate}
+\label{qe117}
+\end{blocoquestao}
+% ===== Questão 118 - [SAS/03/2019] - Questão 139 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q139/03/2019]}}\label{qs118}
+As temperaturas médias de uma cidade nos cinco dias úteis de uma semana estão informadas no gráfico.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/SAS-03-2019-q139-enunciado.png}
+\end{center}
+
+Analisando o gráfico, o valor mediano das temperaturas médias dessa cidade foi registrado na
+
+\begin{enumerate}[label=\Alph*)]
+  \item segunda.
+  \item terça.
+  \item quarta.
+  \item quinta.
+  \item sexta.
+\end{enumerate}
+\label{qe118}
+\end{blocoquestao}
+% ===== Questão 119 - [SAS/06/2019] - Questão 165 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q165/06/2019]}}\label{qs119}
+O Inmetro realizou uma análise da qualidade dos guarda-sóis de algumas marcas. Um dos ensaios da análise verificava o fator de sombreamento do tecido do guarda-sol em relação à radiação solar (\textit{Shade Factor}). O ensaio consiste em projetar uma luz que emite os três tipos de radiação, infravermelha (calor), visível e ultravioleta, nas amostras retiradas do guarda-sol (uma amostra por cor), medindo sob condições controladas a parte da radiação que as atravessou.
+
+Com base no Sistema de Classificação \textit{Shade Factor}, o grau de proteção do tecido pode variar de 0, situação em que todas as radiações atravessam o material, ou seja, não há proteção, até 100, caso em que nenhuma radiação atravessa o material, ou seja, uma excelente proteção. A tabela a seguir apresenta os resultados obtidos no ensaio, ou seja, a média dos fatores de sombreamento de cada uma das cores do guarda-sol.
+
+\begin{center}
+{\small
+\begin{tabular}{|c|c|}
+\hline
+\multicolumn{2}{|c|}{\textbf{Resultados apresentados pelas amostras ensaiadas}} \\ \hline
+\textbf{Marca} & \textbf{Fator de sombreamento} \\ \hline
+A & 91 \\ \hline
+A' & 63 \\ \hline
+B & 94 \\ \hline
+C & 95 \\ \hline
+D & 53 \\ \hline
+E & 59 \\ \hline
+F & 90 \\ \hline
+G & 94 \\ \hline
+H & 56 \\ \hline
+I & 56 \\ \hline
+J & 70 \\ \hline
+K & 88 \\ \hline
+\end{tabular}}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: http://www.inmetro.gov.br. Acesso em: 20 maio 2019. (adaptado)\end{flushright}
+
+Suponha que o parâmetro técnico que determina que o tecido do guarda-sol foi aprovado no teste de sombreamento equivale à mediana dos resultados apresentados pelas amostras desse ensaio de modo que, se o resultado for maior ou igual à mediana, a marca é considerada aprovada.
+
+A quantidade de marcas aprovadas no teste de sombreamento é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 5.
+  \item 6.
+  \item 11.
+  \item 12.
+\end{enumerate}
+\label{qe119}
+\end{blocoquestao}
+% ===== Questão 120 - [Poliedro/04/2018] - Questão 88 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q88/04/2018]}}\label{qs120}
+{[}\ldots{]} O gráfico mostra a variação da inflação no ano de 2017. Goiânia e Brasília registraram a mesma variação, dividindo a primeira posição entre as regiões pesquisadas. Enquanto Brasília liderou as variações de ``Alimentação e bebidas'', ``Transportes'' e ``Vestuário'', Goiânia liderou a inflação dos grupos ``Habitação'' e ``Artigos de residência''. De outro lado, a menor inflação do país foi registrada em Belém, com 1{,}14\%, que mostrou menor variação acumulada entre as regiões nos grupos ``Alimentação e bebidas'', ``Vestuário'', ``Saúde e cuidados pessoais'' e ``Educação''.
+
+\begin{center}
+\textbf{Gráfico -- IPCA -- Variação percentual (\%) acumulada no ano -- Brasil e regiões pesquisadas}\\
+\textbf{Dezembro de 2017}
+\end{center}
+\begin{center}
+  \includegraphics[width=0.7\linewidth]{figuras/Poliedro-04-2018-q88-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize “Índices de Preços ao Consumidor IPCA -- INPC”, dez. 2017. Disponível em: \textless{}https://www.agenciabrasilia.df.gov.br/wp-conteudo/uploads/2018/01/ipca\_inpc\_dezembro\_2017.pdf\textgreater{}. Acesso em: 29 maio 2018. (Adapt.)\end{flushright}
+
+A mediana da variação percentual (\%) do IPCA acumulada no ano nas regiões pesquisadas (incluindo o Brasil), em dezembro de 2017, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}55\%.
+  \item 2{,}45\%.
+  \item 2{,}75\%.
+  \item 2{,}76\%.
+  \item 3{,}76\%.
+\end{enumerate}
+\label{qe120}
+\end{blocoquestao}
+% ===== Questão 121 - [SAS/03/2018] - Questão 148 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q148/03/2018]}}\label{qs121}
+Em 2017, a atuação dos cidadãos brasileiros em relação à fiscalização do uso do dinheiro público cresceu quando comparada a 2016. O gráfico exibe um histórico do número de denúncias que foram recebidas.
+
+\begin{center}
+  \includegraphics[width=0.6\linewidth]{figuras/SAS-03-2018-q148-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize APLICATIVO ``Fiscalize com o TCESP'' recebe 732 denúncias este ano. \textit{Tribunal de Contas do Estado de São Paulo}. Disponível em: https://www4.tce.sp.gov.br. Acesso em: 7 mar. 2018. (adaptado)\end{flushright}
+
+A mediana dos dados relativos à quantidade de chamados abertos no período exibido no gráfico é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 48{,}0.
+  \item 53{,}5.
+  \item 59{,}5.
+  \item 61{,}5.
+  \item 75{,}0.
+\end{enumerate}
+\label{qe121}
+\end{blocoquestao}
+% ===== Questão 122 - [SAS/04/2018] - Questão 141 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q141/04/2018]}}\label{qs122}
+O Brasil perdeu 1{,}510 milhão de empregos formais em 2015, segundo dados da Relação Anual de Informações Sociais (RAIS) divulgados pelo Ministério do Trabalho [...]. O resultado é o pior da série da pesquisa, iniciada em 1985.
+
+\begin{center}
+  \includegraphics[width=0.6\linewidth]{figuras/SAS-04-2018-q141-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize BRASIL perdeu 1,51 milhão de empregos formais em 2015. \textit{G1}, São Paulo, 16 set. 2016. Disponível em: http://g1.globo.com. Acesso em: 5 abr. 2018.\end{flushright}
+
+A mediana do número de empregos formais, em milhões, no período de 2006 a 2015 é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2{,}550.
+  \item 2{,}185.
+  \item 1{,}795.
+  \item 1{,}780.
+  \item 1{,}478.
+\end{enumerate}
+\label{qe122}
+\end{blocoquestao}
+% ===== Questão 123 - [SAS/05/2018] - Questão 171 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q171/05/2018]}}\label{qs123}
+O gráfico mostra, em reais, o rendimento médio do brasileiro no período de 2012 a 2016.
+
+\begin{center}
+  \includegraphics[width=0.42\linewidth]{figuras/SAS-05-2018-q171-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize \textit{Folha de S.Paulo}, 1º fev. 2017.\end{flushright}
+
+A mediana dos dados relativos ao rendimento médio do brasileiro, no período destacado, corresponde ao ano de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2012.
+  \item 2013.
+  \item 2014.
+  \item 2015.
+  \item 2016.
+\end{enumerate}
+\label{qe123}
+\end{blocoquestao}
+% ===== Questão 124 - [SAS/01/2017] - Questão 142 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q142/01/2017]}}\label{qs124}
+Ao fim de 2012, já buscávamos entender e explicar os males que assolavam a economia. Naquele ano, muitos economistas não compreendiam o porquê do crescimento pífio depois do espetáculo de 2010 e 2011, quando o país cresceu 7{,}6\% e 3{,}9\%, respectivamente.
+
+Compilados os dados do segundo trimestre de 2015, a economia brasileira entrou oficialmente em recessão.
+
+\begin{center}
+  \includegraphics[width=0.75\linewidth]{figuras/SAS-01-2017-q142-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize Fonte: IBGE. ULRICH, Fernando. O desastre da economia brasileira e o gigantesco buraco fiscal do governo. \textit{Instituto Ludwig von Mises Brasil}. 3 set. 2015. Disponível em: http://mises.org.br. Acesso em: 3 out. 2016 (adaptado).\end{flushright}
+
+Considerando os dados de 1998 a 2008, o valor mediano da variação percentual anual do PIB é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}20\%.
+  \item 3{,}10\%.
+  \item 3{,}15\%.
+  \item 3{,}25\%.
+  \item 4{,}00\%.
+\end{enumerate}
+\label{qe124}
+\end{blocoquestao}
+% ===== Questão 125 - [SAS/02/2017] - Questão 103 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q103/02/2017]}}\label{qs125}
+O gráfico a seguir mostra a quantidade de milho exportada, em milhões de toneladas, no mês de janeiro dos anos de 2012 a 2016.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/SAS-02-2017-q103-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize \textit{Folha de S.Paulo}, 2 fev. 2016.\end{flushright}
+
+A mediana das quantidades de milho exportadas corresponde ao ano de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2012.
+  \item 2013.
+  \item 2014.
+  \item 2015.
+  \item 2016.
+\end{enumerate}
+\label{qe125}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Mediana}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & C & 2 & A & 3 & A & 4 & A & 5 & D \\ \cline{1-10}
+6 & E & 7 & C & 8 & E & 9 & B & 10 & D \\ \cline{1-10}
+11 & A & 12 & C & 13 & C & 14 & D & 15 & B \\ \cline{1-10}
+16 & C & 17 & E & 18 & B & 19 & E & 20 & C \\ \cline{1-10}
+21 & B & 22 & A & 23 & C & 24 & A & 25 & B \\ \cline{1-10}
+26 & A & 27 & D & 28 & B & 29 & C & 30 & C \\ \cline{1-10}
+31 & B & 32 & C & 33 & D & 34 & D & 35 & B \\ \cline{1-10}
+36 & B & 37 & D & 38 & C & 39 & D & 40 & E \\ \cline{1-10}
+41 & C & 42 & C & 43 & B & 44 & C & 45 & C \\ \cline{1-10}
+46 & D & 47 & C & 48 & D & 49 & C & 50 & B \\ \cline{1-10}
+51 & D & 52 & B & 53 & B & 54 & E & 55 & A \\ \cline{1-10}
+56 & A & 57 & E & 58 & D & 59 & B & 60 & B \\ \cline{1-10}
+61 & D & 62 & C & 63 & B & 64 & B & 65 & B \\ \cline{1-10}
+66 & A & 67 & C & 68 & B & 69 & B & 70 & C \\ \cline{1-10}
+71 & C & 72 & C & 73 & C & 74 & D & 75 & C \\ \cline{1-10}
+76 & A & 77 & D & 78 & E & 79 & C & 80 & B \\ \cline{1-10}
+81 & C & 82 & D & 83 & C & 84 & C & 85 & B \\ \cline{1-10}
+86 & B & 87 & C & 88 & B & 89 & B & 90 & C \\ \cline{1-10}
+91 & B & 92 & C & 93 & C & 94 & B & 95 & E \\ \cline{1-10}
+96 & B & 97 & C & 98 & D & 99 & B & 100 & C \\ \cline{1-10}
+101 & B & 102 & B & 103 & D & 104 & B & 105 & D \\ \cline{1-10}
+106 & B & 107 & C & 108 & B & 109 & A & 110 & C \\ \cline{1-10}
+111 & B & 112 & C & 113 & B & 114 & D & 115 & C \\ \cline{1-10}
+116 & B & 117 & B & 118 & A & 119 & C & 120 & C \\ \cline{1-10}
+121 & B & 122 & C & 123 & B & 124 & B & 125 & D \\ \cline{1-10}
+\end{longtable}
+
+
+\end{document}

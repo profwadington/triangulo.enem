@@ -1,0 +1,841 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{noto}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Planificação de Sólidos - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Poliedro/01/2026] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q137/01/2026]}}\label{qs1}
+Uma movelaria vende assentos com a forma de sólidos geométricos. Esses assentos são cobertos com um forro acolchoado que reveste as laterais e a parte de cima do móvel, mas não a parte que fica em contato com o solo. A figura a seguir mostra a planificação do forro utilizado para revestir um desses assentos.
+
+\begin{center}
+  \includegraphics[width=5.8cm]{figuras/Poliedro-01-2026-q137-enunciado.png}
+\end{center}
+
+O sólido geométrico correspondente ao assento revestido com o forro ilustrado é um(a)
+
+\begin{enumerate}[label=\Alph*)]
+  \item prisma triangular.
+  \item pirâmide triangular.
+  \item prisma quadrangular.
+  \item pirâmide quadrangular.
+  \item tronco de pirâmide triangular.
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [Somos/01/2026] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q180/01/2026]}}\label{qs2}
+Maria decidiu confeccionar uma luminária para colocar em sua mesa de cabeceira, pois não encontrou o que queria em nenhuma loja. Ela fará um molde em papelão para testar o tamanho e o formato, antes de fazer a luminária definitiva. Para fazer o molde, Maria cortou 7 pedaços de plástico no formato da imagem.
+
+\begin{center}
+  \includegraphics[width=6.7cm]{figuras/Somos-01-2026-q180-enunciado.png}
+\end{center}
+
+Quando montado, esse molde terá o formato de um(a)
+
+\begin{enumerate}[label=\Alph*)]
+  \item prisma.
+  \item cilindro.
+  \item pirâmide.
+  \item paralelepípedo.
+  \item tronco de pirâmide.
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+
+% ===== Questão 3 - [SAS/02/2026] - Questão 164 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q164/02/2026]}}\label{qs3}
+Em um conhecido jogo de simulação de vida, um octaedro brilhante aparece suspenso sobre a cabeça dos personagens para indicar aquele que foi selecionado pelo jogador.
+
+Inspirado por esse recurso, um fã resolveu criar uma fantasia para um evento temático utilizando um arco de cabeça com o símbolo desse octaedro. A figura a seguir apresenta o sólido geométrico que dá forma a esse objeto.
+
+\begin{center}
+  \includegraphics[width=5.0cm]{figuras/SAS-02-2026-q164-enunciado.png}
+\end{center}
+
+Para criar a fantasia, ele preparou um molde com a planificação da figura que, ao ser montado, resulta no objeto desejado.
+
+Um possível molde preparado pelo fã é
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-02-2026-q164-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-02-2026-q164-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-02-2026-q164-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-02-2026-q164-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-02-2026-q164-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe3}
+\end{blocoquestao}
+
+% ===== Questão 4 - [Evolucional/05/2025] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q180/05/2025]}}\label{qs4}
+Um cubo pode ser descrito a partir de sua planificação, isto é, sua representação no plano. As formas de suas faces, todas quadradas, dispõem-se de modo que seja possível transformá-las no mesmo cubo que se tinha inicialmente. Na figura, que representa um cubo planificado, destaca-se o ponto $A$, além de algumas de suas faces, numeradas de 1 a 5.
+
+\begin{center}
+  \includegraphics[width=6cm]{figuras/Evolucional-05-2025-q180-enunciado.png}
+\end{center}
+
+Quando representado em seu formato de sólido, quais são as faces do cubo que não possuem o ponto destacado?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1 e 5.
+  \item 4 e 5.
+  \item 1, 2 e 3.
+  \item 1, 2, 3 e 4.
+  \item 1, 2, 3, 4 e 5.
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+% ===== Questão 5 - [Somos/05/2025] - Questão 153 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q153/05/2025]}}\label{qs5}
+Uma empresa especializada em embalagens sustentáveis desenvolveu uma nova embalagem descartável de presente em formato de um tronco de cone, conforme mostra a imagem. Para otimizar a produção, o gerente precisa saber como será a planificação dessa embalagem para cortar as folhas de material de maneira precisa.
+
+\begin{center}
+  \includegraphics[width=6.3cm]{figuras/Somos-05-2025-q153-enunciado.png}
+\end{center}
+
+Qual das figuras representa a planificação da embalagem descrita no texto?
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-05-2025-q153-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-05-2025-q153-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-05-2025-q153-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-05-2025-q153-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-05-2025-q153-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe5}
+\end{blocoquestao}
+
+% ===== Questão 6 - [Somos/04/2025] - Questão 138 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q138/04/2025]}}\label{qs6}
+Um professor de Matemática, depois de ministrar uma aula teórica sobre Geometria espacial em sala, leva os alunos para o laboratório de Matemática a fim de construir alguns poliedros. Para isso, o professor e os alunos deverão montar os sólidos tridimensionais a partir de suas planificações. No laboratório, as três primeiras planificações escolhidas para serem montadas são as seguintes:
+
+\begin{center}
+  \includegraphics[width=10.1cm]{figuras/Somos-04-2025-q138-enunciado.png}
+\end{center}
+
+Quais poliedros serão construídos a partir das planificações?
+
+\begin{enumerate}[label=\Alph*)]
+  \item I. hexaedro; II. prisma de base tetragonal; III. pirâmide.
+  \item I. tetraedro; II. prisma de base pentagonal; III. pirâmide.
+  \item I. tetraedro; II. prisma de base hexagonal; III. tronco de cone.
+  \item I. hexaedro; II. prisma de base hexagonal; III. tronco de pirâmide.
+  \item I. pentaedro; II. prisma de base pentagonal; III. tronco de pirâmide.
+\end{enumerate}
+\label{qe6}
+\end{blocoquestao}
+
+% ===== Questão 7 - [Somos/04/2025] - Questão 152 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q152/04/2025]}}\label{qs7}
+Uma fábrica de sapatos confecciona um enfeite de fita dourado no interior de algumas caixas premiadas para uma campanha publicitária. A fita é colada no interior da caixa, que tem a forma de um paralelepípedo reto-retângulo FORM-IGAS. A fita é colada no percurso FR (sobre a face FORM), RP (sobre a aresta AR), PQ (sob a face AROG) e QS (sob a face IGAS).
+
+\begin{center}
+  \includegraphics[width=7.7cm]{figuras/Somos-04-2025-q152-enunciado.png}
+\end{center}
+
+A planificação da caixa é mais bem representada por:
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-04-2025-q152-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-04-2025-q152-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-04-2025-q152-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-04-2025-q152-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-04-2025-q152-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe7}
+\end{blocoquestao}
+
+% ===== Questão 8 - [SAS/05/2025] - Questão 148 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q148/05/2025]}}\label{qs8}
+Um cubo teve suas faces numeradas de 1 a 6. A face superior foi identificada com o número 1, enquanto a face oposta a ela foi identificada com o número 6. As faces laterais foram numeradas da seguinte maneira: a face 2 ficou oposta à face 5, e a face 4 ficou oposta à face 3.
+
+Na face 4, foram pintados quatro triângulos retângulos e congruentes entre si, um em cada vértice, de modo que seus catetos ficassem sobre as arestas dessa face. Nas faces adjacentes à face 4, foram pintados dois triângulos retângulos em dois dos vértices, ambos congruentes aos anteriores. Os vértices que tiveram os triângulos pintados correspondem aos vértices comuns a cada face adjacente e à face 4.
+
+A figura a seguir apresenta uma vista do cubo.
+
+\begin{center}
+  \includegraphics[width=5.8cm]{figuras/SAS-05-2025-q148-enunciado.png}
+\end{center}
+
+Qual é a planificação que corresponde a esse cubo?
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-05-2025-q148-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-05-2025-q148-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-05-2025-q148-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-05-2025-q148-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-05-2025-q148-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe8}
+\end{blocoquestao}
+
+% ===== Questão 9 - [SAS/06/2025] - Questão 139 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q139/06/2025]}}\label{qs9}
+Uma fábrica especializada em embalagens recebeu a solicitação de um cliente para desenvolver um novo design de cápsulas de café. O modelo proposto apresentava um formato que se diferencia da forma tradicional produzida pela empresa.
+
+Na análise de viabilidade, o setor de desenvolvimento propôs um reposicionamento do modelo atual. A sugestão foi realizar um corte horizontal, paralelo à base, exatamente na metade da altura da cápsula tradicional, que tem formato cônico (Figura 1). Dessa modificação, resultaria uma nova peça com o formato de tronco de cone (Figura 2).
+
+\begin{center}
+  \includegraphics[width=10.4cm]{figuras/SAS-06-2025-q139-enunciado.png}
+\end{center}
+
+Para permitir o fechamento da cápsula, foi necessário incluir uma tampa com formato idêntico ao da superfície gerada pelo corte, de modo que essa parte superior fosse recoberta por uma face circular com as mesmas dimensões.
+
+Com o projeto aprovado, o próximo passo é a planificação da superfície da cápsula, a fim de possibilitar a confecção dos moldes de produção.
+
+A planificação que representa o novo modelo da cápsula é
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-06-2025-q139-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-06-2025-q139-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-06-2025-q139-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-06-2025-q139-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-06-2025-q139-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe9}
+\end{blocoquestao}
+
+% ===== Questão 10 - [Poliedro/01/2024] - Questão 152 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q152/01/2024]}}\label{qs10}
+A figura a seguir representa um dado comum com faces numeradas de 1 a 6.
+
+\begin{center}
+  \includegraphics[width=4.0cm]{figuras/Poliedro-01-2024-q152-enunciado.png}
+\end{center}
+
+Considere que a soma dos valores indicados em cada par de faces opostas desse dado seja sempre igual.
+
+Nessas condições, a planificação do dado ilustrado está
+
+% Alternativas em figura (A a E)
+\begin{center}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=2.5cm]{figuras/Poliedro-01-2024-q152-alternativaA.png}} \hfill
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=2.5cm]{figuras/Poliedro-01-2024-q152-alternativaB.png}} \hfill
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=2.5cm]{figuras/Poliedro-01-2024-q152-alternativaC.png}} \hfill
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=2.5cm]{figuras/Poliedro-01-2024-q152-alternativaD.png}} \hfill
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=2.5cm]{figuras/Poliedro-01-2024-q152-alternativaE.png}}
+\end{center}
+\label{qe10}
+\end{blocoquestao}
+
+% ===== Questão 11 - [Poliedro/05/2024] - Questão 178 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q178/05/2024]}}\label{qs11}
+Entre as diferentes planificações existentes para o octaedro regular, uma delas é a que está apresentada na Figura 1.
+
+\begin{center}
+  \includegraphics[width=4.0cm]{figuras/Poliedro-05-2024-q178-enunciado1.png}
+\end{center}
+
+Em um octaedro regular, foram pintados, em quatro de suas faces, triângulos equiláteros congruentes de cor cinza-escuro, de modo que um dos vértices do octaedro é comum aos quatro triângulos, como mostra a Figura 2.
+
+\begin{center}
+  \includegraphics[width=4.0cm]{figuras/Poliedro-05-2024-q178-enunciado2.png}
+\end{center}
+
+A planificação do octaedro da Figura 2, conforme o tipo de planificação mostrado na Figura 1, é:
+
+% Alternativas em figura (A a E)
+\begin{center}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/Poliedro-05-2024-q178-alternativaA.png}} \hfill
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/Poliedro-05-2024-q178-alternativaB.png}} \hfill
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/Poliedro-05-2024-q178-alternativaC.png}} \hfill
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/Poliedro-05-2024-q178-alternativaD.png}} \hfill
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/Poliedro-05-2024-q178-alternativaE.png}}
+\end{center}
+\label{qe11}
+\end{blocoquestao}
+
+% ===== Questão 12 - [Bernoulli/07/2024] - Questão 149 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q149/07/2024]}}\label{qs12}
+Uma empresa de cosméticos projeta uma nova embalagem para os seus produtos, na forma de um bloco retangular, com as medidas indicadas na figura a seguir, faltando ainda definir a medida da altura dessa caixa (H). Sabe-se que esse produto tem o volume igual a 240 cm$^{3}$ e deverá ocupar 80\% do volume interno da caixa.
+
+\begin{center}
+  \includegraphics[width=12.8cm]{figuras/Bernoulli-07-2024-q149-enunciado.png}
+\end{center}
+
+De acordo com as informações apresentadas, a altura dessa caixa deverá ser igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 8{,}0 cm.
+  \item 9{,}6 cm.
+  \item 12{,}0 cm.
+  \item 14{,}4 cm.
+  \item 19{,}2 cm.
+\end{enumerate}
+\label{qe12}
+\end{blocoquestao}
+
+% ===== Questão 13 - [Somos/03/2024] - Questão 146 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q146/03/2024]}}\label{qs13}
+\begin{center}\textbf{Obelisco}\end{center}
+
+Está no centro da Praça da República, no cruzamento de duas das mais importantes avenidas de Buenos Aires, no miolo do microcentro. Inaugurado em 1936, é um monumento em comemoração aos 100 anos de Buenos Aires.
+
+\begin{flushright}\footnotesize Disponível em: www.buenasdicas.com. Acesso em: 2 jan. 2018. Um estudante, desejando fazer uma maquete do obelisco,\end{flushright}
+
+cortou chapas de madeira para serem coladas.
+
+Sabendo que a parte do monumento não visível na foto é simétrica à visível, as chapas cortadas por esse estudante devem ter a forma de
+
+\begin{center}
+  \includegraphics[width=8.1cm]{figuras/Somos-03-2024-q146-enunciado.png}
+\end{center}
+
+\begin{enumerate}[label=\Alph*)]
+  \item oito trapézios.
+  \item quatro triângulos.
+  \item quatro trapézios e quatro triângulos.
+  \item quatro retângulos e quatro triângulos.
+  \item quatro paralelogramos e quatro triângulos.
+\end{enumerate}
+\label{qe13}
+\end{blocoquestao}
+
+% ===== Questão 14 - [SAS/01/2024] - Questão 160 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q160/01/2024]}}\label{qs14}
+O zarcão é um composto utilizado para o revestimento de componentes ferrosos com o intuito de inibir a ação da ferrugem. Um determinado maquinário possui o formato de um prisma triangular e terá a base inferior e a parte inferior das faces laterais revestidas com zarcão. A figura a seguir apresenta a estrutura antes e depois da aplicação desse composto, o qual está representado pela cor preta.
+
+\begin{center}
+  \includegraphics[width=7.5cm]{figuras/SAS-01-2024-q160-enunciado.png}
+\end{center}
+
+A pintura será realizada nas chapas que compõem o maquinário. Para facilitar o processo, será apresentada uma planificação da estrutura com as marcações dos locais de aplicação do zarcão.
+
+A planificação dessa estrutura com as indicações para os locais de pintura de zarcão é dada por
+
+% Alternativas em figura (A a E)
+\begin{center}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/SAS-01-2024-q160-alternativaA.png}} \hfill
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/SAS-01-2024-q160-alternativaB.png}} \hfill
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/SAS-01-2024-q160-alternativaC.png}} \hfill
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/SAS-01-2024-q160-alternativaD.png}} \hfill
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/SAS-01-2024-q160-alternativaE.png}}
+\end{center}
+\label{qe14}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 15 - [Poliedro/01/2023] - Questão 151 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q151/01/2023]}}\label{qs15}
+Um jogo de tabuleiro utiliza diferentes dados com forma de poliedros regulares; porém, os dados precisam ser montados a partir de figuras geométricas planificadas e impressas em folha de papelão.
+
+A figura a seguir mostra a planificação de um dos dados desse jogo de maneira simplificada, pois tanto as abas utilizadas para fazer a junção das faces (nos locais onde não é possível dobrar) como os valores numéricos do dado não estão representados na imagem.
+
+\begin{center}
+  \includegraphics[width=4.0cm]{figuras/Poliedro-01-2023-q151-enunciado.png}
+\end{center}
+
+Nessas condições, após a correta conclusão da montagem, esse dado terá a forma de um
+
+\begin{enumerate}[label=\Alph*)]
+  \item tetraedro regular com seis vértices.
+  \item hexaedro regular com oito vértices.
+  \item hexaedro regular com doze arestas.
+  \item octaedro regular com seis arestas.
+  \item octaedro regular com seis vértices.
+\end{enumerate}
+\label{qe15}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 16 - [Poliedro/03/2023] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q136/03/2023]}}\label{qs16}
+Um fabricante de brinquedos tem um arquivo salvo em seu computador com o projeto de um dos produtos mais vendidos por ele, o cubo mágico, em que a forma do brinquedo aparece planificada, como mostra a figura a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Laranja} & \textbf{Azul} &  \\ \hline
+ & Verde &  \\ \hline
+ & Branco & Roxo \\ \hline
+ &  & Amarelo \\ \hline
+\end{tabular}
+\end{center}
+
+Nota-se que cada uma das faces do cubo está identificada com a sua cor correspondente.
+
+Qual é a cor da face que fica oposta à face de cor laranja após a montagem do cubo mágico?
+
+\begin{enumerate}[label=\Alph*)]
+  \item Azul
+  \item Verde
+  \item Branco
+  \item Roxo
+  \item Amarelo
+\end{enumerate}
+\label{qe16}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 17 - [Poliedro/04/2023] - Questão 165 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q165/04/2023]}}\label{qs17}
+Pensando em trabalhar alguns conceitos geométricos com seus alunos e verificar a percepção espacial de cada um deles, um professor de geometria descritiva do curso de Engenharia Mecânica apresentou o desenho do seguinte cubo à turma.
+
+\begin{center}
+  \includegraphics[width=5.0cm]{figuras/Poliedro-04-2023-q165-enunciado1.png}
+\end{center}
+
+Com base nesse desenho, o professor pediu que os estudantes, em grupo, apresentassem uma possível planificação para esse cubo.
+
+\begin{center}
+  \includegraphics[width=17.0cm]{figuras/Poliedro-04-2023-q165-enunciado2.png}
+\end{center}
+
+Qual desses grupos apresentou corretamente a planificação que o professor pediu?
+
+\begin{enumerate}[label=\Alph*)]
+  \item Grupo 1
+  \item Grupo 2
+  \item Grupo 3
+  \item Grupo 4
+  \item Grupo 5
+\end{enumerate}
+\label{qe17}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 18 - [Somos/01/2023] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q179/01/2023]}}\label{qs18}
+O gerente de uma empresa decidiu fazer um sorteio entre seus funcionários e, para isso, usou como urna uma caixa cúbica com faces opostas de cores diferentes, entre branca ou cinza, e fez uma secção pelos pontos médios de três arestas dessa caixa, conforme ilustração.
+
+\begin{center}
+  \includegraphics[width=8.4cm]{figuras/Somos-01-2023-q179-enunciado.png}
+\end{center}
+
+A figura que representa corretamente a planificação da caixa após a secção é
+
+% Alternativas em figura (A a E)
+\begin{center}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=2.5cm]{figuras/Somos-01-2023-q179-alternativaA.png}} \hfill
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=2.5cm]{figuras/Somos-01-2023-q179-alternativaB.png}} \hfill
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=3.2cm]{figuras/Somos-01-2023-q179-alternativaC.png}} \hfill
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=2.5cm]{figuras/Somos-01-2023-q179-alternativaD.png}} \hfill
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=2.5cm]{figuras/Somos-01-2023-q179-alternativaE.png}}
+\end{center}
+\label{qe18}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 19 - [Somos/02/2023] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q136/02/2023]}}\label{qs19}
+O colar elizabetano, ou isabelino, é um objeto, geralmente de plástico, utilizado no pós-operatório veterinário para restringir movimentos indesejados dos animais. O tutor de um cachorro que necessita desse cuidado decidiu construir esse equipamento.
+
+\begin{center}
+  \includegraphics[width=9.0cm]{figuras/Somos-02-2023-q136-enunciado.png}
+\end{center}
+
+A planificação que melhor representa aquele usado pelo tutor do cachorro é
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-02-2023-q136-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-02-2023-q136-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-02-2023-q136-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-02-2023-q136-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-02-2023-q136-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe19}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 20 - [SAS/02/2023] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q145/02/2023]}}\label{qs20}
+Um ourives recebeu um pedido para confeccionar um conjunto de dois brincos idênticos e um pingente para colar. Para a confecção do pedido, esse ourives derreteu certa quantidade de prata e a acomodou em um recipiente com a forma de uma pirâmide de base quadrada. A figura a seguir ilustra o formato obtido pela prata após a sua completa solidificação.
+
+\begin{center}
+  \includegraphics[width=5.6cm]{figuras/SAS-02-2023-q145-enunciado1.png}
+\end{center}
+
+Após a solidificação da prata, o ourives retirou-a do recipiente e marcou o ponto médio de cada uma das arestas laterais e das arestas AD e BC. Em seguida, realizou um corte paralelo à base ABCD passando pelos pontos médios das arestas laterais, o que dividiu a peça em duas partes, sendo a superior correspondente ao pingente.
+
+Para a confecção dos dois brincos idênticos, na parte inferior, realizou um corte perpendicular à base ABCD passando pelos pontos médios das arestas AD e BC. Com base nessas informações, cada brinco produzido tem por faces
+
+\begin{enumerate}[label=\Alph*)]
+  \item seis trapézios.
+  \item seis retângulos.
+  \item dois triângulos e três trapézios.
+  \item um quadrado e quatro triângulos.
+  \item dois retângulos e quatro trapézios.
+\end{enumerate}
+\label{qe20}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 21 - [Bernoulli/07/2022] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q155/07/2022]}}\label{qs21}
+Em uma caminhada cultural noturna em uma cidade turística, uma agência de turismo entrega velas acesas para seus clientes para relembrar a época em que a cidade foi construída. Para que os turistas não se queimem, a agência fixa a vela no fundo de um recipiente cilíndrico de papelão sem a tampa.
+
+A empresa que fornece esses recipientes para a agência de turismo entrega as embalagens planas e a agência monta o recipiente.
+
+A melhor representação para as embalagens planas entregues pela empresa para a agência de turismo, considerando apenas as partes visíveis do recipiente, é:
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-07-2022-q155-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-07-2022-q155-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-07-2022-q155-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-07-2022-q155-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-07-2022-q155-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe21}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 22 - [SAS/03/2022] - Questão 143 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q143/03/2022]}}\label{qs22}
+Uma organizadora de festas deseja confeccionar chapéus de aniversário para distribuir aos convidados de uma festa infantil. Para isso, ela comprou cartolinas coloridas, das quais irá recortar o material para a produção do corpo de cada chapéu, e elástico, que recortará em pedaços de mesmo tamanho para a fixação dos chapéus na cabeça dos usuários. A figura a seguir apresenta o formato dos chapéus a serem confeccionados.
+
+\begin{center}
+  \includegraphics[width=4.0cm]{figuras/SAS-03-2022-q143-enunciado.png}
+\end{center}
+
+Após realizar os recortes adequados nas cartolinas, o formato do material obtido pela organizadora que permitirá a construção do corpo de cada chapéu é
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-03-2022-q143-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-03-2022-q143-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-03-2022-q143-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-03-2022-q143-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-03-2022-q143-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe22}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 23 - [SAS/05/2022] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q145/05/2022]}}\label{qs23}
+Um frasco de perfume tem o formato indicado na figura a seguir. Esse frasco precisa ser completamente revestido com um adesivo contendo as informações de identificação, de uso e precauções e de formulação do perfume nele acomodado. A equipe responsável pela colocação desse adesivo precisa imprimir as informações e recortar o material autocolante no formato correspondente à região de revestimento, de modo que não haja sobreposição nem falta.
+
+\begin{center}
+  \includegraphics[width=4.0cm]{figuras/SAS-05-2022-q145-enunciado.png}
+\end{center}
+
+Após a realização dos cortes, qual é o formato do adesivo utilizado para revestir o frasco?
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-05-2022-q145-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-05-2022-q145-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-05-2022-q145-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-05-2022-q145-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-05-2022-q145-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe23}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 24 - [Somos/05/2022] - Questão 157 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q157/05/2022]}}\label{qs24}
+Observe a imagem do tronco de pirâmide a seguir. Uma formiga em certo momento, partindo do ponto P (ponto médio de WZ) desse tronco seguiu até o ponto A (contido na semirreta definida pelos pontos E e B), onde virou à direita e seguiu em direção a B, subiu passando por C e D até chegar ao ponto E (um dos vértices do sólido), andando sempre em linha reta.
+
+\begin{center}
+  \includegraphics[width=5.8cm]{figuras/Somos-05-2022-q157-enunciado.png}
+\end{center}
+
+Se o movimento dessa formiga fosse analisado por um programa, qual seria a marca da trajetória sobre esse tronco de pirâmide planificado?
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-05-2022-q157-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-05-2022-q157-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-05-2022-q157-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-05-2022-q157-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-05-2022-q157-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe24}
+\end{blocoquestao}
+
+% ===== Questão 25 - [Poliedro/05/2021] - Questão 178 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q178/05/2021]}}\label{qs25}
+A figura apresenta a planificação de uma pirâmide quadrangular regular com faces laterais formadas por triângulos equiláteros.
+
+\begin{center}
+  \includegraphics[width=3.5cm]{figuras/Poliedro-05-2021-q178-enunciado1.png}
+\end{center}
+
+Ao destacar essa figura inteira de uma folha de papel, por meio do recorte ao longo de seu perímetro, pode-se montar a pirâmide apenas com dobraduras sobre os segmentos $\overline{AB}$, $\overline{BC}$, $\overline{CD}$ e $\overline{AD}$, de modo a fazer com que os pontos E, F, G e H coincidam.
+
+Cinco alunos notaram que, a exemplo da planificação mostrada, há outras planificações distintas que também permitem a montagem da pirâmide quadrangular regular; então, eles decidiram que cada um produziria uma figura formada por quatro triângulos equiláteros congruentes e um quadrado com lado de mesma medida, a fim de testar a montagem do sólido geométrico por meio do recorte ao longo do perímetro dessas figuras e da realização de dobraduras sobre os segmentos não recortados. Observe as figuras produzidas pelos alunos.
+
+\begin{center}
+  \includegraphics[width=7cm]{figuras/Poliedro-05-2021-q178-enunciado2.png}
+\end{center}
+
+Os alunos que, além de recortar o perímetro da respectiva figura, precisaram fazer outros recortes na peça, a fim de concluir a montagem da pirâmide, foram
+
+\begin{enumerate}[label=\Alph*)]
+  \item Ana, Bruno e Caio.
+  \item Ana, Bruno e Daniela.
+  \item Ana, Daniela e Ester.
+  \item Bruno, Caio e Ester.
+  \item Caio, Daniela e Ester.
+\end{enumerate}
+\label{qe25}
+\end{blocoquestao}
+% ===== Questão 26 - [Somos/03/2021] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q155/03/2021]}}\label{qs26}
+O colar elizabetano, ou isabelino, é um objeto, geralmente de plástico, utilizado no pós-operatório veterinário para restringir movimentos indesejados dos animais. O tutor de um cachorro que necessita desse cuidado decidiu construir esse equipamento.
+
+\begin{center}
+  \includegraphics[width=6.5cm]{figuras/Somos-03-2021-q155-enunciado.png}
+\end{center}
+
+A planificação que melhor representa aquele usado pelo tutor do cachorro é
+
+\begin{center}
+\begin{tabular}{ccc}
+\textbf{A)} \includegraphics[height=2.2cm]{figuras/Somos-03-2021-q155-alternativaA.png} & \textbf{B)} \includegraphics[height=2.2cm]{figuras/Somos-03-2021-q155-alternativaB.png} & \textbf{C)} \includegraphics[height=2.2cm]{figuras/Somos-03-2021-q155-alternativaC.png} \\[1.2em]
+\textbf{D)} \includegraphics[height=2.2cm]{figuras/Somos-03-2021-q155-alternativaD.png} & \textbf{E)} \includegraphics[height=2.2cm]{figuras/Somos-03-2021-q155-alternativaE.png} & 
+\end{tabular}
+\end{center}
+\label{qe26}
+\end{blocoquestao}
+% ===== Questão 27 - [SAS/01/2018] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q150/01/2018]}}\label{qs27}
+Elisabete possui um abajur como o mostrado a seguir. Devido ao tempo de uso, o tecido que reveste a parte de cima do abajur (que cobre a lâmpada) rasgou e deve ser trocado. Elisabete, então, comprou uma peça de tecido e resolveu fazer a troca ela mesma. Para isso, ela está pensando na forma como deve recortar o material, de modo que o abajur fique como sempre foi.
+
+\begin{center}
+  \includegraphics[width=0.2\linewidth]{figuras/SAS-01-2018-q150-enunciado.png}
+\end{center}
+
+Sabendo que Elisabete precisa unir determinados pontos do tecido, em qual formato ela deve cortá-lo?
+
+\begin{center}
+\textbf{A)} \includegraphics[height=1.8cm]{figuras/SAS-01-2018-q150-alternativaA.png} \hspace{0.3cm}
+\textbf{B)} \includegraphics[height=1.8cm]{figuras/SAS-01-2018-q150-alternativaB.png} \hspace{0.3cm}
+\textbf{C)} \includegraphics[height=1.8cm]{figuras/SAS-01-2018-q150-alternativaC.png} \hspace{0.3cm}
+\textbf{D)} \includegraphics[height=1.8cm]{figuras/SAS-01-2018-q150-alternativaD.png} \hspace{0.3cm}
+\textbf{E)} \includegraphics[height=1.8cm]{figuras/SAS-01-2018-q150-alternativaE.png}
+\end{center}
+\label{qe27}
+\end{blocoquestao}
+% ===== Questão 28 - [SAS/02/2018] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q150/02/2018]}}\label{qs28}
+A partir de uma face qualquer de um cubo, ligam-se dois vértices não consecutivos, que também se ligarão aos vértices não consecutivos das outras faces a que pertencem, e assim sucessivamente, até que não haja uma face do cubo que não possua segmentos unindo dois vértices não consecutivos.
+
+Qual planificação pode representar corretamente um cubo com as marcações descritas?
+
+\begin{center}
+\textbf{A)} \includegraphics[height=3cm]{figuras/SAS-02-2018-q150-alternativaA.png} \hspace{0.3cm}
+\textbf{B)} \includegraphics[height=3cm]{figuras/SAS-02-2018-q150-alternativaB.png} \hspace{0.3cm}
+\textbf{C)} \includegraphics[height=3cm]{figuras/SAS-02-2018-q150-alternativaC.png} \hspace{0.3cm}
+\textbf{D)} \includegraphics[height=3cm]{figuras/SAS-02-2018-q150-alternativaD.png} \hspace{0.3cm}
+\textbf{E)} \includegraphics[height=3cm]{figuras/SAS-02-2018-q150-alternativaE.png}
+\end{center}
+\label{qe28}
+\end{blocoquestao}
+% ===== Questão 29 - [SAS/04/2018] - Questão 151 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q151/04/2018]}}\label{qs29}
+Uma pessoa resolveu presentear um amigo com um panetone de frutas caseiro, feito artesanalmente por ela mesma, incluindo a embalagem. Ela foi a uma papelaria, comprou papelão colorido e o recortou conforme mostra a figura.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/SAS-04-2018-q151-enunciado.png}
+\end{center}
+
+O sólido geométrico correspondente ao formato da embalagem montada, depois da colagem, é um(a)
+
+\begin{enumerate}[label=\Alph*)]
+  \item cone.
+  \item prisma.
+  \item pirâmide.
+  \item tronco de cone.
+  \item tronco de pirâmide.
+\end{enumerate}
+\label{qe29}
+\end{blocoquestao}
+% ===== Questão 30 - [SAS/01/2017] - Questão 140 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q140/01/2017]}}\label{qs30}
+A embalagem de um determinado chocolate possui a forma da pirâmide mostrada a seguir. Ela é formada, na base, por um quadrilátero de lados iguais e ângulos internos retos e, em suas laterais, por dois triângulos retângulos, um equilátero e um isósceles não equilátero.
+
+\begin{center}
+  \includegraphics[width=0.45\linewidth]{figuras/SAS-01-2017-q140-enunciado.png}
+\end{center}
+
+A planificação correta dessa embalagem é
+
+\begin{center}
+\begin{tabular}{ccc}
+\textbf{A)} \includegraphics[height=2.4cm]{figuras/SAS-01-2017-q140-alternativaA.png} & \textbf{B)} \includegraphics[height=2.4cm]{figuras/SAS-01-2017-q140-alternativaB.png} & \textbf{C)} \includegraphics[height=2.4cm]{figuras/SAS-01-2017-q140-alternativaC.png} \\[1.2em]
+\textbf{D)} \includegraphics[height=2.4cm]{figuras/SAS-01-2017-q140-alternativaD.png} & \textbf{E)} \includegraphics[height=2.4cm]{figuras/SAS-01-2017-q140-alternativaE.png} & 
+\end{tabular}
+\end{center}
+\label{qe30}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Planificação de Sólidos}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & A & 2 & A & 3 & D & 4 & C & 5 & E \\ \cline{1-10}
+6 & D & 7 & A & 8 & C & 9 & E & 10 & E \\ \cline{1-10}
+11 & E & 12 & C & 13 & C & 14 & A & 15 & E \\ \cline{1-10}
+16 & D & 17 & E & 18 & A & 19 & C & 20 & E \\ \cline{1-10}
+21 & B & 22 & C & 23 & D & 24 & C & 25 & B \\ \cline{1-10}
+26 & C & 27 & C & 28 & E & 29 & E & 30 & A \\ \cline{1-10}
+\end{longtable}
+
+
+\end{document}

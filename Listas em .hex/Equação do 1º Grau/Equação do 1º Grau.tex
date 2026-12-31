@@ -1,0 +1,1520 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{noto}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Equação do 1º Grau - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Bernoulli/00/2026] - Questão 152 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q152/00/2026]}}\label{qs1}
+O ingresso para um determinado evento musical custa R\$ 40{,}00, a inteira, e R\$ 20{,}00, a meia-entrada. Porém, a cada quilograma de produtos não perecíveis que for doado, haverá um desconto de R\$ 5{,}00 no valor desses ingressos. Assim, o valor ($V$) do ingresso pode ser dado em função do número de quilogramas de alimentos ($N$) e do valor do ingresso ($I$) como:
+\[ V = I - 5N \]
+
+Dessa maneira, para que dois ingressos saiam de graça, sendo um ingresso inteiro e um de meia-entrada, o número de quilogramas de alimentos doados deve ser exatamente igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4.
+  \item 6.
+  \item 8.
+  \item 10.
+  \item 12.
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [Bernoulli/05/2026] - Questão 169 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q169/05/2026]}}\label{qs2}
+Um nutricionista esportivo prescreveu a um atleta um suplemento vitamínico, comercializado em frascos com 120 cápsulas, recomendando a ingestão de 4 unidades diárias para um ciclo de treinamento de 30 dias. No entanto, após observar que o resultado desejado não estava sendo obtido, o médico sugeriu aumentar a ingestão diária em 2 cápsulas além do indicado inicialmente. O atleta seguiu essa nova dosagem até o esgotamento total do frasco, que ocorreu 4 dias antes do previsto no planejamento original.
+
+Para que o treinador desse atleta possa analisar corretamente a relação entre os efeitos positivo da ingestão do suplemento e o desempenho do atleta, ele precisa saber por quanto tempo ele manteve cada dosagem.
+
+O período, em dias, em que o atleta consumiu a dosagem aumentada do suplemento foi de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4.
+  \item 8.
+  \item 18.
+  \item 26.
+  \item 28.
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+
+% ===== Questão 3 - [Bernoulli/08/2026] - Questão 140 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q140/08/2026]}}\label{qs3}
+Com 400 gols oficiais na carreira atingidos no final da temporada de 2023, Hulk pode ultrapassar grandes estrelas do futebol na próxima temporada, incluindo craques como Ronaldo, Henry e Eto'o. Na temporada de 2023, Hulk marcou 30 gols pelo Atlético -- MG.
+
+\begin{flushright}\footnotesize Disponível em: www.metropoles.com. Acesso em: 8 abr. 2024.\end{flushright}
+
+Um analista de desempenho projetou a quantidade de gols desse atleta considerando-se 400 gols como o total de gols até 2023, a temporada de 2024 como o início da contagem ($n = 1$) e que Hulk manteria a mesma quantidade de gols de 2023 por ano em todas as temporadas seguintes.
+
+De acordo com esse modelo, uma equação que calcula em qual temporada $n$ esse jogador deve atingir a marca de 490 gols é dada por
+
+\begin{enumerate}[label=\Alph*)]
+  \item $n + 30 = 490$
+  \item $n + 400 = 490$
+  \item $30n + 370 = 490$
+  \item $30n + 400 = 490$
+  \item $30n + 430 = 490$
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+
+% ===== Questão 4 - [Poliedro/02/2026] - Questão 139 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q139/02/2026]}}\label{qs4}
+Após receber devolutivas negativas sobre o preço do ingresso fixo, a administração de um parque de diversões decidiu reduzir de R\$ 60,00 para R\$ 40,00 o valor cobrado pelo ingresso. A definição desse novo preço foi acompanhada de um aumento no valor que os visitantes pagam, à parte, em cada atração especial do parque, que era de R\$ 5,00 até então. Com essas mudanças, a administração do parque calcula que, em relação aos preços antigos, os novos valores cobrados farão com que a receita gerada por um visitante que pagar pelo ingresso fixo e mais 12 atrações especiais aumente R\$ 16,00.
+
+Qual é o novo valor, em real, de cada atração especial?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4,00
+  \item 5,33
+  \item 6,33
+  \item 6,67
+  \item 8,00
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+
+% ===== Questão 5 - [Poliedro/04/2026] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q142/04/2026]}}\label{qs5}
+Um centro de distribuição utiliza drones para fazer a entrega de pacotes em locais de difícil acesso. Quando a bateria do drone está totalmente carregada, a aeronave apresenta uma autonomia de 128 minutos de voo. Estando sem nenhuma carga para transportar, o drone consome 10 minutos de autonomia por quilômetro percorrido. Porém, ao transportar uma carga de massa $m$, em quilograma, o drone consome $C$ minutos de autonomia por quilômetro percorrido, com base na relação $C = 10 + m$.
+
+Considere determinado local de entrega que está a 4 km do centro de distribuição e exige a utilização de drone para o recebimento do pacote. Considere ainda que toda a carga levada pelo drone será descarregada nesse local antes de retornar ao centro de distribuição. Por fim, admita que a aeronave parte com a bateria totalmente carregada.
+
+Qual é a carga máxima, em kg, que o drone pode transportar nessa entrega para conseguir retornar ao centro de distribuição?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6
+  \item 12
+  \item 22
+  \item 30
+  \item 44
+\end{enumerate}
+\label{qe5}
+\end{blocoquestao}
+
+% ===== Questão 6 - [Somos/02/2026] - Questão 162 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q162/02/2026]}}\label{qs6}
+Uma peça de decoração tem formato de triângulo isósceles e, em seu projeto original, perímetro de 82 cm. Para a peça caber em determinado espaço, seu projeto original deverá ser modificado; contudo, o formato de triângulo isósceles e o perímetro da peça original serão mantidos. No projeto modificado, o projetista aumentará o comprimento de cada um dos lados congruentes em 20\% e diminuirá em 9 cm o comprimento do outro lado.
+
+O comprimento de um dos lados congruentes na peça modificada, em centímetro, será
+
+\begin{enumerate}[label=\Alph*)]
+  \item 54{,}0.
+  \item 37{,}0.
+  \item 27{,}0.
+  \item 22{,}5.
+  \item 18{,}0.
+\end{enumerate}
+\label{qe6}
+\end{blocoquestao}
+
+% ===== Questão 7 - [Somos/05/2026] - Questão 165 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q165/05/2026]}}\label{qs7}
+Um pedreiro foi contratado para construir o muro de uma residência. Sr. Joaquim, o contratante, tinha pressa na conclusão desse serviço. Sendo assim, o dono da obra percebeu que, se o pedreiro construir 55 m$^2$ desse muro por dia, ele entregaria a obra pronta 4 dias antes do que se construísse 45 m$^2$ por dia. Atendendo ao pedido do Sr. Joaquim, o pedreiro executou a obra construindo os 55 m$^2$ de muro por dia.
+
+Quantos metros quadrados tem o muro depois de construído?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 220
+  \item 810
+  \item 990
+  \item 1\,210
+  \item 1\,430
+\end{enumerate}
+\label{qe7}
+\end{blocoquestao}
+
+% ===== Questão 8 - [SAS/02/2026] - Questão 151 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q151/02/2026]}}\label{qs8}
+Uma empresa especializada na realização de passeios de barco cobrava R\$ 50{,}00 por passageiro. Com isso, 90 clientes, em média, embarcavam por semana, o que gerava um custo semanal variável de R\$ 10{,}00 por passageiro, relacionado à oferta de equipamentos de segurança e mantimentos, e um custo semanal fixo de R\$ 2\,000{,}00, destinado à manutenção do píer e das embarcações.
+
+Recentemente, o valor da manutenção sofreu um reajuste, e o custo semanal fixo passou a ser de R\$ 2\,540{,}00. Para compensar esse aumento, a empresa intensificou a divulgação dos passeios e, com isso, passou a receber 10 passageiros a mais por semana. Todos os demais custos se mantiveram, mas, para o lucro semanal permanecer inalterado, a empresa reajustou o valor cobrado por passageiro.
+
+Nessas condições, qual passou a ser o valor cobrado por passageiro?
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 59{,}40
+  \item R\$ 58{,}60
+  \item R\$ 56{,}00
+  \item R\$ 55{,}40
+  \item R\$ 51{,}40
+\end{enumerate}
+\label{qe8}
+\end{blocoquestao}
+
+% ===== Questão 9 - [SAS/02/2026] - Questão 178 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q178/02/2026]}}\label{qs9}
+Dois ciclistas, A e B, iniciaram ao mesmo tempo uma viagem em sentidos opostos, cada um mantendo velocidade constante. O ciclista A pedala a 20 km/h, enquanto o ciclista B avança a 30 km/h. A distância entre eles no momento da partida era de 150 km. Sabe-se que, caso nenhum dos dois faça paradas, eles se encontrarão em frente a uma das barracas de praia situadas ao longo do trajeto.
+
+O ciclista A tem conhecimento da localização de cinco barracas situadas ao longo do percurso, com as seguintes distâncias em relação ao seu ponto de partida:
+
+\begin{itemize}
+  \item Barraca I: 50 km;
+  \item Barraca II: 60 km;
+  \item Barraca III: 75 km;
+  \item Barraca IV: 90 km;
+  \item Barraca V: 100 km.
+\end{itemize}
+
+Desse modo, qual dessas barracas corresponde ao ponto de encontro entre os dois ciclistas?
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe9}
+\end{blocoquestao}
+
+% ===== Questão 10 - [SAS/05/2026] - Questão 138 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q138/05/2026]}}\label{qs10}
+Uma cooperativa de iniciativas sustentáveis oferece uma frota de bicicletas elétricas em um centro urbano, com um custo fixo mensal de manutenção de R\$ 8\,000{,}00. O serviço atendia 400 assinantes, dos quais 20\% utilizavam o plano promocional de R\$ 15{,}00 mensais, enquanto os demais pagavam o valor mensal habitual de R\$ 30{,}00.
+
+No último mês, no entanto, o número de aderentes ao plano promocional dobrou, embora o total de usuários tenha permanecido estável. Para compensar a queda na receita e obter um lucro mensal de R\$ 4\,400{,}00, a diretoria propôs a exibição de anúncios nos painéis das estações, prevendo um recebimento de R\$ 5{,}00 por cada acesso ao site do anunciante via QR Code exibido.
+
+Para que a proposta da diretoria seja eficaz, o número mínimo de acessos mensais ao site do anunciante via QR Code exibido deve ser de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 140.
+  \item 240.
+  \item 320.
+  \item 480.
+  \item 560.
+\end{enumerate}
+\label{qe10}
+\end{blocoquestao}
+
+% ===== Questão 11 - [SAS/06/2026] - Questão 178 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q178/06/2026]}}\label{qs11}
+Um estacionamento cobra de seus clientes uma taxa fixa de entrada de R\$ 8{,}00, além de R\$ 3{,}00 por hora de permanência. Para atrair mais clientes, o proprietário do lugar decidiu alterar a forma de cobrança, reduzindo o valor da taxa fixa para R\$ 5{,}00 e alterando o valor cobrado por hora de permanência, de modo que o valor total pago por um cliente cujo veículo permanece 3 horas no estacionamento se mantenha.
+
+Nessas condições, o novo valor cobrado por hora de permanência no estacionamento deverá ser, em real, de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4{,}00.
+  \item 4{,}80.
+  \item 5{,}00.
+  \item 6{,}00.
+  \item 7{,}30.
+\end{enumerate}
+\label{qe11}
+\end{blocoquestao}
+
+% ===== Questão 12 - [Evolucional/01/2025] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q177/01/2025]}}\label{qs12}
+Pessoas com obesidade e sobrepeso são mais propensas a desenvolver doenças cardíacas e diabetes, por exemplo. Portanto, pode ser necessário monitorar sua massa. Isso pode ser feito pelo cálculo do Índice de Massa Corpórea (IMC) ou pelo cálculo da Massa de Gordura Relativa (MGR).
+
+A MGR vem do inglês \textit{Relative Fat Mass} (RFM) e trata-se de um dos métodos mais precisos na classificação de massa corporal de homens e mulheres acima dos 20 anos, segundo pesquisadores. A equação leva em consideração a altura em relação à circunferência abdominal do indivíduo.
+
+Sendo as medidas $h$ da altura e $c$ da circunferência abdominal de uma pessoa, ambas em centímetros, a MGR é dada por:
+
+\begin{center}
+$\text{MGR} = 64 - \dfrac{20 \cdot h}{c}$ para homens;
+
+$\text{MGR} = 76 - \dfrac{20 \cdot h}{c}$ para mulheres.
+\end{center}
+
+Um homem decide calcular seu MGR e sabe que sua altura e circunferência abdominal são iguais a, respectivamente, 170 e 100 centímetros.
+
+\begin{flushright}\footnotesize ZAMMATARO, F; NETO, E. Diálogo: ciências humanas e sociais aplicadas e matemática. São Paulo: Moderna, 2020, p. 149 (adaptado).\end{flushright}
+
+A MGR calculada por esse homem é aproximadamente
+
+\begin{enumerate}[label=\Alph*)]
+  \item 30{,}0.
+  \item 34{,}0.
+  \item 42{,}0.
+  \item 52{,}2.
+  \item 64{,}2.
+\end{enumerate}
+\label{qe12}
+\end{blocoquestao}
+% ===== Questão 13 - [Evolucional/03/2025] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q148/03/2025]}}\label{qs13}
+Uma operadora telefônica A possui um plano mensal fixo de R\$ 36{,}00, o qual abrange as ligações e as mensagens de texto, e oferece um acréscimo de 100 MB de internet por R\$ 2{,}80. Já a operadora B possui um plano mensal fixo de R\$ 24{,}00, o qual também abarca as ligações e as mensagens de texto, cobrando um acréscimo de $Y$ reais por 100 MB de internet. Ambas as operadoras calculam que, mensalmente, seus clientes utilizam uma média de 1,000 MB de internet.
+
+O valor de $Y$, em real, para que ambos os planos tenham o mesmo preço utilizando a média de megabites mensais deve ser igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4{,}00.
+  \item 4{,}20.
+  \item 9{,}20.
+  \item 12{,}00.
+  \item 14{,}80.
+\end{enumerate}
+\label{qe13}
+\end{blocoquestao}
+% ===== Questão 14 - [Poliedro/01/2025] - Questão 169 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q169/01/2025]}}\label{qs14}
+Uma pessoa precisa abastecer, sozinha, um reservatório vazio com capacidade de 100 litros. Para isso, ela tem à disposição um tanque com quantidade suficiente de água e dois galões: um de três litros e outro de sete litros. Além disso, ao transportar a água do tanque para o reservatório, essa pessoa sempre utiliza apenas um galão, por precisar ter de uma das mãos livre.
+
+Para que ela complete o abastecimento, o número mínimo de vezes que a água de um galão precisa ser despejada no reservatório é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10.
+  \item 14.
+  \item 15.
+  \item 25.
+  \item 34.
+\end{enumerate}
+\label{qe14}
+\end{blocoquestao}
+
+% ===== Questão 15 - [Bernoulli/02/2024] - Questão 152 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q152/02/2024]}}\label{qs15}
+A prefeitura de uma cidade contratou algumas equipes para entregar uma quantidade fixa de cestas básicas em comunidades de baixa renda em um determinado dia. Inicialmente, cada equipe ficaria responsável pela distribuição de 6\,000 cestas básicas. Entretanto, para que todas as cestas fossem entregues no mesmo dia, foram contratadas mais 50 equipes, assim, cada equipe ficou responsável por entregar um total de 4\,000 cestas.
+
+De acordo com o exposto, o número total de equipes contratadas pela prefeitura para essa distribuição foi de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 70.
+  \item 100.
+  \item 150.
+  \item 200.
+  \item 250.
+\end{enumerate}
+\label{qe15}
+\end{blocoquestao}
+
+% ===== Questão 16 - [Poliedro/02/2024] - Questão 175 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q175/02/2024]}}\label{qs16}
+Em um polígono convexo, diagonal é qualquer segmento de reta que une dois vértices não consecutivos dessa figura geométrica. O quadro a seguir mostra o número de diagonais d para alguns polígonos com número de lados n.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Polígono} & \textbf{Número de lados (n)} & \textbf{Número de diagonais (d)} \\ \hline
+Triângulo & 3 & 0 \\ \hline
+Quadrilátero & 4 & 2 \\ \hline
+Pentágono & 5 & 5 \\ \hline
+Hexágono & 6 & 9 \\ \hline
+\end{tabular}
+\end{center}
+
+Sabe-se que uma generalização do número de diagonais de um polígono pode ser feita com base em seu número de lados, por meio da equação $d = \dfrac{n \cdot (n - 3)}{2}$.
+
+Nessas condições, considere dois polígonos convexos de lados n e n – 1, tais que $d_{n} - d_{n-1} = 10$.
+
+O valor de n é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10.
+  \item 11.
+  \item 12.
+  \item 13.
+  \item 14.
+\end{enumerate}
+\label{qe16}
+\end{blocoquestao}
+
+% ===== Questão 17 - [Somos/02/2024] - Questão 171 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q171/02/2024]}}\label{qs17}
+Uma pessoa comprou um quadro para sua casa cujas dimensões são 150 cm x 80 cm.
+
+\begin{center}
+  \includegraphics[width=4.5cm]{figuras/Somos-02-2024-q171-enunciado1.png}
+\end{center}
+
+Ela quer pendurar esse quadro na parede da sua sala que tem 2{,}50 m de comprimento e 2{,}80 m de altura. E, encostado nessa parede, tem um sofá de 78 cm de altura.
+
+Ela deseja colocar o quadro centralizado, de maneira que as distâncias no comprimento (x) sejam iguais e na largura (y) também sejam iguais, conforme a figura:
+
+\begin{center}
+  \includegraphics[width=10.6cm]{figuras/Somos-02-2024-q171-enunciado2.png}
+\end{center}
+
+(Imagens fora de escala)
+
+Os valores de x e y são, respectivamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 50 cm e 61 cm.
+  \item 75 cm e 40 cm.
+  \item 100 cm e 202 cm.
+  \item 125 cm e 101 cm.
+  \item 125 cm e 140 cm.
+\end{enumerate}
+\label{qe17}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 18 - [Somos/01/2023] - Questão 170 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q170/01/2023]}}\label{qs18}
+O Conselho Nacional de Trânsito (Contran) regulamentou os artigos 99 e 100 do Código de Trânsito Brasileiro, nos quais constam os limites para dimensões, peso bruto total e peso por eixo, que devem ser observados para todos os veículos de carga que circulam nas vias terrestres, como mostra a tabela.
+
+\begin{center}
+{\small\setlength{\tabcolsep}{3pt}\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+\hline
+\textbf{Eixo/conjunto de eixos} & \textbf{Rodagem} & \textbf{Suspensão} & \textbf{Carga (kg)} & \textbf{Tolerância (7{,}5\%)} \\ \hline
+Isolado & Simples & – & 6\,000 & 6\,450 \\ \hline
+Isolado & Dupla & – & 10\,000 & 10\,750 \\ \hline
+Duplo & Simples & Direcional & 12\,000 & 12\,900 \\ \hline
+Duplo & Dupla & Tandem & 17\,000 & 18\,280 \\ \hline
+Duplo & Dupla & Não em Tandem & 15\,000 & 16\,130 \\ \hline
+Duplo & Simples + dupla & Especial & 9\,000 & 9\,680 \\ \hline
+Duplo & Simples + dupla & Especial & 13\,500 & 14\,520 \\ \hline
+Duplo & Extralarga & Pneumática & 17\,000 & 18\,280 \\ \hline
+\end{tabularx}}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: www1.dnit.gov.br/Pesagem/qfv\%20pdf.pdf. Acesso em: 8 fev. 2020 (adaptado).\end{flushright}
+
+Atento à norma, o responsável pela frota de caminhões de uma empresa calculou o peso total de um caminhão de eixo duplo, rodagem simples e suspensão direcional. O peso do caminhão sem carga, com tanque cheio, motorista, estepe, caixa de ferramentas, caçambas e extintor é de 3 toneladas. Além disso, separou as cargas a serem entregues:
+
+\begin{itemize}
+  \item 8\,000 pacotes de 2{,}0 kg
+  \item 16\,000 pacotes de 1{,}5 kg
+  \item 21\,000 pacotes de 0{,}5 kg
+\end{itemize}
+
+Sabendo que o motorista deve levar a mesma quantidade de pacotes de cada tipo no caminhão e para garantir que não vai infringir a lei ao passar na balança rodoviária, o responsável pelo carregamento optou por estar 100 kg a menos que a tolerância máxima. Há um posto de pesagem logo que o caminhão entra na estrada, assim o caminhão deve ser carregado com
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3\,200 pacotes de cada tipo, passando pela balança com 15\,800 kg.
+  \item 3\,225 pacotes de cada tipo, passando pela balança com 15\,900 kg.
+  \item 4\,267 pacotes de cada tipo, passando pela balança com 12\,800 kg.
+  \item 4\,300 pacotes de cada tipo, passando pela balança com 12\,900 kg.
+  \item 15\,000 pacotes de cada tipo, passando pela balança com 12\,900 kg.
+\end{enumerate}
+\label{qe18}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 19 - [Somos/02/2023] - Questão 151 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q151/02/2023]}}\label{qs19}
+Veja a seguir os valores cobrados pelos ingressos no estádio do Mineirão, em Belo Horizonte, durante o Campeonato Mineiro.
+
+Os preços das entradas:
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+ & \textbf{Inteira} & \textbf{Meia} \\ \hline
+Laranja Superior e Inferior (portão F) & R\$ 100{,}00 & R\$ 50{,}00 \\ \hline
+Amarelo Superior e Inferior (portão C) & R\$ 100{,}00 & R\$ 50{,}00 \\ \hline
+Vermelho Superior e Inferior & R\$ 150{,}00 & R\$ 75{,}00 \\ \hline
+Roxo Superior & R\$ 200{,}00 & R\$ 100{,}00 \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: www.ge.globo.com. Acesso em: 10 set. 2022.\end{flushright}
+
+No primeiro dia de vendas para um certo jogo, foram comercializados bilhetes apenas dos setores Laranja e Amarelo, totalizando 21\,000 ingressos, sendo R\$ 1\,800\,000{,}00 o valor da arrecadação.
+
+Em uma ação de marketing, os times definiram que a quantidade de ingressos de meia-entrada deveria representar, pelo menos, 50\% da quantidade de ingressos de inteira. Assim, para atingir a meta, a quantidade de ingressos de meia-entrada que ainda precisa ser vendida é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1\,000.
+  \item 1\,500.
+  \item 2\,720.
+  \item 6\,720.
+  \item 7\,000.
+\end{enumerate}
+\label{qe19}
+\end{blocoquestao}
+
+% ===== Questão 20 - [SAS/02/2023] - Questão 172 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q172/02/2023]}}\label{qs20}
+Em um jogo on-line, os participantes disputam torneios à medida que conquistam novos territórios. Cada torneio premia os jogadores mais bem colocados com diamantes do jogo, que podem ser trocados por itens dele, como ferramentas, vestimentas e poderes adicionais. A quantidade de diamantes varia de acordo com cada torneio, mas a regra de distribuição é a mesma: o 1$^{o}$ colocado recebe a metade dos diamantes disponíveis, o 2$^{o}$ recebe a quarta parte dos restantes e o 3$^{o}$ fica com a sexta parte do que restar após as premiações do 1$^{o}$ e do 2$^{o}$ colocado. Os demais diamantes são distribuídos em parcelas menores aos outros jogadores que participaram do torneio, de acordo com suas pontuações.
+
+Em um torneio desse jogo, o 3$^{o}$ colocado recebeu 11 diamantes.
+
+Quantos diamantes estavam disponíveis para o prêmio desse torneio?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 29
+  \item 44
+  \item 132
+  \item 176
+  \item 264
+\end{enumerate}
+\label{qe20}
+\end{blocoquestao}
+
+% ===== Questão 21 - [Bernoulli/06/2022] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q148/06/2022]}}\label{qs21}
+Clara e Ana são amigas e moram na mesma rua reta. Sabe-se que o posto de abastecimento e o ponto de ônibus estão localizados entre a casa das amigas, sendo que a distância da casa de Ana ao ponto de ônibus é o dobro da distância da casa de Clara ao posto de abastecimento. Além disso, a distância da casa de Clara ao ponto de ônibus é igual à distância da casa de Ana ao posto de abastecimento subtraída de 20 m, e a distância entre o posto de abastecimento e o ponto de ônibus é um terço da distância entre as casas de Ana e Clara.
+
+De acordo com a informações, a distância, em metro, entre as casas de Ana e Clara é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 70.
+  \item 80.
+  \item 90.
+  \item 100.
+  \item 110.
+\end{enumerate}
+\label{qe21}
+\end{blocoquestao}
+
+% ===== Questão 22 - [Poliedro/03/2022] - Questão 170 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q170/03/2022]}}\label{qs22}
+Um jovem utilizou o caderno de receitas da família para preparar uma lasanha de presunto e queijo. Na página com a receita da lasanha, havia uma anotação antiga que dizia ``Se for utilizada uma quantidade de queijo 100 g menor do que a indicada, a razão entre a quantidade de queijo e a quantidade de presunto no prato final será igual à razão entre a quantidade de queijo e a quantidade de presunto indicadas na receita menos um quarto''. Porém, ao ler a anotação, o jovem entendeu, por engano, que a mensagem dizia ``Se for utilizada uma quantidade de presunto 100 g menor do que a indicada, a razão entre a quantidade de queijo e a quantidade de presunto no prato final será igual à razão entre a quantidade de queijo e a quantidade de presunto indicadas na receita mais um quarto''. Por coincidência, essa interpretação também é verdadeira.
+
+De acordo com a receita, a quantidade total, em grama, de queijo e de presunto indicada para o preparo da lasanha é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 100.
+  \item 400.
+  \item 700.
+  \item 800.
+  \item 900.
+\end{enumerate}
+\label{qe22}
+\end{blocoquestao}
+% ===== Questão 23 - [Poliedro/04/2022] - Questão 144 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q144/04/2022]}}\label{qs23}
+Um fazendeiro dono de uma colheitadeira de cana-de-açúcar planeja vender o equipamento atual para comprar o novo modelo da mesma marca. A colheitadeira atual tem capacidade de colher 1{,}2 hectare por hora. Já o novo modelo tem a capacidade de colher 2 hectares por hora. Além disso, sabe-se que o intervalo de tempo que uma colheitadeira nova leva para colher toda a plantação de cana-de-açúcar desse fazendeiro é 28 horas menor do que o tempo de realização da mesma atividade com a colheitadeira atual.
+
+Nessas condições, dado que 1 ha = 10,000 m$^2$, a área, em metro quadrado, da plantação de cana-de-açúcar desse fazendeiro é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 336,000.
+  \item 420,000.
+  \item 504,000.
+  \item 700,000.
+  \item 840,000.
+\end{enumerate}
+\label{qe23}
+\end{blocoquestao}
+% ===== Questão 24 - [Poliedro/04/2022] - Questão 164 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q164/04/2022]}}\label{qs24}
+Em seu quinto aniversário de casamento, um casal realizou um ensaio fotográfico em que o valor total do serviço foi definido de acordo com o número de fotos escolhidas por eles e com a opção ou não, para cada foto selecionada, pelo serviço adicional de tratamento de imagem. Sabe-se que, do total de fotos tiradas no ensaio, metade foi escolhida pelo casal. Das fotos selecionadas, o número de fotos para as quais eles solicitaram o tratamento de imagem foi o triplo do número de fotos que não tiveram essa solicitação. Sabe-se ainda que cada foto com tratamento de imagem custa R\$ 12{,}00 e que cada foto sem tratamento custa R\$ 7{,}00.
+
+Considere que, ao fazer o pagamento pelas fotos, o casal dividiu igualmente o custo total do serviço, de modo que cada um pagou R\$ 645{,}00.
+
+Nessas condições, o número total de fotos tiradas durante o ensaio foi igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 60.
+  \item 120.
+  \item 156.
+  \item 240.
+  \item 312.
+\end{enumerate}
+\label{qe24}
+\end{blocoquestao}
+% ===== Questão 25 - [Poliedro/04/2022] - Questão 167 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q167/04/2022]}}\label{qs25}
+Um comerciante trabalha com a revenda de camisetas cujas unidades ele compra por R\$ 20{,}00 e precifica com um valor 70\% maior do que o valor de compra. Para isso, mensalmente ele faz, sob demanda dos clientes, a encomenda de determinada quantidade de peças em uma confecção localizada em outra cidade e, pelo recebimento do lote de camisetas, paga um valor fixo de frete, ou seja, que não depende da quantidade de peças compradas.
+
+Considere que, no último mês, esse comerciante lucrou R\$ 2,240{,}00 com a venda de 180 camisetas de um mesmo lote comprado da confecção. Considere ainda que os únicos custos envolvidos nessa transação correspondem ao valor pago pelas peças e pelo frete.
+
+Com base nessas informações, o número de camisetas -- remetidas em lote único -- que esse comerciante deve vender para obter o dobro do lucro registrado no último mês é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 280.
+  \item 300.
+  \item 320.
+  \item 340.
+  \item 360.
+\end{enumerate}
+\label{qe25}
+\end{blocoquestao}
+% ===== Questão 26 - [Poliedro/04/2022] - Questão 173 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q173/04/2022]}}\label{qs26}
+Uma residência é abastecida com água da chuva captada por meio de uma abertura na parte superior de um reservatório e tratada por meio de um equipamento externo acoplado a ele, que conduz a água purificada diretamente para a caixa d'água da casa.
+
+Certo dia em que o volume do reservatório estava em $\dfrac{5}{8}$ da capacidade total, o início de uma forte chuva, que durou determinado intervalo de tempo, fez com que o reservatório enchesse com taxa constante e de tal maneira que, se estivesse inicialmente vazio e com a saída de água para o equipamento externo vedada, ficaria completamente abastecido em 10 horas. Todavia, durante duas horas contadas a partir do início da chuva, o aparelho que trata o volume captado continuou a receber água do reservatório por meio da saída localizada em sua parte inferior, capaz de esvaziá-lo completamente e com vazão constante em seis horas. Além disso, ao mesmo tempo em que a chuva começou, um vazamento se formou próximo à base do reservatório e passou a expelir água de seu interior com vazão constante e suficiente para esvaziar completamente o reservatório em 16 horas. Esse vazamento permaneceu aberto por um período de quatro horas.
+
+Sabe-se que após a parada da chuva, da saída de água para tratamento e do vazamento, o volume do reservatório estava em $\dfrac{3}{12}$ da capacidade total.
+
+Nessas condições, qual foi a duração da chuva que abasteceu o reservatório?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2 horas e 5 minutos
+  \item 4 horas e 10 minutos
+  \item 5 horas e 44 minutos
+  \item 9 horas e 35 minutos
+  \item 11 horas e 40 minutos
+\end{enumerate}
+\label{qe26}
+\end{blocoquestao}
+% ===== Questão 27 - [SAS/01/2022] - Questão 139 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q139/01/2022]}}\label{qs27}
+Após organizar as suas finanças, uma pessoa percebeu que as suas despesas mensais estão distribuídas em quatro categorias: moradia, alimentação, educação e lazer. Sabe-se que os gastos com moradia têm um custo fixo de R\$ 1\,200{,}00 mensais, que as despesas com lazer correspondem a três quartos dos gastos com alimentação e que os custos com educação correspondem à terça parte das despesas com lazer. Com base nessas informações, a expressão que relaciona as despesas com lazer (X) com a despesa mensal total (Y) dessa pessoa é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5X – 3Y + 3\,600 = 0
+  \item 8X – 3Y + 3\,600 = 0
+  \item 16X – 3Y + 3\,600 = 0
+  \item 19X – 4Y + 4\,800 = 0
+  \item 25X – 12Y + 14\,400 = 0
+\end{enumerate}
+\label{qe27}
+\end{blocoquestao}
+
+% ===== Questão 28 - [SAS/01/2022] - Questão 140 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q140/01/2022]}}\label{qs28}
+Uma empresa de prestação de serviço estabeleceu uma meta de R\$ 100\,000{,}00 para o lucro líquido de certo mês. A empresa possui 20 funcionários, que recebem um salário mensal de R\$ 1\,250{,}00 cada um. Durante uma análise, identificou-se que o lucro líquido mensal (L) da empresa pode ser obtido pela expressão L(p) = $50^{p-1}$ – S, em que p representa a quantidade mensal de contratos fechados por funcionário e S, a folha de pagamento mensal da empresa. A fim de atingir a meta de lucro estabelecida, foram propostas cinco metas de captação, conforme indicado a seguir.
+
+Meta I – Fechamento de dois contratos mensais por funcionário.
+
+Meta II – Fechamento de três contratos mensais por funcionário.
+
+Meta III – Fechamento de quatro contratos mensais por funcionário.
+
+Meta IV – Fechamento de cinco contratos mensais por funcionário.
+
+Meta V – Fechamento de seis contratos mensais por funcionário.
+
+A princípio, a empresa decidiu escolher a meta de captação que garante o atingimento da meta de lucro sem superá-la.
+
+Nessas condições, qual foi a meta de captação escolhida pela empresa?
+
+\begin{enumerate}[label=\Alph*)]
+  \item I
+  \item II
+  \item III
+  \item IV
+  \item V
+\end{enumerate}
+\label{qe28}
+\end{blocoquestao}
+
+% ===== Questão 29 - [SAS/03/2022] - Questão 174 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q174/03/2022]}}\label{qs29}
+No mercado de investimentos financeiros, denominam-se dividendos os lucros de uma empresa que são distribuídos entre seus acionistas. O repasse desses lucros é sempre proporcional ao número de ações que cada investidor detém.
+
+\begin{flushright}\footnotesize Disponível em: https://blog.toroinvestimentos.com.br. Acesso em: 22 jan. 2022. (adaptado)\end{flushright}
+
+Um investidor possui 300 ações em cada uma das empresas A e B. Em um determinado mês, ele recebeu, por ação, R\$ 1{,}60 em dividendos de A e R\$ 0{,}70 em dividendos de B. Conforme as previsões do mercado, estima-se que os dividendos distribuídos no mês seguinte se manterão em ambas as empresas. Com isso, esse investidor pretende se planejar para receber, no mês seguinte, pelo menos 20\% a mais em dividendos, somando os valores recebidos de A e de B, em relação ao mês anterior. Para atingir seu objetivo, ele precisará converter um determinado número de ações entre essas duas empresas, vendendo as ações da empresa B, que paga menos, e comprando a mesma quantidade de ações da empresa A, que paga mais, mesmo que tenha que desembolsar alguma quantia nessa operação. Qual é a quantidade mínima de ações que esse investidor deve converter entre essas duas empresas para atingir seu objetivo?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 125
+  \item 126
+  \item 138
+  \item 152
+  \item 154
+\end{enumerate}
+\label{qe29}
+\end{blocoquestao}
+
+% ===== Questão 30 - [SAS/04/2022] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q180/04/2022]}}\label{qs30}
+Um carro híbrido funciona com dois motores: elétrico e de combustão interna. Em certo modelo desse tipo de carro, a bateria do motor elétrico é utilizada para o movimento, e, quando o sistema central do veículo reconhece que essa bateria está baixa, o motor de combustão fornece energia para ajudar a recarregá-la, aumentando a autonomia.
+
+Nesse modelo, quando a bateria do motor elétrico está completamente carregada, é possível percorrer 40 km com somente esse motor sendo responsável pelo movimento. Além disso, consumindo 1 L de gasolina, o motor de combustão carrega a bateria do motor elétrico, ajudando este a movimentar o carro por mais 22 km.
+
+Uma pessoa realizará uma viagem de 450 km em um carro do modelo mencionado e percebeu que este está abastecido com 14 L de gasolina e que a bateria do motor elétrico está 80\% carregada.
+
+Qual é a quantidade mínima de gasolina, em litro, que deve ser adicionada ao tanque do veículo para a realização da viagem?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5
+  \item 6
+  \item 7
+  \item 19
+  \item 33
+\end{enumerate}
+\label{qe30}
+\end{blocoquestao}
+
+% ===== Questão 31 - [SAS/05/2022] - Questão 166 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q166/05/2022]}}\label{qs31}
+Em 2020, uma família que tinha quatro integrantes consultou as condições para obter um empréstimo imobiliário em um banco, com base na renda familiar per capita, a qual é calculada dividindo-se a renda familiar total (soma das rendas de todos os integrantes) pelo número de integrantes da família. Nesse momento, o banco requisitou uma renda familiar per capita mínima de R\$ 3\,200{,}00 para o imóvel que eles desejavam. Contudo, na época, a renda per capita da família era de apenas R\$ 2\,500{,}00. Em 2022, a família passou a ter seis integrantes, e a condição de empréstimo dada anteriormente continuava a mesma.
+
+Para conseguir o empréstimo, de quanto deve ser o aumento mínimo na renda total dessa família em 2022, com relação a 2020?
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 1\,400{,}00
+  \item R\$ 2\,800{,}00
+  \item R\$ 4\,200{,}00
+  \item R\$ 6\,400{,}00
+  \item R\$ 9\,200{,}00
+\end{enumerate}
+\label{qe31}
+\end{blocoquestao}
+
+% ===== Questão 32 - [Somos/02/2022] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q180/02/2022]}}\label{qs32}
+José Carlos inovou no negócio de entrega de \textit{pizzas}, criando um sistema de venda de \textit{pizzas} por quilo. Em seu folheto de propaganda, o preço de cada \textit{pizza} é representado por uma equação. Por exemplo, a \textit{pizza} de muçarela custa $30x+10$ reais e a de calabresa, $40x+5$, sendo $x$ o peso da \textit{pizza} em quilograma. Nesse preço, segundo o folheto, já está incluso o valor da taxa de entrega.
+
+Um cliente, querendo comparar os preços das duas \textit{pizzas}, calculou o peso necessário para que uma \textit{pizza} de muçarela custe o mesmo que uma de calabresa. Esse valor, em quilograma, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}07.
+  \item 0{,}21.
+  \item 0{,}50.
+  \item 1{,}50.
+  \item 2{,}00.
+\end{enumerate}
+\label{qe32}
+\end{blocoquestao}
+
+% ===== Questão 33 - [Somos/05/2022] - Questão 161 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q161/05/2022]}}\label{qs33}
+Uma pista de atletismo com raias retilíneas é utilizada por dois corredores para treino. Nos exercícios, um deles adota como ponto de partida um extremo da pista, ao passo que o outro parte do extremo oposto. Ambos percorrem distâncias idênticas, correndo em sentidos contrários, e conseguem manter velocidades constantes e iguais nos treinamentos, levando 1{,}2 min para completar a corrida (ou seja, percorrer toda a pista).
+
+Em um exercício, um dos corredores inicia sua corrida, e somente 12 s depois o outro corredor inicia a dele, partindo da outra ponta da pista.
+
+Considere que, nesse exercício, ambos os corredores mantêm a mesma velocidade constante habitual.
+
+Depois da partida do corredor que inicia sua corrida mais tarde, quantos segundos se passam até que os corredores se cruzem na pista?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12
+  \item 24
+  \item 30
+  \item 36
+  \item 42
+\end{enumerate}
+\label{qe33}
+\end{blocoquestao}
+
+% ===== Questão 34 - [Somos/06/2022] - Questão 167 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q167/06/2022]}}\label{qs34}
+Bernardo está participando de uma competição de construção de torres utilizando canudos. Ele desenvolveu um projeto para construir uma torre usando vários canudos de 14 cm de comprimento. De acordo com o projeto, a torre terá quatro pilares verticais, construídos individualmente, cada um deles com três metros de altura. Além disso, ele sabe que, ao juntar dois canudos na construção dos pilares, ocorre uma intersecção de um centímetro entre os canudos.
+
+Sendo x o número total de canudos utilizados no projeto, a equação que Bernardo usou para encontrar o valor exato de x foi:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $300=\dfrac{13x}{4}$
+  \item $300=13x$
+  \item $300=\dfrac{13x}{4}-1$
+  \item $300=\dfrac{13x}{4}+1$
+  \item $300=13x+1$
+\end{enumerate}
+\label{qe34}
+\end{blocoquestao}
+
+% ===== Questão 35 - [Bernoulli/04/2021] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q179/04/2021]}}\label{qs35}
+Um menino leva, diariamente, a mesma quantia de dinheiro para a escola e a usa totalmente para comprar seu lanche e algumas balas, de R\$ 0{,}20 cada uma, com o troco do lanche. Num certo dia, quando chegou à cantina da escola, percebeu que o preço do lanche era o mesmo, mas que o valor de cada bala tinha aumentado 25\% e, com isso, o troco lhe permitiu comprar duas balas a menos que o habitual.
+
+Quantas balas o menino comprava diariamente, antes do aumento?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6
+  \item 8
+  \item 10
+  \item 12
+  \item 14
+\end{enumerate}
+\label{qe35}
+\end{blocoquestao}
+% ===== Questão 36 - [Bernoulli/06/2021] - Questão 144 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q144/06/2021]}}\label{qs36}
+Para a realização de uma avaliação, o diretor de uma escola imprimiu uma prova para cada aluno matriculado e mais $\dfrac{1}{25}$ desse total, que não foi distribuído, ficando de reserva no caso de ocorrer algum problema. O total de provas distribuídas foi dividido em cinco pacotes, um para cada turma, contendo a mesma quantidade, pois as turmas possuem o mesmo número de alunos.
+
+Após a distribuição, foram recolhidas pelo diretor as provas dos alunos faltantes. Assim, somando o número de provas dos alunos faltantes com o número de provas impressas a mais, ele ficou com $\dfrac{1}{10}$ do total de provas distribuídas.
+
+Das provas que estão com o diretor, o total recolhido dos alunos faltantes excede em quatro unidades o total das que foram impressas para o caso de haver algum problema.
+
+Assim, o número de alunos matriculados, em cada turma dessa escola, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 50.
+  \item 45.
+  \item 40.
+  \item 35.
+  \item 30.
+\end{enumerate}
+\label{qe36}
+\end{blocoquestao}
+% ===== Questão 37 - [Bernoulli/Extra/2021] - Questão 166 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q166/Extra/2021]}}\label{qs37}
+Uma pessoa realizou uma compra no sacolão. Ao chegar em casa, viu que havia comprado tomates a R\$ 3{,}00 o quilograma, cebolas a R\$ 4{,}00 o quilograma e cenouras a R\$ 5{,}00 o quilograma, e, por esses três itens, pagou R\$ 40{,}00. Durante a compra, ela não anotou a quantidade que comprou de cada produto, porém sabia que a quantidade de tomates era a mesma que a de cenouras e um quilograma menor do que a quantidade de cebolas.
+
+De acordo com as informações, a quantidade comprada de cebolas, em quilograma, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3{,}0.
+  \item 3{,}5.
+  \item 4{,}0.
+  \item 4{,}5.
+  \item 5{,}0.
+\end{enumerate}
+\label{qe37}
+\end{blocoquestao}
+% ===== Questão 38 - [Poliedro/02/2021] - Questão 161 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q161/02/2021]}}\label{qs38}
+Um casal planejou passar alguns dias de férias no principal hotel de uma cidade turística. Inicialmente, a quantia de dinheiro que eles economizaram para a hospedagem correspondia ao pagamento de 15 diárias. Porém, ao tentar fechar o contrato, o casal observou que o preço da diária nesse hotel havia aumentado 30 reais e, por esse motivo, hospedaram-se durante 12 dias apenas.
+
+Considere que a quantia reservada pelo casal para o pagamento da hospedagem tenha sido totalmente utilizada para o pagamento das 12 diárias.
+
+O valor da diária, em real, que o casal efetivamente pagou para se hospedar no hotel foi de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 120{,}00.
+  \item 150{,}00.
+  \item 180{,}00.
+  \item 360{,}00.
+  \item 450{,}00.
+\end{enumerate}
+\label{qe38}
+\end{blocoquestao}
+% ===== Questão 39 - [SAS/03/2021] - Questão 160 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q160/03/2021]}}\label{qs39}
+O matemático e arquiteto Nicolas-François Blondel descobriu que o passo humano varia de 63 cm a 64 cm em caminhada normal. Porém, ao subir escadas, a marcha diminui de acordo com a altura do degrau: a cada 1 cm que o piso ganha, o passo diminui 2 cm. Assim, Blondel concluiu que o esforço de subir uma escada deve ser equivalente ao passo em caminhada normal. Isso permitiu que ele chegasse ao dimensionamento ideal da escada, ou seja, ao conforto de uma escada. Portanto, a fórmula de Blondel, indicada na figura a seguir, estabelece a relação perfeita entre o comprimento do piso, a altura do espelho e o passo.
+
+\begin{center}
+  \includegraphics[width=7cm]{figuras/SAS-03-2021-q160-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: https://portalconstrucao.com.br. Acesso em: 16 dez. 2020. (adaptado)\end{flushright}
+
+O comprimento do piso, em cm, em uma escada cuja altura do espelho de cada degrau seja igual a um quarto do comprimento máximo de um passo humano em caminhada normal, segundo Blondel, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 16.
+  \item 24.
+  \item 32.
+  \item 48.
+  \item 96.
+\end{enumerate}
+\label{qe39}
+\end{blocoquestao}
+% ===== Questão 40 - [SAS/04/2021] - Questão 170 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q170/04/2021]}}\label{qs40}
+Uma consultora firmou um acordo com um comprador interessado em um imóvel no valor de R\$ 300,000{,}00. O acordo sugeria que o percentual do valor total do imóvel que o comprador oferecesse de entrada corresponderia ao total de parcelas mensais de igual valor que o saldo devedor poderia ser dividido sem juros.
+
+Sabendo que o valor de cada parcela mensal ficou em R\$ 4,500{,}00, quantos meses, no máximo, o comprador levará para quitar o imóvel?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 15
+  \item 40
+  \item 45
+  \item 66
+  \item 67
+\end{enumerate}
+\label{qe40}
+\end{blocoquestao}
+% ===== Questão 41 - [SAS/05/2021] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q145/05/2021]}}\label{qs41}
+Para obter uma renda extra, uma universitária resolveu produzir e vender brigadeiros. Cada brigadeiro tem um custo de produção de R\$ 0{,}80 e é vendido a R\$ 2{,}00. O lucro médio diário dessa universitária é de R\$ 60{,}00. Em certo dia, ela decidiu dar 20\% de desconto no preço de cada brigadeiro a fim de vendê-los mais rapidamente.
+
+Nessas condições, quantos brigadeiros essa universitária deverá vender a mais nesse dia para obter o mesmo lucro médio?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10
+  \item 13
+  \item 25
+  \item 40
+  \item 50
+\end{enumerate}
+\label{qe41}
+\end{blocoquestao}
+% ===== Questão 42 - [Bernoulli/01/2020] - Questão 157 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q157/01/2020]}}\label{qs42}
+Uma pesquisa com 2,800 pessoas foi realizada para saber qual tipo de ligação oferecendo prestação de serviços elas recebem com maior frequência. As opções, entre as quais apenas uma poderia ser escolhida, foram: ``bancos'', ``cartão de crédito'', ``operadoras de telefonia'', ``operadoras de TV'' e ``não recebo esse tipo de ligação''.
+
+O percentual de pessoas que responderam ``cartão de crédito'' foi igual ao de pessoas que responderam ``não recebo esse tipo de ligação''. O percentual de pessoas que responderam ``bancos'' foi igual ao percentual de pessoas que responderam ``operadoras de TV'', e esse percentual foi, ao mesmo tempo, metade do percentual de quem respondeu ``operadoras de telefonia'' e o dobro do percentual de quem respondeu ``cartão de crédito''.
+
+O número de pessoas entrevistadas que responderam ``não recebo esse tipo de ligação'' é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 28.
+  \item 280.
+  \item 560.
+  \item 1,120.
+  \item 2,520.
+\end{enumerate}
+\label{qe42}
+\end{blocoquestao}
+% ===== Questão 43 - [Bernoulli/02/2020] - Questão 173 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q173/02/2020]}}\label{qs43}
+Três amigos, Gabriel, Tomás e Eduarda, estão colecionando um álbum de figurinhas de animais e perceberam que possuem, juntos, 225 figurinhas distintas.
+
+Sabe-se que Gabriel possui 5 figurinhas a mais do que Tomás e que Eduarda possui 5 figurinhas a menos do que Tomás.
+
+O total de figurinhas que Tomás possui é um número cuja soma dos algarismos é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 9.
+  \item 12.
+  \item 25.
+  \item 45.
+  \item 75.
+\end{enumerate}
+\label{qe43}
+\end{blocoquestao}
+% ===== Questão 44 - [Bernoulli/03/2020] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q150/03/2020]}}\label{qs44}
+Uma moto e um helicóptero fazem um mesmo trajeto com velocidade média de 100 km/h e 250 km/h, respectivamente, sendo que a moto gasta 9 horas a mais do que o helicóptero.
+
+Sabe-se que os custos com combustível foram de R\$ 250{,}00 para a moto e R\$ 375{,}00 para o helicóptero, e que, quando esses veículos abasteceram, os preços dos dois combustíveis eram iguais a R\$ 5{,}00 por litro.
+
+A diferença entre as quantidades de quilômetros por litro consumido, pelos dois veículos, é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10
+  \item 25
+  \item 50
+  \item 75
+  \item 125
+\end{enumerate}
+\label{qe44}
+\end{blocoquestao}
+% ===== Questão 45 - [Bernoulli/04/2020] - Questão 139 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q139/04/2020]}}\label{qs45}
+Como os antigos egípcios não tinham conhecimento da álgebra, aplicavam técnicas aritméticas, como o valor falso, e as incógnitas dos problemas eram chamadas de ``montão''. Um exemplo disso consta no Papiro de Rhind:
+\begin{center}\fbox{\parbox{0.8\linewidth}{Um montão, mais a sua metade, seus dois terços, todos juntos são 26. Diga-me, quanto é esse montão?}}\end{center}
+
+Os egípcios usavam a seguinte técnica para resolver problemas do tipo ax = b: partiam de um valor x' qualquer, chamado de valor falso, e resolviam o problema para x' obtendo b' como resposta. E, para obterem a resposta correta x, faziam a seguinte correção $x=\dfrac{x'\cdot b}{b'}$.
+
+\begin{flushright}\footnotesize Disponível em: https://pt.wikipedia.org. Acesso em: 1 ago. 2019 (Adaptação).\end{flushright}
+
+Com base no texto e tomando como valor falso o número 36, o valor do montão x do problema apresentado no texto será
+
+\begin{enumerate}[label=\Alph*)]
+  \item $x=\dfrac{12\cdot26}{78}$
+  \item $x=\dfrac{12\cdot36}{78}$
+  \item $x=\dfrac{36\cdot26}{78}$
+  \item $x=\dfrac{36\cdot78}{26}$
+  \item $x=\dfrac{78\cdot26}{36}$
+\end{enumerate}
+\label{qe45}
+\end{blocoquestao}
+% ===== Questão 46 - [Bernoulli/04/2020] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q168/04/2020]}}\label{qs46}
+Uma fábrica de móveis para escritório recebeu uma encomenda de mesas retangulares para estações de trabalho com comprimento igual ao triplo de sua largura. Antes de iniciar a produção, a empresa que havia encomendado esses móveis solicitou uma mudança no formato da mesa a fim de aproveitar a mesma mesa para quatro estações de trabalho. Nas novas especificações, o comprimento deveria medir 70 cm a menos que o modelo anterior e a largura deveria medir 50 cm a mais do que o pedido inicial, fazendo com que a nova mesa tivesse o formato de um quadrado.
+
+Após as modificações, o perímetro da mesa quadrada confeccionada pela fábrica foi, em metro,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2{,}40.
+  \item 2{,}90.
+  \item 3{,}40.
+  \item 3{,}90.
+  \item 4{,}40.
+\end{enumerate}
+\label{qe46}
+\end{blocoquestao}
+% ===== Questão 47 - [Bernoulli/05/2020] - Questão 147 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q147/05/2020]}}\label{qs47}
+Para participar da campanha de arrecadação de agasalhos para famílias carentes, três escolas de artes, A, B e C, planejaram eventos de mostra artística cujo ingresso era a doação de agasalho. Com o objetivo de atrair um maior público, foram realizados sete eventos, sendo que os quatro primeiros foram espetáculos promovidos por mais de uma escola e os três últimos foram espetáculos individuais de cada escola. O número de agasalhos arrecadados nos quatro primeiros eventos e as escolas que participaram de cada um deles estão na tabela a seguir.
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Evento} & \textbf{Escolas que participaram} & \textbf{Agasalhos arrecadados} \\ \hline
+1 & A, B e C & 620 \\ \hline
+2 & A e B & 380 \\ \hline
+3 & A e C & 117 \\ \hline
+4 & B e C & 219 \\ \hline
+\end{tabular}
+\end{center}
+
+Sabe-se que a quantidade total de agasalhos arrecadados nos eventos individuais de cada escola foi a mesma quantidade arrecadada no evento em que as três escolas participaram. Além disso, o número de agasalhos arrecadados no evento individual da escola B foi quatro unidades a mais que o dobro do número de agasalhos arrecadados no evento individual da escola A. Por fim, a quantidade de agasalhos arrecadados no evento individual da escola C foi igual a cinco meios da quantidade de agasalhos arrecadados no evento individual da escola A.
+
+Nos eventos individuais de cada escola, o maior número de agasalhos arrecadados por uma única escola foi de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 112.
+  \item 224.
+  \item 228.
+  \item 280.
+  \item 565.
+\end{enumerate}
+\label{qe47}
+\end{blocoquestao}
+% ===== Questão 48 - [Bernoulli/05/2020] - Questão 157 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q157/05/2020]}}\label{qs48}
+Para atrair espectadores para a apresentação de abertura em uma cidade, um circo divulgou preços promocionais no valor de R\$ 80{,}00, referente a dois ingressos para casais, e no valor de R\$ 20{,}00, para crianças até 12 anos (crianças de colo não pagam e não recebem ingressos). Sendo que o preço individual para assistir ao espetáculo é de R\$ 50{,}00.
+
+Para o primeiro dia, o total de ingressos individuais vendidos foi duas vezes o número de casais que compraram ingressos, que, por sua vez, foi o dobro do total de ingressos vendidos para crianças.
+
+Sabendo que a arrecadação total em ingressos para a apresentação de abertura do circo foi de R\$ 19,000{,}00, o número de ingressos vendidos foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item 50.
+  \item 100.
+  \item 200.
+  \item 350.
+  \item 450.
+\end{enumerate}
+\label{qe48}
+\end{blocoquestao}
+% ===== Questão 49 - [Bernoulli/06/2020] - Questão 140 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q140/06/2020]}}\label{qs49}
+A mãe de Sofia comprou surpresinhas para entregar aos amigos de sua filha que compareceram em sua festa de aniversário. Cada surpresinha era um saquinho cheio de guloseimas. Na véspera da festa, sua mãe colocou 12 guloseimas em cada saquinho e ainda sobraram 4 guloseimas. No entanto, no dia da festa apareceram mais dois convidados inesperados e sua mãe juntou todas as guloseimas e as redistribuiu, usando dois saquinhos a mais. Nesta redistribuição cada surpresinha ficou com 10 guloseimas e não sobrou nenhuma.
+
+Qual o total de guloseimas compradas pela mãe de Sofia para a festa?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 88
+  \item 90
+  \item 92
+  \item 96
+  \item 100
+\end{enumerate}
+\label{qe49}
+\end{blocoquestao}
+% ===== Questão 50 - [Bernoulli/07/2020] - Questão 140 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q140/07/2020]}}\label{qs50}
+Eduarda vai rifar um computador a fim de arrecadar dinheiro suficiente para fazer uma viagem no final do ano. Para tanto, ela ganhou do dono de uma gráfica a confecção de um certo número fixo de bilhetes.
+
+Em função disso, se ela fixar o valor de cada bilhete em R\$ 20{,}00, ficarão faltando R\$ 1,000{,}00 para alcançar o total de que precisa e, se fixá-lo em R\$ 25{,}00, ficarão faltando apenas R\$ 400{,}00.
+
+Sendo assim, o número de bilhetes que Eduarda vai receber da gráfica é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 100.
+  \item 120.
+  \item 140.
+  \item 160.
+  \item 180.
+\end{enumerate}
+\label{qe50}
+\end{blocoquestao}
+% ===== Questão 51 - [Bernoulli/08/2020] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q150/08/2020]}}\label{qs51}
+Tomás é um pequeno empresário que decidiu investir na produção de bolos caseiros e, para isso, montou uma fábrica.
+
+Para começar a sua produção, ele fez uma planilha de gastos e percebeu que teria um custo fixo mensal de R\$ 1,200{,}00 com aluguel, água, luz, energia e outras despesas. Percebeu também que, para cada quilo de bolo que produz, ele gasta R\$ 4{,}50 com matéria-prima. Contudo, depois de pronto, cada bolo pesa 1{,}5 kg e é vendido a R\$ 10{,}50.
+
+Portanto, para não ter prejuízo, Tomás deve vender, por mês, uma quantidade mínima de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 200 bolos.
+  \item 260 bolos.
+  \item 320 bolos.
+  \item 380 bolos.
+  \item 440 bolos.
+\end{enumerate}
+\label{qe51}
+\end{blocoquestao}
+% ===== Questão 52 - [Poliedro/Digital 02/2020] - Questão 88 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q88/Digital 02/2020]}}\label{qs52}
+Todas as semanas, uma empresa encomenda três tipos de produto, A, B e C, do seu fornecedor. Do produto A, é feito o pedido de uma unidade por semana no valor de R\$ 750{,}00; do produto B, duas unidades por semana no valor de R\$ 550{,}00 cada unidade; do produto C, são feitos três pedidos iguais por semana, ao custo de R\$ 100{,}00 cada unidade. O total gasto pela empresa com a compra desses produtos, por semana, é $y$ reais.
+
+O número de unidades do produto C, por pedido, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{y-1850}{900}$
+  \item $\dfrac{y-1850}{300}$
+  \item $\dfrac{y-1850}{100}$
+  \item $\dfrac{y-1950}{3}$
+  \item $\dfrac{3y-5550}{100}$
+\end{enumerate}
+\label{qe52}
+\end{blocoquestao}
+% ===== Questão 53 - [Poliedro/Digital 05/2020] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q180/Digital 05/2020]}}\label{qs53}
+Para corridas realizadas das 6 h até a meia-noite, um taxista cobra de seus clientes uma taxa fixa de R\$ 4{,}00 mais R\$ 1{,}50 para cada quilômetro rodado. Da meia-noite até as 6 h, a tabela de cobrança muda, e ele passa a cobrar uma taxa fixa de R\$ 6{,}00, e a tarifa adicional por quilômetro rodado permanece a mesma. Além disso, corridas de táxi que começam antes e terminam depois da meia-noite têm duas cobranças de taxa fixa, em função da alteração na tabela de cobrança.
+
+Se um passageiro pagou R\$ 70{,}00 por uma corrida que começou às 23h30 e terminou à 00h30, a distância total percorrida pelo táxi, em quilômetro, foi igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 20{,}00.
+  \item 40{,}00.
+  \item 42{,}67.
+  \item 44{,}00.
+  \item 46{,}67.
+\end{enumerate}
+\label{qe53}
+\end{blocoquestao}
+% ===== Questão 54 - [SAS/01/2020] - Questão 166 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q166/01/2020]}}\label{qs54}
+Uma pessoa comprou três nichos quadrados para decorar uma das paredes de sua sala, que tem formato retangular, com 420 centímetros de largura. Um dos nichos é maior, e seu lado mede o dobro do lado dos dois nichos menores, que são idênticos. As bases inferiores dos três objetos estão à mesma altura e alinhadas paralelamente ao chão conforme ilustra a imagem. As distâncias entre os nichos e entre os nichos e as paredes laterais são todas iguais a 75 centímetros.
+
+\begin{center}
+  \includegraphics[width=0.55\linewidth]{figuras/SAS-01-2020-q166-enunciado.png}
+\end{center}
+
+A medida, em centímetro, do lado do nicho central é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 30.
+  \item 40.
+  \item 60.
+  \item 70.
+  \item 80.
+\end{enumerate}
+\label{qe54}
+\end{blocoquestao}
+% ===== Questão 55 - [SAS/02/2020] - Questão 166 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q166/02/2020]}}\label{qs55}
+Na Medicina, a pressão arterial sistólica designa o momento em que o coração bate, enquanto a pressão arterial diastólica designa o período de ``descanso'' ou ``intervalo'' entre os batimentos. Embora ambas sejam importantes por si só, também deve-se ter conhecimento da pressão arterial média para determinados fins (como saber se o sangue está circulando bem). Esse valor, de sigla PAM, pode ser descoberto facilmente com a equação $\mathrm{PAM} = \dfrac{2 \cdot \mathrm{PAD} + \mathrm{PAS}}{3}$, na qual PAD equivale à diastólica e PAS equivale à sistólica.
+
+\begin{flushright}\footnotesize Disponível em: https://pt.wikihow.com. Acesso em: 21 out. 2019.\end{flushright}
+
+Considerando uma pessoa que possui pressão arterial média equivalente a 90 mmHg, enquanto a pressão arterial sistólica equivale a 130 mmHg, conclui-se que a pressão arterial diastólica, em mmHg, dessa pessoa deve ser
+
+\begin{enumerate}[label=\Alph*)]
+  \item 60.
+  \item 70.
+  \item 103.
+  \item 117.
+  \item 140.
+\end{enumerate}
+\label{qe55}
+\end{blocoquestao}
+% ===== Questão 56 - [SAS/06/2020] - Questão 164 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q164/06/2020]}}\label{qs56}
+Uma indústria fabrica caixas de papelão de diferentes tamanhos, e as dimensões das caixas seguem um padrão pré-estabelecido pela empresa. A largura é $x + 10$, o comprimento é $x + 30$, e a altura é $2x - 10$, em que $15 \leq x \leq 65$. As dimensões são dadas em centímetro.
+
+A quantidade de modelos de caixas que têm, pelo menos, duas dimensões iguais é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0.
+  \item 1.
+  \item 2.
+  \item 3.
+  \item 4.
+\end{enumerate}
+\label{qe56}
+\end{blocoquestao}
+% ===== Questão 57 - [Bernoulli/03/2019] - Questão 157 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q157/03/2019]}}\label{qs57}
+Carla quer uma prateleira para guardar suas miniaturas de carros. Na loja de prateleiras, ela encontrou duas opções: uma com 4 andares e outra com 6. Dividindo igualmente as miniaturas nos andares da prateleira de 4 andares, 3 miniaturas ficariam sem lugar. Já na de 6 andares, dividindo igualmente as miniaturas nos andares, ela colocaria 10 miniaturas a menos por andar, e sobraria uma sem lugar.
+
+O número de miniaturas que ela possui é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 120.
+  \item 123.
+  \item 124.
+  \item 126.
+  \item 127.
+\end{enumerate}
+\label{qe57}
+\end{blocoquestao}
+% ===== Questão 58 - [Bernoulli/03/2019] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q163/03/2019]}}\label{qs58}
+Duas lojas de eletrodomésticos irão contratar vendedores temporários para as vendas de fim de ano. A loja Eletromais irá oferecer salário mensal de R\$ 500{,}00 acrescidos de 2\% sobre o total das vendas realizadas pelo vendedor, e a loja Tudopracasa irá oferecer salário mensal de R\$ 300{,}00 acrescidos de 4\% sobre o total das vendas realizadas pelo vendedor.
+
+Se dois vendedores, um de cada loja, no mesmo mês, tiveram exatamente o mesmo salário vendendo $x$ reais cada um, a equação que calcula $x$ é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $2x - 4x = 200$
+  \item $502x - 304x = 0$
+  \item $500 + 2x = 300 + 4x$
+  \item $0{,}04x + 0{,}02x = 200$
+  \item $500 + 0{,}02x = 300 + 0{,}04x$
+\end{enumerate}
+\label{qe58}
+\end{blocoquestao}
+% ===== Questão 59 - [Bernoulli/04/2019] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q177/04/2019]}}\label{qs59}
+Um pediatra britânico na década de 1960 criou a Fórmula de Tanner, capaz de calcular quantos centímetros o pequeno vai atingir no futuro. Quer saber quanto sua criança vai crescer? Some a altura do pai e a da mãe e divida o resultado por dois. Para o menino, acrescente 6{,}5 centímetros. Para a menina, subtraia o mesmo valor. A fórmula ganhou o nome de seu criador, o pediatra britânico James Mourilyan Tanner, um estudioso do assunto, nos anos 1960.
+
+\begin{flushright}\footnotesize Disponível em: https://brasil.babycenter.com/. Acesso em: 29 jan. 2019.\end{flushright}
+
+De acordo com o texto, a altura, em cm, da mãe de uma menina que terá 164{,}5 cm e cujo pai mede 179 cm, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 137.
+  \item 148.
+  \item 153.
+  \item 163.
+  \item 173.
+\end{enumerate}
+\label{qe59}
+\end{blocoquestao}
+% ===== Questão 60 - [Poliedro/01/2019] - Questão 60 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q60/01/2019]}}\label{qs60}
+Determinada pessoa viveu, na seguinte ordem, $\dfrac{1}{3}$ de sua vida em Jundiaí, $\dfrac{1}{6}$ em Pedreira, 12 anos em Amparo, a metade do resto de sua vida em Sorocaba e, por último, morou em Campinas por tanto tempo quanto havia morado em Pedreira.
+
+Desse modo, quando tinha 40 anos de idade, essa pessoa morava em
+
+\begin{enumerate}[label=\Alph*)]
+  \item Amparo.
+  \item Campinas.
+  \item Jundiaí.
+  \item Pedreira.
+  \item Sorocaba.
+\end{enumerate}
+\label{qe60}
+\end{blocoquestao}
+% ===== Questão 61 - [Poliedro/01/2019] - Questão 76 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q76/01/2019]}}\label{qs61}
+Três funcionários de uma loja de materiais de construção precisavam transportar 195 latas de tinta. Para isso, o primeiro transportou 3 latas de tinta por vez, o segundo transportou 4 latas de tinta por vez, e o terceiro transportou 6 latas de tinta por vez.
+
+Considerando que todos fizeram o mesmo número de viagens e que 1 viagem = 1 ida + 1 volta, o total de viagens realizadas por cada funcionário foi igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12.
+  \item 13.
+  \item 15.
+  \item 30.
+  \item 65.
+\end{enumerate}
+\label{qe61}
+\end{blocoquestao}
+% ===== Questão 62 - [Poliedro/01/2019] - Questão 85 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q85/01/2019]}}\label{qs62}
+A fim de comemorar uma data especial, um casal resolveu viajar. Como a viagem foi planejada antecipadamente, a diária do hotel que reservaram saiu pelo valor de x reais por pessoa. Chegando ao hotel, no entanto, o casal foi informado de que, como eles ficariam um total de 8 dias, haviam ganhado um desconto especial de R\$ 30{,}00 por pessoa em cada uma das diárias. Fazendo as contas, então, o casal percebeu que, com esse desconto, o orçamento que haviam disponibilizado inicialmente para a acomodação seria exatamente o necessário para pagar a acomodação de ambos por mais dois dias.
+
+Considerando que eles aceitaram o desconto do hotel e estenderam a estadia, o montante desembolsado pelo casal foi de
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 960{,}00.
+  \item R\$ 1\,200{,}00.
+  \item R\$ 1\,500{,}00.
+  \item R\$ 2\,400{,}00.
+  \item R\$ 3\,000{,}00.
+\end{enumerate}
+\label{qe62}
+\end{blocoquestao}
+% ===== Questão 63 - [Poliedro/02/2019] - Questão 72 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q72/02/2019]}}\label{qs63}
+Um marido e sua esposa formam um casal com uma coincidência inusitada: todos os anos, no dia 5 de março, além de celebrarem o aniversário de casamento, eles também comemoram seus respectivos aniversários de nascimento, ou seja, os dois nasceram e se casaram na mesma data (5 de março). Sabe-se que o marido, além de ser 2 anos mais velho do que a esposa, tinha 24 anos completos no dia do seu casamento.
+
+Se um dia a comemoração dessa data tão especial para eles for feita com um bolo contendo uma vela para cada um de seus respectivos anos de vida e para cada um dos anos de matrimônio, totalizando 100 velas, qual será a idade da esposa na ocasião?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 27
+  \item 40
+  \item 42
+  \item 48
+  \item 49
+\end{enumerate}
+\label{qe63}
+\end{blocoquestao}
+% ===== Questão 64 - [Poliedro/02/2019] - Questão 90 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q90/02/2019]}}\label{qs64}
+Um estudante universitário possuía determinado valor inicial em dinheiro depositado em sua conta-corrente. Ao longo de um mês, ele gastou R\$ 100{,}00 e, após tal despesa, recebeu uma quantia correspondente a $\dfrac{1}{2}$ do que havia sobrado. No mês seguinte, novamente, após R\$ 100{,}00 em despesas, ele ganhou $\dfrac{1}{2}$ do que havia restado em sua conta. Com isso, o estudante obteve um montante final que correspondia ao dobro da quantia inicial existente em sua conta dois meses antes.
+
+Sabendo que não houve depósitos ou débitos na conta do estudante além daqueles citados anteriormente, a quantia em dinheiro que o estudante possuía inicialmente em sua conta-corrente era de
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 2,000{,}00
+  \item R\$ 1,500{,}00.
+  \item R\$ 1,000{,}00.
+  \item R\$ 600{,}00.
+  \item R\$ 300{,}00.
+\end{enumerate}
+\label{qe64}
+\end{blocoquestao}
+% ===== Questão 65 - [SAS/01/2019] - Questão 143 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q143/01/2019]}}\label{qs65}
+Uma pessoa realizou uma viagem entre as cidades A e B. Durante a ida de A para B, desenvolveu uma velocidade média de 80 km/h. Na volta, resolveu pegar outra estrada que é 40\% maior que o caminho utilizado na ida.
+
+Considerando que a velocidade média de toda a viagem, ida e volta, foi de 108 km/h, conclui-se que a velocidade média desenvolvida na volta foi, em km/h, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 112.
+  \item 131{,}6.
+  \item 136.
+  \item 144.
+  \item 151{,}2.
+\end{enumerate}
+\label{qe65}
+\end{blocoquestao}
+% ===== Questão 66 - [Poliedro/01/2018] - Questão 58 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q58/01/2018]}}\label{qs66}
+Um estudante de Matemática publicou em sua rede social o seguinte desafio:
+
+\begin{center}
+\fbox{\begin{minipage}{0.62\linewidth}
+\begin{minipage}{0.38\linewidth}\centering\includegraphics[width=\linewidth]{figuras/Poliedro-01-2018-q58-enunciado.png}\end{minipage}\hfill
+\begin{minipage}{0.58\linewidth}``Se o tijolo ao lado tem massa igual a 200 g mais três quintos desse mesmo tijolo, qual a massa total dele?''\end{minipage}
+\end{minipage}}
+\end{center}
+
+Fernanda foi a primeira a acertar a resposta, ao responder que a massa do tijolo é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 800 g.
+  \item 600 g.
+  \item 500 g.
+  \item 400 g.
+  \item 200 g.
+\end{enumerate}
+\label{qe66}
+\end{blocoquestao}
+% ===== Questão 67 - [Poliedro/02/2018] - Questão 48 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q48/02/2018]}}\label{qs67}
+Maria gastou $\dfrac{1}{5}$ de seu salário para ir a um passeio e depois usou mais R\$ 300{,}00 para comprar roupas.
+
+Se ainda sobrou $\dfrac{13}{20}$ do salário para fazer outras compras, o valor gasto no passeio foi de
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 75{,}00.
+  \item R\$ 375{,}00.
+  \item R\$ 400{,}00.
+  \item R\$ 700{,}00.
+  \item R\$ 2\,000{,}00.
+\end{enumerate}
+\label{qe67}
+\end{blocoquestao}
+% ===== Questão 68 - [Poliedro/02/2018] - Questão 71 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q71/02/2018]}}\label{qs68}
+Certa injeção foi aplicada em um animal. Suponha que a quantidade do medicamento injetado presente no sangue do animal possa ser dada pela relação $q(t) = \dfrac{4\,800}{60 + t}$, em que $t$ é o tempo, em minutos, contado a partir do instante em que o medicamento foi aplicado ($t = 0$), e $q(t)$ é a quantidade do medicamento, em mg, no sangue do animal no instante $t$.
+
+Desse modo, a partir do instante em que a injeção foi aplicada, o tempo necessário para que a quantidade do medicamento presente no sangue do animal (não metabolizada) seja igual à metade da quantidade aplicada é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1 minuto.
+  \item 48 minutos.
+  \item 58 minutos.
+  \item 60 minutos.
+  \item 80 minutos.
+\end{enumerate}
+\label{qe68}
+\end{blocoquestao}
+% ===== Questão 69 - [Poliedro/02/2018] - Questão 86 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q86/02/2018]}}\label{qs69}
+Em determinada serralheria, uma barra de 308 mm de comprimento é cortada em apenas três pedaços de tamanhos diferentes: um com o dobro e o outro com o triplo do comprimento do menor.
+
+Considerando que há uma perda de 1 mm de material em cada corte, o comprimento do pedaço maior é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 102{,}0 mm.
+  \item 102{,}7 mm.
+  \item 152{,}5 mm.
+  \item 153{,}0 mm.
+  \item 154{,}0 mm.
+\end{enumerate}
+\label{qe69}
+\end{blocoquestao}
+% ===== Questão 70 - [Poliedro/03/2018] - Questão 47 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q47/03/2018]}}\label{qs70}
+Um pai e seu filho fazem aniversário no mesmo dia. Para comemorar essa data com dois bolos, a mãe comprará uma quantidade de velas pequenas igual à soma das idades do pai e do filho no dia de seus aniversários. Sabe-se que, nesse dia, o pai terá o triplo da idade do filho e que, em 5 anos, a idade do pai será 10 anos a mais que o dobro da idade que o filho terá.
+
+Qual é o número de velas pequenas que a mãe comprará?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 20
+  \item 45
+  \item 55
+  \item 60
+  \item 80
+\end{enumerate}
+\label{qe70}
+\end{blocoquestao}
+% ===== Questão 71 - [Poliedro/03/2018] - Questão 50 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q50/03/2018]}}\label{qs71}
+O preço pago por uma corrida em um aplicativo de transporte inclui uma parcela que depende da quilometragem rodada, no valor de R\$ 0{,}90 por quilômetro, uma parcela fixa no valor de R\$ 6{,}00 e uma taxa fixa a ser paga à prefeitura no valor de R\$ 0{,}80.
+
+Se a corrida de um cliente desse aplicativo custou R\$ 29{,}30, a distância percorrida por esse passageiro foi de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 20{,}2 km
+  \item 25{,}0 km
+  \item 25{,}8 km
+  \item 32{,}4 km
+  \item 40{,}1 km
+\end{enumerate}
+\label{qe71}
+\end{blocoquestao}
+% ===== Questão 72 - [SAS/02/2017] - Questão 125 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q125/02/2017]}}\label{qs72}
+Cremes protetores de pele possuem uma numeração $k$, que corresponde ao fator de proteção da pele. Certo fabricante determina o índice de eficiência de seus cremes por meio da função $P(k)=1-\dfrac{1}{k}$.
+
+Para o índice 0{,}98, o fator de proteção da pele correspondente é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 50{,}0.
+  \item 19{,}8.
+  \item 1{,}98.
+  \item 0{,}50.
+  \item 0{,}02.
+\end{enumerate}
+\label{qe72}
+\end{blocoquestao}
+% ===== Questão 73 - [SAS/02/2017] - Questão 127 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q127/02/2017]}}\label{qs73}
+Carlos e Pedro estão fora de suas faixas de peso adequadas e procuraram a ajuda de um nutricionista para atingir seus respectivos pesos ideais. Carlos está com 138 kg, e sua dieta prevê a perda de 3{,}5 kg por mês. Já Pedro está com 51 kg, e, no seu caso, a dieta estima um ganho de 2 kg a cada mês e meio.
+
+Se Carlos e Pedro iniciarem suas dietas no mesmo dia, seguindo-as rigorosamente e por tempo suficiente, em quantos meses eles estarão com o mesmo peso?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12
+  \item 16
+  \item 18
+  \item 22
+  \item 32
+\end{enumerate}
+\label{qe73}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Equação do 1º Grau}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & E & 2 & B & 3 & D & 4 & E & 5 & B \\ \cline{1-10}
+6 & C & 7 & C & 8 & E & 9 & B & 10 & E \\ \cline{1-10}
+11 & A & 12 & A & 13 & A & 14 & C & 15 & C \\ \cline{1-10}
+16 & C & 17 & A & 18 & A & 19 & B & 20 & D \\ \cline{1-10}
+21 & C & 22 & C & 23 & E & 24 & D & 25 & D \\ \cline{1-10}
+26 & A & 27 & B & 28 & C & 29 & E & 30 & A \\ \cline{1-10}
+31 & E & 32 & C & 33 & C & 34 & D & 35 & C \\ \cline{1-10}
+36 & C & 37 & C & 38 & B & 39 & C & 40 & B \\ \cline{1-10}
+41 & C & 42 & B & 43 & B & 44 & A & 45 & C \\ \cline{1-10}
+46 & E & 47 & D & 48 & E & 49 & E & 50 & B \\ \cline{1-10}
+51 & C & 52 & B & 53 & B & 54 & C & 55 & B \\ \cline{1-10}
+56 & C & 57 & E & 58 & E & 59 & D & 60 & A \\ \cline{1-10}
+61 & C & 62 & D & 63 & B & 64 & B & 65 & D \\ \cline{1-10}
+66 & C & 67 & C & 68 & D & 69 & D & 70 & D \\ \cline{1-10}
+71 & B & 72 & A & 73 & C \\ \cline{1-6}
+\end{longtable}
+
+
+\end{document}

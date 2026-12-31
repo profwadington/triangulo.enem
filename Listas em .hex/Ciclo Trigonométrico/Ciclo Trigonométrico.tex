@@ -1,0 +1,689 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{noto}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Ciclo Trigonométrico - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Bernoulli/05/2026] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q180/05/2026]}}\label{qs1}
+Um desenhista, pretendendo reproduzir com perfeição um trifólio (símbolo da radiação), utiliza uma circunferência trigonométrica de centro $O(0,0)$ e raio 1, orientada no sentido anti-horário, em um plano cartesiano, como representado a seguir. Ele pretende fazer marcações em cada um dos pontos B, C, D, E e F, mostrados na figura, indicando o ângulo $\theta$, em radiano, tal que $0 \leq \theta < 2\pi$ do círculo trigonométrico representado, de modo que os arcos compreendidos entre dois pontos consecutivos sejam todos do mesmo tamanho e o ponto A seja a origem do ciclo.
+
+\begin{center}
+  \includegraphics[width=9.9cm]{figuras/Bernoulli-05-2026-q180-enunciado.png}
+\end{center}
+
+O seno do ângulo que tem a medida do arco ABC e o cosseno do ângulo que tem a medida do arco ADE são, respectivamente, iguais a:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{\sqrt{2}}{2}$ e $-\dfrac{\sqrt{2}}{2}$
+  \item $-\dfrac{\sqrt{2}}{2}$ e $-\dfrac{\sqrt{2}}{2}$
+  \item $\dfrac{\sqrt{3}}{2}$ e $-\dfrac{1}{2}$
+  \item $-\dfrac{\sqrt{3}}{2}$ e $-\dfrac{1}{2}$
+  \item $\dfrac{1}{2}$ e $-\dfrac{\sqrt{3}}{2}$
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [Poliedro/04/2026] - Questão 154 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q154/04/2026]}}\label{qs2}
+A figura a seguir mostra um cadeado equipado com um botão central e um disco giratório cujo perímetro é igualmente dividido por 40 marcações.
+
+\begin{center}
+  \includegraphics[width=4.0cm]{figuras/Poliedro-04-2026-q154-enunciado.png}
+\end{center}
+
+Para destravá-lo, inicialmente o disco deve ser posicionado como na imagem anterior, com a marcação de número zero na posição P. Em seguida, quatro movimentos de rotação do disco devem ser realizados na sequência indicada a seguir, sempre apertando o botão no centro do cadeado ao fim de cada movimento:
+\begin{enumerate}[label=\Roman*.]
+  \item Gire o disco 135° no sentido horário;
+  \item Gire o disco 90° no sentido anti-horário;
+  \item Gire o disco 90° no sentido anti-horário;
+  \item Gire o disco 135° no sentido horário.
+\end{enumerate}
+
+Como cada marcação do disco representa um número inteiro de 0 a 39, a senha do cadeado corresponde à sequência dos números que, após a execução correta dos movimentos anteriormente descritos, ocupam a posição P a cada vez que o botão central é pressionado.
+
+Qual é a sequência de números que formam a senha desse cadeado?
+
+\begin{enumerate}[label=\Alph*)]
+  \item (15; 5; 35; 10)
+  \item (15; 5; 15; 0)
+  \item (25; 35; 25; 0)
+  \item (25; 35; 5; 30)
+  \item (25; 35; 45; 30)
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+
+% ===== Questão 3 - [Somos/02/2026] - Questão 159 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q159/02/2026]}}\label{qs3}
+Certo tipo de parafuso conta com fenda em forma de cruz, conforme ilustra o esquema.
+
+\begin{center}
+  \includegraphics[width=10.6cm]{figuras/Somos-02-2026-q159-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https://cutt.ly/NIyiUNa. Acesso em: 11 jan. 2022 (adaptado).\end{flushright}
+
+Um morador encontra, no varão da cortina de sua casa, um parafuso desse tipo, exatamente na posição representada na imagem. No entanto, ele possui uma mancha de tinta em sua extremidade esquerda. Como forma de fixar melhor o objeto à parede, ele usa uma chave de fenda Phillips e rotaciona o parafuso em 405° no sentido horário.
+
+Qual imagem melhor representa a posição do parafuso após a rotação?
+
+% Alternativas em figura (A a E)
+\begin{center}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/Somos-02-2026-q159-alternativaA.png}} \hfill
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=2.8cm]{figuras/Somos-02-2026-q159-alternativaB.png}} \hfill
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/Somos-02-2026-q159-alternativaC.png}} \hfill
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/Somos-02-2026-q159-alternativaD.png}} \hfill
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/Somos-02-2026-q159-alternativaE.png}}
+\end{center}
+\label{qe3}
+\end{blocoquestao}
+
+% ===== Questão 4 - [Bernoulli/05/2024] - Questão 149 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q149/05/2024]}}\label{qs4}
+Um pesquisador estava manipulando expressões que envolviam ondas sonoras e, para determinado fenômeno, como seu objetivo era encontrar a amplitude que representava essa onda, calculou a solução da equação $2\,\text{sen}(x) \cdot \cos(x) + \cos(x) = 0$. Sabendo que apenas soluções no intervalo [0, 2$\pi$] eram suficientes para a análise do pesquisador, quantas soluções ele encontrou para a equação?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2
+  \item 3
+  \item 4
+  \item 5
+  \item 6
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 5 - [Bernoulli/03/2023] - Questão 140 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q140/03/2023]}}\label{qs5}
+O inclinômetro é um dispositivo eletrônico que mede a inclinação de máquinas e equipamentos. Com essa informação, é possível amenizar riscos de tombamento durante uma operação, trazendo, assim, mais segurança aos processos. Ele possui configurações que possibilitam emitir alertas, registrar eventos e até mesmo bloquear movimentos hidráulicos.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://inclinometro.com.br\textgreater{}. Acesso em: 30 dez. 2022.\end{flushright}
+
+Uma colheitadeira deve trabalhar em uma inclinação máxima de 25°, para evitar tombamentos, sendo emitidos alertas para as inclinações de 15° (evento I) e 20° (evento II), sendo que, ao atingir a inclinação máxima (evento III), os movimentos hidráulicos são bloqueados.
+
+O esquema que melhor representa os eventos I, II e III e o arco que indica a movimentação lateral do trator é:
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-03-2023-q140-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-03-2023-q140-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-03-2023-q140-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-03-2023-q140-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-03-2023-q140-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe5}
+\end{blocoquestao}
+
+% ===== Questão 6 - [Bernoulli/04/2023] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q180/04/2023]}}\label{qs6}
+Um físico está trabalhando em um modelo no qual deve observar a posição angular x de uma partícula que descreve um movimento circular.
+
+Ele observou que o valor de x, em radiano, varia com o tempo t, em segundo, de acordo com a seguinte relação:
+
+$$x(t) = 2\pi t + \dfrac{\pi}{3}$$
+
+A medida do arco descrito pela partícula, em um determinado tempo, é a diferença entre o ângulo final e o ângulo inicial desse intervalo.
+
+Assim, a medida do arco, em grau, descrito pela partícula entre os tempos t = 3 s e t = 5 s registrada pelo físico foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item 720.
+  \item 780.
+  \item 1\,140.
+  \item 1\,440.
+  \item 1\,860.
+\end{enumerate}
+\label{qe6}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 7 - [Bernoulli/05/2023] - Questão 162 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q162/05/2023]}}\label{qs7}
+Os relógios solares são utilizados para indicar a hora do dia com base na luz solar. Em algumas localidades, dependendo da época do ano, o sol pode nascer antes das 6h da manhã e se pôr após as 18h, por isso o relógio pode ter um ângulo central maior do que 180° para representar o período diurno. A imagem a seguir mostra um relógio solar.
+
+\begin{center}
+  \includegraphics[width=7.4cm]{figuras/Bernoulli-05-2023-q162-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://www.mysundial.ca\textgreater{}. Acesso em: 18 maio 2023 (Adaptação).\end{flushright}
+
+Considere que esse relógio solar será usado para representar o ciclo trigonométrico com origem no ponto que indica as 18h.
+
+Dessa maneira, o ponto que indica as 8h teria o mesmo seno do ponto que indica as
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4h.
+  \item 6h.
+  \item 14h.
+  \item 16h.
+  \item 20h.
+\end{enumerate}
+\label{qe7}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 8 - [Bernoulli/06/2023] - Questão 144 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q144/06/2023]}}\label{qs8}
+Os jogos de tabuleiro do tipo “Jogo do Urso” são jogos de captura cujo objetivo é os caçadores capturarem o urso em um determinado número de jogadas; caso não consigam, o urso sai vencedor. Há diversas variações desse tabuleiro, sendo que a versão romana é circular, conforme a imagem a seguir:
+
+\begin{center}
+  \includegraphics[width=5.4cm]{figuras/Bernoulli-06-2023-q144-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://ludosofia.com.br\textgreater{}. Acesso em: 16 jun. 2023 (Adaptação).\end{flushright}
+
+Em determinada partida do Jogo do Urso, conforme a imagem anteriormente apresentada, o urso se encontra na casa destacada de preto no tabuleiro. Dois caçadores, por sua vez, se encontram nas casas cujas posições são simétricas à posição do urso. Assim, comparando-se o tabuleiro a um ciclo trigonométrico, um caçador está na posição com a mesma tangente e o outro está na posição com o mesmo cosseno da posição do urso.
+
+Dessa maneira, a configuração que melhor representa essa situação, com as casas onde estão os caçadores destacadas em cinza, é:
+
+% Alternativas em figura (A a E)
+\begin{center}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=3.2cm]{figuras/Bernoulli-06-2023-q144-alternativaA.png}} \hfill
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=3.2cm]{figuras/Bernoulli-06-2023-q144-alternativaB.png}} \hfill
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=3.2cm]{figuras/Bernoulli-06-2023-q144-alternativaC.png}} \hfill
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=3.2cm]{figuras/Bernoulli-06-2023-q144-alternativaD.png}} \hfill
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=3.2cm]{figuras/Bernoulli-06-2023-q144-alternativaE.png}}
+\end{center}
+\label{qe8}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 9 - [Bernoulli/06/2023] - Questão 172 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q172/06/2023]}}\label{qs9}
+Na gincana de um colégio, cada equipe devia resolver um desafio e apresentar a resposta se posicionando sobre um ciclo trigonométrico, como o da figura a seguir, pintado no chão do pátio do colégio.
+
+\begin{center}
+  \includegraphics[width=5.9cm]{figuras/Bernoulli-06-2023-q172-enunciado.png}
+\end{center}
+
+Para resolver o desafio, Lucas e Bruna precisavam resolver a equação $\cos^{2} x = \dfrac{1}{2}$, no intervalo de [0, 360°], sendo que cada um devia se posicionar no ponto correspondente à extremidade de cada um dos arcos que são solução da equação, considerando, respectivamente, o menor valor e o maior valor possíveis.
+
+Ao resolverem corretamente a equação, considerando o ciclo pintado no chão do pátio, Lucas se posicionou no ponto que representa a extremidade do menor arco que satisfaz a equação, e Bruna, sobre o ponto que representa a extremidade do maior arco que satisfaz a equação. Dessa maneira, o menor arco que separa Lucas e Bruna mede
+
+\begin{enumerate}[label=\Alph*)]
+  \item 45°.
+  \item 90°.
+  \item 180°.
+  \item 270°.
+  \item 315°.
+\end{enumerate}
+\label{qe9}
+\end{blocoquestao}
+
+% ===== Questão 10 - [Bernoulli/07/2023] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q177/07/2023]}}\label{qs10}
+Durante algum tempo, os matemáticos árabes oscilaram entre o Almajesto e a Trigonometria de Jiva, de origem hindu. O conflito chegou ao final quando, entre os anos de 850 e 929, o matemático árabe al-Battani adotou a trigonometria hindu, introduzindo uma preciosa inovação – o círculo de raio unitário –, surgindo o nome da função seno. Os árabes trabalharam com senos e cossenos e, em 980, Abu'l-Wafa sabia da fórmula para o seno do arco duplo, embora isso pudesse facilmente ter sido deduzido pela fórmula de Ptolomeu: $\sen (x + y) = \sen (x) \cdot \cos (y) + \sen (y) \cdot \cos (x)$, fazendo x = y.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}http://ecalculo.if.usp.br\textgreater{}. Acesso em: 8 ago. 2023 (Adaptação).\end{flushright}
+
+Com base nas informações do texto, o valor de cos$^{2}$ 75° é de:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{-2 + \sqrt{3}}{4}$
+  \item $\dfrac{2 - \sqrt{3}}{4}$
+  \item $\dfrac{\sqrt{6} - \sqrt{2}}{4}$
+  \item $\dfrac{2 + \sqrt{3}}{4}$
+  \item $\dfrac{\sqrt{6} + \sqrt{2}}{4}$
+\end{enumerate}
+\label{qe10}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 11 - [Poliedro/04/2023] - Questão 164 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q164/04/2023]}}\label{qs11}
+A roda-d’água foi, provavelmente, o primeiro método de geração de energia mecânica desenvolvido pela humanidade. Ela é, normalmente, feita de madeira e colocada na vertical. A sua versão mais moderna é utilizada na agricultura nos processos de irrigação e possui uma bomba de água acoplada e, dessa forma, a água é bombeada para as plantações. Ela é formada por 12 pás, igualmente espaçadas, que giram com o movimento da água. A figura mostra um esquema simplificado dessa roda em que os pontos de A até L indicam a extremidade de cada uma das 12 pás.
+
+\begin{center}
+  \includegraphics[width=7.7cm]{figuras/Poliedro-04-2023-q164-enunciado.png}
+\end{center}
+
+Suponha que a fonte de água, que gera energia para a roda, toca na pá representada pelo ponto B e faz a roda girar no sentido horário.
+
+Em um determinado período de tempo, com a roda em movimento, observou-se que o ponto B percorreu um arco de $\dfrac{34\pi}{3}$ radianos no sentido horário.
+
+Ao final desse período, o ponto B ocupava a posição representada, na figura anterior, pelo ponto
+
+\begin{enumerate}[label=\Alph*)]
+  \item E.
+  \item F.
+  \item I.
+  \item J.
+  \item K.
+\end{enumerate}
+\label{qe11}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 12 - [Bernoulli/04/2022] - Questão 162 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q162/04/2022]}}\label{qs12}
+O jogo Shisima é um jogo de tabuleiro de origem africana. Esse tabuleiro possui 9 casas, sendo 1 central e 8 equidistantes umas das outras, conforme apresentado a seguir:
+
+\begin{center}
+  \includegraphics[width=5.8cm]{figuras/Bernoulli-04-2022-q162-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://ludosofia.com.br\textgreater{}. Acesso em: 17 mar. 2022 (Adaptação).\end{flushright}
+
+Sabe-se que foi proposto o seguinte desafio: marcar de preto duas casas com tangentes negativas, por simetria, considerando que as 8 casas das extremidades estão dispostas sobre o ciclo trigonométrico e que a casa cinza corresponde a 0°.
+
+Dessa maneira, a representação do desafio deverá ser:
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-04-2022-q162-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-04-2022-q162-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-04-2022-q162-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-04-2022-q162-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-04-2022-q162-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe12}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 13 - [Bernoulli/05/2022] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q168/05/2022]}}\label{qs13}
+Uma pizzaria adquiriu uma máquina para automatizar o processo de fatiar os alimentos. Essa máquina pode cortar uma pizza circular em n pedaços iguais, em que n é dado pelo ângulo do setor definido por cada fatia. Por exemplo, em uma pizza de 3 fatias, o ângulo central é igual a $\dfrac{2\pi}{3}$, conforme a figura a seguir, em que os cortes têm o tamanho de um raio e sempre partem do centro da pizza.
+
+\begin{center}
+  \includegraphics[width=6.4cm]{figuras/Bernoulli-05-2022-q168-enunciado.png}
+\end{center}
+
+Considerando que essa máquina estava programada para uma pizza de 6 fatias, um funcionário, ao ajustar para uma pizza de 8 fatias, irá gerar uma diferença entre os ângulos centrais, em radiano, igual a:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{\pi}{24}$
+  \item $\dfrac{\pi}{12}$
+  \item $\dfrac{\pi}{4}$
+  \item $\dfrac{\pi}{3}$
+  \item $\pi$
+\end{enumerate}
+\label{qe13}
+\end{blocoquestao}
+
+% ===== Questão 14 - [Bernoulli/05/2021] - Questão 165 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q165/05/2021]}}\label{qs14}
+Em um jogo educacional \textit{online}, é apresentado para o jogador o ciclo trigonométrico com vários pontos destacados no segundo, terceiro e quarto quadrantes, e apenas um ponto marcado no primeiro quadrante. O jogador consegue passar de fase se identificar corretamente os pontos simétricos no segundo, terceiro e quarto quadrantes do ponto marcado no primeiro quadrante.
+
+Em determinada fase, o ponto marcado no primeiro quadrante corresponde a um arco de 60° em sentido anti-horário em relação à origem do ciclo trigonométrico, e os pontos destacados no terceiro quadrante também em sentido anti-horário em relação à origem do ciclo trigonométrico são:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{A} & \textbf{B} & \textbf{C} & \textbf{D} & \textbf{E} \\ \hline
+195° & 210° & 225° & 240° & 260° \\ \hline
+\end{tabular}
+\end{center}
+
+Considerando que, nessa fase, o jogador identificou corretamente os pontos simétricos ao arco de 60° no segundo e quarto quadrantes, para que ele passe de fase, o ponto que ele deve marcar no terceiro quadrante é o
+
+\begin{enumerate}[label=\Alph*)]
+  \item A.
+  \item B.
+  \item C.
+  \item D.
+  \item E.
+\end{enumerate}
+\label{qe14}
+\end{blocoquestao}
+% ===== Questão 15 - [Poliedro/05/2021] - Questão 153 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q153/05/2021]}}\label{qs15}
+No projeto de construção da rampa de acesso ao estacionamento de um edifício, o engenheiro responsável concluiu que, de acordo com as características do piso escolhido, o ângulo de inclinação máxima da rampa deve ser equivalente à menor solução positiva da equação trigonométrica $\operatorname{sen}(9x)=\operatorname{sen}(x)$.
+
+Conforme a conclusão do engenheiro, o ângulo de inclinação da rampa deve apresentar o valor máximo de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 45{,}0°.
+  \item 36{,}0°.
+  \item 22{,}5°.
+  \item 18{,}0°.
+  \item 9{,}0°.
+\end{enumerate}
+\label{qe15}
+\end{blocoquestao}
+% ===== Questão 16 - [Somos/02/2021] - Questão 166 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q166/02/2021]}}\label{qs16}
+\begin{center}
+  \includegraphics[width=5.5cm]{figuras/Somos-02-2021-q166-enunciado.png}
+\end{center}
+
+Uma roda-gigante tem seus movimentos orientados por um computador central. Uma programação calcula o ângulo, em radiano, que um assento de referência gira em relação ao centro da circunferência. Os pontos indicados na figura, representados pelas letras A a H, estão igualmente espaçados, assim como os 10 assentos. Após algumas horas de funcionamento do parque, o computador indica que o assento selecionado fez um arco de $\dfrac{3\,924}{5}\pi$ rad no sentido anti-horário a partir do ponto A.
+
+Nesse momento, a posição desse assento está entre os pontos
+
+\begin{enumerate}[label=\Alph*)]
+  \item A e B
+  \item B e C
+  \item D e E
+  \item F e G
+  \item G e H
+\end{enumerate}
+\label{qe16}
+\end{blocoquestao}
+% ===== Questão 17 - [SAS/02/2021] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q142/02/2021]}}\label{qs17}
+Em certo parque de diversões, há uma roda-gigante com doze poltronas igualmente espaçadas entre si e dispostas ao longo de uma mesma circunferência. Cada poltrona comporta duas pessoas. Dois casais de amigos, A e B, resolveram dar um passeio nesse brinquedo e se posicionaram conforme a ilustração a seguir.
+
+\begin{center}
+  \includegraphics[width=7cm]{figuras/SAS-02-2021-q142-enunciado.png}
+\end{center}
+
+Sabe-se que a roda-gigante se movimenta no sentido anti-horário e que o passeio é finalizado após o giro de 4,810°.
+
+Após a realização do passeio, as posições finais dos casais A e B pertencem, respectivamente, aos quadrantes
+
+\begin{enumerate}[label=\Alph*)]
+  \item I e I.
+  \item II e III.
+  \item III e III.
+  \item III e IV.
+  \item IV e I.
+\end{enumerate}
+\label{qe17}
+\end{blocoquestao}
+% ===== Questão 18 - [Bernoulli/06/2020] - Questão 178 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q178/06/2020]}}\label{qs18}
+O jogo batalha naval é uma opção pedagógica para o ensino de Matemática. Os estudantes jogam em duplas, nas quais cada jogador, alternadamente, tem direito a dar um ``tiro'', falando uma posição da seguinte maneira: primeiro o raio (1, 2 ou 3), depois o ângulo (de 0° a 360°) e, por último, a medida do arco (de 0 a $2\pi$).
+
+Se o ``tiro'' atingir algum dos navios do adversário, o jogador tem direito a uma nova jogada.
+
+Em uma partida, o jogador 2 está em sua vez de jogar, podendo encerrar e vencer a partida se ele derrubar o porta-aviões do jogador 1, que está representado por um losango na figura a seguir, cuja malha está dividida em ângulos congruentes.
+
+\begin{center}
+  \includegraphics[width=0.45\linewidth]{figuras/Bernoulli-06-2020-q178-enunciado.png}
+\end{center}
+
+Para que o jogador 2 ganhe o jogo, é necessário que ele diga:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\left(2,\ 30^{\circ},\ \dfrac{\pi}{6}\right)$
+  \item $\left(2,\ 60^{\circ},\ \dfrac{\pi}{3}\right)$
+  \item $\left(2,\ 150^{\circ},\ \dfrac{5\pi}{6}\right)$
+  \item $\left(1,\ 60^{\circ},\ \dfrac{\pi}{3}\right)$
+  \item $\left(1,\ 150^{\circ},\ \dfrac{5\pi}{6}\right)$
+\end{enumerate}
+\label{qe18}
+\end{blocoquestao}
+% ===== Questão 19 - [Bernoulli/07/2020] - Questão 141 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q141/07/2020]}}\label{qs19}
+Em um experimento a quantidade Q, em gramas, de uma determinada substância, a ser adicionada em uma amostra, é dada em função da tangente, sendo expressa por $Q(x) = 1 + \text{tg}(x)$, em que x é o ângulo, em graus.
+
+Para verificar o resultado da reação dessa amostra, um pesquisador adicionou inicialmente uma quantidade Q(30°) de substância na amostra e irá adicionar mais substância a essa amostra de 15 em 15 minutos seguindo a tabela a seguir, finalizando a análise 75 minutos após o início com a adição da substância referente a esse tempo.
+\begin{center}
+\begin{tabular}{|>{\centering\arraybackslash}p{3cm}|c|c|c|c|c|}
+\hline
+\textbf{Tempo (minutos) após a 1ª adição} & 15 & 30 & 45 & 60 & 75 \\ \hline
+\textbf{Quantidade a ser adicionada} & Q(45°) & Q(60°) & Q(210°) & Q(225°) & Q(240°) \\ \hline
+\end{tabular}
+\end{center}
+
+De acordo com as informações, considerando a primeira adição da substância e $\sqrt{3} \cong 1{,}7$, qual é a quantidade total aproximada da substância que o pesquisador adicionou à amostra nesses 75 minutos?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6{,}54 g
+  \item 10{,}28 g
+  \item 10{,}97 g
+  \item 12{,}54 g
+  \item 14{,}80 g
+\end{enumerate}
+\label{qe19}
+\end{blocoquestao}
+% ===== Questão 20 - [Bernoulli/08/2020] - Questão 154 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q154/08/2020]}}\label{qs20}
+Eduarda estava estudando trigonometria com seu pai e conheceu uma das famosas fórmulas trigonométricas para a soma de arcos representada pela expressão
+\[\text{tg}(a + b) = \frac{\text{tg}\,a + \text{tg}\,b}{1 - \text{tg}\,a\cdot\text{tg}\,b},\ \text{sendo } a,\ b \neq \frac{\pi}{2} + k\pi,\ k \in \mathbb{Z}.\]
+Em um dos seus exercícios, ela deveria resolver o valor da $\text{tg}\,\dfrac{7\pi}{12}$ e pediu uma dica ao seu pai. Ele disse que ela poderia usar a soma de dois dos seguintes ângulos notáveis $\dfrac{\pi}{3}$, $\dfrac{\pi}{4}$, $\dfrac{\pi}{6}$ ou $\dfrac{7\pi}{6}$, que resultasse exatamente no valor requerido e, assim, poderia calcular através da fórmula que acabara de conhecer.
+
+Após alguns cálculos, Eduarda descobriu que a $\text{tg}\,\dfrac{7\pi}{12}$ era igual a:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\sqrt{3} + 2$
+  \item $\sqrt{3} - 2$
+  \item $-\sqrt{3} - 2$
+  \item $-\sqrt{3} + 2$
+  \item $-\sqrt{3} - 3$
+\end{enumerate}
+\label{qe20}
+\end{blocoquestao}
+% ===== Questão 21 - [Bernoulli/08/2020] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q180/08/2020]}}\label{qs21}
+Um artista plástico foi contratado para criar móbiles em formato de flores que seriam disponibilizados para venda na semana do Dia da Mulher. Para a confecção dessas peças, o profissional usou a rosa polar que é um conjunto de funções trigonométricas que recebem esse nome pela semelhança que o gráfico dessas funções possui com pétalas de flores. A rosa polar escolhida pelo artista plástico possui oito pétalas, conforme mostra a imagem.
+
+\begin{center}
+  \includegraphics[width=0.3\linewidth]{figuras/Bernoulli-08-2020-q180-enunciado.png}
+\end{center}
+
+No projeto, o profissional verificou que os pontos em que as pétalas interceptam a circunferência que as circunscreve, marcados na imagem, formam arcos complementares quando pertencem a um mesmo quadrante. Para determinar a posição desses pontos, o artista encontrou os cossenos de todos os ângulos desses arcos, sendo que no projeto a circunferência que circunscreve a rosa polar tem raio um e os ângulos são considerados em sentido anti-horário de $0 \leq \theta \leq 2\pi$.
+
+Se $\alpha$ é o menor ângulo formado pelo segmento $\overline{OA}$ com o eixo x, então o cosseno do menor ângulo formado pelo segmento $\overline{OF}$ com o eixo x, em função de $\alpha$, que o artista plástico encontrou, é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $-\text{sen}(\alpha)$
+  \item $-\cos(\alpha)$
+  \item $\text{sen}(\alpha)$
+  \item $\cos(\alpha)$
+  \item $\text{tg}(\alpha)$
+\end{enumerate}
+\label{qe21}
+\end{blocoquestao}
+% ===== Questão 22 - [Bernoulli/09/2020] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q145/09/2020]}}\label{qs22}
+Em um sistema de segurança de uma empresa, há uma câmera que monitora o estacionamento girando 360° em sentido anti-horário em um período constante abrangendo uma região circular de raio 1 km. O \textit{software} que controla e analisa as áreas abrangidas pela câmera utiliza a primeira determinação do ciclo trigonométrico para fornecer automaticamente a função que descreve o movimento da câmera.
+
+Em determinado momento, o \textit{software} informou que a região de abrangência da câmera era dada por $\cos(\alpha) > \dfrac{1}{2}$.
+
+Qual intervalo de valores de $\alpha$ atende às medidas da região de abrangência da câmera dada pelo \textit{software}?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $0 \leq \alpha < \dfrac{\pi}{6}$
+  \item $\dfrac{11\pi}{6} < \alpha < 2\pi$
+  \item $0 \leq \alpha < \dfrac{2\pi}{3}$ ou $\dfrac{4\pi}{3} < \alpha < 2\pi$
+  \item $0 \leq \alpha < \dfrac{\pi}{6}$ ou $\dfrac{11\pi}{6} < \alpha < 2\pi$
+  \item $0 \leq \alpha < \dfrac{\pi}{3}$ ou $\dfrac{5\pi}{3} < \alpha < 2\pi$
+\end{enumerate}
+\label{qe22}
+\end{blocoquestao}
+% ===== Questão 23 - [Bernoulli/04/2019] - Questão 153 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q153/04/2019]}}\label{qs23}
+Nádia e Hugo estão jogando batalha naval em um campo de batalha não convencional, onde as coordenadas estão dispostas de acordo com o ciclo trigonométrico. Na vez de Nádia, só resta um submarino de Hugo para ser atingido, o qual está posicionado conforme a figura a seguir:
+
+\begin{center}
+  \includegraphics[width=0.35\linewidth]{figuras/Bernoulli-04-2019-q153-enunciado.png}
+\end{center}
+
+Em sua jogada, Nádia deve informar uma coordenada ($\cos\alpha$, $\operatorname{sen}\beta$), e o tiro será dado no ponto correspondente.
+
+Para que em sua próxima jogada Nádia acerte o submarino de Hugo, ela deve informar as coordenadas
+
+\begin{enumerate}[label=\Alph*)]
+  \item (cos 135°, sen 30°).
+  \item (cos 300°, sen 210°).
+  \item (cos 120°, sen 330°).
+  \item (cos 225°, sen 315°).
+  \item (cos 120°, sen 30°).
+\end{enumerate}
+\label{qe23}
+\end{blocoquestao}
+% ===== Questão 24 - [Bernoulli/04/2019] - Questão 158 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q158/04/2019]}}\label{qs24}
+Num determinado jogo de dardos, um jogador acertou a região clara correspondente ao número 9 da figura a seguir:
+
+\begin{center}
+  \includegraphics[width=0.4\linewidth]{figuras/Bernoulli-04-2019-q158-enunciado.png}
+\end{center}
+
+O jogador será premiado se ele apontar um possível ângulo dessa região.
+
+Sabendo que o dardo está exatamente sobre um valor notável do ciclo trigonométrico, representado pelo alvo, ele ganhou o jogo apresentando um ângulo tal que
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{\sqrt{2}}{2}$ é seu cosseno.
+  \item $\sqrt{3}$ é sua tangente.
+  \item 1 é sua secante.
+  \item 2 é sua cossecante.
+  \item $\dfrac{\sqrt{3}}{2}$ é seu seno.
+\end{enumerate}
+\label{qe24}
+\end{blocoquestao}
+% ===== Questão 25 - [SAS/04/2018] - Questão 157 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q157/04/2018]}}\label{qs25}
+Existem cofres nos quais é utilizado um sistema de trancas definido por um disco que deve ser girado em número de vezes, sentidos e graus específicos. Cada parada do disco libera uma das trancas, e é uma sequência dessas liberações que permitirá a abertura do cofre. Alguns discos utilizam o sistema de rosa dos ventos para o direcionamento dos giros, como exemplificado a seguir.
+
+\begin{center}
+  \includegraphics[width=0.3\linewidth]{figuras/SAS-04-2018-q157-enunciado.png}
+\end{center}
+
+Considere que a senha para destravar determinado cofre é dada pela seguinte sequência:
+
+Iniciar na posição Norte, ir para Nordeste, depois para Noroeste, em seguida, para Sudeste, após isso, para Nordeste e, por fim, para Oeste, sempre alternando os giros entre os sentidos horário e anti-horário.
+
+Começando a aplicar a senha pelo sentido horário, a soma de todos os módulos dos arcos realizados é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{7\pi}{2}$
+  \item $\dfrac{5\pi}{2}$
+  \item $\dfrac{3\pi}{2}$
+  \item $\pi$
+  \item $\dfrac{\pi}{2}$
+\end{enumerate}
+\label{qe25}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Ciclo Trigonométrico}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & C & 2 & D & 3 & D & 4 & C & 5 & B \\ \cline{1-10}
+6 & A & 7 & D & 8 & E & 9 & B & 10 & B \\ \cline{1-10}
+11 & B & 12 & A & 13 & B & 14 & D & 15 & D \\ \cline{1-10}
+16 & C & 17 & C & 18 & C & 19 & D & 20 & C \\ \cline{1-10}
+21 & A & 22 & E & 23 & C & 24 & D & 25 & A \\ \cline{1-10}
+\end{longtable}
+
+
+\end{document}

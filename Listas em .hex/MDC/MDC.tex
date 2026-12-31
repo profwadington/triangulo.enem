@@ -1,0 +1,1105 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{noto}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{MDC - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Bernoulli/00/2026] - Questão 157 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q157/00/2026]}}\label{qs1}
+Para a organização de uma festa de aniversário, a empresa responsável dividiu a programação da festa em blocos. Tal divisão foi feita de modo que em cada bloco tivesse uma seleção de músicas e, no intervalo entre cada bloco, um dos amigos do aniversariante apresentasse uma mensagem de felicitações, sendo que a festa começaria e finalizaria com a seleção de músicas, não havendo fala de nenhum amigo antes do primeiro bloco e ao final do último bloco.
+
+Para a distribuição das músicas nos blocos, a empresa selecionou 144 músicas diferentes, sendo 36 no estilo pagode, 48 no estilo sertanejo e 60 no estilo pop. Sabe-se que as músicas foram divididas igualmente de maneira que em todos os blocos houvesse músicas de todos os estilos e a mesma quantidade de música por estilo. As músicas foram divididas nas maiores quantidades de blocos possíveis.
+
+De acordo com as informações, quantos amigos do aniversariante falaram nos intervalos entre os blocos?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5
+  \item 6
+  \item 11
+  \item 12
+  \item 13
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [Bernoulli/08/2026] - Questão 154 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q154/08/2026]}}\label{qs2}
+Uma universidade realizará uma feira de profissões para estudantes do ensino médio. Para orientar os visitantes, serão distribuídos três tipos de materiais impressos: 216 mapas do evento, 324 guias de cursos e 450 fichas de inscrição para oficinas. A organização pretende dividir todo esse material igualmente entre postos de atendimento espalhados pelo campus. Cada posto deverá receber a mesma quantidade de cada tipo de material, e nenhum impresso poderá sobrar.
+
+Com o objetivo de ampliar a cobertura do atendimento durante o evento, a universidade pretende instalar o maior número possível de postos.
+
+O número total de postos de atendimento que poderão ser instalados é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 18.
+  \item 36.
+  \item 54.
+  \item 108.
+  \item 324.
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+
+% ===== Questão 3 - [Bernoulli/Extra I/2026] - Questão 170 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q170/Extra I/2026]}}\label{qs3}
+Em uma escola, os alunos das três séries do Ensino Médio estão se preparando para uma competição de dança. Cada série tem uma quantidade diferente de alunos que se inscreveram para essa competição, sendo o 1º ano com 27 inscritos, o 2º ano com 36 inscritos e o 3º ano com 45 inscritos. A comissão organizadora deseja formar grupos com o mesmo número de integrantes, todos pertencentes à mesma série, de modo que cada grupo fique com o maior número de alunos possível, para que todos possam participar dessa competição.
+
+Seguindo essa proposta, o número de grupos formados apenas com alunos do 2º ano deverá ser igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3.
+  \item 4.
+  \item 5.
+  \item 6.
+  \item 9.
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+
+% ===== Questão 4 - [Bernoulli/02/2025] - Questão 173 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q173/02/2025]}}\label{qs4}
+O Central Park é o maior parque urbano de Nova York, nos Estados Unidos, e um dos maiores do mundo. Esse parque apresenta formato retangular, com 4{,}2 quilômetros de comprimento e 800 metros de largura.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.novayork.net/central-park\textgreater{}. Acesso em: 18 nov. 2024. [Fragmento adaptado]\end{flushright}
+
+Em um mapa interativo, esse parque foi dividido em seções quadradas e iguais, de modo que cada seção tivesse o maior lado possível. Assim, ao clicar em uma seção, o usuário poderia conhecer melhor as atrações e curiosidades daquela área específica.
+
+A quantidade total de seções presentes nesse mapa interativo é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 25.
+  \item 42.
+  \item 50.
+  \item 80.
+  \item 84.
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+
+% ===== Questão 5 - [Evolucional/06/2025] - Questão 144 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q144/06/2025]}}\label{qs5}
+Uma construtora está planejando um prédio comercial com um padrão composto por escritório, cozinha e banheiro. Cada cômodo, com as suas dimensões, está representado na planta abaixo. A construtora deseja escolher um único modelo de piso para todos os cômodos, de forma que não seja necessário cortar nenhum piso.
+
+\begin{center}
+  \includegraphics[width=7.5cm]{figuras/Evolucional-06-2025-q144-enunciado.png}
+\end{center}
+
+No fornecedor escolhido para comprar os materiais, existem cinco modelos de dimensões distintas para os possíveis pisos dos cômodos, e suas dimensões foram organizadas na tabela a seguir:
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Modelo} & \textbf{Comprimento (cm)} & \textbf{Largura (cm)} \\ \hline
+I & 30 & 20 \\ \hline
+II & 50 & 50 \\ \hline
+III & 60 & 40 \\ \hline
+IV & 75 & 64 \\ \hline
+V & 120 & 30 \\ \hline
+\end{tabular}
+\end{center}
+
+O modelo de piso que a construtora deve escolher para utilizar o menor número possível de pisos é o
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe5}
+\end{blocoquestao}
+% ===== Questão 6 - [Poliedro/02/2025] - Questão 160 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q160/02/2025]}}\label{qs6}
+O gráfico a seguir mostra a evolução do número de casos de rubéola notificados no Brasil de 2019 a 2024, destacando a tendência de redução nos diagnósticos da doença nesse período.
+
+\begin{center}
+  \includegraphics[width=10.1cm]{figuras/Poliedro-02-2025-q160-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: www.gov.br. Acesso em: 14 out. 2024 (adaptado).\end{flushright}
+
+Um pesquisador da área de infectologia conduz um estudo sobre a eficácia de diferentes formas de tratamento e prevenção da rubéola no Brasil. Os dados do gráfico anterior foram utilizados por ele para analisar o impacto das campanhas de vacinação e das políticas de saúde pública implementadas nos últimos anos. Considere mdc(579, 772) = 193.
+
+Com base no gráfico, o pesquisador relatou em seu estudo que, no período de 2019 a 2024, o número de casos de rubéola notificados no Brasil sofreu uma redução de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12\%.
+  \item 41\%.
+  \item 57\%.
+  \item 63\%.
+  \item 75\%.
+\end{enumerate}
+\label{qe6}
+\end{blocoquestao}
+
+% ===== Questão 7 - [Bernoulli/02/2024] - Questão 162 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q162/02/2024]}}\label{qs7}
+Uma comissão organizadora de um concurso público recebeu 3\,000 inscrições de candidatos para um cargo I, 6\,000 inscrições para um cargo II e 1\,200 inscrições para um cargo III. Para a organização do dia da prova, a comissão pretende reservar locais distintos, desde que cada local só receba candidatos a um mesmo cargo e todos os locais de prova recebam a mesma quantidade de candidatos. Por questões de logística, o número máximo de candidatos permitidos por local de prova é igual a 500.
+
+A menor quantidade de locais de prova distintos que essa comissão poderá reservar para esse concurso é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5.
+  \item 6.
+  \item 10.
+  \item 17.
+  \item 34.
+\end{enumerate}
+\label{qe7}
+\end{blocoquestao}
+
+% ===== Questão 8 - [Bernoulli/03/2024] - Questão 152 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q152/03/2024]}}\label{qs8}
+Uma fábrica de cerâmicas alugou um centro de distribuição para alojar seus produtos para futuras entregas, sendo a parte destinada ao depósito com o formato de um paralelepípedo reto-retângulo de dimensões iguais a 42 m de comprimento, 36 m de largura e 12 m de altura.
+
+O coordenador do centro de distribuição determinou que o modelo de armazenamento que será utilizado para as cerâmicas é o de caixas cúbicas idênticas, de maior aresta possível, de modo a preencher todo o depósito.
+
+O total de caixas que poderão ser armazenadas nesse centro de distribuição, atendendo as exigências do coordenador, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6.
+  \item 12.
+  \item 42.
+  \item 84.
+  \item 252.
+\end{enumerate}
+\label{qe8}
+\end{blocoquestao}
+
+% ===== Questão 9 - [Bernoulli/03/2024] - Questão 158 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q158/03/2024]}}\label{qs9}
+Uma determinada escola trabalha com três segmentos de ensino: Ensino Fundamental I, com 147 alunos, Ensino Fundamental II, com 126 alunos, e Ensino Médio, com 210 alunos. A coordenadora da escola está organizando visitas a um museu para todos esses alunos. Como o museu não é capaz de receber todos os alunos de uma vez, eles serão separados em grupos. Esses grupos terão a mesma quantidade total de alunos e serão compostos por estudantes dos três segmentos. Além disso, para a formação desses grupos, cada segmento de ensino será dividido em quantidades iguais de alunos. Cada um dos grupos visitará o museu em um dia diferente e, para facilitar o trabalho de gerenciamento dos professores, esses grupos terão a menor quantidade possível de alunos, seguindo as condições apresentadas anteriormente.
+
+O museu a ser visitado cobra os seguintes preços por ingresso de cada aluno:
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Segmento educacional} & \textbf{Valor cobrado por ingresso} \\ \hline
+Ensino Fundamental I & R\$ 2{,}00 \\ \hline
+Ensino Fundamental II & R\$ 3{,}00 \\ \hline
+Ensino Médio & R\$ 5{,}00 \\ \hline
+\end{tabular}
+\end{center}
+
+Considerando apenas o custo dos ingressos, o valor total que a escola deve pagar pela visita de cada grupo, em real, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 21.
+  \item 23.
+  \item 82.
+  \item 210.
+  \item 230.
+\end{enumerate}
+\label{qe9}
+\end{blocoquestao}
+
+% ===== Questão 10 - [Bernoulli/03/2024] - Questão 160 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q160/03/2024]}}\label{qs10}
+Um determinado terreno, após a terraplanagem, tem a área disponível para construção com o formato de um triângulo retângulo. Nesse terreno será construído um prédio que ocupará um espaço retangular, como a área delimitada pelo retângulo DECF no esboço a seguir:
+
+\begin{center}
+  \includegraphics[width=9.8cm]{figuras/Bernoulli-03-2024-q160-enunciado.png}
+\end{center}
+
+Os lados do terreno que formam o ângulo reto, representados no esboço por BC e AC, medem, respectivamente, 70 m e 50 m. A frente do prédio, representada por EC, mede 28 m.
+
+A equipe de arquitetura e decoração responsável pelo projeto pretende colocar, em uma das paredes internas do terreno e externas ao prédio, vasos de flores que, enfileirados lado a lado, ocuparão um espaço de 2 metros cada vaso. As paredes que podem ser escolhidas estão representadas no esboço por AF e DE. Será escolhida a parede que comporta o maior número de vasos colocados lado a lado, sem espaço entre um vaso e outro.
+
+Seguindo esse critério, o maior número de vasos que podem ser colocados na parede escolhida será igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5.
+  \item 10.
+  \item 15.
+  \item 20.
+  \item 30.
+\end{enumerate}
+\label{qe10}
+\end{blocoquestao}
+
+% ===== Questão 11 - [Bernoulli/05/2024] - Questão 169 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q169/05/2024]}}\label{qs11}
+Uma empresa de produtos alimentícios prepara e ensaca batatas congeladas do tipo premium, em que todos os pedaços de batata têm o mesmo tamanho. Para isso, são feitos dois processos de corte: o primeiro para adequar as batatas às máquinas e o segundo para padronizar o corte em um só tamanho. Assim, na primeira etapa, as batatas são fatiadas com uma mesma espessura e em três tipos de largura, de acordo com o formato da batata: 36 mm, 48 mm e 60 mm, sendo que as sobras são descartadas. Na segunda etapa, como os três tipos de batata estão misturados e devem ser cortados uniformemente, com uma mesma largura, a máquina de corte é configurada especificando-se uma largura de corte padrão para todos os tipos de batata, de forma que não sobrem restos de batata.
+
+A maior largura de corte que pode ser configurada na máquina para a segunda etapa desse processo, para cumprir com os requisitos apresentados, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1 mm.
+  \item 4 mm.
+  \item 6 mm.
+  \item 12 mm.
+  \item 20 mm.
+\end{enumerate}
+\label{qe11}
+\end{blocoquestao}
+
+% ===== Questão 12 - [Bernoulli/06/2024] - Questão 167 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q167/06/2024]}}\label{qs12}
+Uma academia de dança tem seu empreendimento em três cidades brasileiras e vai fazer um seminário com a participação de todos os seus alunos. Em uma cidade, essa academia possui 112 alunos, na outra, 96 alunos, e na última cidade, 64 alunos. Para participar desse seminário, os alunos serão separados em grupos de maior quantidade de alunos possível e com a mesma quantidade de alunos de cada cidade por grupo, não sobrando ninguém. Por exemplo, se um grupo tiver 3, 4 e 5 alunos das três cidades respectivamente, todos os grupos deverão ter essa mesma quantidade de alunos por cidade.
+
+O número de alunos por grupo que é possível formar obedecendo às condições é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 16.
+  \item 17.
+  \item 34.
+  \item 68.
+  \item 90.
+\end{enumerate}
+\label{qe12}
+\end{blocoquestao}
+
+% ===== Questão 13 - [Poliedro/02/2024] - Questão 144 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q144/02/2024]}}\label{qs13}
+Uma rede de ensino de idiomas fará a distribuição de bolsas de estudo entre as escolas participantes de um concurso patrocinado por essa rede. No total, serão distribuídas 170 bolsas para cursos de Inglês, 120 bolsas para cursos de Francês e 80 bolsas para cursos de Alemão. Além disso, os critérios apresentados a seguir devem ser considerados no momento da distribuição.
+
+\begin{itemize}
+  \item Cada escola deve receber o mesmo número de bolsas;
+  \item Cada escola deve ser contemplada com bolsas para cursos de um mesmo idioma;
+  \item Não deve haver sobra de bolsas.
+\end{itemize}
+
+Considere que o número de escolas participantes do concurso é tal que maximiza o número de bolsas distribuídas por escola.
+
+Nessas condições, o número máximo de bolsas que cada escola poderá ganhar é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2.
+  \item 5.
+  \item 7.
+  \item 10.
+  \item 37.
+\end{enumerate}
+\label{qe13}
+\end{blocoquestao}
+
+% ===== Questão 14 - [SAS/01/2024] - Questão 172 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q172/01/2024]}}\label{qs14}
+Durante uma reforma, o dono de uma propriedade decidiu revestir de cerâmicas uma parede que possui 4 m de altura e 8 m de extensão. O arquiteto responsável pelo projeto sugeriu como opções cinco tipos distintos de cerâmicas, cujas dimensões e preços unitários estão indicados a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+ & \textbf{Dimensões} & \textbf{Preço por unidade} \\ \hline
+Tipo I & 20 cm $\times$ 20 cm & R\$ 6{,}00 \\ \hline
+Tipo II & 40 cm $\times$ 40 cm & R\$ 16{,}00 \\ \hline
+Tipo III & 50 cm $\times$ 50 cm & R\$ 25{,}00 \\ \hline
+Tipo IV & 20 cm $\times$ 25 cm & R\$ 8{,}00 \\ \hline
+Tipo V & 20 cm $\times$ 40 cm & R\$ 11{,}00 \\ \hline
+\end{tabular}
+\end{center}
+
+O proprietário planeja revestir toda a parede com um único tipo de cerâmica, escolhendo aquele em que o valor total gasto será o menor. Além disso, por recomendação do arquiteto, ele utilizará cerâmicas com a menor área unitária possível, a fim de manter os padrões estéticos do ambiente.
+
+Nessas condições, o tipo de cerâmica escolhido deverá ser o
+
+\begin{enumerate}[label=\Alph*)]
+  \item IV.
+  \item III.
+  \item I.
+  \item II.
+  \item V.
+\end{enumerate}
+\label{qe14}
+\end{blocoquestao}
+
+% ===== Questão 15 - [Bernoulli/02/2023] - Questão 173 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q173/02/2023]}}\label{qs15}
+Uma instituição que cuida de famílias em situação de carência recebeu 120 latas de óleo vegetal, 160 pacotes de arroz e 250 pacotes de feijão em doações. Para distribuir de maneira igualitária kits desses mantimentos entre parte das filiais da instituição, a diretoria decidiu realizar uma divisão dos mantimentos em quantidades iguais por tipo de mantimento, sendo a quantidade de filiais atendidas a maior possível e sem que haja sobra na formação dos kits.
+
+Dessa forma, a quantidade de mantimentos que cada filial irá receber é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10.
+  \item 12.
+  \item 16.
+  \item 25.
+  \item 53.
+\end{enumerate}
+\label{qe15}
+\end{blocoquestao}
+
+% ===== Questão 16 - [Bernoulli/02/2023] - Questão 176 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q176/02/2023]}}\label{qs16}
+Um motorista de automobilismo encomendou um bolo em formato de prisma retangular reto a uma confeiteira. O retângulo superior do bolo, de dimensões 39{,}1 cm por 25{,}5 cm, ele solicitou que fosse confeccionado no formato de uma bandeira quadriculada, como a que sinaliza a passagem dos carros na linha de chegada de corridas. Para isso, a confeiteira decidiu confeitar o menor número possível de quadrados idênticos, com medida inteira, em milímetro, sem deixar espaços entre quadrados adjacentes.
+
+Dessa forma, a quantidade de quadrados utilizados para a confecção da parte superior do bolo é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 15.
+  \item 17.
+  \item 23.
+  \item 289.
+  \item 345.
+\end{enumerate}
+\label{qe16}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 17 - [Bernoulli/04/2023] - Questão 154 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q154/04/2023]}}\label{qs17}
+Um professor elaborou questões de Biologia, Química e Física para montar avaliações de Ciências da Natureza. Ele elaborou 10 questões de Biologia, 15 de Química e 20 de Física. Em seguida, o professor dividiu as questões de cada uma das disciplinas, sem misturá-las, em grupos com a maior quantidade possível de questões, de modo que os grupos de todas as disciplinas tivessem a mesma quantidade de questões, sem repetir nenhuma delas. Por fim, cada avaliação completa de Ciências da Natureza que o professor montou foi formada pela junção de um grupo das questões de Biologia com um grupo das questões de Química e com um grupo das questões de Física.
+
+Sendo assim, a quantidade de avaliações completas de Ciências da Natureza que o professor montou com essas questões elaboradas, utilizando cada questão apenas uma vez, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2.
+  \item 3.
+  \item 4.
+  \item 5.
+  \item 9.
+\end{enumerate}
+\label{qe17}
+\end{blocoquestao}
+
+% ===== Questão 18 - [Bernoulli/07/2023] - Questão 146 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q146/07/2023]}}\label{qs18}
+Uma empresa do ramo têxtil trabalha com duas máquinas (A e B) para o corte de dois tipos de tecidos. Os tecidos, antes de serem cortados por uma guilhotina, encontram-se enrolados em bobinas. Quando as duas bobinas são desenroladas, conta-se um ciclo de produção. A tabela a seguir traz informações sobre a capacidade da bobina de cada máquina e o tamanho das tiras que são produzidas. Além disso, há o desenho esquemático da máquina de corte de tecidos.
+
+\begin{center}
+  \includegraphics[width=9.8cm]{figuras/Bernoulli-07-2023-q146-enunciado.png}
+\end{center}
+
+Devido a uma falha no programa que controla as máquinas e aciona a guilhotina utilizada para os cortes, todas as máquinas passaram a cortar tiras com 1 dm a mais do que estava programado. Por isso, parte do tecido era descartado, tanto aquele que sobrava em cada tira de tecido quanto o que restava nas bobinas.
+
+A quantidade total de tecido, em metros, não aproveitada nas duas máquinas em seu respectivo ciclo de produção é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}80.
+  \item 12{,}9.
+  \item 25{,}0.
+  \item 66{,}2.
+  \item 68{,}0.
+\end{enumerate}
+\label{qe18}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 19 - [Poliedro/02/2023] - Questão 143 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q143/02/2023]}}\label{qs19}
+Um arquiteto projetou a cozinha de uma casa de modo que duas paredes opostas desse ambiente tenham a mesma altura e a mesma largura. Com relação ao revestimento dessas superfícies, uma parede será totalmente preenchida com azulejos quadrados do tipo A, que têm 125 mm de lado, e a outra parede será totalmente preenchida com azulejos quadrados do tipo B, que têm 300 mm de lado. Sabe-se que, nesse processo, nenhum azulejo precisará ser cortado. Além disso, de acordo com o projeto do arquiteto, as paredes deverão ter a maior altura possível que seja menor do que 4 m e a menor largura possível que seja maior do que 4 m.
+
+Com base nessas informações, o número mínimo de azulejos que devem ser utilizados para revestir as duas paredes dessa cozinha é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1\,014.
+  \item 1\,193.
+  \item 1\,296.
+  \item 1\,521.
+  \item 1\,728.
+\end{enumerate}
+\label{qe19}
+\end{blocoquestao}
+
+% ===== Questão 20 - [Poliedro/02/2023] - Questão 156 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q156/02/2023]}}\label{qs20}
+Uma fábrica de materiais plásticos produz enfeites de Natal com formato de polígonos estrelados regulares com cinco e oito pontas, como mostram as figuras a seguir.
+
+\begin{center}
+  \includegraphics[width=10.0cm]{figuras/Poliedro-02-2023-q156-enunciado.png}
+\end{center}
+
+Para gerar as pontas de cada tipo de estrela, diversos pedaços de plástico colorido são cortados em formatos poligonais pontiagudos, de modo que a ponta mais aguda dos pedaços utilizados na produção de uma estrela têm a mesma medida angular $\alpha$, dada em graus. Esses pedaços são colados lado a lado para formar cada ponta da estrela, cujo ângulo interno é resultado da soma dos ângulos $\alpha$ dos pedaços de plástico formadores dessa ponta.
+
+Sabe-se que a medida $\alpha$ deve ser múltipla de 3° e divisora das medidas, em grau, do ângulo interno nas pontas dos dois tipos de estrelas.
+
+Nessas condições, as únicas opções para a medida $\alpha$ são
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1°, 2°, 3°, 4°, 6°, 9°, 12°, 18° e 36°.
+  \item 3°, 6°, 9°, 12°, 15° e 18°.
+  \item 1°, 2°, 3°, 6°, 9° e 18°.
+  \item 3°, 6°, 9° e 18°.
+  \item 6°, 9° e 18°.
+\end{enumerate}
+\label{qe20}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 21 - [Poliedro/04/2023] - Questão 144 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q144/04/2023]}}\label{qs21}
+Uma gráfica recebeu uma encomenda que consiste na confecção de 80 cartões retangulares, cada um deles com dimensões 4 cm $\times$ 6 cm. A gráfica informou ao cliente que fez essa encomenda que, para o tipo de cartão solicitado, o custo do centímetro quadrado do material a ser usado na confecção dos cartões é de 30 centavos. Devido a um problema com as máquinas, a gráfica sugeriu que os cartões tivessem suas dimensões alteradas para 3 cm $\times$ 5 cm. O cliente aceitou a sugestão da gráfica e vai pagar por essa confecção o mesmo valor que seria pago na confecção dos 80 cartões com dimensões 4 cm $\times$ 6 cm. Com base nessas informações, quantos cartões a mais serão confeccionados após o cliente aceitar a sugestão da gráfica?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 9
+  \item 20
+  \item 48
+  \item 60
+  \item 270
+\end{enumerate}
+\label{qe21}
+\end{blocoquestao}
+
+% ===== Questão 22 - [Poliedro/04/2023] - Questão 157 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q157/04/2023]}}\label{qs22}
+Um artista plástico foi convidado para produzir, com azulejos, um painel que será exposto em um evento. A organização do evento lhe ofereceu cinco opções de painéis para que, com base em suas formas geométricas planas, o artista fornecesse os dados acerca do material e do custo do metro quadrado do azulejo a ser usado em cada painel. O quadro apresenta os dados informados ao artista acerca dos painéis.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Painel} & \textbf{Forma geométrica} & \textbf{Dimensões informadas} \\ \hline
+I & Losango & Diagonais: 2 m e 3{,}6 m \\ \hline
+II & Losango & Diagonais: 2{,}8 m e 2{,}2 m \\ \hline
+III & Losango & Diagonais: 2{,}5 m e 4 m \\ \hline
+IV & Retângulo & Comprimento: 5 m Altura: 2 m \\ \hline
+V & Trapézio & Bases: 2 m e 3 m Altura: 1{,}6 m \\ \hline
+\end{tabular}
+\end{center}
+
+Com base nesse quadro, o artista fez uma seleção de três tipos de azulejo, um para cada forma geométrica de painel, e repassou o preço do metro quadrado de cada tipo à organização do evento. A tabela apresenta uma relação entre a forma geométrica do painel com o preço do metro quadrado do azulejo a ser usado para a sua construção.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Forma geométrica do painel} & \textbf{Preço por m² do azulejo a ser usado} \\ \hline
+Losango & 85{,}00 \\ \hline
+Retângulo & 60{,}00 \\ \hline
+Trapézio & 78{,}00 \\ \hline
+\end{tabular}
+\end{center}
+
+A organização optou por custear o painel cujo valor total dos azulejos necessários para a sua montagem fosse o mais próximo de R\$ 300{,}00.
+
+Nessas condições, o artista vai produzir o painel
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe22}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 23 - [Bernoulli/04/2022] - Questão 173 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q173/04/2022]}}\label{qs23}
+Antônio resolveu se exercitar e escolheu andar de bicicleta. Inicialmente ele fez um planejamento para percorrer, a cada dia, o dobro da distância percorrida no dia anterior. No primeiro dia de corrida, Antônio percorreu 1 km, no segundo dia, 2 km, no terceiro dia, 4 km, e assim sucessivamente, até percorrer no último dia 128 km, que era a sua meta inicial.
+
+Para iniciar um novo ciclo de atividades, Antônio resolveu começar pedalando a distância correspondente ao máximo divisor comum das distâncias percorridas nos três últimos dias do último ciclo e ir dobrando as distâncias como havia feito no ciclo anterior.
+
+Dessa maneira, no primeiro dia do novo ciclo, Antônio percorreu
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2 km.
+  \item 4 km.
+  \item 32 km.
+  \item 64 km.
+  \item 128 km.
+\end{enumerate}
+\label{qe23}
+\end{blocoquestao}
+
+% ===== Questão 24 - [Bernoulli/05/2022] - Questão 146 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q146/05/2022]}}\label{qs24}
+Todos os anos, para comemorar o Dia das Crianças, uma fábrica de doces seleciona alguns dos seus produtos e distribui para as crianças de um orfanato. Este ano, considerando a quantidade de crianças no orfanato, a fábrica distribuirá 240 pirulitos, 420 balas e 320 chicletes. Após a distribuição, cada criança receberá uma caixa com a mesma quantidade de cada tipo de doce e não sobrará nenhum doce. Sabendo que o número de crianças é o maior possível, cada uma receberá um total de doces igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 20.
+  \item 28.
+  \item 37.
+  \item 40.
+  \item 49.
+\end{enumerate}
+\label{qe24}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 25 - [Bernoulli/Extra/2022] - Questão 161 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q161/Extra/2022]}}\label{qs25}
+Em um curso de segurança, os participantes devem realizar uma série de atividades em uma região de mata fechada. Nesse treinamento, havia 135 pessoas, sendo: 60 pessoas de 18 a 25 anos, 45 pessoas de 26 a 40 anos e 30 pessoas acima de 40 anos.
+
+Esses participantes foram divididos em equipes por faixa etária, de maneira que em cada uma delas havia o mesmo número de integrantes, sendo este o maior possível. Assim, a quantidade de integrantes de cada equipe foi exatamente igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5.
+  \item 7.
+  \item 9.
+  \item 15.
+  \item 27.
+\end{enumerate}
+\label{qe25}
+\end{blocoquestao}
+
+% ===== Questão 26 - [Poliedro/04/2022] - Questão 152 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q152/04/2022]}}\label{qs26}
+Uma escola de idiomas iniciará suas atividades em uma cidade com os cursos introdutórios de Inglês, Espanhol e Francês. Ao todo, 630 alunos foram matriculados no curso introdutório de Inglês, 420 no de Espanhol e 360 no de Francês. Todos os alunos matriculados irão cursar apenas um idioma. Além disso, por uma questão de padronização, cada turma terá o mesmo número de alunos e, por uma questão financeira, esse número deve ser o maior possível.
+
+Nessas condições, o número de alunos em cada turma dessa escola será igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 30.
+  \item 60.
+  \item 90.
+  \item 150.
+  \item 210.
+\end{enumerate}
+\label{qe26}
+\end{blocoquestao}
+% ===== Questão 27 - [Somos/03/2022] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q145/03/2022]}}\label{qs27}
+Uma empresa produz tiras de aço pré-moldado destinadas à fabricação de cercas. Geralmente, as tiras produzidas têm 6 m, 10 m ou 14 m de comprimento e 15 cm de largura. Em determinado dia, notou-se que haviam sido produzidas três tiras a mais, sendo uma de cada comprimento. Como essas tiras ultrapassavam a produção diária, o dono resolveu usá-las para fazer uma cerca nova para uso próprio. Para fazer essa cerca, o dono da fábrica precisa de pedaços do mesmo tamanho, com o máximo comprimento possível.
+
+Sabendo que os pedaços não podem ser fundidos, o total de pedaços de aço pré-moldado que o dono da fábrica terá disponível para a construção da cerca é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 30.
+  \item 21.
+  \item 20.
+  \item 17.
+  \item 15.
+\end{enumerate}
+\label{qe27}
+\end{blocoquestao}
+
+% ===== Questão 28 - [Bernoulli/02/2021] - Questão 162 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q162/02/2021]}}\label{qs28}
+Uma escola vai promover uma competição matemática entre seus alunos do Ensino Médio. Os coordenadores precisam dividir os alunos da escola em grupos, com o mesmo número de participantes, de maneira que todos os participantes de um mesmo grupo estejam cursando a mesma série, pois as questões serão de acordo com o nível de escolaridade do grupo. Sabe-se que, nessa escola, há 900 alunos matriculados na 1ª série, 840 alunos estudando na 2ª série e 760 alunos cursando a 3ª série do Ensino Médio.
+
+Considerando que cada grupo tem o maior número de integrantes possível, o número de grupos formados que atendem às restrições impostas é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 100.
+  \item 105.
+  \item 110.
+  \item 125.
+  \item 150.
+\end{enumerate}
+\label{qe28}
+\end{blocoquestao}
+% ===== Questão 29 - [Bernoulli/03/2021] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q155/03/2021]}}\label{qs29}
+Em uma fábrica de sucos, as bebidas são produzidas em grandes tanques e, posteriormente, distribuídas em tanques menores de igual capacidade. Os tanques menores recebem etiquetas coloridas com o número do lote. A cor das etiquetas depende da quantidade de tanques menores que foram abastecidos com aquele lote de suco, conforme a tabela a seguir:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Cor} & \textbf{Amarela} & \textbf{Azul} & \textbf{Verde} & \textbf{Vermelha} & \textbf{Violeta} \\ \hline
+\begin{tabular}[c]{@{}c@{}}\textbf{Número total de tanques}\\ \textbf{menores abastecidos}\end{tabular} & 1 a 15 & 16 a 30 & 31 a 45 & 46 a 60 & Acima de 60 \\ \hline
+\end{tabular}
+\end{center}
+
+O setor de produção de suco de uva conta com três tanques maiores de capacidades 7,800, 18,720 e 31,200 litros para a produção diária, e nesse setor, ao abastecer os tanques menores, o conteúdo dos tanques maiores não é misturado.
+
+Sabendo que, em determinado dia, a produção diária de suco de uva foi máxima e que se utilizou a menor quantidade de tanques menores para envasar esse lote, sem sobrar líquido nos tanques maiores, as etiquetas desse lote serão da cor
+
+\begin{enumerate}[label=\Alph*)]
+  \item amarela.
+  \item azul.
+  \item verde.
+  \item vermelha.
+  \item violeta.
+\end{enumerate}
+\label{qe29}
+\end{blocoquestao}
+% ===== Questão 30 - [Bernoulli/06/2021] - Questão 149 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q149/06/2021]}}\label{qs30}
+FPS refere-se à sigla para quadros por segundo (em inglês Frames Per Second), que é a unidade de medida da cadência de um dispositivo audiovisual. Trata-se de nada mais do que imagens sequenciais que, quando reproduzidas em alta velocidade, garantem a sensação de movimento. Para compreender melhor, é como pegar um bloco de papel e, em cada página, desenhar um movimento em sequência com as próximas imagens. Ao passar rapidamente as páginas, é possível perceber que a movimentação se assemelha a um vídeo. De maneira simplista, é assim que funcionam os filmes e animações.
+
+\begin{flushright}\footnotesize Disponível em: <https://canaltech.com.br>. Acesso em: 17 maio 2021 (Adaptação).\end{flushright}
+
+Uma pessoa irá criar uma animação simples, dividida em três capítulos, conforme o quadro a seguir:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Capítulo} & \textbf{I} & \textbf{II} & \textbf{III} \\ \hline
+\textbf{Número de quadros desenhados} & 2,100 & 1,710 & 2,280 \\ \hline
+\end{tabular}
+\end{center}
+
+Sabe-se que o FPS da animação que a pessoa criará será único, sendo dado pelo maior valor que é divisor das três quantidades de quadros por capítulo.
+
+Dessa maneira, o tempo total dos três capítulos da animação dessa pessoa será igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 102 s.
+  \item 171 s.
+  \item 180 s.
+  \item 203 s.
+  \item 228 s.
+\end{enumerate}
+\label{qe30}
+\end{blocoquestao}
+% ===== Questão 31 - [Poliedro/05/2021] - Questão 165 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q165/05/2021]}}\label{qs31}
+Os \textit{sona} (\textit{lusona}, no singular) são gráficos delineáveis que constituem uma forma de comunicação visual africana muito antiga, cujas origens remetem aos povos ancestrais que ocupavam as regiões onde hoje se localizam países como Zâmbia, Angola e Congo. O diagrama formado por um \textit{lusona}, como no exemplo da Figura 1, pode ser utilizado para transmitir várias ideias matemáticas, sobretudo na área da Aritmética.
+
+\begin{center}
+  \includegraphics[width=3.4cm]{figuras/Poliedro-05-2021-q165-enunciado1.png}
+\end{center}
+
+Os \textit{sona} da modalidade exemplificada são criados a partir de uma grade retangular de pontos, dispostos em linhas horizontais e verticais, por entre os quais uma linha é traçada de modo a obedecer as seguintes regras:
+\begin{enumerate}[label=\Roman*.]
+\item A linha deve ser traçada entre os pontos da grade, de modo a formar sempre um ângulo de 45° com as retas horizontais e verticais determinadas por esses pontos, conforme exemplo da Figura 2.
+\item Cada vez que a linha, ao ser traçada para fora da grade, passar entre pontos que não são vértices do retângulo formado por toda a grade, ela deve retornar para o interior da grade em uma trajetória perpendicular à trajetória de saída, conforme exemplo da Figura 3.
+\item Cada vez que a linha, ao ser traçada para fora da grade, passar entre um par de pontos no qual um deles é vértice do retângulo formado por toda a grade, ela deve contornar esse ponto e retornar para o interior da grade em uma trajetória paralela à trajetória de saída, conforme exemplo da Figura 4.
+\item[] \begin{center}\includegraphics[width=2.8cm]{figuras/Poliedro-05-2021-q165-enunciado2.png}\hspace{1cm}\includegraphics[width=2.8cm]{figuras/Poliedro-05-2021-q165-enunciado3.png}\hspace{1cm}\includegraphics[width=2.8cm]{figuras/Poliedro-05-2021-q165-enunciado4.png}\end{center}
+\item Durante a criação do \textit{lusona}, as únicas mudanças de trajetória no traçado da linha permitidas são aquelas descritas nas regras 2 e 3, motivadas pela saída da linha do retângulo formado pela grade de pontos.
+\end{enumerate}
+
+A fim de se preencher completamente um \textit{lusona} como o dos exemplos ilustrados, o número de linhas contínuas necessário é igual ao máximo divisor comum entre os números de pontos existentes no comprimento e na altura da grade. No caso exemplificado na Figura 1, é possível traçar todo o diagrama sem tirar a caneta do papel e sem desrespeitar as regras indicadas, uma vez que mdc(5, 3) = 1.
+
+Observe na Figura 5 que, para preencher um \textit{lusona} em uma grade com 4 pontos de comprimento e 2 pontos de altura, são necessárias 2 linhas contínuas diferentes.
+
+\begin{center}
+  \includegraphics[width=2.6cm]{figuras/Poliedro-05-2021-q165-enunciado5.png}
+\end{center}
+
+Considere que um grande painel decorativo contendo um \textit{lusona} será instalado na entrada de um centro de convenções que abrigará uma exposição sobre Arte africana. Considere ainda que a grade que servirá à construção desse \textit{lusona} terá 380 pontos de comprimento e 266 pontos de altura.
+
+A fim de se preencher completamente o \textit{lusona} do painel decorativo, será necessário um número de linhas contínuas igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 19.
+  \item 38.
+  \item 646.
+  \item 2,660.
+  \item 101,080.
+\end{enumerate}
+\label{qe31}
+\end{blocoquestao}
+% ===== Questão 32 - [SAS/04/2021] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q155/04/2021]}}\label{qs32}
+Em uma festa de casamento, serão servidos de entrada 1,200 canapés, 1,440 mini-hambúrgueres e 960 porções de suco. Sabe-se que foi convidado para a festa o número máximo de pessoas de modo que cada convidado receba a mesma quantidade de cada uma das opções de entrada sem que haja sobras. Além disso, sabe-se que os convidados serão distribuídos em mesas, de forma que todas tenham exatamente 4 pessoas.
+
+Nessas condições, a quantidade de mesas necessária para a realização dessa festa de casamento é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 300.
+  \item 240.
+  \item 60.
+  \item 45.
+  \item 40.
+\end{enumerate}
+\label{qe32}
+\end{blocoquestao}
+% ===== Questão 33 - [Bernoulli/06/2020] - Questão 164 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q164/06/2020]}}\label{qs33}
+Para a festa de formatura dos alunos do 3º ano, uma escola adquiriu 2,420 flores, sendo 1,200 rosas, 720 lírios e 500 margaridas. Para cada turma de formandos, foi feito um arranjo, todos iguais e com a mesma quantidade de flores do mesmo tipo, sendo utilizado o maior número de flores possível de cada tipo. A tabela a seguir apresenta os preços unitários das flores utilizadas.
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Tipo de flor} & Rosa & Lírio & Margarida \\ \hline
+\textbf{Preço unitário} & R\$ 3{,}00 & R\$ 5{,}00 & R\$ 2{,}00 \\ \hline
+\end{tabular}
+\end{center}
+
+Sabe-se que a metade do valor da compra foi paga pelos alunos e a outra metade foi paga pela escola.
+
+Dessa maneira, o valor que cada turma desembolsou para ajudar na aquisição dos arranjos foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 121{,}00.
+  \item R\$ 180{,}00.
+  \item R\$ 205{,}00.
+  \item R\$ 242{,}00.
+  \item R\$ 410{,}00.
+\end{enumerate}
+\label{qe33}
+\end{blocoquestao}
+% ===== Questão 34 - [Bernoulli/06/2020] - Questão 169 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q169/06/2020]}}\label{qs34}
+A figura a seguir representa esquematicamente uma estrada com 420 quilômetros de extensão. Nos quilômetros 46, 150 e 306, há postos da polícia rodoviária, representados por círculos.
+
+\begin{center}
+  \includegraphics[width=0.6\linewidth]{figuras/Bernoulli-06-2020-q169-enunciado.png}
+\end{center}
+
+Outros postos serão construídos ao longo dessa estrada. Os novos postos, junto com os já existentes, devem obedecer às seguintes condições:
+\begin{itemize}
+\item A menor quantidade de postos deve ser construída;
+\item A distância entre dois postos consecutivos deve ser sempre a mesma;
+\item Essa distância deve ser dada por um número inteiro de quilômetros.
+\end{itemize}
+Nessas condições, quantos novos postos podem ser construídos, no máximo?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1
+  \item 2
+  \item 3
+  \item 4
+  \item 5
+\end{enumerate}
+\label{qe34}
+\end{blocoquestao}
+% ===== Questão 35 - [Bernoulli/08/2020] - Questão 151 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q151/08/2020]}}\label{qs35}
+As caixas de laranjas são numeradas de tal maneira a mostrar a quantidade de dúzias de laranjas que cabem dentro de cada uma. Por exemplo, uma caixa de número 8 contém 96 laranjas, ou seja, quanto maior esse número, menor o tamanho da laranja. Um supermercado recebe todas as semanas 10 caixas de número 9, 15 caixas de número 12 e 20 caixas de número 14.
+
+Sabe-se que os funcionários do supermercado separam essas laranjas em sacos contendo os três tipos de laranjas, de tal maneira que as quantidades de cada tipo de laranja em cada saco sejam iguais e que o número de frutas em cada saco seja o maior possível.
+
+A quantidade de laranjas do tipo de menor tamanho em cada saco será igual a:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5
+  \item 9
+  \item 28
+  \item 55
+  \item 60
+\end{enumerate}
+\label{qe35}
+\end{blocoquestao}
+% ===== Questão 36 - [Bernoulli/09/2020] - Questão 169 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q169/09/2020]}}\label{qs36}
+Uma destilaria possui, em sua estrutura de produção, tonéis em três tamanhos para armazenar bebida. Os tonéis possuem capacidades de 180, 240 e 288 litros, nos quais são conservadas bebidas com qualidades e aromas diferenciados. O produtor deseja acondicionar sua produção em barris menores de capacidade x litros para venda. Para isso, os dirigentes da destilaria buscaram encontrar o maior valor inteiro de x, de forma que não se misturem aromas diferentes e que não haja desperdício de bebida.
+
+A quantidade de barris necessários para uma produção de 10 tonéis de 180 litros, 3 tonéis de 240 litros e 2 tonéis de 288 litros foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item 248.
+  \item 250.
+  \item 254.
+  \item 256.
+  \item 258.
+\end{enumerate}
+\label{qe36}
+\end{blocoquestao}
+% ===== Questão 37 - [Bernoulli/Extra I/2020] - Questão 153 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q153/Extra I/2020]}}\label{qs37}
+Um museu tem cinco guias para as visitas agendadas de grupos de pessoas. A quantidade de pessoas nos grupos guiados por cada um desses funcionários depende do tempo de experiência de cada um como guia. Assim, o funcionário com pouca experiência coordena grupos com poucas pessoas, e o guia com mais experiência coordena grupos com maior quantidade de pessoas. Os guias e a quantidade de pessoas que pode haver em seus grupos estão apresentados na tabela a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Guia} & Alfredo & Breno & Carlos & Daniel & Enzo \\ \hline
+\textbf{Número de pessoas por grupo} & 1 a 8 & 9 a 16 & 17 a 24 & 25 a 32 & 33 a 40 \\ \hline
+\end{tabular}
+\end{center}
+
+Uma determinada escola possui 84 alunos no Ensino Médio, sendo 40 alunos matriculados no 1º ano, 28 alunos matriculados no 2º ano e 16 alunos matriculados no 3º ano. Como proposta de excursão semestral, estão previstas visitas ao museu apresentado anteriormente, de maneira que cada aluno visite o museu apenas uma vez.
+
+Ao constatar que não seria possível que todos os alunos do Ensino Médio fossem colocados em um só grupo de visitas, o diretor da escola os dividiu de tal maneira que todos os grupos tivessem o mesmo número de alunos e, em cada grupo, houvesse a mesma quantidade de alunos de cada série, sendo que cada grupo visitaria o museu em um dia diferente.
+
+Sabendo que os grupos formados foram os maiores possíveis, o guia designado para acompanhar os grupos dessa escola nos dias em que as visitas foram feitas ao museu foi o
+
+\begin{enumerate}[label=\Alph*)]
+  \item Alfredo.
+  \item Breno.
+  \item Carlos.
+  \item Daniel.
+  \item Enzo.
+\end{enumerate}
+\label{qe37}
+\end{blocoquestao}
+% ===== Questão 38 - [Bernoulli/Extra II/2020] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q150/Extra II/2020]}}\label{qs38}
+Em uma fábrica de rações para animais, são produzidos três tipos de rações distintas que devem ser embaladas em pacotes diferentes, porém com o mesmo peso: básica, especial e extra especial. Por hora, são empacotados no máximo 2,190 kg de ração, sendo embalados 1,080 kg da ração básica, 660 kg da ração especial e 450 kg da ração extra especial.
+
+O peso de cada pacote é dado considerando o empacotamento máximo do produto por hora, sendo que a ração é distribuída em pacotes com o maior peso possível. Para acompanhar se a produção está dentro da meta, a equipe de controle de qualidade usa uma escala com a avaliação segundo o número de pacotes embalados, conforme a representação a seguir.
+
+\begin{itemize}
+  \item \textbf{I. Excelente} -- 61 a 75 pacotes por hora
+  \item \textbf{II. Ótimo} -- 46 a 60 pacotes por hora
+  \item \textbf{III. Bom} -- 31 a 45 pacotes por hora
+  \item \textbf{IV. Regular} -- 16 a 30 pacotes por hora
+  \item \textbf{V. Ruim} -- 0 a 15 pacotes por hora
+\end{itemize}
+Sabendo-se que, em determinada semana, foram empacotados 1,410 kg de ração por hora, segundo o critério de avaliação adotado pelo controle de qualidade, a produção nessa semana ficou no padrão:
+
+\begin{enumerate}[label=\Alph*)]
+  \item I
+  \item II
+  \item III
+  \item IV
+  \item V
+\end{enumerate}
+\label{qe38}
+\end{blocoquestao}
+% ===== Questão 39 - [Bernoulli/04/2019] - Questão 167 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q167/04/2019]}}\label{qs39}
+Uma jardineira quer distribuir algumas mudas de plantas em caixas. Ela tem 54 mudas de violetas, 36 de rosas e 48 de margaridas. Para a divisão, ela pretende que as caixas tenham a mesma quantidade de cada uma das plantas e que a quantidade de cada tipo de muda das caixas seja máxima.
+
+Dessa forma, para efetuar a divisão, ela precisará de um número de caixas em que haverá uma certa quantidade de plantas. Esses valores são, respectivamente, iguais a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2 caixas, contendo 69 plantas cada.
+  \item 3 caixas, contendo 46 plantas cada.
+  \item 4 caixas, contendo 35 plantas cada.
+  \item 6 caixas, contendo 23 plantas cada.
+  \item 9 caixas, contendo 15 plantas cada.
+\end{enumerate}
+\label{qe39}
+\end{blocoquestao}
+% ===== Questão 40 - [Poliedro/02/2019] - Questão 59 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q59/02/2019]}}\label{qs40}
+Durante determinada atividade escolar, uma professora dividiu a sala em dois grupos e pediu aos alunos de cada equipe que recortassem, sem desperdício, uma folha branca de tamanho A2 (420 mm $\times$ 594 mm) em quadradinhos idênticos de maior lado possível. Em seguida, cada grupo deveria utilizar tais quadradinhos em uma colagem que representasse alguma figura escolhida por seus integrantes.
+
+Os dois grupos seguiram corretamente as instruções e chegaram ao mesmo total de peças quadradas para o trabalho. A soma dos quadradinhos obtidos pelas duas equipes é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6,930.
+  \item 13,860.
+  \item 27,720.
+  \item 55,440.
+  \item 62,370.
+\end{enumerate}
+\label{qe40}
+\end{blocoquestao}
+% ===== Questão 41 - [Poliedro/02/2019] - Questão 68 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q68/02/2019]}}\label{qs41}
+Uma companhia elétrica deseja colocar postes de iluminação ao longo do contorno de uma praça triangular cujos lados medem 84 m, 96 m e 132 m, de modo que a distância que separa dois postes consecutivos de um mesmo lado, nos três lados, seja sempre a mesma e que haja um poste em cada um dos vértices da praça, conforme mostrado a seguir.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/Poliedro-02-2019-q68-enunciado.png}
+\end{center}
+
+Para que a distância entre dois postes consecutivos de um mesmo lado seja a maior possível, o número total de postes a serem instalados na praça deve ser igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12.
+  \item 26.
+  \item 52.
+  \item 78.
+  \item 104.
+\end{enumerate}
+\label{qe41}
+\end{blocoquestao}
+% ===== Questão 42 - [SAS/02/2019] - Questão 166 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q166/02/2019]}}\label{qs42}
+Um terreno retangular possui 160 m de comprimento e 120 m de largura. Um agricultor deseja cultivar hortaliças que devem ser plantadas em regiões iguais nesse terreno. Sabe-se que cada região deve ter formato quadrado e pode possuir área superior a 60 m², mas inferior a 100 m².
+
+O menor número de regiões que devem ser feitas nesse terreno, de maneira que toda área seja aproveitada, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 300.
+  \item 237.
+  \item 192.
+  \item 48.
+  \item 12.
+\end{enumerate}
+\label{qe42}
+\end{blocoquestao}
+% ===== Questão 43 - [Poliedro/02/2018] - Questão 79 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q79/02/2018]}}\label{qs43}
+O diretor de um hospital decidiu formar equipes de atendimento voluntário para diversos bairros da cidade, e, para isso, estão disponíveis três categorias de profissionais: 45 médicos, 60 enfermeiros e 75 auxiliares de enfermagem. Com o objetivo de oferecer um atendimento completo, o diretor determinou que cada equipe tenha representantes das três categorias e que as equipes tenham a mesma composição.
+
+Nessas condições, para formar a maior quantidade de equipes, o número de integrantes de cada uma deve ser
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3.
+  \item 5.
+  \item 12.
+  \item 15.
+  \item 180.
+\end{enumerate}
+\label{qe43}
+\end{blocoquestao}
+% ===== Questão 44 - [Poliedro/03/2018] - Questão 85 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q85/03/2018]}}\label{qs44}
+Uma confeiteira prepara três tipos de rocambole: um de 45 cm (P), um de 60 cm (M) e um de 90 cm (G). Para padronizar sua produção, a profissional corta cada rocambole dos três tipos em uma quantidade fixa de pedaços, que é a mesma para todos os três tipos. Além disso, todos os pedaços cortados, para um determinado tipo, possuem mesmo tamanho. Por fim, ela também considera no seu padrão de produção que a quantidade de pedaços que cada rocambole terá deve ser a maior possível.
+
+Para que os rocamboles sejam cortados de acordo com o padrão, o pedaço de cada tipo (P, M, G) deve ter, respectivamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2 cm, 3 cm e 5 cm.
+  \item 3 cm, 4 cm e 6 cm.
+  \item 4 cm, 5 cm e 6 cm.
+  \item 5 cm, 3 cm e 2 cm.
+  \item 6 cm, 4 cm e 3 cm.
+\end{enumerate}
+\label{qe44}
+\end{blocoquestao}
+% ===== Questão 45 - [Poliedro/03/2018] - Questão 86 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q86/03/2018]}}\label{qs45}
+Certa empresa de alimentos distribui alguns de seus produtos para instituições de caridade de uma cidade. Neste ano, serão distribuídas 840 embalagens de arroz, de cinco quilogramas cada, e 720 embalagens de feijão, de cinco quilogramas cada. Os critérios de distribuição adotados foram:
+\begin{itemize}
+  \item o total de alimentos destinados à doação deve ser integralmente distribuído;
+  \item cada instituição deve receber somente arroz ou somente feijão;
+  \item todas as instituições escolhidas devem receber o mesmo número de embalagens de alimento.
+\end{itemize}
+
+Considerando os critérios apresentados, se neste ano foi escolhido o menor número possível de instituições, pode-se afirmar que foram escolhidas apenas
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6 instituições.
+  \item 7 instituições.
+  \item 12 instituições.
+  \item 13 instituições.
+  \item 14 instituições.
+\end{enumerate}
+\label{qe45}
+\end{blocoquestao}
+% ===== Questão 46 - [SAS/02/2018] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q145/02/2018]}}\label{qs46}
+Em um estado, existem três grandes rodovias, que medem 360 km, 270 km e 210 km. Postos de combustível serão instalados ao longo de toda a extensão de cada rodovia, de modo que a distância entre eles seja sempre a mesma nas três rodovias. O custo estimado na instalação de cada posto é de R\$ 500,000{,}00.
+
+Sabendo que haverá um posto no início e no fim de cada rodovia, o menor custo possível na instalação de todos eles será, em milhões de reais, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 14{,}0.
+  \item 15{,}0.
+  \item 15{,}5.
+  \item 17{,}0.
+  \item 31{,}5.
+\end{enumerate}
+\label{qe46}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- MDC}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & C & 2 & A & 3 & B & 4 & E & 5 & C \\ \cline{1-10}
+6 & E & 7 & E & 8 & D & 9 & C & 10 & C \\ \cline{1-10}
+11 & D & 12 & B & 13 & D & 14 & D & 15 & E \\ \cline{1-10}
+16 & E & 17 & A & 18 & E & 19 & A & 20 & D \\ \cline{1-10}
+21 & C & 22 & A & 23 & C & 24 & E & 25 & D \\ \cline{1-10}
+26 & A & 27 & E & 28 & D & 29 & C & 30 & D \\ \cline{1-10}
+31 & B & 32 & C & 33 & C & 34 & C & 35 & C \\ \cline{1-10}
+36 & E & 37 & C & 38 & B & 39 & D & 40 & B \\ \cline{1-10}
+41 & B & 42 & A & 43 & C & 44 & B & 45 & D \\ \cline{1-10}
+46 & C \\ \cline{1-2}
+\end{longtable}
+
+
+\end{document}

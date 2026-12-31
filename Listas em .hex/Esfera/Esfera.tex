@@ -1,0 +1,1157 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{noto}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Esfera - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Bernoulli/08/2026] - Questão 141 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q141/08/2026]}}\label{qs1}
+Uma fábrica pretende instalar uma estrutura semiesférica para armazenar água da chuva. Sabe-se que essa estrutura tem um custo de instalação composto por R\$ 10{,}00 por metro quadrado de material usado para revestimento e proteção da superfície externa do domo semiesférico. Além disso, há uma taxa fixa de mão de obra de acordo com as características de cada projeto. A empresa responsável pela instalação fez duas propostas para a fábrica:
+\begin{itemize}
+  \item Proposta I: instalar 1 domo semiesférico com 2 m de raio e R\$ 400{,}00 de taxa fixa de mão de obra;
+  \item Proposta II: instalar 2 domos semiesféricos com 1{,}5 m de raio cada e R\$ 450{,}00 de taxa fixa de mão de obra.
+\end{itemize}
+
+Sabe-se que a proposta escolhida será aquela que apresentar o maior volume de armazenamento, sem que o custo total comprometa o orçamento previsto para esse projeto, que é de R\$ 700{,}00.
+
+Considere 3 como valor aproximado para $\pi$.
+
+Nessas condições, a proposta a ser escolhida e o custo total serão, respectivamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item I e R\$ 460{,}00.
+  \item I e R\$ 560{,}00.
+  \item I e R\$ 640{,}00.
+  \item II e R\$ 517{,}50.
+  \item II e R\$ 585{,}00.
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [Poliedro/01/2026] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q145/01/2026]}}\label{qs2}
+Em uma loja de artigos esportivos, uma pessoa comprou pares de halteres de dois tipos diferentes, D e E, conforme ilustra a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=9.3cm]{figuras/Poliedro-01-2026-q145-enunciado.png}
+\end{center}
+
+Os pesos nas extremidades de ambos os tipos de halteres são ligados por hastes cilíndricas iguais tanto no comprimento como no diâmetro. No par do tipo D, os pesos são discos cilíndricos com 2 cm de espessura e 8 cm de diâmetro cada. No par do tipo E, os pesos são esferas com 6 cm de diâmetro cada. Além disso, a densidade da liga metálica utilizada na produção dos dois tipos de halteres é de, aproximadamente, 8 g/cm$^3$.
+
+Suponha que, ao se exercitar, essa pessoa levante um halter do tipo D na mão direita e um halter do tipo E na mão esquerda. Adote a aproximação $\pi \cong 3{,}14$.
+
+Nessas condições, a carga levantada por essa pessoa é maior na mão
+
+\begin{enumerate}[label=\Alph*)]
+  \item direita, por cerca de 200 g.
+  \item direita, por cerca de 400 g.
+  \item esquerda, por cerca de 100 g.
+  \item esquerda, por cerca de 200 g.
+  \item esquerda, por cerca de 400 g.
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+
+% ===== Questão 3 - [Poliedro/01/2026] - Questão 161 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q161/01/2026]}}\label{qs3}
+Muito comuns nos centros das grandes cidades, os calçadões são regiões de comércio por onde os carros não podem circular. Nesse sentido, cada cidade encontra sua própria maneira de impedir o acesso dos carros nesses locais.
+
+Em um calçadão no centro de uma capital, foram fixados, nos pontos que dão acesso ao local, grandes esferas de concreto, em quantidade suficiente para bloquear a passagem dos carros. A imagem a seguir mostra um local em que há tais esferas e a distância mínima que as separa.
+
+\begin{center}
+  \includegraphics[width=7.7cm]{figuras/Poliedro-01-2026-q161-enunciado.png}
+\end{center}
+
+Considere que as esferas da imagem tenham volume igual a 0{,}5 m$^3$ cada e que estejam fixadas por meio de seus respectivos pontos de contato com o solo plano e horizontal. Adote a aproximação $\pi \cong 3$.
+
+Nessas condições, a distância, em metro, entre os pontos de contato de cada esfera com o solo é de, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4{,}00.
+  \item 3{,}30.
+  \item 2{,}30.
+  \item 1{,}80.
+  \item 1{,}40.
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+
+% ===== Questão 4 - [Poliedro/05/2026] - Questão 164 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q164/05/2026]}}\label{qs4}
+Em um centro de pesquisas, todos os tubos de ensaio têm 18 mm de diâmetro interno e 150 mm de altura. Porém, alguns desses tubos têm fundo cilíndrico (tipo I), enquanto outros têm fundo semiesférico (tipo II), como mostra a imagem a seguir.
+
+\begin{center}
+  \includegraphics[width=4.4cm]{figuras/Poliedro-05-2026-q164-enunciado.png}
+\end{center}
+
+Um pesquisador desse centro preencheu dois tubos de ensaio, de ambos os tipos, com o mesmo volume de um determinado líquido.
+
+Ao comparar as colunas de líquido nos dois tubos, ele notou que as alturas desses conteúdos eram diferentes, sendo menor no tubo do tipo
+
+\begin{enumerate}[label=\Alph*)]
+  \item I, com 3 mm a menos.
+  \item II, com 3 mm a menos.
+  \item I, com 5 mm a menos.
+  \item II, com 6 mm a menos.
+  \item I, com 6 mm a menos.
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+
+% ===== Questão 5 - [Somos/05/2026] - Questão 168 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q168/05/2026]}}\label{qs5}
+Em uma gincana matemática, a professora de uma escola confeccionou 5 modelos de figuras espaciais, conforme a imagem a seguir.
+
+\begin{center}
+  \includegraphics[width=9.2cm]{figuras/Somos-05-2026-q168-enunciado.png}
+\end{center}
+
+Nas figuras, os diâmetros da esfera, do cilindro e do cone são todos iguais, e também são iguais aos lados do cubo, à altura do cilindro, à altura do cone e às arestas da pirâmide regular. Para ganhar os pontos dessa etapa da gincana, a equipe participante deveria organizar em ordem crescente os volumes das figuras representadas.
+
+Assim, para ganhar os pontos, a equipe deve organizar as figuras da seguinte maneira:
+
+\begin{enumerate}[label=\Alph*)]
+  \item pirâmide, cone, cilindro, esfera e cubo.
+  \item pirâmide, cone, esfera, cilindro e cubo.
+  \item cubo, cone, esfera, cilindro e pirâmide.
+  \item cubo, cilindro, cone, pirâmide e esfera.
+  \item pirâmide, esfera, cone, cilindro e cubo.
+\end{enumerate}
+\label{qe5}
+\end{blocoquestao}
+
+% ===== Questão 6 - [Bernoulli/00/2025] - Questão 173 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q173/00/2025]}}\label{qs6}
+Visitar Roma e arredores, além do Vaticano, é uma ótima oportunidade para poder conhecer o trabalho de um dos mais importantes escultores italianos dos nossos tempos: Arnaldo Pomodoro. Pomodoro ficou famoso pelas suas “esferas de bronze” espalhadas pelo mundo, como a da sede da ONU, em Nova Iorque.
+
+\begin{center}
+  \includegraphics[width=9.4cm]{figuras/Bernoulli-00-2025-q173-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.romapravoce.com\textgreater{}. Acesso em: 9 ago. 2023. [Fragmento]\end{flushright}
+
+Sabe-se que o diâmetro de uma dessas esferas feitas pelo artista mede 4 m e que essa esfera é completamente maciça e feita exclusivamente de bronze, o qual possui densidade igual a 8\,700 kg/m$^{3}$.
+
+Considerando-se $\pi \cong$ 3, a massa dessa esfera é um valor
+
+\begin{enumerate}[label=\Alph*)]
+  \item abaixo de 50\,000 kg.
+  \item entre 50\,000 e 100\,000 kg.
+  \item entre 100\,000 e 200\,000 kg.
+  \item entre 200\,000 e 300\,000 kg.
+  \item superior a 300\,000 kg.
+\end{enumerate}
+\label{qe6}
+\end{blocoquestao}
+
+% ===== Questão 7 - [Bernoulli/08/2025] - Questão 169 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q169/08/2025]}}\label{qs7}
+A Biosfera de Montreal, localizada no Canadá, foi projetada por Richard Buckminster, tendo sido construída em 1967 para abrigar o Pavilhão dos Estados Unidos durante a Exposição Universal daquele ano (cuja imagem de divulgação está apresentada a seguir). Essa estrutura tem 80 metros de largura e 60 metros de altura e se caracteriza como um domo geodésico que tem 75\% do volume do que teria uma esfera completa com 80 metros de diâmetro.
+
+\begin{center}
+  \includegraphics[width=13.1cm]{figuras/Bernoulli-08-2025-q169-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://www.diferro.com.br/\textgreater{}. Acesso em: 7 maio 2025 (Adaptação).\end{flushright}
+
+Considerando $\pi = 3$, o volume da Biosfera de Montreal, em milhares de metros cúbicos, é de, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 108.
+  \item 192.
+  \item 256.
+  \item 384.
+  \item 512.
+\end{enumerate}
+\label{qe7}
+\end{blocoquestao}
+
+% ===== Questão 8 - [Evolucional/02/2025] - Questão 162 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q162/02/2025]}}\label{qs8}
+Um chapeleiro está confeccionando um chapéu composto pela copa, parte principal do chapéu que cobre a cabeça, e pela aba, parte horizontal que fornece sombra e proteção contra o sol. Para isso, ele precisa costurar um forro que cubra todo o interior da copa do chapéu, cujo formato é uma semiesfera de diâmetro interno igual a 19 cm. Para realizar a costura, o tecido precisa ter 0{,}5 cm de sobra em suas extremidades.
+
+Considere 3 como aproximação para $\pi$.
+
+Qual é a área do tecido, em centímetro quadrado, utilizado para produzir o forro do chapéu?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 300
+  \item 600
+  \item 1,323
+  \item 2,000
+  \item 2,400
+\end{enumerate}
+\label{qe8}
+\end{blocoquestao}
+% ===== Questão 9 - [Evolucional/07/2025] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q142/07/2025]}}\label{qs9}
+Uma decoração em formato de dado de 6 faces foi construída a partir de um cubo de isopor, material cuja densidade é de 0{,}01 g/cm$^3$. As arestas do dado medem 100 cm cada e, para fazer as numerações de cada face, foram retiradas semiesferas, com 20 cm de diâmetro, de acordo com a numeração. A imagem a seguir ilustra o dado e suas medidas:
+
+\begin{center}
+  \includegraphics[width=4.5cm]{figuras/Evolucional-07-2025-q142-enunciado.png}
+\end{center}
+
+Utilize 3 como aproximação para $\pi$.
+
+A massa do dado decorativo, em grama, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 9,960.
+  \item 9,874.
+  \item 9,748.
+  \item 9,580.
+  \item 9,496.
+\end{enumerate}
+\label{qe9}
+\end{blocoquestao}
+% ===== Questão 10 - [Somos/05/2025] - Questão 141 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q141/05/2025]}}\label{qs10}
+Uma famosa empresa de arquitetura desenvolveu um planetário em formato de esfera perfeita para uma cidade turística. O planetário foi projetado para representar uma visão moderna e tecnológica do espaço, inspirado em grandes estruturas esféricas como o Atomium em Bruxelas e a Cúpula Geodésica de Buckminster Fuller. O planetário possui um diâmetro externo de 30 metros, e sua estrutura é composta de um material com espessura uniforme de 0{,}5 m. A parte interna, oca, será utilizada para exibir projeções do cosmos e precisa ser pintada com uma tinta especial, cujo custo é de R\$ 150{,}00 por metro quadrado.
+
+Considere $\pi$ = 3.
+
+O volume interno dessa cúpula e o valor gasto para pintar a parte interna valem, respectivamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10\,976{,}0 m$^{3}$ e R\$ 352\,800{,}00.
+  \item 12\,194{,}5 m$^{3}$ e R\$ 378\,450{,}00.
+  \item 12\,836{,}2 m$^{3}$ e R\$ 391\,612{,}50.
+  \item 13\,500{,}0 m$^{3}$ e R\$ 405\,000{,}00.
+  \item 14\,895{,}5 m$^{3}$ e R\$ 432\,450{,}00.
+\end{enumerate}
+\label{qe10}
+\end{blocoquestao}
+
+% ===== Questão 11 - [Somos/03/2025] - Questão 150 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q150/03/2025]}}\label{qs11}
+Uma empresa de cosméticos resolve contratar uma equipe de marketing para melhor adequar seus produtos ao mercado. Durante a consultoria, a equipe propõe que seja feita a troca do formato das embalagens dos shampoos, que eram prismas, para embalagens esféricas. Apesar disso, a tampa e o apoio dos recipientes esféricos (para que permaneçam em pé) são apenas estruturais e não alteram sua capacidade (ou seja, o líquido não ocupa tais espaços, apenas o interior da esfera).
+
+A embalagem atual tem líquido com altura de 18 cm e base retangular com área de 40 cm$^{2}$, e a empresa que produz os recipientes consegue produzir esferas de 10 cm de diâmetro.
+
+Para não haver desperdício na produção, a empresa que produzirá as novas embalagens precisa indicar para a empresa que produz o shampoo quantas embalagens novas podem ser produzidas com a quantidade de shampoo da embalagem atual, com a precisão de apenas uma casa decimal.
+
+Considerando $\pi$ = 3, o valor indicado pela empresa que produzirá as novas embalagens será
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}2.
+  \item 0{,}5.
+  \item 0{,}7.
+  \item 1{,}4.
+  \item 2{,}4.
+\end{enumerate}
+\label{qe11}
+\end{blocoquestao}
+
+% ===== Questão 12 - [SAS/05/2025] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q136/05/2025]}}\label{qs12}
+O neocubo é um brinquedo composto de pequenas esferas magnéticas, todas idênticas entre si, as quais possibilitam a montagem de diversas formas e estruturas. A figura a seguir mostra um neocubo composto de esferas de 5 mm de diâmetro.
+
+\begin{center}
+  \includegraphics[width=5.8cm]{figuras/SAS-05-2025-q136-enunciado.png}
+\end{center}
+
+As esferas que compõem esse brinquedo são constituídas, geralmente, de ímãs de neodímio. Utilize 3 como aproximação para $\pi$.
+
+O volume de material necessário para produzir todas as esferas do neocubo mostrado é, em centímetro cúbico, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 270{,}0.
+  \item 135{,}0.
+  \item 27{,}0.
+  \item 13{,}5.
+  \item 5{,}4.
+\end{enumerate}
+\label{qe12}
+\end{blocoquestao}
+
+% ===== Questão 13 - [SAS/06/2025] - Questão 150 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q150/06/2025]}}\label{qs13}
+Tanques esféricos de parede dupla são amplamente utilizados para armazenar gases criogênicos por oferecerem maior controle da temperatura interna. Esse tipo de estrutura comporta duas esferas concêntricas: a interna, que armazena o produto, e a externa, que constitui a proteção térmica.
+
+Em um desses tanques, o raio da esfera externa é de 8 decímetros e a camada entre a esfera interna de armazenamento e a esfera externa de proteção tem 1 decímetro de espessura.
+
+Desconsidere a espessura das paredes das esferas e utilize 3 como aproximação para $\pi$.
+
+Nessas condições, o volume máximo de armazenamento desse tanque é, em decímetro cúbico, de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 192.
+  \item 588.
+  \item 1\,372.
+  \item 2\,048.
+  \item 2\,916.
+\end{enumerate}
+\label{qe13}
+\end{blocoquestao}
+
+% ===== Questão 14 - [Somos/04/2024] - Questão 154 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q154/04/2024]}}\label{qs14}
+Em uma aula de Geometria Espacial, o professor encheu um recipiente transparente com água, faltando 600 mL para que não transbordasse, e imergiu, junto dos alunos, sólidos estudados na disciplina. O professor se esqueceu, entretanto, de que um dos sólidos tinha volume maior do que a quantidade faltante de água no recipiente e causou um transbordamento indesejado em sala de aula.
+
+Os sólidos utilizados durante a aula foram:
+
+1. Um cubo com aresta de 5 cm.
+
+2. Um tetraedro regular com aresta de 10 cm.
+
+3. Um cilindro reto com diâmetro de 10 cm e altura de
+
+10 cm.
+
+4. Uma esfera com diâmetro de 10 cm.
+
+5. Um paralelepípedo com 5 cm, 6 cm e 15 cm de
+
+comprimento, largura e altura, respectivamente.
+
+Considere 3 como valor aproximado para $\pi$, 1{,}4 como valor aproximado para $\sqrt{2}$ e 1{,}7 como valor aproximado para $\sqrt{3}$.
+
+Dado que todos os sólidos afundaram na água, qual foi o sólido que causou o transbordamento?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1
+  \item 2
+  \item 3
+  \item 4
+  \item 5
+\end{enumerate}
+\label{qe14}
+\end{blocoquestao}
+
+% ===== Questão 15 - [Somos/05/2024] - Questão 148 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q148/05/2024]}}\label{qs15}
+\begin{center}
+  \includegraphics[width=9.0cm]{figuras/Somos-05-2024-q148-enunciado.png}
+\end{center}
+
+Uma marca oferece bolas de Natal esféricas em três tamanhos diferentes, 1, 2 e 3, conforme ilustra a imagem anterior. A bola de tamanho maior (3) tem área superficial 44\% maior que a área da bola de menor tamanho (1), enquanto a de tamanho intermediário (2) tem volume 33{,}1\% maior que o volume da bola de menor tamanho (1). Dessa maneira, qual é a razão entre o raio da bola de número 3 e o raio da bola de número 2?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{11}{10}$
+  \item $\dfrac{12}{11}$
+  \item $\dfrac{12}{10}$
+  \item $\dfrac{144}{133}$
+  \item $\dfrac{440}{331}$
+\end{enumerate}
+\label{qe15}
+\end{blocoquestao}
+
+% ===== Questão 16 - [SAS/01/2024] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q148/01/2024]}}\label{qs16}
+Um artesão utiliza esferas maciças de madeira para produzir algumas de suas peças. Cada esfera possui 50 mm de raio. Antes de utilizá-las em suas criações, ele aplica uma demão de verniz cujo rendimento é de 1{,}8 m$^{2}$ por lata, que tem capacidade de 400 mL.
+
+Utilize 3 como aproximação para $\pi$.
+
+Admitindo-se que não há desperdício de produto, quantas dessas esferas poderão ser envernizadas, no máximo, usando o conteúdo de uma lata?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1\,440
+  \item 180
+  \item 24
+  \item 60
+  \item 3\,600
+\end{enumerate}
+\label{qe16}
+\end{blocoquestao}
+
+% ===== Questão 17 - [SAS/05/2024] - Questão 175 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q175/05/2024]}}\label{qs17}
+A fim de renovar um local de \textit{shows}, uma empresa de entretenimento contratou um escritório de arquitetura para projetar uma arena esférica sustentada por uma estrutura metálica. Após a conclusão do projeto, o escritório construiu uma réplica da arena, com raio de 2 metros, utilizando tecnologia de impressão 3D para garantir alta precisão na representação. O volume real da arena é 392 vezes o volume da réplica construída.
+
+Considere 3 como uma aproximação para $\pi$.
+
+Nessas condições, qual é o volume real da arena em metro cúbico?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 18\,816
+  \item 12\,544
+  \item 9\,408
+  \item 4\,704
+  \item 3\,136
+\end{enumerate}
+\label{qe17}
+\end{blocoquestao}
+
+% ===== Questão 18 - [Somos/02/2023] - Questão 173 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q173/02/2023]}}\label{qs18}
+Adotamos uma escala onde o Sol será representado por uma esfera de 80{,}0 cm de diâmetro [...].
+
+[...]
+
+Para colocarmos os planetas nas respectivas distâncias ao Sol, usaremos 90{,}0 m de linha grossa (quase um carretel) ou barbante, e bolinhas de durepoxi que representarão Mercúrio, Vênus, Terra e Lua. Enquanto o durepoxi das bolinhas estiver mole, fixamos um pedaço de linha nas bolinhas, as quais serão, então, amarradas nas distâncias representadas no esquema. A distância de 86{,}0 m entre as esferas que representam o Sol e a Terra, por exemplo, corresponde a aproximadamente 150 milhões de quilômetros.
+
+\begin{center}
+  \includegraphics[width=10.4cm]{figuras/Somos-02-2023-q173-enunciado.png}
+\end{center}
+
+Esquema de montagem do experimento. Fora de escala.
+
+\begin{flushright}\footnotesize Disponível em: www.inpe.br. Acesso em: 2 mar. 2022 (adaptado).\end{flushright}
+
+Considerando que o diâmetro da Terra é de aproximadamente 12\,700 km, qual é o número necessário de planetas Terra para preencher completamente o volume do Sol?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}1 $\cdot$ 10$^{2}$
+  \item 1{,}2 $\cdot$ 10$^{4}$
+  \item 1{,}3 $\cdot$ 10$^{6}$
+  \item 1{,}1 $\cdot$ 10$^{7}$
+  \item 1{,}3 $\cdot$ 10$^{12}$
+\end{enumerate}
+\label{qe18}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 19 - [Somos/04/2023] - Questão 139 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q139/04/2023]}}\label{qs19}
+Para a feira de ciências de sua escola, dois alunos montarão maquetes da Lua em esferas de vidro personalizadas que serão fornecidas pela escola. As esferas serão preenchidas completamente de água como parte da exposição do projeto. O primeiro aluno pede uma esfera que possua 18 cm de raio; já o segundo aluno pede uma que esteja na escala 1 : 15\,000\,000 em relação ao astro real. Sabe-se que o raio da Lua pode ser considerado, aproximadamente, 1\,800 km.
+
+Qual a relação entre o volume de água gasto pelo segundo aluno e pelo primeiro?
+
+\begin{enumerate}[label=\Alph*)]
+  \item Entre 0\% e 10\%.
+  \item Entre 20\% e 30\%.
+  \item Entre 40\% e 50\%.
+  \item Entre 60\% e 70\%.
+  \item Entre 80\% e 90\%.
+\end{enumerate}
+\label{qe19}
+\end{blocoquestao}
+
+% ===== Questão 20 - [Somos/04/2023] - Questão 170 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q170/04/2023]}}\label{qs20}
+\begin{center}
+  \includegraphics[width=7.4cm]{figuras/Somos-04-2023-q170-enunciado.png}
+\end{center}
+
+A xícara representada, com forma aproximada de uma semiesfera, tem capacidade de 200 mL.
+
+Considerando $\pi$ = 3, a medida da altura H, em centímetro, que vai da base da xícara até o topo, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10.
+  \item 20.
+  \item $\sqrt[3]{50}$.
+  \item $\sqrt[3]{100}$.
+  \item $2\sqrt[3]{100}$.
+\end{enumerate}
+\label{qe20}
+\end{blocoquestao}
+
+% ===== Questão 21 - [SAS/02/2023] - Questão 151 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q151/02/2023]}}\label{qs21}
+Um artesão fabrica e comercializa globos terrestres de madeira, os quais são esferas. Ele pinta a superfície dos globos com dois tipos de tinta: A e B. O tipo A é usado para pintar a parte correspondente à água, que representa 70\% da superfície total de um globo, e o tipo B é usado para pintar a parte restante. Nesses globos, a representação da Linha do Equador – maior circunferência traçada sobre a superfície de um globo – possui 3{,}14 dm de comprimento.
+
+Considere $\pi$ = 3{,}14.
+
+A área de cada globo fabricado a ser pintada com a tinta do tipo B, em dm$^{2}$, vale
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}157.
+  \item 0{,}366.
+  \item 0{,}942.
+  \item 1{,}884.
+  \item 2{,}198.
+\end{enumerate}
+\label{qe21}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 22 - [SAS/03/2023] - Questão 149 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q149/03/2023]}}\label{qs22}
+Bolinhas de gude são pequenas esferas produzidas de sucata de vidro. Esse material é derretido em fornos cilíndricos a cerca de 1\,300 °C de temperatura. Após a fundição, o vidro derretido é disposto em recipientes arredondados, os quais ficam se movendo para moldar as bolinhas no formato esférico.
+
+Uma pequena fábrica de bolinhas de gude dispõe de um forno cilíndrico de 20 cm de raio da base e 50 cm de altura para produzir bolinhas de gude com 2 cm de diâmetro. Utilize 3 como aproximação de $\pi$.
+
+No máximo, quantas bolinhas de gude podem ser produzidas em cada utilização do forno?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1\,875
+  \item 5\,000
+  \item 15\,000
+  \item 30\,000
+  \item 60\,000
+\end{enumerate}
+\label{qe22}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 23 - [SAS/04/2023] - Questão 165 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q165/04/2023]}}\label{qs23}
+Durante a reforma de um museu histórico-geográfico, a equipe de curadoria responsável pela instituição decidiu projetar um grande globo terrestre, que será posicionado no corredor de entrada do museu. A estrutura esférica será construída de forma oca, com folhas de metal galvanizado que custam R\$ 80{,}00 por metro quadrado. A esfera será encaixada em uma haste vertical fixa no chão, distando 1 m das margens superior e inferior, as quais são medidas das bordas do globo até as extremidades da haste, conforme ilustrado na figura.
+
+\begin{center}
+  \includegraphics[width=4.6cm]{figuras/SAS-04-2023-q165-enunciado.png}
+\end{center}
+
+A empresa responsável por confeccionar a esfera sugeriu cinco opções de tamanhos predefinidos, com base em seus raios, sendo todas compatíveis com a largura do corredor de entrada, permitindo a circulação adequada dos visitantes.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+ & \textbf{Opção I} & \textbf{Opção II} & \textbf{Opção III} & \textbf{Opção IV} & \textbf{Opção V} \\ \hline
+\textbf{Raio} & 1{,}0 m & 1{,}5 m & 2{,}0 m & 2{,}5 m & 3{,}0 m \\ \hline
+\end{tabular}
+\end{center}
+
+Os curadores do museu desejam escolher a opção que apresenta as maiores dimensões possíveis, desde que o gasto com as folhas de metal não ultrapasse o orçamento de R\$ 7\,000{,}00. Além disso, a altura total da estrutura não deve ultrapassar a altura do corredor de entrada do museu, que mede 6{,}5 m.
+
+Utilize 3 como aproximação para $\pi$.
+
+A opção de globo a ser escolhida pelos curadores deve ser a
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe23}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 24 - [Poliedro/05/2022] - Questão 143 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q143/05/2022]}}\label{qs24}
+Durante a comemoração de Dia das Crianças na área de lazer de um condomínio, um monitor infantil entretém 30 crianças com bexigas que ele enche com água até que elas adquiram a forma de esferas com 5 cm de raio. Para enchê-las, o monitor utiliza uma mangueira com vazão constante de 5 L/min. Considere que cada criança recebe 10 balões. Além disso, despreze quaisquer perdas no processo de enchimento das bexigas e adote $\pi=3$.
+
+O tempo, em minuto, necessário para encher todos os balões entregues para as crianças é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 30.
+  \item 60.
+  \item 90.
+  \item 120.
+  \item 180.
+\end{enumerate}
+\label{qe24}
+\end{blocoquestao}
+% ===== Questão 25 - [SAS/02/2022] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q142/02/2022]}}\label{qs25}
+Uma metalúrgica resolveu compor uma nova liga metálica. Para isso, duas esferas metálicas de 12 cm de diâmetro e de materiais distintos serão aquecidas até o completo derretimento, depois misturadas e, em seguida, colocadas em um recipiente no formato desejado para esfriarem e se solidificarem novamente. O formato desejado para a liga metálica formada é o de um cilindro circular reto com raio da base igual ao das esferas usadas para a composição da liga.
+
+Com base nessas informações, qual deve ser a altura do recipiente utilizado para acomodar a liga metálica formada?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12 cm
+  \item 16 cm
+  \item 24 cm
+  \item 32 cm
+  \item 48 cm
+\end{enumerate}
+\label{qe25}
+\end{blocoquestao}
+
+% ===== Questão 26 - [SAS/06/2022] - Questão 144 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q144/06/2022]}}\label{qs26}
+Uma cooperativa de produtores de soja instalará quatro novos silos idênticos, a fim de aumentar a capacidade de estocagem de seus cooperados. Cada silo será formado pela justaposição de uma semiesfera e de um cilindro sem uma das bases, conforme mostrado na figura a seguir.
+
+\begin{center}
+  \includegraphics[width=4.2cm]{figuras/SAS-06-2022-q144-enunciado.png}
+\end{center}
+
+Considere que o diâmetro e a altura do cilindro que forma cada silo medem, respectivamente, 8 m e 15 m. Utilize 3 como valor aproximado para $\pi$ e 1{,}4 como valor aproximado para $\sqrt{2}$.
+
+Dessa forma, o aumento na capacidade de estocagem dessa cooperativa será, em m$^{3}$, de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 512.
+  \item 976.
+  \item 1\,024.
+  \item 2\,880.
+  \item 3\,392.
+\end{enumerate}
+\label{qe26}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 27 - [Poliedro/05/2021] - Questão 149 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q149/05/2021]}}\label{qs27}
+Uma loja de utensílios domésticos vende saboneteiras de acrílico por R\$ 30{,}00 a unidade. Cada peça é composta de duas partes distintas: uma vasilha semiesférica e uma tampa circular com o mesmo raio da vasilha, conforme mostrado na figura.
+
+\begin{center}
+  \includegraphics[width=4.5cm]{figuras/Poliedro-05-2021-q149-enunciado.png}
+\end{center}
+
+O gerente da loja decidiu vender também as duas partes da saboneteira separadamente e, para isso, ele precisa calcular os preços individuais de cada parte de acordo com os seguintes critérios:
+\begin{enumerate}[label=\Roman*.]
+\item O preço da saboneteira completa deve ser dividido em duas partes proporcionais às áreas superficiais da semiesfera e do círculo que dão forma, respectivamente, à vasilha e à tampa.
+\item Após realizar a divisão citada no primeiro critério, devem ser adicionados R\$ 2{,}00 a cada um dos valores obtidos para que, assim, os preços individuais das duas partes sejam definidos.
+\end{enumerate}
+
+Com base nessas informações, se um cliente da loja quiser comprar apenas a tampa da saboneteira, ele deverá pagar a quantia, em real, de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10{,}00.
+  \item 12{,}00.
+  \item 17{,}00.
+  \item 20{,}00.
+  \item 22{,}00.
+\end{enumerate}
+\label{qe27}
+\end{blocoquestao}
+% ===== Questão 28 - [Somos/03/2021] - Questão 151 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q151/03/2021]}}\label{qs28}
+Uma empresa de bombas de sal de banho produz seus produtos em formato esférico, 100\% sólido, com diâmetro igual a 6 cm. Para economizar material e produzir de forma mais barata, a empresa vai começar a manufaturar bombas de sal de banho de mesmo diâmetro, mas com uma esfera oca no interior, de modo a reduzir 40\% do material utilizado.
+
+Inicialmente eles produziram uma bomba de sal de banho com uma esfera interna oca de diâmetro igual a 20 mm.
+
+Considere $\pi=3$.
+
+Para alcançar seu objetivo, a empresa precisa
+
+\begin{enumerate}[label=\Alph*)]
+  \item aumentar o diâmetro da esfera oca, pois ainda falta retirar 39{,}2 cm$^3$ de material.
+  \item aumentar o diâmetro da esfera oca, pois ainda falta retirar 117{,}6 cm$^3$ de material.
+  \item aumentar o diâmetro da esfera oca, pois ainda falta retirar 313{,}6 cm$^3$ de material.
+  \item diminuir o diâmetro da esfera oca, pois retirou-se um excesso de 1{,}2 cm$^3$ de material.
+  \item diminuir o diâmetro da esfera oca, pois retirou-se um excesso de 4{,}8 cm$^3$ de material.
+\end{enumerate}
+\label{qe28}
+\end{blocoquestao}
+% ===== Questão 29 - [SAS/06/2021] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q163/06/2021]}}\label{qs29}
+Uma pessoa deseja construir uma pista de minigolfe adaptada no quintal de sua casa. O buraco para a bola será revestido com um cano de PVC de formato cilíndrico circular reto. Essa pessoa deseja que, com a bola de golfe centralizada no fundo do buraco e vista de cima, a distância horizontal mínima entre a superfície da bola e a superfície lateral interna do buraco seja de 33 mm. Para fazer o revestimento do buraco, ela dispõe de cinco peças de PVC, todas elas cilíndricas e de mesma altura, porém com diâmetros diferentes, conforme descrito na tabela a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Peça} & \textbf{Diâmetro interno} \\ \hline
+1 & 75 mm \\ \hline
+2 & 87 mm \\ \hline
+3 & 108 mm \\ \hline
+4 & 117 mm \\ \hline
+5 & 150 mm \\ \hline
+\end{tabular}
+\end{center}
+
+Considere que uma bola de golfe tem a superfície perfeitamente lisa e esférica, com área de $1\,764\pi$ mm$^2$.
+
+A peça de menor diâmetro que atende ao objetivo dessa pessoa é a de número
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 2.
+  \item 3.
+  \item 4.
+  \item 5.
+\end{enumerate}
+\label{qe29}
+\end{blocoquestao}
+% ===== Questão 30 - [SAS/02/2020] - Questão 153 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q153/02/2020]}}\label{qs30}
+Certo enfeite é formado por uma série de cascas esféricas inseridas, sem folga, umas dentro das outras, da maior casca até uma esfera maciça, menor que todas as cascas. Cada casca pode ser dividida em dois hemisférios encaixáveis.
+
+Sabendo que todas as cascas esféricas possuem 12 mm de espessura e que o diâmetro externo da maior delas mede 15 cm, o raio da esfera interna ao enfeite mede, em milímetro,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3.
+  \item 6.
+  \item 15.
+  \item 18.
+  \item 27.
+\end{enumerate}
+\label{qe30}
+\end{blocoquestao}
+% ===== Questão 31 - [SAS/03/2020] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q150/03/2020]}}\label{qs31}
+Uma empresa farmacêutica produz cápsulas em gel de um medicamento. As cápsulas possuem uma parte central em formato de cilindro circular reto com 12 mm de altura e, em cada base desse cilindro, acopla-se uma semiesfera com 3 mm de raio. A figura a seguir representa uma seção longitudinal de uma dessas cápsulas.
+
+\begin{center}
+  \includegraphics[width=0.25\linewidth]{figuras/SAS-03-2020-q150-enunciado.png}
+\end{center}
+
+Uma nova proposta de formato para esse medicamento prevê um modelo apenas cilíndrico, com raio da base de medida 4 mm, preservando-se o volume da cápsula original.
+
+A altura, em milímetro, da nova embalagem proposta para esse medicamento deve ser
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6{,}75.
+  \item 9{,}00.
+  \item 11{,}25.
+  \item 13{,}50.
+  \item 16{,}00.
+\end{enumerate}
+\label{qe31}
+\end{blocoquestao}
+% ===== Questão 32 - [SAS/04/2020] - Questão 138 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q138/04/2020]}}\label{qs32}
+Atualmente, a estrutura de uma bola de tênis é composta de um núcleo, feito a partir de uma mistura à base de borracha, coberto por um material têxtil que se trata, normalmente, de uma mistura de lã e náilon, camada conhecida como feltro.
+
+De acordo com a Confederação Brasileira de Tênis -- CBT, entidade que regulamenta a prática do esporte no Brasil, uma bola de tênis deve atender às seguintes especificações referentes ao diâmetro e à espessura do material têxtil utilizado para cobrir a bola:
+
+-- O diâmetro de uma bola de tênis deve ser de 60 mm a 90 mm;
+
+-- O feltro deve possuir uma espessura de 0{,}5 mm a 5 mm.
+\begin{flushright}\footnotesize Disponível em: http://www.sbrt.ibict.br. Acesso em: 27 dez. 2019. (adaptado)\end{flushright}
+
+Um fabricante recebeu uma encomenda para a confecção de 10 bolas de tênis, com diâmetro de 60 mm e espessura do feltro de 5 mm.
+
+Considere $\pi = 3$.
+
+O volume mínimo, em cm$^3$, de material têxtil que o fabricante precisará para confeccionar todas as bolas encomendadas é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 455{,}0.
+  \item 625{,}0.
+  \item 1,080{,}0.
+  \item 1,705{,}0.
+  \item 4,550{,}0.
+\end{enumerate}
+\label{qe32}
+\end{blocoquestao}
+% ===== Questão 33 - [SAS/05/2020] - Questão 153 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q153/05/2020]}}\label{qs33}
+Pesquisadores holandeses desenvolveram um robô que consegue, em grupo, mapear redes subterrâneas de tubulação e detectar vazamentos e bloqueios nos encanamentos. Esses robôs encanadores, que atuam em verdadeiros enxames, têm o formato e o tamanho de uma bola de golfe e possuem microprocessador, sensor, placas de memória e bateria.
+
+\begin{flushright}\footnotesize Disponível em: https://www.uol.com.br. Acesso em: 6 mar. 2020. (adaptado)\end{flushright}
+
+Considere que, para a realização de um teste de eficiência, serão utilizados robôs encanadores com área superficial igual a 75 cm$^2$.
+
+Utilize 3 como aproximação para $\pi$.
+
+O diâmetro mínimo, em cm, da tubulação em que esses robôs poderão ser inseridos é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2{,}50.
+  \item 5{,}00.
+  \item 6{,}25.
+  \item 10{,}00.
+  \item 25{,}00.
+\end{enumerate}
+\label{qe33}
+\end{blocoquestao}
+% ===== Questão 34 - [SAS/05/2020] - Questão 162 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q162/05/2020]}}\label{qs34}
+Determinada empresa confecciona recipientes de vidro semelhantes ao apresentado na figura 1, cujo projeto simplificado de fabricação está ilustrado na figura 2, ambas a seguir.
+
+\begin{center}
+  \includegraphics[width=0.3\linewidth]{figuras/SAS-05-2020-q162-enunciado1.png}
+\end{center}
+\begin{center}
+  \includegraphics[width=0.42\linewidth]{figuras/SAS-05-2020-q162-enunciado2.png}
+\end{center}
+
+Conforme o projeto de fabricação, cada recipiente é obtido a partir de uma semiesfera, de raio R, cortada por um plano ($\alpha$) paralelo ao Equador. A altura do corte determina o raio (r) da calota esférica -- que deverá ser retirada da semiesfera para formar o fundo do recipiente -- e a profundidade (h) dele.
+
+Considere que um determinado recipiente será construído a partir de uma semiesfera de raio medindo 13 cm e que o raio da calota esférica a ser retirada mede 5 cm.
+
+A profundidade, em cm, desse recipiente é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5.
+  \item 8.
+  \item 12.
+  \item 13.
+  \item 18.
+\end{enumerate}
+\label{qe34}
+\end{blocoquestao}
+% ===== Questão 35 - [SAS/06/2020] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q136/06/2020]}}\label{qs35}
+O Minor Planet Center, com sede em Washington, anunciou recentemente que, há cerca de três anos, uma segunda lua orbita a Terra. Porém, embora haja uma grande euforia diante dessa descoberta, é importante ter em mente que esse novo satélite natural não é tão impressionante quanto a nossa já conhecida Lua. E não o é por duas razões: porque, de acordo com as medições feitas pelos astrofísicos, trata-se de uma minilua, com cerca de seis metros de diâmetro, e porque é possível que não fique conosco por muito tempo.
+
+\begin{flushright}\footnotesize Disponível em: https://www.bbc.com. Acesso em: 20 abr. 2020. (adaptado)\end{flushright}
+
+Considere que a Lua possua raio de, aproximadamente, 1,737 quilômetros e que os dois corpos, a minilua e a Lua, sejam geometricamente semelhantes.
+
+A razão entre o volume desse novo satélite natural e o da nossa Lua
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{1}{578}$
+  \item $\dfrac{1}{1,734}$
+  \item $\dfrac{1}{3,468}$
+  \item $\left(\dfrac{1}{289,500}\right)^3$
+  \item $\left(\dfrac{1}{579,000}\right)^3$
+\end{enumerate}
+\label{qe35}
+\end{blocoquestao}
+% ===== Questão 36 - [Poliedro/01/2019] - Questão 54 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q54/01/2019]}}\label{qs36}
+Um projeto de sustentabilidade inovador criado por uma \textit{startup} inglesa consiste em comercializar água em embalagens esféricas. Para isso, a água é envolvida por uma membrana feita de um extrato natural de algas marinhas. Para beber a água dessa embalagem, basta furar a membrana esférica que a envolve. O projeto é sustentável porque, depois de beber a água, o consumidor pode até comer a membrana, e, mesmo que seja descartada, a membrana é altamente biodegradável.
+
+Considere que uma empresa brasileira deseje comercializar água em embalagens esféricas com capacidade para armazenar meio litro de água cada uma. Dessa forma, desprezando a espessura da membrana e considerando que $\pi \cong 3$, o diâmetro da embalagem deve ser, aproximadamente, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2{,}5 cm.
+  \item 5 cm.
+  \item 10 cm.
+  \item 12{,}5 cm.
+  \item 25 cm.
+\end{enumerate}
+\label{qe36}
+\end{blocoquestao}
+% ===== Questão 37 - [Poliedro/01/2019] - Questão 56 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q56/01/2019]}}\label{qs37}
+Um agricultor resolveu implantar um reservatório de água esférico em seu sítio e, para isso, contratou um engenheiro. A imagem a seguir demonstra o reservatório, cujo centro O está alinhado com as direções em que foram instaladas duas vigas de sustentação, com 9 m de comprimento cada, a fim de garantir que a estrutura permaneça imóvel. De acordo com o projeto elaborado pelo engenheiro, cada uma dessas duas vigas, as quais se encontram em posições opostas em relação ao reservatório, forma um ângulo de 30° com o solo horizontal e plano. Considere desprezível a espessura das paredes do reservatório e que este encontra-se totalmente cheio de água.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/Poliedro-01-2019-q56-enunciado.png}
+\end{center}
+
+Sabe-se que o consumo médio mensal de água do sítio é de 81 m$^3$ e que a propriedade não conta com outras fontes de abastecimento para esse recurso. Considere, ainda, $\pi = 3$.
+
+Caso não seja reabastecido até que finde toda a água em seu interior, por quantos anos, no máximo, o novo reservatório terá água?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1
+  \item 3
+  \item 4
+  \item 12
+  \item 24
+\end{enumerate}
+\label{qe37}
+\end{blocoquestao}
+% ===== Questão 38 - [SAS/01/2019] - Questão 174 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q174/01/2019]}}\label{qs38}
+Um balão esférico de raio R, cheio de hélio, seria utilizado para enfeitar uma festa. Devido ao tamanho do balão, a organizadora decidiu alterar o modelo e a quantidade dele, mantendo o volume total de hélio utilizado. As opções que a organizadora tinha à sua disposição eram:
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Opção} & \textbf{Raio do balão} & \textbf{Número de balões} \\ \hline
+I & 50\% de R & 4 \\ \hline
+II & 50\% de R & 8 \\ \hline
+III & 25\% de R & 16 \\ \hline
+IV & 25\% de R & 32 \\ \hline
+V & 20\% de R & 64 \\ \hline
+\end{tabular}
+\end{center}
+
+Após analisar as informações, desprezando a espessura do material dos balões, a organizadora verificou que suas necessidades seriam atendidas unicamente pela opção
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe38}
+\end{blocoquestao}
+% ===== Questão 39 - [SAS/03/2019] - Questão 151 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q151/03/2019]}}\label{qs39}
+As lâmpadas conhecidas como LED \textit{flame} são produzidas utilizando LED com cores quentes para simular chamas. Diferente das lâmpadas mais comuns em forma de bulbo, as lâmpadas com efeito de chama são comumente encontradas em formato cilíndrico e com uma ponta semiesférica.
+
+\begin{center}
+  \includegraphics[width=0.2\linewidth]{figuras/SAS-03-2019-q151-enunciado.png}
+\end{center}
+
+Retirando-se o soquete, ou suporte roscado, a lâmpada da imagem possui 16 cm de comprimento e 6 cm de diâmetro.
+
+Considere 3 como aproximação para o valor de $\pi$ e que a cada 5 cm$^3$ da lâmpada são armazenados três LEDs.
+
+Dentro dessa lâmpada há um total de LEDs igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 211.
+  \item 243.
+  \item 276.
+  \item 324.
+  \item 405.
+\end{enumerate}
+\label{qe39}
+\end{blocoquestao}
+% ===== Questão 40 - [SAS/04/2019] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q179/04/2019]}}\label{qs40}
+Chama-se VirtuSphere a máquina com a qual a VirtuSphere Inc. pretende proporcionar uma possível experiência de realidade virtual sem precedentes. A esfera, com três metros de diâmetro e trezentos quilos de massa, é construída em plástico, dotada de numerosos sensores e apoiada a uma plataforma especial que permite a quem está dentro dela caminhar (ou correr) em qualquer direção e a qualquer velocidade.
+
+\begin{flushright}\footnotesize Disponível em: https://daily.wired.it. Acesso em: 25 fev. 2019.\end{flushright}
+
+Considere 3 como aproximação para o valor de $\pi$.
+
+A razão entre a área superficial da esfera, em m$^2$, e a sua massa, em quilograma, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{3}{100}$
+  \item $\dfrac{9}{25}$
+  \item $\dfrac{9}{100}$
+  \item $\dfrac{9}{200}$
+  \item $\dfrac{9}{400}$
+\end{enumerate}
+\label{qe40}
+\end{blocoquestao}
+% ===== Questão 41 - [SAS/02/2018] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q155/02/2018]}}\label{qs41}
+Um objeto maciço com 54,000 cm\textsuperscript{3} de volume será transportado em uma caixa cúbica com 40 cm de aresta. Para evitar danos à mercadoria, a transportadora preencheu o espaço livre da caixa com bolinhas de isopor de 1 cm de diâmetro. Devido ao formato esférico, as bolinhas ocuparam apenas 93\% do espaço livre no interior da caixa.
+
+Considere 3 como aproximação para $\pi$.
+
+O número de bolinhas de isopor que a transportadora utilizou para preencher a caixa foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6,200.
+  \item 9,300.
+  \item 10,000.
+  \item 18,600.
+  \item 20,000.
+\end{enumerate}
+\label{qe41}
+\end{blocoquestao}
+% ===== Questão 42 - [SAS/03/2018] - Questão 157 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q157/03/2018]}}\label{qs42}
+O manto terrestre é reconhecidamente a maior camada da Terra, com maior volume, massa e extensão, sendo composto por rochas em estado pastoso ou fluido.
+
+O manto terrestre representa a camada intermediária da Terra, posicionando-se acima do núcleo interno e abaixo da crosta terrestre. [...]
+
+\begin{center}
+  \includegraphics[width=0.4\linewidth]{figuras/SAS-03-2018-q157-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize PENA, Rodolfo F. A. Manto terrestre. \textit{Mundo Educação}. Disponível em: http://mundoeducacao.bol.uol.com.br. Acesso em: 4 mar. 2018. (adaptado)\end{flushright}
+
+Considere que a Terra tem formato esférico e que $R$ e $r$ representam, respectivamente, os raios externo e interno da região que delimita o manto terrestre.
+
+A expressão que permite estimar o volume do manto terrestre é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{4\pi}{3}(R-r)^3$
+  \item $\dfrac{4\pi}{3}(R^3-r^3)$
+  \item $4\pi(R^3-r^3)$
+  \item $4\pi(R^2-r^2)$
+  \item $4\pi(R-r)^2$
+\end{enumerate}
+\label{qe42}
+\end{blocoquestao}
+% ===== Questão 43 - [SAS/04/2018] - Questão 138 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q138/04/2018]}}\label{qs43}
+A Terra é um ponto quase invisível quando comparada ao tamanho do Sol, o qual tem o diâmetro igual a 1,390,000 km, enquanto o diâmetro da Terra é aproximadamente 110 vezes menor. Considere que a Terra e o Sol têm formato perfeitamente esférico.
+
+A razão entre o volume da Terra e o volume do Sol, nessa ordem, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{1}{1,331,000}$
+  \item $\dfrac{1}{12,100}$
+  \item $\dfrac{1}{110}$
+  \item 12,100
+  \item 1,331,000
+\end{enumerate}
+\label{qe43}
+\end{blocoquestao}
+% ===== Questão 44 - [SAS/04/2018] - Questão 156 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q156/04/2018]}}\label{qs44}
+Uma indústria fabrica esferas de cristal e utiliza tubos em forma de cilindro equilátero para estocá-las. A esfera tem diâmetro igual à altura do cilindro, ficando perfeitamente inscrita, como se observa na figura.
+
+\begin{center}
+  \includegraphics[width=0.2\linewidth]{figuras/SAS-04-2018-q156-enunciado.png}
+\end{center}
+
+A indústria passou a utilizar o espaço vazio nos tubos para armazenar esferas de cristal menores que possam ser colocadas de modo a tocar o fundo (ou a tampa) do tubo, sua parede lateral e a esfera maior.
+
+A medida máxima do raio da esfera menor é expressa, em função do raio $R$ da esfera maior, por
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{(\sqrt{2}-1)\cdot R}{3}$
+  \item $(3-2\sqrt{2})\cdot R$
+  \item $\dfrac{R}{4}$
+  \item $\dfrac{2(\sqrt{2}-1)\cdot R}{3}$
+  \item $(\sqrt{2}-1)\cdot R$
+\end{enumerate}
+\label{qe44}
+\end{blocoquestao}
+% ===== Questão 45 - [SAS/02/2017] - Questão 118 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q118/02/2017]}}\label{qs45}
+A luminária de vidro representada a seguir foi obtida por meio de um corte esférico em sua superfície.
+
+\begin{center}
+  \includegraphics[width=0.25\linewidth]{figuras/SAS-02-2017-q118-enunciado.png}
+\end{center}
+
+A área total da esfera que gerou a luminária é $400\pi$ cm$^2$, enquanto a distância da lâmpada (colocada no centro da esfera) até a seção circular feita na esfera corresponde a 8 cm.
+
+Qual a área da seção circular correspondente ao corte na esfera?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $100\pi$ cm$^2$
+  \item $64\pi$ cm$^2$
+  \item $36\pi$ cm$^2$
+  \item $20\pi$ cm$^2$
+  \item $12\pi$ cm$^2$
+\end{enumerate}
+\label{qe45}
+\end{blocoquestao}
+% ===== Questão 46 - [SAS/02/2017] - Questão 123 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q123/02/2017]}}\label{qs46}
+O diâmetro médio da Terra e de algumas porções de água do planeta, bem como seus respectivos volumes, estão representados a seguir.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/SAS-02-2017-q123-enunciado.png}
+\end{center}
+
+De acordo com as informações da imagem, o volume da Terra é cerca de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 31 vezes o volume da água doce do planeta.
+  \item $31^3$ vezes o volume da água doce superficial.
+  \item 219 vezes o volume da água doce superficial.
+  \item $219^3$ vezes o volume da água doce superficial.
+  \item $219^3$ vezes o volume da água doce do planeta.
+\end{enumerate}
+\label{qe46}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Esfera}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & C & 2 & D & 3 & C & 4 & A & 5 & B \\ \cline{1-10}
+6 & D & 7 & B & 8 & B & 9 & D & 10 & B \\ \cline{1-10}
+11 & D & 12 & D & 13 & C & 14 & C & 15 & B \\ \cline{1-10}
+16 & D & 17 & B & 18 & C & 19 & B & 20 & D \\ \cline{1-10}
+21 & C & 22 & C & 23 & C & 24 & A & 25 & B \\ \cline{1-10}
+26 & E & 27 & B & 28 & A & 29 & C & 30 & A \\ \cline{1-10}
+31 & B & 32 & A & 33 & B & 34 & C & 35 & E \\ \cline{1-10}
+36 & C & 37 & B & 38 & B & 39 & B & 40 & C \\ \cline{1-10}
+41 & D & 42 & B & 43 & A & 44 & B & 45 & C \\ \cline{1-10}
+46 & D \\ \cline{1-2}
+\end{longtable}
+
+
+\end{document}

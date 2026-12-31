@@ -1,0 +1,1612 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Divisão Proporcional - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Bernoulli/01/2026] - Questão 138 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q138/01/2026]}}\label{qs1}
+Três crianças, cujas idades são 6, 7 e 8 anos, estavam participando de uma gincana de Páscoa em que deveriam realizar uma ``caça ao tesouro'' em busca de ovos de chocolate. Elas encontraram um total de 146 ovos, sendo que a quantidade de ovos encontrados por cada uma delas foi inversamente proporcional às suas idades.
+
+Dessa maneira, a quantidade de ovos de chocolate encontrados pela criança mais nova foi igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 18.
+  \item 24.
+  \item 42.
+  \item 56.
+  \item 73.
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [Bernoulli/01/2026] - Questão 146 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q146/01/2026]}}\label{qs2}
+De acordo com um projeto, as quantidades de latas de areia, cimento e brita a serem utilizadas em uma construção são diretamente proporcionais a 6, 3 e 2, respectivamente. Para essa obra, será gasto um total de 330 latas de material de construção, envolvendo apenas os três tipos de materiais indicados.
+
+De acordo com as informações, o total de latas de cimento utilizadas nessa construção será igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 30.
+  \item 60.
+  \item 90.
+  \item 110.
+  \item 180.
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+
+% ===== Questão 3 - [Bernoulli/01/2026] - Questão 149 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q149/01/2026]}}\label{qs3}
+Artur, Breno e Carlos são atletas e estão buscando atingir a quantidade ideal de ingestão diária de proteínas, compraram juntos um pote de 1\,800 g de suplemento alimentar. Eles decidiram dividir o consumo desse pote em doses diárias inversamente proporcionais à quantidade de proteína que cada um já obtém em sua alimentação regular. O quadro a seguir apresenta a ingestão diária de proteína de cada atleta em sua dieta atual (sem o uso do suplemento):
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Atleta} & \textbf{Quantidade habitual de proteína por dia (g)} \\ \hline
+Artur & 60 \\ \hline
+Breno & 40 \\ \hline
+Carlos & 30 \\ \hline
+\end{tabular}
+\end{center}
+
+Seguindo a regra de proporcionalidade estabelecida, o atleta, entre os integrantes desse grupo, que apresenta a menor ingestão habitual de proteína deverá tomar uma dose diária de 40 g do suplemento alimentar.
+
+Considerando que os atletas cumpriram o previsto, esse pote de suplemento será suficiente para suprir a dose diária dos três simultaneamente durante quantos dias?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10
+  \item 13
+  \item 20
+  \item 25
+  \item 36
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+
+% ===== Questão 4 - [Bernoulli/01/2026] - Questão 168 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q168/01/2026]}}\label{qs4}
+A prefeitura de uma cidade destinará parte do orçamento da Secretaria de Educação para a reforma de cinco escolas municipais (I, II, III, IV, V). O valor será distribuído de forma diretamente proporcional ao número total de alunos de cada escola. O quadro a seguir apresenta a quantidade de estudantes matriculados nos três turnos nessas instituições de ensino:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Turno $\backslash$ Escola} & \textbf{I} & \textbf{II} & \textbf{III} & \textbf{IV} & \textbf{V} \\ \hline
+\textbf{Manhã} & 320 & 310 & 345 & 330 & 315 \\ \hline
+\textbf{Tarde} & 230 & 280 & 230 & 250 & 230 \\ \hline
+\textbf{Noite} & 150 & 130 & 155 & 160 & 165 \\ \hline
+\end{tabular}
+\end{center}
+
+A escola, entre as apresentadas, que vai receber a maior verba para reformas é a
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+
+% ===== Questão 5 - [Bernoulli/07/2026] - Questão 174 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q174/07/2026]}}\label{qs5}
+O uso de estandartes é uma característica de diversas manifestações culturais, como as agremiações esportivas e os blocos carnavalescos. Na criação da decoração de um estandarte para um bloco carnavalesco, foi utilizado um painel de 3 metros de altura que foi dividido em quatro partes. Cada uma dessas partes trazia símbolos diversos, que representavam as quatro famílias que fundaram o bloco (I, II, III e IV), sendo que suas alturas eram diretamente proporcionais a 7, 6, 4 e 3, respectivamente. O esquema simplificado desse estandarte está apresentado na figura a seguir:
+
+\begin{center}
+  \includegraphics[width=4.0cm]{figuras/Bernoulli-07-2026-q174-enunciado.png}
+\end{center}
+
+A altura, em centímetro, da maior parte desse painel, entre as quatro partes, é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 75
+  \item 90
+  \item 105
+  \item 135
+  \item 150
+\end{enumerate}
+\label{qe5}
+\end{blocoquestao}
+
+% ===== Questão 6 - [Bernoulli/08/2026] - Questão 176 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q176/08/2026]}}\label{qs6}
+Em uma competição entre três goleiros de um clube, eles devem defender o mesmo número de penalidades. Ao término da competição, o clube dividirá R\$ 1\,134{,}00 entre os três, em partes inversamente proporcionais à quantidade de penalidades não defendidas por cada um. Sabe-se que o goleiro I sofreu três gols, o goleiro II sofreu seis gols e o goleiro III sofreu sete gols.
+
+De acordo com as informações, os valores recebidos pelos goleiros I, II e III, nessa ordem, em real, são iguais a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 252, 294 e 588.
+  \item 588, 294 e 252.
+  \item 226, 452 e 456.
+  \item 456, 452 e 226.
+  \item 378, 378 e 378.
+\end{enumerate}
+\label{qe6}
+\end{blocoquestao}
+
+% ===== Questão 7 - [Poliedro/02/2026] - Questão 157 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q157/02/2026]}}\label{qs7}
+No último mês, a folha de pagamento dos funcionários de um restaurante somou um total de R\$ 30\,000,00, sendo que um quarto desse valor foi destinado ao pagamento de cinco garçons temporários que trabalharam no local nesse período. Como esses profissionais eram escalados conforme a demanda de trabalho, o número total de dias trabalhados em um mês variou entre eles, como mostra o quadro a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Garçom} & \textbf{Número de dias trabalhados} \\ \hline
+I & 5 \\ \hline
+II & 3 \\ \hline
+III & 2 \\ \hline
+IV & 6 \\ \hline
+V & 4 \\ \hline
+\end{tabular}
+\end{center}
+
+Sabe-se que as frações dos valores que cada garçom temporário recebeu são diretamente proporcionais aos respectivos números de dias trabalhados.
+
+Com relação ao valor médio, em real, pago a esses cinco profissionais, quantos reais a mais o garçom temporário mais bem pago recebeu?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 375,00
+  \item 750,00
+  \item 1\,000,00
+  \item 1\,125,00
+  \item 1\,500,00
+\end{enumerate}
+\label{qe7}
+\end{blocoquestao}
+
+% ===== Questão 8 - [Poliedro/04/2026] - Questão 144 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q144/04/2026]}}\label{qs8}
+O andar térreo de um edifício comercial é composto de três lojas: uma agência de turismo, uma barbearia e uma cafeteria, todas locatárias dos respectivos espaços. Entre tais estabelecimentos, que ocupam salas de tamanhos distintos, a circulação diária de pessoas é bem variada, o que influencia nos gastos com a manutenção do edifício e em outras despesas, como água e energia elétrica. Pensando nisso, o proprietário do edifício estipulou coeficientes de circulação para classificar as lojas de acordo com o número médio de visitantes que elas costumam atrair, por meio de valores inteiros que vão de 1 (menor circulação de pessoas) a 3 (maior circulação de pessoas). Desse modo, ele dividiu o aluguel mensal total do andar térreo, que é de R\$ 13\,200,00, de maneira diretamente proporcional a um ``fator de uso'' dado, para cada estabelecimento, pelo produto entre a área da sala e o coeficiente de circulação. O quadro a seguir apresenta as informações a respeito das três lojas que formam o térreo do edifício.
+
+\begin{center}
+\begin{tabular}{|l|c|c|}
+\hline
+\textbf{Loja} & \textbf{Área da sala (m$^2$)} & \textbf{Coeficiente de circulação} \\ \hline
+Agência de turismo & 120 & 1 \\ \hline
+Barbearia & 40 & 2 \\ \hline
+Cafeteria & 80 & 3 \\ \hline
+\end{tabular}
+\end{center}
+
+O valor, em real, do aluguel pago mensalmente pela loja que tem a maior área no andar térreo desse prédio é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2\,200.
+  \item 3\,600.
+  \item 4\,400.
+  \item 6\,600.
+  \item 7\,200.
+\end{enumerate}
+\label{qe8}
+\end{blocoquestao}
+
+% ===== Questão 9 - [Somos/02/2026] - Questão 172 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q172/02/2026]}}\label{qs9}
+Três amigos resolveram se tornar sócios e abriram uma empresa da seguinte forma:
+\begin{itemize}
+  \item Sócio 1: investiu R\$ 80\,000,00;
+  \item Sócio 2: investiu R\$ 140\,000,00;
+  \item Sócio 3: investiu R\$ 100\,000,00.
+\end{itemize}
+
+Ao final de um ano, a empresa obteve um lucro de R\$ 96\,000,00, dividido de forma diretamente proporcional ao que cada um investiu inicialmente. Antes de abrirem a sociedade, o sócio 1 pegou R\$ 7\,000,00 emprestados com o sócio 2, quantia que seria devolvida sem juros após a divisão dos lucros.
+
+Após ser paga a dívida, o valor do lucro que restou para o sócio 1 é
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 17\,000,00.
+  \item R\$ 18\,750,00.
+  \item R\$ 21\,900,00.
+  \item R\$ 25\,000,00.
+  \item R\$ 35\,000,00.
+\end{enumerate}
+\label{qe9}
+\end{blocoquestao}
+
+% ===== Questão 10 - [Somos/03/2026] - Questão 179 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q179/03/2026]}}\label{qs10}
+Três colegas de faculdade abriram uma \textit{startup} de tecnologia, sendo que o primeiro colega investiu R\$ 50.000,00, o segundo, R\$ 40.000,00 e o terceiro, R\$ 110.000,00.
+
+No primeiro ano, a \textit{startup} desvalorizou 5\% e no segundo ano valorizou 15\%, o que chamou a atenção de um grande investidor, que fez uma proposta de compra por um valor 25\% a mais do que o seu valor atual.
+
+Os três colegas aceitaram a proposta e dividiram o valor da venda proporcionalmente ao valor investido.
+
+O valor recebido pelo segundo colega é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 60.375,00.
+  \item R\$ 58.000,00.
+  \item R\$ 54.625,00.
+  \item R\$ 54.000,00.
+  \item R\$ 52.500,00.
+\end{enumerate}
+\label{qe10}
+\end{blocoquestao}
+
+% ===== Questão 11 - [Somos/04/2026] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q148/04/2026]}}\label{qs11}
+Após o falecimento de seu pai, três irmãos herdaram uma fazenda de 1\,240 hectares. No entanto, conforme estipulado no testamento, a divisão das terras deveria ser feita de maneira inversamente proporcional à idade de cada um, sob o argumento de que os mais jovens teriam menos recursos e experiência para investir na propriedade. As idades dos irmãos são 20, 30 e 50 anos, e a partilha seguirá exatamente essa regra.
+
+Qual é a diferença de hectares entre as terras recebidas pelo irmão mais novo e pelo irmão mais velho?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 200
+  \item 240
+  \item 248
+  \item 360
+  \item 372
+\end{enumerate}
+\label{qe11}
+\end{blocoquestao}
+
+% ===== Questão 12 - [SAS/02/2026] - Questão 160 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q160/02/2026]}}\label{qs12}
+No último mês, uma assistência técnica recebeu um alto número de equipamentos eletrônicos para conserto. Como sua equipe interna não seria capaz de concluir todos os reparos dentro do prazo estabelecido para os clientes, a empresa optou por terceirizar parte da demanda, contratando os serviços de uma microempresa do mesmo setor, composta de três técnicos: A, B e C.
+
+O contrato foi fechado no valor de R\$ 10\,230{,}00, a ser integralmente repartido entre os três técnicos, de forma diretamente proporcional à quantidade de consertos realizados por cada um.
+
+A microempresa tinha liberdade para organizar a distribuição dos técnicos ao longo dos dias, desde que garantisse a finalização do número de reparos estabelecido em contrato. No final da execução, verificou-se que as quantidades de consertos diários e de dias trabalhados por cada técnico foram as seguintes:
+
+\begin{itemize}
+  \item Técnico A: 6 consertos por dia, durante 6 dias;
+  \item Técnico B: 5 consertos por dia, durante 5 dias;
+  \item Técnico C: 8 consertos por dia, durante 4 dias.
+\end{itemize}
+
+Com base nessas informações, qual foi a maior diferença entre os valores recebidos por dois desses técnicos?
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 1\,615{,}30
+  \item R\$ 1\,364{,}00
+  \item R\$ 1\,210{,}00
+  \item R\$ 440{,}00
+  \item R\$ 110{,}00
+\end{enumerate}
+\label{qe12}
+\end{blocoquestao}
+
+% ===== Questão 13 - [Bernoulli/01/2025] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q150/01/2025]}}\label{qs13}
+Ana, Bia e Caio compraram juntos, por R\$ 5{,}00, um bilhete de uma rifa. Ana contribuiu com R\$ 0{,}80, Bia contribuiu com R\$ 1{,}60 e Caio contribuiu com R\$ 2{,}60. O número do bilhete dos três foi sorteado. Ao repartirem o prêmio em partes proporcionais à contribuição de cada um, Bia ganhou R\$ 112{,}00.
+
+O prêmio total sorteado era de
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 350{,}00.
+  \item R\$ 340{,}00.
+  \item R\$ 330{,}00.
+  \item R\$ 325{,}00.
+  \item R\$ 315{,}00.
+\end{enumerate}
+\label{qe13}
+\end{blocoquestao}
+
+% ===== Questão 14 - [Bernoulli/01/2025] - Questão 152 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q152/01/2025]}}\label{qs14}
+Uma empresa de alimentos decidiu aumentar sua produção e o envio de produtos para três regiões brasileiras: Nordeste, Sudeste e Centro-Oeste. No último ano, a distribuição para essas regiões foi de 300 unidades de produto, na proporção direta de 3 : 4 : 5, nesta ordem específica. O planejamento é para aumentar a quantidade total de envios para 600 unidades, mantendo a proporção. Considerando a nova distribuição, quantas unidades de produtos a região Centro-Oeste receberá?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 50
+  \item 120
+  \item 150
+  \item 200
+  \item 250
+\end{enumerate}
+\label{qe14}
+\end{blocoquestao}
+
+% ===== Questão 15 - [Bernoulli/01/2025] - Questão 154 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q154/01/2025]}}\label{qs15}
+Carlos é viúvo e possui dois filhos, Marcos, de 24 anos, e Pedro, de 12 anos. Ele quer dividir sua herança entre seus dois filhos em partes inversamente proporcionais às suas idades, pois considera o mais velho mais independente. No entanto, pouco tempo depois, descobre que tem outro filho, Wesley. A inclusão deste na partilha, seguindo o mesmo critério anterior, fará com que cada filho ganhe exatamente a metade do que ganharia na partilha original.
+
+Assim, a idade de Wesley é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6 anos.
+  \item 8 anos.
+  \item 18 anos.
+  \item 30 anos.
+  \item 36 anos.
+\end{enumerate}
+\label{qe15}
+\end{blocoquestao}
+
+% ===== Questão 16 - [Bernoulli/01/2025] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q179/01/2025]}}\label{qs16}
+Em uma fase final de uma competição de um programa de televisão, quatro participantes são submetidos a uma sequência de provas disputando uma quantia de R\$ 496\,000{,}00. Nessa fase da competição todos os participantes são premiados, de forma que a quantia recebida por cada um é uma parte do valor total da premiação dividida de forma inversamente proporcional ao tempo que cada um levou para concluir a sequência de provas. Sabe-se que o tempo, em minuto, que cada um dos quatro participantes levou para concluir as provas foi igual a 3, 5, 7 e 9.
+
+A diferença entre o valor recebido pelo participante que concluiu a gincana no menor tempo e o participante que mais demorou para concluir as provas foi igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 70\,000{,}00.
+  \item R\$ 90\,000{,}00.
+  \item R\$ 126\,000{,}00.
+  \item R\$ 140\,000{,}00.
+  \item R\$ 210\,000{,}00.
+\end{enumerate}
+\label{qe16}
+\end{blocoquestao}
+
+% ===== Questão 17 - [Bernoulli/03/2025] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q137/03/2025]}}\label{qs17}
+Em uma campanha beneficente organizada por uma associação comunitária foram arrecadados 3\,600 kg de alimentos, que serão distribuídos, em pacotes de 1 kg, entre quatro instituições de uma mesma cidade: I, II, III e IV. Essa distribuição será feita de forma diretamente proporcional ao número de pessoas atendidas por cada uma dessas instituições, conforme apresentado na tabela a seguir:
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Instituição} & \textbf{Número de pessoas atendidas} \\ \hline
+I & 53 \\ \hline
+II & 122 \\ \hline
+III & 135 \\ \hline
+IV & 140 \\ \hline
+\end{tabular}
+\end{center}
+
+Caso alguma instituição receba mais do que uma tonelada de alimentos, a prefeitura fornecerá apoio logístico para o transporte das doações realizadas pela associação até a instituição.
+
+O total de instituições desse grupo que receberão apoio logístico é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0.
+  \item 1.
+  \item 2.
+  \item 3.
+  \item 4.
+\end{enumerate}
+\label{qe17}
+\end{blocoquestao}
+
+% ===== Questão 18 - [Bernoulli/06/2025] - Questão 156 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q156/06/2025]}}\label{qs18}
+Em uma imobiliária, o bônus de final de ano consistiu num adicional no valor total de R\$ 4\,900{,}00. Essa quantia foi distribuída entre os três corretores que haviam realizado mais vendas, Gael, Pedro e Mara. Esse valor foi dividido entre eles de forma diretamente proporcional ao número de vendas feitas por cada um durante o ano e inversamente proporcional ao número de faltas injustificadas ao trabalho naquele ano. Sabe-se que Gael, Pedro e Mara venderam 6, 8 e 4 imóveis e faltaram sem justificativa 4, 3 e 1 vezes, respectivamente.
+
+A maior quantia recebida por um desses corretores, em real, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2\,178.
+  \item 2\,400.
+  \item 2\,529.
+  \item 3\,095.
+  \item 3\,210.
+\end{enumerate}
+\label{qe18}
+\end{blocoquestao}
+
+% ===== Questão 19 - [Bernoulli/08/2025] - Questão 178 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q178/08/2025]}}\label{qs19}
+A prefeitura de uma determinada cidade decidiu destinar R\$ 300\,000{,}00 para a execução de projetos culturais nas regionais. O quadro a seguir apresenta as regionais e o número de projetos desenvolvidos em cada uma delas:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Regional} & \textbf{Norte} & \textbf{Sul} & \textbf{Leste} & \textbf{Oeste} \\ \hline
+Quantidade de projetos culturais & 6 & 8 & 7 & 4 \\ \hline
+\end{tabular}
+\end{center}
+
+Sabe-se que o valor foi dividido da seguinte forma: R\$ 30\,000{,}00 para cada regional, e o restante em partes diretamente proporcionais ao número de projetos realizados em cada regional.
+
+Dessa maneira, o valor total recebido pela regional com o maior número de projetos culturais foi igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 75\,000{,}00.
+  \item R\$ 87\,600{,}00.
+  \item R\$ 96\,000{,}00.
+  \item R\$ 105\,000{,}00.
+  \item R\$ 126\,000{,}00.
+\end{enumerate}
+\label{qe19}
+\end{blocoquestao}
+
+% ===== Questão 20 - [Evolucional/03/2025] - Questão 167 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q167/03/2025]}}\label{qs20}
+Três amigos, André, Bruno e Caio, decidiram jogar juntos na loteria federal com o objetivo de utilizar o valor recebido, caso ganhassem, para quitar dívidas pessoais. A dívida de André é no valor de R\$ 1,125{,}00, enquanto a de Bruno é no valor de R\$ 1,350{,}00 e a de Caio é de R\$ 2,025{,}00. Ao sair o resultado do sorteio, o grupo descobriu que havia ganhado um prêmio de R\$ 4,800{,}00 e decidiram dividir o valor de maneira diretamente proporcional à dívida de cada um. Após receber sua parte, Bruno pagou sua dívida à vista, recebendo, por isso, um desconto de 10\% do credor.
+
+Após quitar sua dívida, quanto do prêmio recebido restou para Bruno?
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 90{,}00.
+  \item R\$ 100{,}00.
+  \item R\$ 225{,}00.
+  \item R\$ 250{,}00.
+  \item R\$ 385{,}00.
+\end{enumerate}
+\label{qe20}
+\end{blocoquestao}
+% ===== Questão 21 - [Evolucional/05/2025] - Questão 153 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q153/05/2025]}}\label{qs21}
+Os três sócios de uma empresa decidem repartir todo o lucro do ano em partes diretamente proporcionais aos anos que cada um faz parte da sociedade. A empresa possui dois sócios mais velhos, que possuem cinco anos de sociedade cada um, e um sócio mais novo, que é sócio há apenas três anos.
+
+Nesse ano, qual é, aproximadamente, a porcentagem do lucro que cada um dos sócios mais velhos ganha a mais que o sócio mais novo?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 15\%
+  \item 18\%
+  \item 20\%
+  \item 23\%
+  \item 25\%
+\end{enumerate}
+\label{qe21}
+\end{blocoquestao}
+% ===== Questão 22 - [Evolucional/05/2025] - Questão 178 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q178/05/2025]}}\label{qs22}
+Em determinada empresa, os sócios A, B, C, D e E resolvem determinar a melhor maneira para dividir o mais recente lucro anual obtido. Para isso, eles decidem que o valor recebido por cada um será diretamente proporcional às taxas de participação nas ações de lucro e ao tempo total que cada sócio pertence à empresa, em anos. Além disso, esse valor será inversamente proporcional ao número de contratos perdidos durante o ano.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Sócio} & \textbf{Participação nas ações} & \textbf{Tempo de empresa (anos)} & \textbf{Números de contratos perdidos} \\ \hline
+A & 15\% & 5 & 15 \\ \hline
+B & 10\% & 9 & 15 \\ \hline
+C & 10\% & 6 & 10 \\ \hline
+D & 35\% & 4 & 25 \\ \hline
+E & 30\% & 5 & 20 \\ \hline
+\end{tabular}
+\end{center}
+
+O sócio com a maior participação dos lucros desse ano é o
+
+\begin{enumerate}[label=\Alph*)]
+  \item A.
+  \item B.
+  \item C.
+  \item D.
+  \item E.
+\end{enumerate}
+\label{qe22}
+\end{blocoquestao}
+% ===== Questão 23 - [Poliedro/04/2025] - Questão 175 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q175/04/2025]}}\label{qs23}
+Durante o preparo de uma grande quantidade de sopa, um cozinheiro precisou utilizar três panelas de pressão para fazer todo o cozimento simultaneamente. As figuras a seguir mostram os volumes, em decilitro, de sopa preparados em cada panela.
+
+\begin{center}
+  \includegraphics[width=9.9cm]{figuras/Poliedro-04-2025-q175-enunciado.png}
+\end{center}
+
+O último ingrediente a ser adicionado no preparo dessa sopa são dois tabletes de curry com 91 g cada. Para que o conteúdo final nas três panelas fique com o mesmo sabor, o cozinheiro irá dividir os tabletes em quantidades proporcionais aos volumes de sopa contidos em cada panela.
+
+A quantidade, em grama, de curry acrescentada na panela com maior volume de sopa deve ser igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 25.
+  \item 36.
+  \item 50.
+  \item 72.
+  \item 110.
+\end{enumerate}
+\label{qe23}
+\end{blocoquestao}
+
+% ===== Questão 24 - [SAS/04/2025] - Questão 147 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q147/04/2025]}}\label{qs24}
+Os três promotores de um festival gastronômico tinham, ao todo, 528 fichas de degustação para distribuir no evento. Considerando as atribuições deles, cada promotor ficou responsável por distribuir uma quantidade de fichas inversamente proporcional ao seu tempo de experiência.
+
+Sabe-se que o promotor 1, menos experiente, tinha apenas 2 anos de experiência, o promotor 2 tinha 4 anos e o promotor 3, mais experiente, acumulava 6 anos de experiência.
+
+Quantas fichas ficaram sob a responsabilidade do promotor 1?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 44
+  \item 96
+  \item 144
+  \item 176
+  \item 288
+\end{enumerate}
+\label{qe24}
+\end{blocoquestao}
+
+% ===== Questão 25 - [Somos/05/2025] - Questão 168 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q168/05/2025]}}\label{qs25}
+Uma pesquisa foi realizada em uma escola para identificar a preferência dos alunos em relação a diferentes tipos de atividades extracurriculares. Os resultados foram organizados na tabela a seguir, indicando o número de alunos que escolheram cada atividade e a porcentagem correspondente em relação ao total de alunos entrevistados.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Atividade} & \textbf{Número de alunos} & \textbf{Porcentagem} \\ \hline
+Esportes & 120 & 40\% \\ \hline
+Música & 90 & 30\% \\ \hline
+Teatro & 60 & 20\% \\ \hline
+Artes Visuais & 30 & 10\% \\ \hline
+Total & 300 & 100 \\ \hline
+\end{tabular}
+\end{center}
+
+Durante a organização de uma feira cultural, o coordenador decidiu que o número de atividades oferecidas será proporcional à preferência dos alunos.
+
+Se a escola só puder oferecer um total de 20 atividades, quantas delas deverão ser de esportes?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2
+  \item 4
+  \item 8
+  \item 12
+  \item 20
+\end{enumerate}
+\label{qe25}
+\end{blocoquestao}
+
+% ===== Questão 26 - [SAS/03/2025] - Questão 174 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q174/03/2025]}}\label{qs26}
+A prefeitura de uma cidade tinha 11\,160 kg de alimentos para doar a cinco projetos sociais: $P_{1}$, $P_{2}$, $P_{3}$, $P_{4}$ e $P_{5}$. Inicialmente, a divisão seria feita de maneira diretamente proporcional ao número de beneficiários de cada projeto. Depois, foi decidido que a divisão seria realizada de modo inversamente proporcional ao número de apoiadores de cada um deles. Os quadros a seguir apresentam os números de beneficiários e de apoiadores de cada um desses cinco projetos sociais.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Projeto social} & \textbf{Número de beneficiários} \\ \hline
+$P_{1}$ & 245 \\ \hline
+$P_{2}$ & 320 \\ \hline
+$P_{3}$ & 250 \\ \hline
+$P_{4}$ & 400 \\ \hline
+$P_{5}$ & 180 \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Projeto social} & \textbf{Número de apoiadores} \\ \hline
+$P_{1}$ & 6 \\ \hline
+$P_{2}$ & 12 \\ \hline
+$P_{3}$ & 18 \\ \hline
+$P_{4}$ & 24 \\ \hline
+$P_{5}$ & 12 \\ \hline
+\end{tabular}
+\end{center}
+
+Quantos quilogramas de alimentos o projeto $P_{4}$ recebeu a menos do que receberia devido à mudança no critério de divisão?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 400
+  \item 560
+  \item 720
+  \item 2\,120
+  \item 2\,360
+\end{enumerate}
+\label{qe26}
+\end{blocoquestao}
+
+% ===== Questão 27 - [Bernoulli/00/2024] - Questão 169 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q169/00/2024]}}\label{qs27}
+Ao ganhar um prêmio de R\$ 1\,600\,000{,}00, um pai decidiu dividir metade do valor recebido entre seus dois filhos em parcelas inversamente proporcionais ao patrimônio atual de cada um, referente a bens móveis e imóveis. Ambos possuem um apartamento e um carro cada, sendo que os bens do filho mais velho são avaliados em R\$ 270\,000{,}00 para o apartamento e R\$ 30\,000{,}00 para o carro. Já os bens do filho mais novo são avaliados em R\$ 410\,000{,}00 para o apartamento e R\$ 40\,000{,}00 para o carro.
+
+Considerando os valores informados, a diferença financeira do patrimônio total dos irmãos, incluindo o valor doado pelo pai, é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 10\,000{,}00.
+  \item R\$ 125\,000{,}00.
+  \item R\$ 160\,000{,}00.
+  \item R\$ 250\,000{,}00.
+  \item R\$ 310\,000{,}00.
+\end{enumerate}
+\label{qe27}
+\end{blocoquestao}
+
+% ===== Questão 28 - [Bernoulli/01/2024] - Questão 159 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q159/01/2024]}}\label{qs28}
+Uma loja de artigos de turismo vende miniaturas de monumentos famosos. Ela produzirá, utilizando a mesma escala, miniaturas dos monumentos The Kelpies, localizado na Escócia, e Nascimento do Homem Novo, localizado na Espanha, apresentados a seguir com suas respectivas alturas originais:
+
+\begin{center}
+  \includegraphics[width=16.6cm]{figuras/Bernoulli-01-2024-q159-enunciado.png}
+\end{center}
+
+The Kelpies: 30 metros. Nascimento do Homem Novo: 35 metros.
+
+\begin{flushright}\footnotesize Disponíveis em: \textless{}www.picturesofscotland.co.uk\textgreater{} e \textless{}https://br.rbth.com\textgreater{}. Acesso em: 1 nov. 2023 (Adaptação).\end{flushright}
+
+As alturas das miniaturas dos dois monumentos são proporcionais aos tamanhos originais e, quando somadas, medem 78 cm.
+
+Dessa forma, as alturas, em centímetro, das miniaturas do The Kelpies e do Nascimento do Homem Novo são, respectivamente, iguais a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 39 e 39.
+  \item 36 e 42.
+  \item 42 e 36.
+  \item 30 e 48.
+  \item 48 e 30.
+\end{enumerate}
+\label{qe28}
+\end{blocoquestao}
+
+% ===== Questão 29 - [Bernoulli/02/2024] - Questão 159 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q159/02/2024]}}\label{qs29}
+Para a recepção de início do ano letivo, uma instituição de ensino pretende contratar uma empresa de faixas para decorar uma das paredes do ginásio poliesportivo. A empresa selecionada cobra um valor diretamente proporcional à quantidade de letras que compõem a mensagem da faixa. Essa escola pretende colocar três faixas para essa recepção, sendo uma para os alunos, com 15 letras, uma para os funcionários, com 20 letras, e outra para os pais, com 25 letras. Para as três faixas, o valor total cobrado será de R\$ 360{,}00.
+
+O valor da faixa para os pais será igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 60{,}00.
+  \item R\$ 90{,}00.
+  \item R\$ 120{,}00.
+  \item R\$ 150{,}00.
+  \item R\$ 180{,}00.
+\end{enumerate}
+\label{qe29}
+\end{blocoquestao}
+
+% ===== Questão 30 - [Bernoulli/02/2024] - Questão 178 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q178/02/2024]}}\label{qs30}
+Os moradores de um prédio de quatro andares decidiram pela instalação de um elevador, sendo que o valor para esse serviço foi orçado em R\$ 90\,000{,}00. Na reunião de condomínio em que a instalação foi aceita, também ficou decidido que esse valor seria dividido em partes diretamente proporcionais aos números dos andares do prédio, incluindo o 1º andar, e que cada uma dessas partes seria igualmente dividida entre os moradores do respectivo andar.
+
+O valor total a ser pago por todos os moradores do 4º andar desse prédio é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 13\,500{,}00.
+  \item R\$ 22\,500{,}00.
+  \item R\$ 25\,000{,}00.
+  \item R\$ 27\,000{,}00.
+  \item R\$ 36\,000{,}00.
+\end{enumerate}
+\label{qe30}
+\end{blocoquestao}
+
+% ===== Questão 31 - [Bernoulli/06/2024] - Questão 142 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q142/06/2024]}}\label{qs31}
+Um investidor pretende distribuir um capital de R\$ 60\,000{,}00 em três investimentos distintos por um determinado período fixo. Como o risco de cada investimento aumenta de acordo com a rentabilidade prevista, o investidor, para reduzir o risco da sua carteira de aplicações, decidiu dividir a quantia em partes inversamente proporcionais a cada uma dessas três rentabilidades previstas, apresentadas no quadro a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Investimento} & \textbf{A} & \textbf{B} & \textbf{C} \\ \hline
+\textbf{Rentabilidade prevista (\%)} & 12 & 15 & 20 \\ \hline
+\end{tabular}
+\end{center}
+
+Sabe-se que, no período de investimento, as três rentabilidades previstas foram alcançadas e os três investimentos foram aplicados e resgatados no mesmo período.
+
+Sendo assim, o lucro que esse investidor teve com os três investimentos no total foi igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 1\,277{,}00.
+  \item R\$ 3\,000{,}00.
+  \item R\$ 5\,106{,}00.
+  \item R\$ 9\,000{,}00.
+  \item R\$ 9\,817{,}00.
+\end{enumerate}
+\label{qe31}
+\end{blocoquestao}
+
+% ===== Questão 32 - [Somos/03/2024] - Questão 165 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q165/03/2024]}}\label{qs32}
+O pai de dois irmãos recebeu um prêmio da loteria no valor de R\$ 150\,000{,}00. A fim de resguardar o futuro dos seus filhos, ele decidiu abrir uma conta para cada um deles e depositar uma quantia desse prêmio. A divisão desse prêmio foi feita nas seguintes condições: uma parte, R\$ 60\,000, foi dividida de forma diretamente proporcional às idades dos filhos, que são 10 e 15 anos, enquanto o restante foi dividido em partes inversamente proporcionais a essas idades.
+
+O filho mais velho recebeu
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 72\,000{,}00.
+  \item R\$ 75\,000{,}00.
+  \item R\$ 78\,000{,}00.
+  \item R\$ 81\,000{,}00.
+  \item R\$ 90\,000{,}00.
+\end{enumerate}
+\label{qe32}
+\end{blocoquestao}
+
+% ===== Questão 33 - [SAS/02/2024] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q145/02/2024]}}\label{qs33}
+Um grupo de agricultores fez um investimento inicial de R\$ 500\,000{,}00 destinado à compra de sementes para produção agrícola. As sementes serão plantadas em uma área total de 100 hectares, que corresponde à unificação das propriedades deles. Posteriormente, o grupo realizou um investimento no valor de R\$ 300\,000{,}00 para aprimorar o sistema de irrigação. A contribuição de cada agricultor nos dois investimentos foi diretamente proporcional à extensão de sua propriedade. A safra obtida foi vendida com lucro de R\$ 1\,200\,000{,}00, que foi distribuído de modo que cada agricultor recebesse um valor proporcional ao montante total que investiu.
+
+Qual foi o valor do lucro recebido por um agricultor que possui 20 hectares de terra?
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 60\,000{,}00
+  \item R\$ 80\,000{,}00
+  \item R\$ 160\,000{,}00
+  \item R\$ 240\,000{,}00
+  \item R\$ 400\,000{,}00
+\end{enumerate}
+\label{qe33}
+\end{blocoquestao}
+
+% ===== Questão 34 - [Poliedro/05/2023] - Questão 160 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q160/05/2023]}}\label{qs34}
+Uma empresa de capital aberto na bolsa de valores foi condenada por fraude corporativa depois de ser denunciada por inconsistências contábeis. Como punição, quatro executivos ligados a ela tiveram que pagar uma multa em dinheiro, de modo que o valor total das quatro multas somou R\$ 39,000,000{,}00. Sabe-se que os valores pagos pelos quatro executivos, definidos de acordo com o grau de envolvimento que cada um deles teve na fraude, eram diretamente proporcionais a 1, 2, 4 e 6.
+
+Qual foi a maior multa aplicada?
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 12,000,000{,}00.
+  \item R\$ 15,000,000{,}00.
+  \item R\$ 18,000,000{,}00.
+  \item R\$ 21,000,000{,}00.
+  \item R\$ 24,000,000{,}00.
+\end{enumerate}
+\label{qe34}
+\end{blocoquestao}
+
+% ===== Questão 35 - [Poliedro/03/2022] - Questão 174 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q174/03/2022]}}\label{qs35}
+Após se aposentar, um professor universitário decidiu dividir a sua coleção de 468 livros entre os três filhos. Para isso, ele adotou um critério segundo o qual os filhos receberiam uma quantidade de livros inversamente proporcional às suas respectivas idades. Sabe-se que o filho mais novo tem 8 anos, o filho do meio tem 12 anos e o filho mais velho tem 16 anos.
+
+Assim, o número de livros recebidos pelo filho mais velho é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 104.
+  \item 108.
+  \item 144.
+  \item 208.
+  \item 216.
+\end{enumerate}
+\label{qe35}
+\end{blocoquestao}
+% ===== Questão 36 - [Bernoulli/01/2021] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q168/01/2021]}}\label{qs36}
+Um cardápio de lanchonete estabelece os preços de alguns produtos conforme tabela a seguir:
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Produto} & \textbf{Preço unitário} \\ \hline
+Sanduíches & R\$ 15{,}00 \\ \hline
+Refrigerante & R\$ 5{,}00 \\ \hline
+Acompanhamento & R\$ 8{,}00 \\ \hline
+\end{tabular}
+\end{center}
+
+Para um período promocional, foi criado um combo com uma unidade de cada produto no valor de R\$ 21{,}00. Sabe-se que o desconto absoluto de cada produto individual é diretamente proporcional ao seu preço unitário.
+
+Um cliente efetuou os cálculos para saber o desconto do sanduíche, em reais, e encontrou a quantia de:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}25.
+  \item 2{,}25.
+  \item 2{,}75.
+  \item 3{,}25.
+  \item 3{,}75.
+\end{enumerate}
+\label{qe36}
+\end{blocoquestao}
+% ===== Questão 37 - [Bernoulli/01/2021] - Questão 173 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q173/01/2021]}}\label{qs37}
+Uma psicóloga infantil atende regularmente cinco crianças, A, B, C, D e E. Para organizar a sua agenda do próximo mês, de modo que pudesse distribuir o seu tempo adequadamente às necessidades de seus pacientes regulares, ela classificou as cinco crianças em três níveis, 1, 2 e 3, em que o nível 1 representa o tempo normal de um atendimento mensal, e os níveis 2 e 3 representam o dobro e o triplo, respectivamente, do tempo normal de atendimento mensal. A tabela a seguir mostra a classificação das cinco crianças feita pela psicóloga.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Criança} & A & B & C & D & E \\ \hline
+\textbf{Nível} & 1 & 2 & 1 & 3 & 2 \\ \hline
+\end{tabular}
+\end{center}
+
+Para essas cinco crianças, a psicóloga disponibilizou 36 h do mês e distribuiu essas horas diretamente proporcionais ao nível em que havia classificado cada criança.
+
+De acordo com a distribuição da psicóloga, a criança D terá o tempo de atendimento mensal de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}3 h.
+  \item 4{,}0 h.
+  \item 8{,}0 h.
+  \item 12{,}0 h.
+  \item 18{,}0 h.
+\end{enumerate}
+\label{qe37}
+\end{blocoquestao}
+% ===== Questão 38 - [Bernoulli/03/2021] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q137/03/2021]}}\label{qs38}
+Um grupo de voluntários organizou uma campanha para realizar a limpeza de duas praias: Praia Azul e Praia Verde, as quais possuem 2 km e 5 km de extensão, respectivamente. Os voluntários foram divididos em dois grupos distintos de maneira proporcional à extensão das praias e à quantidade de lixo em cada uma, considerando que todos os voluntários realizariam o trabalho com a mesma eficiência. Na Praia Azul foram recolhidos 225 kg de lixo. Na Praia Verde foram necessários 50 voluntários, sendo recolhidos 300 kg de lixo.
+
+Sabendo que os voluntários que ajudaram na limpeza de uma praia não ajudaram na limpeza da outra, o número total de voluntários envolvidos nessa campanha foi igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 60.
+  \item 65.
+  \item 70.
+  \item 75.
+  \item 80.
+\end{enumerate}
+\label{qe38}
+\end{blocoquestao}
+% ===== Questão 39 - [Bernoulli/03/2021] - Questão 174 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q174/03/2021]}}\label{qs39}
+Alberto, Bianca e Carla são trigêmeos que estudam na mesma série e no mesmo colégio. Os três farão uma prova de Matemática, cujo valor é 10 pontos. A média no colégio dos jovens é de 5 pontos. Como o aniversário dos garotos será logo após o teste, os pais deles decidiram criar um mecanismo de incentivo: dividir uma quantia de 250 reais entre os filhos em partes diretamente proporcionais às notas de cada um no exame final.
+
+Caso um dos filhos tire 10 e os outros tirem exatamente a média, o jovem que tirou total na prova ganhará dos pais
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 200{,}00.
+  \item R\$ 150{,}00.
+  \item R\$ 125{,}00.
+  \item R\$ 100{,}00.
+  \item R\$ 62{,}50.
+\end{enumerate}
+\label{qe39}
+\end{blocoquestao}
+% ===== Questão 40 - [Bernoulli/04/2021] - Questão 167 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q167/04/2021]}}\label{qs40}
+Uma mulher fundou uma empresa familiar há dez anos, e suas três filhas passaram a fazer parte do quadro de funcionários à medida que se formaram na faculdade. No final de um ano, após receber um lucro de R\$ 9,600{,}00, a fundadora dessa empresa decidiu dividir esse valor entre as suas três filhas de forma proporcional ao tempo de serviço de cada uma na empresa, de 3, 5 e 8 anos.
+
+A diferença entre o valor recebido pela filha com mais tempo de serviço e o pela filha com menos tempo, em real, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 600.
+  \item 1,200.
+  \item 1,800.
+  \item 3,000.
+  \item 4,800.
+\end{enumerate}
+\label{qe40}
+\end{blocoquestao}
+% ===== Questão 41 - [Bernoulli/05/2021] - Questão 160 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q160/05/2021]}}\label{qs41}
+O dono de uma banca de jornal colecionou cartões-postais de diversas cidades ao longo do tempo, totalizando 3,060 cartões. Para estimular seus três netos, Célia, Maria e Ricardo, a continuar sua coleção de cartões-postais, ele decidiu dividi-la entre eles, de forma diretamente proporcional a suas idades, que são 9, 12 e 15 anos, respectivamente.
+
+A quantidade de cartões-postais que Ricardo recebeu é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 255.
+  \item 340.
+  \item 765.
+  \item 1,020.
+  \item 1,275.
+\end{enumerate}
+\label{qe41}
+\end{blocoquestao}
+% ===== Questão 42 - [Bernoulli/08/2021] - Questão 166 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q166/08/2021]}}\label{qs42}
+Uma empresa faz doações anualmente para três instituições de caridade: Projeto Acolher, que auxilia no resgate de animais, Projeto Sempre Criança, que ajuda crianças em situação de risco, e Projeto Sou Feliz, que abriga idosos. No último ano, o valor distribuído para essas instituições ocorreu de maneira que $\dfrac{1}{3}$ do total doado foi para o Projeto Acolher, $\dfrac{1}{4}$ do total doado foi para o Projeto Sempre Criança e $\dfrac{1}{8}$ do total doado foi para o Projeto Sou Feliz, sendo que o total restante foi para um doação emergencial a outro projeto.
+
+Neste ano, essa empresa vai distribuir outro valor total de modo que cada um dos três projetos citados receba uma quantia inversamente proporcional às frações recebidas no último ano. Ao fazer a divisão dessa maneira, o Projeto Sempre Criança receberia R\$ 3,000{,}00 a mais que o Projeto Acolher.
+
+Seguindo essa distribuição, a quantidade que essa empresa enviará ao Projeto Sou Feliz é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 9,000{,}00.
+  \item R\$ 12,000{,}00.
+  \item R\$ 21,000{,}00.
+  \item R\$ 24,000{,}00.
+  \item R\$ 45,000{,}00.
+\end{enumerate}
+\label{qe42}
+\end{blocoquestao}
+% ===== Questão 43 - [Poliedro/02/2021] - Questão 139 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q139/02/2021]}}\label{qs43}
+Três professores resolveram fazer uma festa para uma turma de alunos de educação especial. Cada professor levou um cento de salgados; além disso, um deles levou sete caixas de suco, outro levou oito caixas de suco, e o terceiro se esqueceu de levar alguma bebida.
+
+Para dividir os gastos de forma justa, como cada professor contribuiu com a mesma quantidade de salgados, eles decidiram dividir igualmente entre os três os gastos com bebidas. Todas as caixas de suco foram compradas pelo mesmo valor, e, desse modo, o professor que não levou nenhuma teve de pagar R\$ 30{,}00, que foram divididos proporcionalmente entre os dois professores que levaram os sucos.
+
+O valor, em real, recebido pelo professor que levou sete caixas de suco foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12{,}00.
+  \item 14{,}00.
+  \item 15{,}00.
+  \item 16{,}00.
+  \item 18{,}00.
+\end{enumerate}
+\label{qe43}
+\end{blocoquestao}
+% ===== Questão 44 - [Poliedro/05/2021] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q148/05/2021]}}\label{qs44}
+Uma empresa de capital aberto declarou, na sua página de relação com investidores, a distribuição de um bônus anual de R\$ 7,812,000{,}00 entre 7 membros do conselho de administração, 14 diretores, 8 vice-presidentes e 1 CEO, de modo que pessoas de um mesmo cargo receberam o mesmo bônus. Sabe-se que as partes dadas para cada conselheiro, diretor, vice-presidente, além do CEO, são respectiva e diretamente proporcionais a 2, 3, 4 e 5.
+
+Qual é o valor do bônus que cada vice-presidente recebeu?
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 168,000{,}00
+  \item R\$ 252,000{,}00
+  \item R\$ 260,400{,}00
+  \item R\$ 279,000{,}00
+  \item R\$ 336,000{,}00
+\end{enumerate}
+\label{qe44}
+\end{blocoquestao}
+% ===== Questão 45 - [Somos/05/2021] - Questão 154 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q154/05/2021]}}\label{qs45}
+Uma fábrica de chocolates irá distribuir 525 barras de chocolate entre 3 lojas que vendem seus produtos. Como uma nova estratégia interna, eles optam por distribuir estas barras de maneira inversamente proporcional ao preço de venda do chocolate em cada loja, apresentado na tabela a seguir:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Loja} & Loja 1 & Loja 2 & Loja 3 \\ \hline
+\textbf{Preço} & R\$ 15{,}00 & R\$ 10{,}00 & R\$ 8{,}00 \\ \hline
+\end{tabular}
+\end{center}
+
+Quantas barras a loja de valor intermediário recebeu?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 120.
+  \item 159.
+  \item 175.
+  \item 180.
+  \item 225.
+\end{enumerate}
+\label{qe45}
+\end{blocoquestao}
+% ===== Questão 46 - [Somos/05/2021] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q179/05/2021]}}\label{qs46}
+Um condomínio está avaliando o consumo de água dos seus moradores. Por causa da disposição da rede de água, a conta do condomínio é dividida igualmente entre os 60 apartamentos, independentemente da quantidade de moradores. Na reunião de condomínio do mês de setembro, descobriu-se que a medição do consumo de água em agosto foi de 1,074 m$^3$, e alterou-se o modo de cobrança da conta de água, de modo que cada apartamento pagará um valor proporcional à quantidade de moradores. De acordo com os dados do síndico, há um total de 179 pessoas morando no condomínio. Além disso, o valor pago por metro cúbico de água é de R\$ 12{,}30, incluindo água e esgoto.
+
+Em relação à conta de água de agosto, as duas amigas que moram no apartamento 35 vão
+
+\begin{enumerate}[label=\Alph*)]
+  \item gastar R\$ 61{,}50.
+  \item gastar R\$ 146{,}37.
+  \item gastar R\$ 220{,}17.
+  \item economizar R\$ 72{,}57.
+  \item economizar R\$ 73{,}80.
+\end{enumerate}
+\label{qe46}
+\end{blocoquestao}
+% ===== Questão 47 - [SAS/02/2021] - Questão 174 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q174/02/2021]}}\label{qs47}
+Uma fazenda produtora de queijos artesanais possui três máquinas embaladoras à vácuo, A, B e C, com as seguintes capacidades produtivas.
+\begin{itemize}
+  \item Para cada 7 peças de queijo embaladas por A, a máquina B embala 5;
+  \item Para cada 3 peças de queijo embalada por B, a máquina C embala 2.
+\end{itemize}
+
+Sabe-se que, em um determinado período, as três máquinas dessa fazenda, trabalhando conjuntamente, embalaram 328,440 peças de queijo.
+
+Dessa forma, quantas peças foram embaladas pela máquina B?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 59,716
+  \item 82,110
+  \item 107,100
+  \item 117,300
+  \item 154,560
+\end{enumerate}
+\label{qe47}
+\end{blocoquestao}
+% ===== Questão 48 - [SAS/03/2021] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q150/03/2021]}}\label{qs48}
+Um proprietário tem duas casas alugadas por inquilinos, mas recebe uma única conta de energia, com o preço total a ser pago pelo consumo mensal dos dois imóveis. Ele tem acesso aos relógios medidores do consumo de energia de cada uma das casas, e o aparelho faz a contagem cumulativa do total de quilowatts-hora consumidos ao longo dos meses. É função do proprietário dividir proporcionalmente o preço a ser pago por cada um dos inquilinos de acordo com o seu consumo mensal.
+
+A tabela a seguir traz as informações registradas pelos relógios das duas casas, com o consumo acumulado até o mês anterior, e o consumo acumulado até o mês atual.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{} & \textbf{Medição do mês anterior (kWh)} & \textbf{Medição do mês atual (kWh)} \\ \hline
+\textbf{Imóvel I} & 660 & 1,230 \\ \hline
+\textbf{Imóvel II} & 540 & 1,140 \\ \hline
+\end{tabular}
+\end{center}
+
+Se o valor total da conta de energia no mês atual foi de R\$ 246{,}70, o valor aproximado a ser pago pelo inquilino do imóvel com o menor consumo de energia é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 111{,}00.
+  \item R\$ 118{,}70.
+  \item R\$ 120{,}20.
+  \item R\$ 126{,}50.
+  \item R\$ 128{,}00.
+\end{enumerate}
+\label{qe48}
+\end{blocoquestao}
+% ===== Questão 49 - [SAS/03/2021] - Questão 164 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q164/03/2021]}}\label{qs49}
+A tabela a seguir apresenta as frequências das áreas de intenção assinaladas, em uma pesquisa, por estudantes de Psicologia provenientes de instituições particulares do estado de São Paulo.
+
+\begin{center}
+{\small
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Área de intenção} & \textbf{Frequência} \\ \hline
+Psicomotricidade & 2 \\ \hline
+Esporte & 5 \\ \hline
+Avaliação Psicológica & 6 \\ \hline
+Trânsito & 10 \\ \hline
+Psicopedagogia & 12 \\ \hline
+Escola/Educacional & 16 \\ \hline
+Neuropsicologia & 23 \\ \hline
+Social & 26 \\ \hline
+Docência e/ou Pesquisa & 31 \\ \hline
+Saúde & 51 \\ \hline
+Jurídica & 53 \\ \hline
+Organizacional/Trabalho & 61 \\ \hline
+Clínica & 76 \\ \hline
+Outra & 1 \\ \hline
+Ausente & 19 \\ \hline
+\textbf{Total} & \textbf{392} \\ \hline
+\end{tabular}}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: http://pepsic.bvsalud.org. Acesso em: 27 nov. 2020. (adaptado)\end{flushright}
+
+Considere que os estudantes com preferência ``Ausente'' correspondem àqueles que não possuem propensão a qualquer área específica de atuação profissional e que, como aproximação estatística, esses estudantes, ao se formarem, acabarão se dividindo nas áreas de preferência dos demais participantes da pesquisa, de forma proporcional à frequência de preferência delas.
+
+Sendo assim, quantos dos estudantes de Psicologia com preferência ``Ausente'' se espera que atuem em áreas da Psicologia voltadas à educação (Psicopedagogia, Escolar/Educacional ou Docência e/ou Pesquisa)?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1
+  \item 2
+  \item 3
+  \item 4
+  \item 6
+\end{enumerate}
+\label{qe49}
+\end{blocoquestao}
+% ===== Questão 50 - [SAS/05/2021] - Questão 141 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q141/05/2021]}}\label{qs50}
+A prefeitura de certo município deseja fazer uma manutenção em toda a sua rede de internet. Para isso, contratou três empresas, que cobraram juntas R\$ 24,000{,}00. No contrato de prestação de serviço, ficou acordado que o valor a ser pago a cada uma delas seria diretamente proporcional aos anos de experiência no mercado de cada empresa. As empresas contratadas possuem 3, 5 e 8 anos de experiência no mercado.
+
+Nessas condições, quanto receberá a empresa com menor tempo de experiência no mercado?
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 1,500{,}00
+  \item R\$ 4,500{,}00
+  \item R\$ 7,500{,}00
+  \item R\$ 12,000{,}00
+  \item R\$ 12,152{,}00
+\end{enumerate}
+\label{qe50}
+\end{blocoquestao}
+% ===== Questão 51 - [SAS/05/2021] - Questão 147 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q147/05/2021]}}\label{qs51}
+Um aplicativo de transporte particular oferece uma opção de viagem compartilhada entre múltiplos passageiros. Nessa modalidade, é possível adicionar o destino de cada um dos passageiros, que inserem seus dados de usuário do aplicativo no momento do embarque. O preço total da viagem é cobrado de forma fracionada, e cada passageiro paga um valor diretamente proporcional à distância que percorreu do momento do embarque até a chegada a seu destino.
+
+Três amigos saíram de uma festa e solicitaram, por meio desse aplicativo, uma viagem compartilhada com três destinos diferentes. Eles embarcaram juntos, e o veículo percorreu 6 km até o primeiro destino, mais 5 km até o segundo destino e, por fim, mais 4 km até o último destino. O valor total da viagem foi R\$ 48{,}00.
+
+O valor cobrado do amigo que pagou o menor valor nessa viagem foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 8{,}00.
+  \item R\$ 9{,}00.
+  \item R\$ 12{,}00.
+  \item R\$ 12{,}80.
+  \item R\$ 19{,}20.
+\end{enumerate}
+\label{qe51}
+\end{blocoquestao}
+% ===== Questão 52 - [Bernoulli/02/2020] - Questão 152 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q152/02/2020]}}\label{qs52}
+David e Luciana são sócios em um escritório de advocacia especializado nas áreas de Direito Tributário e Direito Processual Civil, e cada um detém 50\% das quotas dessa sociedade. David é coordenador da área de Tributário, e Luciana a coordenadora da seção de Processo Civil. A divisão de lucros acordada em contrato é a seguinte: 50\% dos lucros serão distribuídos de acordo com as quotas dos sócios, e os outros 50\% em partes diretamente proporcionais aos lucros auferidos nas áreas coordenadas por cada sócio.
+
+Se, no ano anterior, as áreas de Tributário e Processo Civil auferiram, respectivamente, 8 e 24 milhões de reais de lucro, o módulo da diferença entre os ganhos recebidos pelos sócios vale, em milhões de reais,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4.
+  \item 6.
+  \item 8.
+  \item 12.
+  \item 16.
+\end{enumerate}
+\label{qe52}
+\end{blocoquestao}
+% ===== Questão 53 - [Bernoulli/03/2020] - Questão 140 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q140/03/2020]}}\label{qs53}
+Um posto de abastecimento de combustível vende gasolina a R\$ 3{,}80, o litro, e álcool a R\$ 2{,}70, o litro.
+
+Um cliente desse posto possui um automóvel \textit{flex}, que pode ser abastecido só com gasolina, só com álcool ou com uma mistura dos dois combustíveis, em qualquer proporção.
+
+Com o tanque de seu automóvel quase vazio, ele foi a esse posto e pediu ao frentista que abastecesse o veículo com 52 litros de combustível, sendo uma parte de gasolina e a outra de álcool, em quantidades diretamente proporcionais aos respectivos preços.
+
+O valor, em reais, que o cliente pagou por esse abastecimento é um número compreendido entre
+
+\begin{enumerate}[label=\Alph*)]
+  \item 172 e 173.
+  \item 173 e 174.
+  \item 174 e 175.
+  \item 175 e 176.
+  \item 176 e 177.
+\end{enumerate}
+\label{qe53}
+\end{blocoquestao}
+% ===== Questão 54 - [Bernoulli/04/2020] - Questão 157 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q157/04/2020]}}\label{qs54}
+O presidente de um time de futebol, diante de uma partida muito importante, vai distribuir R\$ 69,000{,}00 entre os jogadores que fizerem gols mediante a seguinte regra:
+
+O valor recebido por cada jogador será diretamente proporcional ao número de gols que ele marcou e inversamente proporcional ao seu número de faltas. Três jogadores, A, B e C, fizeram 1, 2 e 3 gols, respectivamente. O jogador A cometeu duas faltas, o B três faltas e o C quatro faltas.
+
+Os valores, em milhares de reais, distribuídos aos jogadores A, B e C, ao final da partida, são, respectivamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 11{,}5; 23{,}0 e 34{,}5.
+  \item 12{,}0; 27{,}0 e 30{,}0.
+  \item 18{,}0; 24{,}0 e 27{,}0.
+  \item 20{,}0; 23{,}0 e 26{,}0.
+  \item 22{,}0; 23{,}0 e 24{,}0.
+\end{enumerate}
+\label{qe54}
+\end{blocoquestao}
+% ===== Questão 55 - [Bernoulli/04/2020] - Questão 169 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q169/04/2020]}}\label{qs55}
+Em uma fazenda de produção de milho, depois da colheita, foi fechado o contrato com uma transportadora para o escoamento da produção. O contrato rege que o valor pago por cada caminhão será diretamente proporcional à quantidade de toneladas por ele transportada e inversamente proporcional ao número de dias gasto para a entrega. Os caminhões A, B e C saíram no mesmo dia, carregados com 6, 8 e 12 toneladas, respectivamente, e gastaram 3, 2 e 2 dias para a entrega da carga.
+
+Se foi pago um total de R\$ 12,000{,}00 para o transporte das três cargas, qual o maior valor pago por caminhão?
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 4,800{,}00
+  \item R\$ 5,400{,}00
+  \item R\$ 6,000{,}00
+  \item R\$ 6,600{,}00
+  \item R\$ 7,200{,}00
+\end{enumerate}
+\label{qe55}
+\end{blocoquestao}
+% ===== Questão 56 - [Bernoulli/07/2020] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q142/07/2020]}}\label{qs56}
+No Brasil temos três senadores por unidade federativa, mas não podemos confundir unidade federativa com estados. Temos 26 estados no Brasil, mas 27 unidades federativas. Isso porque o Distrito Federal, embora não seja um estado, é uma unidade federativa.
+
+Logo, se fizermos as contas, teremos 3 senadores por unidade federativa $\times$ 27 unidades federativas = 81 senadores.
+
+\begin{flushright}\footnotesize Disponível em: http://direito.folha.uol.com.br/direito-constitucional1.html. Acesso em: 17 mar. 2018.\end{flushright}
+
+O quadro a seguir mostra, para as cinco grandes regiões geográficas brasileiras:
+\begin{itemize}
+\item A população aproximada em 2012, em milhões de habitantes, segundo o IBGE;
+\item O número de unidades federativas;
+\item O número total de senadores que representam suas unidades federativas.
+\end{itemize}
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Região} & \textbf{População} & \textbf{Número de unidades federativas} & \textbf{Número de senadores} \\ \hline
+Norte & 16 milhões & 7 & 21 \\ \hline
+Nordeste & 54 milhões & 9 & 27 \\ \hline
+Sudeste & 82 milhões & 4 & 12 \\ \hline
+Sul & 28 milhões & 3 & 9 \\ \hline
+Centro-Oeste & 14 milhões & 4 & 12 \\ \hline
+Total Brasil & 194 milhões & 27 & 81 \\ \hline
+\end{tabular}
+\end{center}
+
+Com base nesses dados, supondo-se que as populações das regiões tenham se mantido estáveis desde 2012, se os 81 senadores fossem distribuídos de forma diretamente proporcional ao número de habitantes das regiões brasileiras, qual deveria ser o número total de senadores representantes da região Sudeste, aproximadamente?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 31
+  \item 32
+  \item 33
+  \item 34
+  \item 35
+\end{enumerate}
+\label{qe56}
+\end{blocoquestao}
+% ===== Questão 57 - [Bernoulli/Extra II/2020] - Questão 139 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q139/Extra II/2020]}}\label{qs57}
+Um pai incentiva seus dois filhos a estudarem para as Olimpíadas Brasileira de Matemática, e, para isso, elaborou uma lista com 30 exercícios para eles resolverem em um único dia.
+
+O pai percebeu que enquanto o filho mais velho resolvia três exercícios da lista, o mais novo conseguia resolver dois exercícios.
+
+Sabendo que eles fizeram questões diferentes da mesma lista e que os dois juntos conseguiram resolver os 30 exercícios até o final do dia, quantos exercícios o filho mais velho resolveu a mais do que o menor?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5
+  \item 6
+  \item 7
+  \item 8
+  \item 9
+\end{enumerate}
+\label{qe57}
+\end{blocoquestao}
+% ===== Questão 58 - [Poliedro/Digital 03/2020] - Questão 78 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q78/Digital 03/2020]}}\label{qs58}
+Alice, Brenda e Carla são proprietárias de uma empresa de calçados, fundada em parceria pelas três. Alice e Brenda são donas, respectivamente, de $\dfrac{1}{3}$ e $\dfrac{1}{5}$ do negócio, enquanto Carla é proprietária da fração restante. Pensando em investir em outro ramo, Carla decidiu vender sua parte da empresa às outras duas proprietárias. Assim, foi acordado entre elas que, após a venda, a proporção da parte do negócio da qual Alice é dona, em relação à parte do negócio da qual Brenda é dona, continuará sendo a mesma verificada antes da venda.
+
+Nessas condições, a fração do negócio que Alice comprará de Carla é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{7}{9}$
+  \item $\dfrac{7}{24}$
+  \item $\dfrac{7}{30}$
+  \item $\dfrac{7}{40}$
+  \item $\dfrac{7}{45}$
+\end{enumerate}
+\label{qe58}
+\end{blocoquestao}
+% ===== Questão 59 - [Poliedro/Digital 03/2020] - Questão 90 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q90/Digital 03/2020]}}\label{qs59}
+Um instituto de pesquisa está planejando as pesquisas eleitorais que realizará antes das eleições municipais. Em uma delas, estima-se que participem 12,000 pessoas, categorizadas em três grupos com base na idade, conforme a tabela a seguir.
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Grupo} & \textbf{Faixa etária} \\ \hline
+A & 16 a 24 anos \\ \hline
+B & 25 a 39 anos \\ \hline
+C & 40 anos ou mais \\ \hline
+\end{tabular}
+\end{center}
+
+A proporção dos entrevistados dos grupos A, B e C deverá ser de 2 : 3 : 1, respectivamente.
+
+Quantos entrevistados terão até 39 anos?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2,000
+  \item 4,000
+  \item 6,000
+  \item 8,000
+  \item 10,000
+\end{enumerate}
+\label{qe59}
+\end{blocoquestao}
+% ===== Questão 60 - [Poliedro/Digital 05/2020] - Questão 175 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q175/Digital 05/2020]}}\label{qs60}
+Um aplicativo de mobilidade oferece uma opção de viagem compartilhada entre múltiplos passageiros, de acordo com a capacidade do veículo. Nessa modalidade, é possível adicionar o destino de cada um dos passageiros, que inserem seus dados de usuário do aplicativo no momento de embarque no veículo. O preço total da viagem é cobrado de forma fracionada, e cada passageiro paga um valor proporcional à distância que percorreu do momento do embarque até a chegada a seu destino.
+
+Três amigos saíram de uma festa e solicitaram uma viagem compartilhada por meio desse aplicativo, com três destinos diferentes. Eles embarcaram juntos, e o motorista percorreu 6 km até o primeiro destino, mais 5 km até o segundo destino e, por fim, mais 4 km até o destino final. O valor total da viagem foi R\$ 24{,}00.
+
+O amigo que pagou o menor valor nessa viagem foi cobrado de
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 4{,}00.
+  \item R\$ 4{,}50.
+  \item R\$ 6{,}00.
+  \item R\$ 6{,}40.
+  \item R\$ 9{,}60.
+\end{enumerate}
+\label{qe60}
+\end{blocoquestao}
+% ===== Questão 61 - [SAS/04/2020] - Questão 172 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q172/04/2020]}}\label{qs61}
+O setor de controle de estoque de uma empresa de informática encomendou \textit{mouses} e teclados em duas distribuidoras distintas, X e Y. Na distribuidora X, foram encomendadas, na razão $\dfrac{7}{5}$, 2,400 peças de \textit{mouses} e teclados, enquanto na distribuidora Y foram encomendadas 3,000 peças na razão $\dfrac{1}{4}$.
+
+A razão entre a quantidade de \textit{mouses} e de teclados encomendados, nessa ordem, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{4}{5}$
+  \item $\dfrac{8}{9}$
+  \item $\dfrac{8}{19}$
+  \item $\dfrac{10}{17}$
+  \item $\dfrac{32}{45}$
+\end{enumerate}
+\label{qe61}
+\end{blocoquestao}
+% ===== Questão 62 - [SAS/06/2020] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q145/06/2020]}}\label{qs62}
+A, B e C são os três proprietários das ações de uma empresa. Os proprietários A e B detêm, respectivamente, $\dfrac{1}{4}$ e $\dfrac{1}{5}$ das ações, enquanto o C tem posse da fração restante. O proprietário C decidiu vender para os outros dois a parte das ações que ele detém, de modo que a parte das ações do A, em relação à parte das do B, mantenha-se proporcionalmente a mesma antes e depois da venda.
+
+Desse modo, a fração das ações da empresa que A comprará de C é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{11}{80}$
+  \item $\dfrac{11}{45}$
+  \item $\dfrac{11}{40}$
+  \item $\dfrac{11}{36}$
+  \item $\dfrac{11}{16}$
+\end{enumerate}
+\label{qe62}
+\end{blocoquestao}
+% ===== Questão 63 - [SAS/06/2020] - Questão 147 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q147/06/2020]}}\label{qs63}
+Três amigos decidiram fazer um piquenique dividindo a comida e a bebida em partes iguais entre eles. Todos levaram três sanduíches, um deles levou 5 garrafas de suco, outro levou 7 garrafas do mesmo suco, e o terceiro não levou bebida.
+
+Ao final do piquenique, os três resolveram dividir igualmente os gastos com as bebidas. Devido a isso, o amigo que não levou nenhuma teve que pagar R\$ 144{,}00 para que esse valor fosse dividido proporcionalmente entre os dois amigos que levaram bebidas.
+
+Quanto irá receber o amigo que levou 7 garrafas de suco?
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 36{,}00
+  \item R\$ 60{,}00
+  \item R\$ 72{,}00
+  \item R\$ 84{,}00
+  \item R\$ 108{,}00
+\end{enumerate}
+\label{qe63}
+\end{blocoquestao}
+% ===== Questão 64 - [SAS/06/2020] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q163/06/2020]}}\label{qs64}
+A prefeitura de uma cidade deseja construir uma rodovia. Para isso, contratou três empresas, A, B e C, e deixou cada uma delas responsável por um trecho da rodovia. Essas empresas têm igual capacidade de produção, ou seja, o mesmo número de operários, trabalhando no mesmo período, é capaz de produzir trechos rodoviários de mesmo comprimento.
+
+Na construção dessa rodovia em específico, as empresas executaram os seus respectivos trechos com as seguintes equipes de trabalho.
+
+Empresa A: composta por 10 operários que trabalharam 8 horas por dia durante 6 dias;
+
+Empresa B: composta por 9 operários que trabalharam 6 horas por dia durante 5 dias;
+
+Empresa C: composta por 7 operários que trabalharam 5 horas por dia durante 3 dias.
+
+Sabe-se que a prefeitura da cidade pagou pela construção da rodovia um total de R\$ 5,913,180{,}00 para as empresas A, B e C e que o valor recebido por cada empresa foi proporcional ao número de horas trabalhadas, considerando todos os operários.
+
+A quantia recebida pela empresa A foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 1,971,060{,}00.
+  \item R\$ 2,274,300{,}00.
+  \item R\$ 2,489,760{,}00.
+  \item R\$ 2,534,220{,}00.
+  \item R\$ 3,319,680{,}00.
+\end{enumerate}
+\label{qe64}
+\end{blocoquestao}
+% ===== Questão 65 - [Bernoulli/05/2019] - Questão 143 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q143/05/2019]}}\label{qs65}
+Três amigos saíram e pediram uma \textit{pizza}, no valor de R\$ 30{,}00, e um refrigerante de 2 L, no valor de R\$ 6{,}00. A princípio, eles haviam pensado em uma divisão igual de pedaços para cada um deles, mas, ao conversarem, perceberam que os três não estavam com a mesma fome. Augusto decidiu comer 25\% da \textit{pizza}, Caíque, $\dfrac{1}{3}$ e João, o restante.
+
+Como cada um deles comeu quantidades diferentes de \textit{pizza}, decidiram que o preço a ser pago seria proporcional ao consumo de cada um, porém o valor do refrigerante seria dividido igualmente.
+
+Considere que o estabelecimento cobra 10\% sobre o valor total da conta, a título de gorjeta. Para continuar mantendo justa a divisão, cada um pagará, sobre sua parte na conta, o acréscimo de 10\% para o pagamento da gorjeta.
+
+O valor total a ser pago por João é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 14{,}50.
+  \item R\$ 14{,}70.
+  \item R\$ 15{,}75.
+  \item R\$ 15{,}95.
+  \item R\$ 18{,}15.
+\end{enumerate}
+\label{qe65}
+\end{blocoquestao}
+% ===== Questão 66 - [Poliedro/01/2019] - Questão 79 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q79/01/2019]}}\label{qs66}
+Os irmãos Ana, Beto, Carlos e Diana dividiram uma \textit{pizza} circular em quatro pedaços desiguais.
+\begin{itemize}
+  \item Ana recebeu um pedaço equivalente ao dobro do pedaço de Beto;
+  \item Beto recebeu um pedaço equivalente ao dobro do pedaço de Carlos;
+  \item Carlos recebeu um pedaço equivalente ao dobro do pedaço de Diana.
+\end{itemize}
+Sabe-se que todos os cortes foram feitos na direção do centro da \textit{pizza} e que não sobrou nenhum pedaço. Assim, a divisão dessa \textit{pizza} está melhor representada em:
+
+\begin{center}
+\textbf{A)} \includegraphics[height=2.3cm]{figuras/Poliedro-01-2019-q79-alternativaA.png} \hspace{0.3cm}
+\textbf{B)} \includegraphics[height=2.3cm]{figuras/Poliedro-01-2019-q79-alternativaB.png} \hspace{0.3cm}
+\textbf{C)} \includegraphics[height=2.3cm]{figuras/Poliedro-01-2019-q79-alternativaC.png} \hspace{0.3cm}
+\textbf{D)} \includegraphics[height=2.3cm]{figuras/Poliedro-01-2019-q79-alternativaD.png} \hspace{0.3cm}
+\textbf{E)} \includegraphics[height=2.3cm]{figuras/Poliedro-01-2019-q79-alternativaE.png}
+\end{center}
+\label{qe66}
+\end{blocoquestao}
+% ===== Questão 67 - [Poliedro/02/2019] - Questão 62 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q62/02/2019]}}\label{qs67}
+Um pai dividiu sua coleção de 1,190 bolinhas de gude entre os seus três filhos da seguinte maneira: o filho mais velho recebeu $\dfrac{3}{4}$ da quantidade recebida pelo filho do meio, e o filho mais novo recebeu tanto quanto os seus dois irmãos juntos.
+
+Considerando as informações apresentadas, a quantidade de bolinhas de gude que o filho mais velho recebeu foi igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 425.
+  \item 357.
+  \item 340.
+  \item 255.
+  \item 85.
+\end{enumerate}
+\label{qe67}
+\end{blocoquestao}
+% ===== Questão 68 - [SAS/02/2019] - Questão 162 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q162/02/2019]}}\label{qs68}
+Em certa cidade, apenas dois candidatos concorrem ao cargo de prefeito. Uma pesquisa apontou que os candidatos A e B possuem, respectivamente, 40\% e 25\% das intenções de votos. A mesma pesquisa mostrou que 9\% dos eleitores dessa cidade anulará o voto ou votará em branco, enquanto o restante está indeciso.
+
+Considere que os candidatos consigam conquistar, entre os indecisos, uma quantidade de votos inversamente proporcional aos seus respectivos percentuais de intenção de voto.
+
+A porcentagem de votos que o candidato B alcançará é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 35\%.
+  \item 38\%.
+  \item 41\%.
+  \item 50\%.
+  \item 56\%.
+\end{enumerate}
+\label{qe68}
+\end{blocoquestao}
+% ===== Questão 69 - [Poliedro/01/2018] - Questão 72 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q72/01/2018]}}\label{qs69}
+Um produtor agrícola precisava armazenar 5{,}1 toneladas de grãos, mas percebeu que o seu galpão (A) não seria o suficiente. Assim, ele resolveu alugar dois galpões: o primeiro (B) com um volume igual a quatro quintos do volume do galpão A e o segundo (C) com três quartos do volume do galpão A.
+
+Desse modo, o produtor conseguiu armazenar as 5{,}1 toneladas, preenchendo completamente os galpões A, B e C, respectivamente, com
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2{,}1 t, 1{,}6 t e 1{,}4 t.
+  \item 2{,}0 t, 1{,}6 t e 1{,}5 t.
+  \item 2{,}0 t, 1{,}5 t e 1{,}6 t.
+  \item 2{,}1 t, 1{,}5 t e 1{,}5 t.
+  \item 1{,}9 t, 1{,}6 t e 1{,}6 t.
+\end{enumerate}
+\label{qe69}
+\end{blocoquestao}
+% ===== Questão 70 - [SAS/03/2018] - Questão 151 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q151/03/2018]}}\label{qs70}
+Uma vendedora autônoma comprou um lote de determinado modelo de sapato. Os calçados foram distribuídos por numeração, conforme a tabela.
+
+\begin{center}
+\begin{tabular}{|p{2.6cm}|c|c|c|c|c|c|c|c|c|}
+\hline
+Quantidade de pares de sapatos & 1 & 1 & 3 & 4 & 2 & 1 & 1 & 1 & 1 \\ \hline
+Numeração & 33 & 34 & 35 & 36 & 37 & 38 & 39 & 40 & 41 \\ \hline
+\end{tabular}
+\end{center}
+
+Como o modelo teve excelente receptividade dos clientes, a vendedora resolveu fazer uma encomenda de mais 540 pares de sapatos, distribuídos de modo a manter a mesma proporção do primeiro lote em relação à numeração.
+
+A quantidade de pares de sapato de numeração 36 adquiridos na segunda encomenda é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 54.
+  \item 60.
+  \item 135.
+  \item 144.
+  \item 216.
+\end{enumerate}
+\label{qe70}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Divisão Proporcional}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & D & 2 & C & 3 & C & 4 & D & 5 & C \\ \cline{1-10}
+6 & B & 7 & B & 8 & B & 9 & A & 10 & C \\ \cline{1-10}
+11 & D & 12 & C & 13 & A & 14 & E & 15 & B \\ \cline{1-10}
+16 & D & 17 & C & 18 & B & 19 & B & 20 & C \\ \cline{1-10}
+21 & A & 22 & E & 23 & D & 24 & E & 25 & C \\ \cline{1-10}
+26 & D & 27 & A & 28 & B & 29 & D & 30 & E \\ \cline{1-10}
+31 & D & 32 & A & 33 & D & 34 & C & 35 & B \\ \cline{1-10}
+36 & E & 37 & D & 38 & B & 39 & C & 40 & D \\ \cline{1-10}
+41 & E & 42 & D & 43 & A & 44 & E & 45 & D \\ \cline{1-10}
+46 & D & 47 & C & 48 & C & 49 & C & 50 & B \\ \cline{1-10}
+51 & B & 52 & C & 53 & B & 54 & C & 55 & C \\ \cline{1-10}
+56 & D & 57 & B & 58 & B & 59 & E & 60 & B \\ \cline{1-10}
+61 & D & 62 & D & 63 & E & 64 & E & 65 & D \\ \cline{1-10}
+66 & E & 67 & D & 68 & C & 69 & B & 70 & D \\ \cline{1-10}
+\end{longtable}
+
+
+\end{document}

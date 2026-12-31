@@ -1,0 +1,2574 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{noto}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Função Trigonométrica - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Bernoulli/05/2026] - Questão 149 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q149/05/2026]}}\label{qs1}
+Um manômetro é um dispositivo utilizado para medir a pressão em sistemas fechados de fluidos, sendo indispensável em procedimentos que envolvem submersão, como na operação de um submarino. Para monitorar a variação da pressão exercida pela água sobre uma embarcação desse tipo, um técnico estabeleceu um valor de referência e passou a registrar, em um gráfico, como essa pressão se altera ao longo do dia, visto que o submarino varia de profundidade durante a operação. O gráfico a seguir foi obtido a partir dessas medições e relaciona o tempo, em hora, com a pressão sobre a embarcação, em centena de milhar de pascais.
+
+\begin{center}
+  \includegraphics[width=13.1cm]{figuras/Bernoulli-05-2026-q149-enunciado.png}
+\end{center}
+
+A função que representa a relação entre o tempo e a pressão registrada no gráfico pelo técnico é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $f(t) = 5\cos(2\pi t) + 3$
+  \item $f(t) = 3\cos(2\pi t) + 5$
+  \item $f(t) = 3\cos\left(\dfrac{7\pi t}{2}\right) + 1$
+  \item $f(t) = -3\cos\left(\dfrac{4\pi t}{7}\right) + 5$
+  \item $f(t) = -5\cos\left(\dfrac{4\pi t}{7}\right) + 3$
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [Bernoulli/05/2026] - Questão 167 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q167/05/2026]}}\label{qs2}
+Para garantir a segurança noturna de um complexo logístico, um refletor giratório de alta potência foi instalado no topo de uma torre de controle. Um engenheiro de automação precisa calibrar o sensor de uma câmera de monitoramento fixa, localizada no acesso principal ao complexo. Esse sensor possui um sistema inteligente que ajusta automaticamente a exposição da lente de acordo com a intensidade luminosa $I$, medida em lux, que incide sobre ele.
+
+Durante os testes de calibração, o engenheiro registrou a intensidade luminosa no ponto onde a câmera está instalada, que varia periodicamente em função do tempo $t$, em minutos. Os dados coletados estão representados no gráfico.
+
+\begin{center}
+  \includegraphics[width=14.2cm]{figuras/Bernoulli-05-2026-q167-enunciado.png}
+\end{center}
+
+Para programar o algoritmo do \textit{software} da câmera, modelando o comportamento da lente de acordo com o estímulo do ambiente, o engenheiro precisa inserir a lei de formação da função $I(t)$.
+
+A expressão algébrica que modela a intensidade luminosa, em lux, ao longo do tempo, em minuto, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $I(t) = 200 + 120\cos\left(\dfrac{\pi}{8}t\right)$
+  \item $I(t) = 200 + 80\cos\left(\dfrac{\pi}{4}t\right)$
+  \item $I(t) = 200 + 40\cos\left(\dfrac{\pi}{8}t\right)$
+  \item $I(t) = 120 + 160\cos\left(\dfrac{\pi}{4}t\right)$
+  \item $I(t) = 120 + 80\cos\left(\dfrac{\pi}{4}t\right)$
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+
+% ===== Questão 3 - [Bernoulli/05/2026] - Questão 179 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q179/05/2026]}}\label{qs3}
+A receita $R$ de uma determinada empresa foi modelada por uma função trigonométrica devido à natureza sazonal do produto comercializado, que faz com que a produção e, consequentemente, as vendas aumentem e diminuam ao longo do tempo de maneira cíclica. A expressão a seguir representa a receita dessa empresa em função de $m$, que indica os meses de um ano, sendo $1 \leq m \leq 12$, em que $m = 1$ é relativo a janeiro, $m = 2$ é relativo a fevereiro, e assim por diante.
+\[ R(m) = 3 + 2\,\text{sen}\left(\frac{m \cdot \pi}{4}\right) \]
+
+De acordo com as informações, o segundo mês em que a receita dessa empresa foi máxima ao longo do ano avaliado foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item fevereiro.
+  \item maio.
+  \item junho.
+  \item agosto.
+  \item outubro.
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+
+% ===== Questão 4 - [Bernoulli/07/2026] - Questão 162 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q162/07/2026]}}\label{qs4}
+Uma doença é classificada como sazonal quando a circulação do agente causador e o número de casos aumentam significativamente em épocas específicas do ano como a gripe (\textit{influenza}) que costuma ter picos no inverno. O gráfico a seguir ilustra a evolução mensal do número de casos de gripe registrados na rede hospitalar de uma cidade ao longo do último ano, sendo $t = 0$ associado ao mês de janeiro, $t = 1$, ao mês de fevereiro e assim sucessivamente.
+
+\begin{center}
+  \includegraphics[width=10.8cm]{figuras/Bernoulli-07-2026-q162-enunciado.png}
+\end{center}
+
+Um técnico modelou o comportamento dessa doença utilizando a função cossenoidal $N(t)$, na qual $N$ indica o número de casos registrados no mês $t$ e o comportamento se repete anualmente.
+
+Com base nos dados apresentados no gráfico, a função que modela a doença no cenário em questão é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $N(t) = 350 - 250\cos\left(\dfrac{\pi t}{12}\right)$
+  \item $N(t) = 350 + 350\cos\left(\dfrac{\pi t}{6}\right)$
+  \item $N(t) = 400 - 300\cos\left(\dfrac{\pi t}{6}\right)$
+  \item $N(t) = 400 + 300\cos\left(\dfrac{\pi t}{6}\right)$
+  \item $N(t) = 400 + 300\cos\left(\dfrac{\pi t}{12}\right)$
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+
+% ===== Questão 5 - [Bernoulli/08/2026] - Questão 148 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q148/08/2026]}}\label{qs5}
+Em estudos climáticos, pesquisadores monitoram a variação da altura da maré ao longo do tempo em uma determinada região costeira. Para isso, utilizam sensores que registram continuamente o nível da água.
+
+O gráfico a seguir representa a variação da altura da maré, em metro, em função do tempo, em hora, durante um intervalo de observação.
+
+\begin{center}
+  \includegraphics[width=17.0cm]{figuras/Bernoulli-08-2026-q148-enunciado.png}
+\end{center}
+
+O período da função que modela a variação da maré observada é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10.
+  \item 15.
+  \item 20.
+  \item 30.
+  \item 60.
+\end{enumerate}
+\label{qe5}
+\end{blocoquestao}
+
+% ===== Questão 6 - [Poliedro/01/2026] - Questão 142 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q142/01/2026]}}\label{qs6}
+Durante um experimento sobre movimentos periódicos oscilatórios, um objeto com certa massa foi fixado na extremidade livre de uma mola ideal presa ao teto do laboratório, de modo que as extremidades da mola ficaram verticalmente alinhadas. Em seguida, sem alterar o alinhamento da mola, esse objeto foi colocado a 5 cm de sua posição de repouso e solto no instante $t = 0$, a partir do qual ele passou a oscilar periodicamente.
+
+Considere que, para determinada orientação positiva de um sistema de coordenadas, a posição, a velocidade e a aceleração do objeto, em função do tempo $t$, em certa unidade, são modeladas por funções definidas, respectivamente, como $s(t) = 5 \cdot \cos(t)$, $v(t) = -5 \cdot \operatorname{sen}(t)$ e $a(t) = -5 \cdot \cos(t)$. Na figura a seguir, os gráficos $y_1$, $y_2$ e $y_3$ correspondem às funções trigonométricas indicadas anteriormente, porém não necessariamente na ordem em que elas foram apresentadas.
+
+\begin{center}
+  \includegraphics[width=9.5cm]{figuras/Poliedro-01-2026-q142-enunciado.png}
+\end{center}
+
+Nessas condições, as funções que modelam a posição e a aceleração do objeto são representadas, respectivamente, pelos gráficos
+
+\begin{enumerate}[label=\Alph*)]
+  \item $y_1$ e $y_2$.
+  \item $y_2$ e $y_1$.
+  \item $y_2$ e $y_3$.
+  \item $y_3$ e $y_1$.
+  \item $y_3$ e $y_2$.
+\end{enumerate}
+\label{qe6}
+\end{blocoquestao}
+
+% ===== Questão 7 - [Poliedro/05/2026] - Questão 139 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q139/05/2026]}}\label{qs7}
+Com o aumento da troca de músicos entre orquestras por toda a Europa e os Estados Unidos no início do século XX, tornou-se necessária uma padronização na afinação dos instrumentos. Foi por volta de 1920 que foi criado o padrão internacional de Lá3 = 440 Hz, de acordo com o qual a terceira nota Lá do piano deve ter frequência de 440 Hz. Porém, isso não cessou a pressão pelo uso de afinações mais altas, como 442 Hz e 444 Hz, chegando até a 448 Hz, na busca por sonoridades mais brilhantes. Hoje, o padrão utilizado é Lá3 = 440 Hz na música popular e, eventualmente, 442 Hz na música clássica. Outros padrões são utilizados na recriação de formas musicais mais antigas.
+
+\begin{flushright}\footnotesize Disponível em: https://quantize.com.br. Acesso em: 4 mar. 2026 (adaptado).\end{flushright}
+
+Durante testes de captação de áudio em um estúdio de gravação, um pianista tocou a nota Lá3 de modo relativamente suave. Nesse momento, a tela de um osciloscópio acoplado ao equipamento digital responsável pela gravação do som mostrou a imagem a seguir.
+
+\begin{center}
+  \includegraphics[width=10.5cm]{figuras/Poliedro-05-2026-q139-enunciado.png}
+\end{center}
+
+Sabendo que o piano estava perfeitamente afinado de acordo com o padrão utilizado na música popular e que a amplitude da onda gerada no osciloscópio é diretamente proporcional à força aplicada nas teclas do instrumento, considere que o próximo toque de uma tecla dado pelo pianista utilizou 80\% a mais de força do que no toque anterior e foi realizado na tecla da nota Mi4, cuja frequência é igual a 660 Hz.
+
+Nessa nova situação, qual deve ser o gráfico mostrado na tela do osciloscópio?
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-05-2026-q139-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-05-2026-q139-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-05-2026-q139-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-05-2026-q139-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-05-2026-q139-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe7}
+\end{blocoquestao}
+
+% ===== Questão 8 - [Poliedro/05/2026] - Questão 149 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q149/05/2026]}}\label{qs8}
+A irradiância solar é uma grandeza que mede a potência dos raios solares incidentes sobre uma determinada região, sendo diretamente afetada pela posição do Sol no céu (quanto mais alto, maior a irradiância) e pela presença de nuvens (quanto mais nublado, menor a irradiância).
+
+A irradiância solar sobre determinada região do Hemisfério Sul foi modelada de acordo com uma função cossenoide do tipo $f(t) = a + b \cdot \cos(k \cdot t)$, como mostra o gráfico a seguir.
+
+\begin{center}
+  \includegraphics[width=10.3cm]{figuras/Poliedro-05-2026-q149-enunciado.png}
+\end{center}
+
+A função que modela a irradiância solar anual nessa localidade em função do tempo, em meses, é expressa por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $I(t) = 300 + 400 \cdot \cos\left(\dfrac{\pi t}{12}\right)$
+  \item $I(t) = 500 + 200 \cdot \cos\left(\dfrac{\pi t}{6}\right)$
+  \item $I(t) = 500 - 200 \cdot \cos(t)$
+  \item $I(t) = 500 + 200 \cdot \cos(12t)$
+  \item $I(t) = 700 - 400 \cdot \cos\left(\dfrac{6t}{\pi}\right)$
+\end{enumerate}
+\label{qe8}
+\end{blocoquestao}
+
+% ===== Questão 9 - [Somos/02/2026] - Questão 167 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q167/02/2026]}}\label{qs9}
+O gráfico indica a duração do período de sol, em horas, na cidade de Curitiba, em função da quantidade de dias transcorridos a partir de uma data de referência tomada como $t = 0$.
+
+\begin{center}
+  \includegraphics[width=11.5cm]{figuras/Somos-02-2026-q167-enunciado.png}
+\end{center}
+
+No mesmo dia de anos diferentes, a duração do período de sol volta a ser a mesma, portanto, a curva pode ser modulada pela função trigonométrica $D(t) = 12{,}47 + A \cdot \cos\left(\dfrac{2\pi}{P}(t + 1)\right)$, em que $A$ representa a amplitude da curva e $p$, seu período.
+
+Os valores de $p$ e do coeficiente $A$ dessa função são, respectivamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 365 e 3{,}16.
+  \item 365 e 1{,}58.
+  \item 182{,}5 e 7{,}01.
+  \item 182{,}5 e 3{,}16.
+  \item 182{,}5 e 1{,}58.
+\end{enumerate}
+\label{qe9}
+\end{blocoquestao}
+
+% ===== Questão 10 - [Somos/03/2026] - Questão 138 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q138/03/2026]}}\label{qs10}
+Em um parque de diversões, há um sistema de monitoramento para cada um dos brinquedos. Esse sistema serve para identificar qualquer mudança que possa indicar algum defeito ou avaria. Por exemplo, para controlar o funcionamento da roda-gigante é avaliada a altura de um ponto, situado em uma das cabines. Com os dados das medições feitas é montada uma função que avalia se o movimento está correto.
+
+A figura a seguir mostra o gráfico da função obtida em determinado dia.
+
+\begin{center}
+  \includegraphics[width=8.1cm]{figuras/Somos-03-2026-q138-enunciado.png}
+\end{center}
+
+A função representada no gráfico é do tipo $h(t) = a + b\cos(ct)$.
+
+A altura desse ponto no instante $t = 10$ minutos é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0.
+  \item 8.
+  \item 10.
+  \item 20.
+  \item 40.
+\end{enumerate}
+\label{qe10}
+\end{blocoquestao}
+
+% ===== Questão 11 - [SAS/01/2026] - Questão 151 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q151/01/2026]}}\label{qs11}
+Em um experimento de horticultura, a temperatura interna de uma estufa foi monitorada durante 24 horas. Nele, percebeu-se que a temperatura oscila de forma perfeitamente periódica de 20 °C a 30 °C, completando dois ciclos nesse período de monitoramento, e que ela parte do valor médio entre as temperaturas mínima e máxima, aumentando gradualmente nos instantes iniciais.
+
+O gráfico que melhor descreve a variação da temperatura interna dessa estufa ao longo desse experimento é
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-01-2026-q151-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-01-2026-q151-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-01-2026-q151-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-01-2026-q151-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-01-2026-q151-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe11}
+\end{blocoquestao}
+
+% ===== Questão 12 - [SAS/02/2026] - Questão 165 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q165/02/2026]}}\label{qs12}
+Durante a fase de testes de uma aeronave, uma de suas turbinas foi acionada, fazendo com que suas hélices girassem com movimento circular uniforme. Um engenheiro responsável pela análise registra o teste utilizando sensores capazes de rastrear o movimento da extremidade P de uma das pás da hélice ao longo de determinado intervalo de tempo.
+
+\begin{center}
+  \includegraphics[width=7.3cm]{figuras/SAS-02-2026-q165-enunciado.png}
+\end{center}
+
+Como a hélice gira com velocidade constante, a altura da extremidade da pá em relação ao solo varia de forma contínua e periódica, apresentando um padrão repetitivo de elevação e descida. Com base nessa dinâmica, o engenheiro busca analisar a variação da altura da extremidade da pá ao longo do tempo, com o objetivo de verificar sinais de deformações mecânicas.
+
+Considere que a extremidade da pá atinge uma altura máxima de 350 cm e uma altura mínima de 50 cm em relação ao solo.
+
+Dessa forma, o gráfico que melhor representa a variação da altura da extremidade da pá em relação ao solo, ao longo do tempo, a partir do momento em que ela se encontrava na posição mais alta é
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-02-2026-q165-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-02-2026-q165-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-02-2026-q165-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-02-2026-q165-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-02-2026-q165-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe12}
+\end{blocoquestao}
+
+% ===== Questão 13 - [SAS/03/2026] - Questão 162 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q162/03/2026]}}\label{qs13}
+Em um terminal portuário de lanchas de pequeno porte, a altura das marés M, em metro, foi modelada em função do tempo t, em hora, decorrido após a meia-noite, por meio da função trigonométrica a seguir.
+
+$$M(t) = 1{,}5 \cdot \cos\left(\dfrac{\pi}{6} \cdot t\right) + 2{,}5$$
+
+A altura das marés é um fator crucial para avaliar a segurança diária do porto. O desempenho operacional é classificado conforme a altura mínima $M_{0}$, em metro, que as marés atingem, de acordo com as categorias a seguir:
+
+\begin{itemize}
+  \item Risco iminente: $M_{0}$ < 0{,}5
+  \item Risco alto: 0{,}5 $\leq$ $M_{0}$ < 1{,}0
+  \item Risco moderado: 1{,}0 $\leq$ $M_{0}$ < 1{,}5
+  \item Risco baixo: 1{,}5 $\leq$ $M_{0}$ < 2{,}5
+  \item Navegação segura: 2{,}5 $\leq$ $M_{0}$
+\end{itemize}
+
+A classificação de risco operacional desse terminal portuário é
+
+\begin{enumerate}[label=\Alph*)]
+  \item Risco iminente.
+  \item Risco alto.
+  \item Risco moderado.
+  \item Risco baixo.
+  \item Navegação segura.
+\end{enumerate}
+\label{qe13}
+\end{blocoquestao}
+
+% ===== Questão 14 - [SAS/03/2026] - Questão 170 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q170/03/2026]}}\label{qs14}
+\begin{center}\textbf{A roda-gigante do Rio}\end{center}
+
+Na terra de uma das sete maravilhas do mundo, a roda-gigante é o passeio ideal para quem quer curtir as belezas da cidade de um ângulo inesquecível. Com cabines climatizadas, qualquer momento é transformado em uma aventura leve e divertida para todas as idades.
+
+\begin{flushright}\footnotesize Disponível em: https://rio.yupstar.com.br. Acesso em: 24 nov. 2025 (adaptado).\end{flushright}
+
+Um técnico de engenharia monitorou o movimento de uma cabine da roda-gigante do Rio ao longo de duas voltas completas. No início do monitoramento, a cabine se encontrava no ponto mais baixo. Durante a observação, ele registrou a altura h, em metro, dessa cabine em relação ao solo ao longo do tempo t, em minuto. O gráfico cartesiano a seguir ilustra a variação da altura dessa cabine em função do tempo.
+
+\begin{center}
+  \includegraphics[width=10.7cm]{figuras/SAS-03-2026-q170-enunciado.png}
+\end{center}
+
+O tempo mínimo necessário para que essa cabine atingisse seu ponto mais alto foi, em minuto, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10.
+  \item 15.
+  \item 20.
+  \item 25.
+  \item 30.
+\end{enumerate}
+\label{qe14}
+\end{blocoquestao}
+
+% ===== Questão 15 - [SAS/04/2026] - Questão 179 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q179/04/2026]}}\label{qs15}
+Uma empresa farmacêutica realiza o transporte de medicamentos que precisam ser mantidos sob refrigeração constante. Para garantir a estabilidade térmica durante o trajeto, um compartimento refrigerado opera com pequenas variações controladas de temperatura ao longo do tempo. A temperatura T, em grau Celsius, varia em função do tempo x, em hora, de acordo com uma função do tipo T(x) = a + b $\cdot$ sen(cx + d), conforme indica o gráfico a seguir. Nessa função, os parâmetros a, b, c e d são números reais.
+
+\begin{center}
+  \includegraphics[width=9.4cm]{figuras/SAS-04-2026-q179-enunciado.png}
+\end{center}
+
+A relação entre as grandezas T e x é dada pela expressão
+
+\begin{enumerate}[label=\Alph*)]
+  \item $T(x) = -5 + 4 \cdot \text{sen}\left(\dfrac{\pi}{2}x\right)$
+  \item $T(x) = -5 + 4 \cdot \text{sen}\left(\dfrac{\pi}{2}x + \dfrac{3\pi}{2}\right)$
+  \item $T(x) = -6 + 2 \cdot \text{sen}\left(\dfrac{3\pi}{2}x + \dfrac{\pi}{3}\right)$
+  \item $T(x) = -6 + 2 \cdot \text{sen}\left(\dfrac{3\pi}{2}x + \dfrac{\pi}{6}\right)$
+  \item $T(x) = -6 + 2 \cdot \text{sen}\left(\dfrac{3\pi}{2}x + \dfrac{5\pi}{6}\right)$
+\end{enumerate}
+\label{qe15}
+\end{blocoquestao}
+
+% ===== Questão 16 - [SAS/05/2026] - Questão 158 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q158/05/2026]}}\label{qs16}
+Um projeto de arquitetura bioclimática foi implementado em uma residência com o intuito de reduzir o consumo de energia com ar-condicionado ao manter a temperatura interna mais estável. Após a implementação, a temperatura interna T, em grau Celsius, da residência foi modelada ao longo de um dia de verão pela função $T(t) = 24 - 6 \cdot \cos\left(\dfrac{\pi t}{12}\right)$, em que t representa o horário do dia, com $0 \leq t < 24$.
+
+Para avaliar a eficiência do projeto, engenheiros utilizam as seguintes classificações, que se baseiam na temperatura mínima atingida no interior da residência.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Classificação} & \textbf{Temperatura mínima ($T_{\text{mín}}$)} \\ \hline
+Excelente & $T_{\text{mín}} \geq 20$ °C \\ \hline
+Satisfatória & 18 °C $\leq T_{\text{mín}} <$ 20 °C \\ \hline
+Regular & 16 °C $\leq T_{\text{mín}} <$ 18 °C \\ \hline
+Insatisfatória & 14 °C $\leq T_{\text{mín}} <$ 16 °C \\ \hline
+Crítica & $T_{\text{mín}} <$ 14 °C \\ \hline
+\end{tabular}
+\end{center}
+
+Nessas condições, a eficiência do projeto é classificada como
+
+\begin{enumerate}[label=\Alph*)]
+  \item excelente.
+  \item satisfatória.
+  \item regular.
+  \item insatisfatória.
+  \item crítica.
+\end{enumerate}
+\label{qe16}
+\end{blocoquestao}
+
+% ===== Questão 17 - [SAS/05/2026] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q180/05/2026]}}\label{qs17}
+Em um laboratório de engenharia mecânica, pesquisadores avaliaram a eficiência de um dispositivo de controle de vibração por meio de um sistema oscilatório que segue um modelo cossenoidal. A variação angular $\theta$, em grau, desse dispositivo foi analisada durante 50 segundos, iniciando a partir de seu valor máximo.
+
+Durante os primeiros 20 segundos da análise, a oscilação permaneceu constante; contudo, entre os marcos de 20 e 30 segundos, acionou-se um mecanismo dissipativo que reduziu gradualmente a amplitude do movimento. Uma vez atingidos os 30 segundos, esse mecanismo foi desligado, permitindo que o sistema voltasse a oscilar de forma estável até completar o tempo total de 50 segundos.
+
+Com base nessa descrição, o gráfico que melhor relaciona a variação angular ao tempo decorrido é
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-05-2026-q180-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-05-2026-q180-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-05-2026-q180-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-05-2026-q180-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-05-2026-q180-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe17}
+\end{blocoquestao}
+
+% ===== Questão 18 - [Bernoulli/05/2025] - Questão 176 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q176/05/2025]}}\label{qs18}
+Em uma determinada indústria do ramo alimentício, as massas são misturadas em tanques por agitadores. As velocidades desses agitadores em cada etapa são descritas por funções senoidais, como apresentado a seguir:
+
+\begin{center}
+{\small\setlength{\tabcolsep}{3pt}\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+\hline
+\textbf{Etapa} & \textbf{I} & \textbf{II} & \textbf{III} & \textbf{IV} & \textbf{V} \\ \hline
+Função & f(x) = 2sen(x) & f(x) = sen(3x) & f(x) = 0{,}3sen(2x) & f(x) = 3sen(0{,}5x) & f(x) = 0{,}8sen(0{,}4x) \\ \hline
+\end{tabularx}}
+\end{center}
+
+Nessas funções, o valor positivo de f(x) indica que os agitadores estão girando no sentido horário. Já o valor negativo de f(x) indica que os agitadores estão girando no sentido anti-horário. O módulo do valor obtido para f(x) em cada etapa é a velocidade do agitador, sendo x o tempo, em segundo, decorrido desde o início da etapa.
+
+Dessa maneira, a etapa na qual o agitador leva mais tempo para inverter o sentido de rotação é a
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe18}
+\end{blocoquestao}
+
+% ===== Questão 19 - [Bernoulli/06/2025] - Questão 163 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q163/06/2025]}}\label{qs19}
+Um painel publicitário gira continuamente em um movimento circular uniforme, sendo iluminado por um holofote fixo. O painel gira em torno do próprio eixo ao longo de um percurso de formato circular com raio de 4 metros, com o eixo situado a 5 metros do solo, como mostrado no esquema simplificado a seguir:
+
+\begin{center}
+  \includegraphics[width=4.0cm]{figuras/Bernoulli-06-2025-q163-enunciado.png}
+\end{center}
+
+A altura h(t), em metro, de um certo ponto P do painel em função do tempo t, em hora, a partir do momento em que o painel é ligado (t = 0), é dada por $h(t) = 4 \cdot \text{sen}\left(\dfrac{\pi t}{6}\right) + 5$. Sabendo que o painel ficará ligado por 8 horas seguidas, e utilizando 1{,}7 como aproximação para $\sqrt{3}$, a altura, em metro, do ponto P quando o painel for desligado será de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}6.
+  \item 1{,}8.
+  \item 3{,}0.
+  \item 7{,}0.
+  \item 8{,}4.
+\end{enumerate}
+\label{qe19}
+\end{blocoquestao}
+
+% ===== Questão 20 - [Bernoulli/06/2025] - Questão 167 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q167/06/2025]}}\label{qs20}
+Em um aquário, a temperatura da água é mantida constante, conforme as recomendações para manutenção dos animais. Assim, a variação da temperatura ambiente ao longo de um dia é monitorada por um climatizador com acesso online às informações de previsão do tempo, sendo a temperatura da água do aquário corrigida conforme uma função periódica do tipo T(t) = A . cos (kt) + B, em que T é a medida, em °C, de aumento da temperatura, A, k e B são constantes relacionadas, respectivamente, às características da estação do ano (A e k), à média da temperatura ambiente prevista para o dia (B) e t indica a hora do dia. Assim, a função oferece ao climatizador as informações sobre a necessidade de T de aumento da temperatura da água do aquário em relação à temperatura ideal de referência, conforme a hora do dia.
+
+O gráfico a seguir indica o comportamento da temperatura T de aquecimento do climatizador, conforme a modelagem descrita, ao longo de um dia.
+
+\begin{center}
+  \includegraphics[width=14.2cm]{figuras/Bernoulli-06-2025-q167-enunciado.png}
+\end{center}
+
+A lei de formação que melhor expressa a relação entre a temperatura T de aquecimento do climatizador e a hora t para o dia descrito no gráfico é dada por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $T(t) = 2 \cdot \cos\left(\dfrac{\pi t}{6}\right) + 18$
+  \item $T(t) = 2 \cdot \cos\left(\dfrac{\pi t}{12}\right) + 18$
+  \item $T(t) = 2 \cdot \cos\left(\dfrac{\pi t}{12}\right) + 20$
+  \item $T(t) = 4 \cdot \cos\left(\dfrac{\pi t}{6}\right) + 22$
+  \item $T(t) = 4 \cdot \cos\left(\dfrac{\pi t}{12}\right) + 20$
+\end{enumerate}
+\label{qe20}
+\end{blocoquestao}
+
+% ===== Questão 21 - [Bernoulli/08/2025] - Questão 142 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q142/08/2025]}}\label{qs21}
+Os ritmos circadianos controlam funções como sono, temperatura corporal e produção de hormônios. Um desses hormônios é a melatonina, que está diretamente relacionada ao sono. A variação dos níveis de melatonina (M) de um paciente ao longo do dia, a partir da meia-noite, quando t = 0, foi modelada de acordo com a seguinte função trigonométrica:
+
+$$M(t) = 30\cos\left(\dfrac{\pi(t - 2)}{12}\right) + 50$$
+
+Quanto tempo após o início dessa modelagem o paciente apresentou nível mínimo de melatonina pela primeira vez?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2 horas
+  \item 8 horas
+  \item 10 horas
+  \item 12 horas
+  \item 14 horas
+\end{enumerate}
+\label{qe21}
+\end{blocoquestao}
+
+% ===== Questão 22 - [Evolucional/02/2025] - Questão 166 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q166/02/2025]}}\label{qs22}
+Em uma praia, as marés sobem e descem com diferentes amplitudes, as quais variam de acordo com a posição da lua. Suponha que a altura da maré, em metros, em relação ao nível do mar, em um determinado ponto da praia, possa ser modelada pela função $h(t) = 2\cos\left(\dfrac{\pi}{a}t\right) + 3$, em que $h$ é a altura da maré, $a$ é uma constante de variação da maré e $0 \leq t \leq 24$, em que $t$ é marcado em horas.
+
+Em um certo dia, ao analisar o movimento das marés, um cientista anotou que a constante de variação era igual a 6.
+
+No dia em questão, o menor tempo, em hora, que leva para a maré ir de seu ponto máximo ao seu ponto mínimo é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2.
+  \item 3.
+  \item 6.
+  \item 12.
+  \item 24.
+\end{enumerate}
+\label{qe22}
+\end{blocoquestao}
+% ===== Questão 23 - [Evolucional/05/2025] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q155/05/2025]}}\label{qs23}
+O horário de nascer e pôr do Sol depende de fatores como a latitude e o dia do ano. No dia que marca o início do verão no Hemisfério Sul, o tempo $T$, em hora, entre o nascer e o pôr do Sol para latitudes entre zero e 40 graus sul pode ser aproximado pela função $T(\theta) = 12 + 3{,}3\tan(\theta)$, com $\theta$ igual ao valor da latitude no local.
+
+Um aluno deseja calcular, no dia que marca o início do verão, qual é a diferença de tempo, em hora, entre o tempo de Sol na sua cidade, Rosário do Sul (RS), cuja latitude é de 30 graus sul, e na cidade em que vive seu amigo, Macapá (AP), localizada sob a linha do equador, cuja latitude é de 0 grau.
+
+Se necessário, utilize 1{,}7 como aproximação para $\sqrt{3}$.
+
+O valor encontrado pelo aluno é igual a aproximadamente
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1 hora e 26 minutos.
+  \item 1 hora e 52 minutos.
+  \item 2 horas e 19 minutos.
+  \item 2 horas e 48 minutos.
+  \item 5 horas e 37 minutos.
+\end{enumerate}
+\label{qe23}
+\end{blocoquestao}
+% ===== Questão 24 - [Evolucional/07/2025] - Questão 161 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q161/07/2025]}}\label{qs24}
+Os faróis marítimos têm um padrão de luz único que os diferencia uns dos outros, permitindo que os navios identifiquem de onde vem a luz e qual farol estão vendo. Isso é especialmente importante em áreas onde há muitos faróis próximos uns dos outros, como em portos e estuários.
+
+\begin{flushright}\footnotesize BARROS, M. \textbf{A importância dos faróis para segurança de navegação}. Disponível em: https://www.defesaemfoco.com.br. Acesso em: 26 fev. 2025 (adaptado).\end{flushright}
+
+Inicialmente, um farol gira com uma velocidade constante, fazendo com que a intensidade luminosa varie de forma periódica e regular ao longo do tempo. No entanto, entre os minutos 4 e 7, o padrão de rotação precisou ser alterado, fazendo com que ele girasse mais rápido. Após o minuto 7, a velocidade foi alterada novamente, e a rotação do farol estabilizou-se em uma nova frequência, mais alta que a do minuto inicial.
+
+O gráfico que melhor representa a variação da intensidade luminosa percebida por um navio, ao avistar o farol de um mesmo ponto ao longo do tempo, é
+
+\begin{center}
+\begin{tabular}{ccc}
+\textbf{A)} \includegraphics[height=1.35cm]{figuras/Evolucional-07-2025-q161-alternativaA.png} & \textbf{B)} \includegraphics[height=1.35cm]{figuras/Evolucional-07-2025-q161-alternativaB.png} & \textbf{C)} \includegraphics[height=1.35cm]{figuras/Evolucional-07-2025-q161-alternativaC.png} \\[1.2em]
+\textbf{D)} \includegraphics[height=1.35cm]{figuras/Evolucional-07-2025-q161-alternativaD.png} & \textbf{E)} \includegraphics[height=1.35cm]{figuras/Evolucional-07-2025-q161-alternativaE.png} & 
+\end{tabular}
+\end{center}
+\label{qe24}
+\end{blocoquestao}
+% ===== Questão 25 - [Evolucional/08/2025] - Questão 169 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q169/08/2025]}}\label{qs25}
+Exercícios com cordas navais são comuns em treinos funcionais. Um dos movimentos mais populares consiste em gerar ondulações com a corda, fazendo com que suas pontas oscilem para cima e para baixo repetidamente.
+
+O gráfico abaixo modela uma aproximação idealizada do movimento da ponta da corda, em que $x$ representa o ângulo formado em relação ao solo e $f$ indica a altura da ponta da corda, em metros.
+
+\begin{center}
+  \includegraphics[width=7cm]{figuras/Evolucional-08-2025-q169-enunciado.png}
+\end{center}
+
+A expressão que melhor relaciona a altura da ponta da corda, em metro, em função do ângulo formado em relação ao solo, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $f(x) = 0{,}5 - 0{,}5\cdot\operatorname{sen}\left(\dfrac{x}{2}\right)$
+  \item $f(x) = 0{,}5 - 0{,}5\cdot\cos\left(\dfrac{x}{2}\right)$
+  \item $f(x) = 1 - \cos(2x)$
+  \item $f(x) = 0{,}5 - 0{,}5\cdot\cos(2x)$
+  \item $f(x) = 1 - \operatorname{sen}(2x)$
+\end{enumerate}
+\label{qe25}
+\end{blocoquestao}
+% ===== Questão 26 - [Somos/02/2025] - Questão 170 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q170/02/2025]}}\label{qs26}
+Anunciada em outubro de 2020 pelo governo de São Paulo, a roda-gigante com 91 metros de altura instalada no Parque Cândido Portinari, na Zona Oeste da capital paulista, deve ser aberta ao público no dia 9 de dezembro. A roda funcionará de terça a domingo, das 9h às 20h, dando uma volta a cada hora. O giro completo leva de 25 a 30 minutos.
+
+\begin{flushright}\footnotesize Disponível em: www.g1.globo.com. Acesso: 4 dez. 2022.\end{flushright}
+
+Se a menor altura em relação ao solo que uma cabine de observação atinge for de 3 metros e um giro completo da roda demorar exatamente 30 minutos, uma possível função que relaciona a altura h, em metros, em função do tempo t, em horas, atingida por uma cabine de observação é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item h = 47 – 44cos(4$\pi$t)
+  \item h = 47 – 88cos(4$\pi$t)
+  \item h = 47 – 44cos(t)
+  \item h = – 44cos(4$\pi$t)
+  \item h = 44 – 41cos(4$\pi$t)
+\end{enumerate}
+\label{qe26}
+\end{blocoquestao}
+
+% ===== Questão 27 - [Somos/06/2025] - Questão 149 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q149/06/2025]}}\label{qs27}
+A roda-gigante é um brinquedo comum nos parques de diversão ou em pontos turísticos de cidades. Nela, há diversas cabines onde as pessoas ficam acomodadas e que estão distribuídas ao longo do comprimento da circunferência da roda. A posição vertical (altura h) de uma das cabines pode ser descrita por meio de uma função trigonométrica contendo o seno do ângulo $\theta$ formado por semirretas que têm como origem o centro da roda-gigante, sendo uma delas horizontal e a outra, passando pela cabine. Nesse sentido, considere uma roda-gigante de 80 metros de diâmetro (D) e tenha como referência o ponto mais baixo atingido pela cabine, quando sua altura é h = 0.
+
+A expressão algébrica que relaciona h e $\theta$ para a roda-gigante em questão é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $h = 40 \cdot |\text{sen}\,\theta|$
+  \item $h = 80 \cdot \left(\text{sen}\,\theta + \dfrac{1}{2}\right)$
+  \item $h = 80 \cdot \left(\dfrac{1}{2} - \text{sen}\,\theta\right)$
+  \item $h = 40 \cdot (\text{sen}\,\theta + 1)$
+  \item $h = 40 \cdot (1 - \text{sen}\,\theta)$
+\end{enumerate}
+\label{qe27}
+\end{blocoquestao}
+
+% ===== Questão 28 - [SAS/02/2025] - Questão 172 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q172/02/2025]}}\label{qs28}
+A Secretaria de Pesca e Aquicultura de uma cidade litorânea divulga diariamente a tábua de marés das praias da região. Esse documento fornece informações acerca da altura das marés ao longo do dia, sendo muito importante para que os pescadores possam escolher os melhores horários para pescar e os aquicultores possam manejar viveiros e tanques de cultivo. O gráfico a seguir representa a tábua de marés de uma praia dessa cidade em certo dia, cuja maré baixa foi de 0{,}1 m. Nesse gráfico, a variável $h$ representa a altura, em metro, e $t$ indica o tempo, em hora.
+
+\begin{center}
+  \includegraphics[width=17.0cm]{figuras/SAS-02-2025-q172-enunciado.png}
+\end{center}
+
+A expressão que representa a altura $h$ em função do tempo $t$ é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $h(t) = 1{,}2 - 1{,}3 \cdot \cos\left(\dfrac{\pi t}{6}\right)$
+  \item $h(t) = 1{,}3 - 1{,}2 \cdot \cos\left(\dfrac{\pi t}{6}\right)$
+  \item $h(t) = 1{,}3 + 1{,}2 \cdot \cos\left(\dfrac{\pi t}{6}\right)$
+  \item $h(t) = 1{,}3 - 1{,}2 \cdot \text{sen}\left(\dfrac{\pi t}{6}\right)$
+  \item $h(t) = 1{,}3 + 1{,}2 \cdot \text{sen}\left(\dfrac{\pi t}{6}\right)$
+\end{enumerate}
+\label{qe28}
+\end{blocoquestao}
+
+% ===== Questão 29 - [SAS/03/2025] - Questão 137 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q137/03/2025]}}\label{qs29}
+No Brasil, grande parte da energia elétrica é produzida por geradores, de forma que há uma alternância da corrente e da tensão elétricas. Essa corrente recebe o nome de corrente alternada (CA), pois sua intensidade e direção variam ciclicamente em função do tempo.
+
+O gráfico a seguir apresenta a variação da tensão (V), em volt, ao longo do tempo (t), em segundo.
+
+\begin{center}
+  \includegraphics[width=17.0cm]{figuras/SAS-03-2025-q137-enunciado.png}
+\end{center}
+
+A lei de formação da função que relaciona as grandezas V e t é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $V(t) = 10 \cdot \cos\left(\dfrac{\pi t}{5}\right)$
+  \item $V(t) = 20 \cdot \cos\left(\dfrac{\pi t}{5}\right)$
+  \item $V(t) = 10 \cdot \text{sen}\left(\dfrac{\pi t}{15}\right)$
+  \item $V(t) = 10 \cdot \text{sen}\left(\dfrac{\pi t}{5}\right)$
+  \item $V(t) = 20 \cdot \text{sen}\left(\dfrac{\pi t}{5}\right)$
+\end{enumerate}
+\label{qe29}
+\end{blocoquestao}
+
+% ===== Questão 30 - [SAS/03/2025] - Questão 175 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q175/03/2025]}}\label{qs30}
+Em uma fábrica, a concentração de certo poluente no ar é monitorada ao longo do dia. Com esse monitoramento, percebeu-se que a concentração (C), em miligrama por metro cúbico, é modelada em função do tempo (t), em hora, pela expressão $C(t) = a \cdot \cos\left(\dfrac{\pi t}{12}\right) + d$, em que $a$ e $d$ são parâmetros positivos.
+
+No estado atual, as medições indicam que a concentração varia de 35 a 55 mg/m$^{3}$ ao longo das 24 horas do dia. Visando adequar-se às novas normas ambientais, o gerente da fábrica planeja instalar filtros adicionais no sistema de ventilação para reduzir a concentração do poluente no ar, de modo que o valor máximo não ultrapasse 48 mg/m$^{3}$ no próximo período de análise.
+
+A fim de que o plano do gerente se concretize, fixado o valor de a, deverá ocorrer uma redução absoluta no valor de d igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3{,}0.
+  \item 3{,}5.
+  \item 6{,}5.
+  \item 7{,}0.
+  \item 10{,}0.
+\end{enumerate}
+\label{qe30}
+\end{blocoquestao}
+
+% ===== Questão 31 - [SAS/05/2025] - Questão 180 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q180/05/2025]}}\label{qs31}
+No processo de manutenção preditiva de turbinas industriais, engenheiros monitoram o deslocamento vertical de um ponto localizado na borda de um rotor em movimento. Esse monitoramento é realizado por meio de um sensor acoplado ao eixo fixo da turbina, ligeiramente deslocado do centro do eixo. Os dados obtidos geraram uma função que associa a posição vertical (P) do ponto em relação ao sensor, em centímetro, ao tempo (t) decorrido, em segundo.
+
+Devido ao comportamento do deslocamento do ponto monitorado, a função gerada apresentou a forma P(t) = A + B $\cdot$ sen(C $\cdot$ t + D), em que A, B, C e D são constantes reais.
+
+Quando o rotor está em perfeito funcionamento e em condições normais, o computador que auxilia no monitoramento exibe em sua tela o gráfico a seguir.
+
+\begin{center}
+  \includegraphics[width=14.8cm]{figuras/SAS-05-2025-q180-enunciado.png}
+\end{center}
+
+Por causa de uma falha técnica ocorrida no rotor, o gráfico passou a apresentar um período equivalente ao dobro do apresentado em condições normais, mantendo inalterados os demais parâmetros da função.
+
+Nesse caso, a lei de formação da função associada ao movimento quando o rotor estava com a falha é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $P(t) = 3 \cdot \text{sen}\left(\dfrac{\pi}{4}t + 1\right)$
+  \item $P(t) = 3 \cdot \text{sen}\left(\dfrac{\pi}{2}t + 1\right)$
+  \item $P(t) = 1 + 3 \cdot \text{sen}\left(\dfrac{\pi}{4}t\right)$
+  \item $P(t) = 1 + \text{sen}\left(\dfrac{\pi}{4}t + 3\right)$
+  \item $P(t) = 3 + \text{sen}\left(\dfrac{\pi}{2}t\right)$
+\end{enumerate}
+\label{qe31}
+\end{blocoquestao}
+
+% ===== Questão 32 - [SAS/06/2025] - Questão 167 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q167/06/2025]}}\label{qs32}
+Nas usinas, a energia elétrica é gerada em forma de corrente alternada, caracterizada por uma variação periódica de intensidade e direção ao longo do tempo, em função da oscilação da tensão elétrica.
+
+Esse mesmo comportamento está presente na energia que chega às residências, embora com altíssima frequência, o que torna difícil sua observação direta. Para fins didáticos, um experimento reduziu essa frequência, mantendo as demais características do fenômeno, com o objetivo de facilitar a análise gráfica da tensão ao longo do tempo.
+
+O gráfico a seguir representa a variação da tensão elétrica V, em volt, em função do tempo t, em segundo, ao longo dos 20 segundos de um experimento.
+
+\begin{center}
+  \includegraphics[width=9.0cm]{figuras/SAS-06-2025-q167-enunciado.png}
+\end{center}
+
+Sabe-se que essa variação pode ser modelada por funções trigonométricas, como o seno ou o cosseno, e que a função apresentada possui comportamento periódico com período igual a $2\pi$.
+
+Com base nessas informações, qual expressão melhor descreve a função representada por esse gráfico?
+
+\begin{enumerate}[label=\Alph*)]
+  \item V(t) = 10sen(t)
+  \item V(t) = 10cos(t)
+  \item V(t) = – 10sen(t)
+  \item V(t) = – 10cos(t)
+  \item V(t) = – 10 + 10sen(t)
+\end{enumerate}
+\label{qe32}
+\end{blocoquestao}
+
+% ===== Questão 33 - [Bernoulli/00/2024] - Questão 170 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q170/00/2024]}}\label{qs33}
+Para determinadas substâncias, como vacinas, é necessário o controle rígido da variação de temperatura para que elas não percam as suas propriedades. Em um centro veterinário de uma cidade, há um refrigerador que armazena doses de uma vacina. Por segurança, a temperatura máxima desse refrigerador está 1{,}5 ºC mais baixa do que a temperatura em que as vacinas perdem suas propriedades, sendo descrita pela função T(t) = – 2{,}5 + 1{,}4sen(2t), em que t é o tempo em minutos.
+
+Dessa maneira, a temperatura a partir da qual essas vacinas perdem as suas propriedades é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item –2{,}6 °C.
+  \item –1{,}1 °C.
+  \item –0{,}3 °C.
+  \item 0{,}4 °C.
+  \item 2{,}6 °C.
+\end{enumerate}
+\label{qe33}
+\end{blocoquestao}
+
+% ===== Questão 34 - [Bernoulli/05/2024] - Questão 144 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q144/05/2024]}}\label{qs34}
+O exame de ultrassom é utilizado em diversas áreas da medicina e consiste na emissão de ondas sonoras de alta frequência que, a partir da sua reflexão, permitem a criação de imagens interiores do corpo humano. As ondas sonoras se propagam pelo ar gerando periódicas zonas de alta e baixa pressão e, por tal comportamento, podem ser descritas por funções trigonométricas.
+
+Um aparelho de ultrassonografia emite ondas sonoras na forma $f(x) = a \cdot \cos(mx + n) + b$, com a e b pertencentes ao conjunto dos números reais, e sendo $m > 0$ e $0 \leq n \leq \pi$. Para que haja uma perfeita calibragem, deve-se garantir que seu período seja igual a $\pi$ e que a imagem dessa função seja [3, 13], com f(0) = 8.
+
+A perfeita calibragem desse aparelho de ultrassonografia se dá quando a função utilizada é dada por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $f(x) = 5 \cdot \cos\left(2x + \dfrac{\pi}{2}\right) + 8$
+  \item $f(x) = 5 \cdot \cos\left(\dfrac{x}{3} + \dfrac{\pi}{2}\right) + 5$
+  \item $f(x) = \cos\left(2x + \dfrac{\pi}{3}\right) + 3$
+  \item $f(x) = 3 \cdot \cos x + 13$
+  \item $f(x) = 13 \cdot \cos x + 3$
+\end{enumerate}
+\label{qe34}
+\end{blocoquestao}
+
+% ===== Questão 35 - [Bernoulli/05/2024] - Questão 146 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q146/05/2024]}}\label{qs35}
+No treinamento teórico para uma apresentação acrobática, estuda-se a realização de um movimento periódico no ar, em que a altura H do avião, em metro, é apresentada em função do tempo t, em segundo, durante o período de 2$\pi$ segundos, conforme representado na senoide a seguir:
+
+\begin{center}
+  \includegraphics[width=9.9cm]{figuras/Bernoulli-05-2024-q146-enunciado.png}
+\end{center}
+
+A expressão que calcula H em função de t, durante o intervalo apresentado, é dada por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $H = 500 \cdot \text{sen}(t)$
+  \item $H = \text{sen}(t) + 400$
+  \item $H = \text{sen}(t) + 500$
+  \item $H = 100 \cdot \text{sen}(t) + 400$
+  \item $H = 100 \cdot \text{sen}(t) + 500$
+\end{enumerate}
+\label{qe35}
+\end{blocoquestao}
+
+% ===== Questão 36 - [Bernoulli/06/2024] - Questão 171 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q171/06/2024]}}\label{qs36}
+A produção de energia eólica E, em megawatt, de uma empresa variou ao longo de um ano segundo a seguinte expressão, em que m = 1 é referente a janeiro, m = 2 é referente a fevereiro e assim por diante.
+
+$$E(m) = 120 - 28\,\text{sen}\left(\dfrac{\pi \cdot m}{6}\right)$$
+
+De acordo com as informações, a produção dessa empresa foi máxima em
+
+\begin{enumerate}[label=\Alph*)]
+  \item janeiro.
+  \item março.
+  \item junho.
+  \item setembro.
+  \item dezembro.
+\end{enumerate}
+\label{qe36}
+\end{blocoquestao}
+
+% ===== Questão 37 - [Bernoulli/06/2024] - Questão 174 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q174/06/2024]}}\label{qs37}
+A Barca Viking é um brinquedo de parque de diversões que consiste em um navio suspenso, que, quando em funcionamento, realiza um movimento pendular. A figura a seguir mostra um esboço da estrutura desse brinquedo e o eixo em torno do qual ele gira.
+
+\begin{center}
+  \includegraphics[width=7.7cm]{figuras/Bernoulli-06-2024-q174-enunciado.png}
+\end{center}
+
+A tabela a seguir representa a altura (em metro), em relação ao solo, do ponto O, situado em uma das extremidades dessa barca, em função do tempo (em segundo), a partir do momento em que esse brinquedo é ligado.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+\textbf{Altura (m)} & \textbf{5} & \textbf{7} & \textbf{5} & \textbf{3} & \textbf{5} & \textbf{7} \\ \hline
+\textbf{Tempo (s)} & 0 & $\pi$ & $2\pi$ & $3\pi$ & $4\pi$ & $5\pi$ \\ \hline
+\end{tabular}
+\end{center}
+
+Sabe-se que a altura h desse ponto O em relação ao solo é descrita em função do tempo t, em segundos, por uma função trigonométrica do tipo $h(t) = A + B\,\text{sen}(kt)$, com A, B e k sendo constantes positivas. Sendo assim, para ajustar o funcionamento do brinquedo, deseja-se definir os parâmetros A, B e C, relacionados ao tempo e à altura em um ciclo completo de movimento do brinquedo.
+
+Definindo-se os parâmetros descritos, a função seno que define a altura desse brinquedo em função do tempo t é dada por
+
+\begin{enumerate}[label=\Alph*)]
+  \item $h(t) = 5 + \text{sen}(2t)$.
+  \item $h(t) = 5 + 2\,\text{sen}(2t)$.
+  \item $h(t) = 3 + 2\,\text{sen}(4t)$.
+  \item $h(t) = 3 + 5\,\text{sen}\left(\dfrac{t}{2}\right)$.
+  \item $h(t) = 5 + 2\,\text{sen}\left(\dfrac{t}{2}\right)$.
+\end{enumerate}
+\label{qe37}
+\end{blocoquestao}
+
+% ===== Questão 38 - [Poliedro/03/2024] - Questão 169 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q169/03/2024]}}\label{qs38}
+Durante um experimento científico, a temperatura T, em °C, de uma amostra líquida de certa substância oscilou em função do tempo t, em hora, sob a ação de uma fonte externa de calor que era ligada e desligada continuamente, como mostra o gráfico a seguir.
+
+\begin{center}
+  \includegraphics[width=10.2cm]{figuras/Poliedro-03-2024-q169-enunciado.png}
+\end{center}
+
+De acordo com os registros obtidos, quatro horas após o início do experimento a temperatura da amostra era de 5 °C e, duas horas depois, a temperatura era de 3 °C. Além disso, a curva desse gráfico pode ser modelada pela função $T(t) = m + n \cdot \text{sen}\left(\dfrac{\pi}{4}t\right)$.
+
+Os valores de m e n são, respectivamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3 e –2.
+  \item 4 e 1.
+  \item 4 e 8.
+  \item 5 e –2.
+  \item 5 e 2.
+\end{enumerate}
+\label{qe38}
+\end{blocoquestao}
+
+% ===== Questão 39 - [Poliedro/05/2024] - Questão 145 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q145/05/2024]}}\label{qs39}
+\begin{center}\textbf{Gado de leite}\end{center}
+
+As raças de origem europeia (Bos taurus) foram selecionadas ao longo de centenas de anos para viverem e produzirem leite e carne em condições de clima temperado, estando, portanto, bem adaptadas a tal ambiente. […] A zona de conforto térmico está entre –1 °C e 21 °C, conforme a raça europeia, para animais adultos.
+
+\begin{flushright}\footnotesize Disponível em: https://sistemasdeproducao.cnptia.embrapa.br. Acesso em: 1$^{o}$ maio 2024.\end{flushright}
+
+Um criador de gado deseja adquirir um controlador de temperatura para ser utilizado no local de ordenha das vacas de uma raça de origem europeia. Para demonstrar o funcionamento do equipamento, utilizou-se uma curva cossenoidal no intervalo de temperatura da zona de conforto térmico, como mostra o gráfico a seguir.
+
+\begin{center}
+  \includegraphics[width=10.4cm]{figuras/Poliedro-05-2024-q145-enunciado.png}
+\end{center}
+
+A função indicada no gráfico é descrita por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $y = -1 + 21\cos(t)$
+  \item $y = -1 - 21\cos(t)$
+  \item $y = 10 - 11\cos(t)$
+  \item $y = 10 + 11\cos(t)$
+  \item $y = 11 - 10\cos(t)$
+\end{enumerate}
+\label{qe39}
+\end{blocoquestao}
+
+% ===== Questão 40 - [Bernoulli/07/2024] - Questão 151 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q151/07/2024]}}\label{qs40}
+Em uma estação de estudos marinhos está sendo observado o movimento das ondas em um determinado ponto do oceano. A altura h(t), em metro, das ondas em relação ao nível médio do mar naquela região pode ser modelada por uma função do tipo h(t) = A . sen(kt) + B, em que A, k e B são constantes reais e t é o tempo, em segundo, a partir do início das observações.
+
+Sabe-se que, nesse ponto, a altura das ondas em relação ao nível médio do mar variou entre 1 metro e 5 metros. Além disso, 10 segundos após o início das observações foi o primeiro instante em que as ondas atingiram a altura máxima.
+
+Com base nessas informações, a representação algébrica da altura h(t) é dada pela expressão
+
+\begin{enumerate}[label=\Alph*)]
+  \item $h(t) = \text{sen}\left(\dfrac{\pi \cdot t}{5}\right) + 1$.
+  \item $h(t) = \text{sen}\left(\dfrac{\pi \cdot t}{5}\right) + 3$.
+  \item $h(t) = 2\,\text{sen}\left(\dfrac{\pi \cdot t}{5}\right) + 3$.
+  \item $h(t) = 2\,\text{sen}\left(\dfrac{\pi \cdot t}{20}\right) + 3$.
+  \item $h(t) = 3\,\text{sen}\left(\dfrac{\pi \cdot t}{20}\right) + 2$.
+\end{enumerate}
+\label{qe40}
+\end{blocoquestao}
+
+% ===== Questão 41 - [Bernoulli/07/2024] - Questão 165 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q165/07/2024]}}\label{qs41}
+O faturamento mensal f(x) de uma empresa variou em um ano de acordo com a função $f(x) = 40\,000 - 10\,000\,\text{sen}\left(\dfrac{\pi x}{6}\right)$, sendo x o mês do ano, ou seja, x = 1 é janeiro, x = 2 é fevereiro, e assim sucessivamente.
+
+Dessa forma, em qual mês desse ano o faturamento foi máximo?
+
+\begin{enumerate}[label=\Alph*)]
+  \item Março.
+  \item Maio.
+  \item Julho.
+  \item Setembro.
+  \item Novembro.
+\end{enumerate}
+\label{qe41}
+\end{blocoquestao}
+
+% ===== Questão 42 - [Somos/01/2024] - Questão 155 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q155/01/2024]}}\label{qs42}
+O gráfico indicado abaixo representa a situação clínica de um paciente, sendo P a pressão (em milímetros de mercúrio: mmHg) e t o tempo (em segundos) sendo que cada ciclo completo equivale a um batimento cardíaco.
+
+\begin{center}
+  \includegraphics[width=8.7cm]{figuras/Somos-01-2024-q155-enunciado.png}
+\end{center}
+
+As grandezas apresentadas no gráfico mostram que
+
+\begin{enumerate}[label=\Alph*)]
+  \item em 15 segundos ocorrem 10 batimentos cardíacos.
+  \item no primeiro segundo ocorrem 3 batimentos cardíacos.
+  \item a pressão do indivíduo em questão varia em 120 mmHg.
+  \item o coração do indivíduo em questão bate 80 vezes por minuto.
+  \item em 0{,}375 segundos ocorre um batimento cardíaco.
+\end{enumerate}
+\label{qe42}
+\end{blocoquestao}
+
+% ===== Questão 43 - [Somos/05/2024] - Questão 170 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q170/05/2024]}}\label{qs43}
+Uma nutricionista posta em suas redes sociais um vídeo toda semana com dicas de alimentação. O horário em que o vídeo é postado se relaciona à semana em que ele será publicado. Por exemplo, na semana 122, o vídeo será postado às 17 h 30 min. A função que relaciona o horário f(x) da postagem com a semana x é dada por f(x) = 15 + 5 $\cdot$ cos (0{,}5 $\cdot$ x – 1).
+
+O horário máximo em que o vídeo pode ser postado corresponde ao horário em que o vídeo da semana 2 deve ser postado?
+
+\begin{enumerate}[label=\Alph*)]
+  \item Sim, pois ambos correspondem ao horário das 15 horas.
+  \item Sim, pois ambos correspondem ao horário das 20 horas.
+  \item Não, pois o horário máximo para o vídeo ser postado é às 20 horas e o horário da semana 2 é às 15 horas.
+  \item Não, pois o horário máximo para o vídeo ser postado é às 17 h 30 min e o horário da semana 2 é às 15 horas.
+  \item Não, pois o horário máximo para o vídeo ser postado é às 22 h 30 min e o horário da semana 2 é às 20 horas.
+\end{enumerate}
+\label{qe43}
+\end{blocoquestao}
+
+% ===== Questão 44 - [SAS/02/2024] - Questão 158 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q158/02/2024]}}\label{qs44}
+A pressão arterial de um indivíduo foi monitorada ao longo de 3 horas. Os valores obtidos foram utilizados para compor o seguinte gráfico. Nele, a pressão arterial (P) do indivíduo, medida em mmHg, é dada em função do tempo (t), em hora. De acordo com o gráfico, a pressão arterial desse indivíduo variou de 90 a 150 mmHg, apresentando uma amplitude de 30 mmHg.
+
+\begin{center}
+  \includegraphics[width=9.6cm]{figuras/SAS-02-2024-q158-enunciado.png}
+\end{center}
+
+A expressão algébrica que representa a pressão arterial P(t) desse indivíduo é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $P(t)=\text{sen}(t)+120$
+  \item $P(t)=30\cdot\text{sen}(t)+1$
+  \item $P(t)=\text{sen}(2\pi t)+120$
+  \item $P(t)=30\cdot\text{sen}(2\pi t)+1$
+  \item $P(t)=30\cdot\text{sen}(2\pi t)+120$
+\end{enumerate}
+\label{qe44}
+\end{blocoquestao}
+
+% ===== Questão 45 - [SAS/03/2024] - Questão 172 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q172/03/2024]}}\label{qs45}
+Um ondógrafo – dispositivo que mede a altura e a direção das ondas – foi instalado para analisar a altura das ondas em cinco regiões diferentes da mesma praia. Suponha que o movimento das ondas de cada região foi modelado pelas funções $h_{i}:\mathbb{R}\to\mathbb{R}$ a seguir, com i variando de 1 a 5, em que $h_{i}$ representa a altura, em metro, das ondas na região i da praia em relação ao nível do mar e x indica a distância do ondógrafo até o ponto escolhido na região para essa medição, em metro.
+
+\begin{itemize}
+\item \textbf{Região 1:} $h_{1}(x)=1+3\cdot\text{sen}\left(\dfrac{x}{2}\right)$
+\item \textbf{Região 2:} $h_{2}(x)=1+2\cdot\text{sen}\left(\dfrac{x}{4}\right)$
+\item \textbf{Região 3:} $h_{3}(x)=1+\text{sen}\left(\dfrac{x}{2}\right)$
+\item \textbf{Região 4:} $h_{4}(x)=2+3\cdot\text{sen}\left(\dfrac{x}{3}\right)$
+\item \textbf{Região 5:} $h_{5}(x)=2+4\cdot\text{sen}\left(\dfrac{x}{4}\right)$
+\end{itemize}
+
+Um surfista pretende treinar nessa praia e, para isso, vai escolher a região em que a altura máxima das ondas em relação ao nível do mar seja igual a 4 metros.
+
+Nessas condições, o surfista deverá escolher a região
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4.
+  \item 3.
+  \item 1.
+  \item 2.
+  \item 5.
+\end{enumerate}
+\label{qe45}
+\end{blocoquestao}
+
+% ===== Questão 46 - [SAS/04/2024] - Questão 170 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q170/04/2024]}}\label{qs46}
+Um parque de diversões está considerando a instalação de um novo brinquedo: uma barca que oscila em movimento pendular simples e cuja trajetória é modelada por uma função com período igual a $\pi$. O gráfico a seguir foi elaborado com base na observação do movimento dessa barca ao longo de 8 minutos, no qual h é a altura, em metro, que o brinquedo é capaz de alcançar e t é o tempo, em minuto.
+
+\begin{center}
+  \includegraphics[width=10.9cm]{figuras/SAS-04-2024-q170-enunciado1.png}
+\end{center}
+
+A função que representa as alturas h(t) da barca ao longo do tempo é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $h(t)=5\,\text{sen}(2t)+15$
+  \item $h(t)=10\cos(2t)+5$
+  \item $h(t)=5\cos(2t)+15$
+  \item $h(t)=-5\,\text{sen}(2t)+10$
+  \item $h(t)=5\cos(2t)+10$
+\end{enumerate}
+\label{qe46}
+\end{blocoquestao}
+
+% ===== Questão 47 - [SAS/05/2024] - Questão 172 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q172/05/2024]}}\label{qs47}
+A figura a seguir representa o gráfico de uma função periódica V(t) que modelou o comportamento do preço, em real, da ação de determinada empresa em função do tempo $t$, em dia. As informações apresentadas referem-se aos valores observados ao longo de 12 dias durante o fechamento do mercado.
+
+\begin{center}
+  \includegraphics[width=12.8cm]{figuras/SAS-05-2024-q172-enunciado.png}
+\end{center}
+
+Para tomar decisões sobre comprar ou vender as ações, um investidor analisou diversos indicadores no gráfico, como o comportamento do preço em função do tempo, os valores mínimo e máximo e a amplitude.
+
+Qual é a amplitude, em real, da função periódica V(t) que está representada no gráfico?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2{,}00
+  \item 3{,}00
+  \item 4{,}00
+  \item 5{,}00
+  \item 7{,}00
+\end{enumerate}
+\label{qe47}
+\end{blocoquestao}
+
+% ===== Questão 48 - [SAS/06/2024] - Questão 154 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q154/06/2024]}}\label{qs48}
+Em um motor a combustão, o pistão é uma peça que se move verticalmente dentro do cilindro do motor e está conectada a um virabrequim, formando um sistema que converte o movimento linear em rotação. O gráfico a seguir ilustra a variação da altura (h), em centímetro, do pistão em função do tempo (t), em segundo, em um motor desse tipo.
+
+\begin{center}
+  \includegraphics[width=10.9cm]{figuras/SAS-06-2024-q154-enunciado2.png}
+\end{center}
+
+A expressão que melhor descreve a relação entre h e t é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $h(t)=-16\cdot\text{sen}(8t)$
+  \item $h(t)=-16\cdot\text{sen}(4t)$
+  \item $h(t)=-16\cdot\cos(4t)$
+  \item $h(t)=-8\cdot\cos(8t)$
+  \item $h(t)=-8\cdot\cos(4t)$
+\end{enumerate}
+\label{qe48}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 49 - [Bernoulli/00/2023] - Questão 174 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q174/00/2023]}}\label{qs49}
+Um estudante de Ciências Econômicas coletou dados de sua vida financeira e resolveu gerar um gráfico que relacionasse o dinheiro que possuía no banco em função do dia do mês em questão, conforme a figura a seguir:
+
+\begin{center}
+  \includegraphics[width=5.8cm]{figuras/Bernoulli-00-2023-q174-enunciado.png}
+\end{center}
+
+Considerando que o mês em que o estudo foi realizado possui 30 dias, a expressão que representa o gráfico feito pelo estudante é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $y = -3\,000 \cdot \cos\left(\dfrac{\pi \cdot x}{15}\right)$
+  \item $y = 3\,000 \cdot \cos\left(\dfrac{\pi \cdot x}{15}\right)$
+  \item $y = -1\,500 \cdot \cos\left(\dfrac{\pi \cdot x}{30}\right)$
+  \item $y = -3\,000 \cdot \sen\left(\dfrac{\pi \cdot x}{15}\right)$
+  \item $y = 3\,000 \cdot \sen\left(\dfrac{\pi \cdot x}{30}\right)$
+\end{enumerate}
+\label{qe49}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 50 - [Bernoulli/05/2023] - Questão 152 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q152/05/2023]}}\label{qs50}
+Em uma indústria, para reduzir as vibrações da chapa de aço de uma determinada máquina, será instalado um amortecedor. Os movimentos, antes e depois da instalação, são descritos, respectivamente, pelas funções f(t) = 0{,}8cos(8t) e g(t) = 0{,}2cos(8t), em que f(t) e g(t) indicam o deslocamento (em centímetro) da chapa de aço e t, o tempo (em segundo), conforme apresentado a seguir:
+
+\begin{center}
+  \includegraphics[width=9.6cm]{figuras/Bernoulli-05-2023-q152-enunciado.png}
+\end{center}
+
+Após o uso do amortecedor, a amplitude do movimento da chapa de aço, dada pela diferença entre os valores máximo e mínimo do seu deslocamento, passou a ser de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}2 cm.
+  \item 0{,}4 cm.
+  \item 0{,}5 cm.
+  \item 1{,}6 cm.
+  \item 2{,}0 cm.
+\end{enumerate}
+\label{qe50}
+\end{blocoquestao}
+
+% ===== Questão 51 - [Bernoulli/05/2023] - Questão 174 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q174/05/2023]}}\label{qs51}
+Em uma determinada indústria, há dois reservatórios de líquidos que são programados para funcionar segundo as seguintes expressões: $y_{1}$ = sen$^{2}$t e $y_{2}$ = cos$^{2}$t. Em ambas as expressões, y indica o nível do líquido em cada reservatório. A variável t, dada em minuto, indica o tempo de operação a partir do início do processo, sendo que o valor numérico de t corresponde ao ângulo no ciclo trigonométrico, em grau. Sabe-se que, a cada vez que os dois reservatórios atingem o mesmo nível de líquido, é contado o fim de um ciclo.
+
+Considerando que o processo se iniciou às 8h, o segundo ciclo terminará às
+
+\begin{enumerate}[label=\Alph*)]
+  \item 8h45min.
+  \item 9h30min.
+  \item 10h15min.
+  \item 11h.
+  \item 11h45min.
+\end{enumerate}
+\label{qe51}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 52 - [Bernoulli/07/2023] - Questão 149 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q149/07/2023]}}\label{qs52}
+Em uma determinada indústria, um dos equipamentos tem o ciclo de operação descrito pela função trigonométrica $y = 2\sen(t) + 2$, em que y indica o nível do líquido a ser misturado, em metro, e t indica o tempo de operação, em minuto, a partir do início do ciclo. O valor de t corresponde ao ângulo em grau no ciclo trigonométrico de modo que, se t = 30 min, o seno a ser calculado na função é o de 30°. Sabe-se que, quando o nível se encontra em 1 m, são adicionados mais elementos à mistura.
+
+O menor tempo decorrido entre os dois primeiros acréscimos de substâncias nessa mistura é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1 h 30 min.
+  \item 2 h.
+  \item 2 h 30 min.
+  \item 3 h.
+  \item 6 h.
+\end{enumerate}
+\label{qe52}
+\end{blocoquestao}
+
+% ===== Questão 53 - [Poliedro/03/2023] - Questão 160 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q160/03/2023]}}\label{qs53}
+A transmissão de uma informação por onda de rádio é feita por meio da propagação das ondas senoidais por um par de antenas; uma antena é responsável pela propagação da onda via emissora, enquanto a outra antena, no aparelho de rádio, faz a receptação da informação. As ondas eletromagnéticas (ondas senoidais) apresentam três características importantes: amplitude, frequência e período.
+
+\begin{flushright}\footnotesize TAVARES, F.; SOUZA, G. “A Matemática e as ondas de rádio AM”. Revista de Matemática da UFOP. Minas Gerais, v. 2, 2019. p. 23-35. (Adaptado)\end{flushright}
+
+A figura a seguir é o gráfico de uma onda senoidal modelada por uma função do tipo $f(t) = A\sen(\omega t)$, em que A e $\omega$ correspondem à amplitude e à frequência angular da onda, respectivamente, e t corresponde ao tempo.
+
+\begin{center}
+  \includegraphics[width=10.3cm]{figuras/Poliedro-03-2023-q160-enunciado.png}
+\end{center}
+
+Sabe-se que $\omega = \dfrac{2\pi}{T}$, em que T corresponde ao período da função.
+
+A expressão algébrica que representa a onda eletromagnética de f(t), em função do tempo t, é dada por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $f(t) = 5\sen(2\pi t)$
+  \item $f(t) = 5\sen(\pi t)$
+  \item $f(t) = -5\sen\left(\dfrac{\pi}{2}t\right)$
+  \item $f(t) = -5\sen(\pi t)$
+  \item $f(t) = 5\sen\left(\dfrac{3\pi}{2}t\right)$
+\end{enumerate}
+\label{qe53}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 54 - [Somos/01/2023] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q148/01/2023]}}\label{qs54}
+Um sinal representativo de um fenômeno periódico apresenta comportamento senoidal e, portanto, pode ser expresso pela função S(t) = a + b $\cdot$ sen(ct + d), em que S(t) é a magnitude do sinal em função do tempo t (em segundos, s) e a, b, c e d são constantes reais (com b > 0 e 0 $\leq$ d $\leq$ 2$\pi$). Os pontos de máximo e mínimo da magnitude do sinal são $S_{máx}$ = 140 e $S_{mín}$ = 82 e repetem-se ciclicamente. Ao longo do tempo, dois pontos de máximo consecutivos são observados a cada intervalo regular de 12 segundos. Ademais, sabe-se que a magnitude do sinal no instante t = 0, correspondente ao início do fenômeno, é S(0) = 140.
+
+A função senoidal do sinal que representa o fenômeno periódico em questão é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $S(t) = 140 + 82 \cdot \sen\left(\dfrac{\pi t}{6} + \dfrac{\pi}{2}\right)$
+  \item $S(t) = 140 + 82 \cdot \sen\left(\dfrac{\pi t}{12} + \dfrac{\pi}{2}\right)$
+  \item $S(t) = 111 + 29 \cdot \sen\left(\dfrac{\pi t}{12} + \dfrac{\pi}{3}\right)$
+  \item $S(t) = 111 + 29 \cdot \sen\left(\dfrac{\pi t}{6} + \dfrac{\pi}{2}\right)$
+  \item $S(t) = 111 + 29 \cdot \sen\left(\dfrac{\pi t}{12} + \dfrac{\pi}{6}\right)$
+\end{enumerate}
+\label{qe54}
+\end{blocoquestao}
+
+% ===== Questão 55 - [Somos/03/2023] - Questão 139 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q139/03/2023]}}\label{qs55}
+Na fabricação da máquina de costura, é desenvolvido um mecanismo que suporta a agulha e efetua movimentos periódicos, de modo que a agulha seja posicionada a uma altura máxima acima da mesa e, em seguida, deve descer em alguns centímetros abaixo da mesa de costura, de modo que faça a costura do tecido. Este movimento completo de subida e descida é periódico e dura alguns centésimos de segundo.
+
+Representação do movimento:
+
+\begin{center}
+  \includegraphics[width=10.4cm]{figuras/Somos-03-2023-q139-enunciado.png}
+\end{center}
+
+O movimento do mecanismo de costura relaciona a altura H(t) da agulha, em relação à superfície da mesa, em centímetro, t segundos após ligar a máquina é regido pela função H(t) = 3 + 5 $\cdot$ sen (10$\pi$t).
+
+No movimento efetuado pela máquina para realizar a costura,
+
+\begin{enumerate}[label=\Alph*)]
+  \item a altura mínima atingida pela agulha é 3 cm.
+  \item após 10{,}05 segundos, a altura da agulha será 0 cm.
+  \item no momento que a máquina é ligada, a altura da agulha é 8 cm.
+  \item a ponta da agulha atinge a altura da mesa somente duas vezes após a máquina ser ligada.
+  \item o movimento completo de subida, descida e subida, até que a agulha se encontre na mesma altura de t = 0, dura 2 décimos de segundo.
+\end{enumerate}
+\label{qe55}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 56 - [Somos/05/2023] - Questão 174 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q174/05/2023]}}\label{qs56}
+O alarme de incêndio fabricado por uma empresa de segurança é composto de um mecanismo que controla o intervalo de tempo, de ativação de uma sirene oscilante, assim que é ligado, em caso de emergência. Em uma medição de teste, os dados que relacionam volume, em decibel, ao tempo, em segundo, foram resumidos no gráfico da função modelada por uma expressão do tipo V(t) = A + B $\cdot$ cos ($\theta$t) ou V(t) = A + B $\cdot$ sen ($\theta$t), em que A, B e $\theta$ são constantes reais não negativas.
+
+\begin{center}
+  \includegraphics[width=10.4cm]{figuras/Somos-05-2023-q174-enunciado.png}
+\end{center}
+
+A função V(t) que pode relacionar o volume, em decibel, ao tempo t, em segundo, pode ser representada pela fórmula
+
+\begin{enumerate}[label=\Alph*)]
+  \item $V(t) = 125 \cdot \cos(3t)$.
+  \item $V(t) = 125 \cdot \sen\left(\dfrac{2\pi}{3}t\right)$.
+  \item $V(t) = 125 + 40 \cdot \sen(3t)$.
+  \item $V(t) = 85 + 40 \cdot \sen\left(\dfrac{2\pi}{3}t\right)$.
+  \item $V(t) = 85 + 40 \cdot \cos\left(\dfrac{2\pi}{3}t\right)$.
+\end{enumerate}
+\label{qe56}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 57 - [SAS/01/2023] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q142/01/2023]}}\label{qs57}
+O monitoramento dos aerogeradores de uma companhia de energia eólica é realizado remotamente por meio de um programa de computador que exibe diversas informações de funcionamento das turbinas eólicas. Entre as informações exibidas está a altura (h), em metro, atingida pelas pás dos aerogeradores em função do ângulo de giro ($\alpha$).
+
+\begin{center}
+  \includegraphics[width=4.2cm]{figuras/SAS-01-2023-q142-enunciado1.png}
+\end{center}
+
+As alturas são analisadas com base no gráfico apresentado a seguir, o qual foi elaborado considerando apenas uma das pás de cada aerogerador, pois o mau funcionamento de uma provoca defeito nas demais.
+
+\begin{center}
+  \includegraphics[width=7.8cm]{figuras/SAS-01-2023-q142-enunciado2.png}
+\end{center}
+
+Com base no gráfico, a representação algébrica da função que descreve a altura atingida pela pá considerada em função do ângulo de giro é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $h(\alpha) = 40 + 12 \cdot \sen(\alpha)$
+  \item $h(\alpha) = 40 + 12 \cdot \sen\left(\alpha + \dfrac{\pi}{2}\right)$
+  \item $h(\alpha) = 40 + 12 \cdot \sen\left(\alpha - \dfrac{\pi}{2}\right)$
+  \item $h(\alpha) = 40 + 24 \cdot \sen\left(\alpha + \dfrac{\pi}{2}\right)$
+  \item $h(\alpha) = 52 + 12 \cdot \sen\left(\alpha + \dfrac{\pi}{2}\right)$
+\end{enumerate}
+\label{qe57}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 58 - [SAS/02/2023] - Questão 146 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q146/02/2023]}}\label{qs58}
+Uma loja de departamento que funciona por 24 h utiliza um sistema de computador para estimar a quantidade de clientes que a frequentarão em cada hora do dia e, assim, melhor distribuir seus funcionários nos respectivos turnos. O sistema utilizado analisa registros anteriores para modelar uma função que permita dar essa previsão. Atualmente, com base nas análises realizadas, o sistema considera a função seno $Q(x) = 40 - 30 \cdot \sen\left(\dfrac{\pi}{6} \cdot x\right)$, em que Q(x) representa a quantidade de clientes e x, o horário do dia, com 0 $\leq$ x < 24. Foi estabelecido que deve haver um funcionário em atendimento para cada cinco clientes na loja.
+
+Nos momentos exatos de máxima de clientes, o número mínimo de funcionários em atendimento deve ser
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2.
+  \item 6.
+  \item 8.
+  \item 12.
+  \item 14.
+\end{enumerate}
+\label{qe58}
+\end{blocoquestao}
+
+% ===== Questão 59 - [SAS/04/2023] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q148/04/2023]}}\label{qs59}
+A agência reguladora do trânsito de certa cidade realizou um estudo de tráfego em uma das principais avenidas da zona universitária dessa localidade. A análise constatou que, nas primeiras horas do dia, a circulação de carros nessa avenida pode ser modelada pela função Q(t) = 3 $\cdot$ sen(t) + 4, em que 0 $\leq$ t $\leq$ 12 indica a hora do dia, de meia-noite a meio-dia, e Q, medido em centena de veículos, indica o volume do tráfego no local em determinada hora.
+
+Considerando os dados desse estudo, o gráfico que exibe o comportamento de Q em função de t é
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-04-2023-q148-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-04-2023-q148-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-04-2023-q148-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-04-2023-q148-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-04-2023-q148-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe59}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 60 - [SAS/05/2023] - Questão 153 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q153/05/2023]}}\label{qs60}
+A prefeitura de certa cidade divulga em um site gráficos com dados sobre a variação da altura das marés de uma praia próxima de acordo com as horas do dia. No gráfico a seguir, retirado desse site, os horários destacados representam períodos de marés alta (crista) ou baixa (vale) em determinada ocasião.
+
+\begin{center}
+  \includegraphics[width=17.0cm]{figuras/SAS-05-2023-q153-enunciado.png}
+\end{center}
+
+Segundo o infográfico, nesse dia, as marés altas atingiram 2{,}7 m de altura; enquanto as marés baixas, 0{,}7 m de altura. Nessa ocasião, a expressão que representava a relação entre a altura (y) das marés, em metro, e as horas (x) do dia era:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $y = 0{,}7 + 2{,}0 \cdot \sen(x)$
+  \item $y = 0{,}7 + 2{,}7 \cdot \sen(x)$
+  \item $y = 1{,}7 + 2{,}0 \cdot \sen(x)$
+  \item $y = 1{,}7 + \sen\left(\dfrac{\pi}{6}x - \dfrac{\pi}{2}\right)$
+  \item $y = 1{,}7 + \sen\left(\dfrac{\pi}{6}x + \dfrac{\pi}{2}\right)$
+\end{enumerate}
+\label{qe60}
+\end{blocoquestao}
+
+% ===== Questão 61 - [SAS/06/2023] - Questão 143 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q143/06/2023]}}\label{qs61}
+Um engenheiro foi contratado para projetar um edifício que ficará localizado em uma região com alta incidência de ventos. Tendo em vista os danos que poderiam ser causados à estrutura, o engenheiro decidiu analisar a variação da velocidade dos ventos na região, a fim de determinar a que frequência a estrutura estaria submetida. Com base em algumas observações, o engenheiro modelou a seguinte função, que determina a velocidade (v) dos ventos na região, em km/h, ao longo do tempo (t), em h.
+
+$$v(t) = 8 - 5 \cdot \cos\left(\dfrac{\pi t}{8}\right),\ 0 \leq t < 24$$
+
+Considerando essas informações, o gráfico que melhor relaciona as grandezas v e t é
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-06-2023-q143-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-06-2023-q143-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-06-2023-q143-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-06-2023-q143-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-06-2023-q143-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe61}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 62 - [Bernoulli/04/2022] - Questão 149 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q149/04/2022]}}\label{qs62}
+Na divisa municipal de Balsa Nova e Porto Amazonas, na junção entre o Rio dos Papagaios e o Rio Iguaçu, exatamente ao final da Estrada do Tamanduá, fica localizada a Ponte dos Arcos, com 60 m de altura e 585 m de comprimento.
+
+\begin{center}
+  \includegraphics[width=9.4cm]{figuras/Bernoulli-04-2022-q149-enunciado1.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.paranaturismo.com.br\textgreater{}. Acesso em: 18 abr. 2022 (Adaptação).\end{flushright}
+
+Em uma análise da Ponte dos Arcos, ela foi representada como na imagem a seguir, em que todos os arcos são iguais.
+
+\begin{center}
+  \includegraphics[width=12.7cm]{figuras/Bernoulli-04-2022-q149-enunciado2.png}
+\end{center}
+
+De acordo com a representação da Ponte dos Arcos, qual a função trigonométrica que melhor descreve essa representação?
+
+\begin{enumerate}[label=\Alph*)]
+  \item f(x) = 60sen(x)
+  \item f(x) = 30sen(x)
+  \item f(x) = 60|sen(x)|
+  \item f(x) = 30|sen(x)|
+  \item f(x) = –60|sen(x)|
+\end{enumerate}
+\label{qe62}
+\end{blocoquestao}
+
+% ===== Questão 63 - [Bernoulli/05/2022] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q150/05/2022]}}\label{qs63}
+Um pesquisador estava manipulando expressões que envolviam ondas sonoras e, para determinado fenômeno, como seu objetivo era encontrar a amplitude que representava essa onda, calculou a solução da equação $2\,\text{sen}(x) \cdot \cos(x) + \cos(x) = 0$.
+
+Sabendo que apenas soluções no intervalo [0, 2$\pi$] eram suficientes para a análise do pesquisador, quantas soluções ele encontrou para a equação?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2
+  \item 3
+  \item 4
+  \item 5
+  \item 6
+\end{enumerate}
+\label{qe63}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 64 - [Bernoulli/05/2022] - Questão 169 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q169/05/2022]}}\label{qs64}
+Durante um ano, a quantidade Q de abelhas de um apiário, em milhar, variou segundo a função a seguir, em que t = 1 é relativo a janeiro, t = 2 é relativo a fevereiro, e assim por diante:
+
+$$Q(t) = 27{,}5 - 4{,}8 \cdot \cos\left(\dfrac{\pi \cdot t}{4}\right)$$
+
+De acordo com as informações, qual foi o total de meses em que a quantidade de abelhas no apiário foi máxima?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2
+  \item 4
+  \item 6
+  \item 8
+  \item 12
+\end{enumerate}
+\label{qe64}
+\end{blocoquestao}
+
+% ===== Questão 65 - [Bernoulli/07/2022] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q180/07/2022]}}\label{qs65}
+Um dispositivo utilizado para o disparo de fogos de artifícios funciona de forma parecida a um canhão, conforme modelo ilustrativo a seguir, que mostra possíveis regulagens para os disparos.
+
+\begin{center}
+  \includegraphics[width=9.8cm]{figuras/Bernoulli-07-2022-q180-enunciado.png}
+\end{center}
+
+A regulagem desse dispositivo se dá pela seguinte expressão:
+
+$$\text{sen}\,x > \dfrac{1}{2}$$
+
+Na expressão, x está em radianos e pertence ao intervalo [0, $\pi$].
+
+De acordo com as informações, os valores de x que atendem à regulagem do dispositivo são:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{\pi}{6} < x < \dfrac{2\pi}{3}$
+  \item $\dfrac{\pi}{6} < x < \dfrac{5\pi}{6}$
+  \item $\dfrac{\pi}{3} < x < \dfrac{2\pi}{3}$
+  \item $x < \dfrac{\pi}{6}$ ou $x > \dfrac{5\pi}{6}$
+  \item $x < \dfrac{\pi}{3}$ ou $x > \dfrac{2\pi}{3}$
+\end{enumerate}
+\label{qe65}
+\end{blocoquestao}
+
+% ===== Questão 66 - [Bernoulli/Extra/2022] - Questão 178 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q178/Extra/2022]}}\label{qs66}
+A pedido dos clientes, uma academia optou por permanecer aberta 24 horas durante um período de teste. Nesse tempo, os funcionários realizaram a contagem dos clientes a cada hora para verificar a viabilidade de permanecer nesse modelo ou diminuir o tempo em que a academia permanece aberta.
+
+Após algumas análises, verificou-se que a quantidade de clientes no período de teste variou conforme a função $f(x) = 45 - 40 \cdot \text{sen}\left(\dfrac{x \cdot \pi}{12}\right)$, em que x é a hora do dia de 0 a 24. Depois do período de teste, a academia decidiu que funcionaria, diariamente, por 8 horas, abrindo 4 horas antes da hora com maior quantidade de clientes no período de teste e fechando 4 horas depois da hora mais movimentada no período de teste.
+
+Nessas condições, o intervalo, em hora, em que essa academia ficará aberta, após o período de teste, é dado por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item {}[2, 10]
+  \item {}[8, 16]
+  \item {}[10, 18]
+  \item {}[12, 20]
+  \item {}[14, 22]
+\end{enumerate}
+\label{qe66}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 67 - [Poliedro/02/2022] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q142/02/2022]}}\label{qs67}
+Ao longo de um ano, uma equipe de oceanógrafos estudou o comportamento da maré em determinada praia do litoral brasileiro. Com base nos dados coletados, eles estimaram que a altura A, em metro, da maré, em determinada época do ano, varia diariamente de acordo com a função $A(h) = b \cdot \cos\left(\dfrac{\pi}{6}(h - 1)\right) + c$, em que h corresponde ao tempo, em hora, contado a partir da meia-noite, com 0 $\leq$ h $\leq$ 24, e tanto b como c representam números reais utilizados para modelar esse fenômeno. O estudo mostrou ainda que, na mesma época do ano a que se refere a função, as alturas máxima e mínima da maré valem, respectivamente, 1{,}6 m e 0{,}4 m.
+
+De acordo com a função apresentada, o gráfico que representa a altura da maré nessa praia, em metro, em função da hora diária é dado por:
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-02-2022-q142-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-02-2022-q142-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-02-2022-q142-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-02-2022-q142-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-02-2022-q142-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe67}
+\end{blocoquestao}
+
+% ===== Questão 68 - [Poliedro/04/2022] - Questão 171 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q171/04/2022]}}\label{qs68}
+No estudo da Física, o termo ``braquistócrona'' designa a curva que, na figura a seguir, dá forma à rampa que liga os pontos A e B. A peculiaridade dessa rampa reside no fato de que, graças à sua curvatura, quando a esfera de aço é abandonada do ponto A, ela se desloca até o ponto B no menor intervalo de tempo possível de obter sob ação exclusiva da gravidade.
+
+\begin{center}
+  \includegraphics[width=0.55\linewidth]{figuras/Poliedro-04-2022-q171-enunciado.png}
+\end{center}
+
+Ao contrário do que se pode imaginar, o perfil das rampas com essa propriedade não tem formato retilíneo, pois, embora a linha reta represente caminho mais curto entre dois pontos distintos, em uma rampa braquistócrona, a esfera adquire uma velocidade bem maior na descida, o que faz com que ela chegue ao final da rampa em menos tempo.
+
+Na imagem anterior, suponha que as coordenadas da posição da esfera que se desloca do ponto A para o ponto B pela rampa braquistócrona possam ser obtidas por meio do sistema $\begin{cases}x=t-\text{sen}(t)\\ y=\cos(t)-1\end{cases}$, em que $(x, y)$ representam as coordenadas da esfera ao longo de seu deslocamento e $t$ representa um arco trigonométrico proporcional ao tempo decorrido desde o início da descida da esfera, tal que $0\leq t\leq\pi$.
+
+Nessas condições, as coordenadas dos pontos A e B são dadas por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $A=(-1,\,-1)$ e $B=(\pi+1,\,-1)$
+  \item $A=(1,\,0)$ e $B=(\pi,\,0)$
+  \item $A=(\pi,\,-2)$ e $B=(0,\,0)$
+  \item $A=(0,\,1)$ e $B=(0,\,\pi)$
+  \item $A=(0,\,0)$ e $B=(\pi,\,-2)$
+\end{enumerate}
+\label{qe68}
+\end{blocoquestao}
+% ===== Questão 69 - [Poliedro/05/2022] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q145/05/2022]}}\label{qs69}
+Em todos nós, a temperatura normal do corpo varia organicamente durante o dia. É a chamada variação circadiana. A diferença é de 0{,}5 °C aos seis meses de vida, acentua-se a partir dos dois anos e fica ainda maior aos seis anos, variando entre 0{,}9 °C e 1{,}1 °C.
+
+\begin{flushright}\footnotesize ``Febre: a temperatura pode variar sozinha durante o dia?''. Disponível em: https://www.novalgina.com.br. Acesso em: 24 maio de 2022. (Adaptado)\end{flushright}
+
+Suponha que a variação circadiana de uma criança seja modelada matematicamente pela função $T(t)=36+0{,}6\cdot\text{sen}\left[\dfrac{\pi}{12}\cdot(t-2)\right]$, em que $T(t)$ indica a temperatura corporal, em grau Celsius, de acordo com o instante $t$, em hora.
+
+De acordo com a função, em qual(is) horário(s) do dia a temperatura dessa criança é a mais baixa possível?
+
+\begin{enumerate}[label=\Alph*)]
+  \item Às 2h e às 14h.
+  \item Às 8h e às 20h.
+  \item Às 2h, apenas.
+  \item Às 8h, apenas.
+  \item Às 20h, apenas.
+\end{enumerate}
+\label{qe69}
+\end{blocoquestao}
+% ===== Questão 70 - [SAS/01/2022] - Questão 173 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q173/01/2022]}}\label{qs70}
+Em determinado sistema estelar, a distância (D) entre a estrela e o maior dos planetas desse sistema em função do tempo (t) é dada por D(t) = 3 + 2 $\cdot$ sen (t), em que D é medido em unidade astronômica e t é medido em ano terrestre.
+
+O gráfico que mostra o comportamento de D em função de t é:
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-01-2022-q173-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-01-2022-q173-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-01-2022-q173-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-01-2022-q173-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/SAS-01-2022-q173-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe70}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 71 - [SAS/02/2022] - Questão 158 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q158/02/2022]}}\label{qs71}
+Um investidor deseja comprar uma ação de certa empresa quando aquela se encontrar em seu menor valor de mercado. Após uma pesquisa, ele estimou que o preço (P), em real, da ação que deseja irá variar ao longo do ano de 2022 de acordo com a relação $P(t) = 40 - 35 \cdot \sen\left(\dfrac{\pi t}{6}\right)$, em que $t$ representa o tempo, medido em mês, sendo t = 0 correspondente ao mês de janeiro, t = 1 correspondente ao mês de fevereiro e assim sucessivamente.
+
+De acordo com a estimativa, o mês ideal para esse investidor realizar a compra da ação será
+
+\begin{enumerate}[label=\Alph*)]
+  \item março.
+  \item abril.
+  \item maio.
+  \item junho.
+  \item julho.
+\end{enumerate}
+\label{qe71}
+\end{blocoquestao}
+
+% ===== Questão 72 - [SAS/02/2022] - Questão 171 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q171/02/2022]}}\label{qs72}
+Com a chegada de um dos eventos mais importantes de determinada cidade, a prefeitura solicitou a realização de um estudo acerca da quantidade de turistas que visitaria essa localidade diariamente. Foi estimado que o número de turistas visitantes (N), em milhar, em função do dia (d) do evento seria dado por $N(d) = 34 + 12 \cdot \sen\left(\dfrac{d\pi}{6}\right)$.
+
+Segundo a pesquisa, o número máximo de turistas que visitaria a cidade em um único dia é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12\,000.
+  \item 22\,000.
+  \item 34\,000.
+  \item 40\,000.
+  \item 46\,000.
+\end{enumerate}
+\label{qe72}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 73 - [SAS/02/2022] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q177/02/2022]}}\label{qs73}
+Um objeto realiza um movimento oscilatório que é modelado por uma função trigonométrica do tipo seno. Nesse movimento, registrou-se a variação da altura (h) do objeto em relação a um eixo horizontal de referência, que registra a variação do tempo (t). O gráfico a seguir representa a função que modela o movimento do objeto em questão.
+
+\begin{center}
+  \includegraphics[width=6.0cm]{figuras/SAS-02-2022-q177-enunciado.png}
+\end{center}
+
+Qual das funções a seguir pode representar a altura do objeto estudado como uma função do tempo?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $h(t) = \sen\left(t - \dfrac{\pi}{2}\right)$
+  \item $h(t) = \sen\left(t + \dfrac{\pi}{2}\right)$
+  \item $h(t) = \sen(t) - \dfrac{\pi}{2}$
+  \item $h(t) = \sen(t) + \dfrac{\pi}{2}$
+  \item $h(t) = \sen(t)$
+\end{enumerate}
+\label{qe73}
+\end{blocoquestao}
+
+% ===== Questão 74 - [SAS/05/2022] - Questão 143 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q143/05/2022]}}\label{qs74}
+Após um estudo, identificou-se que a movimentação das ondas de uma praia da Região Nordeste é descrita pela função $h(t) = 1{,}6 + 1{,}4 \cdot \sen\left(\dfrac{\pi t}{6}\right)$, em que h representa o nível da água do mar, em metro, em função do tempo t, em hora.
+
+Nessas condições, qual é o primeiro horário do dia em que o nível da água é máximo?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0h
+  \item 3h
+  \item 9h
+  \item 14h
+  \item 16h
+\end{enumerate}
+\label{qe74}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 75 - [Somos/04/2022] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q180/04/2022]}}\label{qs75}
+Uma plataforma de petróleo possui um mecanismo de perfuração constituído de uma broca e uma base de sustentação. Quando a plataforma está desligada, a base de sustentação está sobre o solo e realiza um movimento cíclico de subida em 30 segundos com mesmo tempo para descida. A altura máxima atingida pela base é de 12 metros, e a altura mínima é no nível do solo.
+
+\begin{center}
+  \includegraphics[width=6.5cm]{figuras/Somos-04-2022-q180-enunciado.png}
+\end{center}
+
+A lei matemática que melhor representa a altura da base A(t), em metro, transcorridos t segundos após o início de funcionamento pode ser expressa por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $A(t)=12\cdot\text{sen}\left(\dfrac{\pi}{30}\cdot t\right)$
+  \item $A(t)=12\cdot\cos\left(\dfrac{\pi}{30}\cdot t\right)$
+  \item $A(t)=6\cdot\text{sen}\left(\dfrac{\pi}{15}\cdot t\right)+6$
+  \item $A(t)=12\cdot\text{sen}\left(\dfrac{\pi}{60}\cdot t\right)$
+  \item $A(t)=6\cdot\cos\left(\dfrac{\pi}{30}\cdot t\right)+6$
+\end{enumerate}
+\label{qe75}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 76 - [Somos/05/2022] - Questão 156 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q156/05/2022]}}\label{qs76}
+Em determinada cidade, há um parque de diversões mundialmente famoso e, com o objetivo de expandi-lo, foi feito um estudo da quantidade de pessoas que entram no parque durante seu horário de funcionamento. Concluiu-se que esses valores formam uma função trigonométrica com o seguinte gráfico:
+
+\begin{center}
+  \includegraphics[width=9.9cm]{figuras/Somos-05-2022-q156-enunciado.png}
+\end{center}
+
+Os profissionais designados para interpretar essas informações estipularam uma equação para modelar essa situação, a fim de fornecer dados para o planejamento da administração do parque.
+
+A equação determinada pelo estudo foi:
+
+\begin{enumerate}[label=\Alph*)]
+  \item y = cos(2x)
+  \item y = sen(2x)
+  \item y = 2 + sen(x)
+  \item y = 2 + cos(x)
+  \item y = 1 + cos(x)
+\end{enumerate}
+\label{qe76}
+\end{blocoquestao}
+
+% ===== Questão 77 - [Bernoulli/05/2021] - Questão 153 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q153/05/2021]}}\label{qs77}
+Para evitar que seus aparelhos elétricos fossem danificados pela oscilação de tensão, uma pessoa comprou um estabilizador que regula o fornecimento de energia para os eletrodomésticos desligando-os em caso de sobretensão ou subtensão, e informando ao cliente a função de oscilação da tensão. Em determinado dia, o estabilizador desligou os aparelhos dessa pessoa por duas vezes em menos de duas horas após ser ligado, informando que a oscilação de tensão, nesse período, em volt, foi dada pela função $f(t)=120+120\operatorname{sen}(t\cdot\pi)$, em que t é o tempo de funcionamento do estabilizador.
+
+De acordo com a função informada pelo estabilizador, a maior tensão recebida pelo estabilizador foi de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 240 V.
+  \item 222 V.
+  \item 204 V.
+  \item 180 V.
+  \item 120 V.
+\end{enumerate}
+\label{qe77}
+\end{blocoquestao}
+% ===== Questão 78 - [Bernoulli/06/2021] - Questão 159 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q159/06/2021]}}\label{qs78}
+Para criar a logomarca de sua empresa, um arquiteto decidiu utilizar os padrões geométricos apresentados na imagem, que foram passados para o \textit{designer} responsável por organizar a criação da peça.
+
+\begin{center}
+  \includegraphics[width=6cm]{figuras/Bernoulli-06-2021-q159-enunciado.png}
+\end{center}
+
+Ao analisar a imagem, o \textit{designer} pesquisou sobre algum modelo que pudesse expressar as formas contidas dentro do retângulo e, após a pesquisa, descobriu que tais formas podem ser representadas por funções trigonométricas.
+
+A expressão trigonométrica que melhor representa as formas que irão compor a logomarca do arquiteto é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $y=\text{sen}\,x$
+  \item $y=\cos x$
+  \item $y=\text{tg}\,x$
+  \item $y=\text{cotg}\,x$
+  \item $y=\text{cossec}\,x$
+\end{enumerate}
+\label{qe78}
+\end{blocoquestao}
+% ===== Questão 79 - [Bernoulli/06/2021] - Questão 164 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q164/06/2021]}}\label{qs79}
+Ao analisar um movimento periódico, um cientista encontrou que ele era descrito pela função $f(x)=\text{sen}(2x)$. Como todas as expressões, nessa pesquisa, estavam em função de sen(x) e cos(x), o cientista alterou a função f(x) para que ficasse em função de sen(x) e cos(x).
+
+Dessa maneira, após a alteração, o cientista representou a função f(x) na forma:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $f(x)=\text{sen}(x)\cos(x)$
+  \item $f(x)=2\,\text{sen}(x)\cos(x)$
+  \item $f(x)=\cos(x)-\text{sen}(x)$
+  \item $f(x)=\text{sen}(x)-\cos(x)$
+  \item $f(x)=\dfrac{\text{sen}(x)\cos(x)}{2}$
+\end{enumerate}
+\label{qe79}
+\end{blocoquestao}
+% ===== Questão 80 - [Bernoulli/06/2021] - Questão 174 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q174/06/2021]}}\label{qs80}
+As defesas costeiras naturais proporcionadas pelos manguezais reduzem significativamente as cheias anuais em pontos críticos em todo o mundo, podendo reduzir pela metade a amplitude das ondas que chegam neles.
+
+\begin{flushright}\footnotesize Disponível em: <www.socientifica.com.br>. Acesso em: 27 maio 2021 (Adaptação).\end{flushright}
+
+Considerando que uma onda cuja equação é representada por $y=2+4\cdot\cos(6x)$ passe por um manguezal, reduzindo sua amplitude como indicado no texto, a expressão que representa a onda após passar pelo manguezal será:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $y=1+4\cdot\cos(6x)$
+  \item $y=2+2\cdot\cos(6x)$
+  \item $y=2+4\cdot\cos(3x)$
+  \item $y=1+4\cdot\cos(3x)$
+  \item $y=1+8\cdot\cos(6x)$
+\end{enumerate}
+\label{qe80}
+\end{blocoquestao}
+% ===== Questão 81 - [Bernoulli/07/2021] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q136/07/2021]}}\label{qs81}
+Uma pessoa está parada no ponto mais alto de uma roda-gigante, a 88 m do solo. O brinquedo começa a se movimentar no sentido anti-horário em torno de seu ponto central, sendo que a altura dessa pessoa no brinquedo em relação ao solo é dada pela expressão $H(x)=43\cos(x)+B$, em que x é o ângulo de rotação da pessoa em relação ao seu ponto inicial, conforme a imagem a seguir, fora de escala.
+
+\begin{center}
+  \includegraphics[width=7.5cm]{figuras/Bernoulli-07-2021-q136-enunciado.png}
+\end{center}
+
+Para subir na roda-gigante, é necessário usar uma escada de altura h que dá acesso ao ponto mais baixo do brinquedo.
+
+Considerando que a altura h da escada corresponde à altura dessa pessoa no brinquedo, em relação ao solo, no ponto mais baixo da roda-gigante, a altura h da escada é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}00 m.
+  \item 2{,}00 m.
+  \item 8{,}45 m.
+  \item 14{,}90 m.
+  \item 23{,}50 m.
+\end{enumerate}
+\label{qe81}
+\end{blocoquestao}
+% ===== Questão 82 - [Bernoulli/07/2021] - Questão 139 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q139/07/2021]}}\label{qs82}
+O trecho de uma rodovia tem o formato do gráfico da função $f(x)=2\,\text{tg}(x)$. Pelo fato de, em determinada época, focos de incêndio serem frequentes na mata que segue esse trecho da rodovia, o Corpo de Bombeiros realizará um treinamento em uma região retangular ABCD que abrange esse trecho. Para visualizar a demarcação que será feita na área de treinamento, o responsável utilizou o gráfico da função $f(x)=2\,\text{tg}(x)$, delimitando o trecho da rodovia ao intervalo $\left[-\dfrac{\pi}{4},\,\dfrac{\pi}{4}\right]$, como mostra a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=5.5cm]{figuras/Bernoulli-07-2021-q139-enunciado.png}
+\end{center}
+
+Considerando que todas as medições feitas pelo responsável do treinamento estão em quilômetros, a área do retângulo ABCD em que ocorrerá o treinamento dos bombeiros é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{\pi}{4}$ km$^2$.
+  \item $\dfrac{\pi}{2}$ km$^2$.
+  \item $\pi$ km$^2$.
+  \item $2\pi$ km$^2$.
+  \item $4\pi$ km$^2$.
+\end{enumerate}
+\label{qe82}
+\end{blocoquestao}
+% ===== Questão 83 - [Bernoulli/07/2021] - Questão 172 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q172/07/2021]}}\label{qs83}
+Um sistema de iluminação utilizado em gravações em estúdios fechados apresenta três variações de luzes: branca, amarela e nula, que é quando não se emite nenhuma iluminação. As luzes podem alcançar intensidades diferentes de acordo com a variação definida pelo técnico, que a controla girando seu acendedor circular de 0° a 360° no sentido anti-horário.
+
+A intensidade dessa luz varia de acordo com a função cujo gráfico é visto a seguir, em que a luz branca é ativada quando a função é positiva, a luz amarela é ativada quando a função é negativa e, nos pontos em que a função é nula, a luz se apaga.
+
+\begin{center}
+  \includegraphics[width=8.5cm]{figuras/Bernoulli-07-2021-q172-enunciado.png}
+\end{center}
+
+Se o técnico desejar ligar a luz branca deixando-a na metade de sua intensidade máxima, qual é o menor ângulo que ele deve girar seu acendedor se este se encontra em 0°?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 30°
+  \item 60°
+  \item 150°
+  \item 210°
+  \item 225°
+\end{enumerate}
+\label{qe83}
+\end{blocoquestao}
+% ===== Questão 84 - [Bernoulli/08/2021] - Questão 151 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q151/08/2021]}}\label{qs84}
+Marés são as alterações cíclicas do nível das águas do mar causadas pelos efeitos combinados da rotação da Terra com as forças gravitacionais exercidas pela Lua e pelo Sol (este último com menor intensidade, devido à distância) sobre o campo gravitacional da Terra. Os efeitos das marés traduzem-se em subidas e descidas periódicas do nível das águas cujas amplitude e periodicidade são influenciadas por fatores locais.
+
+\begin{flushright}\footnotesize Disponível em: <https://pt.wikipedia.org>. Acesso em: 29 jan. 2019.\end{flushright}
+
+A altura da maré em um determinado porto é dada por $f(t)=1{,}5+1{,}4\cdot\cos\left(\dfrac{\pi t}{6}\right)$, na qual tem-se a altura f(t), em metros, em função do tempo t, em horas.
+
+Sendo assim, durante as 24 horas de um dia, os horários em que a maré fica mais baixa são
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1h e 13h.
+  \item 0h e 12h.
+  \item 6h e 18h.
+  \item 8h e 20h.
+  \item 10h e 22h.
+\end{enumerate}
+\label{qe84}
+\end{blocoquestao}
+% ===== Questão 85 - [Poliedro/04/2021] - Questão 143 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q143/04/2021]}}\label{qs85}
+Após se sentir mal durante uma caminhada, uma pessoa foi ao pronto-socorro de um hospital, onde teve sua pressão arterial aferida por um medidor eletrônico ligado a um monitor. Assim, durante a aferição, o gráfico da pressão dessa pessoa, em mmHg, em função do tempo, em segundo, foi gerado na tela, conforme mostrado na figura. Por meio desse gráfico, o médico responsável pelo exame verificou que, de fato, a pressão arterial do paciente estava alterada em relação à normal.
+
+\begin{center}
+  \includegraphics[width=7.5cm]{figuras/Poliedro-04-2021-q143-enunciado.png}
+\end{center}
+
+Se o médico quisesse modelar o gráfico gerado pelo monitor, ele poderia utilizar a função trigonométrica:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $P(t)=105-35\cdot\operatorname{cos}\left(\dfrac{5\pi}{3}\cdot t\right)$
+  \item $P(t)=105-35\cdot\operatorname{sen}\left(\dfrac{5\pi}{3}\cdot t\right)$
+  \item $P(t)=105-35\cdot\operatorname{tg}\left(t\right)$
+  \item $P(t)=105-35\cdot\operatorname{cos}\left(\dfrac{10\pi}{3}\cdot t\right)$
+  \item $P(t)=105-35\cdot\operatorname{sen}\left(\dfrac{10\pi}{3}\cdot t\right)$
+\end{enumerate}
+\label{qe85}
+\end{blocoquestao}
+% ===== Questão 86 - [Somos/04/2021] - Questão 143 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q143/04/2021]}}\label{qs86}
+Em um parque de diversões, há duas opções de rodas-gigantes. Apesar de serem exatamente iguais, a velocidade do giro da segunda opção é o dobro da velocidade da primeira. Enquanto Eduardo prefere a primeira opção, seu irmão Marcos escolhe a segunda.
+
+Ao entrarem em suas respectivas rodas-gigantes, Eduardo e Marcos perceberam que foram alocados exatamente na mesma posição e que seus percursos foram iniciados no mesmo instante.
+
+\begin{center}
+  \includegraphics[width=5.5cm]{figuras/Somos-04-2021-q143-enunciado.png}
+\end{center}
+
+Sabendo que a altura de Eduardo com relação ao solo em função do tempo é dada por $h_E=22+20\cdot\text{sen}\left(\dfrac{t\pi}{200}\right)$, em que t representa o tempo em segundos, em qual instante após o início do percurso os irmãos se encontrarão pela primeira vez na mesma altura?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{200}{6}$ segundos
+  \item 42 segundos
+  \item $\dfrac{200}{3}$ segundos
+  \item 100 segundos
+  \item 200 segundos
+\end{enumerate}
+\label{qe86}
+\end{blocoquestao}
+% ===== Questão 87 - [SAS/02/2021] - Questão 165 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q165/02/2021]}}\label{qs87}
+Em um experimento de laboratório, uma substância foi colocada em um recipiente fechado para o processo de aquecimento. Durante esse processo, a temperatura (T) da substância, medida em grau celsius, foi monitorada e descobriu-se que ela é modelada pela função $T(x)=12+\dfrac{x}{6}+\text{sen}\left(\dfrac{\pi x}{18}\right)$, em que x representa o tempo de aquecimento, em minuto.
+
+Se necessário, utilize 1{,}41 e 1{,}73 como aproximações para $\sqrt{2}$ e $\sqrt{3}$, respectivamente.
+
+Uma hora após o início do processo de aquecimento, a temperatura da substância era mais próxima de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 21{,}1 °C.
+  \item 21{,}3 °C.
+  \item 21{,}5 °C.
+  \item 22{,}5 °C.
+  \item 22{,}9 °C.
+\end{enumerate}
+\label{qe87}
+\end{blocoquestao}
+% ===== Questão 88 - [SAS/03/2021] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q180/03/2021]}}\label{qs88}
+A leitura da pressão arterial é medida em milímetro de mercúrio (mmHg) e é fornecida em dois números. O maior número é a leitura da pressão arterial sistólica, que representa a pressão máxima exercida quando o coração se contrai. Já o menor número é a leitura da pressão arterial diastólica, que representa a pressão mínima nas artérias, quando o coração está em repouso.
+
+Em adultos saudáveis, a medida sistólica varia de 90 a 120 mmHg, enquanto a medida diastólica varia de 60 a 80 mmHg. Já em casos de anormalidade, são atribuídas as seguintes classificações.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\multirow{2}{*}{\textbf{Classificação}} & \multicolumn{2}{c|}{\textbf{Leitura (mmHg)}} \\ \cline{2-3}
+ & \textbf{Sistólica} & \textbf{Diastólica} \\ \hline
+Hipotensão & $<90$ & $<60$ \\ \hline
+Pré-hipertensão & 121-139 & 81-89 \\ \hline
+Hipertensão estágio 1 & 140-159 & 90-99 \\ \hline
+Hipertensão estágio 2 & 160-179 & 100-109 \\ \hline
+Hipertensão estágio 3 & $\geq180$ & $\geq110$ \\ \hline
+Hipertensão sistólica & $\geq140$ & $<90$ \\ \hline
+\end{tabular}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: https://www.diferenca.com. Acesso em: 14 dez. 2020. (adaptado)\end{flushright}
+
+Em certo hospital, o monitor de pressão de um paciente adulto indicava que a pressão arterial (P) dele é descrita, em função do tempo t, em centisegundo, pela função trigonométrica $P(t)=74-15\cdot\text{sen}\left(\dfrac{t\cdot\pi}{200}\right)$.
+
+Considerando apenas as classificações mencionadas, esse paciente apresenta um quadro de
+
+\begin{enumerate}[label=\Alph*)]
+  \item hipotensão.
+  \item pré-hipertensão.
+  \item hipertensão estágio 1.
+  \item hipertensão estágio 2.
+  \item hipertensão sistólica.
+\end{enumerate}
+\label{qe88}
+\end{blocoquestao}
+% ===== Questão 89 - [SAS/04/2021] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q163/04/2021]}}\label{qs89}
+O número de indivíduos de uma espécie presente em determinado ecossistema pode variar ao longo dos anos devido a diversos fatores; sejam eles climáticos, ambientais ou próprios da dinâmica da relação presa-predador. Em certo ecossistema, o tamanho populacional (P), em milhar, de um grupo de roedores ao longo do tempo (t), em ano, é modelado pela função periódica $P(t)=45{,}3-12{,}5\cdot\cos(0{,}5\pi t)$, com $t\geq0$.
+
+Segundo esse modelo, o menor tamanho populacional que esse grupo de roedores atingirá ao longo dos anos é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12,500.
+  \item 32,800.
+  \item 33,800.
+  \item 45,300.
+  \item 57,800.
+\end{enumerate}
+\label{qe89}
+\end{blocoquestao}
+% ===== Questão 90 - [SAS/06/2021] - Questão 176 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q176/06/2021]}}\label{qs90}
+A maré é um dos fenômenos naturais mais conhecidos. Esse fenômeno ocorre em razão do movimento periódico de subida e descida do nível da água, produzindo, dessa maneira, as chamadas marés altas, quando o nível de profundidade da água é máximo, e marés baixas, quando o nível de profundidade da água é mínimo.
+
+\begin{flushright}\footnotesize Disponível em: https://brasilescola.uol.com.br. Acesso em: 22 jun. 2021. (adaptado)\end{flushright}
+
+Em determinada região do planeta, o nível de profundidade (N) da água do mar, em metro, pode ser descrito em função do tempo (t), em hora, pela função $N(t)=24+8\cdot\text{sen}\left(\dfrac{3\pi}{2}+\dfrac{t\pi}{12}\right)$.
+
+Nessa região, o nível de profundidade da água do mar, em metro, durante a maré alta vale
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12.
+  \item 16.
+  \item 24.
+  \item 28.
+  \item 32.
+\end{enumerate}
+\label{qe90}
+\end{blocoquestao}
+% ===== Questão 91 - [Bernoulli/06/2020] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q155/06/2020]}}\label{qs91}
+Em um hospital, a umidade relativa do ar é controlada a fim de evitar a proliferação de micro-organismos e oferecer um maior conforto aos pacientes. Na especificação do manual de um determinado sistema de ar-condicionado para esse hospital, há uma variação de umidade aceitável V, em pontos percentuais para mais e para menos, que pode ser encontrada de acordo com o tempo $t$ de operação do aparelho, e é indicada pela função:
+\[
+V=\frac{\cos(4t)}{5}
+\]
+Sabe-se que, na UTI neonatal, a umidade relativa do ar UR recomendável é de 40{,}0\%, e que o valor aceitável VA de UR, nesse ambiente, é dado pela função VA = UR + V.
+
+Nessas condições, o valor mínimo aceitável de umidade relativa do ar na UTI neonatal, conforme o manual, é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 39{,}0\%
+  \item 39{,}2\%
+  \item 39{,}8\%
+  \item 40{,}2\%
+  \item 40{,}8\%
+\end{enumerate}
+\label{qe91}
+\end{blocoquestao}
+% ===== Questão 92 - [Bernoulli/06/2020] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q168/06/2020]}}\label{qs92}
+Um aquário possui um sistema de troca de água ligado 24 horas. Uma bomba enche o aquário um pouco, e, em seguida, uma outra bomba o esvazia, durante o mesmo tempo, até o volume de água ficar igual ao inicial. À meia-noite, o aquário fica no seu nível máximo de 60 cm de altura e, às 3h da manhã, fica no seu nível mínimo de 50 cm. Às 6h da manhã, o aquário volta a estar no seu nível máximo de água. Esse processo ocorre quatro vezes por dia, sendo dado pela função $f(t) = a + b\cdot\cos(kt)$, em que $a$, $b$ e $k$ são números reais, e $t$ é o tempo em horas.
+
+O nível da água, em função do tempo transcorrido, desde a meia-noite ($t = 0$ hora), pode ser representado pela função
+
+\begin{enumerate}[label=\Alph*)]
+  \item $f(t) = 50 + 10\cdot\cos\dfrac{\pi t}{6}$
+  \item $f(t) = 50 - 5\cdot\cos\dfrac{\pi t}{3}$
+  \item $f(t) = 55 + 5\cdot\cos\dfrac{\pi t}{3}$
+  \item $f(t) = 55 - 3\cdot\cos\dfrac{\pi t}{6}$
+  \item $f(t) = 55 + 5\cdot\cos\dfrac{\pi t}{6}$
+\end{enumerate}
+\label{qe92}
+\end{blocoquestao}
+% ===== Questão 93 - [Bernoulli/07/2020] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q145/07/2020]}}\label{qs93}
+O dono de um clube poliesportivo instalou um simulador de ondas em uma das piscinas. A altura H e a frequência das ondas, em função do tempo, podem ser definidas pela função $H(t) = 2{,}5 + 1{,}25\cos(\alpha\cdot t)$, em que $\alpha$ é um parâmetro que pode ser alterado e t é o tempo em minutos.
+
+Um dos frequentadores do clube solicitou que o número de ondas por minuto fosse dobrado.
+
+Sabendo que $\alpha$ estava ajustado para 2{,}4 antes da solicitação e que o pedido do cliente foi atendido, o novo valor de $\alpha$ passará a ser dado por
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}2.
+  \item 1{,}5.
+  \item 3{,}0.
+  \item 4{,}0.
+  \item 4{,}8.
+\end{enumerate}
+\label{qe93}
+\end{blocoquestao}
+% ===== Questão 94 - [Bernoulli/07/2020] - Questão 146 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q146/07/2020]}}\label{qs94}
+\begin{center}\textbf{Entenda o PIB}\end{center}
+
+O PIB (Produto Interno Bruto) de um país é uma medida do valor dos bens e serviços que ele produz num período, na agropecuária, indústria e serviços. Seu objetivo é medir a atividade econômica e o nível de riqueza de uma região.
+
+O PIB \textit{per capita} (ou por pessoa) mede quanto, do total produzido, ``caberia'' a cada habitante do país, se todos tivessem partes iguais.
+
+\begin{flushright}\footnotesize Disponível em: http://g1.globo.com/economia/pib-o-que-e/platb/. Acesso em: 18 mar. 2018 (Adaptação).\end{flushright}
+
+Especialistas em economia e demografia de determinado país preveem que, nos anos de 2020 a 2031, o PIB anual do país, em bilhões de dólares, e sua população P, em milhões de habitantes, obedecerão às funções:
+\[\text{PIB} = 650{,}35 + 50\cdot\text{sen}\,\frac{\pi(n-2020)}{6} \quad\text{e}\quad P = 0{,}3n - 546,\]
+em que o número natural n representa o ano, com $2020 \leq n \leq 2031$.
+
+Se as previsões dos especialistas se confirmarem, no ano desse período em que o PIB do país atingir seu valor máximo, o seu PIB \textit{per capita}, em milhares de dólares por habitante, será igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 11.
+  \item 11{,}5.
+  \item 12.
+  \item 12{,}5.
+  \item 13.
+\end{enumerate}
+\label{qe94}
+\end{blocoquestao}
+% ===== Questão 95 - [Bernoulli/08/2020] - Questão 171 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q171/08/2020]}}\label{qs95}
+A tábua das marés é uma tabela na qual se registram os níveis das marés ao longo do tempo, sendo maré baixa o menor nível atingido e maré alta o maior nível atingido ao longo de um determinado dia. A tabela a seguir exibe os níveis das marés, em metros, durante 5 dias consecutivos em uma cidade do litoral do Rio de Janeiro.
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Dia} & \textbf{I} & \textbf{II} & \textbf{III} & \textbf{IV} & \textbf{V} \\ \hline
+\textbf{Maré baixa} & 0{,}5 m & 0{,}3 m & 0{,}2 m & 0{,}1 m & 0{,}0 m \\ \hline
+\textbf{Maré alta} & 1{,}0 m & 0{,}9 m & 1{,}1 m & 1{,}2 m & 1{,}3 m \\ \hline
+\end{tabular}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: https://www.marinha.mil.br. Acesso em: set 2020 (Adaptação).\end{flushright}
+
+Após analisar os dados, um pesquisador apresentou a seguinte função a respeito da altura da maré em um dos dias apresentados na tabela: $h(t) = 0{,}65 + 0{,}55\,\text{sen}(0{,}25t)$, em que h é a altura, em metro; e t, o tempo, em minuto.
+
+O dia ao qual a função apresentada se refere é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item I
+  \item II
+  \item III
+  \item IV
+  \item V
+\end{enumerate}
+\label{qe95}
+\end{blocoquestao}
+% ===== Questão 96 - [Bernoulli/09/2020] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q168/09/2020]}}\label{qs96}
+Em um laboratório que analisa o comportamento de partículas, um \textit{software} descreveu o movimento circular de determinada partícula por meio da seguinte representação gráfica:
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/Bernoulli-09-2020-q168-enunciado.png}
+\end{center}
+
+Analisando o gráfico, os cientistas responsáveis pela análise relataram que o comportamento dessa partícula é descrito por uma função do tipo $f(x) = a + b\cdot\text{sen}(x)$.
+
+De acordo com as informações, a função que descreve o movimento dessa partícula é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $f(x) = 2 + \text{sen}(x)$
+  \item $f(x) = 2 + 4\,\text{sen}(x)$
+  \item $f(x) = 4 + \text{sen}(x)$
+  \item $f(x) = 4 + 2\,\text{sen}(x)$
+  \item $f(x) = 4 + 4\,\text{sen}(x)$
+\end{enumerate}
+\label{qe96}
+\end{blocoquestao}
+% ===== Questão 97 - [Poliedro/Digital 02/2020] - Questão 58 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q58/Digital 02/2020]}}\label{qs97}
+Uma das preocupações existentes na sociedade moderna é o consumo de energia elétrica. Com essa ideia em mente, o prefeito de certa cidade irá estimular a população a instalar painéis solares fotovoltaicos. Para ter dados precisos, pediu a um grupo de especialistas que modelassem uma função que indicaria o número de horas com luz solar na cidade, em função dos dias do ano anterior. Esses especialistas chegaram à função do tipo $H(t)=a+b\cdot\cos\left(\dfrac{k\pi}{364}\cdot t\right)$, em que $H(t)$ fornece o número de horas com luz solar, no dia $t$, sendo que $t = 0$ indica 1º de janeiro, $t = 1$ indica 2 de janeiro, $t = 2$ indica 3 de janeiro, até $t = 364$, que indica 31 de dezembro, $a$ e $b$ são números reais positivos, e $k$ é um número natural não nulo. Na figura a seguir, está o esboço dessa função.
+
+\begin{center}
+  \includegraphics[width=0.35\linewidth]{figuras/Poliedro-Digital-02-2020-q58-enunciado.png}
+\end{center}
+
+A expressão da lei matemática da função que fornece o número de horas em que há luz solar, em função de $t$, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $H(t)=14+3\cdot\cos\left(\dfrac{3\pi}{364}\cdot t\right)$
+  \item $H(t)=11+6\cdot\cos\left(\dfrac{2\pi}{364}\cdot t\right)$
+  \item $H(t)=14+3\cdot\cos\left(\dfrac{2\pi}{364}\cdot t\right)$
+  \item $H(t)=14+3\cdot\cos\left(\dfrac{\pi}{364}\cdot t\right)$
+  \item $H(t)=11+6\cdot\cos\left(\dfrac{\pi}{364}\cdot t\right)$
+\end{enumerate}
+\label{qe97}
+\end{blocoquestao}
+% ===== Questão 98 - [Poliedro/Digital 05/2020] - Questão 139 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q139/Digital 05/2020]}}\label{qs98}
+Certo aparelho contém uma peça giratória constituída por uma engrenagem, representada a seguir. O ponto P serve de referência para um teste de verificação do movimento da peça. Nesse teste, a partir da posição indicada na figura, a engrenagem gira no sentido anti-horário, em torno do ponto O, deslocando o ponto P em função desse movimento.
+
+\begin{center}
+  \includegraphics[width=0.42\linewidth]{figuras/Poliedro-Digital-05-2020-q139-enunciado.png}
+\end{center}
+
+A função $h(t)=10+10\,\text{sen}\left(\dfrac{\lambda t}{4}-\dfrac{\pi}{2}\right)$, definida para $t\ge 0$, descreve a altura $h$ (em centímetro) do ponto P em relação à posição inicial, em função do tempo $t$ (em segundo). O parâmetro $\lambda$ é um número inteiro positivo e está relacionado à velocidade de giro da peça. Para que seu funcionamento seja considerado normal, é necessário e suficiente que, em menos de 3{,}2 segundos após o início do giro (instante $t=0$), a altura do ponto P tenha atingido por três vezes o valor de 15 cm. Para os cálculos, utilize 3 como aproximação para $\pi$.
+
+Qual deve ser o menor valor inteiro atribuído ao parâmetro $\lambda$ para que o funcionamento da peça seja considerado normal?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3
+  \item 7
+  \item 8
+  \item 11
+  \item 18
+\end{enumerate}
+\label{qe98}
+\end{blocoquestao}
+% ===== Questão 99 - [SAS/01/2020] - Questão 140 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q140/01/2020]}}\label{qs99}
+Uma pessoa está procurando uma logomarca para seu novo empreendimento. Em busca de ideias, ela resolveu utilizar um \textit{software} matemático para construir alguns gráficos.
+
+O programa exibe um sistema cartesiano de coordenadas xOy, e o usuário insere a equação do gráfico que deseja esboçar.
+
+A imagem a seguir mostra a interface do programa exibindo o gráfico escolhido por essa pessoa para representar a logomarca de seu empreendimento.
+
+\begin{center}
+  \includegraphics[width=0.6\linewidth]{figuras/SAS-01-2020-q140-enunciado.png}
+\end{center}
+
+Uma função que pode representar o gráfico escolhido para a logomarca é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $y=\text{sen}(x)+\dfrac{\pi}{2}$
+  \item $y=\cos(x)+\dfrac{\pi}{2}$
+  \item $y=\cos\left(x+\dfrac{\pi}{2}\right)$
+  \item $y=\text{sen}(x)$
+  \item $y=\cos(x)$
+\end{enumerate}
+\label{qe99}
+\end{blocoquestao}
+% ===== Questão 100 - [SAS/03/2020] - Questão 160 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q160/03/2020]}}\label{qs100}
+Durante um experimento em condições controladas, a temperatura T do ambiente, em grau Celsius, é modelada pela função $T(t)=36-\dfrac{t}{2}+\mathrm{sen}\left(\dfrac{\pi t}{18}\right)$, em que \textit{t} representa o tempo de duração do experimento, em minuto.
+
+Caso necessário, considere $\sqrt{2}=1{,}41$ e $\sqrt{3}=1{,}73$.
+
+Decorrida uma hora após o início do experimento, a temperatura do ambiente é mais próxima de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5{,}1 °C.
+  \item 5{,}3 °C.
+  \item 5{,}5 °C.
+  \item 6{,}5 °C.
+  \item 6{,}9 °C.
+\end{enumerate}
+\label{qe100}
+\end{blocoquestao}
+% ===== Questão 101 - [SAS/04/2020] - Questão 171 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q171/04/2020]}}\label{qs101}
+Uma família alugou uma casa na região serrana de uma cidade para aproveitar suas férias. Nessa casa, há uma piscina com um termômetro que aponta a temperatura da água. Devido às baixas temperaturas registradas na região, os donos da casa sugeriram que os banhos de piscina somente fossem tomados quando o termômetro apontasse pelo menos 24{,}5 °C.
+
+Sabe-se que a temperatura, em grau Celsius, da água dessa piscina é dada, em função da hora $0 \leq x < 24$ considerada, por $f(x) = 23 - 3 \cdot \cos\left(\dfrac{\pi}{12}x\right)$.
+
+Seguindo as recomendações dadas pelos donos da casa, o primeiro horário diário em que é possível tomar banho nessa piscina é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0h.
+  \item 4h.
+  \item 8h.
+  \item 12h.
+  \item 14h.
+\end{enumerate}
+\label{qe101}
+\end{blocoquestao}
+% ===== Questão 102 - [SAS/06/2020] - Questão 170 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q170/06/2020]}}\label{qs102}
+Um biólogo, estudando o sistema respiratório de um mamífero, modelou o volume V de ar nos pulmões, $t$ segundos após a expiração, com uma função do tipo $V(t) = A + B\cdot\cos(kt)$, em que A, B e $k$ são constantes reais.
+
+Ao analisar esse mamífero, o biólogo observou que o animal inspira e expira, em repouso, cerca de 0{,}80 L de ar a cada 4 segundos e que a expiração deste, mesmo que forçada, não permite um esvaziamento completo dos pulmões, sobrando sempre neles um volume de ar residual de 1{,}4 L.
+
+A função V(t), encontrada pelo biólogo, do mamífero analisado é dada por
+
+\begin{enumerate}[label=\Alph*)]
+  \item $V = 1{,}8 - 0{,}4\cdot\cos\left(\dfrac{\pi t}{2}\right)$
+  \item $V = 1{,}8 + 0{,}4\cdot\cos\left(\dfrac{\pi t}{2}\right)$
+  \item $V = 1{,}8 - 0{,}4\cdot\cos\left(\dfrac{\pi t}{4}\right)$
+  \item $V = 1{,}8 + 0{,}4\cdot\cos\left(\dfrac{\pi t}{4}\right)$
+  \item $V = 1{,}4 + 0{,}8\cdot\cos\left(\dfrac{\pi t}{4}\right)$
+\end{enumerate}
+\label{qe102}
+\end{blocoquestao}
+% ===== Questão 103 - [Bernoulli/05/2019] - Questão 166 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q166/05/2019]}}\label{qs103}
+Um jogador de golfe faz uma tacada em que a bola tem velocidade inicial $V_0$ igual a 20 m/s, formando um ângulo de 60° com a horizontal, obtendo um alcance horizontal igual a D$_1$.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/Bernoulli-05-2019-q166-enunciado.png}
+\end{center}
+
+O alcance horizontal (D) atingido pela bola é dado pela expressão $D=\dfrac{V_0^2\cdot\text{sen}(2\alpha)}{g}$, em que g é a aceleração da gravidade, 10 m/s$^2$, e $\alpha$ é o ângulo formado pelo vetor velocidade $\vec{V_0}$ e o solo.
+
+Considerando 1{,}73 como uma aproximação para a raiz de 3 e desprezando a resistência do ar, quantos metros na horizontal essa bola poderia atingir a mais que a distância D$_1$, caso o alcance obtido fosse máximo?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2{,}4 metros.
+  \item 3{,}4 metros.
+  \item 4{,}4 metros.
+  \item 5{,}4 metros.
+  \item 6{,}4 metros.
+\end{enumerate}
+\label{qe103}
+\end{blocoquestao}
+% ===== Questão 104 - [Poliedro/01/2019] - Questão 90 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q90/01/2019]}}\label{qs104}
+Para determinada pessoa em repouso, a vazão (em litros por segundo) da passagem do ar por suas vias respiratórias durante um ciclo respiratório, cuja duração é definida como o intervalo de tempo entre o início de duas inspirações de ar sucessivas, é dada por $v(t) = 0{,}8 \cdot \text{sen}\left(\dfrac{\pi t}{3}\right)$, em que t é o tempo, em segundos. Define-se que valores positivos da vazão estão associados a instantes de inspiração, enquanto valores negativos estão associados a momentos de expiração.
+
+Para essa pessoa em repouso, o número de ciclos respiratórios por minuto é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}8.
+  \item 3.
+  \item 6.
+  \item 10.
+  \item 20.
+\end{enumerate}
+\label{qe104}
+\end{blocoquestao}
+% ===== Questão 105 - [SAS/04/2019] - Questão 143 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q143/04/2019]}}\label{qs105}
+O pH é a medida que fornece o grau de acidez, neutralidade ou alcalinidade de uma substância. O valor dele varia de 0 a 14, sendo pH = 7 a referência correspondente ao neutro. Se o pH de uma substância estiver acima de 7, diz-se que ela é alcalina, e, abaixo de 7, diz-se que ela é ácida.
+
+A água pura possui pH neutro, porém, à medida que ela absorve o dióxido de carbono liberado na atmosfera, é formado ácido carbônico, o qual reduz o pH dela.
+
+A água de um lago localizado em uma área com grande fluxo de veículos tem seu pH variando, periodicamente, ao longo do dia dependendo do aumento ou da redução da quantidade de veículos que transitam pelo local. O gráfico a seguir apresenta o pH da água em determinados horários do mesmo dia.
+
+\begin{center}
+  \includegraphics[width=0.55\linewidth]{figuras/SAS-04-2019-q143-enunciado.png}
+\end{center}
+
+Observando o gráfico, estima-se que o período, em hora, da variação do pH é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 24.
+  \item 16.
+  \item 12.
+  \item 8.
+  \item 4.
+\end{enumerate}
+\label{qe105}
+\end{blocoquestao}
+% ===== Questão 106 - [Poliedro/01/2018] - Questão 48 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q48/01/2018]}}\label{qs106}
+A tensão elétrica $V$, em volts, disponível na rede pública do Brasil e também da Europa, é alternada e varia em função do tempo $t$, em segundos, senoidalmente; isto é, $V$ é uma função do tipo $V(t)=A\cdot\text{sen}(\omega t+\varphi)$, em que $A$, $\omega$ e $\varphi$ são valores constantes. No Brasil, a frequência $f$ típica de oscilação da tensão é de 60 Hz, ou seja, cada ciclo da tensão se completa em $\dfrac{1}{60}$ s.
+
+Considere um país europeu onde a frequência típica é de 50 Hz e a tensão máxima é 325 V, com fase inicial $\varphi=0$.
+
+Sendo assim, a expressão que representa a tensão $V$, em volts, em função do tempo, em segundos, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $V(t)=50\cdot\text{sen}(325\cdot t)$.
+  \item $V(t)=230\cdot\text{sen}(0{,}02\cdot t)$.
+  \item $V(t)=325\cdot\text{sen}(0.02\cdot t)$.
+  \item $V(t)=325\cdot\text{sen}(50\pi\cdot t)$.
+  \item $V(t)=325\cdot\text{sen}(100\pi\cdot t)$.
+\end{enumerate}
+\label{qe106}
+\end{blocoquestao}
+% ===== Questão 107 - [SAS/01/2018] - Questão 171 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q171/01/2018]}}\label{qs107}
+O preço da castanha de caju costuma variar em função da época do ano. Em períodos de colheita farta, o preço é menor, devido ao aumento na oferta. Já em períodos de entressafra, o preço atinge valores maiores. A variação de preço de produtos sazonais -- a castanha de caju é um exemplo -- é geralmente modelada por funções trigonométricas.
+
+Considere que a função a seguir representa o preço, em real, de um quilo de castanha de caju em função do tempo, expresso em mês, com $t=0$ correspondendo ao mês de janeiro.
+\[P(t)=38-2\cos\left(\dfrac{\pi(t-1)}{6}\right)\]
+
+Os períodos de entressafra da castanha de caju ocorrem nos meses de
+
+\begin{enumerate}[label=\Alph*)]
+  \item julho, com periodicidade anual.
+  \item agosto, com periodicidade anual.
+  \item fevereiro, com periodicidade anual.
+  \item janeiro e julho, com periodicidade semestral.
+  \item fevereiro e agosto, com periodicidade semestral.
+\end{enumerate}
+\label{qe107}
+\end{blocoquestao}
+% ===== Questão 108 - [SAS/03/2018] - Questão 169 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q169/03/2018]}}\label{qs108}
+Um reservatório de água é exposto ao ambiente por um tempo de $t$ horas, e a temperatura da água em seu interior varia de acordo com a função $f(t) = 25 - 4\cdot\operatorname{sen}\left(\dfrac{\pi}{6} + \pi t\right)$.
+
+A temperatura máxima que a água do reservatório pode atingir é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 21°.
+  \item 23°.
+  \item 25°.
+  \item 27°.
+  \item 29°.
+\end{enumerate}
+\label{qe108}
+\end{blocoquestao}
+% ===== Questão 109 - [SAS/04/2018] - Questão 139 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q139/04/2018]}}\label{qs109}
+A pressão arterial é a pressão exercida pelo sangue dentro dos vasos sanguíneos, com a força proveniente dos batimentos cardíacos. Quanto mais sangue for bombeado do coração por minuto, maior será esse valor, que tem dois números: um máximo, ou sistólico, e um mínimo, ou diastólico.
+
+A pressão não é fixa e pode variar instantaneamente. O valor é considerado normal quando o máximo atinge até 120 mmHg, e o mínimo fica na faixa de 80 mmHg. É a almejada pressão 120/80 (ou, popularmente, 12/8).
+
+\begin{flushright}\footnotesize ENTENDA o que é pressão arterial, os fatores de risco e as recomendações. \textit{G1}, São Paulo, 1º mar. 2011. Disponível em: http://g1.globo.com. Acesso em: 17 abr. 2018. (adaptado)\end{flushright}
+
+Durante um exame cardiológico, a pressão arterial de uma pessoa foi exatamente 120/80 e variou segundo a função $P(x)=A+B\cos\left(\dfrac{8\pi}{3}x\right)$, sendo $P$ a pressão (em mmHg), $x$ o tempo (em segundo) e $A$ e $B$ constantes reais.
+
+A função $P$ pode ser expressa corretamente por
+
+\begin{enumerate}[label=\Alph*)]
+  \item $P(x)=100-20\cos\left(\dfrac{8\pi}{3}x\right)$
+  \item $P(x)=120-20\cos\left(\dfrac{8\pi}{3}x\right)$
+  \item $P(x)=80+40\cos\left(\dfrac{8\pi}{3}x\right)$
+  \item $P(x)=100+40\cos\left(\dfrac{8\pi}{3}x\right)$
+  \item $P(x)=120+40\cos\left(\dfrac{8\pi}{3}x\right)$
+\end{enumerate}
+\label{qe109}
+\end{blocoquestao}
+% ===== Questão 110 - [SAS/04/2018] - Questão 169 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q169/04/2018]}}\label{qs110}
+O gestor de uma instituição de ensino encomendou um estudo sobre o fluxo de alunos em seus cursos preparatórios. O estudo mostrou que o número $N$ de alunos varia periodicamente, em função dos meses do ano, de acordo com a função $N(t)=1,500-400\cdot\operatorname{sen}\left(\dfrac{\pi t}{12}\right)$, sendo $t$ o tempo, em mês, em que $t=1$ representa janeiro, $t=2$ representa fevereiro, e assim sucessivamente, até dezembro ($t=12$).
+
+No decorrer de um ano, o maior número de alunos nessa instituição é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1,900.
+  \item 1,700.
+  \item 1,500.
+  \item 1,300.
+  \item 1,100.
+\end{enumerate}
+\label{qe110}
+\end{blocoquestao}
+% ===== Questão 111 - [SAS/05/2018] - Questão 166 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q166/05/2018]}}\label{qs111}
+Em uma academia de ginástica, um dos aparelhos consiste em um movimento cíclico no qual o aluno levanta um peso a uma determinada altura. Considere um aparelho no qual a altura H em que o peso se encontra é medida em metros e descrita pela função $H(t) = 1{,}6 + 0{,}4\cos\left(\pi t + \dfrac{2\pi}{3}\right)$, em que \textit{t} indica o tempo, medido em segundos, contado a partir do início do movimento.
+
+Uma pessoa utiliza esse aparelho em uma série de movimentos por 45 segundos. A altura, em centímetros, que o peso se encontra ao final dessa série é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 120.
+  \item 140.
+  \item 160.
+  \item 180.
+  \item 200.
+\end{enumerate}
+\label{qe111}
+\end{blocoquestao}
+% ===== Questão 112 - [SAS/01/2017] - Questão 141 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q141/01/2017]}}\label{qs112}
+A falta de pistas e locais para praticar \textit{skateboarding} pelas ruas da Espanha incentivou a marca Nomad Skateboards a desenvolver uma campanha que, além de criativa, tem enorme potencial de engajamento. A ação espalhou uma série de rampas camufladas pelas ruas, para que os skatistas desfrutassem de espaços públicos de onde eles geralmente são expulsos.
+
+\begin{flushright}\footnotesize MARCA de \textit{skate} cria rampas invisíveis pela cidade de Madrid. \textit{Exame}, 20 jan. 2014. Disponível em: http://exame.abril.com.br. Acesso em: 5 out. 2016 (adaptado).\end{flushright}
+
+A seguir, são mostradas algumas formas para as rampas utilizadas no esqueitismo.
+
+\begin{center}
+  \includegraphics[width=0.6\linewidth]{figuras/SAS-01-2017-q141-enunciado.png}
+\end{center}
+
+Considerando a vista lateral das rampas, as funções cujos gráficos podem ser representados pelas figuras I, II e III são, respectivamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item exponencial, seno e afim.
+  \item seno, exponencial e afim.
+  \item quadrática, logarítmica e afim.
+  \item modular, quadrática e logarítmica.
+  \item exponencial, quadrática e logarítmica.
+\end{enumerate}
+\label{qe112}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Função Trigonométrica}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & E & 2 & B & 3 & E & 4 & C & 5 & C \\ \cline{1-10}
+6 & E & 7 & A & 8 & B & 9 & B & 10 & A \\ \cline{1-10}
+11 & E & 12 & B & 13 & C & 14 & A & 15 & E \\ \cline{1-10}
+16 & B & 17 & E & 18 & E & 19 & A & 20 & C \\ \cline{1-10}
+21 & E & 22 & C & 23 & B & 24 & D & 25 & D \\ \cline{1-10}
+26 & A & 27 & D & 28 & B & 29 & D & 30 & D \\ \cline{1-10}
+31 & C & 32 & A & 33 & D & 34 & A & 35 & E \\ \cline{1-10}
+36 & D & 37 & E & 38 & E & 39 & C & 40 & D \\ \cline{1-10}
+41 & D & 42 & D & 43 & B & 44 & E & 45 & C \\ \cline{1-10}
+46 & E & 47 & A & 48 & E & 49 & A & 50 & B \\ \cline{1-10}
+51 & C & 52 & B & 53 & B & 54 & D & 55 & E \\ \cline{1-10}
+56 & D & 57 & B & 58 & E & 59 & B & 60 & D \\ \cline{1-10}
+61 & C & 62 & C & 63 & C & 64 & A & 65 & B \\ \cline{1-10}
+66 & E & 67 & C & 68 & E & 69 & E & 70 & D \\ \cline{1-10}
+71 & B & 72 & E & 73 & A & 74 & C & 75 & D \\ \cline{1-10}
+76 & C & 77 & A & 78 & E & 79 & B & 80 & B \\ \cline{1-10}
+81 & B & 82 & D & 83 & A & 84 & C & 85 & D \\ \cline{1-10}
+86 & C & 87 & A & 88 & A & 89 & B & 90 & E \\ \cline{1-10}
+91 & C & 92 & C & 93 & E & 94 & B & 95 & D \\ \cline{1-10}
+96 & D & 97 & C & 98 & D & 99 & B & 100 & A \\ \cline{1-10}
+101 & C & 102 & A & 103 & D & 104 & D & 105 & D \\ \cline{1-10}
+106 & E & 107 & B & 108 & E & 109 & A & 110 & C \\ \cline{1-10}
+111 & D & 112 & A \\ \cline{1-4}
+\end{longtable}
+
+
+\end{document}

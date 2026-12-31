@@ -1,0 +1,1130 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{noto}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Operações com Números Inteiros - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Bernoulli/01/2026] - Questão 140 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q140/01/2026]}}\label{qs1}
+Um turista está planejando sua próxima viagem e, para isso, decidiu estudar a temperatura de três cidades que ele quer visitar. Ao analisar a previsão do tempo para o período em que irá visitá-las, ele identificou que as temperaturas, em grau Celsius, variariam conforme indicado na tabela a seguir:
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Cidade} & \textbf{Mínima (°C)} & \textbf{Máxima (°C)} \\ \hline
+\textbf{X} & $-7$ a $1$ & $0$ a $12$ \\ \hline
+\textbf{Y} & $-8$ a $5$ & $6$ a $9$ \\ \hline
+\textbf{Z} & $2$ a $6$ & $8$ a $10$ \\ \hline
+\end{tabular}
+\end{center}
+
+Para simplificar e auxiliar na escolha das roupas, ele registrou, em um aplicativo, os extremos de temperatura no período, considerando as três cidades, ou seja, a menor temperatura mínima e a maior temperatura máxima, respectivamente.
+
+Os valores registrados pelo turista, em grau Celsius, foram
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0 e 12.
+  \item 6 e 12.
+  \item $-7$ e 10.
+  \item $-8$ e 10.
+  \item $-8$ e 12.
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [Bernoulli/01/2026] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q142/01/2026]}}\label{qs2}
+\begin{center}\textbf{Cidade mais fria do mundo sofre com onda de calor}\end{center}
+
+Conhecida por ter entrado no livro dos recordes como a cidade mais fria do mundo, ao registrar incríveis $-68$ °C em fevereiro de 1892, Verkhoyansk, localizada no leste da Sibéria, vem enfrentando um novo problema neste verão europeu: as altas temperaturas.
+
+No último final de semana, os termômetros marcaram 38 °C. Segundo informações de fontes meteorológicas da Rússia, este foi o maior valor registrado na cidade desde o início das medições na década de 1880 e pode também ser o mais alto já observado acima do Círculo Polar Ártico.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://ultimosegundo.ig.com.br\textgreater{}. Acesso em: 22 out. 2023 (Adaptação).\end{flushright}
+
+De acordo com os dados da notícia, a amplitude térmica dessa cidade, considerando os registros históricos de maior e menor temperaturas é, em grau Celsius, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 30.
+  \item 53.
+  \item 68.
+  \item 106.
+  \item 136.
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+
+% ===== Questão 3 - [Bernoulli/01/2026] - Questão 172 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q172/01/2026]}}\label{qs3}
+O controle do orçamento pessoal envolve o registro diário das receitas e despesas, permitindo uma melhor gestão dos gastos. Em alguns aplicativos, o usuário pode estabelecer uma meta de saldo ao final de determinado período. O quadro a seguir apresenta as entradas e saídas, em real, da conta corrente de uma pessoa, inicialmente com saldo zero, ao longo de uma semana:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+\textbf{Dia} & \textbf{Domingo} & \textbf{Segunda} & \textbf{Terça} & \textbf{Quarta} & \textbf{Quinta} & \textbf{Sexta} & \textbf{Sábado} \\ \hline
+\textbf{Variação (R\$)} & $+300$ & $+110$ & $-180$ & $+300$ & $-350$ & $-300$ & $-100$ \\ \hline
+\end{tabular}
+\end{center}
+
+Sabe-se que, ao final dessa semana, o saldo obtido era a metade da meta estabelecida no aplicativo para aquele período.
+
+A meta estabelecida no aplicativo para aquela semana, em real, era de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 440.
+  \item 710.
+  \item 880.
+  \item 1\,420.
+  \item 1\,860.
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+
+% ===== Questão 4 - [Bernoulli/03/2026] - Questão 171 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q171/03/2026]}}\label{qs4}
+Cristian, André e Beatriz combinaram um sistema de criptografia no qual um deles escolhe um número inteiro não nulo, com valor absoluto maior ou igual a 3 como principal. Cada um dos outros dois escolhe um número inteiro não nulo aleatório e uma sequência de duas operações a serem realizadas com o número principal e o seu antecessor, em um caso, e o número principal e o seu sucessor no outro caso. Por exemplo, se o número principal for 3, o usuário que realiza as operações com o número principal e seu sucessor, tendo escolhido o número 20 e a sequência de operações de multiplicação e divisão, deve executar as operações a seguir:
+
+\begin{center}
+  \includegraphics[width=5.4cm]{figuras/Bernoulli-03-2026-q171-enunciado.png}
+\end{center}
+
+Enquanto o outro realiza as operações entre o número escolhido, o número principal e seu antecessor. No final, ambos devem comunicar o resultado obtido para que seja feito o processo de decodificação e a chave será a soma dos números escolhidos pelos dois usuários para realizar as operações.
+
+Para codificar um documento específico, Cristian indicou $-5$ como número principal, André operou multiplicação e divisão com o principal e seu sucessor e obteve resultado final 15, enquanto Beatriz operou adição e subtração com o principal e seu antecessor e obteve 11 como resultado.
+
+A chave criptográfica que eles devem utilizar para decodificar o arquivo é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 21.
+  \item 22.
+  \item 24.
+  \item 30.
+  \item 36.
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+
+% ===== Questão 5 - [Somos/02/2026] - Questão 160 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q160/02/2026]}}\label{qs5}
+Uma pessoa que faz um salto da modalidade \textit{bungee jumping} realiza movimentos de subida e descida. A tabela mostra quantos metros foram percorridos em linha reta através de cada movimento do salto de uma pessoa, sendo o primeiro deles em relação ao referencial inicial da pessoa antes de saltar, e os demais em relação aos movimentos anteriores.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Movimento} & \textbf{Metros} \\ \hline
+Desceu & 50 \\ \hline
+Subiu & 47 \\ \hline
+Desceu & 18 \\ \hline
+Subiu & 8 \\ \hline
+Desceu & 5 \\ \hline
+Subiu & 2 \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: www.pessoal.ect.ufrn.br. Acesso em: 14 nov. 2021 (adaptado).\end{flushright}
+
+Se o nível de altura em que essa pessoa estava antes de saltar for considerado como 0 metro, após o último movimento, a altura atingida, abaixo do nível inicial, por essa pessoa será de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 13 m.
+  \item 16 m.
+  \item 18 m.
+  \item 21 m.
+  \item 50 m.
+\end{enumerate}
+\label{qe5}
+\end{blocoquestao}
+
+% ===== Questão 6 - [SAS/04/2026] - Questão 157 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q157/04/2026]}}\label{qs6}
+Um hemocentro realiza o monitoramento contínuo de seu estoque para garantir o atendimento às solicitações hospitalares. Em determinado momento, a equipe técnica registrou o número de bolsas disponíveis de alguns tipos sanguíneos, conforme apresentado no quadro a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Tipo sanguíneo} & \textbf{A+} & \textbf{A–} & \textbf{B+} & \textbf{AB+} & \textbf{AB–} \\ \hline
+Estoque de bolsas & 60 & 45 & 75 & 40 & 50 \\ \hline
+\end{tabular}
+\end{center}
+
+Com base no histórico recente de atendimentos e na programação de procedimentos médicos, foi elaborada a estimativa de bolsas que deverão ser utilizadas na semana seguinte.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Tipo sanguíneo} & \textbf{A+} & \textbf{A–} & \textbf{B+} & \textbf{AB+} & \textbf{AB–} \\ \hline
+Estimativa de bolsas necessárias & 90 & 85 & 80 & 66 & 55 \\ \hline
+\end{tabular}
+\end{center}
+
+Para organizar a convocação de doadores, o hemocentro decidiu priorizar o tipo sanguíneo que apresenta o maior déficit absoluto, determinado pela diferença entre a necessidade prevista e o estoque disponível.
+
+Qual é o tipo sanguíneo que deve ser priorizado?
+
+\begin{enumerate}[label=\Alph*)]
+  \item A+
+  \item A–
+  \item B+
+  \item AB+
+  \item AB–
+\end{enumerate}
+\label{qe6}
+\end{blocoquestao}
+
+% ===== Questão 7 - [Bernoulli/01/2025] - Questão 136 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q136/01/2025]}}\label{qs7}
+Quando falamos em congelamento de alguns tipos de alimentos, não se trata apenas de colocar o produto cru, pronto ou semipronto dentro de um freezer comum e esperar que ele se conserve. Na verdade, estamos falando em ultracongelamento, que é seguro, eficiente e preserva a estrutura dos produtos. Contudo, para isso, é necessário o ultracongelador, equipamento mais indicado para congelamento, porque remove o calor do alimento e utiliza uma temperatura de –35 °C até o congelamento total do núcleo, a –18 °C.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://blog.praticabr.com\textgreater{}. Acesso em: 4 nov. 2022 (Adaptação).\end{flushright}
+
+Um sensor foi instalado no núcleo de um determinado alimento a fim de monitorar o processo de ultracongelamento. Esse sensor trabalhava com luzes de cinco cores distintas:
+
+\begin{center}
+{\small\setlength{\tabcolsep}{3pt}\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+\hline
+\textbf{Cor da luz} & \textbf{Vermelha} & \textbf{Laranja} & \textbf{Amarela} & \textbf{Azul} & \textbf{Verde} \\ \hline
+Temperatura & Acima de 20 °C & Entre 0 e 20 °C & Entre 0 e –15 °C & Entre –15 e –30 °C & Abaixo de –30 °C \\ \hline
+\end{tabularx}}
+\end{center}
+
+Na situação de congelamento total, a cor da luz emitida pelo sensor era
+
+\begin{enumerate}[label=\Alph*)]
+  \item vermelha.
+  \item laranja.
+  \item amarela.
+  \item azul.
+  \item verde.
+\end{enumerate}
+\label{qe7}
+\end{blocoquestao}
+
+% ===== Questão 8 - [Bernoulli/01/2025] - Questão 157 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q157/01/2025]}}\label{qs8}
+Um piloto de aeronaves se encontrava em uma cidade com determinada longitude positiva, de onde iria partir o seu primeiro voo daquela semana. Da primeira cidade, o piloto realizou um voo para uma cidade 15° a leste da cidade de partida, depois para uma 45° a oeste da segunda. Em seguida, ele viajou para uma cidade 30° a oeste da terceira e, finalmente, realizou uma viagem para uma cidade 25° a leste da quarta, finalizando em uma cidade com longitude de 40°. Sabe-se que um deslocamento para leste resulta em um aumento da longitude, enquanto um deslocamento para oeste resulta em um decréscimo da longitude.
+
+De acordo com as informações, a longitude da cidade de onde o piloto partiu inicialmente é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5°.
+  \item 15°.
+  \item 35°.
+  \item 45°.
+  \item 75°.
+\end{enumerate}
+\label{qe8}
+\end{blocoquestao}
+
+% ===== Questão 9 - [Bernoulli/02/2025] - Questão 174 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q174/02/2025]}}\label{qs9}
+No estacionamento de um shopping center foram instalados sensores na entrada e na saída com o objetivo de contar a quantidade de veículos dentro do local ao longo do dia. O gerente desse shopping solicitou um relatório a respeito do horário de pico e recebeu as seguintes informações:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Horário} & \textbf{19h – 20h} & \textbf{20h – 21h} & \textbf{21h – 22h} \\ \hline
+Entradas & 78 & 66 & 45 \\ \hline
+Saídas & 54 & 83 & 77 \\ \hline
+\end{tabular}
+\end{center}
+
+Sabe-se que às 19 horas havia 115 veículos nesse local, e que o estacionamento foi fechado às 22 horas, permitindo, após esse período, apenas a saída dos veículos. A quantidade total de veículos que estavam no local quando o estacionamento foi fechado era de, exatamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 32.
+  \item 42.
+  \item 73.
+  \item 80.
+  \item 90.
+\end{enumerate}
+\label{qe9}
+\end{blocoquestao}
+
+% ===== Questão 10 - [Bernoulli/03/2025] - Questão 170 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q170/03/2025]}}\label{qs10}
+No contexto das corridas, o pace médio é dado pelo tempo que a pessoa leva para percorrer a distância de 1 km. Em certo aplicativo de monitoramento de corrida, o usuário tem a opção de indicar a meta de pace para determinado percurso, recebendo uma indicação do quanto ele se aproximou ou se afastou do pace indicado. Um atleta amador dividiu o treino de um percurso de 12 km em 4 trechos de mesmo comprimento (I, II, III, IV) e estipulou um pace médio de 8 min/km para esse percurso. Os resultados obtidos pelo atleta em cada trecho estão apresentados na tabela a seguir:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Trecho} & \textbf{I} & \textbf{II} & \textbf{III} & \textbf{IV} \\ \hline
+Diferença em relação ao pace indicado no app (em min/km) & –1 & +2 & +3 & –2 \\ \hline
+\end{tabular}
+\end{center}
+
+O tempo total necessário para a conclusão desse treino, em minuto, foi de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 90.
+  \item 96.
+  \item 99.
+  \item 102.
+  \item 108.
+\end{enumerate}
+\label{qe10}
+\end{blocoquestao}
+
+% ===== Questão 11 - [Bernoulli/04/2025] - Questão 171 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q171/04/2025]}}\label{qs11}
+\begin{center}\textbf{Déficit calórico}\end{center}
+
+Para entender como funciona o balanço calórico, é importante considerar que o corpo humano precisa de uma certa quantidade de energia para funcionar adequadamente. Essa energia é medida em calorias. Quando você consome mais calorias do que o seu corpo precisa, o excesso é armazenado na forma de gordura, resultando em ganho de peso. Por outro lado, se você consome menos calorias do que gasta, o corpo utiliza suas reservas de gordura, levando à perda de peso. Calcular o balanço calórico envolve a diferença entre as calorias consumidas e a estimativa das calorias gastas.
+
+\begin{flushright}\footnotesize FRANCO, M. Déficit calórico: veja o que é, como fazer e calcular. Disponível em: \textless{}https://hapvidapravoce.com.br\textgreater{}. Acesso em: 17 fev. 2025. [Fragmento Adaptado]\end{flushright}
+
+Uma pessoa começou um processo de emagrecimento acompanhado por profissionais e, nos últimos 15 dias, anotou seu saldo calórico diário em uma tabela, obtendo os dados a seguir, em que os valores negativos representam os dias de déficit calórico:
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Quantidade de dias} & \textbf{Saldo calórico (kcal)} \\ \hline
+2 & –270 \\ \hline
+2 & 430 \\ \hline
+3 & 115 \\ \hline
+3 & –300 \\ \hline
+5 & 0 \\ \hline
+\end{tabular}
+\end{center}
+
+O saldo calórico total dos últimos 15 dias dessa pessoa, em kcal, foi igual a:
+
+\begin{enumerate}[label=\Alph*)]
+  \item –375
+  \item –235
+  \item –75
+  \item –50
+  \item –25
+\end{enumerate}
+\label{qe11}
+\end{blocoquestao}
+
+% ===== Questão 12 - [Poliedro/01/2025] - Questão 165 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q165/01/2025]}}\label{qs12}
+Um jovem matriculado em uma autoescola fez aulas de condução com um instrutor antes de realizar o exame prático para obter a carteira de habilitação. Em uma dessas aulas, o rapaz precisou fazer várias manobras para frente e para trás, a fim de ajustar a posição do carro para estacioná-lo. A partir da posição inicial definida pelo instrutor, ele avançou 9 m, depois recuou 3 m, avançou 5 m, avançou mais 2 m, recuou 10 m, avançou 1 m e, por fim, recuou 4 m.
+
+Com relação à posição inicial definida pelo instrutor, qual foi a maior distância, em metro, que o carro atingiu durante a sequência de movimentos?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10
+  \item 13
+  \item 17
+  \item 19
+  \item 34
+\end{enumerate}
+\label{qe12}
+\end{blocoquestao}
+
+% ===== Questão 13 - [Poliedro/04/2025] - Questão 152 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q152/04/2025]}}\label{qs13}
+O objetivo maior no jiu-jítsu é a finalização. Porém, com o passar dos anos, surgiram as competições e, com elas, os pontos. Assim, os diferentes tipos de vitória em uma luta de jiu-jítsu esportivo são: por finalização, por pontos ou por desclassificação do adversário.
+
+De acordo com a IBJJF (International Brazilian Jiu-Jitsu Federation) e a CBJJ (Confederação Brasileira de Jiu-Jítsu), as pontuações básicas desse esporte e os respectivos critérios de atribuição são:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{4 pontos} & \multicolumn{2}{c|}{Montada} & Pegada pelas costas \\ \hline
+\textbf{3 pontos} & \multicolumn{3}{c|}{Passagem de guarda} \\ \hline
+\textbf{2 pontos} & Queda & Raspagem & Joelho na barriga \\ \hline
+\textbf{1 ponto} & \multicolumn{3}{c|}{Vantagem} \\ \hline
+\textbf{–1 ponto} & \multicolumn{3}{c|}{Punição} \\ \hline
+\end{tabular}
+\end{center}
+
+A vantagem é quando o atleta “quase” faz alguma coisa, mas não consegue concluir o movimento, sendo considerada apenas como critério de desempate para os casos em que os atletas terminam a luta empatados na soma das pontuações obtidas com os demais critérios.
+
+\begin{flushright}\footnotesize Disponível em: www.stormstrong.com.br. Acesso em: 14 fev. 2025 (adaptado).\end{flushright}
+
+As duas lutas semifinais de um campeonato de jiu-jítsu foram disputadas entre André e Douglas, na primeira luta, e entre Bruno e Carlos, na segunda luta. Ambos os confrontos foram decididos por pontos, que foram calculados de acordo com o número de movimentos, punições e vantagens indicados no quadro a seguir.
+
+\begin{center}
+{\small\setlength{\tabcolsep}{3pt}\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+\hline
+\multirow{3}{*}{\textbf{Critério}} & \multicolumn{4}{c|}{\textbf{Número de repetições do critério por lutador}} \\ \cline{2-5}
+ & \multicolumn{2}{c|}{\textbf{Primeira semifinal}} & \multicolumn{2}{c|}{\textbf{Segunda semifinal}} \\ \cline{2-5}
+ & \textbf{André} & \textbf{Douglas} & \textbf{Bruno} & \textbf{Carlos} \\ \hline
+Montada & 2 & 3 & 1 & 0 \\ \hline
+Pegada pelas costas & 1 & 2 & 2 & 1 \\ \hline
+Passagem de guarda & 2 & 1 & 0 & 2 \\ \hline
+Queda & 1 & 0 & 1 & 3 \\ \hline
+Raspagem & 2 & 1 & 2 & 1 \\ \hline
+Joelho na barriga & 2 & 1 & 1 & 0 \\ \hline
+Punição & 2 & 0 & 2 & 0 \\ \hline
+Vantagem & 2 & 0 & 0 & 1 \\ \hline
+\end{tabularx}}
+\end{center}
+
+Os lutadores finalistas que obtiveram mais e menos pontos nas lutas semifinais que fizeram são, respectivamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item André e Bruno.
+  \item André e Carlos.
+  \item Carlos e André.
+  \item Douglas e Bruno.
+  \item Douglas e Carlos.
+\end{enumerate}
+\label{qe13}
+\end{blocoquestao}
+
+% ===== Questão 14 - [Bernoulli/01/2024] - Questão 174 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q174/01/2024]}}\label{qs14}
+\begin{center}\textbf{Dois anos sem vitória, campanha “abaixo do zero ponto” e saldo negativo de 224 gols:}\end{center}
+
+\begin{center}\textbf{conheça o “pior time” da Grã-Bretanha em 2018}\end{center}
+
+O Fort William, que leva o mesmo nome da cidade onde fica situado, disputa a Highland League, que é uma liga de futebol profissional do norte da Escócia, e equivale à quinta divisão do futebol local. Em 2019, essa equipe não tinha vencido um jogo do campeonato há mais de dois anos. Na temporada de 2018, por exemplo, em 34 partidas, eles conseguiram dois empates e perderam todas as outras partidas, marcando 21 gols e ficando com um saldo de gols igual a –224. Ainda levaram uma penalização de 9 pontos por escalar um jogador irregular. Com isso, a pontuação final dessa equipe foi de –7 pontos.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.espn.com.br\textgreater{}. Acesso em: 22 out. 2023 (Adaptação).\end{flushright}
+
+Sabe-se que o saldo de gols, no futebol, é dado pela diferença entre a quantidade de gols marcados e a de gols sofridos.
+
+De acordo com as informações, a quantidade de gols sofridos pelo Fort William na temporada citada é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 203.
+  \item 217.
+  \item 224.
+  \item 231.
+  \item 245.
+\end{enumerate}
+\label{qe14}
+\end{blocoquestao}
+
+% ===== Questão 15 - [Bernoulli/04/2024] - Questão 156 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q156/04/2024]}}\label{qs15}
+Em um processo seletivo, havia duas provas: conhecimentos gerais (Prova I) e conhecimentos específicos (Prova II), sendo a pontuação dada conforme a tabela a seguir:
+
+\begin{center}
+{\small\setlength{\tabcolsep}{3pt}\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+\hline
+\textbf{Prova} & \textbf{Total de questões na prova} & \textbf{Questão certa} & \textbf{Questão errada ou em branco} \\ \hline
+I & 20 & 2 pontos & –1 ponto \\ \hline
+II & 10 & 5 pontos & –2 pontos \\ \hline
+\end{tabularx}}
+\end{center}
+
+Sabe-se que a nota final é dada pela soma das notas das duas provas. Bruna e Júnior foram os dois primeiros colocados nesse processo, sendo que: Bruna acertou 18 questões na Prova I e 9 questões na Prova II; e Júnior acertou 19 questões na Prova I e 8 questões na Prova II.
+
+A diferença, em pontos, entre as notas finais do primeiro e segundo colocados nesse processo seletivo foi de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0.
+  \item 1.
+  \item 2.
+  \item 3.
+  \item 4.
+\end{enumerate}
+\label{qe15}
+\end{blocoquestao}
+
+% ===== Questão 16 - [Bernoulli/06/2024] - Questão 140 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q140/06/2024]}}\label{qs16}
+O relevo da Terra é formado tanto por regiões com altitudes elevadas, como as cordilheiras, quanto por áreas muito profundas nos oceanos, como as fossas abissais. A tabela a seguir relaciona alguns lugares conhecidos do planeta, entre cordilheiras e fossas, com suas respectivas altitudes em relação ao nível do mar.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Lugares} & \textbf{Altitude (m)} \\ \hline
+Monte Everest – Himalaias & 8\,849 \\ \hline
+Cordilheiras dos Andes – Aconcágua & 6\,961 \\ \hline
+Apalaches – Monte Mitchell & 2\,037 \\ \hline
+Montes Urais – Research Range & 1\,895 \\ \hline
+Fossa do Peru-Chile & –8\,065 \\ \hline
+Fossa de Tonga & –10\,882 \\ \hline
+Fossa das Marianas & –11\,034 \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.infoescola.com\textgreater{}. Acesso em: 5 nov. 2021 (Adaptação).\end{flushright}
+
+Dos lugares apresentados, a diferença entre a altitude da cordilheira mais baixa e da fossa mais profunda, em metro, é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6\,170.
+  \item 9\,139.
+  \item 9\,960.
+  \item 12\,929.
+  \item 19\,883.
+\end{enumerate}
+\label{qe16}
+\end{blocoquestao}
+
+% ===== Questão 17 - [Poliedro/01/2024] - Questão 157 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q157/01/2024]}}\label{qs17}
+\begin{center}\textbf{Alertas de desmatamento seguem}\end{center}
+
+\begin{center}\textbf{altos no Cerrado e na Amazônia}\end{center}
+
+A devastação acumulada nos três primeiros meses de 2023 está em patamares extremamente altos no Cerrado e na Amazônia, de acordo com os dados divulgados pelo Sistema DETER, do Instituto Nacional de Pesquisas Espaciais (INPE).
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://www.wwf.org.br\textgreater{}. Acesso em: 22 ago. 2023. (Adaptado)\end{flushright}
+
+Os gráficos e o quadro a seguir, que se referem ao período citado na reportagem, mostram a área desmatada na Amazônia e no Cerrado, além da média trimestral das duas regiões. Porém, os dados relativos a janeiro foram suprimidos de ambos os suportes.
+
+\begin{center}\textbf{Área (km$^{2}$) desmatada na Amazônia e no}\end{center}
+
+\begin{center}
+  \includegraphics[width=10.2cm]{figuras/Poliedro-01-2024-q157-enunciado.png}
+\end{center}
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+ & \textbf{Amazônia} & \textbf{Cerrado} \\ \hline
+Janeiro & ............. & ............. \\ \hline
+Fevereiro & 322 & 558 \\ \hline
+Março & 356 & 376 \\ \hline
+Média trimestral & 282 & 458 \\ \hline
+\end{tabular}
+\end{center}
+
+Com base nas informações disponíveis, em quantos quilômetros quadrados diferem as áreas desmatadas no Cerrado e na Amazônia em janeiro de 2023?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 272
+  \item 216
+  \item 144
+  \item 128
+  \item 108
+\end{enumerate}
+\label{qe17}
+\end{blocoquestao}
+
+% ===== Questão 18 - [Poliedro/05/2024] - Questão 152 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q152/05/2024]}}\label{qs18}
+Em uma empresa que presta serviços de segurança, a função de vigilante é remunerada, por hora, de acordo com as informações apresentadas no quadro a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Função} & \textbf{Vigilante} \\ \hline
+Hora regular & R\$ 10{,}00 \\ \hline
+Hora extra a 50\% & R\$ 15{,}00 \\ \hline
+Hora extra a 100\% & R\$ 20{,}00 \\ \hline
+\end{tabular}
+\end{center}
+
+Um vigilante dessa empresa que trabalhou 30 horas ao longo de uma semana recebeu um total de R\$ 400{,}00 como remuneração. Sabe-se que, das horas trabalhadas pelo vigilante nessa semana, certa quantidade foi realizada sob o regime de hora extra a 50\% e o dobro dessa quantidade foi realizado sob o regime de hora extra a 100\%. As demais horas trabalhadas foram regulares.
+
+Qual é o número total de horas regulares trabalhadas pelo vigilante nessa semana?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4
+  \item 8
+  \item 9
+  \item 10
+  \item 18
+\end{enumerate}
+\label{qe18}
+\end{blocoquestao}
+
+% ===== Questão 19 - [Poliedro/05/2024] - Questão 169 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q169/05/2024]}}\label{qs19}
+Um navio de cruzeiro que conta com cinco restaurantes temáticos realiza uma viagem pelo litoral brasileiro. Das refeições oferecidas aos passageiros – café da manhã, almoço, jantar e ceia –, apenas almoço e jantar utilizam todos os restaurantes disponíveis na embarcação. O quadro a seguir apresenta o tema, o número de mesas e o número de lugares por mesa dos restaurantes do navio.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Tema} & \textbf{Número de mesas} & \textbf{Número de lugares por mesa} \\ \hline
+Fundo do mar & 45 & 5 \\ \hline
+Faroeste & 50 & 6 \\ \hline
+Mundo selvagem & 50 & 4 \\ \hline
+Espaço sideral & 60 & 5 \\ \hline
+Rock n’ roll & 35 & 7 \\ \hline
+\end{tabular}
+\end{center}
+
+Durante um jantar nesse cruzeiro, com lotação máxima dos restaurantes, qual é o número total de pessoas que ocupam os lugares às mesas?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1\,270
+  \item 1\,296
+  \item 1\,335
+  \item 2\,295
+  \item 6\,480
+\end{enumerate}
+\label{qe19}
+\end{blocoquestao}
+
+% ===== Questão 20 - [Somos/05/2024] - Questão 138 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q138/05/2024]}}\label{qs20}
+Uma cidade está passando por um período de altas temperaturas. Na imagem pode-se observar as temperaturas mínimas dessa cidade nos dias 10 e 11 nos termômetros 1 e 2, respectivamente.
+
+\begin{center}
+  \includegraphics[width=8.3cm]{figuras/Somos-05-2024-q138-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https://pixabay.com/pt/vectors/term\%C3\%B4metro- quente-temperatura-934646/. Acesso em: 15 nov. 2023.\end{flushright}
+
+Sabe-se ainda que:
+
+\begin{itemize}
+  \item a temperatura máxima nessa cidade no dia 11 foi de 38 ºC;
+  \item a diferença entre as temperaturas máximas nessa cidade registrada nesses dois dias foi de 5 ºC;
+  \item o dia 10 registrou uma temperatura máxima maior que a do dia 11.
+\end{itemize}
+
+Nesse caso, a diferença entre a menor temperatura mínima e a maior temperatura máxima nesses dois dias foi de, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 15 ºC.
+  \item 18 ºC.
+  \item 23 ºC.
+  \item 28 ºC.
+  \item 38 ºC.
+\end{enumerate}
+\label{qe20}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 21 - [Bernoulli/01/2023] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q142/01/2023]}}\label{qs21}
+Um determinado clube solicitou um relatório a respeito dos cinco adversários presentes em seu grupo em um campeonato de futebol. Para auxiliar o treinador de goleiros para uma eventual disputa de pênaltis, foram verificados os seguintes pontos: o total de jogadores e a habilidade deles para a realização das cobranças. Assim, foi anotada a quantidade de jogadores que chutam com a perna direita e a quantidade de jogadores que chutam com as duas pernas (ambidestros). A informação de quantos jogadores chutam com a perna esquerda só foi inserida para o clube Águias na impressão da ficha, que está apresentada no quadro a seguir:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Clube} & \textbf{Total de jogadores} & \textbf{Esquerda} & \textbf{Ambidestro} & \textbf{Direita} \\ \hline
+Águias & 32 & 11 & 3 & 24 \\ \hline
+Dragões & 28 &  & 4 & 19 \\ \hline
+Leões & 33 &  & 2 & 23 \\ \hline
+Serpentes & 27 &  & 0 & 18 \\ \hline
+Tubarões & 31 &  & 1 & 17 \\ \hline
+\end{tabular}
+\end{center}
+
+O adversário da próxima rodada trata-se justamente do clube que tem a maior quantidade de jogadores que chutam com a perna esquerda. Em vez de solicitar nova impressão, o treinador conseguiu determinar as quantidades restantes em cada clube.
+
+O adversário da próxima rodada trata-se do clube
+
+\begin{enumerate}[label=\Alph*)]
+  \item Águias.
+  \item Dragões.
+  \item Leões.
+  \item Serpentes.
+  \item Tubarões.
+\end{enumerate}
+\label{qe21}
+\end{blocoquestao}
+
+% ===== Questão 22 - [Bernoulli/06/2023] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q136/06/2023]}}\label{qs22}
+O Liubo é um antigo jogo de tabuleiro chinês no qual cada jogador obtém a pontuação baseada no lançamento de bastões. Na hora de movimentar as peças, cada jogador arremessa seus bastões, os quais são contados em grupos de três, e lidos conforme seus lados. O lado plano do bastão é o yang e o lado convexo é o yin. Dessa maneira, os bastões são alinhados e a pontuação é contabilizada da seguinte maneira: cada yang vale 3 pontos, cada yin vale 2 pontos, e desse somatório subtrai-se 5.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://academialudica.wordpress.com\textgreater{}. Acesso em: 16 mar. 2021 (Adaptação).\end{flushright}
+
+Considerando o sistema de pontuação apresentado, a pontuação obtida ao se tirar 1 yang e 2 yins será igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0.
+  \item 2.
+  \item 3.
+  \item 7.
+  \item 8.
+\end{enumerate}
+\label{qe22}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 23 - [Bernoulli/01/2022] - Questão 173 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q173/01/2022]}}\label{qs23}
+Uma pessoa planeja viajar para sua cidade natal para aproveitar sua semana de folga, chegando na segunda-feira e voltando na sexta-feira. Antes de fazer sua mala, verificou na internet as possíveis variações da temperatura no decorrer da semana. O quadro a seguir apresenta as anotações feitas por ela:
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+ & \multicolumn{2}{c|}{\textbf{Temperatura (°C)}} \\ \cline{2-3}
+\textbf{Dia da semana} & \textbf{Mínima} & \textbf{Máxima} \\ \hline
+Segunda-feira & 8 °C & 17 °C \\ \hline
+Terça-feira & 3 graus a menos do que a mínima de segunda-feira & 17 °C \\ \hline
+Quarta-feira & 7 °C & 15 °C \\ \hline
+Quinta-feira & 7 °C & 14 °C \\ \hline
+Sexta-feira & 6 graus a menos do que a mínima de terça-feira & 10 °C \\ \hline
+\end{tabular}
+\end{center}
+
+Sabe-se que a amplitude de temperatura é a diferença entre a temperatura máxima e a temperatura mínima observadas em determinado período.
+
+Com base nas informações apresentadas, a amplitude de temperatura prevista para sexta-feira será de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1 °C.
+  \item 4 °C.
+  \item 9 °C.
+  \item 11 °C.
+  \item 13 °C.
+\end{enumerate}
+\label{qe23}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 24 - [Bernoulli/02/2022] - Questão 152 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q152/02/2022]}}\label{qs24}
+Um determinado jogo de tabuleiro funciona da seguinte forma: cada jogador lança um dado especial, que tem as suas 6 faces numeradas com os números inteiros de –3 a 2, e deve deslocar seu pino pelas casas do tabuleiro de acordo com o número apontado pela face superior do dado, sendo que números negativos indicam que o jogador deve retroceder, números positivos indicam que ele deve avançar e 0 indica que ele deve ficar parado. Caso o jogador tire um número negativo ou 0 que o leve à casa “INÍCIO”, ele permanece nessa casa.
+
+Cada uma das casas nesse tabuleiro tem uma figura impressa, como representado a seguir, sendo que, pelas regras do jogo, uma dessas figuras, previamente determinada, elimina o jogador que parar sobre ela.
+
+\begin{center}
+  \includegraphics[width=9.9cm]{figuras/Bernoulli-02-2022-q152-enunciado.png}
+\end{center}
+
+Miguel, que estava participando desse jogo, foi eliminado na 5ª rodada. Sabe-se que, ao lançar o dado em cada uma dessas rodadas, ele tirou a seguinte sequência de números: 3, –2, 0, 2 e –1.
+
+Dessa maneira, a figura no tabuleiro que elimina o jogador é:
+
+% Alternativas em figura (A a E)
+\begin{center}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=2.4cm]{figuras/Bernoulli-02-2022-q152-alternativaA.png}} \hfill
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=2.4cm]{figuras/Bernoulli-02-2022-q152-alternativaB.png}} \hfill
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=2.3cm]{figuras/Bernoulli-02-2022-q152-alternativaC.png}} \hfill
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=2.2cm]{figuras/Bernoulli-02-2022-q152-alternativaD.png}} \hfill
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=2.4cm]{figuras/Bernoulli-02-2022-q152-alternativaE.png}}
+\end{center}
+\label{qe24}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 25 - [Bernoulli/02/2022] - Questão 164 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q164/02/2022]}}\label{qs25}
+Uma fábrica de picolés oferece como brinde aos seus clientes minipicolés que, junto com o palito, têm comprimento de 6 cm ou 7 cm. No processo de produção desses brindes, os picolés passam por uma passarela que os levam até a máquina de embalagem. A passarela tem dois metros de comprimento e os picolés são dispostos nela conforme a imagem a seguir, sendo todos tangentes entre si e a beirada da passarela.
+
+\begin{center}
+  \includegraphics[width=14.9cm]{figuras/Bernoulli-02-2022-q164-enunciado.png}
+\end{center}
+
+Utilizando o menor número possível de picolés dos dois tamanhos de forma que preencham todo o comprimento da passarela conforme a disposição da imagem, o número de picolés de 7 cm que estarão dispostos é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 26.
+  \item 27.
+  \item 28.
+  \item 29.
+  \item 30.
+\end{enumerate}
+\label{qe25}
+\end{blocoquestao}
+
+% ===== Questão 26 - [Bernoulli/03/2022] - Questão 149 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q149/03/2022]}}\label{qs26}
+Mercúrio é um planeta rochoso, sendo o menor do Sistema Solar e o mais próximo do Sol. Sua temperatura varia de 430 °C durante o dia para –180 °C durante a noite, tendo, desse modo, a maior amplitude térmica do Sistema Solar.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://www.unifal-mg.edu.br\textgreater{}. Acesso em: 29 dez. 2021 (Adaptação).\end{flushright}
+
+Sabe-se que a amplitude térmica é dada pela diferença entre a maior e a menor temperaturas observadas em um determinado local.
+
+Dessa maneira, a amplitude térmica em Mercúrio é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 125 °C.
+  \item 250 °C.
+  \item 305 °C.
+  \item 500 °C.
+  \item 610 °C.
+\end{enumerate}
+\label{qe26}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 27 - [Bernoulli/05/2022] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q163/05/2022]}}\label{qs27}
+\begin{center}\textbf{“Arranha-solo”: México aposta em empreendimentos sob a terra}\end{center}
+
+Um dos projetos mais polêmicos se chama Rascasuelos (Arranha-solo), e consiste em construir uma pirâmide invertida de 65 andares subterrâneos para abrigar escritórios e lojas sob a principal praça do país, a Zócalo, na capital mexicana.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.terra.com.br\textgreater{}. Acesso em: 18 abr. 2022 (Adaptação).\end{flushright}
+
+Supõe-se que, no subsolo desse prédio, haja três seções: os primeiros 15 andares a partir do nível do solo seriam para lojas, os 20 andares seguintes seriam para residências e os demais para escritórios.
+
+Dessa maneira, caso o primeiro andar subterrâneo seja numerado como –1 e os andares seguintes recebam numerações consecutivas e decrescentes, o segundo andar de escritórios será o de número
+
+\begin{enumerate}[label=\Alph*)]
+  \item –17.
+  \item –22.
+  \item –37.
+  \item –52.
+  \item –64.
+\end{enumerate}
+\label{qe27}
+\end{blocoquestao}
+
+% ===== Questão 28 - [Poliedro/02/2022] - Questão 144 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q144/02/2022]}}\label{qs28}
+As edições da Pesquisa Nacional por Amostra de Domicílios (PNAD) de 2004 e 2009 investigaram onde o pesquisado morava cinco anos antes da data de referência. Os dados mostram que o volume da migração inter-regional envolveu aproximadamente 2 milhões de pessoas entre 2004 e 2009.
+
+As principais correntes migratórias observadas no passado estão perdendo intensidade, e se observa também um movimento de retorno às regiões de origem. Constatou-se a perda de capacidade de atração populacional na região Sudeste, que apresentou saldo negativo de migrantes tanto em 2004 como em 2009.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://censos.ibge.gov.br\textgreater{}. Acesso em: 17 nov. 2021.\end{flushright}
+
+A tabela mostra, em milhares de pessoas, os números aproximados da migração nos estados da região Sudeste colhidos na pesquisa.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Ano} & \multicolumn{2}{c|}{\textbf{2004}} & \multicolumn{2}{c|}{\textbf{2009}} \\ \hline
+\textbf{Estado} & \textbf{Imigrantes} & \textbf{Emigrantes} & \textbf{Imigrantes} & \textbf{Emigrantes} \\ \hline
+Minas Gerais & 430 & 400 & 290 & 276 \\ \hline
+Espírito Santo & 107 & 109 & 107 & 55 \\ \hline
+Rio de Janeiro & 166 & 256 & 140 & 165 \\ \hline
+São Paulo & 825 & 980 & 535 & 590 \\ \hline
+\end{tabular}
+\end{center}
+
+Os estados que apresentaram a maior e a menor variação nos saldos migratórios de 2004 para 2009 foram, respectivamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item São Paulo e Espírito Santo.
+  \item São Paulo e Minas Gerais.
+  \item Espírito Santo e São Paulo.
+  \item Rio de Janeiro e Minas Gerais.
+  \item Minas Gerais e São Paulo.
+\end{enumerate}
+\label{qe28}
+\end{blocoquestao}
+
+% ===== Questão 29 - [Bernoulli/01/2021] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q145/01/2021]}}\label{qs29}
+Uma pessoa abriu uma empresa e precisa observar atentamente os extratos bancários, para ter noção de lucro e prejuízo. Observando o extrato a seguir, ela pôde analisar a situação da empresa no respectivo mês.
+
+\begin{center}
+\begin{tabular}{|l|}
+\hline
+\multicolumn{1}{|c|}{\textbf{Extrato -- Abril 2020}} \\[0.6em]
+07/04 Saldo atual: R\$ 1,000{,}00 \\
+10/04 Compra: -- R\$ 555{,}00 \\
+15/04 Depósito: R\$ 3,000{,}00 \\
+18/04 Pag. de contas: -- R\$ 5,000{,}00 \\
+22/04 Pag. boleto: -- R\$ 1,000{,}00 \\
+25/04 Transferência: R\$ 600{,}00 \\
+26/04 Débito água: -- R\$ 300{,}00 \\
+26/04 Débito luz: -- R\$ 400{,}00 \\
+26/04 Débito internet: -- R\$ 150{,}00 \\
+26/04 Débito telefone: -- R\$ 100{,}00 \\
+29/04 Juros por atraso: -- R\$ 5{,}00 \\
+30/04 Depósito: R\$ 1,000{,}00 \\ \hline
+\end{tabular}
+\end{center}
+
+Com base no extrato bancário, em abril de 2020, a empresa teve um
+
+\begin{enumerate}[label=\Alph*)]
+  \item lucro de R\$ 1,910{,}00.
+  \item prejuízo de R\$ 1,910{,}00.
+  \item lucro de R\$ 4,600{,}00.
+  \item prejuízo de R\$ 4,600{,}00.
+  \item lucro de R\$ 7,500{,}00.
+\end{enumerate}
+\label{qe29}
+\end{blocoquestao}
+% ===== Questão 30 - [Bernoulli/01/2021] - Questão 159 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q159/01/2021]}}\label{qs30}
+Quatro amigos jogavam baralho, sendo que as regras do jogo eram as seguintes:
+\begin{itemize}
+\item Cada jogador recebe quatro cartas;
+\item As cartas de 2 a 5 têm o valor negativo, o dobro do valor apresentado pela carta;
+\item As cartas de 6 a 10 têm o valor apresentado na carta;
+\item As cartas A, J, Q e K têm os valores $-5$, $-6$, $-7$ e $-8$, respectivamente.
+\end{itemize}
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Jogador} & \textbf{I} & \textbf{II} & \textbf{III} & \textbf{IV} \\ \hline
+\textbf{Cartas} & 3, 6, A, Q & 4, 7, K, A & 9, 3, J, 6 & K, 3, 6, J \\ \hline
+\end{tabular}
+\end{center}
+
+A dupla que, somando o valor de suas cartas, tem o maior resultado é composta pelos jogadores
+
+\begin{enumerate}[label=\Alph*)]
+  \item I e II.
+  \item I e III.
+  \item II e III.
+  \item II e IV.
+  \item III e IV.
+\end{enumerate}
+\label{qe30}
+\end{blocoquestao}
+% ===== Questão 31 - [Bernoulli/01/2020] - Questão 140 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q140/01/2020]}}\label{qs31}
+Um sistema de resfriamento é utilizado para manter a temperatura interna de uma câmara frigorífica dentro de especificações técnicas predefinidas, conforme o quadro a seguir:
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Temperatura externa (T)} & \textbf{Temperatura interna} \\ \hline
+$T<0$ °C & Igual à temperatura externa \\ \hline
+0 °C $\leq T<10$ °C & 15 °C abaixo da temperatura externa \\ \hline
+10 °C $\leq T<20$ °C & 20 °C abaixo da temperatura externa \\ \hline
+20 °C $\leq T<30$ °C & 25 °C abaixo da temperatura externa \\ \hline
+\end{tabular}
+\end{center}
+
+Certo dia, a temperatura externa variou de $-3$ °C a 23 °C.
+
+A menor temperatura registrada dentro da câmara frigorífica, nesse dia, foi de:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $-3$ °C
+  \item $-5$ °C
+  \item $-15$ °C
+  \item $-20$ °C
+  \item $-25$ °C
+\end{enumerate}
+\label{qe31}
+\end{blocoquestao}
+% ===== Questão 32 - [Poliedro/Digital 01/2020] - Questão 59 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q59/Digital 01/2020]}}\label{qs32}
+A tabela 1 mostra o placar geral de pontos após o término da primeira rodada de jogos de um campeonato de futebol interturmas.
+
+\begin{center}\textbf{Tabela 1 -- Placar geral}\end{center}
+\vspace{-3mm}
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Turma} & \textbf{1ª rodada} \\ \hline
+A & $-2$ \\ \hline
+B & 2 \\ \hline
+C & 2 \\ \hline
+D & $-3$ \\ \hline
+E & 3 \\ \hline
+\end{tabular}
+\end{center}
+
+Nesse campeonato, cada gol marcado contra o time adversário soma 1 ponto no placar geral, e cada gol marcado pela equipe adversária desconta 1 ponto no placar geral. A tabela 2 mostra os gols marcados por cada equipe nos jogos disputados na segunda rodada.
+
+\begin{center}\textbf{Tabela 2 -- Gols da rodada}
+
+\vspace{2mm}
+\begin{tabular}{|c|c|}\hline \textbf{B} & \textbf{A} \\ \hline 2 & 1 \\ \hline\end{tabular} \hspace{1cm} \begin{tabular}{|c|c|}\hline \textbf{C} & \textbf{A} \\ \hline 3 & 0 \\ \hline\end{tabular}
+
+\vspace{2mm}
+\begin{tabular}{|c|c|}\hline \textbf{D} & \textbf{A} \\ \hline 2 & 0 \\ \hline\end{tabular} \hspace{1cm} \begin{tabular}{|c|c|}\hline \textbf{B} & \textbf{C} \\ \hline 0 & 0 \\ \hline\end{tabular}
+
+\vspace{2mm}
+\begin{tabular}{|c|c|}\hline \textbf{B} & \textbf{D} \\ \hline 2 & 0 \\ \hline\end{tabular} \hspace{1cm} \begin{tabular}{|c|c|}\hline \textbf{D} & \textbf{C} \\ \hline 2 & 0 \\ \hline\end{tabular}
+
+\vspace{2mm}
+\begin{tabular}{|c|c|}\hline \textbf{E} & \textbf{B} \\ \hline 1 & 0 \\ \hline\end{tabular} \hspace{1cm} \begin{tabular}{|c|c|}\hline \textbf{A} & \textbf{E} \\ \hline 3 & 1 \\ \hline\end{tabular}
+
+\vspace{2mm}
+\begin{tabular}{|c|c|}\hline \textbf{C} & \textbf{E} \\ \hline 2 & 2 \\ \hline\end{tabular} \hspace{1cm} \begin{tabular}{|c|c|}\hline \textbf{E} & \textbf{D} \\ \hline 0 & 2 \\ \hline\end{tabular}
+\end{center}
+
+Ao final da segunda rodada, a líder do campeonato era a turma
+
+\begin{enumerate}[label=\Alph*)]
+  \item A.
+  \item B.
+  \item C.
+  \item D.
+  \item E.
+\end{enumerate}
+\label{qe32}
+\end{blocoquestao}
+% ===== Questão 33 - [SAS/04/2020] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q168/04/2020]}}\label{qs33}
+Um determinado jogo, disponível para dispositivos móveis, consiste em mover a personagem principal de um lado para o outro, com o objetivo de fazer com que ela apanhe a maior quantidade de objetos convenientes, que fornecem uma pontuação positiva, enquanto desvia de objetos nocivos, que apresentam uma pontuação negativa.
+
+Cada objeto conveniente apanhado pela personagem equivale a 10 pontos, e cada objeto nocivo equivale a $-40$ pontos. Sabe-se que, caso um jogador perca toda sua pontuação, a partida será encerrada e que qualquer jogador começa uma partida com 0 ponto.
+
+Considerando que um jogador, movimentando a personagem, conseguiu apanhar doze objetos em uma partida, a menor pontuação que esse jogador poderá obter sem que sua partida seja encerrada é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $-480$.
+  \item $-180$.
+  \item 0.
+  \item 20.
+  \item 120.
+\end{enumerate}
+\label{qe33}
+\end{blocoquestao}
+% ===== Questão 34 - [Bernoulli/01/2019] - Questão 166 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q166/01/2019]}}\label{qs34}
+Em um jogo de tabuleiro, a regra para estabelecer quantas casas determinada peça percorre em cada jogada é feita da seguinte maneira:
+\begin{itemize}
+  \item Joga-se um dado cúbico, com as faces numeradas de 1 a 6 e com a soma de duas faces opostas sempre igual a 7;
+  \item Calcula-se o módulo da diferença entre a numeração das faces que ficaram paralelas ao solo;
+  \item Multiplica-se o valor obtido anteriormente pela soma dos valores constantes nas outras 4 faces.
+\end{itemize}
+De acordo com as informações, o maior deslocamento possível nesse tabuleiro é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 14 casas.
+  \item 21 casas.
+  \item 36 casas.
+  \item 42 casas.
+  \item 70 casas.
+\end{enumerate}
+\label{qe34}
+\end{blocoquestao}
+% ===== Questão 35 - [Bernoulli/04/2019] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q155/04/2019]}}\label{qs35}
+Em um \textit{site} de bate-papo, o sistema detectou que o número de acessos, durante o horário de almoço (12:00 às 14:00h), aumentava em 3 usuários a cada 10 minutos durante a primeira hora e diminuía em 2 usuários a cada 5 minutos na segunda hora.
+
+Considerando que às 12:00h havia 30 usuários conectados nesse \textit{site}, espera-se que a quantidade de pessoas conectadas às 14:00h seja igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 46.
+  \item 48.
+  \item 23.
+  \item 24.
+  \item 18.
+\end{enumerate}
+\label{qe35}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Operações com Números Inteiros}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & E & 2 & D & 3 & A & 4 & B & 5 & B \\ \cline{1-10}
+6 & B & 7 & D & 8 & E & 9 & E & 10 & D \\ \cline{1-10}
+11 & B & 12 & B & 13 & E & 14 & E & 15 & E \\ \cline{1-10}
+16 & D & 17 & A & 18 & E & 19 & A & 20 & D \\ \cline{1-10}
+21 & E & 22 & B & 23 & D & 24 & E & 25 & A \\ \cline{1-10}
+26 & E & 27 & C & 28 & B & 29 & B & 30 & B \\ \cline{1-10}
+31 & C & 32 & B & 33 & D & 34 & E & 35 & D \\ \cline{1-10}
+\end{longtable}
+
+
+\end{document}

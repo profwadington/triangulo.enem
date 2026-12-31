@@ -1,0 +1,1671 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{noto}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Divisibilidade - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Bernoulli/00/2026] - Questão 173 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q173/00/2026]}}\label{qs1}
+Em alguns livros para o público infantil, foram inseridos desenhos no canto inferior direito de todas as páginas ímpares para que os leitores, ao passar as folhas rapidamente, pudessem visualizar uma pequena animação sobre a história. Cada desenho era de uma única cor, podendo ser das cores: vermelho, amarelo, azul, verde e preto. Sabe-se que os desenhos foram colocados na sequência das cores vermelho, amarelo, azul, verde e preto, repetindo essa sequência até a última página ímpar do livro.
+
+O quadro a seguir apresenta a quantidade de páginas desses livros:
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Livro} & \textbf{Quantidade de páginas} \\ \hline
+\textit{Aladdin} & 21 \\ \hline
+\textit{O Saci} & 32 \\ \hline
+\textit{Menino Maluquinho} & 45 \\ \hline
+\textit{As Mil e Uma Noites} & 54 \\ \hline
+\textit{Os Três Mosqueteiros} & 60 \\ \hline
+\end{tabular}
+\end{center}
+
+Sabe-se que, em um desses livros, a quantidade de figuras de cada cor foi a mesma.
+
+Dessa maneira, esse livro é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item \textit{Aladdin}.
+  \item \textit{O Saci}.
+  \item \textit{Menino Maluquinho}.
+  \item \textit{As Mil e Uma Noites}.
+  \item \textit{Os Três Mosqueteiros}.
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [Bernoulli/02/2026] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q150/02/2026]}}\label{qs2}
+Uma pessoa comprou um cadeado com senha de três dígitos e esqueceu a combinação. As informações que essa pessoa lembra são: a senha é um número natural da ordem das centenas e esse número é divisível por 9. Essa pessoa vai começar a testar todas as possíveis senhas em ordem crescente.
+
+De acordo com esse critério, qual deve ser a primeira senha a ser testada por essa pessoa?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 102
+  \item 108
+  \item 109
+  \item 900
+  \item 999
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+
+% ===== Questão 3 - [Bernoulli/03/2026] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q168/03/2026]}}\label{qs3}
+Uma escola preparou um campeonato em que seus alunos seriam divididos em 6 equipes com a mesma quantidade de alunos. Porém, ao realizarem a divisão dos 830 alunos da escola presentes no dia da atividade, perceberam que, com essa quantidade de alunos, era impossível que todas as equipes tivessem a mesma quantidade de alunos em cada uma delas. Para solucionar esse problema, alguns professores foram inseridos nas equipes de modo a igualar a quantidade de pessoas em cada equipe, sendo que foi utilizada a menor quantidade de professores possível.
+
+A quantidade total de professores que participaram da atividade foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2.
+  \item 4.
+  \item 6.
+  \item 10.
+  \item 12.
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+
+% ===== Questão 4 - [Bernoulli/04/2026] - Questão 152 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q152/04/2026]}}\label{qs4}
+Uma mineradora de pequeno porte precisa entregar uma produção total de 1\,920 toneladas de minério de ferro para cinco municípios vizinhos. Conforme estabelecido em contrato, cada município deve receber exatamente a mesma quantidade do produto. Para realizar o transporte dessa carga, a empresa contratada pela mineradora disponibiliza cinco modelos de veículos, cada um com uma capacidade de carga específica, como apresentado no quadro a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Tipo de veículo} & \textbf{I} & \textbf{II} & \textbf{III} & \textbf{IV} & \textbf{V} \\ \hline
+\textbf{Capacidade por veículo (em toneladas)} & 4 & 6 & 9 & 10 & 15 \\ \hline
+\end{tabular}
+\end{center}
+
+Como estratégia para reduzir custos operacionais e o impacto ambiental, a mineradora estabeleceu que deve ser escolhido o veículo de maior capacidade possível. No entanto, devem ser respeitadas as seguintes condições: os veículos devem trafegar com a capacidade máxima de minério e deve-se utilizar apenas um único tipo de veículo para atender a cada município.
+
+Para atender a todos os critérios estabelecidos pela mineradora, os veículos escolhidos serão do tipo
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+
+% ===== Questão 5 - [Bernoulli/05/2026] - Questão 163 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q163/05/2026]}}\label{qs5}
+O acesso a um determinado aplicativo de banco é feito em duas etapas distintas: na primeira etapa, é solicitada uma senha de 4 dígitos e, na segunda etapa, uma senha de 5 dígitos, usada para serviços específicos dentro do aplicativo, como mostrado a seguir:
+
+\begin{center}
+  \includegraphics[width=8.1cm]{figuras/Bernoulli-05-2026-q163-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Imagem de svstudioart no Freepik. Disponível em: https://br.freepik.com. Acesso em: 20 dez. 2023 (adaptado).\end{flushright}
+
+Ao escolher a primeira senha, um cliente levou em conta as seguintes informações: os três primeiros algarismos, da esquerda para a direita, deveriam ser os três primeiros números primos naturais. Além disso, o número de quatro algarismos formado seria divisível por 9. Na segunda senha, seriam mantidos os quatro algarismos da senha da etapa anterior e adicionado um algarismo dado pela diferença entre o maior e o menor algarismos da senha da etapa 1.
+
+Qual algarismo foi adicionado para formar a senha da segunda etapa?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2
+  \item 3
+  \item 6
+  \item 7
+  \item 8
+\end{enumerate}
+\label{qe5}
+\end{blocoquestao}
+
+% ===== Questão 6 - [Bernoulli/05/2026] - Questão 177 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q177/05/2026]}}\label{qs6}
+Uma empresa de teatro ofereceu um curso de preparação de elenco. Esse curso começou em uma segunda-feira e os encontros dos participantes aconteceram semanalmente, sem interrupções. Na última semana do curso, será feita uma apresentação teatral de encerramento, com participação de todos os alunos e professores. Incluindo o primeiro dia do curso (dia 1) até o dia da apresentação, são contados 241 dias corridos.
+
+A responsável pela divulgação do dia do espetáculo perguntou em qual dia da semana será feita a apresentação e, sabendo da quantidade de dias estipulada, algumas pessoas deram as seguintes possibilidades, com suas justificativas.
+\begin{itemize}
+  \item I: Segunda-feira. O curso começará e terminará no mesmo dia da semana.
+  \item II: Terça-feira. Como o primeiro dia da semana é domingo, devemos contar 2 dias posteriores a ele.
+  \item III: Quarta-feira. Como o primeiro encontro foi segunda-feira, devemos contar 2 dias posteriores a ele.
+  \item IV: Quinta-feira. Como o primeiro encontro foi segunda-feira, devemos contar 3 dias posteriores a ele.
+  \item V: Sábado. Como o primeiro encontro foi segunda-feira, devemos contar 2 dias anteriores a ele.
+\end{itemize}
+
+A pessoa que disse corretamente em qual dia da semana será a apresentação teatral desse curso foi a
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe6}
+\end{blocoquestao}
+
+% ===== Questão 7 - [Bernoulli/07/2026] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q145/07/2026]}}\label{qs7}
+Por estar muito movimentada, o dono de uma padaria está com o intuito de acelerar as vendas e diminuir as filas nos horários de maior fluxo. Para tanto, além de vender o pão por unidade, deixará, antecipadamente, embalagens prontas, com 6 ou com 10 pães cada. Em determinado dia, o funcionário responsável por embalar os produtos para a disponibilização verificou que havia entre 150 e 200 pães disponíveis para essa finalidade.
+
+Ao tentar dividir a quantidade disponível de pães somente em embalagens com 6 pães, sobraram 5 pães sem embalar e, ao tentar dividir essa quantidade somente em embalagens com 10 pães, restaram 9 pães sem embalar.
+
+A quantidade total de pães disponíveis para serem embalados antecipadamente nesse dia é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 174.
+  \item 179.
+  \item 180.
+  \item 185.
+  \item 189.
+\end{enumerate}
+\label{qe7}
+\end{blocoquestao}
+
+% ===== Questão 8 - [Somos/04/2026] - Questão 173 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q173/04/2026]}}\label{qs8}
+Um grande supermercado fez uma encomenda de 15 caixas de pacotes de bala. Em cada um desses pacotes há 180 balas, e em cada caixa cabem 40 pacotes. Ao receber a encomenda, o gerente desse supermercado vai dividir essas balas em pacotes menores. Para isso, ele possui 5 opções:
+\begin{itemize}
+  \item Pacote I que cabem 76 balas;
+  \item Pacote II que cabem 58 balas;
+  \item Pacote III que cabem 101 balas;
+  \item Pacote IV que cabem 99 balas;
+  \item Pacote V que cabem 37 balas.
+\end{itemize}
+
+A opção escolhida será aquela em que for possível ter a maior quantidade de pacotes de bala, de forma que sobre a menor quantidade de balas avulsas ao final da redistribuição.
+
+Sendo assim, o pacote a ser escolhido será o
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe8}
+\end{blocoquestao}
+
+% ===== Questão 9 - [SAS/04/2026] - Questão 169 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q169/04/2026]}}\label{qs9}
+Um nutricionista recomendou a um paciente a ingestão diária de 300 g de um suplemento alimentar, durante três dias consecutivos, a fim de complementar sua dieta.
+
+Esse suplemento é comercializado exclusivamente em sachês, sendo que cada sachê deve ser utilizado integralmente, não sendo permitido fracioná-lo.
+
+O paciente pretende adquirir apenas uma caixa do produto e cumprir plenamente a recomendação recebida, comprando exatamente a quantidade necessária, de modo que não falte nem sobre produto ao final do período.
+
+Ele encontrou no mercado as seguintes cinco opções de caixa desse suplemento, as quais se diferem apenas quanto à quantidade de produto por sachê e quanto ao número de sachês por caixa:
+
+\begin{itemize}
+  \item Caixa I: 50 g por sachê, com 20 sachês;
+  \item Caixa II: 75 g por sachê, com 12 sachês;
+  \item Caixa III: 100 g por sachê, com 8 sachês;
+  \item Caixa IV: 125 g por sachê, com 10 sachês;
+  \item Caixa V: 250 g por sachê, com 4 sachês.
+\end{itemize}
+
+Nessas condições, a caixa que esse paciente deve adquirir é a
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe9}
+\end{blocoquestao}
+
+% ===== Questão 10 - [Bernoulli/00/2025] - Questão 163 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q163/00/2025]}}\label{qs10}
+Para a formatura do curso de Biblioteconomia de uma universidade, uma cerimonialista foi contratada para a organização da recepção. Foi informado a ela que, na recepção, estariam presentes entre 120 e 130 convidados. Ela havia reservado mesas com 14 lugares para o salão. Para que não sobrem nem faltem cadeiras, o número de convidados que deve comparecer à festa é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 124.
+  \item 125.
+  \item 126.
+  \item 127.
+  \item 128.
+\end{enumerate}
+\label{qe10}
+\end{blocoquestao}
+
+% ===== Questão 11 - [Bernoulli/02/2025] - Questão 169 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q169/02/2025]}}\label{qs11}
+Em um jogo de um programa de televisão há uma urna que contém bolas numeradas de 1 a 20. Cada participante retira uma bola dessa urna e, depois, responde perguntas de múltipla escolha sobre conhecimentos gerais. O número de ajudas que o participante pode receber é determinado pela quantidade de divisores naturais do número sorteado. O apresentador informou que, caso a bola sorteada corresponda a um total de duas ajudas, o participante tem direito a eliminar uma das alternativas na primeira pergunta. O total de bolas nesse conjunto que permite a eliminação de uma das alternativas na primeira pergunta é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 7.
+  \item 8.
+  \item 9.
+  \item 10.
+  \item 11.
+\end{enumerate}
+\label{qe11}
+\end{blocoquestao}
+
+% ===== Questão 12 - [Bernoulli/02/2025] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q180/02/2025]}}\label{qs12}
+Em uma determinada empresa, por razões de sigilo do material, os colaboradores recebem um código de três algarismos para o acesso ao sistema, sendo que a regra adotada é alterada de tempos em tempos. Caso o usuário erre a senha na primeira tentativa, são apresentados 5 números na tela, dos quais apenas um é a senha correta. Em certo dia, o critério utilizado foi o de que a senha era um número que tinha uma quantidade ímpar de divisores naturais. Os números disponibilizados, após o erro, foram os seguintes:
+
+109, 128, 135, 200, 729
+
+Dentre esses números, aquele que permite o acesso ao sistema é o
+
+\begin{enumerate}[label=\Alph*)]
+  \item 109.
+  \item 128.
+  \item 135.
+  \item 200.
+  \item 729.
+\end{enumerate}
+\label{qe12}
+\end{blocoquestao}
+
+% ===== Questão 13 - [Bernoulli/03/2025] - Questão 148 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q148/03/2025]}}\label{qs13}
+Em determinado jogo de computador, cada equipe é formada por 6 tipos de personagens: guerreiro, elfo, mago, bardo, caçador e paladino, havendo necessariamente um personagem de cada tipo por equipe. Ao entrar no jogo, cada participante recebe um código numérico e assume o papel de um personagem, segundo o padrão da sequência dita anteriormente. Desse modo, o número 1 refere-se ao guerreiro; o 2, ao elfo; o 3, ao mago; o 4, ao bardo; o 5, ao caçador; o 6, ao paladino; o 7 ao, guerreiro; o 8, ao elfo, e assim sucessivamente. Sabe-se que o número recebido pelo primeiro jogador é definido de forma aleatória, e que cada um dos demais jogadores recebe um dos 5 números naturais seguintes da reta numérica.
+
+Um grupo de amigos entrou nesse jogo para formar uma equipe completa, em sequência. O primeiro deles recebeu o número 130 como código, o segundo recebeu o código 131, o terceiro, o código 132, e assim por diante. O último membro que entrou no jogo dessa equipe tinha como personagem o
+
+\begin{enumerate}[label=\Alph*)]
+  \item elfo.
+  \item mago.
+  \item bardo.
+  \item caçador.
+  \item paladino.
+\end{enumerate}
+\label{qe13}
+\end{blocoquestao}
+
+% ===== Questão 14 - [Bernoulli/03/2025] - Questão 151 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q151/03/2025]}}\label{qs14}
+No calendário gregoriano, vigente em grande parte do mundo, um ano normal consiste em 365 dias. Como a duração real de um ano sideral (o tempo necessário para a Terra girar uma vez em torno do Sol) é, na verdade, maior que 365 dias, um “ano bissexto” de 366 dias é usado uma vez a cada quatro anos para eliminar o erro causado por três anos normais (mais curtos). No entanto, ainda há um pequeno erro que deve ser contabilizado. Para eliminar esse erro, o calendário gregoriano estipula que um ano que é divisível por 100 será considerado como um ano bissexto apenas se também for divisível por 400.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://learn.microsoft.com\textgreater{}. Acesso em: 21 dez. 2024. [Fragmento adaptado]\end{flushright}
+
+Um grupo de cientistas planeja investigar se cinco futuros eventos astronômicos, previstos para os anos de 2100, 2104, 2114, 2134 e 2400, ocorrerão em anos bissextos.
+
+A quantidade total de eventos, entre os estudados, que acontecerá em um ano bissexto é exatamente igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 2.
+  \item 3.
+  \item 4.
+  \item 5.
+\end{enumerate}
+\label{qe14}
+\end{blocoquestao}
+
+% ===== Questão 15 - [Bernoulli/05/2025] - Questão 178 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q178/05/2025]}}\label{qs15}
+No campo da informática, a partição primária é um tipo de divisão do disco rígido (componente interno de um computador). Recomenda-se que sejam feitas, no máximo, quatro partições em um mesmo disco rígido (HD), podendo ser feitas 1, 2, 3 ou 4 partições primárias. Em uma loja do ramo, um técnico recebeu cinco computadores (I, II, III, IV, V) com capacidades distintas no disco rígido, e pretende realizar partições neles de modo que, em um mesmo computador, todas as partições sejam iguais e correspondam a uma quantidade inteira de gigabytes (GB). As capacidades dos HDs desses computadores estão apresentadas a seguir:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Computador} & \textbf{I} & \textbf{II} & \textbf{III} & \textbf{IV} & \textbf{V} \\ \hline
+Capacidade do disco rígido (GB) & 600 & 630 & 648 & 675 & 680 \\ \hline
+\end{tabular}
+\end{center}
+
+No total, em quantos desses computadores podem ser usadas todas as quantidades recomendadas de partições primárias?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1
+  \item 2
+  \item 3
+  \item 4
+  \item 5
+\end{enumerate}
+\label{qe15}
+\end{blocoquestao}
+
+% ===== Questão 16 - [Bernoulli/06/2025] - Questão 173 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q173/06/2025]}}\label{qs16}
+Uma empresa do ramo têxtil trabalha com duas máquinas (A e B) para o corte de dois tipos de tecidos. Os tecidos, antes de serem cortados por uma guilhotina, encontram-se enrolados em bobinas. Quando as duas bobinas são desenroladas, conta-se um ciclo de produção. A tabela a seguir traz informações sobre a capacidade da bobina de cada máquina e o tamanho das tiras que são produzidas. Além disso, há o desenho esquemático da máquina de corte de tecidos.
+
+\begin{center}
+  \includegraphics[width=10.0cm]{figuras/Bernoulli-06-2025-q173-enunciado.png}
+\end{center}
+
+Devido a uma falha no programa que controla as máquinas e aciona a guilhotina utilizada para os cortes, todas as máquinas passaram a cortar tiras com 1 dm a mais do que estava programado. Por isso, parte do tecido era descartado, tanto aquele que sobrava em cada tira de tecido quanto o que restava nas bobinas.
+
+A quantidade total de tecido, em metros, não aproveitada nas duas máquinas em seu respectivo ciclo de produção é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}80.
+  \item 12{,}9.
+  \item 25{,}0.
+  \item 66{,}2.
+  \item 68{,}0.
+\end{enumerate}
+\label{qe16}
+\end{blocoquestao}
+
+% ===== Questão 17 - [Bernoulli/07/2025] - Questão 139 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q139/07/2025]}}\label{qs17}
+A amarelinha é uma brincadeira muito popular no Brasil. Nesse jogo, há 10 casas numeradas nas quais se deve pular, com exceção daquela em que se encontra uma pedra. Em uma atividade interdisciplinar de Matemática e Educação Física, foi proposta uma variação da amarelinha com as mesmas 10 casas, porém, cuja contagem começasse a partir da idade do participante. Em vez da pedrinha, deveriam ser evitadas as casas com menos de 3 divisores.
+
+\begin{center}
+  \includegraphics[width=4.0cm]{figuras/Bernoulli-07-2025-q139-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}http:/\allowbreak{}/\allowbreak{}jogobrincadeiracultura.\allowbreak{}blogspot.\allowbreak{}com\textgreater{}.\allowbreak{} Acesso em: 14 jan. 2022 (Adaptação).\end{flushright}
+
+Uma criança de 8 anos decidiu participar da brincadeira. Dessa maneira, a quantidade de casas em que ela deve pisar, para ganhar o jogo, é exatamente igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3.
+  \item 4.
+  \item 5.
+  \item 6.
+  \item 7.
+\end{enumerate}
+\label{qe17}
+\end{blocoquestao}
+
+% ===== Questão 18 - [Bernoulli/07/2025] - Questão 146 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q146/07/2025]}}\label{qs18}
+Um farmacêutico possui, em grandes quantidades, frascos com as capacidades dadas pela tabela a seguir:
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Frasco} & \textbf{Capacidade em mL} \\ \hline
+I & 30 \\ \hline
+II & 35 \\ \hline
+III & 40 \\ \hline
+IV & 45 \\ \hline
+V & 50 \\ \hline
+\end{tabular}
+\end{center}
+
+No período de compras, o encarregado comprou uma embalagem contendo 14{,}08 litros de um determinado medicamento. Foi definido que todo o medicamento seria distribuído em um único modelo (ou I, ou II, ou III, ou IV, ou V), devendo encher cada frasco por completo.
+
+A embalagem que o farmacêutico deve usar para satisfazer a condição descrita é
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe18}
+\end{blocoquestao}
+
+% ===== Questão 19 - [Bernoulli/07/2025] - Questão 160 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q160/07/2025]}}\label{qs19}
+Na linha de produção de uma determinada fábrica, as peças são acondicionadas em lotes padronizados de 12 unidades cada. Para controle de qualidade, ao final de cada turno, retira-se uma amostra de cada máquina, que pode variar de 1 a 11 unidades produzidas durante esse período. Enquanto os testes estão sendo feitos, as demais peças ficam armazenadas na sala de preparação para a pintura. Sabe-se que as peças são produzidas de 12 em 12 unidades. A tabela a seguir apresenta as quantidades de peças produzidas por cada máquina no turno vespertino que se encontram na sala de preparação.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Máquina} & \textbf{I} & \textbf{II} & \textbf{III} & \textbf{IV} & \textbf{V} \\ \hline
+Quantidade de peças na sala de preparação & 4\,610 & 4\,641 & 4\,673 & 4\,705 & 4\,736 \\ \hline
+\end{tabular}
+\end{center}
+
+Em qual das máquinas foi retirada a menor quantidade de peças para o controle de qualidade?
+
+\begin{enumerate}[label=\Alph*)]
+  \item I
+  \item II
+  \item III
+  \item IV
+  \item V
+\end{enumerate}
+\label{qe19}
+\end{blocoquestao}
+
+% ===== Questão 20 - [Bernoulli/08/2025] - Questão 141 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q141/08/2025]}}\label{qs20}
+Em uma granja, os ovos são organizados em caixas contendo 12 pentes de 30 ovos em cada para o transporte aos clientes. Como forma de padronização, o proprietário estipulou que o transporte seria feito no final de cada dia com a capacidade máxima de ovos em cada caixa. Caso não fosse possível completar alguma caixa, os ovos restantes seriam guardados para o dia seguinte. O quadro a seguir apresenta a quantidade de ovos produzidos a cada um dos cinco dias úteis da semana:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Dia} & \textbf{Segunda} & \textbf{Terça} & \textbf{Quarta} & \textbf{Quinta} & \textbf{Sexta} \\ \hline
+Quantidade de ovos produzidos & 4\,370 & 4\,120 & 4\,990 & 4\,600 & 4\,850 \\ \hline
+\end{tabular}
+\end{center}
+
+Quantas caixas completas foram transportadas ao todo de segunda a sexta-feira?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 60
+  \item 61
+  \item 62
+  \item 63
+  \item 64
+\end{enumerate}
+\label{qe20}
+\end{blocoquestao}
+
+% ===== Questão 21 - [Poliedro/01/2025] - Questão 173 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q173/01/2025]}}\label{qs21}
+O código de barras é um código numérico de 13 algarismos em que o último algarismo é utilizado como dígito verificador. Para obter esse dígito, os 12 primeiros algarismos do código são multiplicados alternadamente por 1 (algarismos de posição ímpar) e por 3 (algarismos de posição par). Os produtos obtidos são somados, e o resultado dessa soma é subtraído do próximo valor múltiplo de 10 que o supera. A diferença calculada representa o dígito verificador. Caso a soma dos produtos resulte em um múltiplo de 10, o dígito verificador é 0.
+
+Na sequência 5839017N6448–8, que corresponde a um código de barras, N é um algarismo do sistema de numeração decimal e o último algarismo, separado dos demais, é o dígito verificador.
+
+O valor de N é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 5.
+  \item 7.
+  \item 8.
+  \item 9.
+\end{enumerate}
+\label{qe21}
+\end{blocoquestao}
+
+% ===== Questão 22 - [Poliedro/02/2025] - Questão 176 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q176/02/2025]}}\label{qs22}
+Para abrir uma conta em um banco, uma pessoa precisou criar uma senha de quatro dígitos. Como a senha criada nunca havia sido utilizada antes por essa pessoa, ela encontrou uma maneira segura de recordar os números em caso de esquecimento. Para tanto, essa pessoa salvou no celular um código de oito dígitos que, para iniciar a decodificação, deve ser separado em pares de dígitos consecutivos (o 1$^{o}$ seguido pelo 2$^{o}$, o 3$^{o}$ seguido pelo 4$^{o}$, e assim por diante, sendo essa ordem considerada da esquerda para a direita). Depois, cada um dos quatro números de dois algarismos gerados dessa separação é dividido por seis. Os restos dessas divisões representam os dígitos da senha bancária. Para se obter a senha exata, basta dispor os restos de acordo com a posição que o dividendo da respectiva divisão ocupa no código de oito dígitos.
+
+Considere que o código anotado pela pessoa no celular foi 31275646.
+
+A senha bancária codificada por ela é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1324.
+  \item 4231.
+  \item 4501.
+  \item 5497.
+  \item 7945.
+\end{enumerate}
+\label{qe22}
+\end{blocoquestao}
+
+% ===== Questão 23 - [Bernoulli/02/2024] - Questão 161 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q161/02/2024]}}\label{qs23}
+Uma instituição de caridade recebeu, por meio de doações, 1\,232 caixas idênticas de leite, que serão destinadas a algumas creches do município. Essa instituição quer distribuir as caixas de forma que todas as creches escolhidas recebam a mesma quantidade de leite. Para tanto, a instituição verificou de quantas maneiras ela poderia realizar a distribuição das caixas recebidas, seguindo o critério da divisão em partes iguais.
+
+O total de maneiras distintas que a instituição de caridade pode fazer a distribuição das caixas de leite é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6.
+  \item 8.
+  \item 10.
+  \item 14.
+  \item 20.
+\end{enumerate}
+\label{qe23}
+\end{blocoquestao}
+
+% ===== Questão 24 - [Bernoulli/03/2024] - Questão 138 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q138/03/2024]}}\label{qs24}
+Na festa de confraternização de uma empresa, compareceram 75 funcionários. Sabe-se que a quantidade de mulheres que participaram desse evento é um múltiplo de 13 e a quantidade de homens que foram a essa confraternização é um múltiplo de 9.
+
+Dessa maneira, as quantidades de mulheres e de homens que participaram desse evento da empresa foram, respectivamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 13 e 62.
+  \item 26 e 49.
+  \item 39 e 36.
+  \item 52 e 18.
+  \item 65 e 9.
+\end{enumerate}
+\label{qe24}
+\end{blocoquestao}
+
+% ===== Questão 25 - [Bernoulli/03/2024] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q145/03/2024]}}\label{qs25}
+Em Matemática, um número perfeito é um número natural para o qual a soma de todos os seus divisores naturais próprios (excluindo-o) é igual ao próprio número. Por exemplo, 6 é perfeito, pois 6 = 1 + 2 + 3.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://pt.wikipedia.org\textgreater{}. Acesso em: 30 dez. 2021 (Adaptação).\end{flushright}
+
+Para aplicar o conceito de número perfeito, uma professora solicitou que cinco alunos escrevessem, em uma tabela na lousa, um número perfeito. A tabela com os números informados é vista a seguir:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Aluno I} & \textbf{Aluno II} & \textbf{Aluno III} & \textbf{Aluno IV} & \textbf{Aluno V} \\ \hline
+24 & 27 & 28 & 15 & 45 \\ \hline
+\end{tabular}
+\end{center}
+
+O aluno que informou corretamente um número perfeito foi o
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe25}
+\end{blocoquestao}
+
+% ===== Questão 26 - [Bernoulli/03/2024] - Questão 161 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q161/03/2024]}}\label{qs26}
+Lorena criou uma senha para seu e-mail e, para anotá-la de modo que não a esquecesse, mas com segurança, ela escreveu em uma folha de papel algumas características da parte numérica dessa senha:
+
+\begin{itemize}
+  \item A parte numérica da senha do e-mail é um número de 4 algarismos;
+  \item Esse número de 4 algarismos é divisível por 4, por 5 e por 9;
+  \item Da esquerda para a direita, o primeiro algarismo dessa senha é antecessor do segundo e o segundo algarismo é antecessor do terceiro.
+\end{itemize}
+
+O provedor de e-mail que Lorena utiliza, no entanto, numa rotina de segurança, solicitou que a senha fosse modificada. Lorena, então, criou outra senha, agora usando cinco algarismos para a parte numérica. Sabe-se que o número que forma a nova senha escolhida por Lorena é o primeiro número divisível por 8 que é maior que o quíntuplo do número que formava a senha anterior.
+
+Com base nas informações apresentadas, essa nova senha é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 11700.
+  \item 11704.
+  \item 11720.
+  \item 22950.
+  \item 22952.
+\end{enumerate}
+\label{qe26}
+\end{blocoquestao}
+
+% ===== Questão 27 - [Bernoulli/03/2024] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q177/03/2024]}}\label{qs27}
+Para monitorar o acesso e a navegação dos usuários de um banco digital, uma empresa de segurança virtual adota diversos critérios. Um deles consiste em gerar duas letras de acesso a partir de uma senha numérica de seis dígitos, definida pelo cliente. Tais letras são informadas automaticamente a partir de um algoritmo composto pelos seguintes procedimentos:
+
+I. Respeitando a ordem dos dígitos definidos, obtêm-se três números. Por exemplo, para a senha 250412, consideram-se os números 25, 04 e 12.
+
+II. Calcula-se o produto dos três números obtidos.
+
+III. Divide-se o produto anterior por 8, atribuindo ao resto da divisão a primeira letra de acesso, segundo a correspondência mostrada na tabela a seguir:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|}
+\hline
+\textbf{Resto} & \textbf{0} & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} \\ \hline
+Letra & A & B & C & D & E & F & G & H \\ \hline
+\end{tabular}
+\end{center}
+
+IV. Divide-se o quociente da primeira divisão por 8, atribuindo ao resto da nova divisão a segunda letra de acesso, também segundo a correspondência da tabela anterior.
+
+Conforme esses procedimentos, ao cadastrar a senha 100283, as letras de acesso geradas para esse usuário são, nessa ordem,
+
+\begin{enumerate}[label=\Alph*)]
+  \item D e E.
+  \item E e D.
+  \item E e H.
+  \item G e D.
+  \item H e E.
+\end{enumerate}
+\label{qe27}
+\end{blocoquestao}
+
+% ===== Questão 28 - [Bernoulli/04/2024] - Questão 178 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q178/04/2024]}}\label{qs28}
+Em homenagem ao Mês da História Negra, em fevereiro de 2014, e ao ex-presidente da África do Sul Nelson Mandela, que havia falecido no ano anterior, estudantes da Rice University, nos Estados Unidos, criaram um mosaico da imagem de Mandela com o uso de 600 cubos mágicos de 1 cm$^{3}$. A obra esteve exposta no prédio de Pesquisa em Biociência da universidade e a vista de cima pode ser observada na imagem a seguir:
+
+\begin{center}
+  \includegraphics[width=8.3cm]{figuras/Bernoulli-04-2024-q178-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.guiadoscuriosos.com.br\textgreater{}. Acesso em: 27 jan. 2022 (Adaptação).\end{flushright}
+
+O mosaico construído pelos estudantes da Rice University tinha o formato retangular, e estimou-se que a área da vista de cima era de 600 cm$^{2}$.
+
+Dessa maneira, para um mosaico com a mesma quantidade de cubos de 1 cm$^{3}$ e a mesma área da vista de cima do mosaico criado pelos estudantes da Rice University, a quantidade máxima de possíveis medidas distintas para os lados desse mosaico é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12.
+  \item 24.
+  \item 30.
+  \item 60.
+  \item 75.
+\end{enumerate}
+\label{qe28}
+\end{blocoquestao}
+
+% ===== Questão 29 - [Bernoulli/05/2024] - Questão 160 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q160/05/2024]}}\label{qs29}
+Um escritório de advocacia tem uma demanda de 60 processos em aberto que precisam ser divididos entre alguns dos seus advogados associados. Sabe-se que a quantidade de advogados associados é maior que 60. Os processos serão distribuídos de forma que não fiquem todos com um só advogado e que cada advogado escolhido receba exatamente o mesmo número de processos que os outros.
+
+A quantidade de maneiras distintas que essa divisão de processos poderá ser realizada é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4.
+  \item 6.
+  \item 10.
+  \item 11.
+  \item 12.
+\end{enumerate}
+\label{qe29}
+\end{blocoquestao}
+
+% ===== Questão 30 - [Bernoulli/05/2024] - Questão 161 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q161/05/2024]}}\label{qs30}
+O Crivo de Eratóstenes é um algoritmo e um método simples e prático para encontrar números primos até um certo valor limite. Para exemplificá-lo, vamos determinar a lista de números primos entre 1 e 60 seguindo os passos:
+
+I. Inicialmente, determina-se o maior número desse intervalo a ser checado. Esse número corresponde à raiz quadrada
+
+do valor limite, arredondado para baixo. No caso, o valor limite é 60, e a raiz de 60, arredondada para baixo, é 7.
+
+Ou seja, 7 será o último número desse intervalo a ser testado;
+
+II. Crie uma lista de todos os números inteiros de 2 até 60, como na figura;
+
+III. Encontre o primeiro número primo da lista, no caso, 2;
+
+IV. Risque na lista todos os múltiplos de 2 (exceto ele próprio) até 60;
+
+V. O próximo número da lista após o 2 que não foi riscado é primo, no caso, 3. Repita o procedimento riscando os
+
+múltiplos de 3;
+
+VI. O próximo número da lista após o 3 que não foi riscado é primo, no caso, 5. Repita o procedimento riscando os
+
+múltiplos de 5;
+
+VII. O próximo número da lista após o 5 que não foi riscado é primo, no caso, 7. Repita o procedimento riscando os
+
+múltiplos de 7;
+
+VIII. Como, pelo passo I, 7 é o último número a ser checado, os números que não foram riscados são os primos entre
+
+1 e 60.
+
+A imagem a seguir mostra o Crivo de Eratóstenes ao final do passo IV.
+
+\begin{center}
+  \includegraphics[width=9.2cm]{figuras/Bernoulli-05-2024-q161-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://pt.wikipedia.org\textgreater{}. Acesso em: 30 dez. 2021 (Adaptação).\end{flushright}
+
+Finalizando o Crivo de Eratóstenes apresentado, a quantidade de números primos entre 1 e 60 é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4.
+  \item 7.
+  \item 13.
+  \item 16.
+  \item 17.
+\end{enumerate}
+\label{qe30}
+\end{blocoquestao}
+
+% ===== Questão 31 - [Poliedro/04/2024] - Questão 153 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q153/04/2024]}}\label{qs31}
+A maratona é a prova mais tradicional dos Jogos Olímpicos e consiste em uma corrida de longa distância com 42\,195 m de extensão.
+
+Durante uma maratona, um corredor foi monitorado de maneira remota a cada 450 m percorridos, com o objetivo de coletar dados sobre batimentos cardíacos e gasto calórico. Sabe-se que ele conseguiu completar a prova. O número de vezes que esse corredor foi monitorado do décimo quilômetro ao trigésimo quilômetro da maratona é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 22.
+  \item 42.
+  \item 43.
+  \item 44.
+  \item 66.
+\end{enumerate}
+\label{qe31}
+\end{blocoquestao}
+
+% ===== Questão 32 - [Poliedro/01/2024] - Questão 173 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q173/01/2024]}}\label{qs32}
+Os correntistas de determinado banco são identificados por meio do número de suas respectivas contas, o qual é composto de cinco algarismos. Depois desse número, há ainda o dígito verificador (DV), que aparece separadamente e é obtido por meio de parâmetros matemáticos dessa instituição. O DV tem a função de autenticar os dados da conta fornecidos em transações financeiras, o que ajuda a evitar fraudes.
+
+Nesse banco, para se definir o DV da conta de um cliente, multiplicam-se os algarismos diferentes de zero que formam o número da conta, divide-se o resultado obtido por 11 e subtrai-se o resto dessa divisão de 11, de modo a obter um valor de 1 a 10. Se a diferença calculada estiver no intervalo de 1 até 9, adota-se esse valor como DV. Porém, se a diferença for igual a 10, utiliza-se a letra X como DV.
+
+O quadro a seguir mostra o número das contas de quatro correntistas desse banco, sem o DV.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Correntista} & \textbf{Número da conta} \\ \hline
+A & 21074 \\ \hline
+B & 44568 \\ \hline
+C & 65816 \\ \hline
+D & 72603 \\ \hline
+\end{tabular}
+\end{center}
+
+O DV do número da conta de qual(is) correntista(s) é representado pela letra X?
+
+\begin{enumerate}[label=\Alph*)]
+  \item Somente A
+  \item Somente B
+  \item Somente C
+  \item Somente A e B
+  \item Somente C e D
+\end{enumerate}
+\label{qe32}
+\end{blocoquestao}
+
+% ===== Questão 33 - [Poliedro/05/2024] - Questão 149 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q149/05/2024]}}\label{qs33}
+Um grupo de estudantes foi acompanhado por um guia turístico em uma visita a um parque de diversões durante uma excursão. No traslado do hotel em que estavam hospedados para o parque, o guia não conseguiu contar todos os integrantes do grupo de excursionistas; porém, ele sabia que o número exato era maior do que 130 e menor do que 200 integrantes. Na primeira atração do parque, o guia reparou que, para dividir a turma em oito grupos iguais, sete pessoas ficaram sem grupo. Já na segunda atração, para dividir a turma em cinco grupos iguais, novamente sete pessoas ficaram sem grupo.
+
+A quantidade de pessoas nesse grupo de estudantes é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 153.
+  \item 160.
+  \item 163.
+  \item 167.
+  \item 177.
+\end{enumerate}
+\label{qe33}
+\end{blocoquestao}
+
+% ===== Questão 34 - [Poliedro/05/2024] - Questão 164 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q164/05/2024]}}\label{qs34}
+\begin{center}\textbf{O operador módulo: resto da divisão}\end{center}
+
+Na maioria das linguagens de programação, o operador módulo é representado pelo caractere \%. Sua função é a de retornar o resto da divisão envolvendo dois números inteiros, de modo que a\%b indica o resto da divisão de a por b, nessa ordem.
+
+\begin{flushright}\footnotesize Disponível em: http://www.alfamidia.com.br. Acesso em: 27 mar. 2024 (adaptado).\end{flushright}
+
+Considere a expressão composta de operador módulo x\%y, em que x e y são números naturais, com x > y.
+
+O maior resultado da expressão indicada é dado por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item x
+  \item y
+  \item x – 1
+  \item y – 1
+  \item x – y
+\end{enumerate}
+\label{qe34}
+\end{blocoquestao}
+
+% ===== Questão 35 - [Poliedro/02/2024] - Questão 152 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q152/02/2024]}}\label{qs35}
+Durante uma consulta no pronto-atendimento de um hospital, uma pessoa retirou uma senha na entrada do estabelecimento para aguardar o seu número ser chamado na recepção. Por gostar muito de Matemática, ela notou que o número formado pela senha era divisível por 4, 7 e 9. Além disso, como a sala de espera estava cheia, a pessoa decidiu passar o tempo jogando palavras cruzadas. Algum tempo depois, a tinta da caneta utilizada no jogo vazou, e, sem querer, a senha do hospital ficou com uma mancha sobre os dois algarismos centrais, como mostra a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=6.1cm]{figuras/Poliedro-02-2024-q152-enunciado.png}
+\end{center}
+
+Apesar de não se lembrar com certeza dos algarismos cobertos pela tinta, com base na observação que ela havia feito sobre a divisibilidade do número representado no papel, essa pessoa concluiu que a senha correta é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1872.
+  \item 1512.
+  \item 1332.
+  \item 1152.
+  \item 1092.
+\end{enumerate}
+\label{qe35}
+\end{blocoquestao}
+
+% ===== Questão 36 - [Poliedro/02/2024] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q163/02/2024]}}\label{qs36}
+Em comemoração aos 23 anos de fundação, uma rede de cinemas decidiu lançar uma promoção válida ao longo de 2024. De acordo com essa promoção, se o número correspondente ao mês vigente for divisível por 2, qualquer ingresso terá 23\% de desconto no dia 2 desse mês. Além disso, se o número correspondente ao mês vigente for divisível por 3, qualquer ingresso terá 23\% de desconto no dia 3 desse mês. Por exemplo, o mês de junho corresponde ao número 6, que é divisível por 2 e por 3; logo, nos dias 2 e 3 de junho, os ingressos nessa rede de cinemas serão vendidos com 23\% de desconto.
+
+Considere uma pessoa que, a fim de economizar com os ingressos de cinema em 2024, decidiu frequentar essa rede de cinemas apenas nos dias de promoção.
+
+O número de dias que essa pessoa vai ao cinema em 2024 é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 24.
+  \item 10.
+  \item 8.
+  \item 6.
+  \item 4.
+\end{enumerate}
+\label{qe36}
+\end{blocoquestao}
+
+% ===== Questão 37 - [Poliedro/02/2024] - Questão 168 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q168/02/2024]}}\label{qs37}
+Quando se trata do registro civil (RG), cada Estado padroniza os números como bem entender. A maioria usa um modelo de sete números - seria algo como 1.234.567. […] Já São Paulo e Rio de Janeiro adotaram oito números mais o “dígito verificador” (12.345.678-1). O dígito, aliás, é o resultado de uma sequência enorme de multiplicações e divisões dos números do seu RG. Dessa forma, qualquer sistema automatizado vai saber se você está ou não inventando um número a esmo, sem ter de consultar uma base de dados. Engenhoso.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://vocesa.abril.com.br\textgreater{}. Acesso em: 30 out. 2023. (Adaptado)\end{flushright}
+
+Nos estados de São Paulo e do Rio de Janeiro, o RG é composto de nove dígitos no formato $X_{1}X_{2}.X_{3}X_{4}X_{5}.X_{6}X_{7}X_{8}\text{-}Y$, em que Y representa o dígito verificador (DV). O DV corresponde ao resto da divisão $\dfrac{9 \cdot X_{1} + 8 \cdot X_{2} + 7 \cdot X_{3} + 6 \cdot X_{4} + 5 \cdot X_{5} + 4 \cdot X_{6} + 3 \cdot X_{7} + 2 \cdot X_{8}}{11}$; porém, caso o resto obtido seja 10, o número de RG deve apresentar um “X” como DV.
+
+Considere que os oito primeiros dígitos de um RG emitido em São Paulo sejam formados pela sequência 33.431.789.
+
+Qual é o dígito verificador desse documento?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0
+  \item 4
+  \item 5
+  \item 7
+  \item X
+\end{enumerate}
+\label{qe37}
+\end{blocoquestao}
+
+% ===== Questão 38 - [Bernoulli/07/2024] - Questão 142 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q142/07/2024]}}\label{qs38}
+Em uma determinada indústria, os testes de qualidade são realizados em lotes de 48 peças, de modo que se retira a última peça de cada lote para verificação. Nesse local, em condições normais, cada peça é identificada com um rótulo composto por uma letra do alfabeto na ordem usual (que indica o lote) seguida do número da peça naquele lote em ordem crescente. Por exemplo, a peça B01 é a primeira do segundo lote. Além disso, as peças produzidas em determinado dia, ao passarem por um sensor no final da esteira são numeradas de 1 a n, sendo n um número natural, e indicadas na tela de controle do operador como apresentado a seguir:
+
+\begin{center}
+  \includegraphics[width=13.9cm]{figuras/Bernoulli-07-2024-q142-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://br.freepik.com\textgreater{}. Acesso em: 24 maio 2024 (Adaptação).\end{flushright}
+
+Devido a uma falha no equipamento de inserção dos rótulos em certo dia, as letras foram mantidas, porém, os algarismos passaram a ser os dois últimos da tela de controle em vez da numeração da peça em cada lote. Sabe-se que, nesse dia, foram produzidas 540 peças, e que o operador retirou as peças corretamente, apesar de a identificação do rótulo estar errada.
+
+Com base nas informações apresentadas, com a falha, a última peça retirada para verificação naquele dia estava rotulada como
+
+\begin{enumerate}[label=\Alph*)]
+  \item K28.
+  \item K40.
+  \item K60.
+  \item L12.
+  \item L48.
+\end{enumerate}
+\label{qe38}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 39 - [Bernoulli/01/2023] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q150/01/2023]}}\label{qs39}
+A produção de leite deve ser fiscalizada a fim de evitar adulterações, tais como adição de água, conservantes e neutralizantes. Em uma determinada empresa, são realizados testes com o intuito de verificar a qualidade do leite entregue pelos produtores. No regime atual, para o tipo de teste realizado, são necessárias 3 máquinas de mesmo modelo e rendimento para examinar 360 amostras em um período de análise de 40 minutos. Como irá duplicar a quantidade de amostras analisadas, essa empresa precisará adquirir mais uma máquina de mesmo modelo, de maneira que o período de análise para a realização do teste será alterado.
+
+A tabela a seguir apresenta o tempo necessário, em minuto, para a realização de cinco tipos de teste diferentes (I a V):
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Tipo de teste} & \textbf{I} & \textbf{II} & \textbf{III} & \textbf{IV} & \textbf{V} \\ \hline
+Período de análise (min) & 15 & 20 & 60 & 80 & 107 \\ \hline
+\end{tabular}
+\end{center}
+
+Dessa maneira, a empresa em questão realizará, após a duplicação das amostras de leite, o tipo de teste
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe39}
+\end{blocoquestao}
+
+% ===== Questão 40 - [Bernoulli/03/2023] - Questão 165 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q165/03/2023]}}\label{qs40}
+No tratamento de bezerros com desidratação, pode-se recorrer a um soro caseiro composto pela mistura de água, bicarbonato de sódio, cloreto de potássio, sal comum e glicose de milho. A quantidade de cada um desses ingredientes para o soro está apresentada a seguir:
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Ingrediente} & \textbf{Quantidade} \\ \hline
+Água & 4 litros \\ \hline
+Bicarbonato de sódio & 16 gramas \\ \hline
+Cloreto de potássio & 4 gramas \\ \hline
+Sal comum & 20 gramas \\ \hline
+Glicose de milho & 80 gramas \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://rehagro.com.br\textgreater{}. Acesso em: 16 jan. 2023 (Adaptação).\end{flushright}
+
+Antes de ser colocada na água, a glicose de milho não pode ser misturada com os demais ingredientes, devendo ser armazenada separadamente, assim como a água. No entanto, os outros três itens podem ser colocados em um mesmo pacote.
+
+Um produtor rural está preparando o soro dos bezerros e anotou em uma ficha a massa total exata, em gramas, do pacote em que estão armazenados esses três itens juntos, na proporção correta do soro. Sabe-se que há entre 1\,000 g e 2\,000 g no pacote, mas os primeiros algarismos da medida foram rasurados, restando apenas os dois últimos algarismos, sendo o último deles, zero unidades.
+
+A partir das informações apresentadas, o outro algarismo visível é
+
+\begin{enumerate}[label=\Alph*)]
+  \item múltiplo de 2.
+  \item múltiplo de 3.
+  \item múltiplo de 5.
+  \item divisível por 8.
+  \item divisível por 10.
+\end{enumerate}
+\label{qe40}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 41 - [Bernoulli/06/2023] - Questão 140 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q140/06/2023]}}\label{qs41}
+Um professor pretende realizar uma atividade em sua classe de 72 alunos. Para isso, primeiro decidiu dividir essa turma em grupos com a mesma quantidade de alunos por grupo. Ele descartou as opções de todos os alunos no mesmo grupo e de um aluno por grupo. Em seguida, ele precisa decidir qual será o número inteiro de integrantes por grupo.
+
+O total de opções que o professor tem para tomar essa decisão é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2.
+  \item 6.
+  \item 10.
+  \item 12.
+  \item 36.
+\end{enumerate}
+\label{qe41}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 42 - [Poliedro/02/2023] - Questão 152 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q152/02/2023]}}\label{qs42}
+Seja MCDU a senha bancária de quatro dígitos usada por uma pessoa. Sabe-se que o algarismo:
+
+\begin{itemize}
+  \item M é o algarismo das unidades na soma do dia e do mês de seu nascimento;
+  \item C é o algarismo das dezenas na soma dos algarismos do ano de seu nascimento;
+  \item U é o algarismo das unidades na soma dos algarismos do ano de seu nascimento.
+\end{itemize}
+
+Sabe-se ainda que o número representado por MCDU é divisível por 13 e que essa pessoa nasceu no dia 6 de agosto de 1992.
+
+Com base nessas informações, a senha MCDU é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1251.
+  \item 1261.
+  \item 4121.
+  \item 4221.
+  \item 4251.
+\end{enumerate}
+\label{qe42}
+\end{blocoquestao}
+
+% ===== Questão 43 - [Bernoulli/02/2022] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q145/02/2022]}}\label{qs43}
+Um pesquisador criou um sistema para criptografar alguns dados de uma pesquisa. Nesse sistema, ele escolhia dois números primos que representavam alguns dados, os multiplicava e substituía os dados por esse produto. Um dos números primos ele registrava como chave pública e o outro número primo não era registrado, sendo a chave privada. Por exemplo, em parte dessa pesquisa foram usados os números primos 37 e 73, que foram substituídos pelo pesquisador pelo número 2\,701, que é o produto entre esses primos. Ele registrou 37 como chave pública, logo 73 é a chave privada dessa criptografia.
+
+Considerando essas informações, se dois números primos dessa pesquisa foram substituídos pelo número 2\,035\,153, sendo a chave pública 2\,017, qual a chave privada que decodifica esses números?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1\,001
+  \item 1\,009
+  \item 1\,013
+  \item 1\,019
+  \item 1\,021
+\end{enumerate}
+\label{qe43}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 44 - [Bernoulli/04/2022] - Questão 146 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q146/04/2022]}}\label{qs44}
+O cosplayer é uma pessoa que se fantasia de determinado personagem, por exemplo, de quadrinhos e filmes. Em um evento de tecnologia, o número de inscrição do cosplayer concedia ao participante um tipo de brinde promocional de acordo com a tabela a seguir:
+
+\begin{center}
+{\small\setlength{\tabcolsep}{3pt}\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+\hline
+\textbf{Nº de inscrição} & \textbf{Divisível por 15} & \textbf{Divisível por 20} & \textbf{Divisível por 30} & \textbf{Divisível por 50} & \textbf{Divisível por 80} \\ \hline
+Brinde (1 unidade) & Adesivo & Chaveiro & Caneca & Revista & Camisa \\ \hline
+\end{tabularx}}
+\end{center}
+
+Caso o número de inscrição do participante fosse divisível por mais de um dos números informados, ele ganharia todos os brindes correspondentes. Segundo os organizadores do evento, foram realizadas 2\,600 inscrições de cosplayer para esse evento.
+
+Nessas condições, o último cosplayer que se inscreveu para esse evento recebeu de brinde
+
+\begin{enumerate}[label=\Alph*)]
+  \item adesivo e chaveiro.
+  \item chaveiro e revista.
+  \item caneca e adesivo.
+  \item camisa e caneca.
+  \item revista e camisa.
+\end{enumerate}
+\label{qe44}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 45 - [Bernoulli/04/2022] - Questão 169 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q169/04/2022]}}\label{qs45}
+O Fantan é um jogo que surgiu na China e é muito popular na Coreia. Ele pode ser jogado com 2, 3 ou 4 jogadores. As regras do jogo são as seguintes:
+
+\begin{itemize}
+  \item Cada jogador deve receber 20 fichas e apostar uma quantidade de fichas em uma casa escolhida (1, 2, 3 ou 4). Dois jogadores não podem apostar em uma mesma casa na mesma rodada;
+  \item O jogador da vez apanha um punhado de feijões e joga no tabuleiro. Os grãos precisam ser agrupados de quatro em quatro. O número de feijões que sobram (1, 2, 3 ou 4) indica a casa do tabuleiro que é a vencedora da rodada;
+  \item Quem apostou nessa casa ganha as fichas do adversário.
+\end{itemize}
+
+\begin{center}
+  \includegraphics[width=10.0cm]{figuras/Bernoulli-04-2022-q169-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.muralzinhodeideias.com.br\textgreater{}. Acesso em: 17 mar. 2022.\end{flushright}
+
+Na primeira rodada, a quantidade de grãos de feijão esteve entre 124 e 134. Sabe-se que o vencedor apostou na casa 3 e que a quantidade de feijões contados era a maior possível no intervalo dado que poderia estar nessa casa.
+
+Dessa maneira, a quantidade de feijões nessa rodada foi igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 130.
+  \item 131.
+  \item 132.
+  \item 133.
+  \item 134.
+\end{enumerate}
+\label{qe45}
+\end{blocoquestao}
+
+% ===== Questão 46 - [Somos/04/2022] - Questão 140 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q140/04/2022]}}\label{qs46}
+Para auxiliar em uma viagem de alunos para a Olimpíada Internacional de Matemática, uma rede de escolas realizou o sorteio de uma rifa. Os números da rifa variavam de 1\,001 a 9\,000 e todos foram vendidos, sendo um para uma única pessoa. No dia do sorteio, os professores procederam de uma forma diferente: selecionaram todos os números primos de 2 até 9\,000 em um programa de computador e sortearam um número a cada rodada, de modo que as rifas múltiplas do número sorteado passavam para a rodada seguinte. Por exemplo, caso o número 2 fosse sorteado, todos as rifas pares passariam para a próxima rodada, e as rifas ímpares seriam eliminadas. Esse processo continuaria até que sobrasse um único número de rifa.
+
+Se o primeiro número sorteado foi 991, quantas pessoas passaram para a segunda rodada do sorteio?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4
+  \item 7
+  \item 8
+  \item 9
+  \item 10
+\end{enumerate}
+\label{qe46}
+\end{blocoquestao}
+
+% ===== Questão 47 - [Bernoulli/01/2021] - Questão 169 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q169/01/2021]}}\label{qs47}
+\begin{center}\textbf{Desenho de gato com 37 metros de comprimento e 2 mil anos é descoberto em deserto no Peru}\end{center}
+
+O desenho de um gato gigante em posição de descanso foi descoberto no deserto de Nazca, no Peru. A região, chamada de Linhas de Nazca e considerada como um patrimônio da humanidade pela Unesco, é conhecida por abrigar vários geoglifos (grandes desenhos feitos no solo) com mais de dois mil anos de idade.
+
+\begin{center}
+  \includegraphics[width=9cm]{figuras/Bernoulli-01-2021-q169-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: noticias.uol.com.br. Acesso em: 3 dez. 2020.\end{flushright}
+
+Duas pessoas, sem instrumentos de medidas, para confirmar o comprimento do geoglifo, resolveram andar ao longo dele. Ao dar um passo, uma das pessoas se desloca 74 cm, e a outra pessoa, 9{,}25 dm.
+
+Ao completar a caminhada ao longo dos 37 m, a soma dos passos das duas pessoas é um múltiplo de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3.
+  \item 4.
+  \item 7.
+  \item 13.
+  \item 17.
+\end{enumerate}
+\label{qe47}
+\end{blocoquestao}
+% ===== Questão 48 - [Bernoulli/Extra/2021] - Questão 141 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q141/Extra/2021]}}\label{qs48}
+No dia 27 de agosto, a consumidora Flávia Lambiasi lançou uma pergunta existente no subconsciente de pelo menos outras 64 pessoas (que compartilharam o \textit{post}), 1,600 que reagiram a ele e outras 275 que comentaram.
+
+A caçula da família queria saber o motivo de virem ``treze unidades em um pacote de \textit{nuggets}'', já que ``13 é um número primo e, portanto, só é possível dividir uma quantidade igual entre os consumidores se você estiver sozinho ou num bando de treze''. A cliente justificou sua dúvida explicando que é ``a irmã mais nova'', o que sempre a faz ficar com um a menos.
+
+A empresa dos \textit{nuggets} respondeu informando que eles são vendidos em pacotes contendo 299 g ou 713 g, e que a quantidade de \textit{nuggets} nos pacotes pode variar.
+
+\begin{flushright}\footnotesize Disponível em: <https://exame.com>. Acesso em: 28 abr. 2021 (Adaptação).\end{flushright}
+
+Supondo que a massa individual de cada um dos \textit{nuggets} é de 23 g, ao comprar o maior pacote de \textit{nuggets}, essa consumidora
+
+\begin{enumerate}[label=\Alph*)]
+  \item terá o mesmo problema, pois a quantidade de \textit{nuggets} no pacote é um número primo.
+  \item terá o mesmo problema, pois a quantidade de \textit{nuggets} no pacote é um número divisível por três.
+  \item terá o mesmo problema, pois a quantidade de \textit{nuggets} no pacote é um número divisível por cinco.
+  \item resolverá seu problema, uma vez que a quantidade de \textit{nuggets} no pacote é divisível por dois.
+  \item resolverá seu problema, uma vez que a quantidade de \textit{nuggets} no pacote divide a massa do pacote.
+\end{enumerate}
+\label{qe48}
+\end{blocoquestao}
+% ===== Questão 49 - [Poliedro/02/2021] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q148/02/2021]}}\label{qs49}
+\begin{center}\textbf{Jogo da fatoração 900}\end{center}
+
+O jogo da fatoração 900 pode ser jogado por até quatro jogadores, os quais são representados por pinos de cores distintas, inicialmente posicionados sobre o número 1 na região central do tabuleiro. Além do tabuleiro (cujas posições são identificadas pelos divisores inteiros positivos de 900) e dos pinos, o jogo conta ainda com um ``monte'' de 27 cartas embaralhadas: nove cartas com o número 2, nove cartas com o número 3 e nove cartas com o número 5. Na sua vez de jogar, o jogador retira uma carta do monte e decide se vai utilizá-la ou não para mover seu pino. Caso decida utilizar, a nova posição do seu pino no tabuleiro deve corresponder ao produto entre o valor da carta tirada e o valor da posição ocupada pelo pino naquele momento. Caso ele decida não utilizar, seu pino não se move, a carta retirada é descartada, e a vez passa para o jogador seguinte. O objetivo específico do jogo é fazer com que o pino se mova até alcançar a posição 900 do tabuleiro. O primeiro a ocupar essa posição vence o jogo. Para isso, os participantes deverão estar atentos às regras do jogo, formular estratégias e ter um pouco de sorte.
+
+\begin{center}
+  \includegraphics[width=6cm]{figuras/Poliedro-02-2021-q148-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: www.ufjf.br. Acesso em: 11 nov. 2020. (Adaptado)\end{flushright}
+
+Com base nas regras do jogo da fatoração 900, o menor número de cartas que um jogador deve retirar para vencer o jogo é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3.
+  \item 4.
+  \item 5.
+  \item 6.
+  \item 7.
+\end{enumerate}
+\label{qe49}
+\end{blocoquestao}
+% ===== Questão 50 - [Poliedro/05/2021] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q145/05/2021]}}\label{qs50}
+\begin{center}\textbf{Ano bissexto}\end{center}
+
+Ano bissexto é como se chama um ano em que um dia a mais é acrescido, ou seja, o ano bissexto conta com 366 dias, em vez de 365. Esse dia a mais é incluído para corrigir a discrepância existente entre o ano calendário e o ano de translação da Terra em volta do Sol (ano trópico).
+
+Utilizado em diversos países, o calendário gregoriano apresenta a inclusão desse dia extra no mês de fevereiro, como 29º dia, e é conhecido assim por ter sido determinado pelo papa Gregório XIII, que encomendou estudos para corrigir os erros de calendários anteriores e, além disso, definir regras mais precisas para o ano bissexto. As novas regras definiram que:
+\begin{itemize}
+\item anos múltiplos de 4 serão bissextos;
+\item anos múltiplos de 100 não serão bissextos;
+\item anos múltiplos de 400 serão bissextos;
+\item as últimas regras prevalecem sobre as primeiras.
+\end{itemize}
+
+\begin{flushright}\footnotesize Disponível em: https://www.estudopratico.com.br. Acesso em: 8 maio 2021. (Adaptado)\end{flushright}
+
+Considere que tais regras de definição dos anos bissextos sejam cumpridas nos próximos séculos. Assim, seja N o maior número de anos não bissextos consecutivos possível de ocorrer ao longo dos próximos 100 anos.
+
+Nessas condições, N é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3.
+  \item 4.
+  \item 6.
+  \item 7.
+  \item 8.
+\end{enumerate}
+\label{qe50}
+\end{blocoquestao}
+% ===== Questão 51 - [Poliedro/05/2021] - Questão 154 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q154/05/2021]}}\label{qs51}
+Em um jogo da liga municipal de futsal de uma cidade brasileira, um dos patrocinadores da competição fez o sorteio de um combo da sua rede de restaurantes. Para isso, utilizaram-se os números contidos nos ingressos de cada um dos torcedores presentes no ginásio. No jogo em questão, havia 100 torcedores nas arquibancadas, e os ingressos vendidos estavam numerados com os inteiros de 1 a 100.
+
+Dos ingressos vendidos, quantos têm um número com exatamente três divisores positivos?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4
+  \item 5
+  \item 9
+  \item 15
+  \item 33
+\end{enumerate}
+\label{qe51}
+\end{blocoquestao}
+% ===== Questão 52 - [Somos/06/2021] - Questão 139 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q139/06/2021]}}\label{qs52}
+Os códigos de barras nas embalagens de produtos auxiliam no momento da compra para serem registrados nos caixas. O código brasileiro tem 13 dígitos.
+
+Para encontrar o dígito verificador, deve-se considerar os 12 primeiros dígitos e fazer os seguintes cálculos:
+\begin{enumerate}[label=\Roman*.]
+  \item Adicionar os seis dígitos que ocupam as posições ímpares e multiplicar por 1;
+  \item Adicionar os seis dígitos que ocupam as posições pares e multiplicar por 3;
+  \item Adicionar os resultados I e II.
+  \item Se o valor encontrado em III for um múltiplo de 10, o dígito verificador é 0 (zero).
+\end{enumerate}
+
+Se o valor encontrado em III não for múltiplo de 10, deve-se determinar quanto falta para ser múltiplo de 10.
+
+Este valor que falta para completar o múltiplo de 10 é o dígito verificador.
+
+Uma embalagem de certo produto está amassada e esconde o sétimo dígito.
+\begin{center}\textbf{789600\_805077}\end{center}
+
+O sétimo dígito é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 3.
+  \item 5.
+  \item 6.
+  \item 7.
+\end{enumerate}
+\label{qe52}
+\end{blocoquestao}
+% ===== Questão 53 - [Bernoulli/03/2020] - Questão 167 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q167/03/2020]}}\label{qs53}
+Marcos e Paulo são dois jovens que têm vários interesses em comum, entre eles a Matemática. Um dia, Paulo chamou Marcos para ir à sua casa a fim de que os dois jogassem uma partida de futebol no \textit{videogame}. Marcos se lembrava apenas do nome da rua em que Paulo morava, e, por isso, mandou uma mensagem perguntando a Paulo qual era o número de sua casa. Paulo, testando o conhecimento matemático de seu amigo, respondeu à indagação de Marcos por meio da seguinte mensagem: ``Só pessoas inteligentes podem adentrar a minha residência. Por isso, digo-lhe: o número da minha casa é o menor natural maior que 400 que tem exatamente três divisores positivos''.
+
+Marcos concluiu corretamente que o número da casa de João é aquele cuja soma dos algarismos é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10.
+  \item 11.
+  \item 12.
+  \item 13.
+  \item 16.
+\end{enumerate}
+\label{qe53}
+\end{blocoquestao}
+% ===== Questão 54 - [Bernoulli/04/2020] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q148/04/2020]}}\label{qs54}
+Uma fábrica de papéis faz a distribuição de papéis-toalha em três embalagens de tipos diferentes x, y e z, que comportam quantidades diferentes de rolos iguais de papéis-toalha. Um supermercado fez um pedido de 768 embalagens dessa fábrica, sendo que a quantidade de embalagens do tipo x deveria ser o triplo da quantidade de embalagens do tipo z, e a quantidade de embalagens do tipo y deveria ser o dobro da quantidade de embalagens do tipo z.
+
+Sabendo que a quantidade de rolos que a embalagem do tipo x comporta é o menor divisor, de dois algarismos, da quantidade das embalagens desse tipo comprada pelo supermercado, a quantidade de rolos de papéis-toalha que cabem na embalagem do tipo x é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10
+  \item 12
+  \item 14
+  \item 16
+  \item 18
+\end{enumerate}
+\label{qe54}
+\end{blocoquestao}
+% ===== Questão 55 - [Bernoulli/05/2020] - Questão 149 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q149/05/2020]}}\label{qs55}
+Para complementar a renda, destinada a um baile de formatura, os alunos de uma turma tiveram de vender uma rifa. Cada aluno ficou responsável pela venda de 10 bilhetes, todos numerados. Carolina ficou com os bilhetes numerados na sequência de 19,801 a 19,810.
+
+Antes de iniciar a venda dos bilhetes, ela separou alguns para a sua tia, que estava muito interessada no prêmio. A tia de Carolina é muito supersticiosa e só iria comprar os bilhetes cujos números são divisíveis por 6.
+
+Sabendo desse fato, quantos bilhetes Carolina separou para a sua tia?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1
+  \item 2
+  \item 3
+  \item 4
+  \item 5
+\end{enumerate}
+\label{qe55}
+\end{blocoquestao}
+% ===== Questão 56 - [Bernoulli/08/2020] - Questão 167 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q167/08/2020]}}\label{qs56}
+A fábrica de Chocolates \textit{Delícias do Cacau} utiliza dois tipos de embalagens, cada uma com determinada quantidade de bombons. Numa venda a um comerciante, o pedido continha os seguintes dados:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\cline{2-4}
+\multicolumn{1}{c|}{} & \textbf{Número de embalagens} & \textbf{Número de bombons por embalagem} & \textbf{Total de bombons} \\ \hline
+Embalagem tipo 1 & n & 45 & \_ \_ \_ \\ \hline
+Embalagem tipo 2 & 4 & m & \_ 2 \_ \\ \hline
+\multicolumn{3}{r|}{Soma} & 3 6 3 \\ \cline{4-4}
+\end{tabular}
+\end{center}
+
+Na última coluna, cada tracinho representa um algarismo desconhecido. Na última linha, tem-se a soma dos totais das duas primeiras linhas. O valor da soma m + n é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 60.
+  \item 63.
+  \item 65.
+  \item 68.
+  \item 70.
+\end{enumerate}
+\label{qe56}
+\end{blocoquestao}
+% ===== Questão 57 - [Bernoulli/01/2019] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q163/01/2019]}}\label{qs57}
+\begin{center}\textbf{A regra do noves fora (ou prova dos nove)}\end{center}
+Trata-se de um teste de validade para o cálculo manual de somas, subtrações, divisões e multiplicações de números inteiros.
+
+Por exemplo, vamos verificar o resultado da adição de 474 e 853, que deve resultar em 1,327. Primeiro, somamos os algarismos de 474, obtendo 15. Depois, somamos os algarismos de 15, obtendo 6. Pode-se demonstrar que o número obtido (no caso, 6) é o resto da divisão de 474 por 9. Daí a origem da frase ``474 noves fora dá 6''. Procedendo da mesma forma, o ``noves fora'' de 853 será igual a 7, ou seja, o resto da divisão de 853 por 9 é igual a 7.
+
+Ao somarmos os números 474 e 853, o ``noves fora'' do resultado obtido sempre será igual ao ``noves fora'' da soma do ``noves fora'' de 474 com o ``noves fora'' de 853. Então, para verificar se a conta de adição realizada está correta, basta encontrar o ``noves fora'' do resultado obtido e checar se ele é igual ao ``noves fora'' de 13 (13 é a soma de 6 com 7). Sabemos que 13 ``noves fora'' dá 4. Verificando o ``noves fora'' do resultado 1,327, constatamos que ele também é igual a 4, o que confirma a exatidão da operação.
+
+É importante lembrar que, se o resultado de uma conta de adição estiver correto e a prova dos noves for feita corretamente, ela irá confirmar a exatidão da resposta. Porém, se obtivermos um resultado errado na adição, existem casos em que a prova dos noves não detecta o erro.
+
+\begin{flushright}\footnotesize Disponível em: https://www.somatematica.com.br. Acesso em: 06 nov. 2018. [Fragmento]\end{flushright}
+
+Considerando que o teste descrito no texto funciona para a soma exata de 236 e 977, o ``noves fora'' do resultado obtido é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2.
+  \item 5.
+  \item 7.
+  \item 11.
+  \item 23.
+\end{enumerate}
+\label{qe57}
+\end{blocoquestao}
+% ===== Questão 58 - [Bernoulli/02/2019] - Questão 164 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q164/02/2019]}}\label{qs58}
+Uma fábrica de tubos de PVC irá lançar um produto no mercado. Em reunião, os gestores discutiram as delimitações da sua produção. Foi definido que a metragem máxima do tubo inteiriço seja de 18 metros, devido às restrições das máquinas. A gerência concordou, também, que cada produto poderá ser fracionado em partes iguais e que os tamanhos serão os divisores da medida máxima, em centímetros, do tubo.
+
+A quantidade máxima de medidas dos tubos que essa fábrica produzirá é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6.
+  \item 12.
+  \item 18.
+  \item 30.
+  \item 36.
+\end{enumerate}
+\label{qe58}
+\end{blocoquestao}
+% ===== Questão 59 - [Poliedro/02/2019] - Questão 65 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q65/02/2019]}}\label{qs59}
+O método da divisão tradicionalmente ensinado nas séries iniciais, chamado de divisão euclidiana, pode ser enunciado formalmente como: $D = d \cdot q + r$, com $0 \leq r < d$, sendo D o dividendo, d o divisor, q o quociente e r o resto. Essa notação permite, por exemplo, investigar o resto de uma divisão a partir da manipulação algébrica. Observe a seguir a manipulação com o número N, que pode ser escrito como $N = 36 \cdot q + 29$:
+\begin{align*}
+N = 36 \cdot q + 29 &\Rightarrow N = 36 \cdot q + 27 + 2 \Rightarrow\\
+\Rightarrow N = 3 \cdot (12 \cdot q + 9) + 2 &\rightarrow N = 3 \cdot q' + 2
+\end{align*}
+Assim, o número N, quando dividido por 36, tem resto 29 e, ao ser dividido por 3, gera resto 2.
+
+Com base nessas informações, o menor número natural que deve ser adicionado ao número N, de modo que o resultado dessa soma seja divisível por 12, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 2.
+  \item 5.
+  \item 6.
+  \item 7.
+\end{enumerate}
+\label{qe59}
+\end{blocoquestao}
+% ===== Questão 60 - [Poliedro/02/2019] - Questão 70 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q70/02/2019]}}\label{qs60}
+Um estudante do Ensino Médio estava estudando Matemática quando se deparou com uma questão em que necessitava fazer a multiplicação de um número inteiro relativamente grande por 12. Para tanto, ele recorreu a uma calculadora que estava em sua gaveta. Porém, por ser muito antiga, a calculadora estava com um defeito no visor e, em função disso, tanto o algarismo das unidades quanto o das centenas não apareciam. Apesar disso, a calculadora conseguia realizar as operações corretamente. Ao fazer o produto necessário para resolver a questão, o estudante observou o seguinte resultado no visor da calculadora:
+
+\begin{center}
+  \includegraphics[width=0.3\linewidth]{figuras/Poliedro-02-2019-q70-enunciado.png}
+\end{center}
+
+No resultado apresentado no visor da figura anterior, cada X representa o número (o mesmo nos dois casos) que preenche corretamente as posições dos algarismos que, em função do defeito, não estavam visíveis. Sabendo que o produto mostrado no visor é um número inteiro e positivo, ao multiplicá-lo pelo valor de X, obtém-se
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0.
+  \item 1,868,424.
+  \item 3,737,656.
+  \item 5,607,696.
+  \item 7,478,544.
+\end{enumerate}
+\label{qe60}
+\end{blocoquestao}
+% ===== Questão 61 - [Poliedro/02/2019] - Questão 75 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q75/02/2019]}}\label{qs61}
+Um determinado pátio retangular será totalmente coberto com pisos de cerâmica idênticos e quadrados, sem que nenhum deles seja cortado (fracionado). Para tanto, o mestre de obras solicitou a compra de 32,256 pisos, quantidade exata para assentar todo o pátio.
+
+No momento de fazer a contratação dos trabalhadores necessários para o serviço, sabendo que eles seriam pagos por metro quadrado de piso instalado, o empreiteiro decidiu facilitar para si a tarefa de controlar o pagamento desse pessoal, definindo que cada um dos contratados ficaria responsável por uma porção de área do pátio idêntica às dos outros, todas com formato de quadrado. Além disso, procurando reduzir gastos com alimentação e uniformes, o empreiteiro contratou a menor quantidade de assentadores de piso necessária para realizar o serviço, respeitando as condições anteriormente citadas.
+
+Sabendo que cada assentador de piso contratado recebeu R\$ 1,200{,}00 pelo serviço, o valor total gasto pelo empreiteiro com o pagamento dos trabalhadores foi igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 7,200{,}00.
+  \item R\$ 8,400{,}00.
+  \item R\$ 16,800{,}00.
+  \item R\$ 25,200{,}00.
+  \item R\$ 50,400{,}00.
+\end{enumerate}
+\label{qe61}
+\end{blocoquestao}
+% ===== Questão 62 - [Poliedro/02/2018] - Questão 55 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q55/02/2018]}}\label{qs62}
+Uma aplicação muito comum dos números primos é encontrada em sistemas de criptografia. O sistema RSA, por exemplo, baseia-se na dificuldade computacional de fatorar números inteiros com fatores primos grandes, utilizando-os como códigos de criptografia. Um exemplo de número utilizado nesse sistema é o número R, escrito em fatores primos como:
+\[(3)^2 \cdot (5)^4 \cdot (827) \cdot (978\,491)^3 \cdot (27\,795\,571)\]
+
+O número de divisores inteiros positivos de R que são diferentes de R é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 24.
+  \item 59.
+  \item 119.
+  \item 239.
+  \item 240.
+\end{enumerate}
+\label{qe62}
+\end{blocoquestao}
+% ===== Questão 63 - [Poliedro/03/2018] - Questão 68 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q68/03/2018]}}\label{qs63}
+Uma empresa quer nomear suas caixas-arquivos de modo que só determinadas pessoas possam identificá-las. Para isso, foi criado um código ``pqxy'', em que p e q são dois números primos distintos, escolhidos entre 2, 3, 5 e 7, com $p < q$, e x e y são dois algarismos diferentes de 0.
+
+Sabe-se que os dois primeiros dígitos do código indicam exatamente os números primos presentes na decomposição em fatores primos do número da caixa; sabe-se, ainda, que o terceiro dígito representa o número de algarismos do número da caixa e que o quarto dígito representa a posição do número da caixa, quando todas as caixas possíveis (considerando já as primeiras informações) são organizadas em ordem crescente de seus números.
+
+Por exemplo, se o código for 5732, o número da caixa pode ser escrito como $N = 5^{\alpha} \cdot 7^{\beta}$, sendo $\alpha$ e $\beta$ números naturais não nulos, além de N ter 3 algarismos. A partir daí, tem-se que as possibilidades são apenas 175 e 245. Como o quarto dígito do código indica que é a caixa da segunda posição, quando todas as possibilidades são colocadas em ordem crescente, o número desta caixa é 245.
+
+Assim, o número da caixa de código 2324 é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 24.
+  \item 36.
+  \item 48.
+  \item 54.
+  \item 72.
+\end{enumerate}
+\label{qe63}
+\end{blocoquestao}
+% ===== Questão 64 - [SAS/01/2018] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q136/01/2018]}}\label{qs64}
+Um dos netos de dona Maria perguntou-lhe qual era a sua data de aniversário. Ela, muito enigmática, respondeu com algumas dicas:
+\begin{itemize}
+  \item O número que representa o dia é um múltiplo de 3 cujo algarismo das unidades é um número primo.
+  \item O número que corresponde ao mês é um múltiplo de 5.
+  \item A soma dos números que representam o dia e o mês é um número primo maior que 30.
+\end{itemize}
+De acordo com as dicas, a data de aniversário de dona Maria é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12 de maio.
+  \item 27 de maio.
+  \item 15 de outubro.
+  \item 21 de outubro.
+  \item 27 de outubro.
+\end{enumerate}
+\label{qe64}
+\end{blocoquestao}
+% ===== Questão 65 - [SAS/02/2018] - Questão 144 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q144/02/2018]}}\label{qs65}
+Em alguns bancos, o número da conta dos clientes é seguido de um algarismo que representa o dígito verificador, que é obtido a partir de uma combinação dos algarismos do número que o antecede (número-base) e serve para verificar a autenticidade do valor numérico fornecido.
+
+Para certo banco, cada número de conta possui o formato abcde-DV, em que \textit{abcde} é o número-base e DV é o dígito verificador. Para obter o dígito verificador, realizam-se os seguintes passos:
+\begin{itemize}
+  \item Multiplica-se o algarismo de maior ordem do número-base por 9; o algarismo da segunda maior ordem por 8; o algarismo central, por 7; e os demais algarismos, por 2;
+  \item Somam-se os resultados dessas multiplicações e divide-se o valor obtido por 11;
+  \item Caso o resto dessa divisão seja 10, utiliza-se a letra X (10 em algarismos romanos) como DV; do contrário, DV será igual ao próprio resto da divisão.
+\end{itemize}
+Pelo critério estabelecido para esse banco, o dígito verificador da conta de número 45375 é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0.
+  \item 2.
+  \item 4.
+  \item 8.
+  \item 9.
+\end{enumerate}
+\label{qe65}
+\end{blocoquestao}
+% ===== Questão 66 - [SAS/01/2017] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q137/01/2017]}}\label{qs66}
+\begin{center}
+  \includegraphics[width=0.6\linewidth]{figuras/SAS-01-2017-q137-enunciado.png}
+\end{center}
+
+De acordo com o exposto, é um primo de Mersenne o número
+
+\begin{enumerate}[label=\Alph*)]
+  \item 15.
+  \item 63.
+  \item 127.
+  \item 255.
+  \item 511.
+\end{enumerate}
+\label{qe66}
+\end{blocoquestao}
+% ===== Questão 67 - [SAS/01/2017] - Questão 146 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q146/01/2017]}}\label{qs67}
+Um município é dividido em três bairros: Laranjeiras, Limoeiro e Pinheiros. A Secretaria de Educação desse município recebeu alguns livros para distribuir entre suas escolas, sendo a quantidade de livros maior do que 1,500 e menor que 1,900. Os bairros possuem, respectivamente, 11, 7 e 5 escolas. Se a quantidade de livros for dividida igualmente entre as escolas do bairro Laranjeiras, sobrarão 6 livros; entre as escolas do bairro Limoeiro, sobrarão 2 livros; e, entre as escolas do bairro Pinheiros, não sobrarão livros.
+
+Desse modo, se a divisão dos livros for feita igualmente entre todas as escolas dos três bairros, sobrarão quantos livros?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4
+  \item 8
+  \item 12
+  \item 15
+  \item 17
+\end{enumerate}
+\label{qe67}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Divisibilidade}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & E & 2 & B & 3 & B & 4 & B & 5 & C \\ \cline{1-10}
+6 & C & 7 & B & 8 & B & 9 & B & 10 & C \\ \cline{1-10}
+11 & B & 12 & E & 13 & B & 14 & B & 15 & B \\ \cline{1-10}
+16 & E & 17 & E & 18 & C & 19 & B & 20 & D \\ \cline{1-10}
+21 & E & 22 & A & 23 & E & 24 & C & 25 & C \\ \cline{1-10}
+26 & B & 27 & C & 28 & B & 29 & D & 30 & E \\ \cline{1-10}
+31 & D & 32 & D & 33 & D & 34 & D & 35 & B \\ \cline{1-10}
+36 & B & 37 & D & 38 & A & 39 & C & 40 & A \\ \cline{1-10}
+41 & C & 42 & E & 43 & B & 44 & B & 45 & B \\ \cline{1-10}
+46 & C & 47 & A & 48 & A & 49 & D & 50 & D \\ \cline{1-10}
+51 & A & 52 & C & 53 & E & 54 & B & 55 & A \\ \cline{1-10}
+56 & A & 57 & C & 58 & E & 59 & E & 60 & B \\ \cline{1-10}
+61 & C & 62 & D & 63 & B & 64 & E & 65 & A \\ \cline{1-10}
+66 & C & 67 & E \\ \cline{1-4}
+\end{longtable}
+
+
+\end{document}

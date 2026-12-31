@@ -1,0 +1,883 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Moda - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Bernoulli/03/2026] - Questão 172 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q172/03/2026]}}\label{qs1}
+O Índice de Massa Corporal (IMC) é classificado em seis categorias de risco de comorbidades, conforme os padrões estabelecidos na tabela a seguir, válido para adultos de até 60 anos. O IMC não distingue massa gordurosa de massa magra, de modo que a combinação do IMC e distribuição de gordura é, provavelmente, a melhor opção para uma adequada avaliação clínica.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Classificação} & \textbf{IMC} \\ \hline
+Abaixo do peso & $< 18{,}50$ \\ \hline
+Eutrófico & 18{,}50 a 24{,}99 \\ \hline
+Sobrepeso & 25{,}00 a 29{,}99 \\ \hline
+Obesidade grau I & 30{,}00 a 34{,}99 \\ \hline
+Obesidade grau II & 35{,}00 a 39{,}99 \\ \hline
+Obesidade grau III & $\geq 40{,}00$ \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https://linhasdecuidado.saude.gov.br. Acesso em: 29 jan. 2026.\end{flushright}
+
+Uma secretaria estadual de saúde realizou o levantamento do IMC, em adultos, de uma amostra populacional, para direcionar políticas de nutrição. Nessa tarefa, em uma amostra de 28 indivíduos de uma comunidade, foram registrados os seguintes valores de IMC:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+20{,}8 & 22{,}1 & 24{,}1 & 28{,}2 & 23{,}3 & 16{,}5 & 17{,}4 \\ \hline
+24{,}9 & 27{,}3 & 25{,}2 & 21{,}4 & 27{,}3 & 21{,}1 & 30{,}9 \\ \hline
+27{,}5 & 21{,}1 & 21{,}0 & 20{,}1 & 29{,}2 & 25{,}5 & 22{,}0 \\ \hline
+23{,}1 & 28{,}6 & 22{,}0 & 26{,}7 & 26{,}3 & 23{,}0 & 24{,}3 \\ \hline
+\end{tabular}
+\end{center}
+
+Os gestores responsáveis pretendem criar uma campanha de avaliação da distribuição de gordura para análise clínica dos indivíduos, mas, devido ao limite de recursos, pretendem focar apenas nas pessoas pertencentes à categoria que apresenta a maior frequência da amostra.
+
+Nessas condições, a campanha deverá ter como foco os indivíduos classificados como
+
+\begin{enumerate}[label=\Alph*)]
+  \item abaixo do peso.
+  \item eutrófico.
+  \item sobrepeso.
+  \item obesidade grau I.
+  \item obesidade grau II.
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [Somos/05/2026] - Questão 174 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q174/05/2026]}}\label{qs2}
+Nas aulas de Matemática, um professor usa um jogo envolvendo dois dados com faces numeradas de 1 a 6, cada um, para introduzir uma medida de tendência central: a moda. Ele pede a seus alunos que lancem os dois dados de uma só vez e, em seguida, eles vão marcando, em um Plano Cartesiano, os pares ordenados referentes aos resultados em cada uma das faces que saem voltadas para cima. Cada jogador deve multiplicar os resultados obtidos em cada face. Considerando $R$ os resultados dessas multiplicações, o jogo diz que se $R < 6$, ganham-se 5 pontos no jogo; se $R = 6$, ganham-se 7 pontos; e, se $R > 6$, ganham-se 8 pontos. O gráfico a seguir apresenta os pares ordenados referentes aos lançamentos de alguns jogadores em uma rodada.
+
+\begin{center}
+  \includegraphics[width=9.0cm]{figuras/Somos-05-2026-q174-enunciado.png}
+\end{center}
+
+Qual é a moda dos pontos dos jogadores nessa rodada?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5
+  \item 6
+  \item 7
+  \item 8
+  \item 9
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+
+% ===== Questão 3 - [SAS/02/2026] - Questão 175 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q175/02/2026]}}\label{qs3}
+O gerente de um supermercado analisou a quantidade de caixas de leite comprada por cliente durante uma semana. Os resultados foram organizados no quadro a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Quantidade de caixas de leite comprada por cliente} & \textbf{Quantidade de clientes} \\ \hline
+1 & 18 \\ \hline
+2 & 12 \\ \hline
+3 & 16 \\ \hline
+4 & 15 \\ \hline
+5 & 10 \\ \hline
+6 & 13 \\ \hline
+7 & 11 \\ \hline
+\end{tabular}
+\end{center}
+
+Durante esse período, a moda da quantidade de caixas de leite comprada por cliente foi igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 4.
+  \item 5.
+  \item 6.
+  \item 7.
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+
+% ===== Questão 4 - [Bernoulli/05/2025] - Questão 140 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q140/05/2025]}}\label{qs4}
+A apuração das notas dos desfiles das escolas de samba do Rio de Janeiro é um evento que ocorre após o desfile de todas elas e define a ordem de classificação das escolas no campeonato daquele ano. Para essa definição, cada escola recebe 4 notas de 4 jurados distintos em 9 quesitos, sendo descartada a menor nota recebida em cada quesito para formar as notas válidas para se realizar o cálculo da nota final da escola. Caso mais de um jurado tenha dado a menor nota, deve-se descartar apenas uma delas. A tabela a seguir indica as notas recebidas por uma das escolas de samba participantes no carnaval carioca de 2024:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Categoria} & \textbf{Jurado I} & \textbf{Jurado II} & \textbf{Jurado III} & \textbf{Jurado IV} \\ \hline
+Alegorias e adereços & 9{,}6 & 9{,}6 & 9{,}6 & 10 \\ \hline
+Bateria & 9{,}9 & 9{,}8 & 9{,}9 & 9{,}8 \\ \hline
+Evolução & 9{,}6 & 9{,}6 & 9{,}7 & 9{,}6 \\ \hline
+Mestre-sala e porta-bandeira & 9{,}9 & 9{,}8 & 9{,}8 & 9{,}8 \\ \hline
+Comissão de frente & 9{,}8 & 9{,}7 & 9{,}9 & 9{,}9 \\ \hline
+Enredo & 9{,}7 & 9{,}8 & 9{,}8 & 9{,}8 \\ \hline
+Harmonia & 9{,}8 & 9{,}8 & 9{,}7 & 9{,}8 \\ \hline
+Samba-enredo & 9{,}9 & 10 & 9{,}8 & 10 \\ \hline
+Fantasias & 9{,}8 & 9{,}8 & 9{,}8 & 9{,}8 \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{flushright}\footnotesize Apuração RJ. Disponível em: \textless{}www.uol.com.br\textgreater{}. Acesso em: 13 fev. 2025. [Fragmento]\end{flushright}
+
+Após a apuração, para analisar o desfile de sua escola, um dos integrantes dessa agremiação organizou as notas válidas para o cálculo em uma tabela com as frequências relativas (em \%) de cada nota recebida pela escola, independentemente da categoria.
+
+Entre as notas válidas recebidas por essa escola, a maior frequência relativa foi de aproximadamente
+
+\begin{enumerate}[label=\Alph*)]
+  \item 40{,}7\%.
+  \item 42{,}5\%.
+  \item 44{,}4\%.
+  \item 47{,}2\%.
+  \item 48{,}1\%.
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+
+% ===== Questão 5 - [Evolucional/02/2025] - Questão 178 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q178/02/2025]}}\label{qs5}
+As crianças de cinco anos de uma escola municipal de Ensino Infantil tiveram suas alturas e pesos medidos. O intuito é analisar esses dados e monitorar os índices de sobrepeso e desnutrição da população infantil da cidade. Os histogramas a seguir representam os dados coletados:
+
+\begin{center}
+  \includegraphics[width=8.5cm]{figuras/Evolucional-02-2025-q178-enunciado1.png}
+\end{center}
+\begin{center}
+  \includegraphics[width=8.5cm]{figuras/Evolucional-02-2025-q178-enunciado2.png}
+\end{center}
+
+A moda da altura dos meninos dessa escola é o intervalo
+
+\begin{enumerate}[label=\Alph*)]
+  \item {}[102{,}0; 105{,}2].
+  \item (105{,}2; 108{,}4].
+  \item (108{,}4; 111{,}6].
+  \item (111{,}6; 114{,}8].
+  \item (114{,}8; 118{,}0].
+\end{enumerate}
+\label{qe5}
+\end{blocoquestao}
+% ===== Questão 6 - [Somos/06/2025] - Questão 168 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q168/06/2025]}}\label{qs6}
+Ao planejar uma viagem a negócios, o executivo de uma empresa multinacional decidiu consultar o histórico de temperaturas médias da cidade para a qual viajaria, a fim de organizar as vestimentas que levaria em sua mala.
+
+Ao acessar um site com dados meteorológicos, ele consultou a temperatura média da cidade nos últimos 30 dias, e se deparou com o gráfico a seguir.
+
+\begin{center}
+  \includegraphics[width=10.0cm]{figuras/Somos-06-2025-q168-enunciado.png}
+\end{center}
+
+O executivo decidiu escolher suas roupas de acordo com a temperatura representada pela moda dos valores consultados, que corresponde a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 18 ºC.
+  \item 19 ºC.
+  \item 20 ºC.
+  \item 22 ºC.
+  \item 26 ºC.
+\end{enumerate}
+\label{qe6}
+\end{blocoquestao}
+
+% ===== Questão 7 - [Bernoulli/00/2024] - Questão 136 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q136/00/2024]}}\label{qs7}
+O quadro a seguir mostra os resultados das 10 partidas da 32$^{a}$ rodada do Campeonato Brasileiro de Futebol / edição 2017.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Santos} & \textbf{3} & \textbf{x} & \textbf{1} & \textbf{Atlético-MG} \\ \hline
+Botafogo & 1 & x & 2 & Fluminense \\ \hline
+Atlético-GO & 0 & x & 1 & São Paulo \\ \hline
+Coritiba & 4 & x & 0 & Avaí \\ \hline
+Corinthians & 3 & x & 2 & Palmeiras \\ \hline
+Cruzeiro & 1 & x & 0 & Atlético-PR \\ \hline
+Grêmio & 3 & x & 1 & Flamengo \\ \hline
+Bahia & 2 & x & 0 & Ponte Preta \\ \hline
+Vasco & 1 & x & 1 & Vitória \\ \hline
+Chapecoense & 1 & x & 1 & Sport \\ \hline
+\end{tabular}
+\end{center}
+
+Com relação ao número total de gols marcados por partida, nessa rodada,
+
+\begin{enumerate}[label=\Alph*)]
+  \item as três modas são 1, 2 e 4.
+  \item as duas modas são 2 e 4.
+  \item a moda é 4.
+  \item a moda é 2.
+  \item a moda é 1.
+\end{enumerate}
+\label{qe7}
+\end{blocoquestao}
+
+% ===== Questão 8 - [Poliedro/03/2024] - Questão 139 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q139/03/2024]}}\label{qs8}
+Uma revista especializada em casamento fez uma pesquisa com 100 casais de noivos para avaliar a opinião deles sobre os quatro serviços de bufê para festas mais contratados de uma capital. Durante quatro fins de semana, esses casais participaram de eventos de degustação oferecidos pelos bufês 1, 2, 3 e 4, em que conheceram e experimentaram diferentes cardápios, tipos de serviço à mesa e decorações de ambiente. Depois de cada evento, além de uma entrevista com a equipe de reportagem da revista, os casais tiveram que dar uma opinião final da dupla a respeito do bufê, por meio da escolha de uma de três conclusões possíveis: “em dúvida”, “aprovado” ou “reprovado”. O gráfico a seguir mostra as informações reunidas com a pesquisa.
+
+\begin{center}
+  \includegraphics[width=10.1cm]{figuras/Poliedro-03-2024-q139-enunciado.png}
+\end{center}
+
+Com relação aos quatro bufês analisados, a equipe responsável por validar os dados numéricos da pesquisa definiu como A, B e C as listas das respectivas quantidades de casais que ficaram em dúvida (A), que aprovaram o bufê (B) e que reprovaram o bufê (C).
+
+Com base nas listas obtidas, verifica-se a ocorrência de valor modal em
+
+\begin{enumerate}[label=\Alph*)]
+  \item A, B e C.
+  \item B somente.
+  \item C somente.
+  \item A e B somente.
+  \item A e C somente.
+\end{enumerate}
+\label{qe8}
+\end{blocoquestao}
+
+% ===== Questão 9 - [Bernoulli/07/2024] - Questão 148 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q148/07/2024]}}\label{qs9}
+O recorde de gols em uma única edição do Campeonato Brasileiro de Futebol Masculino pertence ao jogador Washington. No ano de 2004, esse centroavante marcou 34 vezes com a camisa do Athletico-PR – naquele campeonato, porém, havia 24 times e 46 rodadas. Nos moldes atuais do Brasileirão, praticado desde 2006, com 20 equipes e 38 jogos, a marca histórica está com Germán Cano, atacante do Fluminense, que fez 26 gols no ano de 2022. A lista completa com o número de gols dos artilheiros dos pontos corridos de 2003 a 2022 está apresentada no quadro a seguir:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+\textbf{Ano} & \textbf{2003} & \textbf{2004} & \textbf{2005} & \textbf{2006} & \textbf{2007} & \textbf{2008} & \textbf{2009} \\ \hline
+Gols & 31 & 34 & 22 & 17 & 20 & 21 & 19 \\ \hline
+Ano & 2010 & 2011 & 2012 & 2013 & 2014 & 2015 & 2016 \\ \hline
+Gols & 23 & 23 & 20 & 21 & 18 & 20 & 14 \\ \hline
+Ano & 2017 & 2018 & 2019 & 2020 & 2021 & 2022 &  \\ \hline
+Gols & 18 & 18 & 25 & 18 & 19 & 26 &  \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https:/\allowbreak{}/\allowbreak{}www.\allowbreak{}ogol.\allowbreak{}com.\allowbreak{}br/\allowbreak{}premios/\allowbreak{}artilheiro-do-brasileirao/\allowbreak{}34\textgreater{}.\allowbreak{} Acesso em: 28 maio 2024.\end{flushright}
+
+A moda do número de gols feitos pelos artilheiros dos pontos corridos do Campeonato Brasileiro de 2003 a 2022 é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 18.
+  \item 19.
+  \item 20.
+  \item 23.
+  \item 24.
+\end{enumerate}
+\label{qe9}
+\end{blocoquestao}
+
+% ===== Questão 10 - [Somos/01/2024] - Questão 136 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q136/01/2024]}}\label{qs10}
+Um shopping instalou em seus banheiros um dispositivo para avaliar a limpeza do local. O dispositivo é composto de 10 botões, com estrelinhas que variam de 1 a 10. Uma estrela significa que o banheiro não está limpo, e dez estrelas significam que o banheiro está bem limpo. Ao longo do primeiro dia de testes do dispositivo, os seguintes dados foram coletados em um dos banheiros:
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Horário} & \textbf{Avaliação} \\ \hline
+10h21 & 7 \\ \hline
+11h15 & 6 \\ \hline
+12h10 & 3 \\ \hline
+13h35 & 2 \\ \hline
+14h01 & 5 \\ \hline
+14h55 & 3 \\ \hline
+15h45 & 10 \\ \hline
+16h20 & 7 \\ \hline
+17h58 & 4 \\ \hline
+18h32 & 3 \\ \hline
+19h17 & 9 \\ \hline
+20h20 & 2 \\ \hline
+20h55 & 4 \\ \hline
+\end{tabular}
+\end{center}
+
+Dadas as informações, qual é a moda das avaliações de limpeza do banheiro?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2
+  \item 3
+  \item 4
+  \item 5
+  \item 7
+\end{enumerate}
+\label{qe10}
+\end{blocoquestao}
+
+% ===== Questão 11 - [Somos/02/2024] - Questão 156 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q156/02/2024]}}\label{qs11}
+Uma estudante gosta de ir à livraria comprar livros novos uma vez por mês. Ela percebe, no entanto, que muitas vezes acaba comprando mais livros do que é capaz de ler no mês, deixando livros por ler para o mês seguinte. Para ter mais controle sobre quanto livros compra e quantos lê, ela organizou a seguinte tabela, correspondente ao período entre janeiro e junho de 2022.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+\textbf{Número de livros} & \textbf{Janeiro} & \textbf{Fevereiro} & \textbf{Março} & \textbf{Abril} & \textbf{Maio} & \textbf{Junho} \\ \hline
+Livros comprados & 6 & 2 & 1 & 2 & 2 & 4 \\ \hline
+Livros lidos & 4 & 3 & 2 & 1 & 2 & 2 \\ \hline
+\end{tabular}
+\end{center}
+
+A moda da quantidade de livros não lidos a cada mês durante esses seis meses é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 2.
+  \item 3.
+  \item 8.
+  \item 9.
+\end{enumerate}
+\label{qe11}
+\end{blocoquestao}
+
+% ===== Questão 12 - [Poliedro/01/2023] - Questão 164 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q164/01/2023]}}\label{qs12}
+O quadro a seguir organiza, de acordo com a idade, os alunos de uma escola que obtiveram as dez melhores notas em um concurso de redação realizado com as turmas de Ensino Médio.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Idade (em anos)} & \textbf{15} & \textbf{16} & \textbf{17} & \textbf{18} \\ \hline
+Número de alunos & 4 & 3 & 2 & 1 \\ \hline
+\end{tabular}
+\end{center}
+
+Segundo essa distribuição de dados, a idade modal vale
+
+\begin{enumerate}[label=\Alph*)]
+  \item 15{,}0.
+  \item 16{,}0.
+  \item 16{,}5.
+  \item 17{,}0.
+  \item 18{,}0.
+\end{enumerate}
+\label{qe12}
+\end{blocoquestao}
+
+% ===== Questão 13 - [Poliedro/03/2023] - Questão 138 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q138/03/2023]}}\label{qs13}
+Um site especializado em conteúdos sobre filmes e séries compilou as avaliações de dez críticos de cinema sobre um filme e a sua sequência, lançada anos depois, como mostra o quadro a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Crítico} & \textbf{Nota do filme original} & \textbf{Nota da sequência} \\ \hline
+A & 8 & 10 \\ \hline
+B & 7 & 9 \\ \hline
+C & 9 & 5 \\ \hline
+D & 7 & 9 \\ \hline
+E & 8 & 8 \\ \hline
+F & 10 & 7 \\ \hline
+G & 9 & 3 \\ \hline
+H & 7 & 9 \\ \hline
+I & 10 & 8 \\ \hline
+J & 6 & 3 \\ \hline
+\end{tabular}
+\end{center}
+
+Sabe-se que a moda de um conjunto de dados estatísticos corresponde ao dado de maior frequência absoluta na amostra, ou seja, que aparece o maior número de vezes.
+
+Nessas condições, qual é a diferença entre a moda da distribuição de notas atribuídas à sequência e a moda da distribuição de notas atribuídas ao filme original, nessa ordem?
+
+\begin{enumerate}[label=\Alph*)]
+  \item -2
+  \item -1
+  \item 0
+  \item 1
+  \item 2
+\end{enumerate}
+\label{qe13}
+\end{blocoquestao}
+
+% ===== Questão 14 - [Poliedro/05/2023] - Questão 144 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q144/05/2023]}}\label{qs14}
+Uma série de televisão ambientada na rotina diária de um hospital tem 14 temporadas no total. O quadro a seguir apresenta o número de episódios por temporada dessa série.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Temporada} & \textbf{Número de episódios} \\
+\hline
+1 & 8 \\
+2 & 22 \\
+3 & 23 \\
+4 & 23 \\
+5 & 22 \\
+6 & 24 \\
+7 & 19 \\
+8 & 23 \\
+9 & 24 \\
+10 & 25 \\
+11 & 20 \\
+12 & 13 \\
+13 & 13 \\
+14 & 7 \\
+\hline
+\end{tabular}
+\end{center}
+
+Qual é a moda da distribuição do número de episódios?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 25
+  \item 23
+  \item 22
+  \item 21
+  \item 19
+\end{enumerate}
+\label{qe14}
+\end{blocoquestao}
+
+% ===== Questão 15 - [Somos/03/2023] - Questão 160 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q160/03/2023]}}\label{qs15}
+Determinado posto de saúde tem a capacidade para atender, em média, 200 pacientes por semana. A enfermeira-chefe desse posto solicitou à recepção informações referentes à quantidade de pessoas atendidas na última semana, para realizar uma análise da necessidade de ampliação da quantidade de medicamentos e material utilizados nos atendimentos. Ao receber a folha com as informações solicitadas, percebeu que a impressora havia cortado a quantidade de pacientes atendidos no sábado. Veja:
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Dia da semana} & \textbf{Pacientes atendidos} \\ \hline
+Domingo & 30 \\ \hline
+Segunda-feira & 31 \\ \hline
+Terça-feira & 29 \\ \hline
+Quarta-feira & 31 \\ \hline
+Quinta-feira & 42 \\ \hline
+Sexta-feira & 30 \\ \hline
+Sábado &  \\ \hline
+\end{tabular}
+\end{center}
+
+Sabendo que, na última semana, a moda das quantidades de pacientes atendidos por dia foi igual a 31, a enfermeira conclui que a ampliação da quantidade de medicamentos e material utilizados nos atendimentos é
+
+\begin{enumerate}[label=\Alph*)]
+  \item necessária, pois nessa semana foram atendidos 217 pacientes.
+  \item necessária, pois nessa semana foram atendidos 224 pacientes.
+  \item necessária, pois nessa semana foram atendidos 231 pacientes.
+  \item desnecessária, pois nessa semana foram atendidos 132 pacientes.
+  \item desnecessária, pois nessa semana foram atendidos 193 pacientes.
+\end{enumerate}
+\label{qe15}
+\end{blocoquestao}
+
+% ===== Questão 16 - [Somos/05/2023] - Questão 142 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q142/05/2023]}}\label{qs16}
+Procurando aumentar sua renda mensal, um estudante decide vender pães artesanais em sua faculdade. Após uma semana de vendas, ele organiza a quantidade de pães feitos por dia na tabela a seguir:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Dia da semana} & \textbf{Pão de sal} & \textbf{Pão doce} & \textbf{Pão de frios} & \textbf{Pão de queijo} \\ \hline
+segunda-feira & 7 & 3 & 1 & 3 \\ \hline
+terça-feira & 5 & 3 & 2 & 2 \\ \hline
+quarta-feira & 6 & 2 & 4 & 4 \\ \hline
+quinta-feira & 5 & 5 & 1 & 3 \\ \hline
+sexta-feira & 2 & 7 & 7 & 3 \\ \hline
+\end{tabular}
+\end{center}
+
+Esse estudante pretende produzir, por dia, uma quantidade de pães igual à soma das modas de cada um dos tipos de pão.
+
+Assim, a quantidade de pães a ser produzida por dia por esse estudante é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12.
+  \item 13.
+  \item 15.
+  \item 21.
+  \item 25.
+\end{enumerate}
+\label{qe16}
+\end{blocoquestao}
+
+% ===== Questão 17 - [Bernoulli/Extra/2022] - Questão 169 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q169/Extra/2022]}}\label{qs17}
+Um clube esportivo de uma cidade está fazendo uma seleção de jovens para montar seu time de basquete. A tabela a seguir mostra a quantidade de inscritos para os testes de seleção.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Idade} & \textbf{Quantidade de inscritos} \\ \hline
+14 & 7 \\ \hline
+15 & 8 \\ \hline
+16 & 7 \\ \hline
+17 & 4 \\ \hline
+18 & 2 \\ \hline
+\end{tabular}
+\end{center}
+
+Segundo os dados da tabela, a idade modal dos jogadores que participaram dos testes de seleção é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 14 anos.
+  \item 15 anos.
+  \item 16 anos.
+  \item 17 anos.
+  \item 18 anos.
+\end{enumerate}
+\label{qe17}
+\end{blocoquestao}
+
+% ===== Questão 18 - [Poliedro/02/2022] - Questão 164 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q164/02/2022]}}\label{qs18}
+O gerente de uma rede de lojas de eletrodomésticos solicitou um relatório com a quantidade diária de geladeiras vendidas ao longo do mês de abril do ano anterior. O relatório foi organizado na forma da tabela a seguir, em que a frequência indica o número de dias do mês analisado com determinada quantidade de geladeiras vendidas.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Quantidade de geladeiras vendidas} & \textbf{Frequência} \\ \hline
+2 & 6 \\ \hline
+4 & 9 \\ \hline
+6 & 4 \\ \hline
+8 & 3 \\ \hline
+10 & 6 \\ \hline
+12 & 2 \\ \hline
+\end{tabular}
+\end{center}
+
+De acordo com a tabela, o valor modal da quantidade de geladeiras vendidas é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3.
+  \item 4.
+  \item 5.
+  \item 6.
+  \item 7.
+\end{enumerate}
+\label{qe18}
+\end{blocoquestao}
+
+% ===== Questão 19 - [Poliedro/03/2022] - Questão 164 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q164/03/2022]}}\label{qs19}
+O \textit{dividend yield} é um indicador que mede o rendimento de uma ação apenas com o pagamento de dividendos. Ele é calculado na forma de uma taxa que relaciona os proventos distribuídos pela empresa e o preço das suas ações negociadas na bolsa de valores. Para calcular o \textit{dividend yield} de uma ação, basta dividir o valor dos dividendos por ação pagos pela empresa durante o período determinado pelo preço unitário da ação antes dessa distribuição de dividendos.
+
+\begin{flushright}\footnotesize Disponível em: https://www.infomoney.com.br. Acesso em: 4 nov. 2021.\end{flushright}
+
+Determinada empresa distribuiu dividendos em todos os meses de março a outubro de 2021. A taxa de \textit{dividend yield} mensal dessa empresa pode ser acompanhada de acordo com o gráfico a seguir.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/Poliedro-03-2022-q164-enunciado.png}
+\end{center}
+
+A moda das taxas de \textit{dividend yield} dessa empresa no período observado foi de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}82\%.
+  \item 0{,}87\%.
+  \item 0{,}89\%.
+  \item 0{,}91\%.
+  \item 0{,}92\%.
+\end{enumerate}
+\label{qe19}
+\end{blocoquestao}
+% ===== Questão 20 - [Bernoulli/03/2021] - Questão 179 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q179/03/2021]}}\label{qs20}
+O gráfico a seguir apresenta o percentual do PIB (Produto Interno Bruto) brasileiro investido de 2011 a 2019.
+
+\begin{center}
+  \includegraphics[width=8cm]{figuras/Bernoulli-03-2021-q179-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: https://blogdoibre.fgv.br. Acesso em: 16 out. 2020 (Adaptação).\end{flushright}
+
+Com base no gráfico, a moda do percentual do PIB investido no Brasil de 2011 a 2019 é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 15{,}0.
+  \item 15{,}5.
+  \item 17{,}8.
+  \item 18{,}0.
+  \item 18{,}9.
+\end{enumerate}
+\label{qe20}
+\end{blocoquestao}
+% ===== Questão 21 - [Bernoulli/02/2019] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q180/02/2019]}}\label{qs21}
+Um professor, ao analisar o comportamento dos seus 60 alunos em relação a uma questão de Matemática, coletou os seguintes dados, verificando que a moda dos dados levantados coincide com o gabarito.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Alternativa} & \textbf{Quantidade de marcações} \\ \hline
+A & 6 \\ \hline
+B & 8 \\ \hline
+C & 11 \\ \hline
+D & 26 \\ \hline
+E & 9 \\ \hline
+\end{tabular}
+\end{center}
+
+A resposta da questão é a alternativa
+
+\begin{enumerate}[label=\Alph*)]
+  \item A.
+  \item B.
+  \item C.
+  \item D.
+  \item E.
+\end{enumerate}
+\label{qe21}
+\end{blocoquestao}
+% ===== Questão 22 - [Bernoulli/04/2019] - Questão 170 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q170/04/2019]}}\label{qs22}
+Em um torneio de basquete, foram computadas todas as cestas das 20 melhores jogadoras que estavam disputando a competição. Os resultados foram apresentados na tabela a seguir, que mostra quantas jogadoras tiveram determinado somatório de pontos.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Quantidade de jogadoras} & \textbf{Pontos marcados} \\ \hline
+1 & 62 \\ \hline
+2 & 60 \\ \hline
+5 & 55 \\ \hline
+3 & 51 \\ \hline
+3 & 48 \\ \hline
+4 & 46 \\ \hline
+2 & 41 \\ \hline
+\end{tabular}
+\end{center}
+
+De acordo com os dados apresentados, a moda da quantidade de pontos marcados pelas jogadoras analisadas nesse campeonato é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 60.
+  \item 55.
+  \item 51.
+  \item 48.
+  \item 46.
+\end{enumerate}
+\label{qe22}
+\end{blocoquestao}
+% ===== Questão 23 - [Bernoulli/05/2019] - Questão 146 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q146/05/2019]}}\label{qs23}
+Em uma central de atendimentos de \textit{telemarketing} vinculada a uma empresa de telefonia, são recebidas diariamente várias ligações para reclamações ou outros serviços. A seguir, está o levantamento realizado pelo gerente da central no período de dez dias.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\multirow{2}{*}{\textbf{Dia}} & \multicolumn{2}{c|}{\textbf{Quantidade de ligações}} \\ \cline{2-3}
+ & \textbf{Reclamações} & \textbf{Outros serviços} \\ \hline
+1 & 110 & 102 \\ \hline
+2 & 84 & 62 \\ \hline
+3 & 106 & 84 \\ \hline
+4 & 77 & 55 \\ \hline
+5 & 103 & 76 \\ \hline
+6 & 45 & 23 \\ \hline
+7 & 32 & 10 \\ \hline
+8 & 84 & 62 \\ \hline
+9 & 121 & 99 \\ \hline
+10 & 88 & 77 \\ \hline
+\end{tabular}
+\end{center}
+
+De acordo com as informações da tabela, a diferença entre a moda do número de ligações para reclamações e a moda do número de ligações para outros serviços é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0.
+  \item 17.
+  \item 19.
+  \item 20.
+  \item 22.
+\end{enumerate}
+\label{qe23}
+\end{blocoquestao}
+% ===== Questão 24 - [Poliedro/01/2019] - Questão 72 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q72/01/2019]}}\label{qs24}
+O gráfico a seguir apresenta as idades dos alunos de determinada turma de um curso de Programação para iniciantes.
+
+\begin{center}
+  \includegraphics[width=0.4\linewidth]{figuras/Poliedro-01-2019-q72-enunciado.png}
+\end{center}
+
+A moda das idades dos alunos dessa turma é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 16.
+  \item 17.
+  \item 18.
+  \item 19.
+  \item 20.
+\end{enumerate}
+\label{qe24}
+\end{blocoquestao}
+% ===== Questão 25 - [SAS/02/2017] - Questão 102 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q102/02/2017]}}\label{qs25}
+Os dados do gráfico a seguir mostram o percentual de adultos fumantes na população brasileira, segundo um levantamento feito em 2016.
+
+\begin{center}
+  \includegraphics[width=0.55\linewidth]{figuras/SAS-02-2017-q102-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize \textit{O Povo}, 29 ago. 2016. (adaptado)\end{flushright}
+
+Em relação à moda dos percentuais apresentados, a série é
+
+\begin{enumerate}[label=\Alph*)]
+  \item unimodal, sendo 8{,}8 a moda para percentual de fumantes.
+  \item bimodal, com Goiânia sendo um dos exemplos para capitais.
+  \item bimodal, com Salvador sendo um dos exemplos para capitais.
+  \item multimodal, com Macapá sendo um dos exemplos para capitais.
+  \item multimodal, sendo 6 valores de moda para percentual de fumantes.
+\end{enumerate}
+\label{qe25}
+\end{blocoquestao}
+% ===== Questão 26 - [SAS/02/2017] - Questão 104 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q104/02/2017]}}\label{qs26}
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/SAS-02-2017-q104-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize \textit{Folha de S.Paulo}, 16 maio 2016. (adaptado)\end{flushright}
+
+Em relação à moda das taxas de inadimplência, a série apresentada anteriormente é
+
+\begin{enumerate}[label=\Alph*)]
+  \item unimodal, com jun/15 representando o valor da moda.
+  \item bimodal, com fev/16 representando um dos valores da moda.
+  \item bimodal, com mar/15 representando um dos valores da moda.
+  \item multimodal, com jan/16 representando um dos valores da moda.
+  \item multimodal, com ago/15 representando um dos valores da moda.
+\end{enumerate}
+\label{qe26}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Moda}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & B & 2 & D & 3 & A & 4 & E & 5 & C \\ \cline{1-10}
+6 & B & 7 & B & 8 & E & 9 & A & 10 & B \\ \cline{1-10}
+11 & A & 12 & A & 13 & E & 14 & B & 15 & B \\ \cline{1-10}
+16 & A & 17 & B & 18 & B & 19 & E & 20 & B \\ \cline{1-10}
+21 & D & 22 & B & 23 & E & 24 & B & 25 & D \\ \cline{1-10}
+26 & D \\ \cline{1-2}
+\end{longtable}
+
+
+\end{document}

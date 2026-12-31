@@ -1,0 +1,1136 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{noto}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Expressões Algébricas - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Bernoulli/05/2026] - Questão 138 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q138/05/2026]}}\label{qs1}
+Dois alunos criaram uma relação entre duas variáveis reais $x$ e $y$. A relação foi representada pelo símbolo $\odot$ e definida como $x \odot y = \dfrac{x+y}{x-y}$. Empolgados com a relação criada, eles desafiaram uma amiga a resolver a seguinte expressão:
+\[ (1\,011 \odot 1\,009) \odot (1\,010 \odot 1\,008) \]
+
+Ela descobriu que o valor exato da expressão criada por seus amigos era igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2\,017.
+  \item 2\,018.
+  \item 2\,019.
+  \item 2\,020.
+  \item 2\,021.
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [Bernoulli/07/2026] - Questão 156 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q156/07/2026]}}\label{qs2}
+Um sistema de semáforo inteligente foi implementado como forma de otimizar o fluxo de carros e pedestres em determinada via. Um sensor na pista identifica o fluxo de veículos por minuto, dado por $V$. Com as informações obtidas a partir dos sensores, o sistema define por quantos segundos o semáforo ficará fechado para os veículos, permitindo a passagem de pedestres, cujo fluxo é identificado por $P$. Após a análise por parte dos pesquisadores, o tempo $T$ de fechamento do sinal foi modelado pela expressão:
+\[ T = P \cdot V^{-1} + 30 \]
+
+Sabe-se que, a partir dessa expressão, os pesquisadores também modelaram o fluxo de veículos em função do tempo de sinal fechado e do fluxo de pedestres.
+
+A expressão que melhor representa essa segunda modelagem é dada por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $V = P \cdot T^{-1} + 30$
+  \item $V = P^{-1} \cdot T + 30$
+  \item $V = P \cdot (T - 30)^{-1}$
+  \item $V = P^{-1} \cdot (T - 30)$
+  \item $V = (P \cdot T)^{-1} - 30$
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+
+% ===== Questão 3 - [Poliedro/04/2026] - Questão 159 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q159/04/2026]}}\label{qs3}
+Durante um festival gastronômico que reuniu diversos restaurantes, um dos estabelecimentos participantes comercializou apenas um tipo de prato, cujo preço unitário estava fixado em $p$ reais. Além disso, sobre o valor somado dos pratos consumidos pelo cliente, havia a cobrança de uma taxa de serviço de 10\%, além de um valor adicional de $c$ reais referente ao \textit{couvert} artístico da banda que se apresentou no festival. Considere que todos os clientes que consumiram nesse restaurante durante o festival pagaram pelos pratos que pediram, pela taxa de serviço e pelo \textit{couvert} artístico.
+
+O valor total $V$, em real, pago por um cliente desse estabelecimento que fez um pedido de $n$ pratos durante o festival é expresso por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $V = pn + c$
+  \item $V = pn + 1{,}1c$
+  \item $V = 1{,}1pn + c$
+  \item $V = 1{,}1 \cdot (pn + c)$
+  \item $V = 1{,}1 \cdot (p + n) + c$
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+
+% ===== Questão 4 - [SAS/02/2026] - Questão 159 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q159/02/2026]}}\label{qs4}
+Duas equipes, A e B, estão participando de um campeonato. O desempenho dessas equipes é acompanhado por um índice, denominado índice de aproveitamento, definido pela razão entre os pontos conquistados e os pontos disputados.
+
+Até o momento, essas duas equipes conquistaram a mesma quantidade de pontos, no entanto a equipe B disputou seis pontos a mais que a equipe A.
+
+Denotam-se os respectivos índices de aproveitamento das equipes A e B por $i_{A}$ e $i_{B}$ e os respectivos pontos disputados por essas equipes por $d_{A}$ e $d_{B}$.
+
+A expressão que relaciona adequadamente as variáveis $i_{A}$, $i_{B}$ e $d_{A}$ é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $i_A = i_B + \dfrac{6}{d_A}$
+  \item $i_A = i_B \cdot \left(1 + \dfrac{6}{d_A}\right)$
+  \item $i_A = i_B \cdot \left(1 - \dfrac{6}{d_A}\right)$
+  \item $i_A = i_B \cdot \left(1 + \dfrac{d_A}{6}\right)$
+  \item $i_A = i_B \cdot \left(1 - \dfrac{d_A}{6}\right)$
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+
+% ===== Questão 5 - [SAS/03/2026] - Questão 158 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q158/03/2026]}}\label{qs5}
+Um carro de teste percorre uma estrada em três etapas distintas, 1, 2 e 3, com o objetivo de analisar o consumo de combustível em diferentes condições.
+
+A distância total percorrida D, medida em quilômetro, é o fator principal de análise. Em cada etapa, o tempo gasto ($T_{1}$, $T_{2}$ e $T_{3}$, respectivamente) e a velocidade média ($V_{1}$, $V_{2}$ e $V_{3}$, nessa ordem) são monitorados, sendo expressos em hora e em quilômetro por hora, respectivamente.
+
+A expressão que representa a distância total percorrida, em quilômetro, em função dos tempos e das velocidades médias de cada uma das três etapas é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $D = (V_1 + V_2 + V_3) \cdot (T_1 + T_2 + T_3)$
+  \item $D = \dfrac{V_1 + V_2 + V_3}{T_1 + T_2 + T_3}$
+  \item $D = V_1 + V_2 + V_3 + T_1 + T_2 + T_3$
+  \item $D = (V_1 \cdot T_1) + (V_2 \cdot T_2) + (V_3 \cdot T_3)$
+  \item $D = \dfrac{V_1}{T_1} + \dfrac{V_2}{T_2} + \dfrac{V_3}{T_3}$
+\end{enumerate}
+\label{qe5}
+\end{blocoquestao}
+
+% ===== Questão 6 - [Bernoulli/04/2025] - Questão 161 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q161/04/2025]}}\label{qs6}
+No muro do centro de certa cidade será feita uma pintura cujo plano de fundo terá como base uma função da forma $f(x) = \dfrac{mx + n}{x^{2} + 1}$, sendo x dado em decímetro. O gráfico dessa função deverá passar pelos pontos A e B, a fim de aproveitar algumas características desse muro para a pintura. A imagem a seguir retrata o plano cartesiano que foi traçado no muro, com a origem sendo o ponto mais baixo e à esquerda do muro, além dos pontos A e B, que devem estar no gráfico da função:
+
+\begin{center}
+  \includegraphics[width=9.9cm]{figuras/Bernoulli-04-2025-q161-enunciado.png}
+\end{center}
+
+A função que gera o gráfico desejado é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $f(x) = \dfrac{3x + 7}{x^{2} + 1}$
+  \item $f(x) = \dfrac{15x + 25}{x^{2} + 1}$
+  \item $f(x) = \dfrac{35x + 13}{5(x^{2} + 1)}$
+  \item $f(x) = \dfrac{3x + 5}{2(x^{2} + 1)}$
+  \item $f(x) = \dfrac{-11x + 103}{x^{2} + 1}$
+\end{enumerate}
+\label{qe6}
+\end{blocoquestao}
+
+% ===== Questão 7 - [Bernoulli/05/2025] - Questão 144 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q144/05/2025]}}\label{qs7}
+O markup consiste em um índice que tem por objetivo estipular a precificação de determinados produtos e serviços. Ele representa a diferença entre o preço de venda e o preço de custo de um produto ou mercadoria. A base do cálculo do markup é uma fórmula representada pelo custo de produção, em que DF indica as despesas fixas, DV, as despesas variáveis e ML, a margem de lucro, todas na forma de porcentagem:
+
+$$Markup = \dfrac{100}{100 - (DF + DV + ML)}$$
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://conteudos.xpi.com.br\textgreater{}. Acesso em: 10 fev. 2025. [Fragmento adaptado]\end{flushright}
+
+Um comerciante, utilizando o índice markup para determinar o preço de venda de um produto, que tem uma porcentagem igual a 18\% do seu valor como a soma das suas despesas fixas e variáveis, pretende aumentar a sua margem de lucro atual nos próximos quatro meses, de modo que essa margem é calculada por $ML = 7{,}2 \cdot (m + 1)$, sendo $1 \leq m \leq 4$ referente aos 1º, 2º, 3º e 4º meses, respectivamente, em que ocorrerão esses reajustes. No terceiro mês após estes reajustes, o índice markup do preço desse produto será, aproximadamente, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}40.
+  \item 1{,}65.
+  \item 1{,}88.
+  \item 2{,}14.
+  \item 2{,}17.
+\end{enumerate}
+\label{qe7}
+\end{blocoquestao}
+
+% ===== Questão 8 - [Evolucional/05/2025] - Questão 158 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q158/05/2025]}}\label{qs8}
+O proprietário de um estacionamento possui clientes fixos e clientes eventuais. Os clientes fixos pagam a quantia de R\$ 70{,}00 para utilizar o estacionamento durante uma semana inteira. Já os clientes eventuais pagam a quantia de R\$ 21{,}00 para utilizar o estacionamento durante um dia.
+
+Em uma determinada semana, o estacionamento atendeu $X$ clientes fixos e $Y$ clientes eventuais, sendo que o número de clientes eventuais foi o mesmo em todos os dias da semana.
+
+A quantia $R$, em real, que o proprietário do estacionamento recebeu, por dia, durante essa semana é expressa por
+
+\begin{enumerate}[label=\Alph*)]
+  \item $R = 10X + 3Y$.
+  \item $R = 10X + 21Y$.
+  \item $R = 70X + 3Y$.
+  \item $R = 70X + 21Y$.
+  \item $R = 70X + 147Y$.
+\end{enumerate}
+\label{qe8}
+\end{blocoquestao}
+% ===== Questão 9 - [Poliedro/02/2025] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q145/02/2025]}}\label{qs9}
+Uma engenheira ambiental foi contratada para liderar o projeto de despoluição de um lago. Após realizar uma série de cálculos, ela concluiu que, ao final de cada ano do projeto, a quantidade de poluentes remanescentes no lago seria dada por uma potência de um número x, que satisfaz a relação x$^{2}$ = 3x – 2, em que o expoente de x no lado esquerdo da igualdade corresponde ao número de anos decorridos desde o início do projeto. Por exemplo, a quantidade de poluentes remanescentes no lago seria dada, ao final do primeiro ano do projeto, por x e, ao final do segundo ano, por x$^{2}$.
+
+Qual é a expressão do tipo ax + b, com a e b inteiros, que representa a quantidade de poluentes remanescentes ao final do quarto ano do projeto?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 7x – 6
+  \item 6x – 4
+  \item 12x – 8
+  \item 15x – 14
+  \item 31x – 30
+\end{enumerate}
+\label{qe9}
+\end{blocoquestao}
+
+% ===== Questão 10 - [Poliedro/04/2025] - Questão 173 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q173/04/2025]}}\label{qs10}
+Um indicador financeiro que mostra a capacidade que uma empresa tem de honrar seus compromissos de curto e longo prazo é a liquidez geral. Esse indicador compara os ativos (circulantes ou não) ─ recursos que a empresa tem, como dinheiro em caixa, imóveis, contas a receber etc. ─ com os passivos (circulantes ou não) ─ obrigações da empresa, como salários de funcionários, dívidas, despesas com fornecedores etc. ─, proporcionando uma visão mais abrangente da situação financeira do negócio. Para calcular a liquidez geral, deve-se dividir a soma do ativo circulante com o ativo realizável a longo prazo pela soma do passivo circulante com o passivo exigível a longo prazo.
+
+Em uma empresa, o passivo circulante corresponde a 80\% do ativo circulante e o passivo exigível a longo prazo é 10\% maior do que o ativo realizável a longo prazo. Considere que os valores desse negócio correspondentes aos ativos circulante e realizável a longo prazo sejam representados algebricamente por x e y, respectivamente. Nessa situação, para quaisquer valores de x e y, a liquidez geral da empresa pode ser obtida pela expressão:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{x + y}{0{,}8x + 0{,}1y}$
+  \item $\dfrac{x + y}{1{,}8x +1{,}1y}$
+  \item $\dfrac{0{,}8x +1{,}1y}{x + y}$
+  \item $\dfrac{x + y}{0{,}8x +1{,}1y}$
+  \item $\dfrac{0{,}8x + y}{x +1{,}1y}$
+\end{enumerate}
+\label{qe10}
+\end{blocoquestao}
+
+% ===== Questão 11 - [Bernoulli/02/2024] - Questão 165 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q165/02/2024]}}\label{qs11}
+Um vendedor de planos telefônicos tem um bônus mensal que é composto por 50 reais para cada plano vendido, porém, são descontados 40 reais para cada plano cancelado no mês. Caso o valor final seja nulo ou negativo, não há bônus. A tabela a seguir mostra a quantidade de vendas e cancelamentos dos planos desse vendedor nos cinco primeiros meses de um determinado ano.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Mês} & \textbf{Vendas} & \textbf{Cancelamentos} \\ \hline
+Janeiro & 10 & 20 \\ \hline
+Fevereiro & 20 & 5 \\ \hline
+Março & 40 & 25 \\ \hline
+Abril & 35 & 15 \\ \hline
+Maio & 45 & 36 \\ \hline
+\end{tabular}
+\end{center}
+
+Considerando os meses apresentados, aquele no qual esse vendedor obteve o maior bônus foi o de
+
+\begin{enumerate}[label=\Alph*)]
+  \item janeiro.
+  \item fevereiro.
+  \item março.
+  \item abril.
+  \item maio.
+\end{enumerate}
+\label{qe11}
+\end{blocoquestao}
+
+% ===== Questão 12 - [Poliedro/04/2024] - Questão 145 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q145/04/2024]}}\label{qs12}
+A chamada quinta roda é um implemento que une o caminhão à carreta e que está localizado atrás da cabine. Ela é fundamental para o conjunto funcionar e é considerada um equipamento de segurança prioritária, pois, em caso de pane no funcionamento, graves acidentes podem ocorrer.
+
+\begin{center}
+  \includegraphics[width=10.1cm]{figuras/Poliedro-04-2024-q145-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https://www.sergomel.com.br. Acesso em: 21 mar. 2024 (adaptado).\end{flushright}
+
+A medida da carga aplicável no sistema de acoplamento feito por uma quinta roda é o valor D, dado em kN pela expressão $D = \dfrac{0{,}6 \cdot T \cdot R}{T + R - U} \cdot g$, em que:
+
+\begin{itemize}
+  \item T é o valor máximo de massa, em tonelada, permitido para o veículo;
+  \item R é o valor máximo de massa, em tonelada, permitido para a carreta;
+  \item U é o valor máximo de massa, em tonelada, suportado pelo veículo;
+  \item g é a aceleração da gravidade, em m/s$^{2}$.
+\end{itemize}
+
+Considere um caminhão cujo valor máximo de massa permitido para o veículo é de 40 toneladas, cujo valor máximo de massa permitido para a carreta é de 80 toneladas e cujo valor máximo de massa suportado pelo veículo é de 20 toneladas. Adote a aproximação $g \cong 10$ m/s$^{2}$.
+
+Nessas condições, a carga, em kN, aplicável à quinta roda desse caminhão vale, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6.
+  \item 10.
+  \item 19.
+  \item 137.
+  \item 190.
+\end{enumerate}
+\label{qe12}
+\end{blocoquestao}
+
+% ===== Questão 13 - [Poliedro/03/2024] - Questão 172 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q172/03/2024]}}\label{qs13}
+Uma papelaria lançou uma promoção de cadernos para a volta às aulas. Os cinco primeiros cadernos comprados formam um pacote em que cada unidade tem um custo fixo de x reais para o cliente. Porém, se uma quantidade z de cadernos for comprada, tal que z > 5, cada unidade excedente em relação ao pacote com os cinco primeiros cadernos recebe um desconto e passa a custar w reais, tal que w < x.
+
+A função que relaciona a quantia y, em real, gasta com o número z de cadernos comprados é dada por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item y = x ⋅ z
+  \item y = z ⋅ w
+  \item y = 5x + w ⋅ z
+  \item y = 5w + x(z – 5)
+  \item y = 5x + w(z – 5)
+\end{enumerate}
+\label{qe13}
+\end{blocoquestao}
+
+% ===== Questão 14 - [Poliedro/02/2024] - Questão 146 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q146/02/2024]}}\label{qs14}
+Um banco testou um sistema de criptografia para enviar um código verificador ao cliente em casos de atividade suspeita. Assim, quando esse tipo de atividade acontece em uma conta, o banco envia uma letra para o e-mail do titular, que deve informá-la manualmente no aplicativo do banco. Para isso, o sistema de criptografia transforma a letra em um número, de acordo com o quadro a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|c|}
+\hline
+\textbf{A} & \textbf{B} & \textbf{C} & \textbf{D} & \textbf{E} & \textbf{F} & \textbf{G} & \textbf{H} & \textbf{I} & \textbf{J} & \textbf{K} & \textbf{L} & \textbf{M} \\ \hline
+12 & 13 & 14 & 15 & 16 & 17 & 19 & 22 & 23 & 24 & 25 & 26 & 27 \\ \hline
+N & O & P & Q & R & S & T & U & V & W & X & Y & Z \\ \hline
+29 & 42 & 43 & 44 & 45 & 46 & 47 & 49 & 52 & 53 & 54 & 55 & 56 \\ \hline
+\end{tabular}
+\end{center}
+
+Feita a transformação, o dígito das dezenas origina um número x e o dígito das unidades origina um número y, e ambos os valores são colocados na fórmula a seguir.
+
+$$\sqrt[3]{\dfrac{y^{3} - y^{2}}{x} + \dfrac{(1 + x^{2})y^{2} - x^{2}y^{3}}{x^{3}}}$$
+
+Em seguida, essa fórmula é simplificada para a forma $\sqrt[3]{q}$ e incorporada a uma mensagem que, ao ser recebida pelo e-mail do titular da conta, decodifica a letra enviada originalmente apenas em aparelhos com cadastro no aplicativo bancário.
+
+Durante o teste desse sistema, um programador enviou uma letra e outro programador recebeu apenas o código $0{,}2\sqrt[3]{16}$, pois o aparelho utilizado por ele para receber a mensagem não estava cadastrado no aplicativo.
+
+Qual foi a letra enviada como código verificador nesse teste?
+
+\begin{enumerate}[label=\Alph*)]
+  \item K
+  \item Q
+  \item R
+  \item V
+  \item X
+\end{enumerate}
+\label{qe14}
+\end{blocoquestao}
+
+% ===== Questão 15 - [Somos/03/2024] - Questão 147 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q147/03/2024]}}\label{qs15}
+Para se fazer um churrasco, os organizadores de evento calculam a quantidade de carne (c, em kg) de acordo com a quantidade de pessoas (p) e o tempo de duração (t, em h), seguindo a relação $c^{2}=(0{,}3p^{2})\cdot\dfrac{t}{25}$.
+
+Quanto tempo pode durar um churrasco que utilizará 900 kg de carne e terá a presença de 5\,000 pessoas?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 49 minutos.
+  \item 1 hora e 5 minutos.
+  \item 1 hora e 43 minutos.
+  \item 2 horas e 42 minutos.
+  \item 4 horas e 30 minutos.
+\end{enumerate}
+\label{qe15}
+\end{blocoquestao}
+
+% ===== Questão 16 - [Somos/03/2024] - Questão 164 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q164/03/2024]}}\label{qs16}
+Preocupado com os funcionários de sua empresa, Roberto contrata um plano de saúde na empresa Vita Saúde. O plano de saúde assinado por Roberto com a empresa determina que cada funcionário pague um valor fixo de R\$ 200{,}00 mais uma taxa de manutenção no valor de R\$ 4\,500{,}00 a ser dividida igualmente para cada funcionário da empresa.
+
+Considerando que a empresa de Roberto tenha n funcionários, o valor total que cada funcionário irá pagar pelo plano de saúde é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{4\,500+200}{n}$
+  \item $4\,500+\dfrac{200}{n}$
+  \item $200+\dfrac{4\,500}{n}$
+  \item $200+4\,500n$
+  \item $(4\,500+200)n$
+\end{enumerate}
+\label{qe16}
+\end{blocoquestao}
+
+% ===== Questão 17 - [SAS/04/2024] - Questão 156 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q156/04/2024]}}\label{qs17}
+Um restaurante utiliza um aplicativo para gerenciar seus pedidos e suas entregas. O valor a ser pago pelo cliente em cada compra é calculado considerando o valor total (A) dos itens do cardápio adicionados ao carrinho, acrescido de uma taxa de entrega (B) por quilômetro de distância. Além disso, o aplicativo disponibiliza cupons de desconto para o cliente aplicar sobre o valor do carrinho, sem considerar a taxa de entrega. Sabe-se que os cupons são vendidos em pacotes com cinco unidades cada um, a um custo total C, e sua utilização é limitada a uma unidade por compra.
+
+Considere que o custo dos cupons é diluído no valor das compras em que são utilizados e suponha que um cliente, que mora a d quilômetros de distância do restaurante, adquiriu um pacote de cupons que oferecem 10\% de desconto cada um e utilizou um deles ao pagar uma compra.
+
+Nesse caso, a expressão que descreve o valor total (T) pago por esse cliente nessa compra é
+
+\begin{enumerate}[label=\Alph*)]
+  \item T = A + dB + 0{,}2C
+  \item T = 0{,}9A + dB + 0{,}2C
+  \item T = 0{,}9A + dB + C
+  \item T = 0{,}9A + dB
+  \item T = A + dB + C
+\end{enumerate}
+\label{qe17}
+\end{blocoquestao}
+
+% ===== Questão 18 - [SAS/06/2024] - Questão 158 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q158/06/2024]}}\label{qs18}
+Um restaurante cobra, além do valor (V) de consumo, uma taxa fixa (C) de couvert artístico e uma gorjeta opcional na forma de um percentual (P) aplicado sobre o valor de consumo. O valor dessa gorjeta é destinado ao garçom pelo atendimento realizado. No entanto, por se tratar de uma gratificação, o cliente pode optar por não pagá-la.
+
+Considere que, por ter recebido um ótimo atendimento, um cliente aceitou pagar a gorjeta opcional.
+
+O valor total (T) pago por esse cliente pode ser obtido pela expressão
+
+\begin{enumerate}[label=\Alph*)]
+  \item T = V + C $\cdot$ V + P $\cdot$ V
+  \item T = V + P $\cdot$ C + P $\cdot$ V
+  \item T = V + C + P $\cdot$ V
+  \item T = V + C + P
+  \item T = C + P $\cdot$ V
+\end{enumerate}
+\label{qe18}
+\end{blocoquestao}
+
+% ===== Questão 19 - [Bernoulli/00/2023] - Questão 170 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q170/00/2023]}}\label{qs19}
+Uma fábrica de sorvete usa uma certa quantidade de chocolate para cada sabor que produz. Na produção de um pote do sabor de chocolate, é utilizada uma quantidade x, para o sabor de flocos, $\dfrac{2}{3}$ dessa quantidade e, para o sabor de napolitano, é utilizado $\dfrac{1}{2}$ da quantidade utilizada para o sabor de chocolate.
+
+O gerente da linha de produção quer um modelo matemático Q(x) que mostre a quantidade de chocolate utilizada na fabricação dos sorvetes.
+
+Sejam A, B e C a quantidade de potes de sorvetes produzidos de chocolate, flocos e napolitano, respectivamente, a expressão que representa a quantidade Q(x) de chocolate utilizada para a produção desses potes de sorvete é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $Q(x) = \dfrac{A}{2}x + Bx + C$
+  \item $Q(x) = Ax + Bx + Cx$
+  \item $Q(x) = Ax + \dfrac{2B}{3}x + \dfrac{C}{2}x$
+  \item $Q(x) = Ax + \dfrac{B}{2}x + \dfrac{2C}{3}x$
+  \item $Q(x) = A + B + C$
+\end{enumerate}
+\label{qe19}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 20 - [Bernoulli/01/2023] - Questão 159 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q159/01/2023]}}\label{qs20}
+Paula está testando o seguinte fluxograma:
+
+\begin{center}
+  \includegraphics[width=17.0cm]{figuras/Bernoulli-01-2023-q159-enunciado.png}
+\end{center}
+
+Sabendo que Paula pensou no número 4, o valor final encontrado por ela foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3{,}50.
+  \item 3{,}75.
+  \item 4{,}25.
+  \item 15{,}00.
+  \item 17{,}00.
+\end{enumerate}
+\label{qe20}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 21 - [Bernoulli/02/2023] - Questão 160 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q160/02/2023]}}\label{qs21}
+Para a construção de uma janela como a ilustrada a seguir, um marceneiro irá produzir um rascunho para determinar as áreas destinadas para vidro e as destinadas para madeira.
+
+\begin{center}
+  \includegraphics[width=6.3cm]{figuras/Bernoulli-02-2023-q160-enunciado1.png}
+\end{center}
+
+O seguinte rascunho, com as dimensões em centímetros, foi o obtido por ele para apresentar ao cliente que solicitou o serviço.
+
+\begin{center}
+  \includegraphics[width=7.2cm]{figuras/Bernoulli-02-2023-q160-enunciado2.png}
+\end{center}
+
+Considerando que a janela tem formato retangular e que as áreas destinadas para os quatro vidros são quadrados idênticos, a área destinada para a madeira nesse projeto, em centímetros quadrados, será de:
+
+\begin{enumerate}[label=\Alph*)]
+  \item x(16y$^{2}$ – 25x$^{2}$)
+  \item 2x(16y – 25)
+  \item 2x(16y$^{2}$ – 25x)
+  \item 4x(16y – 25x$^{2}$)
+  \item 4x(16y$^{2}$ – 25x)
+\end{enumerate}
+\label{qe21}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 22 - [Bernoulli/03/2023] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q145/03/2023]}}\label{qs22}
+Ramon possui uma plantação em formato triangular com 30 metros de lado, sendo que em cada área é cultivado um tipo diferente de leguminosa. Para facilitar o deslocamento, Ramon colocou três tábuas de madeira de comprimentos iguais entre as áreas de plantio, partindo dos vértices do triângulo, de modo que essa plantação fosse dividida em três áreas iguais, conforme ilustrado a seguir:
+
+\begin{center}
+  \includegraphics[width=7.3cm]{figuras/Bernoulli-03-2023-q145-enunciado.png}
+\end{center}
+
+Com base nessas informações, o comprimento total das tábuas utilizadas, em função da altura H do triângulo que forma a região de sua plantação, é igual a:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{3H}{2}$
+  \item $\dfrac{2H}{3}$
+  \item H
+  \item 2H
+  \item 3H
+\end{enumerate}
+\label{qe22}
+\end{blocoquestao}
+
+% ===== Questão 23 - [Bernoulli/05/2023] - Questão 157 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q157/05/2023]}}\label{qs23}
+Cinco estudantes participam de um jogo pedagógico. Em cada rodada desse jogo, o professor sorteia uma expressão numérica e cada aluno participante sorteia um número real. Assim, cada aluno participante deve substituir a variável da expressão sorteada pelo número real sorteado e calcular o seu valor numérico. O vencedor da rodada é o aluno que obtiver como resultado um valor numérico mais próximo de 10.
+
+Em uma rodada, a expressão sorteada foi x$^{1,5}$ e os valores retirados pelos alunos estão listados na tabela a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Estudante} & \textbf{Alberto} & \textbf{Bruna} & \textbf{Carlos} & \textbf{Duda} & \textbf{Ester} \\ \hline
+Valor sorteado para x & 10 & 5 & 100 & 4 & 9 \\ \hline
+\end{tabular}
+\end{center}
+
+O vencedor do jogo foi o(a) estudante:
+
+\begin{enumerate}[label=\Alph*)]
+  \item Alberto.
+  \item Bruna.
+  \item Carlos.
+  \item Duda.
+  \item Ester.
+\end{enumerate}
+\label{qe23}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 24 - [Bernoulli/06/2023] - Questão 157 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q157/06/2023]}}\label{qs24}
+Breno possui um lote em formato quadrado de 625 metros quadrados de área total. De acordo com as determinações da prefeitura, esse lote deve necessariamente ter uma área verde. A fim de se adequar, Breno planeja recuar uma distância L de dois dos lados desse lote para destinar à área verde, restando uma determinada área a ser construída. Sabe-se que, para calcular essa área em função de L, Breno usou a seguinte expressão (25 – L)$^{2}$ .
+
+Dessa maneira, o desenho que melhor representa os recuos e a área a ser construída no lote de Breno é:
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-06-2023-q157-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-06-2023-q157-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-06-2023-q157-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-06-2023-q157-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-06-2023-q157-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe24}
+\end{blocoquestao}
+
+% ===== Questão 25 - [Poliedro/02/2023] - Questão 140 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q140/02/2023]}}\label{qs25}
+Na teoria da música ocidental, uma forma de se calcular a frequência de uma nota que é consonante ao ser tocada junto de outras duas notas diferentes, de frequências X e Y, consiste em extrair a média geométrica dos valores de X e de Y, o que pode ser feito por meio da expressão $\sqrt{X \cdot Y}$. Nessas condições, a expressão fornecida permite concluir que a frequência, em hertz (Hz), da nota consonante tocada junto de duas notas de frequências X = 750 Hz e Y = 1\,080 Hz é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 330.
+  \item 600.
+  \item 750.
+  \item 900.
+  \item 915.
+\end{enumerate}
+\label{qe25}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 26 - [Somos/01/2023] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q177/01/2023]}}\label{qs26}
+\begin{center}\textbf{Como o movimento de alta na Selic influencia o rendimento da poupança?}\end{center}
+
+A caderneta de poupança é o produto preferido do investidor brasileiro, escolhido por 29\% daqueles que investem, segundo último relatório divulgado pela Anbima (Associação Brasileira das Entidades dos Mercados Financeiro e de Capitais). Ela é também o produto de renda fixa de menor rentabilidade do mercado. Seu rendimento é calculado pela soma de 70\% da taxa Selic com a Taxa Referencial (TR), atualmente em 0\%.
+
+\begin{flushright}\footnotesize CASTRO, M. Disponível em: https://forbes.com.br. Acesso em: 25 nov. 2021.\end{flushright}
+
+Considere que a porcentagem de investidores que preferem a poupança seja equivalente à porcentagem da renda total R que é investida em aplicações financeiras no Brasil. Sendo S a Taxa Selic e TR a Taxa Referencial, ambas mensais, qual expressão permite calcular, em função de R, o rendimento total da poupança no país em determinado mês?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $R(0{,}7S + TR)$
+  \item $R(1 + 0{,}7S + TR)$
+  \item $0{,}29R(1 + 0{,}7S + TR)$
+  \item $0{,}29R(0{,}7S + TR)^{30}$
+  \item $0{,}29R(1 + 0{,}75S + TR)^{30}$
+\end{enumerate}
+\label{qe26}
+\end{blocoquestao}
+
+% ===== Questão 27 - [Somos/02/2023] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q137/02/2023]}}\label{qs27}
+Depois de muito observar os efeitos do Sol na sua pele, Marina desenvolveu uma fórmula para saber o tempo máximo que pode tomar Sol sem ficar vermelha. Considerando que ela utilize um protetor solar de fator a e que o índice ultravioleta é b, o tempo t, em minuto, que ela pode ficar exposta ao Sol é dado por $t = \dfrac{50a}{b^{2}}$.
+
+Marina sabe que os protetores solares disponíveis têm fator de proteção que varia de 2 a 70, e que o índice ultravioleta do Sol na sua cidade varia de 2 a 10. Além disso, ela sabe que esses dois valores são sempre inteiros.
+
+Qual deve ser o menor fator do protetor solar que ela deve utilizar para que possa ficar, no mínimo, 20 minutos exposta ao Sol sem que fique vermelha?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4
+  \item 10
+  \item 15
+  \item 25
+  \item 40
+\end{enumerate}
+\label{qe27}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 28 - [Somos/02/2023] - Questão 175 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q175/02/2023]}}\label{qs28}
+\begin{center}\textbf{Taxa de táxi Buenos Aires}\end{center}
+
+As tarifas de táxi na Argentina são fixadas oficialmente por cidades ou distritos. A tarifa de táxi em Buenos Aires foi fixada pela última vez em janeiro de 2021 e publicada na portaria tarifária oficial.
+
+Informações sobre a taxa de táxi:
+
+\begin{center}
+  \includegraphics[width=7.6cm]{figuras/Somos-02-2023-q175-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: www.pt.taxi-calculator.com. Acesso em: 12 set. 2022.\end{flushright}
+
+A expressão que determina o valor pago, em pesos argentinos, por uma corrida de x quilômetros em que o táxi ficou parado y minutos em Buenos Aires é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $80 + 42{,}5x + \dfrac{2}{17}y$
+  \item $80 + 42{,}5x + \dfrac{17}{2}y$
+  \item $80 + \dfrac{x}{42{,}5} + \dfrac{2}{17}y$
+  \item $80 + 42{,}5x + \dfrac{y}{510}$
+  \item $80 + 42{,}5x + 510y$
+\end{enumerate}
+\label{qe28}
+\end{blocoquestao}
+
+% ===== Questão 29 - [Somos/05/2023] - Questão 143 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q143/05/2023]}}\label{qs29}
+Em uma gincana escolar, antes de começar as atividades e os jogos, os alunos foram organizados em dez filas da seguinte maneira:
+
+\begin{itemize}
+  \item nas três primeiras filas havia o mesmo número de alunos;
+  \item nas filas seguintes, o número de alunos superava em três o número de alunos que havia em cada uma das três primeiras filas.
+\end{itemize}
+
+O professor de Matemática procurou encontrar uma expressão que permitisse calcular o total de alunos (T) presentes na escola em função do número de alunos (x) que havia em cada uma das três primeiras filas. A expressão encontrada pelo professor é
+
+\begin{enumerate}[label=\Alph*)]
+  \item T = 10x
+  \item T = 10x + 9
+  \item T = 10x + 21
+  \item T = 10x + 27
+  \item T = 10x + 30
+\end{enumerate}
+\label{qe29}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 30 - [SAS/03/2023] - Questão 164 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q164/03/2023]}}\label{qs30}
+Na estrutura tarifária convencional, a fatura de energia elétrica dos consumidores do grupo A (demanda contratada inferior a 300 kW) é dada pela soma de parcelas referentes ao consumo, à demanda e, caso exista, à demanda de ultrapassagem.
+
+A parcela de consumo é calculada multiplicando-se o consumo medido (c) pela tarifa de consumo ($t_{c}$). A parcela de demanda, por sua vez, é calculada multiplicando-se a tarifa de demanda ($t_{d}$) pela demanda contratada (d).
+
+Já a parcela de ultrapassagem é cobrada apenas quando a demanda medida ultrapassa em mais de 10\% a demanda contratada. Essa parcela é calculada multiplicando-se a tarifa de ultrapassagem pelo valor do consumo medido que supera a demanda contratada.
+
+A tarifa de ultrapassagem corresponde a três vezes a tarifa de demanda.
+
+\begin{flushright}\footnotesize Disponível em: http://www.eletrica.ufpr.br. Acesso em: 8 fev. 2023. (adaptado)\end{flushright}
+
+Quando a demanda medida ultrapassa a contratada em mais de 10\%, o valor da fatura de energia elétrica de um consumidor do grupo A é dado pela expressão
+
+\begin{enumerate}[label=\Alph*)]
+  \item $c \cdot t_{c} + d \cdot t_{d}$
+  \item $4 \cdot c \cdot t_{c} - 2 \cdot d \cdot t_{d}$
+  \item $c \cdot t_{c} - 2 \cdot d \cdot t_{d} + 3 \cdot c \cdot t_{d}$
+  \item $c \cdot t_{c} + 4 \cdot d \cdot t_{d} - 3 \cdot c \cdot t_{d}$
+  \item $4 \cdot c \cdot t_{c} + d \cdot t_{d} - 3 \cdot d \cdot t_{c}$
+\end{enumerate}
+\label{qe30}
+\end{blocoquestao}
+
+% ===== Questão 31 - [SAS/05/2022] - Questão 161 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q161/05/2022]}}\label{qs31}
+Uma especialista em reparos de aparelhos eletrônicos calcula, ao final de cada semana, o número (N) de aparelhos que não foram consertados, ou seja, que ficaram pendentes para a semana seguinte. Esse cálculo é importante para ela possuir controle sobre os aparelhos que deverão ter prioridade na semana seguinte.
+
+Para o cálculo, ela considera que o número de aparelhos pendentes é dado pela diferença entre a quantidade inicial (q) de aparelhos a serem consertados naquela semana e o produto entre o número médio (n) de aparelhos consertados diariamente e o número (d) de dias trabalhados na semana em questão.
+
+Admita que em determinada semana essa especialista trabalhou apenas três dos seis dias de trabalho semanais. A expressão que determina o número de aparelhos que não foram consertados e que deverão ter prioridade na semana seguinte a essa é
+
+\begin{enumerate}[label=\Alph*)]
+  \item N = 3n
+  \item N = 6n
+  \item N = q – 6n
+  \item N = q – 3n
+  \item N = q + 3n
+\end{enumerate}
+\label{qe31}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 32 - [Somos/04/2022] - Questão 159 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q159/04/2022]}}\label{qs32}
+O jardim da sede do governo norte-americano é uma praça retangular de dimensões x + 5 e 2x + 12 e é recoberto por um gramado, com exceção de uma fonte com formato de um círculo de diâmetro medindo 2x, localizada no centro do jardim. A área gramada do jardim é expressa em função do raio da fonte por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item A = 2x$^{2}$ + (22 $-$ 2$\pi$)x + 60
+  \item A = (1 $-$ $\pi$)x$^{2}$ + 11x + 30
+  \item A = (2 $-$ $\pi$)x$^{2}$ + 22x + 60
+  \item A = (2 $-$ 4$\pi$)x$^{2}$ + 22x + 60
+  \item A = (1 $-$ 4$\pi$)x$^{2}$ + 11x + 30
+\end{enumerate}
+\label{qe32}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 33 - [Somos/06/2022] - Questão 151 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q151/06/2022]}}\label{qs33}
+A dilatação térmica é a manifestação macroscópica do aumento da amplitude de movimento das partículas (átomo e moléculas) em nível microscópico. [...]
+
+Observa-se, empiricamente, que a variação relativa $\left(\dfrac{\Delta L}{L_{0}}\right)$ do comprimento é proporcional à variação da temperatura $\Delta T$:
+
+\[\Delta L=\alpha\cdot L_{0}\cdot\Delta T\]
+
+A constante de proporcionalidade é denominada coeficiente linear de dilatação [...].
+
+\begin{flushright}\footnotesize ALENCAR, A. Física do calor. Disponível em: www.edisciplinas.usp.br. Acesso em: 11 nov. 2021.\end{flushright}
+
+Além do coeficiente de dilatação linear, existem os coeficientes de dilatação superficial ($\beta$) e de dilatação volumétrica ($\gamma$), que representam, respectivamente, as constantes de proporcionalidade entre a variação na área $\left(\dfrac{\Delta S}{S_{0}}\right)$ de um corpo e a mudança de temperatura ($\Delta T$) e a variação no volume de um corpo $\left(\dfrac{\Delta V}{V_{0}}\right)$ e a mudança de temperatura ($\Delta T$). Os três coeficientes se relacionam:
+
+\[\beta=2\alpha\qquad\gamma=3\alpha\]
+
+Uma fórmula que relaciona a variação $\Delta S$ na área de um corpo com sua área inicial $S_{0}$, seu coeficiente de dilatação volumétrica e a mudança de temperatura $\Delta T$ é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\Delta S=\beta\cdot S_{0}\cdot\Delta T$
+  \item $\Delta S=\dfrac{3}{2}\beta\cdot S_{0}\cdot\Delta T$
+  \item $\Delta S=\gamma\cdot S_{0}\cdot\Delta T$
+  \item $\Delta S=\dfrac{2}{3}\gamma\cdot S_{0}\cdot\Delta T$
+  \item $\Delta S=\dfrac{3}{2}\gamma\cdot S_{0}\cdot\Delta T$
+\end{enumerate}
+\label{qe33}
+\end{blocoquestao}
+
+% ===== Questão 34 - [Poliedro/02/2021] - Questão 166 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q166/02/2021]}}\label{qs34}
+Um analista financeiro recebeu a tarefa de modelar o retorno financeiro de uma carteira de investimentos ao longo de um dia de operação no mercado. Para isso, ele foi instruído de que o retorno seria dado pela razão entre o ganho dessa carteira e o ganho médio das ações da bolsa.
+
+Ao finalizar a tarefa, ele obteve a função a seguir, que expressa o retorno r, definido anteriormente, em função do tempo t, dado em minuto a partir da abertura do pregão no dia analisado.
+\[r(t)=\dfrac{\dfrac{5}{4}+6t}{5t+\dfrac{7}{6}}\]
+
+Além disso, o analista também modelou a função t(r), que expressa o tempo t, em minuto, em função do retorno r. Assim, ele poderia obter o instante do dia analisado em que a carteira de investimentos atingiu determinado retorno.
+
+Qual é a lei de formação da função t(r)?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $t(r)=\dfrac{15-14r}{12\cdot(5r-6)}$
+  \item $t(r)=\dfrac{2\cdot(14-15r)}{35\cdot(5r-6)}$
+  \item $t(r)=\dfrac{15-14r}{12\cdot(6r-5)}$
+  \item $t(r)=\dfrac{14-15r}{12\cdot(5r-6)}$
+  \item $t(r)=\dfrac{14-15r}{12\cdot(6r-5)}$
+\end{enumerate}
+\label{qe34}
+\end{blocoquestao}
+% ===== Questão 35 - [Somos/05/2021] - Questão 141 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q141/05/2021]}}\label{qs35}
+Em determinada reserva ecológica com 545 metros quadrados existem, aproximadamente, três aranhas por metro quadrado. Com o objetivo de analisar a cadeia alimentar do local, pesquisadores começaram a estudar as espécies predadoras das aranhas, entre elas a lagartixa. Para um estudo inicial de 24 horas, foi considerado que uma lagartixa come aproximadamente 4 aranhas por dia, e, ao final das 24 horas, a quantidade de aranhas que nasce é igual a 1\% das aranhas restantes na reserva. Além disso, foi desconsiderada a reprodução das lagartixas.
+
+Considerando esse estudo inicial, qual expressão relaciona o número de aranhas (a) e o número de lagartixas ($\ell$) ao final das 24 horas?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $a=(545-\ell)\cdot1{,}01$
+  \item $a=(545-4\ell)\cdot1{,}01$
+  \item $a=(1\,635-\ell)\cdot1{,}01$
+  \item $a=(1\,635-4\ell)\cdot1{,}01$
+  \item $a=(1\,635)\cdot1{,}01-4\ell$
+\end{enumerate}
+\label{qe35}
+\end{blocoquestao}
+% ===== Questão 36 - [SAS/04/2021] - Questão 166 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q166/04/2021]}}\label{qs36}
+Em certo jogo virtual de futebol, cada participante pode escolher e gerenciar o seu clube. Nesse jogo, a cada rodada, os participantes devem selecionar os jogadores que irão compor o seu time e, para isso, devem levar em consideração uma possível valorização dos jogadores na rodada seguinte.
+
+Um jogador tem maior chance de valorizar-se em uma rodada quando ele apresenta a menor pontuação mínima (V) necessária para isso, dada por $V=1{,}2\cdot P-M$, em que P e M são, respectivamente, o preço e a média dos pontos do jogador na rodada imediatamente anterior. A tabela a seguir apresenta os dados de cinco atacantes de um clube na atual rodada.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Atacante} & \textbf{Preço (moeda do jogo)} & \textbf{Média} \\ \hline
+A & 9{,}30 & 1{,}25 \\ \hline
+B & 8{,}30 & 6{,}00 \\ \hline
+C & 12{,}20 & 2{,}40 \\ \hline
+D & 6{,}10 & 4{,}50 \\ \hline
+E & 12{,}00 & 7{,}40 \\ \hline
+\end{tabular}
+\end{center}
+
+Considere que um participante desse jogo deve escolher dois desses atacantes para compor o seu time e que ele irá escolher aqueles que tiverem as maiores chances de valorização na próxima rodada.
+
+Com base nessas informações, os atacantes escolhidos serão
+
+\begin{enumerate}[label=\Alph*)]
+  \item A e C.
+  \item A e E.
+  \item B e D.
+  \item B e E.
+  \item C e E.
+\end{enumerate}
+\label{qe36}
+\end{blocoquestao}
+% ===== Questão 37 - [Bernoulli/02/2020] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q180/02/2020]}}\label{qs37}
+Existem várias maneiras de calcular a perda de pressão (ou perda de carga) em tubulações, visando garantir que o escoamento não sofra alterações significativas a ponto de comprometer a aplicação, por exemplo, em um processo de irrigação ou em um sistema de combate a incêndio.
+
+Um modelo de cálculo trabalha com a relação $h_f=10{,}6\cdot\dfrac{L}{D^{4{,}75}}\cdot\left(\dfrac{Q}{C}\right)^2$, na qual $h_f$ é a perda de carga, L é o comprimento, D é o diâmetro, Q é a vazão, e C é o coeficiente de atrito da tubulação.
+
+Em um estudo teórico em um laboratório de pesquisa de novos equipamentos, busca-se estabelecer a razão entre os comprimentos de duas tubulações, $L_1$ e $L_2$, em relação aos coeficientes de atrito respectivos, $C_1$ e $C_2$.
+
+Para a situação em que as tubulações possuem diâmetros e vazões iguais e a mesma perda de carga, a razão encontrada entre os comprimentos $\dfrac{L_1}{L_2}$ é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{L_1}{L_2}=\dfrac{C_1}{C_2}$
+  \item $\dfrac{L_1}{L_2}=\left(\dfrac{C_1}{C_2}\right)^{1{,}8}$
+  \item $\dfrac{L_1}{L_2}=\left(\dfrac{C_1}{C_2}\right)^{2{,}8}$
+  \item $\dfrac{L_1}{L_2}=\left(\dfrac{C_1}{C_2}\right)^{2}$
+  \item $\dfrac{L_1}{L_2}=\left(\dfrac{C_2}{C_1}\right)^{2}$
+\end{enumerate}
+\label{qe37}
+\end{blocoquestao}
+% ===== Questão 38 - [Bernoulli/04/2020] - Questão 171 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q171/04/2020]}}\label{qs38}
+Uma confeitaria foi contratada para fazer o bolo para o aniversário de cem anos de uma escola. A pedido da diretoria escolar, a parte superior do bolo será igual ao símbolo retangular da escola e terá 60 cm de comprimento e 30 cm de largura, conforme a imagem a seguir.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/Bernoulli-04-2020-q171-enunciado.png}
+\end{center}
+
+Sabe-se que o retângulo em que o nome da escola está escrito é branco e que o restante do símbolo da escola é cinza.
+
+Para confeitar o bolo, o confeiteiro usará \textit{fondant}, que é uma cobertura de açúcar, tingindo uma parte de cinza e deixando a outra parte em branco. Após cortar o \textit{fondant} na área exata que cada cor terá no bolo, ele aplicará o \textit{fondant} sobre o bolo e depois escreverá o nome da escola por cima do \textit{fondant} branco.
+
+Desconsiderando a altura do \textit{fondant} que será aplicado no bolo, a área do bolo em que o confeiteiro aplicará o \textit{fondant} branco pode ser representada por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $(30-x)^2$
+  \item $2(30-x)^2$
+  \item $x(30-x)$
+  \item $(60-x)(30-x)$
+  \item $(60-x^2)(30-x)$
+\end{enumerate}
+\label{qe38}
+\end{blocoquestao}
+% ===== Questão 39 - [Bernoulli/08/2020] - Questão 141 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q141/08/2020]}}\label{qs39}
+A escala Kelvin (K), o grau Celsius (°C) e o grau Fahrenheit (°F) são unidades de medida de temperatura muito utilizadas. Sendo K, C e F as medidas de uma mesma temperatura na escala Kelvin, em grau Celsius e em grau Fahrenheit, respectivamente, valem as seguintes relações:
+\[C = K - 273 \quad\text{e}\quad F = \frac{9C + 160}{5}\]
+Dessa forma, o zero absoluto (0 K), que indica a ausência teórica de energia, é equivalente a
+
+\begin{enumerate}[label=\Alph*)]
+  \item $-495{,}4$ °F.
+  \item $-459{,}4$ °F.
+  \item $-359{,}4$ °F.
+  \item 459{,}4 °F.
+  \item 523{,}4 °F.
+\end{enumerate}
+\label{qe39}
+\end{blocoquestao}
+% ===== Questão 40 - [Bernoulli/09/2020] - Questão 143 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q143/09/2020]}}\label{qs40}
+Uma determinada empresa de canais fechados para televisão oferece um pacote com 30 canais a R\$ 99{,}00. O cliente, por sua vez, tem a opção de retirar ou acrescentar canais conforme a sua necessidade, alterando o valor da mensalidade de acordo com o quadro a seguir:
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Situação do canal} & \textbf{Quantidade de canais} & \textbf{Valor da mensalidade} \\ \hline
+Retirado & m & Redução de (4m $-$ 2) reais \\ \hline
+Acrescentado & n & Acréscimo de (5n + 5) reais \\ \hline
+\end{tabular}
+\end{center}
+
+Caso o mesmo cliente retire e acrescente canais em uma mesma oportunidade, será cobrada uma taxa adicional na mensalidade de (z + 5) reais, em que z é o menor valor pago entre o acréscimo e a redução obtidos em uma mesma ocasião.
+
+Sabe-se que um cliente, em uma mesma oportunidade, retirou 6 canais da grade original e acrescentou 4 canais que não estavam no pacote de R\$ 99{,}00.
+
+Dessa maneira, o novo valor da mensalidade a ser paga por ele será igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 102{,}00.
+  \item R\$ 114{,}00.
+  \item R\$ 129{,}00.
+  \item R\$ 132{,}00.
+  \item R\$ 149{,}00.
+\end{enumerate}
+\label{qe40}
+\end{blocoquestao}
+% ===== Questão 41 - [Poliedro/Digital 02/2020] - Questão 47 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q47/Digital 02/2020]}}\label{qs41}
+Uma associação beneficente pretende fazer uma ``tarde da \textit{pizza}'' para arrecadar fundos. As pessoas envolvidas no projeto, após algumas consultas, decidiram por dois tipos de massa, A e B. Para confeccionar 40 discos de \textit{pizza} com a massa A, gastam-se R\$ 148{,}00, e, com R\$ 165{,}00, confeccionam-se 50 discos de massa B. Ficou decidido que a associação usaria $T$ reais para gastar com a massa A, e $D$ reais para gastar com a massa B.
+
+Com esses valores, o número de discos que se consegue confeccionar é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{10T}{33}+\dfrac{10D}{37}$
+  \item $\dfrac{10T}{37}+\dfrac{10D}{33}$
+  \item $\dfrac{33T+37D}{10}$
+  \item $\dfrac{37T+33D}{10}$
+  \item $\dfrac{10\cdot(T+D)}{70}$
+\end{enumerate}
+\label{qe41}
+\end{blocoquestao}
+% ===== Questão 42 - [SAS/04/2020] - Questão 161 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q161/04/2020]}}\label{qs42}
+Em vista de todos esses obstáculos, parece um milagre que os pesquisadores do Merton tenham conseguido criar uma base conceitual para o estudo do movimento de todos os tempos, a ``regra de Merton'': a distância percorrida por um objeto com velocidade inicial nula e aceleração constante é igual à distância percorrida por um objeto que se movimenta no mesmo tempo, mas sempre com a metade da velocidade final do primeiro objeto.
+
+A opacidade da formulação da regra, porém, serve a um propósito, pois ilustra o quanto a ciência se tornou mais fácil quando os cientistas aprenderam a usar -- e a inventar, se necessário -- a matemática adequada.
+\begin{flushright}\footnotesize MLODINOW, Leonard. \textit{De primatas a astronautas}: a jornada do homem em busca do conhecimento. Rio de Janeiro: Zahar, 2015. (adaptado)\end{flushright}
+
+Considere que a distância percorrida e a aceleração são iguais a, respectivamente, $s = \dfrac{v + v_0}{2} \cdot t$ e $a = \dfrac{v - v_0}{t}$, em que $v$, $v_0$, $a$, $s$ e $t$ significam velocidade final, velocidade inicial, aceleração, distância percorrida e tempo, respectivamente.
+
+A sentença matemática para a regra de Merton pode ser escrita como
+
+\begin{enumerate}[label=\Alph*)]
+  \item $s = \dfrac{1}{2}(a \cdot t) \cdot t$
+  \item $s = (a \cdot t) \cdot t$
+  \item $s = \dfrac{t}{2}(a \cdot t) \cdot t$
+  \item $s = \dfrac{1}{4}(a \cdot t) \cdot t$
+  \item $s = \dfrac{1}{8}(a \cdot t) \cdot t$
+\end{enumerate}
+\label{qe42}
+\end{blocoquestao}
+% ===== Questão 43 - [SAS/05/2020] - Questão 146 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q146/05/2020]}}\label{qs43}
+Em uma feira regional, uma rendeira vende diversos artigos, entre eles, toalhas de renda. Cada toalha é vendida por um preço (P), em real. Para a confecção de N toalhas, a rendeira tem um custo (C), em real, com a aquisição de todo o material necessário. O lucro obtido por ela corresponde à diferença entre o valor arrecadado com as vendas e o custo com o material.
+
+A expressão que fornece o lucro, em real, que a rendeira obtém com a venda de uma toalha de renda é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{C}{N} - P$
+  \item $P - \dfrac{C}{N}$
+  \item $NP - \dfrac{C}{N}$
+  \item $C - NP$
+  \item $NP - C$
+\end{enumerate}
+\label{qe43}
+\end{blocoquestao}
+% ===== Questão 44 - [SAS/07/2020] - Questão 162 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q162/07/2020]}}\label{qs44}
+A taxa metabólica basal pode ser entendida como a energia mínima que o corpo necessita para manter o bom funcionamento. É possível calcular essa taxa utilizando uma expressão que leva em conta o sexo (a fórmula difere para homens e mulheres), a idade ($i$), em ano, a altura ($h$), em cm, e a massa corporal ($m$), em kg.
+
+Homens devem utilizar a expressão:
+\[66{,}5 + 13{,}75m + 5h - 6{,}8i\]
+Mulheres devem utilizar a expressão:
+\[665{,}1 + 9{,}56m + 1{,}8h - 4{,}7i\]
+\begin{flushright}\footnotesize Disponível em: https://namu.com.br. Acesso em: 29 jun. 2020. (adaptado)\end{flushright}
+
+A taxa metabólica basal de uma mulher de 25 anos que possui 1{,}70 m de altura e que tem massa corporal igual a 70 kg é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 867{,}5.
+  \item 1,219{,}9.
+  \item 1,522{,}8.
+  \item 1,709{,}0.
+  \item 2,049{,}0.
+\end{enumerate}
+\label{qe44}
+\end{blocoquestao}
+% ===== Questão 45 - [Poliedro/02/2019] - Questão 71 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q71/02/2019]}}\label{qs45}
+Um costureiro precisava calcular o perímetro de uma grande cortina retangular, a fim de precificar um serviço de bordado feito por ele. Contudo, ele não dispunha de um instrumento de medida convencional, apenas de uma tira de tecido cujo comprimento ele chamou de $x$. Utilizando essa tira, o costureiro descobriu que a diferença entre as medidas do comprimento $c$ e da largura $\ell$ dessa cortina, nessa ordem, era igual a $2x$ e que o seu perímetro era igual a $12x$. A partir dessas informações, ele pôde definir uma expressão para calcular o perímetro da cortina em função de uma de suas dimensões, para que, assim que conseguisse um instrumento de medida adequado, não fosse necessário medir as duas dimensões novamente.
+
+O perímetro dessa cortina pode ser corretamente expresso por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $6\ell$
+  \item $6c$
+  \item $5\ell$
+  \item $5c$
+  \item $3\ell$
+\end{enumerate}
+\label{qe45}
+\end{blocoquestao}
+% ===== Questão 46 - [SAS/06/2019] - Questão 164 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q164/06/2019]}}\label{qs46}
+O gerente de uma pastelaria contratou um consultor para estabelecer padrões nos custos dos dois pastéis mais pedidos. Analisando a produção desses produtos, constatou-se que os gastos com ingredientes de cada pastel de carne e de palmito são, respectivamente, R\$ 0{,}50 e R\$ 0{,}60 e que o gasto com o serviço do pasteleiro é R\$ 0{,}40 por pastel.
+
+Considere M e N as quantidades de pastéis de carne e de palmito, respectivamente.
+
+Para representar o custo total da produção desses pastéis, o consultor deve utilizar a expressão
+
+\begin{enumerate}[label=\Alph*)]
+  \item $0{,}90 \cdot M \cdot N$
+  \item $1{,}50 + M + N$
+  \item $1{,}90 \cdot (M + N)$
+  \item $0{,}50 \cdot M + 0{,}60 \cdot N$
+  \item $0{,}90 \cdot M + 1{,}00 \cdot N$
+\end{enumerate}
+\label{qe46}
+\end{blocoquestao}
+% ===== Questão 47 - [SAS/02/2017] - Questão 105 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q105/02/2017]}}\label{qs47}
+Se você quiser estimar suas necessidades calóricas diárias, pode usar a fórmula de Harris-Benedict, o que pode ser feito por meio das expressões a seguir, em que o peso deve ser dado em kg; a altura, em cm; e a idade, em anos.
+\begin{itemize}
+  \item Homem: $(13{,}75\cdot \text{Peso})+(5\cdot \text{Altura})-(6{,}76\cdot \text{Idade})+66{,}5$
+  \item Mulher: $(9{,}56\cdot \text{Peso})+(1{,}85\cdot \text{Altura})-(4{,}68\cdot \text{Idade})+665$
+\end{itemize}
+O resultado obtido, medido em kcal, fornece a TMB (Taxa Metabólica Basal), ou seja, o quanto o seu organismo gasta de energia para manter as atividades vitais básicas. Para obter o gasto energético real, também é preciso levar em conta a quantidade e a frequência de atividades físicas que o indivíduo pratica:
+\begin{itemize}
+  \item Pouco ou nenhum exercício: multiplique a TMB por 1{,}2;
+  \item Exercício leve de 1 a 3 dias por semana: multiplique a TMB por 1{,}375;
+  \item Esportes de 3 a 5 dias por semana: multiplique a TMB por 1{,}55;
+  \item Exercícios intensos de 5 a 6 dias por semana: multiplique a TMB por 1{,}725;
+  \item Exercícios intensos diariamente ou até 2 vezes por dia: multiplique a TMB por 1{,}9.
+\end{itemize}
+\begin{flushright}\footnotesize PINHEIRO, Pedro. Calorias para emagrecer 1 kg por semana. \textit{MD.Saúde}, 1\textsuperscript{o} jun. 2016. Disponível em: http://www.mdsaude.com. Acesso em: 8 mar. 2017. (adaptado)\end{flushright}
+
+José tem 35 anos, 1{,}74 m de altura e pesa 80 kg. Ele joga futebol às segundas e terças e pratica ciclismo às quintas e aos sábados, com duração média de 1 hora em cada atividade.
+
+Com base na fórmula de Harris-Benedict, pode-se estimar que o gasto energético real de José é, aproximadamente, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1\,455 kcal.
+  \item 1\,733 kcal.
+  \item 1\,800 kcal.
+  \item 2\,686 kcal.
+  \item 2\,790 kcal.
+\end{enumerate}
+\label{qe47}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Expressões Algébricas}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & C & 2 & C & 3 & C & 4 & B & 5 & D \\ \cline{1-10}
+6 & B & 7 & C & 8 & A & 9 & D & 10 & D \\ \cline{1-10}
+11 & D & 12 & E & 13 & E & 14 & E & 15 & D \\ \cline{1-10}
+16 & C & 17 & B & 18 & C & 19 & C & 20 & C \\ \cline{1-10}
+21 & E & 22 & D & 23 & B & 24 & E & 25 & D \\ \cline{1-10}
+26 & C & 27 & E & 28 & B & 29 & C & 30 & C \\ \cline{1-10}
+31 & D & 32 & C & 33 & D & 34 & A & 35 & D \\ \cline{1-10}
+36 & C & 37 & D & 38 & B & 39 & B & 40 & C \\ \cline{1-10}
+41 & B & 42 & A & 43 & B & 44 & C & 45 & A \\ \cline{1-10}
+46 & E & 47 & E \\ \cline{1-4}
+\end{longtable}
+
+
+\end{document}

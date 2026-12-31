@@ -1,0 +1,2787 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{noto}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Logaritmo - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Bernoulli/04/2026] - Questão 138 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q138/04/2026]}}\label{qs1}
+A escala Richter foi originalmente concebida para medir a magnitude de terremotos de tamanho moderado, atribuindo um número que permitiria que o tamanho de um terremoto fosse comparado com outro. Cada aumento de uma unidade nessa escala representa um aumento de 10 vezes na magnitude de um terremoto.
+
+\begin{flushright}\footnotesize Disponível em: https://sanarmed.com/. Acesso em: 12 mar. 2026 (adaptado).\end{flushright}
+
+Em uma cidade localizada próxima a uma falha tectônica, sensores sismográficos registraram, na última década, apenas um tremor de intensidade moderada, classificado numericamente como 3 na escala Richter. Considerando a imprevisibilidade dos eventos sísmicos, estudos recentes de risco geológico recomendam que novas obras e reforços estruturais sejam projetados para que a infraestrutura da região seja capaz de suportar um terremoto de magnitude 10\,000 vezes maior do que o tremor já registrado na última década.
+
+A classificação numérica do terremoto, na escala Richter, que as novas obras e estruturas da região devem ser projetadas para suportar, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4.
+  \item 7.
+  \item 10.
+  \item 12.
+  \item 14.
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [Bernoulli/06/2026] - Questão 167 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q167/06/2026]}}\label{qs2}
+Uma medicação, cuja meia vida é de 8 horas, tem prescrição única de 1\,000 mg às 6 horas da manhã em determinada receita médica de um paciente em observação. Aplicado o medicamento conforme o prescrito, como orientação médica a equipe de enfermagem recebeu a informação de que qualquer outro medicamento só pode ser administrado nesse paciente quando essa medicação atingir nível de concentração no organismo igual ou inferior a 705 mg. Sabe-se que o monitor de medicamentos pode calcular essa concentração por meio da fórmula $Q(t) = Q_0 \cdot \left(\dfrac{1}{2}\right)^{\frac{t}{h}}$, em que $Q(t)$ é a quantidade, em miligrama, em função do tempo $t$, em hora, decorrido desde a aplicação do medicamento, $Q_0$ é a quantidade inicial do medicamento, em miligrama, no momento da sua aplicação, e $h$ é o tempo de meia vida do medicamento.
+
+Utilize $\log(0{,}705) = -0{,}15$ e $\log(0{,}500) = -0{,}30$.
+
+De acordo com a orientação médica, a partir de qual horário um segundo medicamento pode ser administrado com segurança nesse paciente?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10h
+  \item 12h
+  \item 14h
+  \item 16h
+  \item 18h
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+
+% ===== Questão 3 - [Bernoulli/07/2026] - Questão 146 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q146/07/2026]}}\label{qs3}
+Em uma certa gravação de vídeo, uma câmera deve operar com abertura e obturador fixos. Para reduzir a entrada de luz sem alterar as cores da imagem, o operador instala um filtro que permite a passagem de 25\% da luz incidente. Sem o filtro, e com essas mesmas configurações, a câmera registraria uma luminosidade de referência ($L$), correspondente a 100\% da luz incidente.
+
+Com o filtro instalado, a luminosidade passa a ser ajustada por um controle em \textit{stops}, no qual:
+\begin{itemize}
+  \item Um aumento de 1 \textit{stop} dobra a luminosidade percebida a partir da condição com filtro;
+  \item Um aumento de $n$ \textit{stops} multiplica essa luminosidade por $2^n$.
+\end{itemize}
+
+O operador deseja que, mesmo com o filtro, a luminosidade final registrada seja 50\% maior do que a luminosidade de referência ($L$). Sabe-se que nessa câmera, a cada giro do seletor no sentido horário a luminosidade é aumentada em 0{,}2 \textit{stop}.
+
+Considere $\log 2 = 0{,}30$ e $\log 3 = 0{,}48$.
+
+Nessas condições, o número total de giros no seletor, no sentido horário, necessário para atingir a luminosidade desejada é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3.
+  \item 5.
+  \item 6.
+  \item 13.
+  \item 15.
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+
+% ===== Questão 4 - [Bernoulli/08/2026] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q136/08/2026]}}\label{qs4}
+Uma empresa de tecnologia desenvolveu um sistema para monitorar a qualidade dos sinais digitais emitidos por equipamentos de comunicação. Para garantir o funcionamento adequado da rede, a empresa adotou uma escala logarítmica para classificar os equipamentos de acordo com a intensidade do sinal emitido.
+
+Nessa escala, o nível $N$ do sinal é determinado por $N = 10\log_{10}\left(\dfrac{I}{I_0}\right)$, em que $I$ a intensidade do sinal emitido pelo equipamento e $I_0$ uma intensidade de referência adotada pelo sistema.
+
+O plano de monitoramento da empresa prevê que os equipamentos sejam classificados em relação ao nível de sinal emitido, conforme apresentado no quadro.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Nível} & \textbf{Classificação} \\ \hline
+$N \leq 10$ & Muito baixo \\ \hline
+$10 < N \leq 20$ & Baixo \\ \hline
+$20 < N \leq 30$ & Moderado \\ \hline
+$30 < N \leq 40$ & Alto \\ \hline
+$N > 40$ & Muito alto \\ \hline
+\end{tabular}
+\end{center}
+
+Durante um teste, verificou-se que um novo equipamento emite um sinal com intensidade igual a 100 vezes a intensidade de referência $I_0$.
+
+Nessas condições, esse equipamento deve ser classificado como
+
+\begin{enumerate}[label=\Alph*)]
+  \item muito baixo.
+  \item baixo.
+  \item moderado.
+  \item alto.
+  \item muito alto.
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+
+% ===== Questão 5 - [Poliedro/01/2026] - Questão 158 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q158/01/2026]}}\label{qs5}
+Apesar de a fórmula do Índice$_i$ ser proposta para todos os indicadores base, o cálculo do Índice$_{\text{Renda}}$ requer um tratamento especial. O tratamento da renda na composição do IDH é mais complexo porque supõe que, a partir de determinado valor, a contribuição da renda para o desenvolvimento humano é menor. [\ldots]
+
+No Relatório de Desenvolvimento Humano (RDH) de 1999, o procedimento de ajuste do PIB \textit{per capita} para o cálculo do Índice$_{\text{Renda}}$ foi alterado. [\ldots] a fórmula foi redefinida e o tratamento do PIB \textit{per capita} passou a ser o mesmo para todos os valores, considerando uma função logarítmica para o cálculo do Índice$_{\text{Renda}}$:
+$$\text{Índice}_{\text{Renda}} = \frac{\log y - \log y_{\text{mín}}}{\log y_{\text{máx}} - \log y_{\text{mín}}}$$
+
+\begin{flushright}\footnotesize Agregados macroeconômicos e identidades contábeis. In: FEIJÓ, Carmem Aparecida; RAMOS, Roberto Luis Olinto (Org.). Contabilidade social: a nova referência das contas nacionais do Brasil. Rio de Janeiro: Elsevier, 2008. (Adaptado)\end{flushright}
+
+Na fórmula apresentada, a variável $y$ é o valor do PIB \textit{per capita} do país cujo Índice$_{\text{Renda}}$ se quer calcular, e as variáveis $y_{\text{mín}}$ e $y_{\text{máx}}$ correspondem, respectivamente, aos valores mínimo e máximo possíveis para essa variável em um determinado período de tempo. Esses valores mínimo e máximo são estabelecidos pelo Programa das Nações Unidas para o Desenvolvimento (PNUD) e atualmente valem US\$ 100 e US\$ 40\,000, respectivamente.
+
+Nessas condições, ao considerar os valores atuais das variáveis $y_{\text{mín}}$ e $y_{\text{máx}}$, a fórmula do Índice$_{\text{Renda}}$ pode ser simplificada e expressa por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\text{Índice}_{\text{Renda}} = \dfrac{\log y - 10}{3\,990}$
+  \item $\text{Índice}_{\text{Renda}} = \dfrac{\log y - 2}{\log 4 + 2}$
+  \item $\text{Índice}_{\text{Renda}} = \dfrac{\log y - 2}{4 \cdot \log 4 + 2}$
+  \item $\text{Índice}_{\text{Renda}} = \log\left(\dfrac{y - 100}{39\,900}\right)$
+  \item $\text{Índice}_{\text{Renda}} = \dfrac{\log(y - 100)}{\log(39\,900)}$
+\end{enumerate}
+\label{qe5}
+\end{blocoquestao}
+
+% ===== Questão 6 - [Poliedro/03/2026] - Questão 141 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q141/03/2026]}}\label{qs6}
+Proposta por Thomas Robert Malthus em 1798, a teoria malthusiana afirma que o crescimento da população ocorreria em ritmo exponencial acelerado, segundo a fórmula $P = P_0 \cdot a^t$. Concomitantemente, a produção de alimentos aumentaria de forma mais lenta, o que levaria, com o passar do tempo, à escassez de alimentos e à fome em escala mundial. Porém, essa teoria acabou não se concretizando.
+
+Na fórmula apresentada, $P$ representa a população após certo tempo de crescimento, $P_0$ a população inicial, $a$ o fator de crescimento e $t$ o tempo. Nessas condições, sejam $m = \log(P)$ e $n = \log(t)$ logaritmos decimais e, tanto $P_0$ como $a$, constantes.
+
+Qual é a expressão que relaciona $m$ e $n$?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $m = 10^n \cdot \left[\log(P_0) + \log(a)\right]$
+  \item $m = \log(P_0) + n \cdot \log(a)$
+  \item $m = n + \log(P_0) + \log(a)$
+  \item $m = 10^n \cdot \log(P_0) + \log(a)$
+  \item $m = \log(P_0) + 10^n \cdot \log(a)$
+\end{enumerate}
+\label{qe6}
+\end{blocoquestao}
+
+% ===== Questão 7 - [Poliedro/03/2026] - Questão 173 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q173/03/2026]}}\label{qs7}
+Nas usinas de tratamento de águas residuais, tanques de aeração criam condições adequadas para que microrganismos presentes na água se multipliquem e se alimentem da matéria orgânica, auxiliando na remoção dos sólidos em suspensão. Nesse sentido, um dos indicadores que precisam ser monitorados é o tempo de duplicação das células que constituem esses organismos, cujo cálculo é feito por meio da fórmula:
+$$\text{tempo de duplicação} = \frac{(\text{tempo de observação}) \cdot \ln(2)}{\ln\left(\dfrac{\text{concentração final}}{\text{concentração inicial}}\right)},$$
+em que o tempo de observação se refere ao período delimitado pela verificação de duas concentrações de células (inicial e final).
+
+Durante um experimento de purificação de água, a concentração de células em um tanque de aeração passou de 100 células/mL para 500 células/mL em um intervalo de 8 horas. Sem utilizar a fórmula apresentada, alguns dos cientistas que conduziam o experimento estimaram o tempo de duplicação das células no período relatado, com base apenas na análise visual de amostras. Sabe-se que o cientista:
+\begin{itemize}
+  \item A estimou 3 horas e 5 minutos.
+  \item B estimou 3 horas e 10 minutos.
+  \item C estimou 3 horas e 15 minutos.
+  \item D estimou 3 horas e 35 minutos.
+  \item E estimou 3 horas e 45 minutos.
+\end{itemize}
+
+Considere as aproximações $\ln(2) \cong 0{,}7$ e $\ln(5) \cong 1{,}6$.
+
+De acordo com a fórmula fornecida, quem estimou um tempo de duplicação das células mais próximo do valor efetivamente calculado foi o cientista
+
+\begin{enumerate}[label=\Alph*)]
+  \item A.
+  \item B.
+  \item C.
+  \item D.
+  \item E.
+\end{enumerate}
+\label{qe7}
+\end{blocoquestao}
+
+% ===== Questão 8 - [Poliedro/04/2026] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q145/04/2026]}}\label{qs8}
+O ganho de potência é uma medida em decibéis (dB) que indica quanto a potência de um sinal aumenta em relação à potência de entrada. Ele é calculado pela expressão $G = 10 \cdot \log_{10} k$, em que $k$ indica a razão entre as potências de saída e de entrada, nessa ordem.
+
+Determinado modelo de aparelho auditivo apresenta uma faixa de ganho de potência que vai de 20 dB a 40 dB, permitindo ao usuário ajustar a intensidade da amplificação do sinal sonoro recebido conforme a necessidade.
+
+Nesse aparelho, a razão entre as potências de saída e de entrada corresponde ao intervalo
+
+\begin{enumerate}[label=\Alph*)]
+  \item $0 \leq k \leq 1$.
+  \item $1 \leq k \leq 2$.
+  \item $2 \leq k \leq 4$.
+  \item $25 \leq k \leq 625$.
+  \item $100 \leq k \leq 10\,000$.
+\end{enumerate}
+\label{qe8}
+\end{blocoquestao}
+
+% ===== Questão 9 - [Poliedro/04/2026] - Questão 164 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q164/04/2026]}}\label{qs9}
+Para realizar a classificação do sinal de internet, uma provedora utiliza uma escala $M$ dada pela expressão $M = \log\left(\dfrac{I}{I_0}\right)$, em que $I_0 = 10^{-5}$ corresponde à intensidade de referência. As classificações para o sinal de internet e os respectivos intervalos de $M$ que as definem são apresentados a seguir.
+\begin{itemize}
+  \item Muito fraco: $M < 2$
+  \item Fraco: $2 \leq M < 4$
+  \item Moderado: $4 \leq M < 6$
+  \item Forte: $6 \leq M < 8$
+  \item Muito forte: $M \geq 8$
+\end{itemize}
+
+Considere um sinal de intensidade $I = 1{,}6 \cdot 10^4$. Adote 0{,}3 como aproximação para $\log 2$.
+
+Qual é a classificação desse sinal?
+
+\begin{enumerate}[label=\Alph*)]
+  \item Muito fraco.
+  \item Fraco.
+  \item Moderado.
+  \item Forte.
+  \item Muito forte.
+\end{enumerate}
+\label{qe9}
+\end{blocoquestao}
+
+% ===== Questão 10 - [Poliedro/05/2026] - Questão 173 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q173/05/2026]}}\label{qs10}
+Em um estudo sobre transmissão de sinais sonoros, a intensidade $I$ (em decibel) percebida por um receptor foi modelada, em função da distância $d$ (em metro) até a fonte emissora, pela expressão:
+$$I(d) = \log\left(\frac{100}{4 \cdot (d - 3)^2 + 1}\right)$$
+
+Para o posicionamento de alguns equipamentos, um técnico deseja determinar a maior distância entre o receptor e a fonte para a qual a intensidade percebida seja maior ou igual a 50\% da intensidade máxima.
+
+A maior distância, em metro, nesse caso é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}0.
+  \item 1{,}5.
+  \item 2{,}0.
+  \item 3{,}0.
+  \item 4{,}5.
+\end{enumerate}
+\label{qe10}
+\end{blocoquestao}
+
+% ===== Questão 11 - [Somos/02/2026] - Questão 143 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q143/02/2026]}}\label{qs11}
+Após a análise da série histórica de dados acerca da população de duas cidades X e Y, estatísticos modelam funções que permitem prever o total $H$ de habitantes dessas cidades, em centenas de milhares de habitantes, em função do tempo transcorrido $t$, em anos, a partir da data de publicação do estudo:
+\begin{itemize}
+  \item Para a cidade X, $H(t) = 5 + \log_5 (1 + t)^3$.
+  \item Para a cidade Y, $H(t) = \log_3 (9t + 9)$.
+\end{itemize}
+
+No ano de publicação do estudo, a diferença absoluta entre as populações dessa cidade era de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 100\,000.
+  \item 200\,000.
+  \item 300\,000.
+  \item 500\,000.
+  \item 600\,000.
+\end{enumerate}
+\label{qe11}
+\end{blocoquestao}
+
+% ===== Questão 12 - [Somos/03/2026] - Questão 173 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q173/03/2026]}}\label{qs12}
+Onze anos e sete meses separam o forte terremoto, de magnitude 7{,}2, que atingiu o Haiti na manhã deste sábado dos tremores, de magnitude 7{,}0, que mataram mais de 200 mil pessoas em 2010. A crise que o país mais pobre das Américas enfrenta foi agravada nos últimos anos com a chegada da pandemia de Covid-19 e desdobramentos políticos que culminaram no assassinado do então presidente do país, Jovenel Moise, em julho.
+
+\begin{flushright}\footnotesize Disponível em: www.cnnbrasil.com.br. Acesso em: 14 ago. 2021.\end{flushright}
+
+A magnitude de um terremoto na escala Ritcher, em graus, pode ser calculada por $M = \dfrac{2}{3}\log\left(\dfrac{E}{E_0}\right)$, sendo $E$ a energia liberada pelo terremoto, em kWh, $E_0$ uma constante real positiva igual a $7 \cdot 10^{-3}$ kWh.
+
+A energia, em kWh, liberada pelo terremoto mais recente no Haiti é de, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item $7 \cdot 10^{13{,}8}$
+  \item $7 \cdot 10^{13{,}5}$
+  \item $7 \cdot 10^{7{,}8}$
+  \item $7 \cdot 10^{7{,}5}$
+  \item $7 \cdot 10^{1{,}8}$
+\end{enumerate}
+\label{qe12}
+\end{blocoquestao}
+
+% ===== Questão 13 - [Somos/04/2026] - Questão 143 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q143/04/2026]}}\label{qs13}
+O crescimento de uma planta foi observado no decorrer de 10 meses. O gráfico a seguir mostra sua altura ao final de cada mês.
+
+\begin{center}
+  \includegraphics[width=11.0cm]{figuras/Somos-04-2026-q143-enunciado.png}
+\end{center}
+
+Ao observar os registros realizados, é possível prever a altura dessa planta utilizando uma função
+
+\begin{enumerate}[label=\Alph*)]
+  \item logarítmica, com valor da base maior que 1.
+  \item exponencial, com valor da base maior que 1.
+  \item afim, com coeficiente linear igual a zero.
+  \item logarítmica, com valor da base maior que zero e menor que 1.
+  \item exponencial, com valor da base maior que zero e menor que 1.
+\end{enumerate}
+\label{qe13}
+\end{blocoquestao}
+
+% ===== Questão 14 - [Somos/04/2026] - Questão 149 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q149/04/2026]}}\label{qs14}
+O químico responsável pela divisão de perfumes de uma empresa de cosméticos está desenvolvendo uma nova fragrância. Como base desse perfume, ele adotará uma mistura de 40 mL composta por água e pela essência de uma flor amazônica. Esta mistura é constituída de 25\% dessa essência; entretanto, ele deseja obter, a partir dela, uma nova fórmula, constituída de 90\% dessa essência. Para isso, executará o procedimento de retirar 10 mL da mistura e acrescentar 10 mL de essência. (Adote $\log 2 = 0{,}301$ e $\log 3 = 0{,}477$).
+
+Para alcançar o resultado desejado, o número mínimo de realizações desse procedimento deve ser
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2.
+  \item 3.
+  \item 7.
+  \item 8.
+  \item 9.
+\end{enumerate}
+\label{qe14}
+\end{blocoquestao}
+
+% ===== Questão 15 - [SAS/01/2026] - Questão 173 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q173/01/2026]}}\label{qs15}
+Após algumas simulações, um pesquisador percebeu que uma partícula, ao receber um estímulo fotoelétrico por alguns segundos, percorre determinada distância, em decímetro, descrevendo a trajetória esboçada no gráfico a seguir.
+
+\begin{center}
+  \includegraphics[width=9.6cm]{figuras/SAS-01-2026-q173-enunciado.png}
+\end{center}
+
+Analisando o gráfico, o pesquisador modelou o deslocamento da partícula pela função logarítmica f(x) = log$_{k}$(x), pois, dessa forma, seria possível prever o deslocamento da partícula sem a necessidade de estimulá-la para calcular sua posição.
+
+Utilizando seu modelo, o pesquisador calculou corretamente a posição da partícula após um estímulo de 16 segundos. Nessas condições, a posição obtida por ele nesse cálculo foi, em decímetro, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2.
+  \item 3.
+  \item 4.
+  \item 5.
+  \item 6.
+\end{enumerate}
+\label{qe15}
+\end{blocoquestao}
+
+% ===== Questão 16 - [SAS/03/2026] - Questão 169 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q169/03/2026]}}\label{qs16}
+Uma fabricante de placas de alumínio utiliza um sensor para medir a espessura de suas placas sem danificá-las. Esse sensor se baseia no princípio de que a radiação é atenuada ao passar através de um material.
+
+A intensidade da radiação I detectada pelo sensor é dada pela função exponencial I(d) = $I_{0}\cdot$ e$^{-kd}$, em que $I_{0}$ é a intensidade inicial de radiação, em watt por metro quadrado (W/m$^{2}$), k é a constante de atenuação do material por milímetro, e d é a espessura da placa, em milímetro (mm).
+
+Para garantir que a produção esteja dentro do padrão, a fabricante determina que a intensidade mínima da radiação detectada deve ser de 600 W/m$^{2}$.
+
+Considere $I_{0}$ = 1\,000 W/m$^{2}$ e k = 0{,}05 mm$^{-1}$ e utilize –0{,}51 como valor aproximado para ln(0{,}6).
+
+Nessas condições, a espessura máxima das placas de alumínio deve ser, em milímetro, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 9{,}8.
+  \item 10{,}2.
+  \item 12{,}0.
+  \item 20{,}0.
+  \item 23{,}6.
+\end{enumerate}
+\label{qe16}
+\end{blocoquestao}
+
+% ===== Questão 17 - [SAS/03/2026] - Questão 179 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q179/03/2026]}}\label{qs17}
+A idade t, em ano, de uma amostra pode ser determinada pela relação entre a quantidade restante (N) de carbono-14 e a quantidade original ($N_{0}$) no momento da morte do organismo, utilizando-se a fórmula $t = \dfrac{\ln\left(\dfrac{N(t)}{N_0}\right)}{-k}$, em que a constante k representa o decaimento do carbono-14, sendo dada por $k \cong 1{,}2 \cdot 10^{-4}$ ano$^{-1}$.
+
+Um artefato encontrado em uma escavação arqueológica foi submetido à análise laboratorial, a qual indicou que a quantidade restante de carbono-14 era igual a 50\% da quantidade original.
+
+Utilize 0{,}693 como aproximação para ln 2.
+
+Nessas condições, a idade aproximada do artefato é, em ano, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 17\,316.
+  \item 14\,430.
+  \item 11\,550.
+  \item 5\,775.
+  \item 4\,167.
+\end{enumerate}
+\label{qe17}
+\end{blocoquestao}
+
+% ===== Questão 18 - [SAS/06/2026] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q145/06/2026]}}\label{qs18}
+Uma indústria monitora o acúmulo de minerais em tubulações por meio de um índice chamado potencial de precipitação (P), que varia ao longo do tempo de operação. Esse índice pode ser expresso, em função do tempo t, em hora, pela expressão P(t) = $\log_{3}(t + 3)$ + 1{,}5.
+
+A manutenção preventiva deve ser realizada no instante em que o potencial de precipitação atinge o valor crítico de 4{,}5.
+
+Considere que o sistema iniciou sua operação no instante t = 0.
+
+Nesse contexto, qual é o tempo, em hora, decorrido até a realização da manutenção preventiva?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6
+  \item 9
+  \item 24
+  \item 27
+  \item 30
+\end{enumerate}
+\label{qe18}
+\end{blocoquestao}
+
+% ===== Questão 19 - [SAS/06/2026] - Questão 173 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q173/06/2026]}}\label{qs19}
+Em um hospital, a equipe de nefrologia utiliza uma solução específica para ajustar a acidez do fluido de diálise. A eficácia e a segurança do procedimento dependem do controle do potencial hidrogeniônico (pH), definido por $\text{pH} = -\log\,[\text{H}^{+}]$, em que [H$^{+}$] é a concentração de íons de hidrogênio em mol por litro (mol/L).
+
+O protocolo de segurança estabelece os seguintes cinco níveis de intervenção para o fluido:
+
+\begin{itemize}
+  \item Risco de acidose: pH < 7{,}1 $\to$ Interromper imediatamente.
+  \item Alerta crítico: 7{,}1 $\leq$ pH < 7{,}3 $\to$ Adicionar bicarbonato de sódio.
+  \item Faixa ideal: 7{,}3 $\leq$ pH $\leq$ 7{,}5 $\to$ Manter o procedimento.
+  \item Alerta de alcalose: 7{,}5 < pH $\leq$ 7{,}7 $\to$ Reduzir o fluxo de dialisato, solução da diálise.
+  \item Risco de alcalose: pH > 7{,}7 $\to$ Interromper imediatamente.
+\end{itemize}
+
+Uma análise de rotina detectou que a concentração de íons de hidrogênio no fluido em uso era de [H$^{+}$] = 4 $\times$ 10$^{-8}$ mol/L. Considere 0{,}6 como aproximação para $\log_{10} 4$.
+
+Com base no resultado da análise e no protocolo de segurança, a decisão a ser tomada pela equipe de nefrologia é
+
+\begin{enumerate}[label=\Alph*)]
+  \item interromper imediatamente o procedimento por risco de acidose.
+  \item adicionar bicarbonato de sódio ao fluido de diálise.
+  \item manter o procedimento, pois o fluido está na faixa ideal.
+  \item reduzir o fluxo de dialisato para os pacientes.
+  \item interromper imediatamente o procedimento por risco de alcalose.
+\end{enumerate}
+\label{qe19}
+\end{blocoquestao}
+
+% ===== Questão 20 - [Bernoulli/00/2025] - Questão 146 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q146/00/2025]}}\label{qs20}
+Em um estudo estatístico sobre a propagação de uma doença viral, verificou-se que a quantidade de pessoas infectadas em uma cidade aumentava a cada mês de acordo com a expressão:
+
+$$I(x) = \left(\dfrac{\log(P) - \log(Q)}{100}\right)x$$
+
+Na fórmula, P é a população da cidade, Q é a população com os sintomas da doença e x é a quantidade de meses desde a primeira infecção detectada na cidade.
+
+Sabendo que nessa cidade há 100\,000 habitantes e 10\,000 deles apresentaram sintomas da doença pesquisada, a expressão que indica a quantidade de pessoas infectadas por mês é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $I(x) = x$
+  \item $I(x) = \left(\dfrac{1}{10}\right)x$
+  \item $I(x) = \left(\dfrac{1}{100}\right)x$
+  \item $I(x) = \left(\dfrac{\log(9)}{100}\right)x$
+  \item $I(x) = \left(\dfrac{\log(9)^{4}}{100}\right)x$
+\end{enumerate}
+\label{qe20}
+\end{blocoquestao}
+
+% ===== Questão 21 - [Bernoulli/07/2025] - Questão 178 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q178/07/2025]}}\label{qs21}
+\begin{center}\textbf{Os níveis de ruído no Super Bowl podem prejudicar a audição dos torcedores}\end{center}
+
+Os dados mostraram que, durante os últimos quatro Super Bowls, o barulho medido foi 3{,}0 decibéis mais alto do que o barulho habitual, medido no mesmo horário do domingo seguinte. Ainda de acordo com os pesquisadores, essa diferença aparentemente pequena corresponde a uma grande variação de energia sonora, pois a escala de decibéis é logarítmica.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://blogdoiphone.com/\textgreater{}. Acesso em 30 abr. 2025. [Fragmento adaptado]\end{flushright}
+
+Entre os estudiosos do assunto, é conhecido que uma quantidade Q em decibéis (dB), considerando $P_{i}$ a intensidade medida e $P_{0}$ a intensidade de referência, ambas na mesma unidade de medida, é dada por:
+
+$$Q = 10 \cdot \log_{10}\left(\dfrac{P_{i}}{P_{0}}\right)$$
+
+Considerando o maior nível de barulho medido pela pesquisa em um dia de Super Bowl, a razão entre a intensidade sonora máxima ($P_{2}$) medida durante o evento e a intensidade sonora habitual ($P_{1}$), nessa ordem, foi de:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3
+  \item $\dfrac{10}{3}$
+  \item $10^{3}$
+  \item $10^{\frac{1}{3}}$
+  \item $10^{\frac{3}{10}}$
+\end{enumerate}
+\label{qe21}
+\end{blocoquestao}
+
+% ===== Questão 22 - [Bernoulli/08/2025] - Questão 166 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q166/08/2025]}}\label{qs22}
+Na Astronomia, quanto menor a magnitude, mais brilhante é o astro. A magnitude absoluta é a medida da luminosidade total emitida pelo astro, independentemente de sua distância ao observador. As magnitudes absolutas de alguns astros estão apresentadas na tabela a seguir:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+\textbf{Astro} & \textbf{Canopus} & \textbf{Sirius} & \textbf{Altair} & \textbf{Sol} & \textbf{Delta Lyrae} & \textbf{Proxima Centauri} \\ \hline
+Magnitude absoluta & –2{,}5 & 1{,}3 & 2{,}4 & 4{,}8 & 9{,}8 & 15{,}6 \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{flushright}\footnotesize COSTA, J. R. V. Grandezas e magnitudes. Astronomia no Zênite. Disponível em: \textless{}https://zenite.nu\textgreater{}. Acesso em: 2 jun. 2025 (Adaptação).\end{flushright}
+
+Os estudiosos da área comparam a magnitude de duas estrelas considerando a relação abaixo em que $M_{1}$ e $M_{2}$ representam as magnitudes das estrelas a serem comparadas e $L_{1}$ e $L_{2}$ representam a luminosidade dessas duas estrelas na mesma ordem.
+
+$$M_{1} = M_{2} - 2{,}5 \cdot \log\left(\dfrac{L_{1}}{L_{2}}\right)$$
+
+Em um estudo, o Sol está sendo comparado com uma das outras estrelas apresentadas na tabela. Sabe-se que a luminosidade do Sol é de 4{,}0 . 10$^{26}$ W, e a da segunda estrela estudada é de 1{,}0 . 10$^{28}$ W. Caso necessário, considere log 2 = 0{,}3.
+
+Qual é a outra estrela, além do Sol, abordada no estudo em questão?
+
+\begin{enumerate}[label=\Alph*)]
+  \item Altair.
+  \item Sirius.
+  \item Canopus.
+  \item Delta Lyrae.
+  \item Proxima Centauri.
+\end{enumerate}
+\label{qe22}
+\end{blocoquestao}
+
+% ===== Questão 23 - [Evolucional/01/2025] - Questão 141 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q141/01/2025]}}\label{qs23}
+A regressão logística é uma técnica de análise de dados que usa matemática para encontrar as relações entre dois fatores de dados, sendo importante no campo da inteligência artificial. Além disso, também é usada para determinar a probabilidade de sucesso de determinado evento. Uma das expressões utilizadas nesse tipo de análise diz respeito à função \textit{logit} apresentada a seguir:
+
+\begin{center}
+  Função \textit{logit}: $\log\left(\dfrac{p}{1-p}\right)$
+\end{center}
+
+Nessa expressão, a constante $p$ deve ser diferente de 1 e indica a probabilidade de um determinado evento ocorrer.
+
+\begin{flushright}\footnotesize O que é regressão logística? Disponível em: https://www.aws.amazon.com. Acesso em: 31 mar. 2023 (adaptado).\end{flushright}
+
+Uma expressão equivalente à função \textit{logit} pode ser dada por
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\log(p^2)$.
+  \item $\log(p^2) - 1$.
+  \item $\log(2p - 1)$.
+  \item $\log(p) - \log(1 - p)$.
+  \item $\log(p) + \log(1 - p)$.
+\end{enumerate}
+\label{qe23}
+\end{blocoquestao}
+% ===== Questão 24 - [Evolucional/01/2025] - Questão 169 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q169/01/2025]}}\label{qs24}
+Uma empresa de determinado produto irá inaugurar uma nova loja e, para isso, colocará uma placa com a sua logomarca na loja. Os fabricantes da placa sabem que a área abaixo da curva $f(x) = \ln(x)$, que vai de $b$ até $a$, no qual $1 < b < a$, é dada por:
+
+\begin{center}
+$a \cdot \ln(a) - a - (b \cdot \ln(b) - b)$
+\end{center}
+
+Como mostra a figura a seguir:
+
+\begin{center}
+  \includegraphics[width=9cm]{figuras/Evolucional-01-2025-q169-enunciado1.png}
+\end{center}
+
+O formato da logomarca pode ser descrito como uma área sob a curva $f(x) = \ln(x)$, tendo $\ln(8)$ metros de altura e 4 metros de comprimento. A figura abaixo exibe a placa, fora de escala, a ser colocada pela empresa.
+
+\begin{center}
+  \includegraphics[width=6cm]{figuras/Evolucional-01-2025-q169-enunciado2.png}
+\end{center}
+
+Se necessário, considere $0{,}7$ como aproximação de $\ln(2)$.
+
+Qual é a área, em metro quadrado, da placa a ser colocada pela empresa?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4{,}8
+  \item 7{,}2
+  \item 8{,}4
+  \item 10{,}4
+  \item 12{,}8
+\end{enumerate}
+\label{qe24}
+\end{blocoquestao}
+% ===== Questão 25 - [Evolucional/03/2025] - Questão 151 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q151/03/2025]}}\label{qs25}
+Para comprar um novo computador no valor de R\$ 6,500{,}00, um jovem resolve investir seu dinheiro para completar a quantia faltante. Ele possui R\$ 5,000{,}00 e uma das aplicações que ele encontrou possui um rendimento 0{,}5\% a cada mês, a juros compostos.
+
+Se necessário, utilize 0{,}002 como aproximação para $\log(1{,}005)$ e 0{,}11 como aproximação para $\log(1{,}3)$.
+
+Caso ele decida investir todo seu dinheiro nessa aplicação, após quantos meses ele poderá comprar o computador?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 8
+  \item 25
+  \item 33
+  \item 55
+  \item 60
+\end{enumerate}
+\label{qe25}
+\end{blocoquestao}
+% ===== Questão 26 - [Evolucional/03/2025] - Questão 154 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q154/03/2025]}}\label{qs26}
+Uma pessoa tomou uma quantidade de um medicamento receitado pelo seu médico, de modo que a concentração $c_i$ do medicamento logo após a ingestão é de 1{,}25 miligrama por litro de ar alveolar. Além disso, sabe-se que a concentração $c$ do medicamento no corpo dessa pessoa varia da seguinte forma:
+
+\begin{center}
+$c(t) = c_i \cdot x^t$
+\end{center}
+
+sendo $c_i$ a concentração do medicamento ingerido, $0 < x < 1$, e $t$ o tempo, em hora, desde a primeira ingestão do fármaco.
+
+Ela irá tomar a próxima dose no momento em que a concentração do medicamento no seu corpo for igual a 0{,}05 mg L$^{-1}$.
+
+Considere 0{,}3 como aproximação de $\log(2)$ e $Y$ como aproximação para $\log(x)$.
+
+Qual é o tempo, em hora, que essa pessoa deve esperar para ingerir a próxima dose?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $-(1{,}3 + Y)$
+  \item $-(1{,}7 + Y)$
+  \item $\dfrac{-2}{0{,}3Y}$
+  \item $\dfrac{-1{,}4}{Y}$
+  \item $\dfrac{4 - 3Y}{3}$
+\end{enumerate}
+\label{qe26}
+\end{blocoquestao}
+% ===== Questão 27 - [Evolucional/04/2025] - Questão 175 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q175/04/2025]}}\label{qs27}
+A lei do silêncio estabelece que, entre 22 horas da noite e 7 horas da manhã, o limite da intensidade de som que pode ser emitido é 50 dB. Uma casa de shows, que já possui um isolamento acústico que reduz em 30 dB o som que emana para fora, decide comprar um aparelho limitador de potência para seu equipamento de som.
+
+O manual do limitador indica que a intensidade reduzida pelo aparelho segue a relação $P_m = 2^{(v + 1)} \cdot 3^{(v - 2)}$, em que $P_m$ é a potência máxima em megawatts (MW) que o equipamento de som poderá alcançar quando o valor $V$ for inserido no painel do aparelho.
+
+Sabe-se que a intensidade do equipamento de som é calculada a partir da fórmula de cálculo de decibéis $\beta = 10 \cdot \log(P_w)$, em que $\beta$ representa a quantidade de decibéis e $P_w$ é a potência em watts (W).
+
+Considere $\log(2) = 0{,}3$ e $\log(3) = 0{,}5$.
+
+O valor máximo que pode ser inserido no painel do aparelho para que a intensidade de som emanada esteja dentro dos limites legais é aproximadamente
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3{,}4.
+  \item 2{,}6.
+  \item 2{,}1.
+  \item 1{,}9.
+  \item 1{,}1.
+\end{enumerate}
+\label{qe27}
+\end{blocoquestao}
+% ===== Questão 28 - [Evolucional/06/2025] - Questão 138 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q138/06/2025]}}\label{qs28}
+O conceito de quantidade de informação associada a um evento foi introduzido pelo engenheiro norte-americano Claude Shannon. O que Shannon propôs foi uma definição matemática de informação.
+
+Em uma sequência de símbolos, a quantidade de informação associada ao evento $i$ é dada por $I_i = \log\left(\dfrac{1}{p_i}\right)$, em que $p_i$ representa a probabilidade de ocorrência do evento $i$ na sequência. Quanto mais raro um evento, maior a quantidade de informação carregada por ele.
+
+Um estudante deseja calcular, desconsiderando os espaçamentos e as pontuações, a quantidade de informação que a letra ``e'' carrega no seguinte provérbio:
+
+\begin{center}
+``Se não houver vento, reme!''
+\end{center}
+
+Utilize 0{,}3 como aproximação para $\log(2)$.
+
+Qual é a quantidade de informação carregada pelo símbolo ``e'' na sequência?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}09
+  \item 0{,}60
+  \item 0{,}70
+  \item 1{,}00
+  \item 1{,}30
+\end{enumerate}
+\label{qe28}
+\end{blocoquestao}
+% ===== Questão 29 - [Evolucional/08/2025] - Questão 160 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q160/08/2025]}}\label{qs29}
+A magnitude $M$ de terremotos de pequena intensidade pode ser medida pela fórmula $M=\log_{10}\left(\dfrac{A}{A_0}\right)$, em que $A$ é a amplitude da onda sísmica e $A_0$ é a amplitude de referência.
+
+Em determinado país ocorreu, em uma região, um terremoto de magnitude 5, com amplitude de referência igual a 0{,}001 mm e, em outra região, um terremoto de magnitude 5{,}5, também com a mesma amplitude de referência.
+
+Considere 3{,}16 como aproximação para $\sqrt{10}$.
+
+A amplitude das ondas sísmicas nas duas regiões, em milímetro, são valores
+
+\begin{enumerate}[label=\Alph*)]
+  \item maiores ou iguais a 10 e menores que $3{,}2\cdot 10$.
+  \item maiores ou iguais a $10^2$ e menores que $3{,}2\cdot 10^2$.
+  \item maiores ou iguais a $10^3$ e menores que $3{,}2\cdot 10^3$.
+  \item maiores ou iguais a $10^7$ e menores que $3{,}2\cdot 10^7$.
+  \item maiores ou iguais a $10^8$ e menores que $3{,}2\cdot 10^8$.
+\end{enumerate}
+\label{qe29}
+\end{blocoquestao}
+% ===== Questão 30 - [Poliedro/03/2025] - Questão 166 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q166/03/2025]}}\label{qs30}
+\begin{center}\textbf{Tratamento de imagens}\end{center}
+
+No tratamento de imagens, uma das ferramentas utilizadas é a transformação logarítmica dos níveis de cinza. O objetivo é levar um pixel de valor r a um valor transformado s utilizando a expressão s = c ⋅ log(1 + r), em que c é uma constante positiva que vale 42{,}5 para uma imagem de 8 bits.
+
+\begin{flushright}\footnotesize Disponível em: www.projetos.extras.ufg.br. Acesso em: 17 dez. 2024 (adaptado).\end{flushright}
+
+Um editor de vídeo utilizou uma classificação composta de cinco faixas com base no valor do pixel após a transformação da imagem, como mostra o quadro a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Classificação} & \textbf{Valor do pixel transformado} \\ \hline
+Sombra profunda & Até 73 \\ \hline
+Sombra intermediária & 73{,}1 a 86 \\ \hline
+Meio-tom & 86{,}1 a 93 \\ \hline
+Realce suave & 93{,}1 a 98{,}5 \\ \hline
+Branco-claro & Acima de 98{,}5 \\ \hline
+\end{tabular}
+\end{center}
+
+Considere 0{,}3 e 0{,}48 como aproximações para log$_{10}$2 e log$_{10}$3, respectivamente.
+
+No ajuste dos níveis de cinza de uma imagem de 8 bits por meio de transformação logarítmica, um trecho originalmente formado por pixels de valor 149 seria classificado, após a transformação, como
+
+\begin{enumerate}[label=\Alph*)]
+  \item sombra profunda.
+  \item sombra intermediária.
+  \item meio-tom.
+  \item realce suave.
+  \item branco-claro.
+\end{enumerate}
+\label{qe30}
+\end{blocoquestao}
+
+% ===== Questão 31 - [Poliedro/03/2025] - Questão 174 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q174/03/2025]}}\label{qs31}
+\begin{center}\textbf{Atenuação no espaço livre}\end{center}
+
+Nos sistemas de transmissão por antenas, utilizados em diferentes aplicações, ocorre a propagação do sinal eletromagnético pelo espaço. Devido ao meio em que essa propagação acontece, há uma perda gradual da intensidade do sinal transmitido, conhecida como atenuação no espaço livre. À medida que a distância entre os pontos de transmissão e recepção (d) e/ou a frequência do sinal (f) aumentam, aumenta também a atenuação no espaço livre (A), conforme a equação apresentada a seguir.
+
+A = 32{,}40 + 20log$_{10}$f + 20 log$_{10}$d
+
+\begin{flushright}\footnotesize Disponível em: www.whcengenharia.com.br. Acesso em: 22 nov. 2024 (adaptado).\end{flushright}
+
+Um técnico em telecomunicações gostaria de obter uma expressão mais simples para realizar os cálculos de atenuação. Para isso, ele pretende ajustar as variáveis da expressão anterior, de modo a reduzir sua quantidade de termos.
+
+Uma expressão que atende ao objetivo desse técnico é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item A = 1{,}62 + log$_{10}$ (f ⋅ d)
+  \item A = 1{,}62 + log$_{10}$ (f + d)
+  \item A = 32{,}40 + log$_{10}$ (2 ⋅ f ⋅ d)
+  \item A = 32{,}40 + 20log$_{10}$ (f ⋅ d)
+  \item A = 32{,}40 + 20log$_{10}$ (f + d)
+\end{enumerate}
+\label{qe31}
+\end{blocoquestao}
+
+% ===== Questão 32 - [Poliedro/04/2025] - Questão 151 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q151/04/2025]}}\label{qs32}
+Quanto mais brilhante for uma estrela no céu, menor será sua magnitude aparente (m). No entanto, como as estrelas estão a distâncias diferentes do observador, é necessário avaliar a magnitude absoluta a fim de comparar os brilhos. A magnitude absoluta (M) corresponde à magnitude aparente que uma dada estrela teria se a sua distância d, em relação ao observador, fosse de 10 parsec (aproximadamente 32{,}6 anos-luz). A relação entre m, M e d (em parsec) é dada por:
+
+\[ M = m + 5 - 5\log_{10} d \]
+
+\begin{flushright}\footnotesize Disponível em: www.astro.web.uma.pt. Acesso em: 23 dez. 2024 (adaptado).\end{flushright}
+
+O quadro a seguir apresenta as magnitudes aparentes e as distâncias, em parsec, de cinco estrelas (I, II, III, IV, V) em relação à Terra.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+ & \multicolumn{5}{c|}{\textbf{Estrela}} \\ \cline{2-6}
+ & \textbf{I} & \textbf{II} & \textbf{III} & \textbf{IV} & \textbf{V} \\ \hline
+Magnitude aparente (m) & 4{,}0 & 4{,}5 & 5{,}0 & 6{,}0 & 7{,}0 \\ \hline
+Distância (parsec) & 5 & 15 & 25 & 10 & 20 \\ \hline
+\end{tabular}
+\end{center}
+
+Considere 0{,}30, 0{,}48 e 0{,}70 como aproximações para log$_{10}$2, log$_{10}$3 e log$_{10}$5, respectivamente.
+
+Entre as estrelas apresentadas, caso todas estivessem a 10 parsec de distância em relação a um observador na Terra, a de maior brilho percebido seria a
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe32}
+\end{blocoquestao}
+
+% ===== Questão 33 - [SAS/04/2025] - Questão 141 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q141/04/2025]}}\label{qs33}
+\begin{center}\textbf{Escala de magnitudes estelares}\end{center}
+
+A escala de magnitudes foi definida inicialmente por Hiparco e posteriormente foi refinada por Ptolomeu. Nela, os valores positivos representam estrelas fracas e os valores negativos representam estrelas muito brilhantes. A expressão que permite calcular a magnitude $m$ de uma estrela é $m = 2{,}5 \cdot \log\left(\dfrac{F_{0}}{F}\right)$, em que F é a luminosidade dela e $F_{0}$ é a luminosidade correspondente à magnitude zero.
+
+\begin{flushright}\footnotesize Disponível em: http://astroweb.iag.usp.br. Acesso em: 14 mar. 2025 (adaptado).\end{flushright}
+
+O quadro a seguir apresenta a magnitude aparente de cinco estrelas.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Estrela} & \textbf{Magnitude aparente} \\ \hline
+Canopus & –0{,}7 \\ \hline
+Deneb & 1{,}25 \\ \hline
+Sirius & –1{,}44 \\ \hline
+Sol & –26{,}5 \\ \hline
+Vega & 0{,}0 \\ \hline
+\end{tabular}
+\end{center}
+
+Considere uma estrela cuja luminosidade equivale a duas vezes a luminosidade correspondente à magnitude zero. Utilize 0{,}3 como aproximação para log 2.
+
+A magnitude aparente dessa estrela é mais próxima daquela apresentada por
+
+\begin{enumerate}[label=\Alph*)]
+  \item Canopus.
+  \item Deneb.
+  \item Sirius.
+  \item Sol.
+  \item Vega.
+\end{enumerate}
+\label{qe33}
+\end{blocoquestao}
+
+% ===== Questão 34 - [SAS/04/2025] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q142/04/2025]}}\label{qs34}
+O nível de intensidade (L) de um som é medido em decibel por meio da equação $L = 10 \cdot \log\left(\dfrac{I}{I_{0}}\right)$, em que I é a intensidade sonora e $I_{0}$ é a intensidade mínima audível.
+
+Durante um experimento, dois sons de intensidades diferentes tiveram seus níveis medidos. O primeiro som, de intensidade I, apresentou nível de intensidade sonora L. Já o segundo, de intensidade 2I, apresentou nível de intensidade sonora L'.
+
+A relação entre L' e L é
+
+\begin{enumerate}[label=\Alph*)]
+  \item L' = 2L
+  \item L' = L $\cdot$ log 2
+  \item L' = 10L $\cdot$ log 2
+  \item L' = 10 $\cdot$ log 2 + L
+  \item L' = 10 $\cdot$ log 2 – L
+\end{enumerate}
+\label{qe34}
+\end{blocoquestao}
+
+% ===== Questão 35 - [Somos/01/2025] - Questão 161 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q161/01/2025]}}\label{qs35}
+Depois de realizar uma pesquisa, um investidor X resolveu aplicar certo montante de dinheiro em um fundo de investimento que renderá a uma taxa de 5{,}00\% ao ano. Um investidor Y, que também decidiu recorrer a um fundo de investimento para multiplicar seu dinheiro a longo prazo, aplicou um montante correspondente a um décimo do montante do investidor X, que renderá a uma taxa de 20{,}75\% ao ano. Em ambos os fundos, a modalidade de rendimento é a de juros compostos, também conhecidos como juros sobre juros.
+
+Considere 0{,}02 como aproximação para log 1{,}05; 0{,}08 para log 1{,}2075; 0{,}06 para log 1{,}15.
+
+A partir da data em que fizeram as aplicações, os montantes dos investidores X e Y nos fundos de investimento serão iguais após decorridos, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12{,}5 anos.
+  \item 16{,}7 anos.
+  \item 25{,}0 anos.
+  \item 33{,}3 anos.
+  \item 50{,}0 anos.
+\end{enumerate}
+\label{qe35}
+\end{blocoquestao}
+
+% ===== Questão 36 - [Somos/02/2025] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q163/02/2025]}}\label{qs36}
+Para obter uma cerveja consistente, os fabricantes devem conhecer o pH de todas as etapas do processo. A água é tratada para potabilidade geral e geralmente está fora da faixa necessária para a fabricação de cerveja. Alcançar a faixa de pH correta para a infusão de água e a mosturação é o primeiro passo para a consistência e garantirá que as etapas a seguir permaneçam dentro das especificações.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Etapa do processo} & \textbf{pH ideal} \\ \hline
+Água de fermentação & $\leq$ 6 \\ \hline
+Mosturação & 5{,}2 a 5{,}6 \\ \hline
+Lavagem de grãos (sparge) & 5{,}5 a 6{,}0 \\ \hline
+Mosto & 5{,}2 a 5{,}6 \\ \hline
+Fermentação & 4{,}0 a 4{,}5 \\ \hline
+Cerveja & 4{,}1 a 4{,}6 \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: www.hannainst.com.br. Acesso em: 6 dez. 2022.\end{flushright}
+
+Sabe-se que o pH é calculado pela função pH = – log[H$^{+}$], em que [H$^{+}$] é a concentração de íons [H$^{+}$].
+
+De acordo com o texto, o menor valor ideal da concentração de H$^{+}$ na etapa de água de fermentação é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item $10^{-6}$.
+  \item $10^{-5}$.
+  \item $10^{0}$.
+  \item $10^{1}$.
+  \item $10^{6}$.
+\end{enumerate}
+\label{qe36}
+\end{blocoquestao}
+
+% ===== Questão 37 - [Somos/05/2025] - Questão 148 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q148/05/2025]}}\label{qs37}
+Na sismologia, a escala Richter, criada na década de 1930 por Charles Richter (1900-1985) e Beno Gutemberg (1889-1960), é utilizada para medir a intensidade dos terremotos (tremores de terra), variando de 0 a 10 graus. Até hoje, nenhum tremor registrado ultrapassou o valor de 10 graus nessa escala, embora essa intensidade seja, teoricamente, possível. Sendo A a amplitude máxima de onda (registrada por um sismógrafo, em micrometros) e f a frequência de onda (em hertz), a magnitude M de um terremoto, mensurada na escala Richter, é dada pela seguinte expressão:
+
+M = 3{,}30 + log$_{10}$(A $\cdot$ f)
+
+Considere um terremoto de 8{,}30 graus na escala Richter, tido como de intensidade importante, e com uma amplitude de onda máxima de 5\,000 micrometros.
+
+A frequência de onda associada ao terremoto para o qual os dados são fornecidos é, em hertz,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2.
+  \item 5.
+  \item 20.
+  \item 50.
+  \item 100.
+\end{enumerate}
+\label{qe37}
+\end{blocoquestao}
+
+% ===== Questão 38 - [Somos/05/2025] - Questão 152 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q152/05/2025]}}\label{qs38}
+As reações químicas podem ser classificadas, dos pontos de vista da cinética química, por meio do critério da ordem de reação. Nesse sentido, a concentração de uma espécie A consumida (ou seja, usada como reagente) em uma reação de primeira ordem é dada pela expressão [A] = [$A_{0}$] $\cdot$ $e^{-kt}$, em que [$A_{0}$] e [A] são as concentrações inicial e final da espécie A, k é a constante cinética (também conhecida como constante de velocidade da reação) e t é o tempo, dado em minutos (min), em que a concentração final de A é verificada. Um processo reacional de primeira ordem apresenta concentração inicial de 24{,}0 $\dfrac{\text{mol A}}{\text{L}}$ (mol é a unidade da quantidade de matéria e L é o símbolo para litro) e concentração final de 4{,}0 $\dfrac{\text{mol A}}{\text{L}}$, atingida depois de decorridos cinco minutos.
+
+Considere: $\ln 6 \approx 1{,}8$
+
+O valor que melhor aproxima a constante cinética k do processo reacional em questão é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}36 min$^{-1}$.
+  \item 0{,}45 min$^{-1}$.
+  \item 1{,}80 min$^{-1}$.
+  \item 2{,}22 min$^{-1}$.
+  \item 2{,}78 min$^{-1}$.
+\end{enumerate}
+\label{qe38}
+\end{blocoquestao}
+
+% ===== Questão 39 - [Somos/06/2025] - Questão 143 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q143/06/2025]}}\label{qs39}
+A escala mais conhecida para determinar a intensidade de um terremoto é a escala Richter, que foi desenvolvida por Charles F. Richter, em 1935, no Instituto de Tecnologia da Califórnia, com base no estudo de cerca de 200 terremotos ao ano. Veja, na tabela, os efeitos gerados por um terremoto, de acordo com seu valor na escala Richter:
+
+\begin{center}
+\begin{tabularx}{\linewidth}{|c|>{\centering\arraybackslash}X|}
+\hline
+\textbf{Magnitude Richter} & \textbf{Efeitos} \\ \hline
+Menor que 3{,}5 & Geralmente não sentido, mas gravado. \\ \hline
+Entre 3{,}5 e 5{,}4 & Às vezes sentido, mas raramente causa danos. \\ \hline
+Entre 5{,}5 e 6{,}0 & No máximo causa pequenos danos a prédios bem-construídos, mas pode danificar seriamente casas malconstruídas em regiões próximas. \\ \hline
+Entre 6{,}1 e 6{,}9 & Pode ser destrutivo em áreas em torno de até 100 km do epicentro. \\ \hline
+Entre 7{,}0 e 7{,}9 & Grande terremoto. Pode causar sérios danos em uma grande faixa. \\ \hline
+8{,}0 ou mais & Enorme terremoto. Pode causar graves danos em muitas áreas, mesmo que estejam a centenas de quilômetros. \\ \hline
+\end{tabularx}
+\end{center}
+
+Também é conhecida uma fórmula para o cálculo da magnitude de um terremoto na escala Richter:
+
+2 E
+
+M = log$_{10}$ , em que E = energia liberada no terremoto
+
+3 $E_{0}$
+
+em kWh; e $E_{0}$ = constante e vale 7 $\cdot$ 10$^{-3}$ kWh.
+
+\begin{flushright}\footnotesize Disponível em: http://ecalculo.if.usp.br/funcoes/. Acesso em: 9 abr. 2020.\end{flushright}
+
+Os cientistas detectaram que poderá haver um terremoto em uma determinada região, porém o governador disse em uma entrevista que, se o terremoto se confirmasse, ele iria determinar certas medidas: se a magnitude for menor que 3{,}5, ele disponibilizaria 10\% dos recursos do estado para ajudar nos consertos; se a magnitude for entre 3{,}5 e 6{,}0, ele disponibilizaria 20\% dos recursos do estado para ajudar a consertar os danos; se a magnitude for entre 6{,}1 e 6{,}9, ele disponibilizaria 30\% dos recursos; se a magnitude for entre 7{,}0 e 7{,}9, ele disponibilizaria 40\% dos recursos; e se maior que 8{,}0, ele disponibilizaria 50\% dos recursos.
+
+Qual foi a atitude tomada pelo governador, sabendo que ocorreu o terremoto e que a energia liberada foi de 7 $\cdot$ 10$^{8}$ kWh?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10\%
+  \item 20\%
+  \item 30\%
+  \item 40\%
+  \item 50\%
+\end{enumerate}
+\label{qe39}
+\end{blocoquestao}
+
+% ===== Questão 40 - [SAS/02/2025] - Questão 178 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q178/02/2025]}}\label{qs40}
+A espectrofotometria é uma técnica utilizada em análises químicas para determinar a concentração de certa substância em uma solução com base na absorção de luz. Nesse método, uma amostra da solução é submetida a um feixe de luz de comprimento de onda específico e tem a intensidade de luz que a atravessa medida por meio de um instrumento chamado espectrofotômetro. Essa intensidade é comparada àquela que incidiu diretamente na amostra antes de ser absorvida, dando origem à transmitância (T) -- razão entre a intensidade de luz que atravessa a amostra (I) e a intensidade de luz incidente ($I_0$). Outra medida importante nesse método é a absorbância (A), que corresponde à intensidade de luz absorvida pela amostra e é calculada pelo logaritmo decimal da inversa da transmitância.
+
+A expressão que permite calcular a absorbância é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $A = \dfrac{\log I}{\log I_0}$
+  \item $A = \dfrac{\log I_0}{\log I}$
+  \item $A = \log I_0 + \log I$
+  \item $A = \log I - \log I_0$
+  \item $A = \log I_0 - \log I$
+\end{enumerate}
+\label{qe40}
+\end{blocoquestao}
+
+% ===== Questão 41 - [Somos/03/2025] - Questão 173 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q173/03/2025]}}\label{qs41}
+Foi realizado um experimento em que é possível observar o desenvolvimento populacional de uma cultura de bactérias ao longo de um tempo x (em dias). Ao final do experimento, a população teve um crescimento logarítmico em que a relação entre a quantidade de bactérias y em função da quantidade de dias x foi representada no gráfico.
+
+\begin{center}
+  \includegraphics[width=9.3cm]{figuras/Somos-03-2025-q173-enunciado.png}
+\end{center}
+
+A função que determina o crescimento dessa população de bactérias é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item f(x) = log$_{3}$x
+  \item f(x) = log$_{x}$3
+  \item f(x) = log$_{9}$x
+  \item f(x) = x$^{3}$
+  \item f(x) = 3$^{x}$
+\end{enumerate}
+\label{qe41}
+\end{blocoquestao}
+
+% ===== Questão 42 - [Somos/04/2025] - Questão 166 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q166/04/2025]}}\label{qs42}
+A pressão de vapor é uma grandeza importante na físico-química. Ela é indicativa da tendência que as moléculas existentes em uma fase líquida têm para escapar para a fase vapor e está intimamente associada à volatilidade de uma substância. Em termos matemáticos, a pressão de vapor P$^{vap}$ pode ser relacionada à temperatura T por meio da equação logarítmica $\log_{10} P^{vap} = A - \dfrac{B}{T}$, na qual A e B são constantes que dependem da natureza da espécie química. Sendo assim, considere o caso de uma substância com B = 15 (A é desconhecido) cuja pressão de vapor é $P_{1}^{vap}$ a $T_{1}$ = 30 (as unidades das grandezas e constantes são consistentes entre si). Para que a mesma substância alcance uma pressão de vapor $P_{2}^{vap}$ equivalente ao dobro de $P_{1}^{vap}$, sabe-se que é necessário aumentar a temperatura até $T_{2}$. Adote log$_{10}$2 = 0{,}30.
+
+Em comparação a $T_{1}$, de quantas unidades $T_{2}$ é maior?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 15
+  \item 30
+  \item 45
+  \item 50
+  \item 75
+\end{enumerate}
+\label{qe42}
+\end{blocoquestao}
+
+% ===== Questão 43 - [SAS/03/2025] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q148/03/2025]}}\label{qs43}
+O setor de compras de um laboratório de análises clínicas fez uma cotação para comprar detergente para fazer a higienização dos instrumentos e das bancadas do laboratório.
+
+O quadro a seguir apresenta as três opções de detergente apresentadas a esse setor, bem como suas respectivas concentrações de íons hidrônio.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Opção de detergente} & \textbf{Concentração de íons hidrônio (mol/L)} \\ \hline
+I & 2 $\cdot$ 10–11 \\ \hline
+II & 8 $\cdot$ 10–14 \\ \hline
+III & 16 $\cdot$ 10–14 \\ \hline
+\end{tabular}
+\end{center}
+
+Sabe‑se que o detergente mais eficiente para a higienização é o mais alcalino possível, ou seja, aquele cujo pH mais se aproxima de 14 (limite máximo da escala de pH). Considere que o pH de uma solução é calculado pela expressão pH = –log[H$^{+}$], em que [H$^{+}$] é a concentração de íons hidrônio em mol/L. Utilize 0{,}3 como aproximação para log 2.
+
+Nessas condições, a opção de detergente que deve ser comprada pelo setor de compras é a
+
+\begin{enumerate}[label=\Alph*)]
+  \item I, com pH igual a 10{,}7.
+  \item I, com pH igual a 11{,}3.
+  \item II, com pH igual a 13{,}1.
+  \item III, com pH igual a 12{,}8.
+  \item III, com pH igual a 14{,}0.
+\end{enumerate}
+\label{qe43}
+\end{blocoquestao}
+
+% ===== Questão 44 - [SAS/05/2025] - Questão 163 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q163/05/2025]}}\label{qs44}
+Em comunicações via satélite, a Equação de Friis é utilizada para modelar a potência recebida $P_{r}$ em função da potência transmitida $P_{t}$, conforme mostrado a seguir.
+
+\[ P_{r} = P_{t} \cdot A \cdot B^{2} \]
+
+Nessa equação, a variável A é definida por $G_{t}\cdot$ $G_{r}$, em que $G_{t}$ e $G_{r}$ são os ganhos das antenas transmissora e receptora, respectivamente. A variável B, por sua vez, é definida por $\dfrac{\lambda}{4\pi d}$, em que $\lambda$ é o comprimento de onda e d é a distância entre as antenas.
+
+Para facilitar a análise dos dados, que podem variar por múltiplas ordens de magnitude, é comum expressar as grandezas em escala logarítmica, definindo X = log($P_{t}$) e Y = log($P_{r}$).
+
+Diante dessas informações, a relação entre X e Y é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $Y = X + \log(A) + \log^{2}(B)$
+  \item $Y = X + \log(A) + \dfrac{\log(B)}{2}$
+  \item $Y = X + \log(A) + \log(B)$
+  \item $Y = X + \log(A) + 2 \cdot \log(B)$
+  \item $Y = X - \log(A) - 2 \cdot \log(B)$
+\end{enumerate}
+\label{qe44}
+\end{blocoquestao}
+
+% ===== Questão 45 - [SAS/06/2025] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q145/06/2025]}}\label{qs45}
+Com o objetivo de monitorar atividades sísmicas de baixa magnitude em regiões urbanas, um centro de estudos geofísicos implantou sensores que registram a amplitude e a frequência dos abalos ao longo do tempo.
+
+Durante certo período de observação, foram registrados cinco abalos sísmicos distintos, cujos dados de amplitude e frequência estão apresentados no quadro a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Abalo sísmico} & \textbf{Amplitude ($\mu$m)} & \textbf{Frequência (Hz)} \\ \hline
+1 & 40 & 1{,}0 \\ \hline
+2 & 100 & 0{,}2 \\ \hline
+3 & 60 & 1{,}0 \\ \hline
+4 & 40 & 0{,}5 \\ \hline
+5 & 30 & 1{,}0 \\ \hline
+\end{tabular}
+\end{center}
+
+Sabe-se que a magnitude M de um abalo sísmico é calculada por meio da expressão simplificada M = log(A ∙ f) + 3{,}3, em que A representa a amplitude do abalo, em micrômetro ($\mu$m), e f indica a frequência, em hertz (Hz).
+
+Utilize 0{,}30 e 0{,}48 como aproximações para log 2 e log 3, respectivamente.
+
+O abalo sísmico que apresentou a maior magnitude durante esse período foi o
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 2.
+  \item 3.
+  \item 4.
+  \item 5.
+\end{enumerate}
+\label{qe45}
+\end{blocoquestao}
+
+% ===== Questão 46 - [SAS/06/2025] - Questão 169 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q169/06/2025]}}\label{qs46}
+O técnico responsável pela manutenção de um sistema de monitoramento identificou que, em determinadas condições, há 20\% de chance de uma câmera de vigilância falhar temporariamente, tornando-se incapaz de registrar imagens. Sabe-se que essas eventuais falhas ocorrem de forma independente em cada câmera do sistema.
+
+Para garantir a segurança de uma determinada área, o técnico precisa instalar câmeras suficientes de modo a assegurar que a probabilidade de pelo menos uma câmera permanecer funcional, nessas condições, seja superior a 99\%.
+
+Considere –0{,}7 como aproximação para log 0{,}2. Com base nisso, o número mínimo de câmeras que devem ser instaladas nessa área é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2.
+  \item 3.
+  \item 4.
+  \item 5.
+  \item 6.
+\end{enumerate}
+\label{qe46}
+\end{blocoquestao}
+
+% ===== Questão 47 - [Bernoulli/00/2024] - Questão 162 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q162/00/2024]}}\label{qs47}
+Uma loja compra e vende motos novas e usadas. Para calcular o preço de compra de uma moto usada, é descontado, sobre o valor original da moto, 10\% ao ano desde sua fabricação.
+
+De acordo com a política da loja, e considerando log 2 = 0{,}30 e log 3 = 0{,}48, uma moto valerá a metade do seu preço atual em
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}5 ano.
+  \item 1{,}5 ano.
+  \item 5{,}0 anos.
+  \item 5{,}4 anos.
+  \item 7{,}5 anos.
+\end{enumerate}
+\label{qe47}
+\end{blocoquestao}
+
+% ===== Questão 48 - [Bernoulli/07/2024] - Questão 143 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q143/07/2024]}}\label{qs48}
+A meia-vida ou período de semidesintegração corresponde ao tempo necessário para que metade dos núcleos radioativos desintegre-se, ou seja, é o tempo que leva para uma amostra radioativa reduzir-se à metade.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://www.manualdaquimica.com\textgreater{}. Acesso em: 29 maio 2024.\end{flushright}
+
+Uma amostra de 2 gramas de iodo-125, um radioisótopo do iodo com meia vida de 60 dias, foi encontrada por um pesquisador em um laboratório que estava fechado a um tempo considerável. Ao verificar o recipiente que continha essa amostra, após análise, o pesquisador atestou que originalmente havia 100 gramas de iodo-125. Ao questionar seus supervisores, foi informado que aquela amostra de iodo-125 chegou ao laboratório no dia em que ele foi fechado. Caso necessário, adotar log(2) = 0{,}30.
+
+De acordo com as informações apresentadas, esse laboratório permaneceu fechado por um período total de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 340 dias.
+  \item 360 dias.
+  \item 400 dias.
+  \item 460 dias.
+  \item 540 dias.
+\end{enumerate}
+\label{qe48}
+\end{blocoquestao}
+
+% ===== Questão 49 - [Somos/02/2024] - Questão 180 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q180/02/2024]}}\label{qs49}
+Elementos radioativos experimentam decaimento exponencial segundo a equação N(t) = $N_{0}$e$^{-kt}$, em que N(t) é o número de átomos no tempo t, $N_{0}$ é o número de átomos inicial e k é a constante de decaimento (k > 0). Um elemento
+
+0{,}02
+
+radioativo X tem constante de decaimento $k_{x}$ = , já um
+
+h
+
+0{,}05 elemento radioativo Y, distinto de X, apresenta $k_{y}$ = .
+
+h Sabe-se que ambos os elementos sofreram um decaimento que provocou a redução de seus números de átomos até 25\% dos respectivos números iniciais.
+
+Adote In(4) = 1{,}40.
+
+O elemento radioativo que decaiu mais rapidamente e a diferença entre os tempos de decaimento de ambos os elementos são
+
+\begin{enumerate}[label=\Alph*)]
+  \item o elemento X e 70 h.
+  \item o elemento Y e 28 h.
+  \item o elemento Y e 42 h.
+  \item o elemento X e 42 h.
+  \item o elemento X e 28 h.
+\end{enumerate}
+\label{qe49}
+\end{blocoquestao}
+
+% ===== Questão 50 - [Somos/04/2024] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q168/04/2024]}}\label{qs50}
+Bactérias podem contribuir para a melhoria da qualidade ambiental, fabricação de laticínios, produção de antibióticos, etc. Uma característica que possibilita a sua ampla utilização é a facilidade de reprodução.
+
+Suponha que, em determinadas condições, uma cultura com o número inicial de N bactérias se duplicada a cada período t de 30 minutos e, consequentemente, pode-se utilizar a seguinte função C(t) = N $\cdot$ 2$^{t}$ para determinar o número C de células em função de t $\geq$ 0.
+
+\begin{flushright}\footnotesize Disponível em: www.biologianet.com. Acesso em: 4 out. 2023 (adaptado).\end{flushright}
+
+Considerando C(t) = c e N = 10$^{k}$, em que k é um número natural, o valor da variável t é dado por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $t=\sqrt{c-10^{k}}$
+  \item $t=\dfrac{\log(c)-k}{\log(2)}$
+  \item $t=\sqrt{\dfrac{c}{10^{k}}}$
+  \item $t=\dfrac{\log\left(\dfrac{c}{k}\right)}{\log(2)}$
+  \item $t=\log\left(\dfrac{c}{k}\right)-\log(2)$
+\end{enumerate}
+\label{qe50}
+\end{blocoquestao}
+
+% ===== Questão 51 - [SAS/02/2024] - Questão 143 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q143/02/2024]}}\label{qs51}
+O decaimento radioativo é um processo espontâneo no qual um núcleo instável de um átomo se transforma em um núcleo mais estável, emitindo partículas ou radiação no processo. Esse fenômeno é aleatório, mas a taxa de decaimento de uma amostra de material radioativo é proporcional à quantidade de material presente. A equação geral de decaimento radioativo é q(t) = $q_{0}$e$^{-\varphi t}$, em que q(t) é a quantidade de material no tempo t, $q_{0}$ é a quantidade inicial e $\varphi$ é uma constante que varia de acordo com cada substância.
+
+Durante a preparação para um experimento, um cientista calculou o decaimento de determinada substância. Em seguida, verificou o cálculo isolando a incógnita $\varphi$ da equação.
+
+Utilize $\ln e=1$.
+
+A expressão usada na verificação da validade do experimento será
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\varphi=\dfrac{-\log q(t)}{t\cdot(\log q_{0}+\log e)}$
+  \item $\varphi=\dfrac{-1}{t\cdot[\ln q(t)-\ln q_{0}]}$
+  \item $\varphi=\dfrac{1}{t\cdot[\ln q_{0}-\ln q(t)]}$
+  \item $\varphi=\dfrac{\log(q_{0})-\log q(t)}{t\cdot\log q(t)}$
+  \item $\varphi=\dfrac{\ln q_{0}-\ln q(t)}{t}$
+\end{enumerate}
+\label{qe51}
+\end{blocoquestao}
+
+% ===== Questão 52 - [SAS/03/2024] - Questão 160 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q160/03/2024]}}\label{qs52}
+Em um laboratório, 200 microrganismos fúngicos foram organizados em colônia, a fim de serem cultivados e usados em um estudo científico de uma indústria alimentícia. Para o estudo ser bem-sucedido, será necessária uma população de 60\,000 desses microrganismos, que se proliferam conforme a função P(t) = $P_{0}$ $\cdot$ e$^{0,02t}$, sendo $P_{0}$ a população inicial da colônia e P(t) a quantidade de microrganismos após t horas de proliferação. A equipe responsável pelo estudo realizará algumas vistorias durante o cultivo da colônia, de modo que a última delas deverá ser executada quando a população mínima para o estudo tiver sido atingida.
+
+Considere 5{,}7 como aproximação para ln 300.
+
+A última vistoria da equipe deverá ocorrer quantos dias após o início do cultivo da colônia?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 285
+  \item 44
+  \item 11
+  \item 12
+  \item 625
+\end{enumerate}
+\label{qe52}
+\end{blocoquestao}
+
+% ===== Questão 53 - [SAS/04/2024] - Questão 151 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q151/04/2024]}}\label{qs53}
+A Lei de Lambert-Beer relaciona a espessura de um material à absorção (A) de radiação luminosa que passa por ele. Matematicamente, ela é descrita pela equação $A=\log_{10}\left(\dfrac{I}{I_{0}}\right)=\alpha e$, em que $I_{0}$ e I denotam, respectivamente, a intensidade da radiação luminosa antes e depois de passar pelo material, e denota a espessura dele e $\alpha$ é uma constante que depende do material.
+
+A intensidade da radiação luminosa depois de passar por um material é expressa em função da espessura dele por
+
+\begin{enumerate}[label=\Alph*)]
+  \item $I=I_{0}\cdot 10^{\alpha e}$
+  \item $I=(I_{0})^{\alpha e}$
+  \item $I=I_{0}+\alpha e$
+  \item $I=I_{0}\cdot 10^{-\alpha e}$
+  \item $I=I_{0}\cdot\alpha e$
+\end{enumerate}
+\label{qe53}
+\end{blocoquestao}
+
+% ===== Questão 54 - [SAS/05/2024] - Questão 170 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q170/05/2024]}}\label{qs54}
+A entropia de senhas mede a dificuldade de uma senha ser descoberta. A fórmula para o cálculo dessa medida é $E(R)=\log_{2}(R^{L})$, em que E é a entropia (medida em \textit{bit}), R indica a quantidade de caracteres que podem ser utilizados na senha e L representa a quantidade de caracteres que a compõe.
+
+\begin{flushright}\footnotesize Disponível em: https://www.keepersecurity.com. Acesso em: 25 maio 2024. (adaptado)\end{flushright}
+
+Determinada senha pode ser formada por uma combinação variada de caracteres disponíveis. São eles: as 26 letras do alfabeto latino (diferindo maiúsculas de minúsculas), os 10 algarismos indo-arábicos e 8 caracteres especiais (como \#, \$, @, ...).
+
+Sabe-se que uma senha com L caracteres e de entropia mínima de 100 \textit{bits} é considerada complexa e segura.
+
+Considere 5{,}1 como aproximação para $\log_{2} 35$.
+
+Nessas condições, o menor valor de L é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 25.
+  \item 20.
+  \item 17.
+  \item 16.
+  \item 13.
+\end{enumerate}
+\label{qe54}
+\end{blocoquestao}
+
+% ===== Questão 55 - [SAS/06/2024] - Questão 162 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q162/06/2024]}}\label{qs55}
+Em uma fábrica, um dos critérios que o gerente de produção utiliza para contratar os auxiliares é o tempo que o candidato leva para produzir cada peça. É esperado que o tempo de produção da milésima peça seja 1{,}2 minuto, sendo contratados os candidatos que levam um tempo igual ou inferior a esse para produzir essa peça.
+
+A curva de aprendizagem estabelece que o tempo necessário para concluir esse tipo de tarefa é dado pela seguinte função:
+
+\[h(x)=k\cdot x^{\frac{\log b}{\log 2}}\]
+
+Nessa função, x representa o número de unidades produzidas, k é o tempo necessário para produzir a primeira unidade, b é a porcentagem de aprendizagem e h(x) é o tempo necessário para a produção da x-ésima unidade.
+
+A porcentagem de aprendizagem é igual à razão entre o tempo de produção de uma peça e o tempo de produção da peça anterior.
+
+Considere que um candidato fez o teste com base na curva de aprendizagem, produzindo a primeira peça em 2 minutos e a segunda em 1{,}8 minuto.
+
+Use –0{,}1 como aproximação para $\log_{2} 0{,}9$ e aplique 0{,}5 como aproximação para $1\,000^{-0{,}1}$.
+
+De acordo com o critério estabelecido, o candidato será contratado, pois o tempo de produção da milésima peça dele foi menor que o esperado em
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}8 minuto.
+  \item 0{,}7 minuto.
+  \item 0{,}6 minuto.
+  \item 0{,}3 minuto.
+  \item 0{,}2 minuto.
+\end{enumerate}
+\label{qe55}
+\end{blocoquestao}
+
+% ===== Questão 56 - [Bernoulli/00/2023] - Questão 138 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q138/00/2023]}}\label{qs56}
+O nosso ouvido é capaz de captar sons de 20 a 20\,000 Hz. Os sons com menos de 20 Hz são chamados de infrassons, e os sons com mais de 20\,000 Hz são chamados de ultrassons. Essa faixa de frequências entre 20 Hz e 20 kHz é definida como faixa audível de frequências ou banda audível. Dentro da faixa audível, verificamos que o ouvido percebe as frequências de uma maneira não linear. Assim, os intervalos entre os sons de 100 e 200 Hz, 200 e 400 Hz, 400 e 800 Hz parecerão iguais ao nosso ouvido. Definimos uma oitava como o intervalo entre frequências cuja razão seja igual a dois. Dizemos que a maior dessas frequências está uma oitava acima da menor, e a menor está uma oitava abaixo da maior.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}wwwp.feb.unesp.br/\textgreater{}. Acesso em: 19 jul. 2019 (Adaptação).\end{flushright}
+
+Um estudante de música deseja produzir um arquivo de áudio, utilizando um software sintetizador, contendo uma sequência de sons audíveis em diferentes frequências e com exatamente um segundo de duração cada. Cada som, a partir do segundo, deverá estar uma oitava acima da anterior. O arquivo iniciará com o som de 20 Hz, o início da faixa audível, e usará todos os sons audíveis de acordo com os critérios estabelecidos.
+
+Usando 0{,}301 como aproximação para log$_{10}$ 2, qual é o tempo mínimo de duração do arquivo de áudio para reproduzir todos esses sons?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 9 s
+  \item 10 s
+  \item 11 s
+  \item 1\,800 s
+  \item 3\,600 s
+\end{enumerate}
+\label{qe56}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 57 - [Bernoulli/05/2023] - Questão 175 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q175/05/2023]}}\label{qs57}
+A magnitude aparente é uma escala usada para comparar o brilho das estrelas. Sob certas condições, pode-se relacionar a magnitude estelar m de uma estrela com o seu brilho B, visto do planeta Terra, pela função B = $B_{0}$ . 10$^{-0,4m}$, em que $B_{0}$ é um nível padrão de brilho, indicado pela estrela Vega.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://sca.profmat-sbm.org.br\textgreater{}. Acesso em: 17 maio 2023 (Adaptação).\end{flushright}
+
+Sabe-se que o brilho B de determinada estrela X, quando observada da Terra, é 100 vezes menos intenso do que o da estrela Vega.
+
+Dessa maneira, a magnitude aparente da estrela X é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item –2{,}4.
+  \item –1{,}6.
+  \item 0{,}2.
+  \item 0{,}8.
+  \item 5{,}0.
+\end{enumerate}
+\label{qe57}
+\end{blocoquestao}
+
+% ===== Questão 58 - [Bernoulli/07/2023] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q137/07/2023]}}\label{qs58}
+\begin{center}\textbf{Atenuação e limitações das fibras ópticas}\end{center}
+
+A atenuação é o motivo pelo qual a fibra óptica ganhou a importância que tem nas telecomunicações. Ela define a distância máxima (alcance) que um sistema de transmissão óptico pode ter entre emissor e receptor, e pode ser medida de acordo com a seguinte equação: $10^{a} = \left(\dfrac{P_{i}}{P_{O}}\right)^{\frac{10}{L}}$, em que a é a atenuação, L é o comprimento da fibra, $P_{i}$ é a potência na entrada e $P_{O}$ é a potência na saída.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.gta.ufrj.br\textgreater{}. Acesso em: 3 jul. 2023.\end{flushright}
+
+Considere que, em um estudo a respeito do fenômeno de atenuação, um técnico encontrou os seguintes valores, nas devidas unidades-padrão: a = 2 e $\left(\dfrac{P_{i}}{P_{O}}\right) = \sqrt{10}$.
+
+Dessa forma, o valor encontrado, nesse estudo, para o comprimento da fibra é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}20.
+  \item 0{,}40.
+  \item 2{,}50.
+  \item 3{,}20.
+  \item 5{,}00.
+\end{enumerate}
+\label{qe58}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 59 - [Bernoulli/07/2023] - Questão 144 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q144/07/2023]}}\label{qs59}
+No dia 27 de fevereiro de 2010, um terremoto com intensidade de 8{,}8 graus na escala Richter atingiu o centro-sul do Chile, sendo o maior tremor no país desde 1960. O terremoto desencadeou um tsunami, que provocou ondas que invadiram até 300 metros de terra firme.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://brasilescola.uol.com.br\textgreater{}. Acesso em: 6 maio 2019 (Adaptação).\end{flushright}
+
+A intensidade M de um terremoto na escala Richter é definida pela expressão $M = \dfrac{2}{3} \cdot \log\left(\dfrac{E}{E_{0}}\right)$, em que E é a energia liberada pelo terremoto, em kWh, e $E_{0}$ é uma constante positiva e igual a 10$^{-3}$ kWh.
+
+Suponha-se que toda a energia liberada pelo terremoto citado na reportagem pudesse ser armazenada e utilizada em um determinado estabelecimento comercial com consumo médio mensal de energia de 632 kWh.
+
+Considerando 10$^{0,2}$ = 1{,}58, essa energia seria suficiente para suprir a demanda energética desse estabelecimento pelo tempo de
+
+\begin{enumerate}[label=\Alph*)]
+  \item $2{,}5 \cdot 10^{4}$ meses.
+  \item $2{,}5 \cdot 10^{5}$ meses.
+  \item $2{,}5 \cdot 10^{6}$ meses.
+  \item $2{,}5 \cdot 10^{7}$ meses.
+  \item $2{,}5 \cdot 10^{8}$ meses.
+\end{enumerate}
+\label{qe59}
+\end{blocoquestao}
+
+% ===== Questão 60 - [Bernoulli/08/2023] - Questão 154 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q154/08/2023]}}\label{qs60}
+A magnitude M na escala Richter de um terremoto pode ser calculada pela seguinte equação, em que A é a amplitude, em milímetro, das ondas sísmicas e $\Delta$t é o tempo, em segundo, desde o início do trem de ondas primárias até a chegada das ondas secundárias:
+
+M = log(A) + 3log(8$\Delta$t) – 2{,}92
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://funchalnoticias.net\textgreater{}. Acesso em: 16 ago. 2021 (Adaptação).\end{flushright}
+
+No terremoto que atingiu o Japão em 2016, das ondas primárias até as secundárias houve um tempo de 12{,}5 s, sendo a amplitude das ondas sísmicas primárias de 10\,000 mm.
+
+De acordo com as informações, a magnitude, na escala Richter, do terremoto que atingiu o Japão em 2016 foi de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3{,}08.
+  \item 4{,}08.
+  \item 6{,}08.
+  \item 7{,}08.
+  \item 11{,}08.
+\end{enumerate}
+\label{qe60}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 61 - [Poliedro/04/2023] - Questão 175 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q175/04/2023]}}\label{qs61}
+Um pesquisador está desenvolvendo um tipo de indicador que sinaliza quando uma substância química é ácida ou alcalina. Quando introduzido em uma solução alcalina (pH > 7), o indicador passa a apresentar uma coloração em tonalidades de vermelho. Assim, uma coloração vermelha mais fraca corresponde a uma solução menos alcalina e uma coloração mais forte representa uma solução mais alcalina. Ao ser inserido em uma solução ácida (pH < 7), o indicador apresenta uma coloração em tonalidades de azul, nos mesmos moldes das soluções alcalinas. Sabe-se que o valor do pH é obtido a partir da expressão $pH = -\log_{10} x$, em que x corresponde à concentração de íon de hidrogênio (H$^{+}$).
+
+Ao ser inserido em determinada substância, esse pesquisador percebeu que a coloração desse indicador atingiu a menor coloração dentre as tonalidades de azul, o que indicou um pH superior a 6.
+
+De acordo com os resultados obtidos por esse pesquisador, a concentração de íon de hidrogênio deve assumir
+
+\begin{enumerate}[label=\Alph*)]
+  \item qualquer valor maior que 6.
+  \item qualquer valor menor que 10$^{-6}$.
+  \item qualquer valor maior que 6 e menor que 7.
+  \item qualquer valor maior que 10$^{-6}$ e menor que 10$^{-7}$.
+  \item qualquer valor maior que 10$^{-7}$ e menor que 10$^{-6}$.
+\end{enumerate}
+\label{qe61}
+\end{blocoquestao}
+
+% ===== Questão 62 - [Somos/03/2023] - Questão 158 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q158/03/2023]}}\label{qs62}
+\begin{center}\textbf{Terremotos mais destrutivos da história}\end{center}
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Data} & \textbf{Local} & \textbf{Mortos} & \textbf{Intensidade} \\ \hline
+23/jan/1556 & Shansi, China & 830 mil & 8 \\ \hline
+27/jul/1976 & Tangshan, China & 255 mil & 7{,}5 \\ \hline
+9/ago/1138 & Alepo, Síria & 230 mil & N/D \\ \hline
+26/dez/2004 & Costa oeste de Sumatra & 227 mil & 9{,}0 \\ \hline
+12/jan/2010 & Haiti & 223 mil & 7 \\ \hline
+22/maio/1927 & Próximo à Xining, China & 200 mil & 7{,}9 \\ \hline
+11/jan/1693 & Sicília, Itália & 60 mil &  \\ \hline
+30/maio/1935 & Quetta, Paquistão & 30 a 60 mil & 7{,}5 \\ \hline
+4/fev/1783 & Calábria, Itália & 50 mil &  \\ \hline
+20/jun/1990 & Irã & 50 mil & 7{,}7 \\ \hline
+26/dez/2003 & Bam, Irã & 31 mil & 6{,}5 \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: www.apolo11.com. Acesso em: 24 jun. 2020 (adaptado).\end{flushright}
+
+A expressão que apresenta a magnitude momentânea, $M_{W}$, está em função de $M_{0}$ (momento sísmico) e possui a forma $M_{W}$ = a $\cdot$ log($M_{0}$ ) + b.
+
+Considerando que para medir todas as intensidades presentes na tabela foi utilizada a escala de magnitude momentânea, e que os momentos sísmicos dos terremotos de Bam e da costa oeste de Sumatra foram iguais a 10$^{25,80}$ e 10$^{29,55}$, respectivamente, a função que apresenta o valor de $M_{0}$ em função de $M_{W}$ é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $M_{0} = \dfrac{2}{3}\log(M_{W}) - 10{,}7$
+  \item $M_{0} = 10^{-\frac{3}{2}M_{W} + 39{,}30}$
+  \item $M_{0} = 10^{\frac{2}{3}M_{W} - 10{,}70}$
+  \item $M_{0} = 10^{\frac{3}{2}M_{W} + 16{,}05}$
+  \item $M_{0} = -\dfrac{2}{3}\log(M_{W}) + 26{,}2$
+\end{enumerate}
+\label{qe62}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 63 - [Somos/04/2023] - Questão 162 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q162/04/2023]}}\label{qs63}
+TEXTO I
+
+Terremoto de magnitude 7{,}5 é registrado no Peru
+
+Um forte terremoto de magnitude 7{,}5 sacudiu, em 26 de maio de 2019, a região peruana de Loreto, provocando medo entre a população, mas sem causar vítimas, apesar de danos materiais, de acordo com a Defesa Civil.
+
+\begin{flushright}\footnotesize Disponível em: www.exame.abril.com.br. Acesso em: 14 set. 2019 (adaptado).\end{flushright}
+
+TEXTO II
+
+\begin{center}\textbf{Terremoto mais potente em 20 anos}\end{center}
+
+\begin{center}\textbf{atinge o sul da Califórnia}\end{center}
+
+Um terremoto de magnitude 7{,}1 atingiu o sul da Califórnia, nos Estados Unidos, em 5 de julho de 2019. Esse tremor, o segundo dessa semana, foi o mais forte em 20 anos a atingir a região, de acordo com o Serviço Geológico dos Estados Unidos.
+
+\begin{flushright}\footnotesize Disponível em: www.g1.globo.com. Acesso em: 14 set. 2019 (adaptado).\end{flushright}
+
+A magnitude de um abalo sísmico segue uma escala
+
+2 E
+
+logarítmica e pode ser calculada por M = log , em que
+
+3 $E_{0}$
+
+M, E e $E_{0}$ são, respectivamente, a magnitude, a energia liberada no terremoto, em kWh, e uma constante.
+
+Considere 2{,}15 como aproximação para log $E_{0}$.
+
+Com relação à energia liberada pelo terremoto de julho na Califórnia, a energia do terremoto de maio em Loreto foi maior em
+
+\begin{enumerate}[label=\Alph*)]
+  \item aproximadamente 0{,}4 vez.
+  \item aproximadamente 0{,}6 vez.
+  \item aproximadamente 1{,}1 vez.
+  \item uma quantidade entre 3 e 10 vezes.
+  \item uma quantidade superior a 1\,000 vezes.
+\end{enumerate}
+\label{qe63}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 64 - [Somos/05/2023] - Questão 169 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q169/05/2023]}}\label{qs64}
+O altímetro é um dos instrumentos do avião responsável pela medição da pressão atmosférica e, consequentemente, da altura. A pressão atmosférica P(h), em atm, sofrida por um corpo está relacionada à altura h, em quilômetro, acima do nível do mar por uma função do tipo $P(h) = 10^{-ch}$, sendo c uma constante real positiva. Verifica-se no altímetro que a pressão a uma altitude de 8 quilômetros é de 0{,}4 atm. Considere log 2 = 0{,}3.
+
+O fabricante do instrumento utiliza, para medição da altitude do avião, a função h(p) que exibe a altura, em quilômetro, para uma altitude com pressão atmosférica p, em atm, melhor representada pela fórmula
+
+\begin{enumerate}[label=\Alph*)]
+  \item $h(p) = \dfrac{4}{9} \cdot \log(p)$
+  \item $h(p) = 20 \cdot \log\left(\dfrac{1}{p}\right)$
+  \item $h(p) = 20 \cdot \log(-p)$
+  \item $h(p) = -\dfrac{4}{9} \cdot \log(p)$
+  \item $h(p) = 8 \cdot \log\left(\dfrac{1}{p}\right)$
+\end{enumerate}
+\label{qe64}
+\end{blocoquestao}
+
+% ===== Questão 65 - [SAS/01/2023] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q168/01/2023]}}\label{qs65}
+No século II a.C., o astrônomo grego Hiparco catalogou cerca de 2\,000 estrelas visualmente, classificando-as conforme seu brilho aparente ao olho humano. Nessa classificação, as 20 estrelas mais brilhantes do céu foram classificadas como de magnitude 1 e as demais foram classificadas em ordem decrescente de brilho, sendo as mais fracas as de magnitude 6.
+
+Tempos depois, o astrônomo inglês Norman R. Pogson (1829-1891) percebeu que as estrelas que Hiparco classificara como de magnitude 1 eram cerca de 100 vezes mais brilhantes que as de magnitude 6. Foi então que, em 1856, ele propôs uma definição matemática de magnitude aparente que se assemelhasse à de Hiparco. De acordo com a sugestão de Pogson, o fluxo luminoso visual (F) de uma estrela, ou seja, o seu brilho aparente é calculado, em milivolts, pela relação a seguir, em que $F_{0}$ é o fluxo luminoso visual da estrela Vega, que vale 250 milivolts, e m corresponde à magnitude aparente visual da estrela considerada.
+
+$$F = F_{0} \cdot 10^{-\frac{2m}{5}}$$
+
+\begin{flushright}\footnotesize Disponível em: http://each.uspnet.usp.br. Acesso em: 7 out. 2022. (adaptado)\end{flushright}
+
+Considere uma estrela com brilho aparente de 2{,}5 milivolts.
+
+Nesse caso, a magnitude dessa estrela, de acordo com a relação de Pogson, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6.
+  \item 5.
+  \item 4.
+  \item 3.
+  \item 1.
+\end{enumerate}
+\label{qe65}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 66 - [SAS/02/2023] - Questão 140 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q140/02/2023]}}\label{qs66}
+Quando um paciente ingere um medicamento, este entra na corrente sanguínea e, ao passar pelo fígado e pelos rins, é metabolizado e eliminado a uma taxa proporcional à quantidade presente no corpo. Um paciente tomou uma dose de determinado medicamento, cuja concentração do princípio ativo era de 400 mg. A quantidade (Q) desse princípio ativo que continua presente no organismo do paciente t horas após a ingestão é dada, em miligrama, pela expressão Q(t) = 400 $\cdot$ 0{,}6$^{t}$.
+
+Utilize log 4 $\cong$ 0{,}6 e log 6 $\cong$ 0{,}8.
+
+A expressão que determina t em função de Q é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $t = 13 - 5 \cdot \log Q$
+  \item $t = \dfrac{5 \cdot \log Q - 13}{4}$
+  \item $t = \log Q - 2{,}4$
+  \item $t = \dfrac{\log Q}{32}$
+  \item $t = \dfrac{Q}{240}$
+\end{enumerate}
+\label{qe66}
+\end{blocoquestao}
+
+% ===== Questão 67 - [SAS/04/2023] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q177/04/2023]}}\label{qs67}
+Sabe-se que existe uma espécie de cogumelo que apresenta crescimento exponencial durante determinada fase de seu desenvolvimento. Ao analisar uma cultura dessa espécie, um biólogo concluiu que a função que relaciona a altura dos exemplares, em centímetro, com o tempo decorrido, em dias, é dada por h(t) = 5 $\cdot$ (1{,}2)$^{t}$.
+
+Para facilitar seus estudos futuros, ele deseja determinar uma função inversa que o ajude a classificar mais rapidamente o tempo que leva para um cogumelo atingir determinada altura.
+
+A lei de formação da função que o biólogo deseja modelar é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $f^{-1}(h) = \log h + \log 5 - \log 12$
+  \item $f^{-1}(h) = \dfrac{\log h}{\log 6}$
+  \item $f^{-1}(h) = \dfrac{\log h}{\log 5 \cdot \log 12}$
+  \item $f^{-1}(h) = \dfrac{\log h - \log 5}{\log 12 - 1}$
+  \item $f^{-1}(h) = \dfrac{\log h + \log 5}{1 + \log 12}$
+\end{enumerate}
+\label{qe67}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 68 - [SAS/05/2023] - Questão 169 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q169/05/2023]}}\label{qs68}
+Um problema constante em pequenas e grandes cidades é a poluição sonora. A longo prazo, apenas o ruído do trânsito já pode ocasionar, mesmo que indiretamente, adversidades como estresse, distúrbios no sono e doenças cardiovasculares.
+
+Buscando minimizar esse problema, diversos municípios estabelecem tetos de níveis sonoros. Em certa cidade, por exemplo, o nível máximo de som permitido em zonas residenciais é de 50 decibéis no período diurno.
+
+O cálculo do nível sonoro, em decibel, pode ser feito por meio da expressão $dB = 10 \cdot \log\left(\dfrac{I}{I_{0}}\right)$, em que I representa a intensidade sonora observada, em Hz, e $I_{0}$ corresponde à intensidade limiar da audibilidade, a qual vale 10$^{-12}$ Hz.
+
+Para uma obra que ocorre durante o período diurno em uma zona residencial dessa cidade atender ao teto estabelecido, a intensidade sonora máxima deve ser, em Hz, de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}0 $\cdot$ 10$^{-60}$
+  \item 5{,}0 $\cdot$ 10$^{-12}$
+  \item 5{,}0 $\cdot$ 10$^{-10}$
+  \item 1{,}0 $\cdot$ 10$^{-7}$
+  \item 1{,}0 $\cdot$ 10$^{17}$
+\end{enumerate}
+\label{qe68}
+\end{blocoquestao}
+
+% ===== Questão 69 - [SAS/06/2023] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q163/06/2023]}}\label{qs69}
+A Lei Newcomb-Benford é relevante na atividade de auditoria, podendo aumentar as possibilidades de detecção de fraudes em balanços contábeis. A referida lei proporciona uma maneira adicional de averiguação de registros numéricos através da comparação entre as frequências de aparecimento dos dígitos nos balanços e as previstas pela lei.
+
+Algebricamente, segundo essa lei, a probabilidade de que um determinado algarismo d inicie um número qualquer é dada pela fórmula $P(d) = \log\left(1 + \dfrac{1}{d}\right)$.
+
+\begin{flushright}\footnotesize Disponível em: https://revista.tcu.gov.br. Acesso em: 16 jul. 2023. (adaptado)\end{flushright}
+
+Considere 0{,}30 e 0{,}48 como aproximações para log 2 e log 3, respectivamente.
+
+Com base na Lei de Benford, a chance de que um número tenha o algarismo 8 como dígito inicial é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}06.
+  \item 0{,}10.
+  \item 0{,}12.
+  \item 0{,}18.
+  \item 0{,}78.
+\end{enumerate}
+\label{qe69}
+\end{blocoquestao}
+
+% ===== Questão 70 - [Bernoulli/07/2022] - Questão 172 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q172/07/2022]}}\label{qs70}
+Um pesquisador estava fazendo um estudo de epidemias e encontrou a seguinte relação para a constante C, que depende da população: $C = \log_{2}(2y) - \log_{2}(y)$, em que y é a fração da população que possui uma doença específica.
+
+De acordo com a relação obtida pelo pesquisador, o valor da constante C é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 2.
+  \item 4.
+  \item 8.
+  \item 9.
+\end{enumerate}
+\label{qe70}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 71 - [Poliedro/02/2022] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q148/02/2022]}}\label{qs71}
+Quando se escolhe uma senha numérica, a quantidade de algarismos utilizada é bastante significativa para a segurança do que se quer proteger. Porém, deve-se considerar também que uma quantidade excessiva de algarismos dificulta sobremaneira a memorização da senha.
+
+Uma possível solução para esse impasse é usar como senha alguma potência de um número primo, por exemplo, 11$^{11}$. São 4 algarismos fáceis de se memorizar e que geram a senha 285\,311\,670\,611, composta de 12 algarismos que podem ser calculados com qualquer aplicativo de calculadora científica para celular.
+
+Ao definir a senha de acesso do seu computador, um professor de Matemática precisa decidir entre três potências de números primos: 3$^{25}$, 5$^{19}$ ou 7$^{15}$. Por questão de segurança, ele pretende escolher a potência que resulta no número com a maior quantidade de algarismos. Porém, como ele não dispõe de calculadora para fazer essa verificação, o professor toma sua decisão apenas com as aproximações da tabela e com a informação de que a quantidade de algarismos de um número x é igual ao menor número natural maior do que log(x).
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Log(3) $\cong$ 0{,}477} & \textbf{Log(5) $\cong$ 0{,}699} & \textbf{Log(7) $\cong$ 0{,}845} \\ \hline
+Log(25) $\cong$ 1{,}398 & Log(19) $\cong$ 1{,}279 & Log(15) $\cong$ 1{,}176 \\ \hline
+\end{tabular}
+\end{center}
+
+Nessas condições, o professor escolheu a potência
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3$^{25}$, pois gera uma senha de 13 algarismos.
+  \item 5$^{19}$, pois gera uma senha de 13 algarismos.
+  \item 5$^{19}$, pois gera uma senha de 14 algarismos.
+  \item 7$^{15}$, pois gera uma senha de 13 algarismos.
+  \item 7$^{15}$, pois gera uma senha de 15 algarismos.
+\end{enumerate}
+\label{qe71}
+\end{blocoquestao}
+
+% ===== Questão 72 - [Poliedro/03/2022] - Questão 165 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q165/03/2022]}}\label{qs72}
+No estudo da cinética de enzimas, a curva de saturação para uma enzima pode ser modelada pela função $f(x)=0{,}37-e^{-\left[1+\left(\frac{x}{2,000}\right)\right]}$, em que $e$ representa o número de Euler e $x$ representa a concentração de substrato, formado pelos reagentes cuja reação é catalisada pela enzima. Assim, essa função permite determinar a velocidade da reação enzimática de acordo com a quantidade de substrato presente no meio em que ela ocorre.
+
+Com base nessas informações, a concentração de substrato nesse tipo de reação pode ser determinada, de acordo com a sua velocidade, por meio da função:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $f^{-1}(x)=-2,000\left[1+\ln(0{,}37-x)\right]$
+  \item $f^{-1}(x)=2,000\left[1-\ln(0{,}37-x)\right]$
+  \item $f^{-1}(x)=-2,000\left[1+\ln(x-0{,}37)\right]$
+  \item $f^{-1}(x)=-2,000\ln(1{,}37-x)$
+  \item $f^{-1}(x)=-2,000\left[1+\ln(-0{,}37-x)\right]$
+\end{enumerate}
+\label{qe72}
+\end{blocoquestao}
+% ===== Questão 73 - [Poliedro/04/2022] - Questão 157 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q157/04/2022]}}\label{qs73}
+A curvatura da proa de uma embarcação do tipo saveiro tem seu formato definido pela função $f(x)=12{,}5\cdot\log_3(x)$, em que $x$ varia entre as abscissas dos pontos A e B de um sistema de coordenadas cartesianas com eixos cotados em decímetro, conforme a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=0.6\linewidth]{figuras/Poliedro-04-2022-q157-enunciado.png}
+\end{center}
+
+Considere que a distância entre os pontos A e B é de 8 m e que, no sistema cartesiano, o eixo das abscissas representa o nível do mar.
+
+Nessas condições, com relação ao nível do mar, o ponto mais alto da proa dessa embarcação fica à distância, em metro, de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2{,}5.
+  \item 5{,}0.
+  \item 5{,}5.
+  \item 6{,}0.
+  \item 9{,}4.
+\end{enumerate}
+\label{qe73}
+\end{blocoquestao}
+% ===== Questão 74 - [SAS/01/2022] - Questão 176 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q176/01/2022]}}\label{qs74}
+Em certo modelo de financiamento, o valor mensal de cada parcela aumenta a uma taxa fixa de 8\% ao mês, ou seja, o valor da segunda parcela é 8\% maior que o da primeira; o valor da terceira parcela é 8\% maior que o valor da segunda, e assim por diante, até a última parcela. Para evitar inadimplências, decidiu-se que um financiamento nesse modelo deve ser realizado de modo que o valor da última parcela a ser paga não ultrapasse o dobro do valor da parcela inicial.
+
+Utilize 0{,}30 como aproximação para log 2 e 0{,}03 como aproximação para log 1{,}08.
+
+Nessas condições, o número máximo de parcelas em um financiamento nesse modelo é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10.
+  \item 11.
+  \item 12.
+  \item 13.
+  \item 14.
+\end{enumerate}
+\label{qe74}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 75 - [SAS/02/2022] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q145/02/2022]}}\label{qs75}
+Um estudo de 2011 baseado na aplicação da Lei de Benford levantou suspeitas de manipulação dos dados econômicos da Grécia, a qual foi confirmada oficialmente depois. A Lei de Benford afirma que, nos mais diversos tipos de dados, a chance de que o dígito inicial (o da esquerda) seja $d$ é dada pelo logaritmo decimal de $1 + \dfrac{1}{d}$. Essa chance diminui quando o dígito aumenta: para d = 1, há 30{,}1\% de chance; já para d = 9, a chance é de apenas 4{,}6\%. Não se sabe bem por que essa lei funciona, mas ela é uma ferramenta útil para detectar todo tipo de fraude, não só contábil.
+
+\begin{flushright}\footnotesize Disponível em: https://www1.folha.uol.com.br. Acesso em: 25 nov. 2021. (adaptado)\end{flushright}
+
+Segundo a Lei de Benford, qual é a chance de o dígito inicial de certo dado ser 2?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 82{,}8\%
+  \item 60{,}2\%
+  \item 30{,}1\%
+  \item 20{,}7\%
+  \item 17{,}6\%
+\end{enumerate}
+\label{qe75}
+\end{blocoquestao}
+
+% ===== Questão 76 - [SAS/03/2022] - Questão 169 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q169/03/2022]}}\label{qs76}
+Um determinado laboratório farmacêutico realiza pesquisas sobre um medicamento para enxaqueca há algum tempo. Após algumas análises laboratoriais, percebeu-se que a medicação age reduzindo a dor de acordo com a idade do paciente segundo a função $t(i) = 6 + \log\left(\dfrac{i}{4}\right)$, em que t representa o tempo necessário para o alívio dos sintomas em minuto e i representa a idade do paciente em ano.
+
+Utilize 0{,}48 como aproximação para log 3.
+
+Para um paciente de 36 anos, o tempo necessário para o alívio dos sintomas é de, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6 min.
+  \item 7 min.
+  \item 8 min.
+  \item 11 min.
+  \item 15 min.
+\end{enumerate}
+\label{qe76}
+\end{blocoquestao}
+
+% ===== Questão 77 - [SAS/04/2022] - Questão 156 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q156/04/2022]}}\label{qs77}
+Uma espécie de ave ameaçada de ser extinta foi colocada em cativeiro para a reprodução e a reintrodução em seu hábitat natural. No início do mês de janeiro deste ano, 50 aves dessa espécie chegaram em uma área de proteção ambiental para essa finalidade. Sabe-se que a estimativa é de que a população dessa espécie de ave cresça 40\% de um ano para o seguinte. As aves serão reintroduzidas na natureza quando a população ultrapassar 10\,000 indivíduos, e, considerando as situações climáticas favoráveis, a reintrodução ocorrerá no mês de janeiro.
+
+Utilize as aproximações log (2) = 0{,}30 e log (7) = 0{,}85.
+
+Dessa forma, o tempo mínimo, em ano, para as aves serem reintroduzidas em seu hábitat natural é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 16.
+  \item 24.
+  \item 70.
+  \item 143.
+  \item 200.
+\end{enumerate}
+\label{qe77}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 78 - [SAS/05/2022] - Questão 140 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q140/05/2022]}}\label{qs78}
+O pH de uma solução indica o teor de íons hidrônio ($H_{3}$O$^{+}$) presentes no meio. Esse teor determina se a solução analisada apresenta caráter ácido, básico ou neutro. Para realizar os cálculos envolvendo o pH de uma solução, pode-se utilizar a seguinte equação logarítmica, em que [$H_{3}$O$^{+}$] representa a concentração de hidrônio em mol/L.
+
+$$pH = -\log\,[H_{3}O^{+}]$$
+
+\begin{flushright}\footnotesize Disponível em: https://brasilescola.uol.com.br. Acesso em: 25 abr. 2022. (adaptado)\end{flushright}
+
+Considere uma solução cuja concentração de hidrônio seja equivalente a 9 $\cdot$ 10$^{-4}$ mol/L e utilize 0{,}48 como aproximação para log 3.
+
+Nessas condições, o pH aproximado dessa solução é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 3.
+  \item 4.
+  \item 5.
+  \item 9.
+\end{enumerate}
+\label{qe78}
+\end{blocoquestao}
+
+% ===== Questão 79 - [SAS/06/2022] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q179/06/2022]}}\label{qs79}
+O som que ouvimos são ondas sonoras produzidas por vibrações de partículas do meio. A classificação do som como forte ou fraco está relacionada à intensidade sonora, medida em W/m$^{2}$. A menor intensidade sonora audível é de $I_{0}$ = 10$^{-12}$ W/m$^{2}$. O nível sonoro de um ambiente, dado em decibel (dB), pode ser calculado por meio da seguinte fórmula, em que NS representa o nível sonoro e I representa a intensidade do som no ambiente considerado.
+
+$$NS = 10 \cdot \log\left(\dfrac{I}{I_{0}}\right)$$
+
+A tabela a seguir apresenta o nível sonoro de alguns sons encontrados em nosso cotidiano.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Som} & \textbf{Nível sonoro} \\ \hline
+Conversa a meia voz & 40 dB \\ \hline
+Avenida de tráfego intenso & 80 dB \\ \hline
+Britadeira & 100 dB \\ \hline
+Danceteria & 120 dB \\ \hline
+Avião a jato aterrissando & 140 dB \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https://mundoeducacao.uol.com.br. Acesso em: 8 jun. 2022. (adaptado)\end{flushright}
+
+Considere que a intensidade sonora de um ambiente seja de 10$^{-8}$ W/m$^{2}$.
+
+Com base nessas informações, o nível sonoro desse ambiente corresponde ao de um(a)
+
+\begin{enumerate}[label=\Alph*)]
+  \item conversa a meia voz.
+  \item avenida de tráfego intenso.
+  \item britadeira.
+  \item danceteria.
+  \item avião a jato aterrissando.
+\end{enumerate}
+\label{qe79}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 80 - [Somos/02/2022] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q145/02/2022]}}\label{qs80}
+Uma prática comum nos Estados Unidos é a abertura de uma poupança para os filhos, assim que eles nascem, para custear sua faculdade. Um pai brasileiro, copiando a ideia, fez um plano de capitalização em nome de seu primeiro filho, programando um depósito mensal no valor de R\$ 500{,}00. Com a informação da taxa de juros paga pela aplicação, o pai montou a equação a seguir, com a qual é possível calcular o saldo da aplicação ($S$) em função do tempo ($t$), em meses.
+
+\[S=500\cdot\dfrac{\left[(1{,}01)^{t}-1\right]}{0{,}01}\]
+
+Use, se necessário, os valores aproximados: $\log 1{,}01=0{,}004$, $\log 3=0{,}48$ e $\log 5=0{,}70$.
+
+A ideia do pai é que o filho só possa retirar o dinheiro quando seu saldo atingir R\$ 25\,000{,}00. Em quanto tempo, aproximadamente, o filho poderá sacar o dinheiro?
+
+\begin{enumerate}[label=\Alph*)]
+  \item Três anos e sete meses.
+  \item Três anos e nove meses.
+  \item Quatro anos e dois meses.
+  \item Quatro anos e seis meses.
+  \item Seis anos.
+\end{enumerate}
+\label{qe80}
+\end{blocoquestao}
+
+% ===== Questão 81 - [Somos/03/2022] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q177/03/2022]}}\label{qs81}
+Uma marca de refrigerantes recém-criada procura divulgar seu produto por meio de anúncios na televisão. Antes do início da campanha, a empresa estima que 30 mil pessoas conheçam a bebida, e estudos indicam que, a cada dia de transmissão dos comerciais, uma quantidade q (em milhares) de novas pessoas somam-se ao total de conhecedores do produto, sendo q = log 5.
+
+Considere: log 25 = 1{,}4.
+
+Após 4 dias de transmissão dos comerciais, qual é o número esperado de pessoas que conhecerão a marca?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 30\,200
+  \item 30\,700
+  \item 31\,400
+  \item 32\,800
+  \item 35\,600
+\end{enumerate}
+\label{qe81}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 82 - [Somos/04/2022] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q177/04/2022]}}\label{qs82}
+A escala Richter foi desenvolvida por Charles Richter e Beno Gutenberg, no intuito de medir a magnitude de um terremoto provocado pelo movimento das placas tectônicas.
+
+A magnitude (graus) é o logaritmo da medida das amplitudes (medida por aparelhos denominados sismógrafos) das ondas produzidas pela liberação de energia do terremoto. A fórmula utilizada é a seguinte:
+
+M = log A $-$ log $A_{0}$, em que M: magnitude, A: amplitude máxima, $A_{0}$: amplitude de referência.
+
+\begin{flushright}\footnotesize Disponível em: https://brasilescola.uol.com.br/. Acesso em: 15 mar. 2021.\end{flushright}
+
+Qual o gráfico que pode representar a função logarítmica da magnitude?
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-04-2022-q177-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-04-2022-q177-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-04-2022-q177-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-04-2022-q177-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-04-2022-q177-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe82}
+\end{blocoquestao}
+
+% ===== Questão 83 - [Bernoulli/07/2021] - Questão 151 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q151/07/2021]}}\label{qs83}
+Para proteger os documentos em seu computador, um pesquisador utiliza um programa que gera uma nova senha sempre que a máquina é ligada. Assim que o computador inicia, o programa apresenta uma expressão matemática que precisa ser solucionada em um período preestabelecido. Na última vez em que o pesquisador ligou sua máquina, a expressão fornecida pelo programa foi:
+
+\[\log_2\left(\frac{32}{4}\right)^3+\log_4(8)+0{,}5\]
+
+Considerando que o pesquisador respondeu corretamente, a senha que ele forneceu para ter acesso aos seus documentos foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5.
+  \item 11.
+  \item 15.
+  \item 23.
+  \item 32.
+\end{enumerate}
+\label{qe83}
+\end{blocoquestao}
+% ===== Questão 84 - [Bernoulli/08/2021] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q137/08/2021]}}\label{qs84}
+O influente matemático Euler propôs no século XVIII uma maneira de se determinar o logaritmo decimal da raiz do produto de dois números a e b, usando as propriedades dos logaritmos, sendo conhecidos os logaritmos decimais de a e de b, chegando-se à seguinte expressão:
+
+\[\log\sqrt{a\cdot b}=\frac{1}{2}(\log a+\log b)\]
+
+Esse método apresentado por Euler permite o cálculo de raízes enésimas de produtos.
+
+\begin{flushright}\footnotesize Disponível em: <https://revistas.rcaap.pt>. Acesso em: 23 jun. 2021 (Adaptação).\end{flushright}
+
+Seguindo o mesmo procedimento usado por Euler, a expressão obtida após o desenvolvimento de $\log\sqrt[3]{a^2\cdot b^2}$ será:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{1}{3}(\log a+\log b)$
+  \item $\dfrac{1}{9}(\log a+\log b)$
+  \item $\dfrac{2}{3}(\log a+\log b)$
+  \item $\dfrac{4}{9}(\log a+\log b)$
+  \item $\dfrac{9}{4}(\log a+\log b)$
+\end{enumerate}
+\label{qe84}
+\end{blocoquestao}
+% ===== Questão 85 - [Poliedro/05/2021] - Questão 141 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q141/05/2021]}}\label{qs85}
+Em 1938, o físico Frank Benford (1883-1948) coletou milhares de dados numéricos de diversas fontes e tipos -- pesos moleculares, constantes físicas, áreas superficiais de rios, contas de eletricidade, preços de ações, números presentes em revistas \textit{Reader's Digest} etc. --, analisou os primeiros dígitos desses números e descobriu que todos os conjuntos de dados seguiam, em maior ou menor grau, a mesma proporção, em que o primeiro dígito apresentava-se como um algarismo de menor valor com maior frequência do que como um algarismo de maior valor. A descoberta foi nomeada como lei de Benford.
+
+\begin{flushright}\footnotesize Disponível em: https://proec.ufabc.edu.br. Acesso em: 11 maio 2021. (Adaptado)\end{flushright}
+
+De acordo com a lei de Benford, a probabilidade de que o algarismo A seja o primeiro dígito de um número coletado nas fontes de sua pesquisa pode ser aproximada pela função $P(A)=\log_{10}(1+A)-\log_{10}(A)$.
+
+Considere a tabela com os valores de $\sqrt[n]{10}$, tal que $2\le n\le 10$, $n\in\mathbb{Z}$.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+$\sqrt{10}\cong 3{,}16$ & $\sqrt[3]{10}\cong 2{,}15$ & $\sqrt[4]{10}\cong 1{,}78$ \\ \hline
+$\sqrt[5]{10}\cong 1{,}58$ & $\sqrt[6]{10}\cong 1{,}47$ & $\sqrt[7]{10}\cong 1{,}39$ \\ \hline
+$\sqrt[8]{10}\cong 1{,}33$ & $\sqrt[9]{10}\cong 1{,}29$ & $\sqrt[10]{10}\cong 1{,}26$ \\ \hline
+\end{tabular}
+\end{center}
+
+Segundo a lei de Benford, é de aproximadamente 12{,}5\% a probabilidade de ocorrência do algarismo
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 2.
+  \item 3.
+  \item 4.
+  \item 5.
+\end{enumerate}
+\label{qe85}
+\end{blocoquestao}
+% ===== Questão 86 - [Somos/02/2021] - Questão 161 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q161/02/2021]}}\label{qs86}
+Um empresário do ramo de plantação de soja utiliza uma fórmula matemática para calcular a quantidade x de motoristas que ele deverá contratar para dirigir os tratores os quais ajudarão na colheita de T toneladas desses grãos. A fórmula está expressa a seguir:
+\[T=\log_2(x-3)+\log_2 x\]
+
+Se, em determinada época, esse empresário precisa colher 2 toneladas de soja, quantos motoristas ele precisará contratar?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5
+  \item 4
+  \item 3
+  \item 2
+  \item 1
+\end{enumerate}
+\label{qe86}
+\end{blocoquestao}
+% ===== Questão 87 - [Somos/03/2021] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q150/03/2021]}}\label{qs87}
+A dieta cetogênica é utilizada por pessoas com epilepsia para reduzir e controlar a frequência das crises epilépticas pelo aumento na ingestão de alimentos que são fonte de gordura e redução na ingestão de alimentos que são fonte de carboidrato. No dia em que Mauro começou a fazer essa dieta, ele consumiu 270 g de carboidratos e quer reduzir essa quantidade, gradualmente, para menos de 30 g. Para atingir seu objetivo, ele irá reduzir, a cada dia, um décimo do que consumiu no dia anterior.
+
+Considerando $\log 3=0{,}48$, de quantos dias de dieta ele vai precisar para alcançar seu objetivo?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 22
+  \item 23
+  \item 24
+  \item 25
+  \item 26
+\end{enumerate}
+\label{qe87}
+\end{blocoquestao}
+% ===== Questão 88 - [Somos/06/2021] - Questão 173 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q173/06/2021]}}\label{qs88}
+\begin{center}\textbf{O decibel, ou melhor: os decibéis}\end{center}
+
+O decibel é uma ordem de grandeza. [...] Em muitas áreas da tecnologia, é preciso comparar duas instâncias de uma mesma grandeza (como: uma potência na entrada e na saída de um sistema de áudio) [isto é], calcular quanto a saída S (ou \textit{output}) é maior ou menor do que a entrada E (\textit{input}). Obviamente, a primeira coisa a pensar seria usar a razão $\dfrac{S}{E}$. Contudo, é muito comum -- em áreas tecnológicas como Eletrônica e outras -- que S seja muitíssimo maior ou menor do que E, o que daria à razão acima valores tão grandes ou tão pequenos que ficaria difícil atribuir significado prático e intuitivo para tais valores.
+
+\begin{flushright}\footnotesize Disponível em: www.mat.ufrgs.br. Acesso em: 13 abr. 2021.\end{flushright}
+
+Considerando R como a razão $\dfrac{S}{E}$ escrita em notação científica, uma solução para esse problema é aplicar uma função matemática que calcula o expoente de R e, em seguida, multiplicar esse valor por 10. A esse resultado final atribui-se a unidade de medida conhecida como decibéis.
+
+Para que a intensidade de um aparelho eletrônico seja maior do que 20 dB, qual deve ser a relação entre saída (S) e sua entrada (E)?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $S<100\cdot E$
+  \item $S>100\cdot E$
+  \item $S>2^{10}\cdot E$
+  \item $S<10^{20}\cdot E$
+  \item $S>10^{20}\cdot E$
+\end{enumerate}
+\label{qe88}
+\end{blocoquestao}
+% ===== Questão 89 - [SAS/02/2021] - Questão 162 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q162/02/2021]}}\label{qs89}
+A Lei de Lambert afirma que a intensidade da luz emitida ($I_0$) decresce exponencialmente à medida que a espessura (x) do meio absorvente aumenta aritmeticamente. Em termos matemáticos, a lei pode ser expressa pela equação $I=I_0\cdot10^{-kx}$, em que I representa a intensidade da luz transmitida e k é o coeficiente de absorção.
+
+\begin{flushright}\footnotesize Disponível em: https://www.ufrgs.br. Acesso em: 12 nov. 2020. (adaptado)\end{flushright}
+
+Considere que um feixe de luz, ao incidir em um vidro -- com coeficiente de absorção de $1{,}25\cdot10^{-2}$ mm$^{-1}$ --, teve 20\% de sua intensidade absorvida.
+
+Caso necessário, utilize 0{,}3 como aproximação para log 2 e 0{,}48 como aproximação para log 3.
+
+A espessura, em mm, do vidro onde esse feixe de luz incidiu é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6{,}4.
+  \item 8{,}0.
+  \item 56{,}0.
+  \item 104{,}0.
+  \item 152{,}0.
+\end{enumerate}
+\label{qe89}
+\end{blocoquestao}
+% ===== Questão 90 - [SAS/03/2021] - Questão 149 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q149/03/2021]}}\label{qs90}
+Ao realizar a compra financiada de um imóvel no valor de R\$ 400,000{,}00, a regime de juros compostos, uma pessoa pagará, ao final das parcelas, considerando os juros corridos, um total de R\$ 600,000{,}00.
+
+Considere 0{,}009 e 0{,}18 como aproximações para log 1{,}02 e log 1{,}5, respectivamente.
+
+Sabendo que a taxa de juros acordada foi de 2\% ao mês, o tempo limite para a quitação do financiamento desse imóvel é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5 meses.
+  \item 9 meses.
+  \item 1 ano e 5 meses.
+  \item 1 ano e 6 meses.
+  \item 1 ano e 8 meses.
+\end{enumerate}
+\label{qe90}
+\end{blocoquestao}
+% ===== Questão 91 - [SAS/04/2021] - Questão 151 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q151/04/2021]}}\label{qs91}
+A forma mais conhecida para se calcular a magnitude de um terremoto é a partir da escala Richter, e os cálculos normalmente se baseiam no valor da energia liberada por um abalo em comparação a um padrão estabelecido. Contudo, uma outra forma de cálculo menos divulgada envolve as características físicas das ondas sísmicas liberadas e pode ser resumida pela relação $M=\log\left(\dfrac{At^3}{1{,}62}\right)$, em que M representa a magnitude do terremoto na escala Richter, A, a amplitude, em milímetro, das ondas sísmicas e t, o tempo, em segundo, decorrido entre a chegada das ondas primárias e das ondas secundárias.
+
+Considere 0{,}30 como aproximação para log 2 e 0{,}48 como aproximação para log 3.
+
+A expressão que relaciona a magnitude de um terremoto com tempo t, em segundo, para ondas sísmicas de 1 mm de amplitude é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $M=\log3t+0{,}22$
+  \item $M=\log3t-0{,}22$
+  \item $M=3\cdot\log t+0{,}78$
+  \item $M=3\cdot\log t+0{,}22$
+  \item $M=3\cdot\log t-0{,}22$
+\end{enumerate}
+\label{qe91}
+\end{blocoquestao}
+% ===== Questão 92 - [SAS/04/2021] - Questão 167 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q167/04/2021]}}\label{qs92}
+Em 1985, o pesquisador brasileiro Dartagnan Pinto Guedes publicou um modelo matemático para estimar a densidade corporal (DC) de brasileiros com idade de 17 a 27 anos, a partir da soma (S) da espessura de três dobras cutâneas. Esse modelo, conhecido atualmente como protocolo de Guedes, é modelado pela expressão $DC=a-b\cdot\log(S)$, em que a e b são constantes positivas.
+
+O gráfico que melhor representa a relação entre DC e S é
+
+\begin{center}
+\begin{tabular}{ccc}
+\textbf{A)} \includegraphics[height=2.5cm]{figuras/SAS-04-2021-q167-alternativaA.png} & \textbf{B)} \includegraphics[height=2.5cm]{figuras/SAS-04-2021-q167-alternativaB.png} & \textbf{C)} \includegraphics[height=2.5cm]{figuras/SAS-04-2021-q167-alternativaC.png} \\[1.2em]
+\textbf{D)} \includegraphics[height=2.5cm]{figuras/SAS-04-2021-q167-alternativaD.png} & \textbf{E)} \includegraphics[height=2.5cm]{figuras/SAS-04-2021-q167-alternativaE.png} & 
+\end{tabular}
+\end{center}
+\label{qe92}
+\end{blocoquestao}
+% ===== Questão 93 - [SAS/05/2021] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q142/05/2021]}}\label{qs93}
+A regra de Sturges é um critério usado para determinar o número de classes necessário para representar graficamente um conjunto de dados estatísticos. Sturges propôs um método simples, baseado no número de elementos da amostra (N), que estabelece que o número de classes (k) é dado pela expressão $k=1+\log_2N$.
+
+\begin{flushright}\footnotesize Disponível em: https://maestrovirtuale.com. Acesso em: 9 abr. 2021. (adaptado)\end{flushright}
+
+Para a realização de uma pesquisa em certa empresa, foi selecionada uma amostra de 512 funcionários, cujas idades variam de 16 a 64 anos. O setor de Recursos Humanos, a fim de facilitar a apresentação dos resultados da pesquisa, utilizou classes para categorizar os funcionários por idade.
+
+De acordo com a regra de Sturges, o número ideal de classes para a categorização dos funcionários é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3.
+  \item 4.
+  \item 9.
+  \item 10.
+  \item 11.
+\end{enumerate}
+\label{qe93}
+\end{blocoquestao}
+% ===== Questão 94 - [SAS/05/2021] - Questão 178 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q178/05/2021]}}\label{qs94}
+Considere que o tempo transcorrido t, em hora, após a ingestão de certa quantidade (Q), em mg, de um medicamento é dado em função da quantidade (q), em mg, ainda presente no corpo do indivíduo pela expressão $t=-0{,}2\cdot\log q+b$, em que b é uma constante experimental, e que certo indivíduo ingeriu 500 mg de determinado medicamento e, após 5 horas, 400 mg já haviam sido metabolizados e eliminados pelo seu organismo.
+
+Sabe-se que 1 nanograma (ng) equivale a $10^{-6}$ miligrama.
+
+Dessa forma, após 7 horas, a quantidade remanescente do medicamento no organismo do indivíduo, em ng, será de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}01.
+  \item 4{,}60.
+  \item 5{,}40.
+  \item 10{,}00.
+  \item 60{,}00.
+\end{enumerate}
+\label{qe94}
+\end{blocoquestao}
+% ===== Questão 95 - [SAS/06/2021] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q180/06/2021]}}\label{qs95}
+O potencial biótico ou reprodutivo é a capacidade inata de uma população aumentar o número de componentes em condições ambientais ótimas.
+
+\begin{flushright}\footnotesize Disponível em: http://educacao.globo.com. Acesso em: 22 jun. 2021. (adaptado)\end{flushright}
+
+Em um estudo, cientistas cultivaram uma população de tamanho P de certo protozoário em vidros com bastante alimento a fim de analisar o potencial biótico dessa população. Considere que nesse estudo foi observado que o número de indivíduos da população dobrava a cada meia hora.
+
+Utilize $\log_3 2=0{,}63$.
+
+O tempo necessário para que essa população triplique de tamanho é de, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1 h e 30 min.
+  \item 1 h e 35 min.
+  \item 1 h e 59 min.
+  \item 3 h e 10 min.
+  \item 3 h e 17 min.
+\end{enumerate}
+\label{qe95}
+\end{blocoquestao}
+% ===== Questão 96 - [Poliedro/Digital 02/2020] - Questão 79 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q79/Digital 02/2020]}}\label{qs96}
+Uma das fórmulas que permitem calcular a magnitude de um terremoto é a escala Richter, desenvolvida por Charles Richter e Beno Gutenberg, que pode ser expressa por $R=\dfrac{2}{3}\cdot\log_{10}\left(\dfrac{E}{E_0}\right)$, em que $E_0 = 7{,}0\cdot 10^{-3}$ kWh, $E$ é a energia liberada pelo terremoto, em kWh, e $R$ é a magnitude do terremoto, em graus da escala Richter.
+
+Em certo local, houve um terremoto que liberou energia de $1{,}4\cdot 10^{10}$ kWh.
+
+Se necessário, utilize 0{,}30 como aproximação de $\log_{10} 2$.
+
+Nessas condições, a magnitude desse terremoto, em graus da escala Richter, foi igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2{,}40.
+  \item 2{,}60.
+  \item 7{,}53.
+  \item 8{,}20.
+  \item 8{,}87.
+\end{enumerate}
+\label{qe96}
+\end{blocoquestao}
+% ===== Questão 97 - [Poliedro/Digital 03/2020] - Questão 66 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q66/Digital 03/2020]}}\label{qs97}
+Um rio foi contaminado com 200 toneladas de óleo cru. O processo de descontaminação prevê a retirada sistemática desse poluente de modo que, a cada 2 horas, seja coletado 10\% da quantidade de óleo remanescente.
+
+Considere $\log_{0{,}9} 0{,}025 = 35$.
+
+Com base nessas informações, o tempo necessário para que a quantidade de óleo seja reduzida a 5 toneladas, a partir do início do processo de descontaminação, é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1 dia e 11 horas.
+  \item 1 dia e 16 horas.
+  \item 2 dias e 12 horas.
+  \item 2 dias e 22 horas.
+  \item 3 dias e 8 horas.
+\end{enumerate}
+\label{qe97}
+\end{blocoquestao}
+% ===== Questão 98 - [Poliedro/Digital 05/2020] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q163/Digital 05/2020]}}\label{qs98}
+No processo de redução do minério conhecido como hematita (Fe$_2$O$_3$), o ferro-gusa produzido sai do alto-forno a 800 °C, e sua temperatura decresce 20\% a cada 20 minutos.
+
+Utilize 0{,}3 como aproximação para $\log 2$.
+
+O tempo transcorrido, em hora, até o ferro-gusa atingir a temperatura ambiente (25 °C) é mais próximo de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2.
+  \item 4.
+  \item 5.
+  \item 15.
+  \item 45.
+\end{enumerate}
+\label{qe98}
+\end{blocoquestao}
+% ===== Questão 99 - [SAS/05/2020] - Questão 169 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q169/05/2020]}}\label{qs99}
+Se seu cão está vivo há mais de uma década, a crença generalizada é a de que ele envelheceu tanto quanto um humano ao longo de 70 anos. Esse fator de conversão -- com cada ano de vida de um cão sendo equivalente a 7 anos humanos -- vem da divisão da expectativa de vida humana, de cerca de 77 anos, pela expectativa de vida canina, de cerca de 11.
+
+A suposição é que cada ano que um cão vive é equivalente a 7 anos humanos em qualquer estágio da vida do animal. No entanto, novas pesquisas sugerem que as coisas não são tão simples. Pesquisadores derivaram a seguinte fórmula para mapear a idade de um cão.
+\[\mathrm{Id}_H = 16 \cdot \ln(\mathrm{Id}_C) + 31\]
+Na fórmula, Id$_H$ indica a idade humana equivalente, Id$_C$ indica a idade cronológica do animal, e ln representa o logaritmo neperiano, ou natural.
+
+\begin{flushright}\footnotesize Disponível em: https://www.bbc.com. Acesso em: 5 mar. 2020. (adaptado)\end{flushright}
+
+Considere ln 2 = 0{,}69.
+
+A idade canina de 8 anos é equivalente, em ano, a que idade humana?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 42
+  \item 56
+  \item 64
+  \item 75
+  \item 159
+\end{enumerate}
+\label{qe99}
+\end{blocoquestao}
+% ===== Questão 100 - [SAS/05/2020] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q179/05/2020]}}\label{qs100}
+Em um laboratório, um químico possui 40 mL de uma mistura composta por água e álcool. Sabe-se que essa mistura é constituída por 25\% de álcool e que esse químico deseja obter, a partir dela, uma nova mistura constituída por 90\% de álcool. Para isso, ele utilizará, sucessivamente, o procedimento de retirar 10 mL da mistura e acrescentar 10 mL de álcool.
+
+Utilize log 2 = 0{,}301 e log 3 = 0{,}477.
+
+Para alcançar o resultado esperado, o número mínimo de realizações desse procedimento deve ser
+
+\begin{enumerate}[label=\Alph*)]
+  \item 26.
+  \item 9.
+  \item 8.
+  \item 7.
+  \item 3.
+\end{enumerate}
+\label{qe100}
+\end{blocoquestao}
+% ===== Questão 101 - [SAS/07/2020] - Questão 170 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q170/07/2020]}}\label{qs101}
+Embora as pessoas estejam muito mais familiarizadas com a datação por carbono, ela raramente é aplicável aos fósseis. Isso porque o isótopo radioativo do carbono, usado na datação por carbono, tem uma meia-vida de apenas 5,730 anos, dessa forma, decai muito rapidamente. Assim, a datação por carbono só pode ser usada para datar fósseis com menos de 50,000 anos.
+
+Já o potássio-40, que possui meia-vida de 1{,}25 bilhão de anos e é comum em rochas e minerais, é ideal para datar rochas e fósseis muito mais antigos, como é o exemplo de um escorpião de 443 milhões de anos, que é considerado o animal terrestre mais antigo já descoberto.
+
+\begin{flushright}\footnotesize Disponível em: https://socientifica.com.br. Acesso em: 19 jun. 2020. (adaptado)\end{flushright}
+
+Considere que, para realizar a datação de um fóssil por radiometria, utiliza-se a função $R(t) = R_0 \cdot 2^{-\frac{t}{M}}$, em que R indica a radiação emitida em função do tempo (t), R$_0$ indica a radiação inicial e M indica a meia-vida da substância considerada.
+
+Utilize $\log 2 = 0{,}301$ e $\log 1{,}28 = 0{,}107$.
+
+Em relação ao fóssil do escorpião citado, a razão entre a radiação de potássio-40, emitida no momento da datação, e a radiação inicial, pode ser estimada em
+
+\begin{enumerate}[label=\Alph*)]
+  \item 21{,}875\%.
+  \item 28{,}217\%.
+  \item 35{,}440\%.
+  \item 70{,}880\%.
+  \item 78{,}125\%.
+\end{enumerate}
+\label{qe101}
+\end{blocoquestao}
+% ===== Questão 102 - [Poliedro/01/2019] - Questão 73 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q73/01/2019]}}\label{qs102}
+O proprietário de uma empresa, a fim de otimizar seu faturamento, resolveu contratar um matemático para entender melhor o comportamento de suas vendas e a relação destas com seus preços. Após acompanhar as vendas durante um ano, o matemático constatou que a quantidade mensal vendida Q do principal produto da empresa, em milhares de unidades, relaciona-se com seu preço unitário P, em reais e em determinado intervalo, de acordo com a seguinte relação:
+\[ Q = 2 + 8 \cdot (0{,}7)^{3P} \]
+Qual a relação que fornece o preço unitário P em função da quantidade vendida Q?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $P = \dfrac{\log\left[\dfrac{(Q-2)}{8}\right]}{3 \cdot \log(0{,}7)}$
+  \item $P = \dfrac{\log\left[Q-\dfrac{2}{8}\right]}{3 \cdot \log(0{,}7)}$
+  \item $P = \log\left[\dfrac{(Q-2)}{8} - 2{,}1\right]$
+  \item $P = \log\left[\dfrac{(Q-2)}{8} - (0{,}7)^3\right]$
+  \item $P = \log\left[\left(Q-\dfrac{2}{8}\right) - (0{,}7)^3\right]$
+\end{enumerate}
+\label{qe102}
+\end{blocoquestao}
+% ===== Questão 103 - [SAS/02/2019] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q163/02/2019]}}\label{qs103}
+Um cientista analisou a reprodução de ratos em laboratório. A população inicial de 84 ratos passou a 96 após um certo período.
+
+Uma modelagem matemática determinou que o crescimento populacional desses ratos segue o modelo $P(t)=P_0\cdot 1{,}2^t$, em que $P_0$ é a população inicial, e $t$, o tempo, em anos.
+
+Considere 0{,}3, 0{,}48 e 0{,}85 como aproximação para log 2, log 3 e log 7, respectivamente.
+
+Considerando o caso anterior, o tempo aproximado do crescimento da população de ratos foi de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}6 meses.
+  \item 7{,}5 meses.
+  \item 1{,}6 anos.
+  \item 7{,}5 anos.
+  \item 21{,}6 anos.
+\end{enumerate}
+\label{qe103}
+\end{blocoquestao}
+% ===== Questão 104 - [SAS/05/2019] - Questão 161 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q161/05/2019]}}\label{qs104}
+\begin{center}\textbf{PIB da China cresce 6{,}6\% em 2018 e é o mais baixo em 28 anos}\end{center}
+
+A economia chinesa cresceu 6{,}6\% em 2018, informou nesta segunda-feira, 21, o Escritório Nacional de Estatística (NBS, na sigla em inglês).
+
+A expansão é a menor registrada desde 1990, confirmando o arrefecimento econômico do país.
+
+\begin{flushright}\footnotesize Disponível em: https://www.infomoney.com.br. Acesso em: 29 abr. 2019.\end{flushright}
+
+Apesar do desempenho abaixo da média dos últimos anos, a economia chinesa segue sendo a segunda maior do planeta. Seu PIB em 2018 representava cerca de 60\% do PIB dos EUA no mesmo ano.
+
+Caso a taxa de crescimento da China se mantenha igual a 6{,}6\%, a expressão que indica o tempo, em ano, para que o PIB chinês se torne equivalente ao PIB dos EUA em 2018, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{\log\left(\dfrac{10}{6}\right)}{\log\left(\dfrac{1066}{1000}\right)}$
+  \item $\dfrac{\log\left(\dfrac{10}{6}\right)}{\log\left(\dfrac{166}{100}\right)}$
+  \item $\dfrac{\log\left(\dfrac{10}{6}\right)}{\log\left(\dfrac{66}{1000}\right)}$
+  \item $\dfrac{\log\left(\dfrac{6}{10}\right)}{\log\left(\dfrac{1066}{1000}\right)}$
+  \item $\dfrac{\log\left(\dfrac{6}{10}\right)}{\log\left(\dfrac{66}{100}\right)}$
+\end{enumerate}
+\label{qe104}
+\end{blocoquestao}
+% ===== Questão 105 - [SAS/06/2019] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q142/06/2019]}}\label{qs105}
+Depois de adotar medidas que priorizam a melhoria na qualidade de vida dos seus funcionários, um empresário observou um aumento na assiduidade dos colaboradores. Para confirmar essa observação, ele contratou especialistas para realizarem um estudo na empresa. Este mostrou que a ausência dos funcionários tem diminuído desde a implantação das novas medidas, de acordo com a seguinte modelagem matemática: $s(t) = 1{,}25^{-t} - 0{,}5$, em que $s$ é o número de ausências dos funcionários no trabalho depois de certo tempo $t$, em ano, depois da implantação das medidas.
+
+Se necessário, considere $\log 2 = 0{,}3$ e $\log 5 = 0{,}7$.
+
+Utilizando a modelagem matemática apresentada, infere-se que, depois da implantação das melhorias, o número de ausências dos funcionários tenderá a zero em quantos anos?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}4
+  \item 0{,}5
+  \item 2{,}5
+  \item 3
+  \item 5
+\end{enumerate}
+\label{qe105}
+\end{blocoquestao}
+% ===== Questão 106 - [Poliedro/01/2018] - Questão 68 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q68/01/2018]}}\label{qs106}
+Uma instituição financeira empresta dinheiro a seus clientes mais antigos com juros de 1\% ao mês, em regime de juros compostos. Um cliente resolveu pedir certa quantia emprestada e pagar em uma única parcela depois de determinado prazo, mas percebeu que teria que pagar por ela um total de juros igual à quantia emprestada.
+
+Assim, considerando as aproximações $\log 2=0{,}301$ e $\log 101=2{,}0043$, sabe-se que o empréstimo desse cliente foi realizado em um prazo de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 35 meses.
+  \item 48 meses.
+  \item 64 meses.
+  \item 70 meses.
+  \item 72 meses.
+\end{enumerate}
+\label{qe106}
+\end{blocoquestao}
+% ===== Questão 107 - [Poliedro/04/2018] - Questão 54 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q54/04/2018]}}\label{qs107}
+Para assistir aos jogos da Copa do Mundo, uma pessoa consultou diversas lojas para comprar uma \textit{Smart} TV Led 58$''$. Em uma das lojas consultadas, o preço à vista dessa TV era R\$ 3,000{,}00, porém a loja financiava esse valor usando o sistema \textit{price}. Sabe-se que, no sistema \textit{price}, cada parcela é calculada utilizando a fórmula a seguir:
+\[P=\dfrac{E\cdot(1+i)^n\cdot i}{\left[(1+i)^n-1\right]}\]
+
+Sabe-se que $P$ é o valor de cada parcela, $E$ é o valor a ser financiado, $i$ é a taxa de financiamento, $n$ é o número de parcelas, com taxa e número de parcelas considerados em tempos compatíveis, isto é, se as parcelas são consideradas em meses, a taxa aplicada deve ser mensal.
+
+Sabendo que $\log 1{,}04 = 0{,}017$ e que $\log 2 = 0{,}3$, considerando que a loja usa uma taxa de 4\% ao mês e que a pessoa só pode dispor, no máximo, de R\$ 200{,}00 por mês para o valor de cada parcela, a quantidade mínima de parcelas para financiar o valor da TV deve ser igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 23.
+  \item 24.
+  \item 25.
+  \item 54.
+  \item 98.
+\end{enumerate}
+\label{qe107}
+\end{blocoquestao}
+% ===== Questão 108 - [Poliedro/04/2018] - Questão 74 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q74/04/2018]}}\label{qs108}
+Há diversas formas de analisar a intensidade de um terremoto. Uma delas é a Escala Richter, que utiliza a fórmula $R = \dfrac{2}{3}\cdot \log\left(\dfrac{E}{E_0}\right)$, em que $R$ é a magnitude do terremoto na escala Richter e $E$ é a energia liberada pelo terremoto na unidade kWh, sendo $E_0 = 7 \cdot 10^{-3}$ kWh.
+
+Considerando $\log 7 = 0{,}85$, se um terremoto atingir a magnitude 7{,}5 na Escala Richter, a energia liberada por ele, em kWh, será igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item $10^{2{,}85}$.
+  \item $10^{9{,}1}$.
+  \item $10^{13{,}4}$.
+  \item $10^{15{,}1}$.
+  \item $10^{24{,}1875}$.
+\end{enumerate}
+\label{qe108}
+\end{blocoquestao}
+% ===== Questão 109 - [Poliedro/04/2018] - Questão 76 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q76/04/2018]}}\label{qs109}
+Em um laboratório, foi desenvolvido um estudo que tratava da cultura de bactérias em um determinado experimento. Essa cultura é representada segundo o modelo matemático $Q(t) = 1\text{,}000 \cdot \log_2 kt$, em que $Q$ representa a quantidade de bactérias (em milhares), $k$ é uma constante inteira e $t$ o tempo (em horas), a partir do começo do experimento. Sabe-se que de 0 até 2 h não havia bactérias e que, a partir de 2 h, o número de bactérias começou a crescer, conforme o gráfico a seguir:
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/Poliedro-04-2018-q76-enunciado.png}
+\end{center}
+
+Com base no gráfico cartesiano dessa função, o aumento do número de bactérias entre 8 h e 16 h, em milhares de bactérias, é dado por
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1,000.
+  \item 2,000.
+  \item 3,000.
+  \item 4,000.
+  \item 5,000.
+\end{enumerate}
+\label{qe109}
+\end{blocoquestao}
+% ===== Questão 110 - [Poliedro/04/2018] - Questão 80 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q80/04/2018]}}\label{qs110}
+Com o uso de uma calculadora, um aluno estava obtendo alguns valores de logaritmo, quando, de repente, a bateria da calculadora acabou, e o último valor a ser calculado, que era $\log_3 20$, não pôde ser mostrado na tela do aparelho. Contudo, o aluno observou que poderia obter o último valor que precisava sem usar a calculadora, baseando-se apenas nos outros logaritmos que já havia calculado, cujo valores aproximados eram: $\log_3 5 = 1{,}46$ e $\log_4 3 = 0{,}80$.
+
+Assim, o valor encontrado pelo aluno para $\log_3 20$ foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2{,}26.
+  \item 2{,}71.
+  \item 3{,}92.
+  \item 4{,}00.
+  \item 6{,}40.
+\end{enumerate}
+\label{qe110}
+\end{blocoquestao}
+% ===== Questão 111 - [SAS/01/2018] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q168/01/2018]}}\label{qs111}
+Proposta por Raymond Haugh, em 1937, a unidade Haugh (UH) é considerada, atualmente, o melhor parâmetro de avaliação de qualidade dos ovos de galinha para consumo. A unidade Haugh é obtida por meio da relação entre a massa $m$ do ovo, em grama, e a altura $h$ da clara, em milímetro, e é expressa por:
+\[UH=100\cdot\log\left(h-1{,}7m^{0{,}37}+7{,}6\right)\]
+\begin{flushright}\footnotesize BAPTISTA, Rami Fanticelli. \textit{Avaliação da qualidade interna de ovos de codorna (Coturnix coturnix japonica) em função da variação da temperatura de armazenamento}. 2002. 99 f. Dissertação (Mestrado em Medicina Veterinária) -- Universidade Federal Fluminense, Niterói, 2002. p. 38. (adaptado)\end{flushright}
+
+Sabendo que UH é uma medida não negativa ($UH\geq 0$), para um ovo cuja altura da clara é 2{,}4 mm, o domínio da função que expressa a unidade Haugh é tal que
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\left(\dfrac{90}{17}\right)^{\frac{100}{37}}\leq m<\left(\dfrac{100}{17}\right)^{\frac{100}{37}}$
+  \item $0<m\leq\left(\dfrac{90}{17}\right)^{\frac{100}{37}}$
+  \item $0<m<\left(\dfrac{100}{17}\right)^{\frac{100}{37}}$
+  \item $m\geq\left(\dfrac{90}{17}\right)^{\frac{100}{37}}$
+  \item $m>\left(\dfrac{100}{17}\right)^{\frac{100}{37}}$
+\end{enumerate}
+\label{qe111}
+\end{blocoquestao}
+% ===== Questão 112 - [SAS/04/2018] - Questão 166 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q166/04/2018]}}\label{qs112}
+Uma pessoa deseja comprar um imóvel que custa R\$ 500,000{,}00. Ela possui R\$ 200,000{,}00 para serem aplicados em um fundo de investimento que rende 1{,}5\% mensalmente, enquanto o imóvel valoriza 5\% ao ano.
+
+O número de meses necessários para que o montante obtido com a aplicação seja suficiente para a compra do imóvel é expresso por
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{12\cdot\log 2{,}5}{12\cdot\log 0{,}015-\log 0{,}05}$
+  \item $\dfrac{12\cdot\log 2{,}5}{12\cdot\log 1{,}015-\log 1{,}05}$
+  \item $\dfrac{\log 2{,}5}{12\cdot\log 1{,}015-\log 1{,}05}$
+  \item $\dfrac{\log 2{,}5}{12\cdot\log 1{,}05-\log 1{,}015}$
+  \item $\dfrac{\log 2{,}5}{12\cdot\log 0{,}015-\log 0{,}05}$
+\end{enumerate}
+\label{qe112}
+\end{blocoquestao}
+% ===== Questão 113 - [SAS/04/2018] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q168/04/2018]}}\label{qs113}
+Em uma pesquisa encomendada pela prefeitura de uma cidade, constatou-se que a população vem crescendo a uma taxa constante de 3\% ao ano. Considere que $P_0$ é o número de habitantes dessa cidade ao final de 2017, mantendo-se a taxa de crescimento nos anos seguintes.
+
+Utilize 0{,}30 e 2{,}01 como aproximações para $\log 2$ e $\log 103$, respectivamente.
+
+Em relação a 2017, o número de habitantes dessa cidade dobrará ao final do ano de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2019.
+  \item 2020.
+  \item 2047.
+  \item 2084.
+  \item 2317.
+\end{enumerate}
+\label{qe113}
+\end{blocoquestao}
+% ===== Questão 114 - [SAS/05/2018] - Questão 165 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q165/05/2018]}}\label{qs114}
+Após a confirmação da inflação mais baixa, o Banco Central anunciou, nesta quarta-feira, 21, o 12º corte consecutivo dos juros básicos da economia. A taxa Selic caiu 0{,}25 ponto porcentual e passou de 6{,}75\% para 6{,}5\% ao ano -- o menor nível desde sua criação em 1996.
+
+\begin{flushright}\footnotesize Disponível em: http://economia.estadao.com.br. Acesso em: 2 maio 2018.\end{flushright}
+
+Considere $\log 2 = 0{,}30$, $\log 3 = 0{,}48$, $\log 5 = 0{,}70$ e $\log 71 = 1{,}85$.
+
+Suponha que um investidor aplique R\$ 120,000{,}00 em fundo de investimento que retorne rendimento a partir da taxa Selic.
+
+Considerando-se que a taxa permaneça estável, o tempo, em meses, necessário para o investidor poder resgatar R\$ 180,000{,}00 é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 23.
+  \item 26.
+  \item 39.
+  \item 72.
+  \item 92.
+\end{enumerate}
+\label{qe114}
+\end{blocoquestao}
+% ===== Questão 115 - [SAS/05/2018] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q180/05/2018]}}\label{qs115}
+O dono de uma empresa do ramo de cosméticos deseja aumentar as vendas. Estipulou, junto com a equipe de direção, uma meta de crescimento no seu faturamento de 8\% ao ano.
+
+Considere $\log 2 = 0{,}3$ e $\log 3 = 0{,}48$.
+
+Com base nessas informações, a empresa dobrará seu faturamento em, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 7{,}5 meses.
+  \item 12{,}5 meses.
+  \item 1{,}8 anos.
+  \item 7{,}5 anos.
+  \item 12{,}5 anos.
+\end{enumerate}
+\label{qe115}
+\end{blocoquestao}
+% ===== Questão 116 - [SAS/01/2017] - Questão 171 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q171/01/2017]}}\label{qs116}
+Um lago artificial foi construído para criar uma espécie X de peixes. Inicialmente, foram colocados 1,000 peixes da espécie X no lago, juntamente com dois peixes predadores dessa espécie. Sejam $X(t)=X_0\cdot 3^t$ a função que descreve a quantidade de peixes da espécie X e $P(t)=P_0\cdot 18^t$ a que descreve a quantidade de peixes predadores, sendo $t$ o número de anos, contados a partir do ano inicial (em que todos os peixes foram colocados no lago), e $X_0$ e $P_0$, respectivamente, as quantidades iniciais de peixes da espécie X e de predadores.
+
+Considere $\log 2=0{,}30$ e $\log 6=0{,}78$.
+
+Com base nessas informações, em quantos anos, aproximadamente, as populações dos dois tipos de peixes irão se igualar?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4{,}2
+  \item 3{,}5
+  \item 2{,}9
+  \item 2{,}2
+  \item 0{,}9
+\end{enumerate}
+\label{qe116}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Logaritmo}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & B & 2 & A & 3 & D & 4 & B & 5 & B \\ \cline{1-10}
+6 & E & 7 & D & 8 & E & 9 & E & 10 & E \\ \cline{1-10}
+11 & C & 12 & C & 13 & B & 14 & C & 15 & A \\ \cline{1-10}
+16 & B & 17 & D & 18 & C & 19 & C & 20 & C \\ \cline{1-10}
+21 & E & 22 & B & 23 & D & 24 & B & 25 & D \\ \cline{1-10}
+26 & D & 27 & A & 28 & B & 29 & B & 30 & C \\ \cline{1-10}
+31 & D & 32 & C & 33 & A & 34 & D & 35 & B \\ \cline{1-10}
+36 & A & 37 & C & 38 & A & 39 & D & 40 & E \\ \cline{1-10}
+41 & A & 42 & C & 43 & C & 44 & D & 45 & C \\ \cline{1-10}
+46 & B & 47 & E & 48 & A & 49 & C & 50 & B \\ \cline{1-10}
+51 & E & 52 & D & 53 & A & 54 & C & 55 & E \\ \cline{1-10}
+56 & B & 57 & E & 58 & C & 59 & D & 60 & D \\ \cline{1-10}
+61 & E & 62 & D & 63 & D & 64 & B & 65 & B \\ \cline{1-10}
+66 & A & 67 & D & 68 & D & 69 & A & 70 & A \\ \cline{1-10}
+71 & C & 72 & A & 73 & B & 74 & B & 75 & E \\ \cline{1-10}
+76 & B & 77 & A & 78 & B & 79 & A & 80 & B \\ \cline{1-10}
+81 & D & 82 & A & 83 & B & 84 & C & 85 & C \\ \cline{1-10}
+86 & B & 87 & E & 88 & B & 89 & B & 90 & E \\ \cline{1-10}
+91 & E & 92 & E & 93 & D & 94 & A & 95 & D \\ \cline{1-10}
+96 & D & 97 & D & 98 & C & 99 & C & 100 & D \\ \cline{1-10}
+101 & E & 102 & A & 103 & B & 104 & A & 105 & D \\ \cline{1-10}
+106 & D & 107 & B & 108 & B & 109 & A & 110 & B \\ \cline{1-10}
+111 & B & 112 & B & 113 & C & 114 & D & 115 & D \\ \cline{1-10}
+116 & B \\ \cline{1-2}
+\end{longtable}
+
+
+\end{document}

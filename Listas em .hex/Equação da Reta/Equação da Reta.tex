@@ -1,0 +1,616 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{noto}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Equação da Reta - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Bernoulli/00/2026] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q150/00/2026]}}\label{qs1}
+Para atender a duas zonas rurais, A e B, o governo de um estado construirá uma escola infantil de maneira que ela esteja localizada em uma área na interseção das duas estradas que levam a essas zonas rurais. Na apresentação do projeto, o engenheiro responsável representou, no plano cartesiano, a estrada que leva até a zona rural A por meio da equação $y - 2x + 7 = 0$ e a estrada que leva até a zona rural B por meio da equação $y + x = 5$.
+
+De acordo com o projeto do engenheiro, o ponto no plano cartesiano que representa o local em que a escola infantil será construída é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $(-7,\ 5)$
+  \item $(1,\ -5)$
+  \item $(1,\ 2)$
+  \item $(2,\ 5)$
+  \item $(4,\ 1)$
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [Bernoulli/08/2026] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q163/08/2026]}}\label{qs2}
+No final da tarde, uma estudante utiliza um aplicativo de observação do céu que registra a posição aparente dos astros sobre uma malha cartesiana, em unidades arbitrárias. Na tela, Vênus aparecia mais alto no céu e Júpiter, um pouco abaixo, conforme as coordenadas exibidas na figura.
+
+\begin{center}
+  \includegraphics[width=9.6cm]{figuras/Bernoulli-08-2026-q163-enunciado.png}
+\end{center}
+
+No mesmo instante, embora não esteja visível na região selecionada da tela, o aplicativo informa que Mercúrio está alinhado com Vênus e Júpiter, no ponto de abscissa igual a 9.
+
+De acordo com as informações do aplicativo, o ponto que representa a posição de Mercúrio naquele instante é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $(9,\ 4)$
+  \item $(9,\ 0)$
+  \item $(9,\ -1)$
+  \item $(9,\ -6)$
+  \item $(9,\ -11)$
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+
+% ===== Questão 3 - [Poliedro/05/2026] - Questão 156 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q156/05/2026]}}\label{qs3}
+Uma empresa de logística planeja instalar seu escritório principal (P) em uma avenida retilínea, em relação à qual suas duas principais fábricas (A e B) são equidistantes. No projeto representado no plano cartesiano a seguir, essas três localidades formam os vértices de um triângulo isósceles, com $PA = PB$.
+
+\begin{center}
+  \includegraphics[width=6.5cm]{figuras/Poliedro-05-2026-q156-enunciado.png}
+\end{center}
+
+Nesse plano, a avenida em que o escritório P será instalado corresponde à mediatriz do segmento AB.
+
+A equação da reta que representa a trajetória dessa avenida no plano cartesiano é expressa por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $y = x - 1$
+  \item $y = x + 3$
+  \item $y = -x + 3$
+  \item $y = -x + 7$
+  \item $y = -x + 11$
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+
+% ===== Questão 4 - [Bernoulli/00/2025] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q177/00/2025]}}\label{qs4}
+Em uma competição universitária no curso de Engenharia Mecânica, as equipes deveriam construir pequenos foguetes que seriam lançados em uma área reservada para os lançamentos. O foguete que permanecesse o maior tempo em sua trajetória retilínea seria o vencedor. Quatro equipes se inscreveram para participar da competição e, durante o lançamento, as trajetórias retilíneas dos foguetes foram registradas como mostra o quadro:
+
+\begin{center}
+{\small\setlength{\tabcolsep}{3pt}\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+\hline
+\textbf{Equipe} & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} \\ \hline
+Trajetória & 2x + y – 5 = 0 & 6x + 3y – 7 = 0 & 10x + 5y – 3 = 0 & 14x + 7y – 2 = 0 \\ \hline
+\end{tabularx}}
+\end{center}
+
+As trajetórias retilíneas dos foguetes que participaram dessa competição podem ser classificadas como
+
+\begin{enumerate}[label=\Alph*)]
+  \item reversas.
+  \item simétricas.
+  \item concorrentes.
+  \item paralelas distintas.
+  \item paralelas coincidentes.
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+
+% ===== Questão 5 - [Bernoulli/06/2025] - Questão 174 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q174/06/2025]}}\label{qs5}
+Em determinada cidade, será criado um túnel subterrâneo para transporte de biogás. Os responsáveis pelo projeto, para utilizar como referência na criação do túnel, representaram alguns prédios e ruas mais importantes da cidade em um plano cartesiano, cuja origem representa o prédio da Prefeitura, estando a usina de biogás no ponto U = (–1, –3). Nessa representação, três avenidas da cidade, retilíneas, são representadas pelas funções f(x) = 6, g(x) = –3x + 18 e h(x) = x – 14, sendo g(x) a avenida principal. Sejam A e B as interseções entre as avenidas f(x) e g(x) e entre as avenidas g(x) e h(x), respectivamente.
+
+O túnel, representado por uma função linear t(x), conforme os estudos de viabilidade, deve ser retilíneo, passar pela usina de biogás da cidade e intersectar a avenida principal em qualquer ponto do segmento AB, inclusive os extremos A e B. Com base nessas condições, foram determinados os possíveis coeficientes angulares de t(x), a fim de ser levado para deliberação dos responsáveis.
+
+Os possíveis valores do coeficiente angular de t(x) estão no intervalo:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\left[-10, \dfrac{2}{3}\right]$
+  \item $\left[-\dfrac{6}{5}, -\dfrac{10}{3}\right]$
+  \item $\left[-\dfrac{1}{3}, \dfrac{9}{5}\right]$
+  \item {}[0, 12]
+  \item {}[6, 14]
+\end{enumerate}
+\label{qe5}
+\end{blocoquestao}
+
+% ===== Questão 6 - [Evolucional/05/2025] - Questão 172 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q172/05/2025]}}\label{qs6}
+Em um determinado escritório de projetos de construção, os funcionários devem esboçar os formatos das estruturas a serem construídas. A imagem a seguir trata-se do trecho do projeto de uma ponte sustentada por estruturas metálicas inclinadas:
+
+\begin{center}
+  \includegraphics[width=8cm]{figuras/Evolucional-05-2025-q172-enunciado.png}
+\end{center}
+
+Para inserir a nova estrutura nesse projeto, representada pelo segmento $FG$, a reta que contém esse segmento deve ser informada. A seguir, estão dispostas as possíveis equações das retas inseridas em alguns projetos:
+
+\begin{itemize}
+  \item I: $y = x + 120$;
+  \item II: $y = -x + 120$;
+  \item III: $y = -x + 100$;
+  \item IV: $y = x + 100$;
+  \item V: $y = x - 100$.
+\end{itemize}
+
+Dessa maneira, a equação que representa a reta que contém a estrutura $FG$ é a
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe6}
+\end{blocoquestao}
+% ===== Questão 7 - [Evolucional/06/2025] - Questão 178 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q178/06/2025]}}\label{qs7}
+Um engenheiro, ao desenhar a planta de uma casa, utilizou um plano cartesiano para visualizar e localizar melhor as instalações da residência. Para o projeto, será necessário colocar um cano reto que passa pelos pontos $A$ e $B$, presentes na planta da casa abaixo:
+
+\begin{center}
+  \includegraphics[width=4.5cm]{figuras/Evolucional-06-2025-q178-enunciado.png}
+\end{center}
+
+Seu assistente calculou cinco relações entre as coordenadas $x$ e $y$ para que seja desenhada a reta em que passará o cano:
+
+\begin{center}
+\begin{tabular}{l}
+R1: $y=-2x+5$ \\[0.3em]
+R2: $y=-2x+3$ \\[0.3em]
+R3: $y=-3x+2$ \\[0.3em]
+R4: $y=\dfrac{-x}{2}+3$ \\[0.8em]
+R5: $y=\dfrac{-x}{2}+\dfrac{5}{2}$
+\end{tabular}
+\end{center}
+
+O engenheiro analisa e escolhe a relação correta para a instalação do encanamento.
+
+A relação escolhida pelo engenheiro foi a
+
+\begin{enumerate}[label=\Alph*)]
+  \item R1.
+  \item R2.
+  \item R3.
+  \item R4.
+  \item R5.
+\end{enumerate}
+\label{qe7}
+\end{blocoquestao}
+% ===== Questão 8 - [Somos/06/2025] - Questão 159 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q159/06/2025]}}\label{qs8}
+Duas torres de comunicação estão localizadas nos pontos A e B, demarcados no plano cartesiano, graduado em quilômetro.
+
+\begin{center}
+  \includegraphics[width=9.1cm]{figuras/Somos-06-2025-q159-enunciado.png}
+\end{center}
+
+Uma nova torre C será instalada nessa região, sob duas condições:
+
+\begin{itemize}
+  \item ela deve ser equidistante das torres A e B;
+  \item a distância mínima da torre C até as outras torres deve ser de 4 quilômetros.
+\end{itemize}
+
+O lugar geométrico dos possíveis pontos em que a torre C pode ser instalada pode ser definido por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item y = x + 4
+  \item y = – x + 2
+  \item y = x + 4, com − 3 $\leq$ x $\leq$ 1
+  \item y = x + 4, com x $\leq$ − 3 ou x $\geq$ 1
+  \item y = – x + 2, com x $\leq$ − 3 ou x $\geq$ 1
+\end{enumerate}
+\label{qe8}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 9 - [Bernoulli/07/2023] - Questão 139 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q139/07/2023]}}\label{qs9}
+Um competidor de salto com vara decidiu analisar e indicar a posição da vara ao tocar o solo antes do salto. Essa estrutura foi representada, de maneira simplificada, por uma reta no plano cartesiano, em que o eixo x representa o solo e o eixo y é coincidente com a estrutura que sustenta o obstáculo a ser ultrapassado pelo atleta, conforme apresentado a seguir:
+
+\begin{center}
+  \includegraphics[width=7.2cm]{figuras/Bernoulli-07-2023-q139-enunciado.png}
+\end{center}
+
+Nessa análise, ele levou em consideração a inclinação da reta em relação ao eixo x e o coeficiente angular m da reta. Dessa maneira, o coeficiente angular m se encontra no intervalo
+
+\begin{enumerate}[label=\Alph*)]
+  \item m > 1.
+  \item 0 < m < 1.
+  \item m = 0.
+  \item –1 < m < 0.
+  \item m < –1.
+\end{enumerate}
+\label{qe9}
+\end{blocoquestao}
+
+% ===== Questão 10 - [Bernoulli/07/2023] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q180/07/2023]}}\label{qs10}
+Os robôs aspiradores são frequentemente utilizados para a limpeza de ambientes diversos. Ao encostar em determinado obstáculo, o robô ajusta a trajetória e prossegue o movimento. Para a demonstração de um desses equipamentos, um certo robô foi posicionado no ponto de coordenadas (2, 7) do plano cartesiano, deslocou-se em linha reta até encontrar um obstáculo no ponto (5, 2) e depois girou em 90° no sentido horário, seguindo o percurso em linha reta. O final da demonstração se deu quando o robô atingiu a parede, representada pelo eixo horizontal do plano cartesiano.
+
+A abscissa do ponto de encontro desse robô com a parede foi igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item $-\dfrac{5}{3}$.
+  \item -1.
+  \item $\dfrac{3}{5}$.
+  \item $\dfrac{5}{3}$.
+  \item $\dfrac{31}{3}$.
+\end{enumerate}
+\label{qe10}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 11 - [Poliedro/01/2023] - Questão 153 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q153/01/2023]}}\label{qs11}
+A figura a seguir apresenta o projeto de uma ponte estaiada desenhado em um sistema de coordenadas cartesianas.
+
+\begin{center}
+  \includegraphics[width=9.7cm]{figuras/Poliedro-01-2023-q153-enunciado.png}
+\end{center}
+
+No plano, sabe-se que os pontos B, C e D são colineares e que os estais relativos aos segmentos AB e CD formam, em relação à pista horizontal da ponte, ângulos com medidas $\alpha$ e $\beta$, respectivamente, os quais satisfazem as relações tg($\alpha$) = 0{,}7 e tg($\beta$) = 1{,}2. Além disso, de acordo com a escala utilizada no desenho, têm-se A = (20, 9) e D = (40, 4).
+
+Nessas condições, as coordenadas do ponto B são
+
+\begin{enumerate}[label=\Alph*)]
+  \item (30, 16).
+  \item (29, 13).
+  \item (24, 11).
+  \item (22, 18).
+  \item (21, 8).
+\end{enumerate}
+\label{qe11}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 12 - [Poliedro/03/2023] - Questão 174 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q174/03/2023]}}\label{qs12}
+Um software de computação gráfica utiliza um sistema de plotagem de pontos em um plano cartesiano para criar animações em duas dimensões. Na tela inicial de uma animação criada para ilustrar uma reportagem jornalística sobre viagens espaciais, o Sol aparece posicionado no ponto (-100, 0), a Lua no ponto (-2, 0), uma sonda espacial no ponto (-1, 1) e a Terra na origem do sistema de coordenadas.
+
+Parte da animação consiste em fazer com que a sonda espacial se desloque em linha reta da sua posição inicial até o ponto ocupado pelo Sol, cuja posição na tela permanece inalterada durante esse deslocamento. Além disso, para que a representação desse movimento seja possível, o programa interpreta sua trajetória por meio da equação da reta que passa pelos pontos ocupados pelo Sol e pela sonda na tela inicial da animação.
+
+Nessas condições, em qual equação se baseia a trajetória do movimento animado por esse programa?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $y = 99x + 9\,900$
+  \item $y = 99x - 100$
+  \item $y = \dfrac{x}{99} - 100$
+  \item $y = -\dfrac{x}{99} - \dfrac{100}{99}$
+  \item $y = \dfrac{x}{99} + \dfrac{100}{99}$
+\end{enumerate}
+\label{qe12}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 13 - [Somos/03/2023] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q180/03/2023]}}\label{qs13}
+Em determinada cidade, duas lojas que têm grande movimento de clientes estão localizadas nos pontos A e B, os quais estão assinalados no plano cartesiano. Elas são abastecidas com mercadorias oriundas de uma outra cidade, relativamente distante; contudo, para reduzir custos e facilitar a logística, pretende-se instalar um centro de estoque e distribuição de produtos entre as lojas A e B, em um ponto tal que o centro esteja equidistante de ambas cidades.
+
+\begin{center}
+  \includegraphics[width=10.3cm]{figuras/Somos-03-2023-q180-enunciado.png}
+\end{center}
+
+A equação da reta que representa o lugar geométrico dos pontos em que o centro de estoque e distribuição poderá ser instalado é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $y = \dfrac{6}{7}x + \dfrac{15}{7}$
+  \item $y = \dfrac{7}{6}x - \dfrac{15}{6}$
+  \item $y = \dfrac{3}{4}x + \dfrac{7}{6}$
+  \item $y = \dfrac{7}{6}x + \dfrac{3}{4}$
+  \item $y = \dfrac{6}{7}x + \dfrac{9}{14}$
+\end{enumerate}
+\label{qe13}
+\end{blocoquestao}
+
+% ===== Questão 14 - [Bernoulli/06/2022] - Questão 174 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q174/06/2022]}}\label{qs14}
+Um arquiteto representou um terreno quadrado em um sistema de coordenadas cartesianas para facilitar sua análise. Nessa representação, ele marcou os pontos opostos A(3, –2) e C(–1, 3) do quadrado ABCD com o objetivo de calcular a equação da reta que passa pela diagonal AC do quadrado.
+
+Desse modo, a equação encontrada pelo arquiteto para essa reta pode ser representada por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $y = -\dfrac{5}{4}x + \dfrac{7}{4}$
+  \item $y = -\dfrac{5}{4}x - \dfrac{8}{4}$
+  \item $y = -\dfrac{5}{4}x + \dfrac{15}{4}$
+  \item $y = \dfrac{4}{5}x + \dfrac{15}{4}$
+  \item $y = \dfrac{4}{5}x + \dfrac{7}{4}$
+\end{enumerate}
+\label{qe14}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 15 - [Bernoulli/07/2022] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q136/07/2022]}}\label{qs15}
+Para a construção de um toboágua em um parque aquático, foi realizado um projeto, no qual o toboágua foi representado no sistema cartesiano a seguir:
+
+\begin{center}
+  \includegraphics[width=9.4cm]{figuras/Bernoulli-07-2022-q136-enunciado.png}
+\end{center}
+
+Para a execução desse projeto, foi necessário calcular a inclinação da reta que passa pelos pontos A e B da representação, que será a mesma inclinação do toboágua construído. A inclinação encontrada para essa reta foi $-0{,}5$.
+
+De acordo com as informações, a ordenada do ponto B na representação do toboágua é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0.
+  \item 4.
+  \item 5.
+  \item 10.
+  \item 15.
+\end{enumerate}
+\label{qe15}
+\end{blocoquestao}
+
+% ===== Questão 16 - [Bernoulli/07/2022] - Questão 159 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q159/07/2022]}}\label{qs16}
+Para analisar a viabilidade de uma troca na tubulação de esgoto de um bairro, a equipe responsável representou a tubulação em um sistema cartesiano identificando dois dutos retos paralelos e distintos por meio das equações r: 4x + 10y + 13 = 0 e s: 6x + ky + 11 = 0, em que k é uma constante que eles identificariam depois. Para agilizar o projeto, o responsável calculou corretamente o valor de k.
+
+Desse modo, a constante k encontrada pelo responsável do projeto é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item –15.
+  \item –10.
+  \item 8.
+  \item 10.
+  \item 15.
+\end{enumerate}
+\label{qe16}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 17 - [Poliedro/04/2022] - Questão 161 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q161/04/2022]}}\label{qs17}
+Um aplicativo digital que mapeia as ruas de uma cidade parametriza os dados dos trechos retilíneos de cada rua por meio de sequências ordenadas do tipo $(a, b, c, x_1, x_2)$, formadas por cinco números reais cada.
+
+Nessa sequência, os números $a$, $b$ e $c$ são os parâmetros da equação geral $ax+by+c=0$ da reta que contém o trecho retilíneo da rua representado em um sistema de coordenadas cartesianas com eixos cotados em metro. Já os números $x_1$ e $x_2$ indicam as abscissas das extremidades do mesmo trecho retilíneo.
+
+Nessas condições, o trecho retilíneo de uma rua parametrizado nesse aplicativo por meio da sequência $(3, 4, -6, -14, 18)$ tem o comprimento, em metro, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 24.
+  \item 30.
+  \item 32.
+  \item 40.
+  \item 56.
+\end{enumerate}
+\label{qe17}
+\end{blocoquestao}
+% ===== Questão 18 - [SAS/01/2022] - Questão 172 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q172/01/2022]}}\label{qs18}
+Em certa cidade, pretende-se construir dois postos de saúde de modo que eles fiquem localizados simetricamente em relação à estrada principal. Para viabilizar o projeto, uma engenheira representou os elementos em um plano cartesiano, de forma que a estrada ficou caracterizada pela reta de equação x – 2y + 8 = 0. Sabe-se que um dos postos ficará localizado no ponto (3, 8).
+
+Para cumprir o projeto, o segundo posto deverá ficar localizado no ponto
+
+\begin{enumerate}[label=\Alph*)]
+  \item (5, 4).
+  \item (4, 6).
+  \item (0, 4).
+  \item (–8, 0).
+  \item (8, –2).
+\end{enumerate}
+\label{qe18}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 19 - [Bernoulli/07/2021] - Questão 141 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q141/07/2021]}}\label{qs19}
+Uma rede de lojas pretende abrir uma nova filial em uma das avenidas mais movimentadas de uma cidade, a avenida A. Sabe-se que essa rede já possui uma filial em uma esquina do cruzamento das avenidas A e B, que são perpendiculares e retas, por isso foi definido que a nova filial será o mais distante possível desse cruzamento. Após analisar alguns imóveis na avenida A, o responsável pela nova filial marcou, em um plano cartesiano, a localização da filial já existente, representando-a pelo ponto $P=(6,\,8)$, e a localização da nova filial, sendo o ponto $N=(9,\,14)$, em que as medidas estão em quilômetros. Sabe-se que as avenidas A e B não coincidem com os eixos x e y dessa representação no plano cartesiano.
+
+De acordo com a representação do responsável pela nova filial, a equação que representa a avenida A é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $y-2x-2=0$
+  \item $y-2x+4=0$
+  \item $y-2x-12=0$
+  \item $y-\dfrac{1}{2}x-2=0$
+  \item $y-\dfrac{1}{2}x-5=0$
+\end{enumerate}
+\label{qe19}
+\end{blocoquestao}
+% ===== Questão 20 - [Poliedro/03/2021] - Questão 175 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q175/03/2021]}}\label{qs20}
+Em certa cooperativa de agricultores, várias famílias trabalham em uma fazenda comunitária cuja área apresenta formato de quadrado. Em virtude de uma contaminação com substâncias tóxicas, uma parte do solo dessa fazenda foi comprometida. Para analisar a extensão dessa contaminação, realizou-se um mapeamento em que o centro da fazenda foi situado na origem de um plano cartesiano. Desse modo, o estudo concluiu que, nesse plano, todos os pontos da fazenda que se encontram abaixo da reta de equação $3x-5y+17=0$ correspondem à área contaminada.
+
+Considere que, nesse mapeamento, a parte da fazenda cultivada por uma das famílias dessa cooperativa seja representada pelo quadrado de vértices A = ($-5$, 1), B = (1, 1), C = (1, 7) e D = ($-5$, 7).
+
+Nessas condições, em relação à área cultivada apenas por essa família, a fração que indica a parte do solo comprometida pela contaminação é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{5}{24}$
+  \item $\dfrac{5}{12}$
+  \item $\dfrac{1}{2}$
+  \item $\dfrac{7}{12}$
+  \item $\dfrac{19}{24}$
+\end{enumerate}
+\label{qe20}
+\end{blocoquestao}
+% ===== Questão 21 - [Poliedro/Digital 02/2020] - Questão 84 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q84/Digital 02/2020]}}\label{qs21}
+Uma empresa contratou uma agência de publicidade para produzir um \textit{folder} em que aparecesse o logotipo representado pelos pontos, em destaque, da figura a seguir.
+
+\begin{center}
+  \includegraphics[width=0.4\linewidth]{figuras/Poliedro-Digital-02-2020-q84-enunciado.png}
+\end{center}
+
+O gerente da empresa explicou ao responsável de arte da empresa de publicidade que os pontos, em destaque, devem corresponder a pares ordenados, em que as coordenadas são números inteiros variando no intervalo indicado na figura.
+
+O funcionário da arte precisará fazer várias simulações para verificar o tamanho dos pontos e, para isso, precisa programar o aplicativo gráfico, de que dispõe, com inequações de 1º grau, com duas variáveis, para que o computador apresente na tela os pontos necessários.
+
+O conjunto de pares ordenados $(x;\,y)\in\mathbb{Z}\times\mathbb{Z}$ que descreve geometricamente esses pontos é dado por
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\left\{(x;\,y)\in\mathbb{Z}\;\middle|\;\left\{\begin{array}{l} y\leq x+10\\ x\leq 0\\ y\geq 0\end{array}\right.\ \text{ e }\ \left\{\begin{array}{l} y\leq x-10\\ x\geq 0\\ y\leq 0\end{array}\right.\right\}$
+  \item $\left\{(x;\,y)\in\mathbb{Z}\;\middle|\;\left\{\begin{array}{l} y\leq x+10\\ x\leq 0\\ y\geq 0\end{array}\right.\ \text{ ou }\ \left\{\begin{array}{l} y\geq x-10\\ x\geq 0\\ y\leq 0\end{array}\right.\right\}$
+  \item $\left\{(x;\,y)\in\mathbb{Z}\;\middle|\;\left\{\begin{array}{l} y\leq -x+10\\ x\geq 0\\ y\geq 0\end{array}\right.\ \text{ ou }\ \left\{\begin{array}{l} y\geq -x-10\\ x\leq 0\\ y\leq 0\end{array}\right.\right\}$
+  \item $\left\{(x;\,y)\in\mathbb{Z}\;\middle|\;\left\{\begin{array}{l} y\leq -x+10\\ x\geq 0\\ y\geq 0\end{array}\right.\ \text{ e }\ \left\{\begin{array}{l} y\geq -x-10\\ x\leq 0\\ y\leq 0\end{array}\right.\right\}$
+  \item $\left\{(x;\,y)\in\mathbb{Z}\;\middle|\;\left\{\begin{array}{l} y\geq -x-10\\ x\leq 0\\ y\leq 0\end{array}\right.\ \text{ ou }\ \left\{\begin{array}{l} y\geq x-10\\ x\geq 0\\ y\leq 0\end{array}\right.\right\}$
+\end{enumerate}
+\label{qe21}
+\end{blocoquestao}
+% ===== Questão 22 - [Poliedro/Digital 03/2020] - Questão 72 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q72/Digital 03/2020]}}\label{qs22}
+Uma empresa de tecnologia desenvolve robôs para auxiliar equipes de salvamento em resgates de sobreviventes de soterramentos. Em um dos testes realizados pela empresa, utilizaram-se robôs que captam estímulos sonoros para localizar vítimas soterradas em áreas de difícil acesso, deslocando-se de forma autônoma até o local de resgate. Para isso, uma pequena sirene foi enterrada em um ponto afastado dos robôs 1 e 2 (também distantes um do outro), os quais começaram a se deslocar assim que o emissor sonoro foi ligado por controle remoto. O técnico responsável pelo teste observou em determinado momento que as trajetórias dos robôs eram retilíneas e convergiam para um ponto, possivelmente onde a sirene seria encontrada, tal como indicado pela figura a seguir.
+
+\begin{center}
+  \includegraphics[width=0.4\linewidth]{figuras/Poliedro-Digital-03-2020-q72-enunciado.png}
+\end{center}
+
+Sabe-se que as trajetórias dos robôs 1 e 2 são representadas, respectivamente, pelas retas $y_1=\dfrac{x}{2}+2$ e $y_2=-x+5$.
+
+Qual é o ponto de convergência em que a sirene provavelmente seria encontrada?
+
+\begin{enumerate}[label=\Alph*)]
+  \item (2, 3)
+  \item (3, 2)
+  \item $\left(-1,\ \dfrac{1}{2}\right)$
+  \item (2, 5)
+  \item (5, 2)
+\end{enumerate}
+\label{qe22}
+\end{blocoquestao}
+% ===== Questão 23 - [SAS/05/2019] - Questão 162 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q162/05/2019]}}\label{qs23}
+Um estudante de Matemática pretende alugar um imóvel cuja distância até a faculdade e a casa de seus pais seja a mesma. Para isso, consultou um mapa e elaborou o seguinte plano cartesiano, em que cada coordenada representa um imóvel, para analisar suas possibilidades.
+
+\begin{center}
+  \includegraphics[width=0.4\linewidth]{figuras/SAS-05-2019-q162-enunciado.png}
+\end{center}
+
+A equação que representa todos os pontos $(x, y)$ do plano cartesiano que atendem à exigência do estudante é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $y = x - 1$
+  \item $y = -x + 7$
+  \item $(x - 4)^2 + (y - 3)^2 = 8$
+  \item $(x - 2)^2 + (y - 1)^2 = 32$
+  \item $(x - 6)^2 + (y - 5)^2 = 32$
+\end{enumerate}
+\label{qe23}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Equação da Reta}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & E & 2 & C & 3 & D & 4 & D & 5 & C \\ \cline{1-10}
+6 & E & 7 & A & 8 & E & 9 & D & 10 & D \\ \cline{1-10}
+11 & A & 12 & E & 13 & D & 14 & A & 15 & C \\ \cline{1-10}
+16 & E & 17 & D & 18 & A & 19 & B & 20 & A \\ \cline{1-10}
+21 & B & 22 & A & 23 & B \\ \cline{1-6}
+\end{longtable}
+
+
+\end{document}

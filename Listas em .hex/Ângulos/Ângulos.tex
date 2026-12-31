@@ -1,0 +1,2828 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{noto}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Ângulos - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Bernoulli/02/2026] - Questão 165 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q165/02/2026]}}\label{qs1}
+Em um painel circular de um cofre, há quatro botões utilizados para definir uma senha de quatro algarismos. Em cada botão, estão dispostos os algarismos de 0 a 9, igualmente espaçados ao longo do disco, e uma seta fixa indica o algarismo selecionado em cada botão. A figura a seguir indica a posição inicial do painel, na qual o número obtido é 0000.
+
+\begin{center}
+  \includegraphics[width=14.8cm]{figuras/Bernoulli-02-2026-q165-enunciado.png}
+\end{center}
+
+Sabe-se que os botões apresentam restrições de movimento por causa das engrenagens internas: o 1º e o 3º botões, da esquerda para a direita, permitem apenas giros no sentido horário, enquanto o 2º e o 4º botões permitem apenas giros no sentido anti-horário. Partindo da posição inicial indicada, durante uma gincana, para a abertura do cofre, foram realizados os seguintes giros em cada botão:
+\begin{itemize}
+  \item 1º botão: giro de 144°;
+  \item 2º botão: giro de 108°;
+  \item 3º botão: giro de 216°;
+  \item 4º botão: giro de 252°.
+\end{itemize}
+
+Considerando que cada botão permanece na posição final após o giro e que os algarismos são lidos da esquerda para a direita, o código numérico que abre esse cofre é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4343.
+  \item 4367.
+  \item 4763.
+  \item 6347.
+  \item 6767.
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [Bernoulli/04/2026] - Questão 163 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q163/04/2026]}}\label{qs2}
+O goniômetro é um instrumento utilizado para a medição de ângulos, possuindo diversas aplicações, entre elas, na área de Fisioterapia. Por exemplo, para medir o ângulo de flexão do joelho, pode-se usar um goniômetro, sendo que a medida observada na amplitude do movimento dessa articulação pode variar de 0 a 140°.
+
+\begin{center}
+  \includegraphics[width=9.9cm]{figuras/Bernoulli-04-2026-q163-enunciado1.png}
+\end{center}
+
+\begin{center}
+  \includegraphics[width=9.0cm]{figuras/Bernoulli-04-2026-q163-enunciado2.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https://blog.carcioficial.com.br. Acesso em: 20 jan. 2022 (adaptado).\end{flushright}
+
+Dessa maneira, o ângulo da maior amplitude do movimento do joelho pode ser classificado como:
+
+\begin{enumerate}[label=\Alph*)]
+  \item Nulo.
+  \item Agudo.
+  \item Reto.
+  \item Obtuso.
+  \item Raso.
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+
+% ===== Questão 3 - [Bernoulli/05/2026] - Questão 136 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q136/05/2026]}}\label{qs3}
+No início de uma partida de futebol, três jogadores de uma mesma equipe se posicionaram sobre a circunferência central do campo, nos pontos A, B e C, indicados a seguir.
+
+\begin{center}
+  \includegraphics[width=9.9cm]{figuras/Bernoulli-05-2026-q136-enunciado.png}
+\end{center}
+
+Sabe-se que o jogador situado no ponto A está exatamente sobre a linha do meio campo, e o ponto O indica o centro da circunferência em que os jogadores estão.
+
+Além disso, os jogadores posicionados nos pontos B e C estão equidistantes à linha de meio campo, e o menor ângulo $A\hat{O}B$ tem medida igual a 60°.
+
+A menor medida do ângulo $A\hat{O}C$ é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 120°.
+  \item 135°.
+  \item 150°.
+  \item 160°.
+  \item 180°.
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+
+% ===== Questão 4 - [Poliedro/02/2026] - Questão 165 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q165/02/2026]}}\label{qs4}
+Um professor de vôlei propôs um exercício de aquecimento para os seus 12 alunos antes de uma partida. Nesse exercício, os alunos formaram uma roda em torno do professor para que pudessem passar a bola uns para os outros. A figura a seguir esquematiza essa situação, em que o ponto central P indica a posição do professor e os pontos da circunferência de A até L, igualmente espaçados entre si, indicam as posições dos alunos.
+
+\begin{center}
+  \includegraphics[width=9.1cm]{figuras/Poliedro-02-2026-q165-enunciado.png}
+\end{center}
+
+Inicialmente, o aluno A passou a bola para o professor, que, por sua vez, passou a bola para o aluno E. Sem deixar a bola cair, o aluno E fez um levantamento para outro aluno da roda, aqui representado por X, de modo que o ângulo A\^PE supera em 30° o ângulo A\^EX.
+
+O levantamento do aluno E foi direcionado ao aluno
+
+\begin{enumerate}[label=\Alph*)]
+  \item D.
+  \item F.
+  \item G.
+  \item H.
+  \item J.
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+
+% ===== Questão 5 - [Somos/05/2026] - Questão 145 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q145/05/2026]}}\label{qs5}
+Uma caixa de som tem botão circular de regulagem de volume, conforme a imagem.
+
+\begin{center}
+  \includegraphics[width=5.8cm]{figuras/Somos-05-2026-q145-enunciado.png}
+\end{center}
+
+Ao ler o manual, uma usuária encontra a informação de que a intensidade máxima de som emitida pela caixa é de $3 \cdot 10^{-3}$ watts/m$^2$.
+
+Além disso, também é informado que, partindo-se do valor mínimo (nulo) de som, a intensidade aumenta proporcionalmente ao ângulo de giro do botão de regulagem.
+
+A intensidade do som emitido pela caixa para a posição indicada na figura, é em watts/m$^2$, de
+
+\begin{enumerate}[label=\Alph*)]
+  \item $3{,}0 \cdot 10^{-6}$
+  \item $5{,}0 \cdot 10^{-4}$
+  \item $1{,}0 \cdot 10^{-3}$
+  \item $1{,}5 \cdot 10^{-3}$
+  \item $3{,}0 \cdot 10^{-1}$
+\end{enumerate}
+\label{qe5}
+\end{blocoquestao}
+
+% ===== Questão 6 - [Bernoulli/03/2025] - Questão 138 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q138/03/2025]}}\label{qs6}
+Um designer gráfico recebeu a tarefa de criar uma logomarca para a nova clínica de estética facial da cidade, chamada Pleníssima. Após analisar o perfil dessa empresa e da clientela a ser atendida, criou o primeiro protótipo baseado em uma estilização da letra inicial do nome dessa clínica, tal como apresentado na figura 1. Essa estilização consiste em modelar o polígono não convexo ABCDE, variando as medidas dos ângulos agudos $\alpha$ e $\beta$, distintos entre si, destacados na figura 2. Para manter um formato que remeta à letra “P”, essa variação deve respeitar o paralelismo entre os segmentos AE e CD, bem como entre DE e BC, conforme ilustrado a seguir:
+
+\begin{center}
+  \includegraphics[width=9.8cm]{figuras/Bernoulli-03-2025-q138-enunciado.png}
+\end{center}
+
+A expressão que corresponde à medida do ângulo EÂB, interno à logomarca, em função de $\alpha$ e $\beta$, é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\alpha$ + $\beta$
+  \item 2$\alpha$ + 2$\beta$
+  \item 180° – ($\alpha$ + $\beta$)
+  \item 360° – ($\alpha$ + $\beta$)
+  \item 180° – 2($\alpha$ + $\beta$)
+\end{enumerate}
+\label{qe6}
+\end{blocoquestao}
+
+% ===== Questão 7 - [Bernoulli/03/2025] - Questão 141 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q141/03/2025]}}\label{qs7}
+O sistema de iluminação de 3 pontos é um sistema formado por três fontes de luz (principal, de preenchimento e contraluz), posicionadas sobre a pessoa a ser gravada. Olhando-se de cima, a luz principal é posicionada a 45° da câmera, à direita desta. Após o posicionamento da luz principal, a contraluz é a segunda luz a ser ajustada, sendo colocada em posição diametralmente oposta à luz principal. A luz de preenchimento, por sua vez, deve estar localizada a 60° da câmera, à esquerda desta. A vista superior do posicionamento desse sistema de iluminação está apresentada a seguir:
+
+\begin{center}
+  \includegraphics[width=10.6cm]{figuras/Bernoulli-03-2025-q141-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.fazendovideo.com.br\textgreater{}. Acesso em: 12 dez. 2024. [Fragmento adaptado]\end{flushright}
+
+De acordo com as informações apresentadas, o menor ângulo formado entre a luz de preenchimento e a contraluz é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 15°.
+  \item 30°.
+  \item 75°.
+  \item 105°.
+  \item 150°.
+\end{enumerate}
+\label{qe7}
+\end{blocoquestao}
+
+% ===== Questão 8 - [Bernoulli/03/2025] - Questão 161 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q161/03/2025]}}\label{qs8}
+Nas placas solares, um dos fatores a serem considerados é a inclinação em relação ao solo, a fim de ter o melhor aproveitamento dos raios solares ao longo do ano. De forma prática, adota-se essa inclinação como sendo igual ao módulo da latitude, em grau, da cidade na qual a placa está instalada. Recomenda-se que no verão essa inclinação seja reduzida em 15° e, no inverno, aumentada nesse mesmo valor. Um pesquisador instalou um sistema que ajusta a inclinação do painel solar de acordo com a localidade e a época do ano. Sabe-se que esse sistema memoriza a última configuração, mantendo-a como atual, a não ser que o usuário indique uma nova posição manualmente. A tabela a seguir apresenta a posição anterior e a posição atual da placa:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Posição} & \textbf{Localidade} & \textbf{Latitude} & \textbf{Estação do ano} \\ \hline
+Anterior & Belo Horizonte – Brasil & 20° Sul & Verão \\ \hline
+Atual & Ushuaia – Argentina & 55° Sul & Inverno \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{center}
+  \includegraphics[width=8.9cm]{figuras/Bernoulli-03-2025-q161-enunciado.png}
+\end{center}
+
+Para a realização do ajuste da posição anterior para a atual, foi necessário rotacionar a placa solar, em relação ao ponto de encontro com o solo, em
+
+\begin{enumerate}[label=\Alph*)]
+  \item 45° no sentido horário.
+  \item 75° no sentido horário.
+  \item 30° no sentido anti-horário.
+  \item 35° no sentido anti-horário.
+  \item 65° no sentido anti-horário.
+\end{enumerate}
+\label{qe8}
+\end{blocoquestao}
+
+% ===== Questão 9 - [Bernoulli/04/2025] - Questão 170 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q170/04/2025]}}\label{qs9}
+Em uma fábrica de pisos, que tem sua produção realizada sob demanda, foi realizado um pedido de algumas unidades que serão feitas como um mosaico, utilizando quatro paralelogramos congruentes e um losango, seguindo o padrão da figura a seguir:
+
+\begin{center}
+  \includegraphics[width=9.9cm]{figuras/Bernoulli-04-2025-q170-enunciado.png}
+\end{center}
+
+A fábrica já possui formas para montagem dos 4 paralelogramos que são idênticos, e sabe-se que o maior ângulo interno desses paralelogramos mede 105°. Para a construção da peça central será necessário definir as medidas dos pares de ângulos do losango, para que a máquina realize o corte preciso.
+
+Nessas condições, os ângulos internos da peça central serão iguais a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 15° e 165°.
+  \item 30° e 150°.
+  \item 45° e 135°.
+  \item 60° e 120°.
+  \item 75° e 105°.
+\end{enumerate}
+\label{qe9}
+\end{blocoquestao}
+
+% ===== Questão 10 - [Bernoulli/04/2025] - Questão 172 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q172/04/2025]}}\label{qs10}
+Um mestre de obras está montando um esquema para içar uma caixa de materiais de construção até o teto da construção, utilizando um sistema com quatro polias. Para o motor ser capaz de levantar a caixa, foi calculado que o ângulo $\alpha = \dfrac{3\beta}{5}$ e o ângulo $\theta = 2\alpha$, sendo que as linhas pontilhadas representam as vigas da construção, com todas elas sendo paralelas entre si. Por questões de segurança, foi definido que o ângulo $\beta$ deve ser igual a 75°. Para finalizar o esquema, o mestre de obras precisa definir a medida do ângulo $\gamma$.
+
+\begin{center}
+  \includegraphics[width=15.2cm]{figuras/Bernoulli-04-2025-q172-enunciado.png}
+\end{center}
+
+O valor do ângulo calculado pelo mestre de obras para finalizar o esquema foi de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 30°.
+  \item 45°.
+  \item 60°.
+  \item 70°.
+  \item 75°.
+\end{enumerate}
+\label{qe10}
+\end{blocoquestao}
+
+% ===== Questão 11 - [Bernoulli/05/2025] - Questão 159 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q159/05/2025]}}\label{qs11}
+O mapa a seguir representa a região de um bairro que contém uma praça triangular. Nele, as ruas estão representadas por segmentos de reta e alguns ângulos entre os cruzamentos das ruas dessa região estão indicados, em grau.
+
+\begin{center}
+  \includegraphics[width=15.2cm]{figuras/Bernoulli-05-2025-q159-enunciado.png}
+\end{center}
+
+A medida do ângulo x, indicado na figura, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 40°.
+  \item 60°.
+  \item 100°.
+  \item 120°.
+  \item 140°.
+\end{enumerate}
+\label{qe11}
+\end{blocoquestao}
+
+% ===== Questão 12 - [Bernoulli/05/2025] - Questão 169 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q169/05/2025]}}\label{qs12}
+Em um programa de computador, um robô se move sobre uma malha quadriculada, sempre em uma direção retilínea, de acordo com instruções digitadas em uma caixa de comando. A figura a seguir ilustra o movimento desse robô, que se deslocou do ponto A ao ponto B descrevendo uma trajetória na qual houve três mudanças de direção a partir dos comandos digitados:
+
+\begin{center}
+  \includegraphics[width=6.5cm]{figuras/Bernoulli-05-2025-q169-enunciado.png}
+\end{center}
+
+Para cada mudança de direção, o comando digitado deve conter as seguintes informações: o sentido da mudança (horário ou anti-horário) e o ângulo formado nesse movimento. Na tabela a seguir estão apresentados cinco conjuntos de comandos que estavam armazenados na memória do programa, sendo que apenas um deles foi executado para que o robô percorresse a trajetória indicada na figura.
+
+\begin{center}
+{\small\setlength{\tabcolsep}{3pt}\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+\hline
+\textbf{Conjunto} & \textbf{1º movimento} & \textbf{2º movimento} & \textbf{3º movimento} \\ \hline
+I & 90° sentido horário & 135° sentido horário & 45° sentido anti-horário \\ \hline
+II & 90° sentido horário & 135° sentido horário & 45° sentido horário \\ \hline
+III & 90° sentido horário & 45° sentido horário & 45° sentido anti-horário \\ \hline
+IV & 45° sentido horário & 135° sentido anti-horário & 90° sentido horário \\ \hline
+V & 45° sentido horário & 135° sentido anti-horário & 90° sentido anti-horário \\ \hline
+\end{tabularx}}
+\end{center}
+
+Entre os conjuntos de comandos que estavam armazenados na memória do programa, o que foi digitado para que o robô percorresse a trajetória indicada na figura foi o
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe12}
+\end{blocoquestao}
+
+% ===== Questão 13 - [Poliedro/01/2025] - Questão 140 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q140/01/2025]}}\label{qs13}
+No trabalho com computadores, o ângulo de visão recomendado entre os olhos e a tela do computador pode variar de 20° a 30°. Nesse intervalo, a pessoa tem maior conforto ocular e protege tanto o pescoço como a lombar de esforços excessivos.
+
+Um especialista em ergonomia observou a posição de cinco funcionários de um escritório em relação aos respectivos computadores. Com base nessa observação, foram elaborados os esquemas a seguir, em que o ponto central ou sobre a circunferência indica a posição dos olhos do funcionário e as extremidades do menor arco definido pelos segmentos que partem desse ponto indicam as bordas inferior e superior da tela do computador.
+
+\begin{center}
+  \includegraphics[width=7.3cm]{figuras/Poliedro-01-2025-q140-enunciado.png}
+\end{center}
+
+O ângulo de visão em relação à tela do computador está dentro do intervalo recomendado apenas para o funcionário
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe13}
+\end{blocoquestao}
+
+% ===== Questão 14 - [Poliedro/01/2025] - Questão 153 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q153/01/2025]}}\label{qs14}
+Determinada linguagem de programação utilizada em aulas de robótica exige que, para realizar os giros de um robô, sejam dados comandos contendo o valor numérico da quantidade de graus rotacionados e o sentido do giro, que pode ser H, para sentido horário, ou AH, para sentido anti-horário.
+
+Durante uma aula de robótica, o esquema a seguir foi utilizado para mover um robô que estava parado no ponto R e orientado para o ponto F. Por meio dos comandos inseridos pelos estudantes, esse robô girou no próprio eixo, partiu do ponto R em direção ao ponto H e, ao chegar nesse ponto, realizou novo giro antes de chegar no ponto D. Considere que todas as unidades dessa malha são quadrados congruentes entre si.
+
+\begin{center}
+  \includegraphics[width=10.0cm]{figuras/Poliedro-01-2025-q153-enunciado.png}
+\end{center}
+
+Sabe-se que o robô efetuou giros com sentidos distintos na execução do movimento de R até D, passando por H. Além disso, o deslocamento do robô entre dois pontos sempre foi retilíneo.
+
+Os giros que o robô realizou nos pontos R e H podem estar relacionados, respectivamente, aos comandos
+
+\begin{enumerate}[label=\Alph*)]
+  \item 45AH e 45H.
+  \item 45AH e 315H.
+  \item 45H e 225AH.
+  \item 315H e 315AH.
+  \item 315H e 135AH.
+\end{enumerate}
+\label{qe14}
+\end{blocoquestao}
+
+% ===== Questão 15 - [Poliedro/02/2025] - Questão 180 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q180/02/2025]}}\label{qs15}
+Uma guia turística levou um grupo de cinco turistas (I, II, III, IV e V) para visitar um monumento histórico situado no marco zero de uma cidade. Esse monumento consiste na estátua de uma pessoa apoiada sobre um grande pedestal, diante do qual o grupo de turistas se posicionou, juntamente com a guia, em uma fila retilínea, como mostra a figura a seguir, na qual a circunferência destacada contém pontos sobre os pés e a cabeça da estátua e sobre as cabeças do turista II e da guia turística.
+
+\begin{center}
+  \includegraphics[width=8.1cm]{figuras/Poliedro-02-2025-q180-enunciado.png}
+\end{center}
+
+No momento ilustrado na figura anterior, as seis pessoas olharam simultaneamente para a estátua e conseguiram observá-la dos pés à cabeça.
+
+Nesse instante, a estátua foi observada com um ângulo de visão maior do que o da guia turística apenas pelo(s) turista(s)
+
+\begin{enumerate}[label=\Alph*)]
+  \item I, II, III e IV.
+  \item II, III e IV.
+  \item I e V.
+  \item III e IV.
+  \item V.
+\end{enumerate}
+\label{qe15}
+\end{blocoquestao}
+
+% ===== Questão 16 - [Poliedro/04/2025] - Questão 154 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q154/04/2025]}}\label{qs16}
+Em uma praça, dez amigos se preparam para brincar. A brincadeira começa da seguinte forma: oito pessoas ficam posicionadas sobre oito pontos que dividem uma circunferência em partes iguais, os quais estão identificados com as letras de A até H (em ordem alfabética e no sentido anti-horário). No centro dessa circunferência, identificado pela letra J, fica uma pessoa vendada que, antes de ter os olhos cobertos, tenta memorizar a disposição das pessoas sobre a circunferência, de acordo com as letras que identificam suas respectivas posições. Por fim, do lado de fora da circunferência, atrás da pessoa localizada no ponto A, fica a pessoa que inicia a brincadeira a partir do ponto I. O esquema a seguir ilustra essa situação.
+
+\begin{center}
+  \includegraphics[width=9.0cm]{figuras/Poliedro-04-2025-q154-enunciado.png}
+\end{center}
+
+Nessa brincadeira, a pessoa que parte do ponto I se movimenta ao redor da circunferência, parando sempre atrás de alguma das pessoas que ocupam as posições de A até H. Cada movimentação feita é comunicada por seu autor para a pessoa vendada, por meio do deslocamento angular obtido e do sentido adotado. O objetivo é que, após uma sequência de três deslocamentos, a pessoa vendada consiga identificar quem está à frente da pessoa que se movimentou.
+
+Na primeira rodada dessa brincadeira, a pessoa vendada escutou as seguintes orientações da pessoa que partiu do ponto I: “Deslocamento de 90° no sentido anti-horário. Deslocamento de 180° no sentido horário. Deslocamento de 45° no sentido horário”.
+
+A pessoa vendada ganhou essa rodada ao concluir que a sequência de três deslocamentos terminou atrás da pessoa no ponto
+
+\begin{enumerate}[label=\Alph*)]
+  \item B.
+  \item D.
+  \item E.
+  \item F.
+  \item H.
+\end{enumerate}
+\label{qe16}
+\end{blocoquestao}
+
+% ===== Questão 17 - [Bernoulli/00/2024] - Questão 164 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q164/00/2024]}}\label{qs17}
+Para a confecção de um vitral, um artista corta 8 quadriláteros e 8 triângulos de vidro, conforme a figura a seguir:
+
+\begin{center}
+  \includegraphics[width=5.2cm]{figuras/Bernoulli-00-2024-q164-enunciado.png}
+\end{center}
+
+Os quadriláteros são losangos, todos congruentes entre si, e os triângulos são isósceles. Para cortar o triângulo, o artista deve medir o ângulo $\alpha$ da base do triângulo, que deve ser igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 40°.
+  \item 45°.
+  \item 50°.
+  \item 60°.
+  \item 75°.
+\end{enumerate}
+\label{qe17}
+\end{blocoquestao}
+
+% ===== Questão 18 - [Bernoulli/02/2024] - Questão 145 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q145/02/2024]}}\label{qs18}
+\begin{center}\textbf{Faça esses alongamentos para abrir espacate em duas semanas}\end{center}
+
+Abrir um espacate (também conhecido como “zerar a abertura”, fazendo um ângulo de meia-volta com as pernas totalmente encostadas no chão) requer treino. Apesar de algumas pessoas já serem mais flexíveis naturalmente e não precisarem se esforçar muito para atingir o objetivo, essa não é a realidade de todos. A seguir, a imagem de um espacate realizado perfeitamente:
+
+\begin{center}
+  \includegraphics[width=15.2cm]{figuras/Bernoulli-02-2024-q145-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://boaforma.abril.com.br\textgreater{}. Acesso em: 6 nov. 2023 (Adaptação).\end{flushright}
+
+Os ângulos $\alpha$, $\beta$ e µ, indicados na figura, são classificados, respectivamente, como
+
+\begin{enumerate}[label=\Alph*)]
+  \item raso, obtuso e agudo.
+  \item raso, agudo e obtuso.
+  \item agudo, obtuso e raso.
+  \item agudo, raso e obtuso.
+  \item obtuso, raso e agudo.
+\end{enumerate}
+\label{qe18}
+\end{blocoquestao}
+
+% ===== Questão 19 - [Bernoulli/02/2024] - Questão 147 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q147/02/2024]}}\label{qs19}
+Após um longo período de chuvas, uma pessoa verificou que uma infiltração em sua casa fez com que as madeiras de revestimento do piso fossem danificadas e ficassem empenadas. Essa pessoa, então, acionou um carpinteiro, que, após as medições, fez um esboço da vista frontal da casa com os ângulos entre o piso e a parede. Sabe-se que as paredes laterais da casa eram paralelas e permaneceram paralelas após a infiltração. O esboço feito pelo carpinteiro está apresentado a seguir:
+
+\begin{center}
+  \includegraphics[width=7.9cm]{figuras/Bernoulli-02-2024-q147-enunciado.png}
+\end{center}
+
+O valor do ângulo $\alpha$ formado após o dano causado ao piso é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 138°.
+  \item 164°.
+  \item 196°.
+  \item 216°.
+  \item 222°.
+\end{enumerate}
+\label{qe19}
+\end{blocoquestao}
+
+% ===== Questão 20 - [Bernoulli/02/2024] - Questão 150 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q150/02/2024]}}\label{qs20}
+Um marceneiro constrói porta-joias de madeira cujas divisórias internas podem ser reconfiguradas de acordo com o gosto do comprador. As divisórias horizontais são paralelas e fixas, enquanto as divisórias inclinadas, A e B, podem se encaixar nas outras divisórias formando diversos modelos de compartimentos. A imagem a seguir mostra a vista de cima da configuração original e da configuração feita por um comprador.
+
+Divisória Divisória Divisória Divisória
+
+\begin{center}
+  \includegraphics[width=17.0cm]{figuras/Bernoulli-02-2024-q150-enunciado.png}
+\end{center}
+
+Configuração original Configuração do comprador
+
+Na configuração feita pelo comprador, a divisória A se manteve na posição original e a divisória B foi alterada, além disso, o ângulo c é o suplementar do ângulo a.
+
+Considerando as espessuras das divisórias desprezíveis, a soma a + b + c + d dos ângulos indicados na configuração do comprador tem medida igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 200°.
+  \item 260°.
+  \item 310°.
+  \item 390°.
+  \item 520°.
+\end{enumerate}
+\label{qe20}
+\end{blocoquestao}
+
+% ===== Questão 21 - [Bernoulli/02/2024] - Questão 164 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q164/02/2024]}}\label{qs21}
+A patinação artística no gelo é um dos esportes praticados nas Olimpíadas de Inverno. A imagem a seguir apresenta um dos movimentos executados por um dos competidores nessa modalidade. Nessa imagem, foram inseridas duas retas paralelas, r e s, e foram destacados alguns ângulos formados pela perna do atleta para análise do movimento nesse instante capturado.
+
+\begin{center}
+  \includegraphics[width=16.5cm]{figuras/Bernoulli-02-2024-q164-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://ge.globo.com\textgreater{}. Acesso em: 11 dez. 2023 (Adaptação).\end{flushright}
+
+Considerando a coxa e a panturrilha da perna do atleta como segmentos de reta, o ângulo x, indicado na imagem, mede
+
+\begin{enumerate}[label=\Alph*)]
+  \item 42°.
+  \item 70°.
+  \item 91°.
+  \item 110°.
+  \item 112°.
+\end{enumerate}
+\label{qe21}
+\end{blocoquestao}
+
+% ===== Questão 22 - [Bernoulli/03/2024] - Questão 144 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q144/03/2024]}}\label{qs22}
+Um marceneiro está analisando o desenho do projeto de um portão de madeira que será formado por duas ripas paralelas na vertical, duas ripas paralelas na horizontal, perpendiculares às verticais, e uma ripa transversal a elas, conforme apresentado a seguir:
+
+\begin{center}
+  \includegraphics[width=5.6cm]{figuras/Bernoulli-03-2024-q144-enunciado.png}
+\end{center}
+
+Para garantir as especificidades que o portão precisa atingir, o marceneiro verificou que a medida do ângulo $\alpha$ indicado na figura deve ser de 30°.
+
+Dessa maneira, o ângulo $\beta$ indicado na figura deve
+
+\begin{enumerate}[label=\Alph*)]
+  \item ter o dobro da medida do ângulo $\alpha$.
+  \item ter a mesma medida do ângulo $\alpha$.
+  \item ser o complementar do ângulo $\alpha$.
+  \item ser o suplementar do ângulo $\alpha$.
+  \item ser o replementar do ângulo $\alpha$.
+\end{enumerate}
+\label{qe22}
+\end{blocoquestao}
+
+% ===== Questão 23 - [Bernoulli/03/2024] - Questão 147 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q147/03/2024]}}\label{qs23}
+Em um jogo de computador, as superfícies dos objetos e materiais são formadas por quadrados. O designer gráfico desse jogo pretende montar um layout específico da superfície de um dos artefatos do jogo. Para isso, ele pretende desenhar linhas retas brancas de mesmo comprimento na superfície de um quadrado, partindo de um dos lados dele e seguindo em direção ao lado superior desse quadrado. Para a realização do desenho, o designer seguirá o seguinte padrão, constituído de três etapas:
+
+\begin{itemize}
+  \item O primeiro segmento de reta branco deve estar sobre o lado esquerdo do quadrado e ir até o seu ponto médio.
+  \item O segundo segmento de reta branco deve formar um ângulo de 150° com o lado esquerdo do quadrado.
+  \item O terceiro segmento de reta branco deve ser paralelo ao lado esquerdo do quadrado.
+\end{itemize}
+
+A figura a seguir representa os traçados iniciais desse designer:
+
+\begin{center}
+  \includegraphics[width=6.0cm]{figuras/Bernoulli-03-2024-q147-enunciado.png}
+\end{center}
+
+Sabe-se que esse traçado segue o padrão indicado até encontrar o lado direito do quadrado. O desenho é, então, finalizado ligando os pontos inferiores por meio de segmentos brancos.
+
+Considerando a descrição anterior, o desenho feito pelo designer foi:
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-03-2024-q147-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-03-2024-q147-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-03-2024-q147-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-03-2024-q147-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-03-2024-q147-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe23}
+\end{blocoquestao}
+
+% ===== Questão 24 - [Bernoulli/03/2024] - Questão 155 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q155/03/2024]}}\label{qs24}
+O eletrocardiograma (ECG) é um exame cujo resultado é um gráfico que representa a corrente elétrica em movimento através do coração durante os batimentos. O movimento dessa corrente é medido em um intervalo de tempo pela intensidade do sinal elétrico. De acordo com a amplitude da intensidade do sinal em um determinado tempo, é possível verificar o ritmo cardíaco.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.revistas.usp.br\textgreater{}. Acesso em: 8 jan. 2024 (Adaptação).\end{flushright}
+
+Tal amplitude é medida em graus e, considerando-se os picos superiores de intensidade do sinal, pode ajudar a indicar a situação do ritmo cardíaco no momento do exame, conforme a tabela a seguir:
+
+\begin{center}
+{\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|
+>{\centering\arraybackslash}m{0.10\linewidth}|
+>{\centering\arraybackslash}m{0.25\linewidth}|
+>{\centering\arraybackslash}m{0.55\linewidth}|}
+\hline
+\textbf{Situação} & \textbf{Condição} & \textbf{Ritmo} \\ \hline
+I & Fibrilação ventricular & Pelo menos dois picos têm amplitude entre 5° e 16°. \\ \hline
+II & Taquicardia ventricular & Pelo menos dois picos têm amplitude acima de 16° e abaixo de 31°. \\ \hline
+III & Sinusal (normal) & A menor amplitude dos picos está entre 32° e 46°. \\ \hline
+IV & Assistolia & Ocorre pelo menos um pico com amplitude entre 47° e 68°. \\ \hline
+V & Repetir exame & Ocorrem picos de amplitude sempre abaixo dos 5°. \\ \hline
+\end{tabular}
+}
+\end{center}
+
+A representação a seguir é um esboço, fora de escala, do recorte realizado de um ECG de um paciente. Esse recorte foi feito com uma semirreta u paralela ao eixo da intensidade do sinal.
+
+\begin{center}
+  \includegraphics[width=9.6cm]{figuras/Bernoulli-03-2024-q155-enunciado.png}
+\end{center}
+
+O ritmo cardíaco visto nesse recorte, segundo a análise apresentada, corresponde à situação
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe24}
+\end{blocoquestao}
+
+% ===== Questão 25 - [Bernoulli/04/2024] - Questão 166 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q166/04/2024]}}\label{qs25}
+Na encadernação de materiais, uma das estruturas utilizadas é chamada de berço e é o local no qual se apoia o caderno ou o livro para os processos de furação e costura. Nas imagens a seguir, estão apresentados um berço de encadernação e uma de suas vistas, em que foram destacados os ângulos $\alpha$ e $\beta$:
+
+\begin{center}
+  \includegraphics[width=17.0cm]{figuras/Bernoulli-04-2024-q166-enunciado.png}
+\end{center}
+
+Com base nas informações apresentadas, a relação existente entre os ângulos $\alpha$ e $\beta$ é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\beta$ – $\alpha$ = 90°
+  \item $\beta$ – $\alpha$ = 180°
+  \item 2$\alpha$ – $\beta$ = 90°
+  \item 2$\alpha$ + $\beta$ = 180°
+  \item 2$\alpha$ – $\beta$ = 180°
+\end{enumerate}
+\label{qe25}
+\end{blocoquestao}
+
+% ===== Questão 26 - [Bernoulli/04/2024] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q180/04/2024]}}\label{qs26}
+Na hora de cortar os cabelos, técnicas como os ângulos e as linhas de corte podem ajudar o profissional cabeleireiro a produzir o corte perfeito. Geralmente há cinco ângulos de posicionamento do cabelo para corte adotados:
+
+\begin{itemize}
+  \item 0°: cabelo cortado para baixo, perpendicular ao solo, obtém-se o corte de base reta;
+  \item 45°: entre o corte de base reta e o paralelo, obtêm-se camadas que dão leveza ao corte;
+  \item 90°: cabelo paralelo ao solo, corte com camadas marcadas;
+  \item 135°: entre o paralelo e o perpendicular para cima, corte com marcas graduadas;
+  \item 180°: perpendicular para cima, proporciona um corte com camadas alongadas.
+\end{itemize}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://universo.salonline.com.br\textgreater{}. Acesso em: 6 fev. 2024 (Adaptação).\end{flushright}
+
+Para um curso de cabeleireiro, foi elaborado um diagrama para indicar as posições do cabelo em relação ao solo para que o estudante associe as posições aos resultados obtidos com o corte. Em uma das técnicas, foram destacados os ângulos de corte de 45° e de 135° em relação ao solo.
+
+Esse diagrama está melhor representado em:
+
+% Alternativas em figura (A a E)
+\begin{center}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/Bernoulli-04-2024-q180-alternativaA.png}} \hfill
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/Bernoulli-04-2024-q180-alternativaB.png}} \hfill
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/Bernoulli-04-2024-q180-alternativaC.png}} \hfill
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/Bernoulli-04-2024-q180-alternativaD.png}} \hfill
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/Bernoulli-04-2024-q180-alternativaE.png}}
+\end{center}
+\label{qe26}
+\end{blocoquestao}
+
+% ===== Questão 27 - [Bernoulli/05/2024] - Questão 136 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q136/05/2024]}}\label{qs27}
+Para acessar um andar mais elevado de um prédio, o corpo de bombeiros precisou utilizar a disposição de duas escadas vista na imagem, em que a extremidade da inferior está conectada à extremidade da superior e elas se apoiam em cada um dos prédios.
+
+\begin{center}
+  \includegraphics[width=8.5cm]{figuras/Bernoulli-05-2024-q136-enunciado.png}
+\end{center}
+
+De acordo com as informações, o ângulo $\alpha$ entre a escada superior e a parede do prédio, em grau, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 38.
+  \item 42.
+  \item 48.
+  \item 52.
+  \item 58.
+\end{enumerate}
+\label{qe27}
+\end{blocoquestao}
+
+% ===== Questão 28 - [Bernoulli/06/2024] - Questão 152 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q152/06/2024]}}\label{qs28}
+O mapa de um jogo virtual é construído sobre uma malha quadriculada, como ilustrado na figura a seguir. Um personagem de determinado jogador percorre as seis fases representadas pelos pontos destacados na figura, descrevendo um trajeto, da fase de início até a fase de fim, que pode ser descrito por uma linha poligonal. Para tanto, o personagem muda de direção, sempre no sentido horário, em quatro oportunidades durante esse percurso.
+
+\begin{center}
+  \includegraphics[width=13.2cm]{figuras/Bernoulli-06-2024-q152-enunciado.png}
+\end{center}
+
+Em grau, o giro total, no sentido horário, das quatro conversões efetuadas pelo personagem ao longo desse trajeto é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 270°.
+  \item 315°.
+  \item 405°.
+  \item 495°.
+  \item 585°.
+\end{enumerate}
+\label{qe28}
+\end{blocoquestao}
+
+% ===== Questão 29 - [Poliedro/02/2024] - Questão 139 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q139/02/2024]}}\label{qs29}
+Um azulejista cortou um piso de cerâmica quadrado ABCD, a fim de abrir espaço para um ralo quadrado EFGH, de modo que os lados correspondentes de ambos os quadrados ficassem paralelos entre si, como mostra a imagem a seguir.
+
+\begin{center}
+  \includegraphics[width=9.7cm]{figuras/Poliedro-02-2024-q139-enunciado.png}
+\end{center}
+
+Para garantir que a água escoe pelo ralo, foram feitos os cortes AE, BF, CG e DH na peça de cerâmica, o que gerou quatro quadriláteros em torno do ralo.
+
+No quadrilátero BCGF, considere que a medida dos ângulos internos de vértices B, C, G e F é igual a 75°, 33°, x° e y°, respectivamente.
+
+Uma relação correta entre os valores de x e y é expressa por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item x + y = 90
+  \item x + y = 108
+  \item x + y = 180
+  \item x $\div$ y = 0{,}7
+  \item x $\div$ y = 1{,}4
+\end{enumerate}
+\label{qe29}
+\end{blocoquestao}
+
+% ===== Questão 30 - [Poliedro/02/2024] - Questão 157 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q157/02/2024]}}\label{qs30}
+O logotipo da Organização das Nações Unidas (ONU) faz referência a uma projeção cartográfica cujo ponto de tangência no centro de projeção é o Polo Norte (latitude 90° N). A escolha por uma representação do globo centrada no Polo Norte se deve ao fato de este ser um local neutro, ou seja, ele desvincula simbolicamente a atuação dessa organização dos interesses dos principais centros de poder global. Do centro dessa projeção, partem oito meridianos que dividem o globo em setores circulares congruentes, além de cinco paralelos que constituem circunferências concêntricas.
+
+Uma artista plástica criou um painel inspirado na cooperação entre os países. Em uma parte desse painel, há uma releitura do logotipo da ONU, composta apenas da projeção circular sobreposta por um triângulo ABC, como mostra a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=7.1cm]{figuras/Poliedro-02-2024-q157-enunciado.png}
+\end{center}
+
+A medida $\alpha$ do ângulo destacado nessa figura vale
+
+\begin{enumerate}[label=\Alph*)]
+  \item 22{,}5°.
+  \item 45{,}0°.
+  \item 60{,}0°.
+  \item 67{,}5°.
+  \item 72{,}0°.
+\end{enumerate}
+\label{qe30}
+\end{blocoquestao}
+
+% ===== Questão 31 - [Poliedro/02/2024] - Questão 165 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q165/02/2024]}}\label{qs31}
+A logomarca de uma empresa é formada por três triângulos, como mostra a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=8.8cm]{figuras/Poliedro-02-2024-q165-enunciado.png}
+\end{center}
+
+Sabe-se que os pontos A, B e F são colineares, assim como os pontos B, C e E. Sabe-se ainda que, com base na medida dos ângulos $A\hat{D}E$, $D\hat{E}F$ e $A\hat{F}E$, pode-se determinar a medida do ângulo $B\hat{A}C$. De acordo com as especificações de reprodução dessa logomarca, med($A\hat{F}E$) = 30°, med($A\hat{D}E$) = 40° e med($D\hat{E}F$) = 50°.
+
+Qual deve ser a medida especificada para o ângulo $B\hat{A}C$?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 50°
+  \item 60°
+  \item 70°
+  \item 80°
+  \item 90°
+\end{enumerate}
+\label{qe31}
+\end{blocoquestao}
+
+% ===== Questão 32 - [Bernoulli/07/2024] - Questão 168 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q168/07/2024]}}\label{qs32}
+No contexto da escalada, o termo trecho negativo indica o trecho em que a parede/rocha a ser escalada se projeta para fora, formando um ângulo menor do que 90° em relação ao solo. Por outro lado, o termo trecho positivo se refere à inclinação para dentro, formando um ângulo maior que 90° em relação ao solo.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://blog.thenorthface.com.br\textgreater{}. Acesso em: 24 maio 2024 (Adaptação).\end{flushright}
+
+Em um clube de escalada, uma das paredes foi projetada de modo a alternar trechos positivos e negativos, como mostrado no perfil da figura a seguir:
+
+\begin{center}
+  \includegraphics[width=4.0cm]{figuras/Bernoulli-07-2024-q168-enunciado.png}
+\end{center}
+
+Com base nas informações apresentadas, o menor ângulo formado entre a parede e o teto é de:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 20°
+  \item 25°
+  \item 38°
+  \item 47°
+  \item 55°
+\end{enumerate}
+\label{qe32}
+\end{blocoquestao}
+
+% ===== Questão 33 - [Somos/05/2024] - Questão 142 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q142/05/2024]}}\label{qs33}
+As janelas de uma igreja têm a forma circular e são preenchidas com pedaços de vidro, de tamanhos e cores diferentes, formando um mosaico. Um vidraceiro foi contratado para substituir um pedaço de vidro da parte central da janela. Para isso, mediu dois ângulos da mesma e fez um esquema.
+
+\begin{center}
+  \includegraphics[width=4.3cm]{figuras/Somos-05-2024-q142-enunciado.png}
+\end{center}
+
+Ao determinar os ângulos que estavam faltando, $\hat{A}$ e $\hat{E}$, esse vidraceiro encontrou, respectivamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 60º e 80º.
+  \item 80º e 60º.
+  \item 100º e 120º.
+  \item 110º e 110º.
+  \item 120º e 100º.
+\end{enumerate}
+\label{qe33}
+\end{blocoquestao}
+
+% ===== Questão 34 - [Bernoulli/02/2023] - Questão 138 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q138/02/2023]}}\label{qs34}
+A árvore de Natal de madeira é a alternativa perfeita para quem deseja fugir da tradicional decoração natalina com o famoso pinheiro. O enfeite da imagem a seguir foi feito com material natural.
+
+\begin{center}
+  \includegraphics[width=3.6cm]{figuras/Bernoulli-02-2023-q138-enunciado1.png}
+\end{center}
+
+Ele é formado por uma base retangular, à qual estão acopladas sete peças que têm o formato de triângulo isósceles. Na ponta de cada triângulo, a estrela dá o charme final. Todas as bases dos triângulos são iguais e medem 4 cm, e todos os ângulos dos vértices, onde se encontram as estrelas, são de 20°. A cor neutra facilmente se conecta com as mais diferentes propostas decorativas, indo do rústico ao contemporâneo.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://okka.com.br\textgreater{}. Acesso em: 2 dez. 2022 (Adaptação).\end{flushright}
+
+Em um dos triângulos, uma decoradora resolveu traçar as linhas BD e DE para enfeitá-las com luzes de LED, e cada um desses traços tem 4 cm, conforme a figura a seguir:
+
+\begin{center}
+  \includegraphics[width=4.5cm]{figuras/Bernoulli-02-2023-q138-enunciado2.png}
+\end{center}
+
+O valor do ângulo $A\hat{D}E$, em graus, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 20.
+  \item 30.
+  \item 40.
+  \item 45.
+  \item 50.
+\end{enumerate}
+\label{qe34}
+\end{blocoquestao}
+
+% ===== Questão 35 - [Bernoulli/02/2023] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q142/02/2023]}}\label{qs35}
+Uma escola fez um esboço de um projeto de uma área de jardinagem para os alunos plantarem. O desenho mostra duas áreas triangulares, e em todas as linhas de delimitação serão plantadas flores para decoração do jardim.
+
+Sobre cada um dos lados do ângulo $P\hat{O}Q$, de medida $\alpha$, tomam-se dois pontos, A e E, que marcam onde haverá uma mudança de cor das flores que serão plantadas. Já as bissetrizes dos ângulos $P\hat{A}E$ e $Q\hat{E}A$ formam um ângulo de medida $\beta$, conforme a figura a seguir:
+
+\begin{center}
+  \includegraphics[width=8.8cm]{figuras/Bernoulli-02-2023-q142-enunciado.png}
+\end{center}
+
+De acordo com as informações e sabendo que AF // OQ, para a execução do projeto determinou-se que o ângulo $\beta$ é
+
+\begin{enumerate}[label=\Alph*)]
+  \item igual a $\alpha$.
+  \item o complemento de $\alpha$.
+  \item o dobro de $\alpha$.
+  \item a metade do suplemento de $\alpha$.
+  \item o suplemento de $\alpha$.
+\end{enumerate}
+\label{qe35}
+\end{blocoquestao}
+
+% ===== Questão 36 - [Bernoulli/02/2023] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q145/02/2023]}}\label{qs36}
+\begin{center}\textbf{Ap tcha oligui}\end{center}
+
+Ap tcha oligui é um chute frontal básico com a perna estendida que tem como objetivo acertar a cabeça do adversário. Nele, a ponta de um dos pés, a cintura e a ponta do outro pé se encontram alinhadas.
+
+\begin{center}
+  \includegraphics[width=10.0cm]{figuras/Bernoulli-02-2023-q145-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://www.taekwondobrasil.com.br\textgreater{}. Acesso em: 29 nov. 2022 (Adaptação).\end{flushright}
+
+De acordo com as informações, o ângulo formado pela posição citada para o chute é
+
+\begin{enumerate}[label=\Alph*)]
+  \item reto.
+  \item raso.
+  \item agudo.
+  \item obtuso.
+  \item de uma volta.
+\end{enumerate}
+\label{qe36}
+\end{blocoquestao}
+
+% ===== Questão 37 - [Bernoulli/02/2023] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q180/02/2023]}}\label{qs37}
+Considere o mapa a seguir que representa as cinco paradas que um avião realizou durante um dia.
+
+A ordem das viagens foi: Cuiabá, Goiânia, Palmas, Fortaleza e Belém.
+
+\begin{center}
+  \includegraphics[width=8.1cm]{figuras/Bernoulli-02-2023-q180-enunciado1.png}
+\end{center}
+
+A imagem a seguir representa, de forma simplificada, as trajetórias percorridas e os ângulos formados por elas, em que AB // DE.
+
+\begin{center}
+  \includegraphics[width=10.6cm]{figuras/Bernoulli-02-2023-q180-enunciado2.png}
+\end{center}
+
+De acordo com as informações, a medida, em graus, do ângulo $\alpha$ assinalado é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 160
+  \item 120
+  \item 80
+  \item 60
+  \item 40
+\end{enumerate}
+\label{qe37}
+\end{blocoquestao}
+
+% ===== Questão 38 - [Bernoulli/03/2023] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q148/03/2023]}}\label{qs38}
+De forma simplificada, as duas coordenadas que definem a posição de um astro no céu, por exemplo, o Sol, são o azimute e a altura. A altura corresponde ao ângulo entre o astro e o horizonte do observador, assumindo, para astros visíveis, valores entre 0° e 90°. O azimute, por sua vez, corresponde ao ângulo que o astro perfaz ao redor do horizonte, medido a partir do norte e crescendo para leste, assumindo valores entre 0° e 360°. A figura a seguir mostra um exemplo da altura e do azimute de uma estrela em relação a um observador.
+
+\begin{center}
+  \includegraphics[width=17.0cm]{figuras/Bernoulli-03-2023-q148-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}http://www.scielo.br\textgreater{}. Acesso em: 20 nov. 2020 (Adaptação).\end{flushright}
+
+Sabe-se que o zênite é a altura máxima atingida pelo astro e se localiza logo acima do observador, sendo seu ângulo em relação ao horizonte do observador de 90°. A partir da figura do texto, cinco alunas fizeram anotações a respeito dos ângulos da altura, do azimute e do ângulo complementar do ângulo da altura em relação ao zênite, tendo como referência a posição do observador (ponto central). Os ângulos determinados por elas são vistos na tabela a seguir:
+
+\begin{center}
+{\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|
+>{\centering\arraybackslash}m{0.30\linewidth}|
+>{\centering\arraybackslash}m{0.10\linewidth}|
+>{\centering\arraybackslash}m{0.10\linewidth}|
+>{\centering\arraybackslash}m{0.10\linewidth}|
+>{\centering\arraybackslash}m{0.10\linewidth}|
+>{\centering\arraybackslash}m{0.10\linewidth}|}
+\hline
+ & \textbf{Ana} & \textbf{Bianca} & \textbf{Clara} & \textbf{Daiana} & \textbf{Elena} \\ \hline
+Ângulo da altura & 48°30’ & 46°15’ & 47°50’ & 49°10’ & 45°25’ \\ \hline
+Ângulo complementar do ângulo da altura em relação ao zênite & 131°30’ & 44°85’ & 42°50’ & 40°50’ & 134°35’ \\ \hline
+Ângulo do azimute & 43°50’ & 133°30’ & 43°10’ & 43°30’ & 133°50’ \\ \hline
+\end{tabular}
+}
+\end{center}
+
+Considerando as informações, a aluna que, possivelmente, fez todas as anotações corretas a respeito dos ângulos observados foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item Ana.
+  \item Bianca.
+  \item Clara.
+  \item Daiana.
+  \item Elena.
+\end{enumerate}
+\label{qe38}
+\end{blocoquestao}
+
+% ===== Questão 39 - [Bernoulli/03/2023] - Questão 157 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q157/03/2023]}}\label{qs39}
+As setas iluminadas são utilizadas, por exemplo, para indicar desvios na pista em virtude de obras. A seguir estão indicadas uma dessas setas e um projeto dela com a medida de um dos ângulos:
+
+\begin{center}
+  \includegraphics[width=8.9cm]{figuras/Bernoulli-03-2023-q157-enunciado1.png}
+\end{center}
+
+\begin{center}
+  \includegraphics[width=8.9cm]{figuras/Bernoulli-03-2023-q157-enunciado2.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}http://via040.invepar.com.br\textgreater{}. Acesso em: 31 dez. 2022 (Adaptação).\end{flushright}
+
+Considera-se que a seta iluminada seja simétrica ao seu projeto. Para que os dispositivos luminosos sejam posicionados adequadamente, é importante que os ângulos do projeto sejam obedecidos.
+
+Dessa maneira, para ser aprovado, o ângulo na ponta da seta deve ser de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 34°.
+  \item 56°.
+  \item 60°.
+  \item 68°.
+  \item 73°.
+\end{enumerate}
+\label{qe39}
+\end{blocoquestao}
+
+% ===== Questão 40 - [Bernoulli/04/2023] - Questão 172 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q172/04/2023]}}\label{qs40}
+As rotundas são estruturas circulares utilizadas para girar as locomotivas quando elas chegam ao final de um determinado percurso. Desse modo, o sentido é invertido e a locomotiva pode voltar pelos mesmos trilhos. O deslocamento pode ser realizado de forma automatizada ou manual. Caso seja manual, uma ou mais pessoas devem empurrar a locomotiva, que se desloca de maneira circular. A figura a seguir ilustra um deslocamento manual na rotunda:
+
+\begin{center}
+  \includegraphics[width=7.6cm]{figuras/Bernoulli-04-2023-q172-enunciado1.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.tripadvisor.com.br\textgreater{}. Acesso em: 1 mar. 2023.\end{flushright}
+
+Conforme o esquema a seguir, o ponto A é o início do trajeto percorrido por uma determinada pessoa encarregada de inverter manualmente, em uma rotunda, o sentido de uma locomotiva e O é o centro da rotunda. Enquanto B, não representado na figura, é o ponto final do trajeto percorrido por essa pessoa.
+
+\begin{center}
+  \includegraphics[width=6.2cm]{figuras/Bernoulli-04-2023-q172-enunciado2.png}
+\end{center}
+
+Dessa maneira, o percurso AB está melhor representado em:
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-04-2023-q172-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-04-2023-q172-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-04-2023-q172-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-04-2023-q172-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-04-2023-q172-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe40}
+\end{blocoquestao}
+
+% ===== Questão 41 - [Bernoulli/04/2023] - Questão 176 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q176/04/2023]}}\label{qs41}
+Uma professora decidiu testar os conhecimentos de seus alunos sobre o conteúdo de retas paralelas cortadas por uma transversal. Cinco alunos (I a V) apresentaram alguns comentários a respeito da disciplina:
+
+I. Os ângulos alternos internos são congruentes;
+
+II. Os ângulos colaterais são sempre complementares;
+
+III. Os ângulos alternos externos não são congruentes;
+
+IV. Os ângulos alternos internos são sempre suplementares;
+
+V. Os ângulos alternos externos são sempre suplementares.
+
+O aluno que fez a afirmação mais adequada foi o
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe41}
+\end{blocoquestao}
+
+% ===== Questão 42 - [Bernoulli/05/2023] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q145/05/2023]}}\label{qs42}
+No balé há cinco posições básicas para os pés no movimento vertical: pé no chão (I), pé na meia ponta baixa (II), pé na meia ponta (III), pé na meia ponta alta (IV) e pé na ponta (V), conforme mostrado a seguir.
+
+\begin{center}
+  \includegraphics[width=15.7cm]{figuras/Bernoulli-05-2023-q145-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}http://danceeaprenda.blogspot.com\textgreater{}. Acesso em: 19 maio 2023 (Adaptação).\end{flushright}
+
+Sabe-se que o ângulo formado entre o pé e o chão na execução do movimento varia do ângulo nulo até o ângulo reto, aumentando sempre a mesma medida, a cada posição, da I até a V.
+
+Um aluno, na aula de balé, alcançou 70° em uma das posições e a professora solicitou que ele corrigisse para o ângulo mais próximo para o movimento ficar mais preciso.
+
+Dessa maneira, para ajustar a posição, o movimento deverá ser de
+
+\begin{enumerate}[label=\Alph*)]
+  \item aumentar a inclinação em 5°30’.
+  \item aumentar a inclinação em 20°.
+  \item reduzir a inclinação em 2°30’.
+  \item reduzir a inclinação em 10°.
+  \item reduzir a inclinação em 25°.
+\end{enumerate}
+\label{qe42}
+\end{blocoquestao}
+
+% ===== Questão 43 - [Bernoulli/06/2023] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q163/06/2023]}}\label{qs43}
+Uma pessoa instalou um fio, paralelo ao chão, em duas paredes paralelas perpendiculares ao chão de sua varanda para pendurar um bebedouro para passarinhos, conforme a figura a seguir, que retrata o fio antes e depois de colocar o bebedouro.
+
+\begin{center}
+  \includegraphics[width=11.8cm]{figuras/Bernoulli-06-2023-q163-enunciado.png}
+\end{center}
+
+Após a instalação do bebedouro, houve uma deformação no fio de maneira que o ângulo $\alpha$, indicado na imagem, é cinco sétimos de $\beta$.
+
+De acordo com as informações, o ângulo $\alpha$, em grau, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 45.
+  \item 60.
+  \item 75.
+  \item 105.
+  \item 120.
+\end{enumerate}
+\label{qe43}
+\end{blocoquestao}
+
+% ===== Questão 44 - [Bernoulli/06/2023] - Questão 167 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q167/06/2023]}}\label{qs44}
+Por questões de segurança, principalmente para os veículos pesados, a inclinação máxima em rodovias (BRs) não pode ser superior a 3°.
+
+Para exemplificar essa inclinação, foi feito o seguinte desenho, fora de escala:
+
+\begin{center}
+  \includegraphics[width=8.3cm]{figuras/Bernoulli-06-2023-q167-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://cref.if.ufrgs.br\textgreater{}. Acesso em: 19 jun. 2023 (Adaptação).\end{flushright}
+
+A partir do desenho apresentado, um aluno resolveu apresentar o ângulo de 6°, para fins de comparação.
+
+Uma construção geométrica que ele poderia utilizar para
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-06-2023-q167-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-06-2023-q167-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-06-2023-q167-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-06-2023-q167-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-06-2023-q167-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe44}
+\end{blocoquestao}
+
+% ===== Questão 45 - [Bernoulli/07/2023] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q148/07/2023]}}\label{qs45}
+A concessionária responsável pela manutenção de estradas em uma região constatou a necessidade de reparos nas estradas que ligam quatro cidades, A, B, C e D, e da construção de uma nova estrada ligando as cidades D e B. A equipe responsável por esse projeto analisou o mapa da região e verificou que os pontos que representavam as quatro cidades faziam parte de uma circunferência desenhada no mapa e que as estradas que ligavam essas cidades eram segmentos de retas, conforme ilustração a seguir.
+
+\begin{center}
+  \includegraphics[width=6.3cm]{figuras/Bernoulli-07-2023-q148-enunciado.png}
+\end{center}
+
+Para não alterar a configuração original das estradas, a equipe determinou os ângulos entre as estradas AD e AB, AC e AD, e BC e BA, que são, respectivamente, 25°, 40° e 70°. Além disso, foi definido que a nova estrada ligando as cidades D e B seria o menor segmento de reta entre elas. Nessas condições, o ângulo x entre a estrada AD e a nova estrada DB será de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 40{,}0°.
+  \item 42{,}5°.
+  \item 45{,}0°.
+  \item 70{,}0°.
+  \item 85{,}0°.
+\end{enumerate}
+\label{qe45}
+\end{blocoquestao}
+
+% ===== Questão 46 - [Bernoulli/07/2023] - Questão 161 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q161/07/2023]}}\label{qs46}
+Um eletricista precisa fazer a instalação de alguns equipamentos e, para isso, irá realizar um corte na parede por onde a fiação irá passar, conforme apresentado na imagem a seguir.
+
+\begin{center}
+  \includegraphics[width=7.5cm]{figuras/Bernoulli-07-2023-q161-enunciado1.png}
+\end{center}
+
+Para os cálculos necessários, ele utilizou o modelo simplificado a seguir, no qual AB // DE.
+
+\begin{center}
+  \includegraphics[width=11.0cm]{figuras/Bernoulli-07-2023-q161-enunciado2.png}
+\end{center}
+
+De acordo com as informações apresentadas, a medida do ângulo $\alpha$ é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 37°.
+  \item 42°.
+  \item 48°.
+  \item 53°.
+  \item 85°.
+\end{enumerate}
+\label{qe46}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 47 - [Poliedro/02/2023] - Questão 144 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q144/02/2023]}}\label{qs47}
+A imagem a seguir mostra um quadro de bicicleta, que é uma das principais estruturas desse meio de transporte, pois reúne os pontos de fixação da maioria dos demais componentes. Essa peça recebe esse nome por apresentar o formato de um quadrilátero ABCD.
+
+\begin{center}
+  \includegraphics[width=7.9cm]{figuras/Poliedro-02-2023-q144-enunciado.png}
+\end{center}
+
+Com base na imagem, suponha que as barras BD e BC são perpendiculares entre si e que os ângulos internos do quadrilátero com vértices A, B e C medem, respectivamente, 43°, 154° e 34°.
+
+Nessas condições, as medidas $\alpha$ e $\beta$ dos ângulos indicados na imagem são respectivamente iguais a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 56° e 73°.
+  \item 60° e 56°.
+  \item 66° e 73°.
+  \item 73° e 56°.
+  \item 73° e 66°.
+\end{enumerate}
+\label{qe47}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 48 - [Poliedro/02/2023] - Questão 170 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q170/02/2023]}}\label{qs48}
+Em uma refinaria de petróleo, existem diversas tubulações, as quais podem fazer o transporte de substâncias puras, o transporte de misturas de substâncias ou ambos os tipos de transporte por trechos distintos da mesma tubulação. A figura a seguir apresenta três tubulações, representadas pelas retas a, b e c, em que a e b são paralelas. Além disso, as setas posicionadas ao lado dessas retas indicam, além do sentido do escoamento, o tipo de substância transportada em cada trecho da respectiva tubulação.
+
+\begin{center}
+  \includegraphics[width=8.2cm]{figuras/Poliedro-02-2023-q170-enunciado.png}
+\end{center}
+
+Sabe-se que o maior ângulo formado pelas retas a e c é cinco vezes maior do que o menor ângulo formado pelas retas b e c.
+
+Nessas condições, a diferença entre as medidas do maior e do menor ângulo formados pelas retas a e c vale
+
+\begin{enumerate}[label=\Alph*)]
+  \item 80°.
+  \item 90°.
+  \item 108°.
+  \item 120°.
+  \item 150°.
+\end{enumerate}
+\label{qe48}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 49 - [Bernoulli/02/2022] - Questão 153 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q153/02/2022]}}\label{qs49}
+Uma pessoa vai preparar um bolo e, para preaquecer o forno, ela deve girar o botão, que está representado na figura a seguir na posição “desligado”, no sentido horário até a posição que indica fogo “médio para alto” partindo da posição “desligado”.
+
+\begin{center}
+  \includegraphics[width=9.8cm]{figuras/Bernoulli-02-2022-q153-enunciado.png}
+\end{center}
+
+Sabe-se que, nesse botão, os arcos entre as marcações das temperaturas consecutivas têm a mesma medida.
+
+Dessa maneira, para atingir exatamente a posição desejada, essa pessoa irá girar esse botão em um ângulo de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 45°.
+  \item 72°.
+  \item 135°.
+  \item 225°.
+  \item 270°.
+\end{enumerate}
+\label{qe49}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 50 - [Bernoulli/03/2022] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q155/03/2022]}}\label{qs50}
+Uma pessoa estava fazendo uma trilha e, ao consultar a bússola, percebeu que estava em 21°15' da direção norte, sendo necessário girar x graus até a direção nordeste para prosseguir pela trilha, conforme mostra a imagem da bússola a seguir:
+
+\begin{center}
+  \includegraphics[width=9.9cm]{figuras/Bernoulli-03-2022-q155-enunciado.png}
+\end{center}
+
+Sabendo que a medida do ângulo entre dois pontos cardeais consecutivos é de 45° e desprezando a espessura do ponteiro que indica a direção da pessoa, quanto ela precisa girar para seguir na direção nordeste e prosseguir pela trilha?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 23°
+  \item 23°45’
+  \item 24°
+  \item 24°15’
+  \item 24°45’
+\end{enumerate}
+\label{qe50}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 51 - [Bernoulli/03/2022] - Questão 174 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q174/03/2022]}}\label{qs51}
+Um arquiteto estava analisando o projeto de um empreendimento e verificou que, no projeto, os pontos A e B, D e C, e C e E eram ligados por segmentos de reta, conforme apresentado na imagem.
+
+\begin{center}
+  \includegraphics[width=7.9cm]{figuras/Bernoulli-03-2022-q174-enunciado.png}
+\end{center}
+
+De acordo com esse projeto, o ângulo $\alpha$ tem medida igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 20°.
+  \item 35°.
+  \item 45°.
+  \item 55°.
+  \item 60°.
+\end{enumerate}
+\label{qe51}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 52 - [Bernoulli/03/2022] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q180/03/2022]}}\label{qs52}
+O uso constante do celular está presente na rotina da maioria das pessoas, mas, acompanhando o crescimento desse hábito, aumenta também a lista de desvantagens relacionadas ao uso incorreto do aparelho. Um exemplo trata-se do “pescoço tecnológico”, que é causado pela inclinação excessiva do pescoço para baixo, o que faz com que a cabeça fique bem mais pesada que o normal, ocasionando danos no pescoço e na coluna, conforme a ilustração a seguir:
+
+\begin{center}
+  \includegraphics[width=14.5cm]{figuras/Bernoulli-03-2022-q180-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://g1.globo.com\textgreater{}. Acesso em: 2 jan. 2022 (Adaptação).\end{flushright}
+
+De acordo com as inclinações do pescoço vistas na ilustração, os ângulos que representam as inclinações do pescoço quando as massas da cabeça são de 18 kg e 27 kg são considerados
+
+\begin{enumerate}[label=\Alph*)]
+  \item retos.
+  \item rasos.
+  \item obtusos.
+  \item suplementares.
+  \item complementares.
+\end{enumerate}
+\label{qe52}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 53 - [Bernoulli/04/2022] - Questão 147 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q147/04/2022]}}\label{qs53}
+Os portões do tipo basculante ou de elevação são muito utilizados em garagens. Ao abrir o portão, é formado um ângulo entre as partes dele, que diminui conforme o portão está sendo aberto, permitindo a passagem de uma pessoa ou de um veículo, e que aumenta à medida que o portão se fecha, de maneira que o ângulo mede 180° quando o portão está fechado. A imagem a seguir mostra um modelo desse portão.
+
+\begin{center}
+  \includegraphics[width=5.8cm]{figuras/Bernoulli-04-2022-q147-enunciado1.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}http://portoesparagaragem.com\textgreater{}. Acesso em: 20 maio 2020 (Adaptação).\end{flushright}
+
+Em um condomínio que usa o portão do tipo basculante na garagem, houve um problema mecânico que travou o portão na posição mostrada na imagem, em que o menor ângulo entre as partes do portão é $\alpha$, impedindo a saída e entrada dos veículos dos moradores.
+
+\begin{center}
+  \includegraphics[width=3.0cm]{figuras/Bernoulli-04-2022-q147-enunciado2.png}
+\end{center}
+
+A fim de liberar a passagem dos veículos, o síndico destravou a abertura e fechamento do portão por meio de controle remoto, possibilitando que os moradores movessem o portão manualmente. Sabe-se que, movendo o portão de maneira que o menor ângulo entre as partes dele seja metade de $\alpha$, é permitida a saída e entrada dos veículos.
+
+Se uma das partes do portão é três vezes maior do que a outra e a estrutura que suporta o portão não se movimenta junto com ele, sendo perpendicular ao chão, o desenho que melhor representa a posição entre as partes do portão que possibilita a passagem dos veículos desse condomínio é:
+
+% Alternativas em figura (A a E)
+\begin{center}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=2.4cm]{figuras/Bernoulli-04-2022-q147-alternativaA.png}} \hfill
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=2.4cm]{figuras/Bernoulli-04-2022-q147-alternativaB.png}} \hfill
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=1.1cm]{figuras/Bernoulli-04-2022-q147-alternativaC.png}} \hfill
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=2.5cm]{figuras/Bernoulli-04-2022-q147-alternativaD.png}} \hfill
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=1.2cm]{figuras/Bernoulli-04-2022-q147-alternativaE.png}}
+\end{center}
+\label{qe53}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 54 - [Bernoulli/04/2022] - Questão 165 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q165/04/2022]}}\label{qs54}
+Nas quadras esportivas, é necessário que haja um sistema de drenagem de modo a propiciar o escoamento da água e melhorar o piso para a prática do esporte. Em um dos tipos de drenagem, os tubos estão dispostos em um formato similar a uma espinha de peixe, conforme ilustrado a seguir:
+
+\begin{center}
+  \includegraphics[width=15.4cm]{figuras/Bernoulli-04-2022-q165-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.techduto.com.br\textgreater{}. Acesso em: 17 mar. 2022 (Adaptação).\end{flushright}
+
+Sabe-se que, na imagem da quadra esportiva, as linhas horizontais são paralelas.
+
+Do ponto de vista matemático, ao instalar o sistema de drenagem no formato apresentado, os ângulos x e y destacados são congruentes por serem
+
+\begin{enumerate}[label=\Alph*)]
+  \item colaterais externos.
+  \item colaterais internos.
+  \item alternos externos.
+  \item correspondentes.
+  \item alternos internos.
+\end{enumerate}
+\label{qe54}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 55 - [Bernoulli/05/2022] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q142/05/2022]}}\label{qs55}
+O clássico jogo de arcade Frogger foi criado em 1981 pela Konami e distribuído mundialmente pela Sega, conquistando rapidamente o mundo. Sua mecânica é bem simples: o jogador controla um sapo que deve atravessar, através de saltos, em um determinado tempo, uma estrada supermovimentada e um rio cheio de obstáculos até chegar ao seu ninho, como no trajeto de saltos a seguir, em que as faixas cinzas são paralelas.
+
+\begin{center}
+  \includegraphics[width=17.0cm]{figuras/Bernoulli-05-2022-q142-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://blogtectoy.com.br\textgreater{}. Acesso em: 8 jun. 2022 (Adaptação).\end{flushright}
+
+De acordo a imagem do jogo Frogger, a medida do ângulo $B\hat{C}D$, formado pela trajetória de dois saltos do sapo, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10°.
+  \item 30°.
+  \item 40°.
+  \item 50°.
+  \item 70°.
+\end{enumerate}
+\label{qe55}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 56 - [Bernoulli/06/2022] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q163/06/2022]}}\label{qs56}
+A geometria é muito utilizada nas obras de arte. Construções com linhas paralelas e transversais permitem, por exemplo, a visualização de um efeito tridimensional em um quadro de duas dimensões. A figura a seguir apresenta um quadro de 1983 do artista Luiz Sacilotto.
+
+\begin{center}
+  \includegraphics[width=5.8cm]{figuras/Bernoulli-06-2022-q163-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.leilaodearte.com\textgreater{}. Acesso em: 25 maio 2020 (Adaptação).\end{flushright}
+
+Para a obtenção do efeito de profundidade no quadro, o artista Luiz Sacilotto utilizou, além de quadrados, quais figuras geométricas?
+
+\begin{enumerate}[label=\Alph*)]
+  \item Prismas.
+  \item Losangos.
+  \item Trapézios.
+  \item Pirâmides.
+  \item Triângulos.
+\end{enumerate}
+\label{qe56}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 57 - [Bernoulli/06/2022] - Questão 173 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q173/06/2022]}}\label{qs57}
+Durante uma partida de tênis, um jogador localizado no ponto A rebateu uma bola em trajetória retilínea até o ponto B, onde se localizava o segundo jogador.
+
+\begin{center}
+  \includegraphics[width=10.0cm]{figuras/Bernoulli-06-2022-q173-enunciado.png}
+\end{center}
+
+Na quadra, as linhas horizontais são paralelas entre si e perpendiculares às verticais.
+
+Dessa forma, a relação entre os ângulos $\alpha$ e $\beta$ indicados é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\alpha$ = $\beta$
+  \item $\alpha$ = $\beta$ + 90°
+  \item $\alpha$ + 90° = $\beta$
+  \item $\alpha$ = 180° – $\beta$
+  \item $\alpha$ + $\beta$ = 90°
+\end{enumerate}
+\label{qe57}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 58 - [Bernoulli/07/2022] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q142/07/2022]}}\label{qs58}
+A empresa Cromalux criou uma luminária inusitada, em madeira, denominada de Abajur Woody, que pode ser modelada para várias posições. Observe as figuras ilustrativas a seguir:
+
+\begin{center}
+\includegraphics[width=0.48\linewidth]{figuras/Bernoulli-07-2022-q142-enunciado1.png}
+\hfill
+\includegraphics[width=0.48\linewidth]{figuras/Bernoulli-07-2022-q142-enunciado2.png}
+\end{center}
+
+Os ângulos formados pelo segmento AB e a reta $t_{2}$ e o segmento CD e a reta $t_{3}$ são retos. Ao remanejar a posição da reta $t_{2}$, foram estabelecidos os ângulos x e 140°, descritos na figura 2. O valor do ângulo x para essa configuração, em graus, será:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 100
+  \item 110
+  \item 120
+  \item 130
+  \item 140
+\end{enumerate}
+\label{qe58}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 59 - [Bernoulli/Extra/2022] - Questão 165 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q165/Extra/2022]}}\label{qs59}
+O macaco foi desenvolvido especificamente para auxiliar na realização dos serviços de manutenção em caixas de transmissão dos veículos, ou seja, é um item de fácil manuseio que oferece uma grande ajuda aos mecânicos, no dia a dia das suas oficinas.
+
+\begin{center}
+  \includegraphics[width=4.0cm]{figuras/Bernoulli-Extra-2022-q165-enunciado1.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://lojadomecanico.com.br\textgreater{}. Acesso em: 19 maio 2022 (Adaptação).\end{flushright}
+
+Um mecânico, ao ajustar um macaco como o da figura, o deixou com a seguinte disposição, representada pela vista frontal a seguir, em que a // b // c, d // e // f e r // s // t // u.
+
+\begin{center}
+  \includegraphics[width=9.6cm]{figuras/Bernoulli-Extra-2022-q165-enunciado2.png}
+\end{center}
+
+De acordo com as informações, se $\alpha$ é igual a 50°, então $\beta$ vale
+
+\begin{enumerate}[label=\Alph*)]
+  \item 25°.
+  \item 40°.
+  \item 65°.
+  \item 100°.
+  \item 130°.
+\end{enumerate}
+\label{qe59}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 60 - [Bernoulli/Extra/2022] - Questão 174 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q174/Extra/2022]}}\label{qs60}
+A expressão “onde a coruja dorme” é bastante conhecida no meio do futebol. Ela é usada para indicar quando a bola chutada entra em um dos ângulos superiores da trave do gol. Esse tipo de chute também é conhecido como “chute na gaveta” ou “chute no ângulo”.
+
+\begin{center}
+  \includegraphics[width=12.6cm]{figuras/Bernoulli-Extra-2022-q174-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.soportugues.com.br\textgreater{}. Acesso em: 18 abr. 2022.\end{flushright}
+
+O ângulo referido na expressão descrita anteriormente é, também, conhecido como ângulo
+
+\begin{enumerate}[label=\Alph*)]
+  \item côncavo.
+  \item obtuso.
+  \item agudo.
+  \item raso.
+  \item reto.
+\end{enumerate}
+\label{qe60}
+\end{blocoquestao}
+
+% ===== Questão 61 - [Bernoulli/Extra/2022] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q177/Extra/2022]}}\label{qs61}
+Em um jogo de simulação de navegação marítima, foi solicitado, em determinada fase, que o jogador fizesse uma conversão às quatro horas na embarcação. Sabe-se que uma conversão às quatro horas, de acordo com o jogo, significa que o jogador deve girar a embarcação em sentido horário uma angulação equivalente ao que o ponteiro dos minutos realiza em um relógio tradicional no decorrer de 20 minutos.
+
+Para que o jogador realize o movimento solicitado pelo jogo, quantos graus ele deve girar a embarcação em relação à sua posição antes da conversão?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 30°
+  \item 45°
+  \item 90°
+  \item 100°
+  \item 120°
+\end{enumerate}
+\label{qe61}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 62 - [Somos/05/2022] - Questão 164 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q164/05/2022]}}\label{qs62}
+O quadro São Paulo, de Tarsila do Amaral, foi escolhido por um aluno para um trabalho de Arte, no qual ele deveria ilustrar uma pintura brasileira. Para tanto, ele decidiu determinar alguns ângulos presentes no quadro, começando pelas estruturas de sustentação de trilhos do bonde.
+
+\begin{center}
+  \includegraphics[width=9.5cm]{figuras/Somos-05-2022-q164-enunciado.png}
+\end{center}
+
+Nessas estruturas, segmentos delimitam regiões triangulares.
+
+O maior ângulo existente entre dois segmentos consecutivos, em uma dessas regiões triangulares, tem medida, em radianos, entre
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{\pi}{8}$ e $\dfrac{\pi}{4}$
+  \item $\dfrac{\pi}{4}$ e $\dfrac{\pi}{2}$
+  \item $\dfrac{\pi}{3}$ e $\dfrac{\pi}{2}$
+  \item $\dfrac{\pi}{2}$ e $\pi$
+  \item $\pi$ e $2\pi$
+\end{enumerate}
+\label{qe62}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 63 - [Bernoulli/02/2021] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q177/02/2021]}}\label{qs63}
+Na análise de um terreno, um topógrafo verificou que, em uma das medições, o dado referente a um dos ângulos não havia sido informado na planilha correspondente. Com base nas medições anteriores, ele constatou que o valor do ângulo era o suplemento do dobro do complemento da terça parte de 120°.
+
+Após efetuar os cálculos, o topógrafo encontrou o ângulo não informado, que é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 29°.
+  \item 36°.
+  \item 54°.
+  \item 68°.
+  \item 80°.
+\end{enumerate}
+\label{qe63}
+\end{blocoquestao}
+% ===== Questão 64 - [Bernoulli/05/2021] - Questão 147 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q147/05/2021]}}\label{qs64}
+Na aviação, há alguns ângulos que devem ser levados em conta pelos pilotos na operação do avião. São eles: ângulo de inclinação, ângulo de ataque e ângulo de trajetória de voo. Sabe-se que o ângulo de inclinação é dado pela soma dos ângulos de trajetória de voo e de ataque, conforme indicado na figura a seguir:
+
+\begin{center}
+  \includegraphics[width=10cm]{figuras/Bernoulli-05-2021-q147-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: www.boeing.com. Acesso em: 26 abr. 2021 (Adaptação).\end{flushright}
+
+Na trajetória de subida, conforme ilustrado, todos esses ângulos são positivos.
+
+Com base nessas informações, os ângulos de ataque e de trajetória de voo, apresentados na imagem, são ângulos
+
+\begin{enumerate}[label=\Alph*)]
+  \item agudos.
+  \item nulos.
+  \item obtusos.
+  \item rasos.
+  \item retos.
+\end{enumerate}
+\label{qe64}
+\end{blocoquestao}
+% ===== Questão 65 - [Bernoulli/05/2021] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q150/05/2021]}}\label{qs65}
+Dependendo da inclinação do terreno, pode ocorrer o tombamento lateral de tratores. A figura a seguir ilustra a situação de não tombamento (a), a iminência de tombamento (b) e o tombamento (c), tomando como referência a linha de ação força-peso. Se a linha de ação da força-peso passa entre os pontos de contato das rodas com o chão, o trator não tomba. No caso de a linha de ação da força-peso passar no ponto de contato de uma das rodas com o chão, o trator está na iminência de tombar. Mas se a linha de ação da força-peso passar fora do ponto de contato da roda com o chão, então o trator está tombando.
+
+\begin{center}
+  \includegraphics[width=9cm]{figuras/Bernoulli-05-2021-q150-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: www.grupocultivar.com.br. Acesso em: 17 maio 2020 (Adaptação).\end{flushright}
+
+Sabe-se que as linhas de contato das rodas dos tratores com a linha do chão são perpendiculares nos casos (a) e (b). Para um determinado tipo de trator na iminência de tombamento, o valor do ângulo que a linha de ação força-peso faz com o chão mede x e o valor do ângulo que a linha de ação força-peso faz com a linha de contato da roda com o chão mede um terço de x.
+
+De acordo com as informações, a medida do ângulo x é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 67{,}5°.
+  \item 54{,}0°.
+  \item 45{,}0°.
+  \item 38{,}6°.
+  \item 30{,}0°.
+\end{enumerate}
+\label{qe65}
+\end{blocoquestao}
+% ===== Questão 66 - [Bernoulli/05/2021] - Questão 178 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q178/05/2021]}}\label{qs66}
+Para enfeitar as rodas de sua bicicleta, uma pessoa marcou nove pontos, igualmente distribuídos sobre as extremidades do aro da roda, e fixou cordões coloridos desses pontos ao centro do aro e ligando um ponto ao outro, conforme a imagem a seguir.
+
+\begin{center}
+  \includegraphics[width=7cm]{figuras/Bernoulli-05-2021-q178-enunciado.png}
+\end{center}
+
+De acordo com as informações, o ângulo formado entre duas ligações consecutivas de cordões coloridos de um ponto marcado por essa pessoa ao centro do aro é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10{,}0°.
+  \item 20{,}0°.
+  \item 22{,}5°.
+  \item 40{,}0°.
+  \item 140{,}0°.
+\end{enumerate}
+\label{qe66}
+\end{blocoquestao}
+% ===== Questão 67 - [Bernoulli/06/2021] - Questão 152 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q152/06/2021]}}\label{qs67}
+A bandeira do estado do Mato Grosso do Sul, localizado na Região Centro-Oeste do Brasil, possui formato retangular e está apresentada na figura a seguir.
+
+\begin{center}
+  \includegraphics[width=7cm]{figuras/Bernoulli-06-2021-q152-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: <http://www.ms.gov.br>. Acesso em: 16 maio 2021 (Adaptação).\end{flushright}
+
+Um artista natural do Mato Grosso do Sul foi convidado para construir um painel com a bandeira de seu estado usando azulejos. Para isso, ele marcou os ângulos M e S indicados na imagem para realizar os cortes corretos nos azulejos.
+
+A relação que o artista encontrou ao calcular os ângulos indicados é a de que eles são
+
+\begin{enumerate}[label=\Alph*)]
+  \item complementares por serem colaterais externos.
+  \item complementares por serem alternos internos.
+  \item suplementares por serem colaterais internos.
+  \item suplementares por serem alternos externos.
+  \item suplementares por serem correspondentes.
+\end{enumerate}
+\label{qe67}
+\end{blocoquestao}
+% ===== Questão 68 - [Bernoulli/07/2021] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q163/07/2021]}}\label{qs68}
+Em uma academia, na esteira de caminhada, podem ser reguladas tanto a inclinação da base quanto a do apoio para as mãos. A esteira se encontrava inicialmente na posição I (sendo o apoio para as mãos paralelo à base), e após as regulagens feitas por um usuário, passou para a posição II. Os ângulos dessas posições, entre a base da esteira e a parte inferior da estrutura, e entre o apoio para as mãos e a parte superior da estrutura, além do ângulo de inclinação da base, estão indicados na figura a seguir.
+
+\begin{center}
+  \includegraphics[width=10cm]{figuras/Bernoulli-07-2021-q163-enunciado.png}
+\end{center}
+
+Conforme indicado, o usuário adotou uma inclinação de 8° para a base e girou o apoio para as mãos 10° no sentido anti-horário, ampliando o ângulo entre a parte superior e o apoio para as mãos para 40°, sendo mantido o ângulo entre a base e a parte inferior. Com essas mudanças, ângulo x entre as partes superior e inferior da estrutura na posição I foi alterado para y na posição II.
+
+Com base nessas informações, a medida do ângulo y entre as partes superior e inferior da estrutura da esteira na posição II é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 82°.
+  \item 92°.
+  \item 100°.
+  \item 108°.
+  \item 118°.
+\end{enumerate}
+\label{qe68}
+\end{blocoquestao}
+% ===== Questão 69 - [Bernoulli/Extra/2021] - Questão 139 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q139/Extra/2021]}}\label{qs69}
+Um grupo de artesãos confecciona vários modelos de toalhas para vender. Para um determinado pedido, todas as toalhas terão o mesmo bordado, as letras WI. Para estabelecer um padrão, o responsável pelo pedido enviou para os artesãos o desenho do símbolo com a especificação de alguns ângulos que deveriam ser considerados para o bordado, conforme a imagem a seguir.
+
+\begin{center}
+  \includegraphics[width=7cm]{figuras/Bernoulli-Extra-2021-q139-enunciado.png}
+\end{center}
+
+No desenho enviado pelo responsável, $\overline{AB}\,/\!/\,\overline{CD}$, $\overline{BC}\,/\!/\,\overline{DE}$ e os segmentos $\overline{EF}$ e $\overline{GH}$ são horizontais e paralelos entre si.
+
+Para que o bordado seja feito de acordo com o desenho, a medida x do ângulo $D\hat{E}F$ deve ser
+
+\begin{enumerate}[label=\Alph*)]
+  \item 110°.
+  \item 130°.
+  \item 140°.
+  \item 160°.
+  \item 170°.
+\end{enumerate}
+\label{qe69}
+\end{blocoquestao}
+% ===== Questão 70 - [Bernoulli/Extra/2021] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q179/Extra/2021]}}\label{qs70}
+Um pintor, para criar efeitos de profundidade em sua pintura, desenhou um esboço, conforme ilustrado a seguir, em que $\overline{ED}\,/\!/\,\overline{FC}\,/\!/\,\overline{AB}$, A, F e D estão alinhados, $E\hat{A}B=76°$ e $D\hat{F}C=63°$.
+
+\begin{center}
+  \includegraphics[width=6.5cm]{figuras/Bernoulli-Extra-2021-q179-enunciado.png}
+\end{center}
+
+Para especificar, em seu esboço, quais áreas seriam pintadas para gerar o efeito de profundidade, foi necessário calcular o valor do ângulo $E\hat{A}D=x$, que, em grau, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 76.
+  \item 63.
+  \item 41.
+  \item 14.
+  \item 13.
+\end{enumerate}
+\label{qe70}
+\end{blocoquestao}
+% ===== Questão 71 - [Poliedro/02/2021] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q163/02/2021]}}\label{qs71}
+Uma exposição artística oferece ao público uma experiência em um circuito fechado no qual os visitantes percorrem, sequencialmente, seis corredores contendo obras de arte expostas nas paredes. A figura representa o circuito percorrido por um visitante, que entra pelo portão A, percorre o corredor em direção ao portão B, em seguida percorre outro corredor até o portão C, e assim sucessivamente, até o portão F. Ao passar pelo portão F, o visitante percorre o último corredor, em direção ao portão A, onde também fica a saída da exposição.
+
+\begin{center}
+  \includegraphics[width=6.5cm]{figuras/Poliedro-02-2021-q163-enunciado.png}
+\end{center}
+
+Considere que todos os corredores do circuito são retilíneos e que os corredores $\overline{BC}$ e $\overline{DE}$ são paralelos, assim como os corredores $\overline{AB}$ e $\overline{EF}$.
+
+O menor ângulo formado entre os corredores $\overline{AB}$ e $\overline{BC}$, indicado por $\alpha$, mede
+
+\begin{enumerate}[label=\Alph*)]
+  \item 45°.
+  \item 50°.
+  \item 55°.
+  \item 60°.
+  \item 65°.
+\end{enumerate}
+\label{qe71}
+\end{blocoquestao}
+% ===== Questão 72 - [Poliedro/03/2021] - Questão 151 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q151/03/2021]}}\label{qs72}
+Determinado setor de um jardim botânico apresenta três canteiros de flores representados, na figura a seguir, pelos polígonos ABC, CDEF e FGH. Já os segmentos que determinam esses polígonos correspondem aos locais de circulação das pessoas nesse setor.
+
+\begin{center}
+  \includegraphics[width=5.5cm]{figuras/Poliedro-03-2021-q151-enunciado.png}
+\end{center}
+
+Sabe-se que $\overline{AC}$ é paralelo a $\overline{GH}$ e que $\overline{AB}$ é paralelo a $\overline{GE}$. Além disso, AB = BC, GF = GH e med($C\hat{D}F$) = 75°.
+
+Qual é a medida, em grau, do ângulo $C\hat{E}F$?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 30
+  \item 45
+  \item 60
+  \item 75
+  \item 90
+\end{enumerate}
+\label{qe72}
+\end{blocoquestao}
+% ===== Questão 73 - [Somos/05/2021] - Questão 165 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q165/05/2021]}}\label{qs73}
+Uma pessoa perdida em meio a uma mata utilizou uma bússola para se orientar. Entretanto, manuseou a engrenagem do objeto de forma incorreta, conforme mostram as imagens.
+
+\begin{center}
+  \includegraphics[width=8cm]{figuras/Somos-05-2021-q165-enunciado.png}
+\end{center}
+
+Em relação à sua posição correta, qual o ângulo essa pessoa deveria girar a engrenagem da bússola para corrigir o problema?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 22{,}5º em sentido anti-horário.
+  \item 22{,}5º em sentido horário.
+  \item 67{,}5º em sentido anti-horário.
+  \item 67{,}5º em sentido horário.
+  \item 90º em sentido horário.
+\end{enumerate}
+\label{qe73}
+\end{blocoquestao}
+% ===== Questão 74 - [SAS/01/2021] - Questão 162 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q162/01/2021]}}\label{qs74}
+Uma exposição de arte oferece ao público uma experiência em um circuito fechado no qual os visitantes percorrem, sequencialmente, seis corredores contendo obras de arte expostas nas paredes. A figura representa o circuito percorrido por um desses visitantes, que entra pelo portão A, percorrendo o corredor em direção ao portão B, em seguida, percorrendo outro corredor até o portão C e, assim, sucessivamente, até o portão F. Ao passar pelo portão F, percorre-se um corredor de volta ao portão A, onde também fica a saída da exposição.
+
+\begin{center}
+  \includegraphics[width=7cm]{figuras/SAS-01-2021-q162-enunciado.png}
+\end{center}
+
+Considere que todos os corredores do circuito são retilíneos, sendo os corredores $\overline{BC}$ e $\overline{DE}$ paralelos, assim como os corredores $\overline{AB}$ e $\overline{EF}$.
+
+O menor ângulo formado entre os corredores $\overline{AB}$ e $\overline{BC}$, indicado por $\alpha$, mede
+
+\begin{enumerate}[label=\Alph*)]
+  \item 45°.
+  \item 50°.
+  \item 55°.
+  \item 60°.
+  \item 65°.
+\end{enumerate}
+\label{qe74}
+\end{blocoquestao}
+% ===== Questão 75 - [SAS/01/2021] - Questão 172 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q172/01/2021]}}\label{qs75}
+Nas tubulações de caldeirarias, é comum se encontrar curvas de gomos. Essas peças fazem parte dos principais elementos das tubulações e são projetadas para alterar a direção delas. Para construí-las, são utilizados vários segmentos justapostos adequadamente para gerar a mudança de direção no ângulo desejado. A figura a seguir representa o corte longitudinal de uma curva com cinco gomos.
+
+\begin{center}
+  \includegraphics[width=5.5cm]{figuras/SAS-01-2021-q172-enunciado.png}
+\end{center}
+
+Considerando que a direção do gomo 1 e a do gomo 5 são paralelas entre si, a relação entre os ângulos $\alpha$, $\beta$, $\theta$ e $\varphi$ é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\alpha+\varphi=\beta+\theta$
+  \item $\alpha=\beta+\theta+\varphi$
+  \item $\alpha+\beta+\theta+\varphi=180°$
+  \item $\alpha+\beta+\theta+\varphi=360°$
+  \item $\alpha+\beta+\theta+\varphi=540°$
+\end{enumerate}
+\label{qe75}
+\end{blocoquestao}
+% ===== Questão 76 - [Bernoulli/03/2020] - Questão 161 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q161/03/2020]}}\label{qs76}
+Em um \textit{shopping center} de quatro andares, está sendo planejada a instalação de três novas escadas rolantes. Sabe-se que os pés-direitos (alturas) do térreo e do 3º andar são maiores do que os pés-direitos dos demais andares. Além disso, as alturas do 1º e do 2º andares são iguais.
+
+A área reservada para as escadas está ilustrada na figura.
+
+\begin{center}
+  \includegraphics[width=0.3\linewidth]{figuras/Bernoulli-03-2020-q161-enunciado.png}
+\end{center}
+
+Sabendo que todas as escadas possuem a mesma inclinação em relação ao piso de cada andar, o desenho que melhor expressa o projeto de instalação dessas escadas é:
+
+\begin{center}
+\textbf{A)} \includegraphics[height=3.2cm]{figuras/Bernoulli-03-2020-q161-alternativaA.png} \hspace{0.3cm}
+\textbf{B)} \includegraphics[height=3.2cm]{figuras/Bernoulli-03-2020-q161-alternativaB.png} \hspace{0.3cm}
+\textbf{C)} \includegraphics[height=3.2cm]{figuras/Bernoulli-03-2020-q161-alternativaC.png} \hspace{0.3cm}
+\textbf{D)} \includegraphics[height=3.2cm]{figuras/Bernoulli-03-2020-q161-alternativaD.png} \hspace{0.3cm}
+\textbf{E)} \includegraphics[height=3.2cm]{figuras/Bernoulli-03-2020-q161-alternativaE.png}
+\end{center}
+\label{qe76}
+\end{blocoquestao}
+% ===== Questão 77 - [Bernoulli/03/2020] - Questão 164 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q164/03/2020]}}\label{qs77}
+A escalada é uma atividade física na qual a pessoa sobe em muros, inclinados ou não, se sustentando em apoios fixados neles. De forma simplificada, os muros para a prática de escalada podem ser classificados segundo sua inclinação em relação à parede na qual estão instalados, de 0° a 90°, conforme mostra a tabela.
+
+\begin{center}
+{\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|
+>{\centering\arraybackslash}m{0.15\linewidth}|
+>{\centering\arraybackslash}m{0.15\linewidth}|
+>{\centering\arraybackslash}m{0.55\linewidth}|}
+\hline
+\textbf{Tipo} & \textbf{Ângulo} & \textbf{Denominação} \\ \hline
+1 & 0° a 15° & Muro vertical, ideal para iniciantes. \\ \hline
+2 & 16° a 30° & Muro levemente negativo, inclinação comum às rochas. \\ \hline
+3 & 31° a 45° & Muro negativo agressivo, favorece a força física, mas não os pés. \\ \hline
+4 & 46° a 60° & Muro com negativo bem forte, voltado para atletas experientes. \\ \hline
+5 & 61° a 90° & Muro praticamente horizontal, exige bastante força física. \\ \hline
+\end{tabular}}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https://blogdescalada.com. Acesso em: 10 dez. 2019 (Adaptação).\end{flushright}
+
+Um dos muros de escalada presentes em uma academia está representado na figura.
+
+\begin{center}
+  \includegraphics[width=0.3\linewidth]{figuras/Bernoulli-03-2020-q164-enunciado.png}
+\end{center}
+
+Com base nessas informações, esse muro é do tipo
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 2.
+  \item 3.
+  \item 4.
+  \item 5.
+\end{enumerate}
+\label{qe77}
+\end{blocoquestao}
+% ===== Questão 78 - [Bernoulli/04/2020] - Questão 152 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q152/04/2020]}}\label{qs78}
+Dois amigos estão jogando bilhar e decidem explorar novas ``variantes'' do jogo. Ambos baterão em bolas distintas (bola I e bola II) simultaneamente, esperando que elas se choquem. A figura a seguir representa a jogada a ser executada pelos amigos.
+
+\begin{center}
+  \includegraphics[width=0.45\linewidth]{figuras/Bernoulli-04-2020-q152-enunciado.png}
+\end{center}
+
+Considere que a mesa de sinuca, representada por ABCD, tem formato retangular, de modo que os ângulos $\hat{A}$, $\hat{B}$, $\hat{C}$ e $\hat{D}$ são retos e $\overline{AB}\parallel\overline{CD}\parallel\overline{NF}$ e $\overline{AC}\parallel\overline{BD}$.
+
+As trajetórias das bolas estão indicadas pela linha contínua (bola I) e pela linha tracejada (bola II), e estas devem encontrar-se no ponto F.
+
+Sabendo que os ângulos $A\hat{E}M$ e $B\hat{E}F$ são congruentes, o ângulo x formado pelas bolas no momento do encontro, caso a jogada dê certo, vale:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 120°
+  \item 130°
+  \item 140°
+  \item 150°
+  \item 160°
+\end{enumerate}
+\label{qe78}
+\end{blocoquestao}
+% ===== Questão 79 - [Bernoulli/05/2020] - Questão 144 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q144/05/2020]}}\label{qs79}
+Para a construção de origamis, em muitos casos são utilizadas estruturas simétricas, que devem obedecer às angulações definidas no processo de criação. As figuras a seguir representam parte da construção de um origami, constituída por duas partes de dobraduras.
+
+\begin{center}
+  \includegraphics[width=0.55\linewidth]{figuras/Bernoulli-05-2020-q144-enunciado.png}
+\end{center}
+
+Para a confecção da peça, o criador da dobradura determina o ângulo $A\hat{B}C$, cuja medida, em graus, é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 105
+  \item 107{,}5
+  \item 110
+  \item 112{,}5
+  \item 115
+\end{enumerate}
+\label{qe79}
+\end{blocoquestao}
+% ===== Questão 80 - [Bernoulli/05/2020] - Questão 156 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q156/05/2020]}}\label{qs80}
+Na confecção de uma estante de madeira, foram agrupadas várias peças de um único formato, conforme a figura. O encaixe perfeito dessas peças forma um dodecaedro regular.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/Bernoulli-05-2020-q156-enunciado.png}
+\end{center}
+
+O responsável pelo projeto calculou as medidas dos ângulos A, B, C e D, em graus, com base nas propriedades apresentadas na tabela.
+\begin{center}
+\begin{tabular}{|p{12cm}|}
+\hline
+\multicolumn{1}{|c|}{\textbf{Propriedades}} \\ \hline
+\centering\arraybackslash A medida do ângulo B é 30° maior do que a medida do ângulo A. \\ \hline
+\centering\arraybackslash A soma das medidas dos ângulos A e B é 210°. \\ \hline
+\centering\arraybackslash Os ângulos B e C são suplementares. \\ \hline
+\end{tabular}
+\end{center}
+
+O valor encontrado pelo responsável do projeto para a medida do ângulo C foi de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 30°.
+  \item 45°.
+  \item 60°.
+  \item 90°.
+  \item 120°.
+\end{enumerate}
+\label{qe80}
+\end{blocoquestao}
+% ===== Questão 81 - [Bernoulli/05/2020] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q168/05/2020]}}\label{qs81}
+Para irrigar uma área quadrada de sua plantação, um agricultor a dividiu em três regiões, instalando os irrigadores conforme a imagem.
+
+\begin{center}
+  \includegraphics[width=0.4\linewidth]{figuras/Bernoulli-05-2020-q168-enunciado.png}
+\end{center}
+
+Sabe-se que, para que toda a plantação fosse irrigada, o agricultor instalou os irrigadores de maneira que os ângulos A1, A2 e A3 fossem congruentes.
+
+Desse modo, a medida do ângulo A1 é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 15º.
+  \item 30º.
+  \item 45º.
+  \item 60º.
+  \item 90º.
+\end{enumerate}
+\label{qe81}
+\end{blocoquestao}
+% ===== Questão 82 - [Bernoulli/06/2020] - Questão 138 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q138/06/2020]}}\label{qs82}
+Uma ponte levadiça possui dois trechos de comprimentos diferentes, conforme a imagem. Quando um navio mais alto do que a ponte se aproxima, a parte da esquerda (trecho A) e a parte da direita (trecho B) rotacionam em sentido anti-horário e horário, respectivamente, possibilitando a passagem do navio.
+
+\begin{center}
+  \includegraphics[width=0.55\linewidth]{figuras/Bernoulli-06-2020-q138-enunciado.png}
+\end{center}
+
+Ao avistar um navio se aproximando, o operador da ponte acionou sua abertura 5 minutos antes de o navio atravessar por baixo dela, sabendo que esse era o tempo necessário para a ponte abrir o suficiente para o navio passar.
+
+Sabe-se que o trecho A rotaciona a uma velocidade angular de 9° por minuto e o trecho B rotaciona a uma velocidade angular de 6° por minuto, em torno de seus eixos de fixação.
+
+A posição em que a estrutura da ponte estava quando o navio iniciou sua passagem por ela, ou seja, 5 minutos depois de ser acionada, é representada pela figura:
+
+\begin{center}
+\begin{tabular}{ccc}
+\textbf{A)} \includegraphics[height=1.9cm]{figuras/Bernoulli-06-2020-q138-alternativaA.png} & \textbf{B)} \includegraphics[height=1.9cm]{figuras/Bernoulli-06-2020-q138-alternativaB.png} & \textbf{C)} \includegraphics[height=1.9cm]{figuras/Bernoulli-06-2020-q138-alternativaC.png} \\[1.2em]
+\textbf{D)} \includegraphics[height=1.9cm]{figuras/Bernoulli-06-2020-q138-alternativaD.png} & \textbf{E)} \includegraphics[height=1.9cm]{figuras/Bernoulli-06-2020-q138-alternativaE.png} & 
+\end{tabular}
+\end{center}
+\label{qe82}
+\end{blocoquestao}
+% ===== Questão 83 - [Bernoulli/06/2020] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q142/06/2020]}}\label{qs83}
+O sistema de segurança do cofre de uma empresa é composto por um painel com duas circunferências concêntricas que podem girar no sentido horário ou no sentido anti-horário. A circunferência de maior raio gira apenas em sentido anti-horário para representar os algarismos de 0 a 9. A circunferência de menor raio gira somente em sentido horário para representar as letras R, S, T, V e X. Os algarismos e as letras estão fixados em uma estrutura atrás do painel e não giram quando as circunferências giram.
+
+A figura a seguir apresenta esse painel em sua configuração inicial.
+
+\begin{center}
+  \includegraphics[width=0.35\linewidth]{figuras/Bernoulli-06-2020-q142-enunciado.png}
+\end{center}
+
+Para abrir esse cofre, a senha segue a seguinte sequência:
+\begin{enumerate}[label=\Roman*.]
+  \item Girar 144° no sentido horário;
+  \item Girar 72° no sentido anti-horário;
+  \item Girar 216° no sentido horário;
+  \item Girar 144° no sentido anti-horário.
+\end{enumerate}
+Sabe-se que os algarismos e as letras estão igualmente distribuídos nas respectivas circunferências que os representam, além disso, após um giro, a circunferência que sofreu o giro volta à configuração inicial, vista na figura.
+
+Dessa maneira, a senha que abre o cofre, na ordem dada pela sequência, é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4S6T
+  \item T2V4
+  \item X4T6
+  \item 6X4V
+  \item V2T4
+\end{enumerate}
+\label{qe83}
+\end{blocoquestao}
+% ===== Questão 84 - [Bernoulli/07/2020] - Questão 166 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q166/07/2020]}}\label{qs84}
+Uma estrutura para fazer um arco de flechas está sendo estudada para verificar qual modelo proporciona um melhor desempenho no lançamento. Os modelos apresentados estão descritos a seguir:
+
+\begin{center}
+  \includegraphics[width=0.6\linewidth]{figuras/Bernoulli-07-2020-q166-enunciado.png}
+\end{center}
+
+Foi apresentada também a classificação de cada ângulo para que os testes possam ser feitos dentro das medidas necessárias.
+
+A descrição do ângulo obtuso é igual a:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 90°
+  \item 0° $< \alpha <$ 90°
+  \item 90° $< \alpha <$ 180°
+  \item 0° $< \alpha <$ 180°
+  \item 180°
+\end{enumerate}
+\label{qe84}
+\end{blocoquestao}
+% ===== Questão 85 - [Bernoulli/08/2020] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q179/08/2020]}}\label{qs85}
+Para um jogo de corrida de carrinhos controlados por controle remoto, será construída uma pista com duas retas paralelas representadas pelos segmentos AB e EF, e três retas transversais representadas por BC, CD e DE, conforme a figura a seguir:
+
+\begin{center}
+  \includegraphics[width=0.45\linewidth]{figuras/Bernoulli-08-2020-q179-enunciado.png}
+\end{center}
+
+Após alguns testes, os criadores da pista determinaram a medida de x, que é o ângulo mínimo necessário para que os carrinhos que disputaram a corrida consigam fazer a mudança de pista sem que fiquem presos nas curvas.
+
+A medida do ângulo $x$ é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 14°.
+  \item 15°.
+  \item 17°.
+  \item 24°.
+  \item 38°.
+\end{enumerate}
+\label{qe85}
+\end{blocoquestao}
+% ===== Questão 86 - [Bernoulli/Extra I/2020] - Questão 172 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q172/Extra I/2020]}}\label{qs86}
+Uma pessoa fará quatro cercas lineares para dividir alguns setores da sua fazenda. A cerca, denominada \textbf{r}, será paralela à cerca \textbf{s}. Concorrente à cerca \textbf{r} passará a cerca \textbf{t}, que se encontra em \textbf{A} com outra cerca \textbf{p}, que, por sua vez, é concorrente à cerca \textbf{s}, conforme a imagem a seguir. O menor ângulo formado em \textbf{A} mede 56°.
+
+\begin{center}
+  \includegraphics[width=0.4\linewidth]{figuras/Bernoulli-Extra-I-2020-q172-enunciado.png}
+\end{center}
+
+Sabendo que o menor ângulo das cercas \textbf{t} e \textbf{p}, em relação a \textbf{r} e \textbf{s}, respectivamente, é igual, então o complemento do menor ângulo formado pelas cercas \textbf{r} e \textbf{t} é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 28°.
+  \item 34°.
+  \item 62°.
+  \item 124°.
+  \item 152°.
+\end{enumerate}
+\label{qe86}
+\end{blocoquestao}
+% ===== Questão 87 - [Bernoulli/Extra I/2020] - Questão 174 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q174/Extra I/2020]}}\label{qs87}
+Sobre uma estrada, há um viaduto que passa por cima dos dois lados da via, conforme a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=0.4\linewidth]{figuras/Bernoulli-Extra-I-2020-q174-enunciado.png}
+\end{center}
+
+Para a reforma do viaduto de maneira que a estrutura dele não se alterasse, a concessionária responsável precisou encontrar os ângulos formados entre as vias e o viaduto.
+
+De acordo com a figura, o ângulo x encontrado pela concessionária mede
+
+\begin{enumerate}[label=\Alph*)]
+  \item 30°.
+  \item 45°.
+  \item 60°.
+  \item 90°.
+  \item 135°.
+\end{enumerate}
+\label{qe87}
+\end{blocoquestao}
+% ===== Questão 88 - [Bernoulli/Extra II/2020] - Questão 146 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q146/Extra II/2020]}}\label{qs88}
+Em uma área de \textit{camping}, após um período de chuvas fortes, uma trilha que levava até o alto de uma cachoeira foi totalmente destruída. Para refazer a trilha, uma equipe técnica precisou desenhar o mapa da área para propor melhorias no local. O esquema a seguir foi elaborado com segmentos de reta para ajudar na base dos estudos.
+
+\begin{center}
+  \includegraphics[width=0.4\linewidth]{figuras/Bernoulli-Extra-II-2020-q146-enunciado.png}
+\end{center}
+
+Analisando o esquema, um técnico disse que a inclinação do caminho que vai do monte ao abrigo e a inclinação do caminho que vai da cachoeira ao rio são iguais, isto é, esses caminhos são paralelos, e que a trilha que vai do abrigo até o caminho que leva à cachoeira é paralela ao rio que corre abaixo do local.
+
+Para a identificação dos ângulos, foi assinalado, por outro técnico, que o caminho da cachoeira ao rio forma um maior ângulo de $3x+5$ graus, já o menor ângulo entre o caminho do monte ao abrigo mede $2x$ graus.
+
+O maior ângulo formado entre a trilha que deve ser reconstruída e o caminho até a cachoeira é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 35°.
+  \item 70°.
+  \item 105°.
+  \item 110°.
+  \item 180°.
+\end{enumerate}
+\label{qe88}
+\end{blocoquestao}
+% ===== Questão 89 - [Bernoulli/Extra II/2020] - Questão 176 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q176/Extra II/2020]}}\label{qs89}
+Em 2015, a Boeing apresentou um vídeo em que um Boeing 787-9 faz uma performance espetacular, o que levou a imprensa a noticiar que o avião havia decolado verticalmente. Porém, um ângulo de decolagem de 90° só é possível em um foguete ou um caça. Em uma decolagem normal de um avião, o ângulo varia de 12° a 20°.
+
+\begin{flushright}\footnotesize Disponível em: www.avioesemusicas.com. Acesso em: 14 jul. 2020 (Adaptação).\end{flushright}
+
+Considerando que o ângulo de decolagem que o Boeing 787-9 fez na performance em 2015 foi o triplo do menor ângulo em uma decolagem normal, a diferença entre o ângulo que o avião fez e o ângulo que a imprensa noticiou foi de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 30°.
+  \item 36°.
+  \item 50°.
+  \item 54°.
+  \item 58°.
+\end{enumerate}
+\label{qe89}
+\end{blocoquestao}
+% ===== Questão 90 - [Poliedro/Digital 01/2020] - Questão 35 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q35/Digital 01/2020]}}\label{qs90}
+Uma folha de papel retangular foi dobrada conforme a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/Poliedro-Digital-01-2020-q35-enunciado.png}
+\end{center}
+
+Qual a soma dos ângulos indicados na imagem?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 60°
+  \item 75°
+  \item 90°
+  \item 108°
+  \item 144°
+\end{enumerate}
+\label{qe90}
+\end{blocoquestao}
+% ===== Questão 91 - [Poliedro/Digital 02/2020] - Questão 86 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q86/Digital 02/2020]}}\label{qs91}
+Um radar detectou um objeto na posição NO, se comparada com as posições da rosa dos ventos, conforme ilustra a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=0.75\linewidth]{figuras/Poliedro-Digital-02-2020-q86-enunciado.png}
+\end{center}
+
+O objeto se movimentou durante certo tempo, mantendo uma trajetória circular de raio constante. A partir da posição indicada no radar, o primeiro movimento se deu 150° no sentido horário; o segundo, 270° no sentido anti-horário; o terceiro, 10° no sentido horário; o quarto, 160° no sentido anti-horário; e, no quinto movimento, retornou para a sua posição inicial pelo percurso mais curto.
+
+O movimento que o objeto fez da posição final do quarto movimento para a posição final do quinto movimento se deu em
+
+\begin{enumerate}[label=\Alph*)]
+  \item 90° no sentido anti-horário.
+  \item 90° no sentido horário.
+  \item 130° no sentido horário.
+  \item 130° no sentido anti-horário.
+  \item 270° no sentido anti-horário.
+\end{enumerate}
+\label{qe91}
+\end{blocoquestao}
+% ===== Questão 92 - [Poliedro/Digital 05/2020] - Questão 162 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q162/Digital 05/2020]}}\label{qs92}
+Um motorista estaciona seu carro com o auxílio da câmera de ré do veículo, utilizando como guia um obstáculo próximo. A imagem mostra os pontos que correspondem aos limites do ângulo de visão da câmera à direita e à esquerda do carro; o obstáculo está posicionado sobre a bissetriz do ângulo de visão da câmera.
+
+\begin{center}
+  \includegraphics[width=0.55\linewidth]{figuras/Poliedro-Digital-05-2020-q162-enunciado.png}
+\end{center}
+
+Considere que o ângulo agudo formado entre o ponto D, a câmera e o obstáculo é dado pela expressão $\dfrac{x}{5}+63^\circ$ e que o ângulo agudo formado entre o ponto E, a câmera e o obstáculo é dado pela expressão $\dfrac{x}{17}+75^\circ$.
+
+O ângulo de visão da câmera de ré do veículo mede
+
+\begin{enumerate}[label=\Alph*)]
+  \item 80°.
+  \item 85°.
+  \item 138°.
+  \item 160°.
+  \item 170°.
+\end{enumerate}
+\label{qe92}
+\end{blocoquestao}
+% ===== Questão 93 - [SAS/01/2020] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q136/01/2020]}}\label{qs93}
+A imagem a seguir esquematiza a execução completa de um salto ornamental realizado com perfeição.
+
+\begin{center}
+  \includegraphics[width=0.22\linewidth]{figuras/SAS-01-2020-q136-enunciado.png}
+\end{center}
+
+Uma atleta que executa o salto conforme a imagem realiza movimentos giratórios que totalizam
+
+\begin{enumerate}[label=\Alph*)]
+  \item 180°.
+  \item 270°.
+  \item 360°.
+  \item 540°.
+  \item 720°.
+\end{enumerate}
+\label{qe93}
+\end{blocoquestao}
+% ===== Questão 94 - [Bernoulli/02/2019] - Questão 147 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q147/02/2019]}}\label{qs94}
+Para a produção de uma grade para uma janela com molde quadrado, um artesão está utilizando o seguinte padrão:
+
+\begin{center}
+  \includegraphics[width=0.3\linewidth]{figuras/Bernoulli-02-2019-q147-enunciado.png}
+\end{center}
+
+Para determinar o ângulo $x$ na imagem, ele realizou alguns cálculos, encontrando um valor, em graus, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 50.
+  \item 60.
+  \item 70.
+  \item 80.
+  \item 90.
+\end{enumerate}
+\label{qe94}
+\end{blocoquestao}
+% ===== Questão 95 - [Bernoulli/02/2019] - Questão 166 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q166/02/2019]}}\label{qs95}
+Considere a imagem a seguir, que representa a projeção horizontal de uma rampa de acesso a um tobogã em certo parque aquático.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/Bernoulli-02-2019-q166-enunciado.png}
+\end{center}
+
+Na linha poligonal ABCDEFG, tem-se:
+\begin{itemize}
+  \item BC // EF (ambos paralelos à horizontal);
+  \item AB // CD e ED // FG;
+  \item Inclinação de AB com a horizontal = 30°;
+  \item Inclinação de FG com a horizontal = 25°.
+\end{itemize}
+
+De acordo com as informações, a medida, em graus, do ângulo agudo $E\hat{D}C$ é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 25.
+  \item 30.
+  \item 50.
+  \item 55.
+  \item 60.
+\end{enumerate}
+\label{qe95}
+\end{blocoquestao}
+% ===== Questão 96 - [Bernoulli/02/2019] - Questão 178 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q178/02/2019]}}\label{qs96}
+Um jardineiro comprou uma nova tesoura de jardinagem, cujo modelo simplificado pode ser mostrado a seguir:
+
+\begin{center}
+  \includegraphics[width=0.15\linewidth]{figuras/Bernoulli-02-2019-q178-enunciado.png}
+\end{center}
+
+Na embalagem, havia a informação de que, para o melhor funcionamento da tesoura para o corte de um tipo específico de planta com o caule mais duro, o ângulo $\alpha$ não devia superar dois sétimos de seu suplemento.
+
+Dessa forma, para o corte do tipo de planta especificado na embalagem, garantindo o melhor funcionamento da tesoura, o maior valor, em graus, para o ângulo $\alpha$ é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 20.
+  \item 30.
+  \item 40.
+  \item 50.
+  \item 60.
+\end{enumerate}
+\label{qe96}
+\end{blocoquestao}
+% ===== Questão 97 - [Bernoulli/03/2019] - Questão 160 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q160/03/2019]}}\label{qs97}
+Na construção de uma luminária, os ângulos dispostos no suporte são calculados para facilitar o corte dos materiais, como exposto na ilustração a seguir:
+
+\begin{center}
+  \includegraphics[height=4.5cm]{figuras/Bernoulli-03-2019-q160-enunciado1.png}\hspace{1cm}\includegraphics[height=4.5cm]{figuras/Bernoulli-03-2019-q160-enunciado2.png}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: <https://br.pinterest.com>. Acesso em: 09 jan. 2019 (Adaptação).\end{flushright}
+
+No projeto, a razão entre as medidas dos ângulos $x$ e $y$, nessa ordem, é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{143}{53}$
+  \item $\dfrac{131}{51}$
+  \item $\dfrac{100}{50}$
+  \item $\dfrac{51}{131}$
+  \item $\dfrac{13}{50}$
+\end{enumerate}
+\label{qe97}
+\end{blocoquestao}
+% ===== Questão 98 - [Bernoulli/03/2019] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q177/03/2019]}}\label{qs98}
+Na confecção de maquetes de pontes, pode-se usar vários materiais e formatos, com estruturas rígidas ou flexíveis. A ilustração apresenta a estrutura simplificada de uma ponte com laterais rígidas. As hastes $\overline{A_1B_1}$, $\overline{A_2B_2}$, $\overline{A_3B_3}$ e $\overline{A_4B_4}$ são perpendiculares à base $\overline{C_1C_2}$, $A_3A_4 = A_4B_4$, $\overline{A_1B_2} \parallel \overline{A_2B_3} \parallel \overline{A_3B_4}$, e a medida do ângulo $A_4\widehat{C_1}B_4 = 20^\circ$.
+
+\begin{center}
+  \includegraphics[width=0.95\linewidth]{figuras/Bernoulli-03-2019-q177-enunciado.png}
+\end{center}
+
+No projeto da maquete, a medida do ângulo $A_1\widehat{B_2}A_2$, em graus, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 35.
+  \item 32.
+  \item 30.
+  \item 28.
+  \item 25.
+\end{enumerate}
+\label{qe98}
+\end{blocoquestao}
+% ===== Questão 99 - [Bernoulli/04/2019] - Questão 164 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q164/04/2019]}}\label{qs99}
+O levantamento topográfico determina a posição relativa de pontos na superfície do relevo de uma porção de terra. O estudo de um terreno plano mostrou a seguinte angulação de direções paralelas e transversais:
+
+\begin{center}
+  \includegraphics[width=0.4\linewidth]{figuras/Bernoulli-04-2019-q164-enunciado.png}
+\end{center}
+
+Nessas condições, os ângulos complementar e suplementar de $\alpha$, respectivamente, valem
+
+\begin{enumerate}[label=\Alph*)]
+  \item 30° e 120°.
+  \item 30° e 150°.
+  \item 60° e 120°.
+  \item 60° e 150°.
+  \item 80° e 170°.
+\end{enumerate}
+\label{qe99}
+\end{blocoquestao}
+% ===== Questão 100 - [SAS/02/2019] - Questão 144 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q144/02/2019]}}\label{qs100}
+Uma pessoa instalou um poste onde colocará uma luminária para melhorar a iluminação de parte do terreno de sua chácara. O poste foi fixado e será sustentado por dois cabos, $\overline{PA}$ e $\overline{PB}$.
+
+\begin{center}
+  \includegraphics[width=0.4\linewidth]{figuras/SAS-02-2019-q144-enunciado.png}
+\end{center}
+
+O ângulo $\alpha$ formado entre o chão e o cabo $\overline{PB}$ é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 15°.
+  \item 40°.
+  \item 65°.
+  \item 85°.
+  \item 90°.
+\end{enumerate}
+\label{qe100}
+\end{blocoquestao}
+% ===== Questão 101 - [Poliedro/02/2018] - Questão 46 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q46/02/2018]}}\label{qs101}
+Um piloto de rali foi desafiado a dirigir em um deserto, com auxílio de um mapa e uma bússola, para localizar um objeto que se encontra escondido em algum lugar distante do ponto de partida.
+
+Seguindo o mapa, o piloto partiu do ponto A e dirigiu em linha reta por 5 km, no sentido oeste-leste, até chegar a um ponto B. A seguir, ele virou 50° no sentido horário, percorreu mais 4 km em linha reta até o ponto C e virou um ângulo de medida $x$ no sentido anti-horário, percorrendo mais 5 km em linha reta até chegar ao destino, no ponto D.
+
+Considerando que o menor ângulo entre a direção da reta $\overleftrightarrow{DC}$ e a direção oeste-leste mede 30°, sabe-se que
+
+\begin{enumerate}[label=\Alph*)]
+  \item $x = 20$°
+  \item $x = 30$°
+  \item $x = 80$°
+  \item $x = 90$°
+  \item $x = 100$°
+\end{enumerate}
+\label{qe101}
+\end{blocoquestao}
+% ===== Questão 102 - [Poliedro/02/2018] - Questão 78 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q78/02/2018]}}\label{qs102}
+Uma câmera de vigilância posicionada na parede de um escritório conseguia monitorar uma área com uma visualização de ângulo de 166°. A empresa responsável pela segurança do local, incomodada com os pontos cegos desse modelo de câmera utilizado, resolveu substituí-lo por outro capaz de cobrir um ângulo 4\% maior.
+
+Desse modo, a nova câmera deveria cobrir um ângulo de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 166° 04' 00''.
+  \item 166° 40' 04''.
+  \item 166° 64' 00''.
+  \item 172° 38' 24''.
+  \item 172° 38' 40''.
+\end{enumerate}
+\label{qe102}
+\end{blocoquestao}
+% ===== Questão 103 - [Poliedro/02/2018] - Questão 81 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q81/02/2018]}}\label{qs103}
+Quatro cidades, A, B, C e D, equidistam da cidade O e estão localizadas em posições tais que os ângulos $A\hat{O}B$ e $A\hat{O}C$ possuem o lado $\overline{OA}$ em comum e que os ângulos $A\hat{O}C$ e $A\hat{O}D$ são adjacentes.
+
+Considerando que $A\hat{O}B = 40$°, $A\hat{O}C = 30$° e $A\hat{O}D = 10$°, a medida do ângulo $B\hat{O}D$ pode ser igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 20° ou 30°.
+  \item 30° ou 40°.
+  \item 20° ou 50°.
+  \item 30° ou 50°.
+  \item 40° ou 50°.
+\end{enumerate}
+\label{qe103}
+\end{blocoquestao}
+% ===== Questão 104 - [Poliedro/02/2018] - Questão 90 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q90/02/2018]}}\label{qs104}
+Uma caixinha circular possui cinco compartimentos, conforme ilustrado a seguir:
+
+\begin{center}
+  \includegraphics[width=0.25\linewidth]{figuras/Poliedro-02-2018-q90-enunciado.png}
+\end{center}
+
+Sabe-se que as semirretas $\overrightarrow{OB}$ e $\overrightarrow{OD}$ são, respectivamente, as bissetrizes dos ângulos $A\hat{O}C$ e $C\hat{O}E$, bem como que $B\hat{O}D = 97{,}5$°. Desse modo, a menor medida do ângulo convexo $A\hat{O}E$ é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 135{,}00°.
+  \item 150{,}00°.
+  \item 165{,}00°.
+  \item 172{,}50°.
+  \item 195{,}00°.
+\end{enumerate}
+\label{qe104}
+\end{blocoquestao}
+% ===== Questão 105 - [Poliedro/03/2018] - Questão 48 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q48/03/2018]}}\label{qs105}
+Uma empresa de turismo atua entre as duas margens de um rio e oferece aos seus clientes três trajetos distintos de passeios de barco: AB (trajeto 1), AOC (trajeto 2) e AC (trajeto 3). Com essas três opções, essa empresa leva turistas para dois lugares distintos na outra margem (B e C) e ainda permite que os clientes optem por um trajeto com maior duração (AOC). Esses trajetos têm como origem o ponto A e estão representados na figura a seguir.
+
+\begin{center}
+  \includegraphics[width=0.45\linewidth]{figuras/Poliedro-03-2018-q48-enunciado.png}
+\end{center}
+
+Sabe-se que a distância percorrida no trajeto 1 é igual à distância entre os pontos B e C. Além disso, sabe-se que a primeira parte do trajeto 2, AO, está na bissetriz do menor ângulo formado pelos trajetos 1 e 3. Por fim, sabe-se que, na segunda parte do trajeto 2, OC, a embarcação segue pela bissetriz do menor ângulo formado pela margem de destino e o trajeto 3.
+
+Qual é o menor ângulo formado pelo trajeto 1 e a margem de destino dos passeios?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 20°
+  \item 30°
+  \item 60°
+  \item 90°
+  \item 120°
+\end{enumerate}
+\label{qe105}
+\end{blocoquestao}
+% ===== Questão 106 - [Poliedro/03/2018] - Questão 51 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q51/03/2018]}}\label{qs106}
+Em viagens aéreas, os aviões realizam diferentes rotas, dependendo de seu destino, a partir de um determinado aeroporto. O esquema a seguir representa as rotas de 5 viagens aéreas distintas, todas partindo do mesmo aeroporto.
+
+\begin{center}
+  \includegraphics[width=0.3\linewidth]{figuras/Poliedro-03-2018-q51-enunciado.png}
+\end{center}
+
+Considere que o menor ângulo entre as rotas C e E mede 45°, conforme o esquema anterior. O menor ângulo entre a rota B e a rota E é o dobro do menor ângulo entre a rota A e a rota C, e a rota B está na bissetriz do menor ângulo entre a rota A e a rota C.
+
+Qual é o menor ângulo entre as rotas A e C?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 15°
+  \item 25°
+  \item 30°
+  \item 35°
+  \item 60°
+\end{enumerate}
+\label{qe106}
+\end{blocoquestao}
+% ===== Questão 107 - [Poliedro/03/2018] - Questão 57 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q57/03/2018]}}\label{qs107}
+O norte-americano Nicholi Rogatkin, de 21 anos, realizou, pela primeira vez na história, um giro de 1,440 graus com uma bicicleta de montanha. Aconteceu no Red Bull District Ride 2017, em Nuremberg, na Alemanha, em um evento que contou com 9 atletas que desafiaram a gravidade em uma rampa de saída com 15 metros de altura [...].
+
+\begin{flushright}\footnotesize Disponível em: goo.gl/7GSWHS. Acesso em: 5 mar. 2018.\end{flushright}
+
+A quantidade de voltas completas realizada pelo jovem Nicholi Rogatkin é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 2.
+  \item 3.
+  \item 4.
+  \item 5.
+\end{enumerate}
+\label{qe107}
+\end{blocoquestao}
+% ===== Questão 108 - [Poliedro/03/2018] - Questão 69 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q69/03/2018]}}\label{qs108}
+Em uma tarde, enquanto observava o movimento dos ponteiros das horas e dos minutos de um relógio analógico comum, Nara calculou o instante em que, entre as 14 h e as 15 h, os ponteiros das horas e dos minutos iriam se encontrar. Durante o período em que os observava, ela acabou se distraindo brevemente e não viu os ponteiros se encontrarem; porém, no momento em que a garota voltou a olhar o relógio, notou que o menor ângulo entre eles era de 90°.
+
+Assim, quando Nara voltou a olhar o relógio, ela percebeu que os dois ponteiros haviam se encontrado há, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3 min.
+  \item 5 min.
+  \item 10 min.
+  \item 16 min.
+  \item 20 min.
+\end{enumerate}
+\label{qe108}
+\end{blocoquestao}
+% ===== Questão 109 - [Poliedro/04/2018] - Questão 46 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q46/04/2018]}}\label{qs109}
+Uma determinada praça, representada pelo trapézio retângulo ABCD da figura a seguir, é muito famosa como ponto de encontro de pessoas que jogam o jogo Pokémon Go.
+
+\begin{center}
+  \includegraphics[width=0.45\linewidth]{figuras/Poliedro-04-2018-q46-enunciado.png}
+\end{center}
+
+Um grupo de amigos, para saber exatamente o ponto de encontro, combinou de se encontrar no ponto no qual as bissetrizes dos ângulos $A\hat{B}C$ e $B\hat{C}D$ se intersectam. Para isso, um deles calculou o menor ângulo formado entre essas bissetrizes. Dessa forma, o ângulo encontrado por ele possui medida igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 180°.
+  \item 120°.
+  \item 90°.
+  \item 60°.
+  \item 45°.
+\end{enumerate}
+\label{qe109}
+\end{blocoquestao}
+% ===== Questão 110 - [Poliedro/04/2018] - Questão 70 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q70/04/2018]}}\label{qs110}
+Exatamente ao meio-dia, a pulseira do relógio analógico de Lucas soltou-se e, com isso, seu relógio caiu no chão. Nesta queda, o relógio ficou com um defeito: o ponteiro das horas travou e ficou parado exatamente na posição em que se encontrava no momento da queda; contudo, o dos minutos continuou a funcionar normalmente.
+
+Antes do almoço, que seria servido às 13h, um amigo de Lucas perguntou-lhe que horas eram. Lucas contou sobre o ocorrido e, ainda, afirmou que seu relógio estava quebrado há mais de meia hora.
+
+Ao observar o relógio de Lucas, seu amigo percebeu que, neste momento, o menor ângulo entre os ponteiros era de 120° e, com isso, pôde descobrir que eram
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12h20min.
+  \item 12h21min.
+  \item 12h30min.
+  \item 12h40min.
+  \item 12h43min.
+\end{enumerate}
+\label{qe110}
+\end{blocoquestao}
+% ===== Questão 111 - [SAS/01/2018] - Questão 149 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q149/01/2018]}}\label{qs111}
+Lígia comprou azulejos novos para colocar no muro de sua casa. Os azulejos são idênticos entre si e possuem formato pentagonal, conforme imagem a seguir, em que estão destacados dois ângulos.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/SAS-01-2018-q149-enunciado.png}
+\end{center}
+
+Considerando que todos os ângulos que se encontram em determinado vértice sejam correspondentes e tenham a mesma medida, a soma dos dois ângulos destacados é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 180°.
+  \item 198°.
+  \item 210°.
+  \item 216°.
+  \item 228°.
+\end{enumerate}
+\label{qe111}
+\end{blocoquestao}
+% ===== Questão 112 - [SAS/03/2018] - Questão 159 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q159/03/2018]}}\label{qs112}
+Uma escultura é constituída de formas geométricas. A imagem representa a vista frontal plana da escultura, em que estão indicados alguns ângulos.
+
+\begin{center}
+  \includegraphics[width=0.45\linewidth]{figuras/SAS-03-2018-q159-enunciado.png}
+\end{center}
+
+A medida do ângulo $I\hat{H}J$ é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 102°.
+  \item 105°.
+  \item 119°.
+  \item 121°.
+  \item 135°.
+\end{enumerate}
+\label{qe112}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Ângulos}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & D & 2 & D & 3 & A & 4 & C & 5 & C \\ \cline{1-10}
+6 & D & 7 & C & 8 & E & 9 & B & 10 & C \\ \cline{1-10}
+11 & C & 12 & A & 13 & C & 14 & E & 15 & D \\ \cline{1-10}
+16 & D & 17 & B & 18 & C & 19 & C & 20 & D \\ \cline{1-10}
+21 & A & 22 & D & 23 & A & 24 & B & 25 & E \\ \cline{1-10}
+26 & C & 27 & C & 28 & D & 29 & E & 30 & D \\ \cline{1-10}
+31 & B & 32 & C & 33 & E & 34 & C & 35 & D \\ \cline{1-10}
+36 & B & 37 & E & 38 & D & 39 & D & 40 & D \\ \cline{1-10}
+41 & A & 42 & C & 43 & C & 44 & E & 45 & C \\ \cline{1-10}
+46 & C & 47 & D & 48 & D & 49 & D & 50 & B \\ \cline{1-10}
+51 & D & 52 & E & 53 & A & 54 & E & 55 & D \\ \cline{1-10}
+56 & C & 57 & C & 58 & E & 59 & E & 60 & E \\ \cline{1-10}
+61 & E & 62 & D & 63 & E & 64 & A & 65 & A \\ \cline{1-10}
+66 & D & 67 & C & 68 & B & 69 & A & 70 & E \\ \cline{1-10}
+71 & B & 72 & C & 73 & A & 74 & B & 75 & B \\ \cline{1-10}
+76 & B & 77 & C & 78 & C & 79 & D & 80 & C \\ \cline{1-10}
+81 & B & 82 & D & 83 & B & 84 & C & 85 & A \\ \cline{1-10}
+86 & C & 87 & E & 88 & D & 89 & D & 90 & C \\ \cline{1-10}
+91 & A & 92 & D & 93 & D & 94 & D & 95 & D \\ \cline{1-10}
+96 & C & 97 & D & 98 & A & 99 & A & 100 & B \\ \cline{1-10}
+101 & A & 102 & D & 103 & D & 104 & C & 105 & C \\ \cline{1-10}
+106 & C & 107 & D & 108 & D & 109 & C & 110 & D \\ \cline{1-10}
+111 & C & 112 & D \\ \cline{1-4}
+\end{longtable}
+
+
+\end{document}

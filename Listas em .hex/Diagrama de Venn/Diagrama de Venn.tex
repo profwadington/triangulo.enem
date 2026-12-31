@@ -1,0 +1,3464 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{noto}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Diagrama de Venn - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Bernoulli/00/2026] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q137/00/2026]}}\label{qs1}
+Em uma empresa de adestramento de cães, estão sendo treinados 50 animais. Desses, 20 estão sendo treinados para a função de cão-guia, 18 para serem cães policiais e há 14 cães sendo treinados para terem boas maneiras, mas não para as demais funções.
+
+Dessa maneira, a quantidade de cães que estão sendo adestrados para serem tanto cães-guia quanto cães policiais é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2.
+  \item 6.
+  \item 12.
+  \item 16.
+  \item 24.
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [Bernoulli/02/2026] - Questão 147 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q147/02/2026]}}\label{qs2}
+Uma bióloga está realizando uma pesquisa a respeito das espécies de sapos de certa região e identificou três características que diferenciavam as espécies encontradas: hábitos diurnos, presença de veneno e coloração semelhante ao ambiente. Os seguintes dados foram obtidos a partir dessa pesquisa:
+\begin{itemize}
+  \item 2 espécies têm hábitos diurnos, são venenosas e com coloração semelhante ao ambiente;
+  \item 18 espécies têm hábitos diurnos e são venenosas;
+  \item 17 espécies têm hábitos diurnos e coloração semelhante ao ambiente;
+  \item 5 espécies são venenosas e têm coloração semelhante ao ambiente;
+  \item 35 espécies têm hábitos diurnos;
+  \item 54 espécies têm coloração semelhante ao ambiente;
+  \item 25 espécies são venenosas;
+  \item 4 espécies não possuem nenhuma dessas três características.
+\end{itemize}
+
+Após a realização do levantamento das espécies, ela definiu como seu objeto de pesquisa os sapos que são venenosos ou com coloração semelhante ao ambiente, mas que não tenham hábitos diurnos.
+
+A quantidade de espécies selecionadas para compor o objeto de pesquisa dessa bióloga foi igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 33.
+  \item 35.
+  \item 41.
+  \item 74.
+  \item 76.
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+
+% ===== Questão 3 - [Bernoulli/02/2026] - Questão 153 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q153/02/2026]}}\label{qs3}
+Ao final de um ano, um comentarista esportivo organizou os times que venceram o campeonato estadual, a Copa do Brasil e o Brasileirão, considerando os conjuntos E, C e B, respectivamente, para cada competição, como mostra o diagrama a seguir:
+
+\begin{center}
+  \includegraphics[width=4.5cm]{figuras/Bernoulli-02-2026-q153-enunciado.png}
+\end{center}
+
+De acordo com o diagrama, um clube que tenha vencido exatamente duas competições nesse ano poderá ser encontrado na região cinza do diagrama representada por:
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-02-2026-q153-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-02-2026-q153-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-02-2026-q153-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-02-2026-q153-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-02-2026-q153-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe3}
+\end{blocoquestao}
+
+% ===== Questão 4 - [Bernoulli/02/2026] - Questão 156 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q156/02/2026]}}\label{qs4}
+Em um simulado de matemática de um sistema educacional, constavam três questões já haviam sido cobradas em vestibulares anteriores. Dessas questões, 560 pessoas acertaram somente uma, 450 pessoas acertaram exatamente duas e 174 pessoas erraram as três. No total, 1\,316 pessoas fizeram esse simulado e responderam todas as questões dele.
+
+Quantas pessoas acertaram essas três questões do simulado?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 132
+  \item 306
+  \item 480
+  \item 1\,010
+  \item 1\,184
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+
+% ===== Questão 5 - [Bernoulli/02/2026] - Questão 157 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q157/02/2026]}}\label{qs5}
+No cenário urbano, as arboviroses mais comuns são dengue, \textit{zika} e \textit{chikungunya}, sendo essas três transmitidas pelo \textit{Aedes aegypti}.
+
+A prefeitura de uma cidade analisou uma amostra de 51 pessoas que já haviam sido contaminadas com pelo menos uma dessas arboviroses e constatou que 40 pessoas já tiveram dengue, 27 tiveram \textit{zika} e 36 tiveram \textit{chikungunya}. Além disso, 21 pessoas tiveram dengue e \textit{zika}; 30 tiveram dengue e \textit{chikungunya}; e 16 tiveram \textit{chikungunya} e \textit{zika}. Por fim, 15 pessoas tiveram as três doenças em questão.
+
+Na amostra analisada, o número de pessoas que contraíram apenas uma dessas três doenças foi igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 11.
+  \item 13.
+  \item 14.
+  \item 22.
+  \item 27.
+\end{enumerate}
+\label{qe5}
+\end{blocoquestao}
+
+% ===== Questão 6 - [Bernoulli/03/2026] - Questão 139 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q139/03/2026]}}\label{qs6}
+Uma escola recebeu universidades do Canadá, dos Estados Unidos e da Inglaterra para um evento sobre intercâmbio estudantil. Os alunos poderiam visitar livremente os estandes, mas, para assistir às palestras a respeito de cada país, era necessário realizar inscrição. Após analisar os formulários, a comissão organizadora do evento constatou que:
+\begin{itemize}
+  \item 70 alunos se inscreveram para a palestra do Canadá;
+  \item 65 alunos se inscreveram para a palestra dos Estados Unidos;
+  \item 64 alunos se inscreveram para a palestra da Inglaterra;
+  \item 25 alunos se inscreveram apenas para Canadá e Estados Unidos;
+  \item 22 se inscreveram apenas para Canadá e Inglaterra;
+  \item 20 se inscreveram apenas para Estados Unidos e Inglaterra;
+  \item 12 alunos se inscreveram para as três palestras;
+  \item 12 alunos preferiram apenas visitar os estandes, sem participar de palestras.
+\end{itemize}
+
+Quantos alunos, ao todo, participaram desse evento?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 108
+  \item 120
+  \item 199
+  \item 211
+  \item 290
+\end{enumerate}
+\label{qe6}
+\end{blocoquestao}
+
+% ===== Questão 7 - [Bernoulli/03/2026] - Questão 154 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q154/03/2026]}}\label{qs7}
+Um programa acompanha os hábitos de vida de um grupo de pacientes com o objetivo de reduzir os riscos cardiovasculares. Por meio dessa proposta, observou-se que 60\% deles praticam atividades físicas regularmente, enquanto 80\% mantêm uma alimentação equilibrada, livre de açúcares e de gorduras prejudiciais. Apenas 5\% dos pacientes não seguem nenhuma dessas recomendações. Sabe-se que os hábitos de atividade física e alimentação de todos os pacientes do programa foram mapeados.
+
+A porcentagem desses pacientes que, simultaneamente, praticam atividade física e mantêm a dieta recomendada é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 15\%.
+  \item 20\%.
+  \item 35\%.
+  \item 40\%.
+  \item 45\%.
+\end{enumerate}
+\label{qe7}
+\end{blocoquestao}
+
+% ===== Questão 8 - [Bernoulli/04/2026] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q136/04/2026]}}\label{qs8}
+Uma decoradora utiliza uma rede social para divulgar seu portfólio e impulsionar as vendas. Com o objetivo de ampliar o alcance de suas publicações, ela contratou uma gestora de tráfego para avaliar o desempenho de suas 170 postagens. A análise inicial apontou que 10\% das publicações não registraram qualquer interação, seja em forma de curtidas ou compartilhamentos. Entre as que obtiveram engajamento, 138 receberam curtidas e 71 foram compartilhadas.
+
+Visando identificar os conteúdos de maior desempenho para orientar futuras campanhas, a gestora optou por examinar exclusivamente as postagens que apresentaram, simultaneamente, curtidas e compartilhamentos.
+
+A quantidade total de postagens que devem ser analisadas por essa gestora de tráfego é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 17.
+  \item 39.
+  \item 56.
+  \item 82.
+  \item 99.
+\end{enumerate}
+\label{qe8}
+\end{blocoquestao}
+
+% ===== Questão 9 - [Bernoulli/04/2026] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q168/04/2026]}}\label{qs9}
+Uma secretaria municipal de cultura realizou um levantamento com 3\,000 moradores da cidade sobre o consumo de dois tipos de atividades culturais no último ano: cinema e apresentações musicais ao vivo. O levantamento revelou que 1\,800 pessoas frequentaram sessões de cinema, 1\,500 pessoas assistiram a apresentações musicais ao vivo e 700 pessoas participaram das duas atividades.
+
+A secretaria decidiu realizar um sorteio de um vale que pode ser utilizado no cinema ou em apresentações musicais entre todos os moradores que participaram de, pelo menos, uma dessas atividades culturais no último ano.
+
+Nessas condições, quantos moradores estão aptos a participar do sorteio realizado pela secretaria?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1\,100
+  \item 1\,200
+  \item 1\,900
+  \item 2\,300
+  \item 2\,600
+\end{enumerate}
+\label{qe9}
+\end{blocoquestao}
+
+% ===== Questão 10 - [Bernoulli/06/2026] - Questão 150 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q150/06/2026]}}\label{qs10}
+Uma prefeitura pretende organizar uma ação comunitária voltada aos moradores de um bairro que atendam simultaneamente a dois critérios: renda familiar inferior a 2 salários mínimos e estar cadastrado no programa social da prefeitura. Em um levantamento inicial com 330 pessoas, que atendiam a pelo menos um desses dois critérios, verificou-se que, destas, 240 moradores atendiam ao primeiro critério e 180 ao segundo.
+
+Com o objetivo de ampliar o alcance da ação, a prefeitura anunciou uma intervenção: uma busca com mais agentes comunitários, que deve aumentar em 20\% o número de moradores que atendem simultaneamente aos dois critérios. Para sediar o evento, a equipe avaliou dois espaços disponíveis:
+\begin{itemize}
+  \item Espaço I: com capacidade para no máximo 160 pessoas, com custo de R\$ 15{,}00 por pessoa.
+  \item Espaço II: com capacidade para no máximo 260 pessoas, com custo de R\$ 25{,}00 por pessoa.
+\end{itemize}
+
+A prefeitura deve escolher o espaço que comporte todos os moradores aptos a participar da ação após a intervenção e que apresente o menor custo total para essa quantidade de participantes.
+
+Nessas condições, o espaço escolhido pela prefeitura e seu respectivo custo total, após a intervenção, é o
+
+\begin{enumerate}[label=\Alph*)]
+  \item I, e o custo total é de R\$ 1\,080{,}00.
+  \item I, e o custo total é de R\$ 1\,350{,}00.
+  \item I, e o custo total é de R\$ 1\,620{,}00.
+  \item II, e o custo total é de R\$ 2\,160{,}00.
+  \item II, e o custo total é de R\$ 2\,700{,}00.
+\end{enumerate}
+\label{qe10}
+\end{blocoquestao}
+
+% ===== Questão 11 - [Bernoulli/08/2026] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q145/08/2026]}}\label{qs11}
+A equipe de \textit{marketing} de uma fabricante de cosméticos fez uma enquete com algumas pessoas para saber a popularidade dos dois únicos tipos de creme produzidos por essa empresa: creme corporal (tipo 1) e creme para as mãos (tipo 2). Ao final da enquete, foram obtidos os seguintes resultados:
+\begin{itemize}
+  \item 300 entrevistados não utilizam o creme corporal;
+  \item 360 entrevistados não utilizam o creme para as mãos;
+  \item 230 entrevistados não utilizam o creme corporal nem o creme para as mãos;
+  \item 60 entrevistados utilizam os dois tipos de creme.
+\end{itemize}
+
+O total de pessoas entrevistadas foi igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 490.
+  \item 550.
+  \item 600.
+  \item 830.
+  \item 950.
+\end{enumerate}
+\label{qe11}
+\end{blocoquestao}
+
+% ===== Questão 12 - [Bernoulli/Extra I/2026] - Questão 144 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q144/Extra I/2026]}}\label{qs12}
+Uma rede de creperias oferece aos seus clientes três sabores de crepes diferentes: queijo, palmito e presunto. Para montar o crepe, o cliente pode escolher um ou dois desses sabores, conforme sua preferência.
+
+Em determinada noite, entre os crepes vendidos, 80 deles contavam com o sabor palmito, 110 contavam com o sabor queijo e 60 contavam com o sabor presunto. Sabe-se que, entre os crepes com dois sabores, 10 eram de palmito e presunto, 50 eram de palmito e queijo e 40 eram de queijo e presunto.
+
+A quantidade de crepes que foram feitos com apenas um sabor na noite em questão nessa creperia foi igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10.
+  \item 20.
+  \item 50.
+  \item 100.
+  \item 150.
+\end{enumerate}
+\label{qe12}
+\end{blocoquestao}
+
+% ===== Questão 13 - [Bernoulli/Extra I/2026] - Questão 175 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q175/Extra I/2026]}}\label{qs13}
+Um estudo foi realizado para entender o uso de dispositivos eletrônicos por dois grupos diferentes de pessoas, conjuntos denominados $P_1$ e $P_2$. Nessa pesquisa, observou-se que 70\% das pessoas do grupo $P_1$ usam \textit{smartphones}, 50\% usam \textit{tablets} e 30\% usam ambos. Já no grupo $P_2$, 60\% usam \textit{smartphones}, 40\% usam \textit{tablets} e 10\% usam ambos. Em cada um dos dois grupos, 10\% das pessoas não usam os aparelhos citados na pesquisa.
+
+As porcentagens das pessoas que utilizam exclusivamente \textit{tablets} em $P_1$ e $P_2$ são, respectivamente, iguais a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 20\% e 30\%.
+  \item 30\% e 10\%.
+  \item 30\% e 20\%.
+  \item 40\% e 50\%.
+  \item 50\% e 40\%.
+\end{enumerate}
+\label{qe13}
+\end{blocoquestao}
+
+% ===== Questão 14 - [Poliedro/03/2026] - Questão 140 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q140/03/2026]}}\label{qs14}
+A Copa do Mundo de futebol é um dos eventos mais importantes no cenário esportivo. O Brasil, que sediou a copa masculina em 2014, irá sediar a próxima copa feminina em 2027. No esquema a seguir, os mapas destacam as cidades-sede desses dois eventos.
+
+\begin{center}
+  \includegraphics[width=11.1cm]{figuras/Poliedro-03-2026-q140-enunciado1.png}
+\end{center}
+
+\begin{center}
+  \includegraphics[width=11.1cm]{figuras/Poliedro-03-2026-q140-enunciado2.png}
+\end{center}
+
+Ao final de 2027, a razão entre o número de cidades que terão recebido jogos de apenas uma das duas competições citadas e o número de cidades que terão sediado ambos os eventos é igual a:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{1}{2}$
+  \item $\dfrac{1}{3}$
+  \item $\dfrac{2}{3}$
+  \item $\dfrac{1}{5}$
+  \item $\dfrac{2}{5}$
+\end{enumerate}
+\label{qe14}
+\end{blocoquestao}
+
+% ===== Questão 15 - [SAS/01/2026] - Questão 172 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q172/01/2026]}}\label{qs15}
+Visando definir a quantidade de turmas que seriam abertas no próximo período letivo, um curso de artesanato realizou uma pesquisa com 120 pessoas acerca do interesse delas em aprender sobre as artes disponíveis na grade.
+
+Dos 120 entrevistados, 60 demonstraram interesse em aprender sobre pintura, 45 em aprender sobre cerâmica e 20 em aprender sobre ambas as artes. Todos os demais entrevistados demonstraram interesse em aprender sobre outras artes. O número de pessoas que demonstraram interesse em aprender sobre outras artes foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item 15.
+  \item 25.
+  \item 35.
+  \item 55.
+  \item 85.
+\end{enumerate}
+\label{qe15}
+\end{blocoquestao}
+
+% ===== Questão 16 - [SAS/04/2026] - Questão 138 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q138/04/2026]}}\label{qs16}
+Uma escola pretende oferecer aulas de teatro e música no contraturno. Para garantir que a quantidade de vagas atenderá a maior parte dos alunos interessados, realizou -se uma pesquisa para analisar suas preferências. Os resultados mostraram que 450 alunos têm interesse em aulas de teatro, 700 têm interesse em aulas de música e 150 têm interesse nas duas modalidades simultaneamente.
+
+Com base nessas informações, quantos alunos demonstraram interesse em pelo menos uma dessas duas modalidades?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 600
+  \item 850
+  \item 1\,000
+  \item 1\,150
+  \item 1\,300
+\end{enumerate}
+\label{qe16}
+\end{blocoquestao}
+
+% ===== Questão 17 - [Bernoulli/02/2025] - Questão 140 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q140/02/2025]}}\label{qs17}
+Uma florista comprou mudas de 300 espécies diferentes de plantas, sendo que algumas só se desenvolvem em ambientes iluminados, outras só crescem em ambientes sombreados e outras se desenvolvem nos dois tipos de ambientes. Sabe-se que, das mudas compradas, 120 espécies se desenvolvem bem em áreas com bastante incidência de luz solar, e 190 espécies se desenvolvem bem em áreas mais sombreadas, onde praticamente não se tem incidência luminosa.
+
+Das espécies compradas pela florista, quantas se desenvolvem bem tanto em áreas com muita incidência de luz quanto na região sombreada?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10
+  \item 45
+  \item 55
+  \item 70
+  \item 110
+\end{enumerate}
+\label{qe17}
+\end{blocoquestao}
+
+% ===== Questão 18 - [Bernoulli/02/2025] - Questão 175 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q175/02/2025]}}\label{qs18}
+Uma montadora de automóveis constatou que vários dos seus veículos produzidos em um determinado período apresentaram algum defeito de motor, câmbio ou parte elétrica. Desses veículos, 90 apresentaram problema de motor, 70 de câmbio, 110 de parte elétrica, 30 de câmbio e motor, 20 de câmbio e parte elétrica e 60 de motor e parte elétrica. Somente 10 veículos apresentaram problemas nesses três itens simultaneamente. Sabe-se que a montadora pretende consertar e mandar para o mercado apenas os veículos que apresentaram problema somente na parte elétrica, a fim de investigar melhor as causas das falhas listadas.
+
+Com base nas informações apresentadas, o número de veículos que a montadora pretende consertar e mandar para o mercado é exatamente igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 30.
+  \item 40.
+  \item 50.
+  \item 60.
+  \item 80.
+\end{enumerate}
+\label{qe18}
+\end{blocoquestao}
+
+% ===== Questão 19 - [Bernoulli/03/2025] - Questão 147 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q147/03/2025]}}\label{qs19}
+Em uma pesquisa realizada por uma empresa de segurança veicular com 130 motoristas de transporte por aplicativo foi perguntado para quais empresas essas pessoas prestavam serviço. De acordo com as respostas obtidas, gerou-se o seguinte relatório:
+
+\begin{itemize}
+  \item 81 motoristas prestam serviço para a empresa X;
+  \item 47 motoristas prestam serviço para a empresa Y;
+  \item 55 motoristas prestam serviço para a empresa Z;
+  \item 14 motoristas prestam serviço para X e Y, mas não para Z;
+  \item 12 motoristas não prestam serviço para X, Y nem Z;
+  \item 11 motoristas prestam serviço para as empresas X, Y e Z simultaneamente;
+  \item 3 em cada 10 entrevistados trabalham exclusivamente para a empresa X.
+\end{itemize}
+
+O foco da empresa de segurança foram os motoristas que prestavam serviço para mais de uma empresa de transporte por aplicativo, considerando apenas X, Y e Z como referência. Sabe-se que esses motoristas receberam um e-mail com as vantagens da contratação do seguro para esse grupo específico.
+
+O total de motoristas que receberam o e-mail foi igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 25.
+  \item 37.
+  \item 43.
+  \item 54.
+  \item 66.
+\end{enumerate}
+\label{qe19}
+\end{blocoquestao}
+
+% ===== Questão 20 - [Bernoulli/03/2025] - Questão 160 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q160/03/2025]}}\label{qs20}
+Durante o período de férias em certa escola será feita a manutenção das torneiras dos banheiros. Nessa escola há 80 torneiras, todas com acionamento automático, sendo que a empresa responsável pela manutenção fez o seguinte relatório a respeito das condições dessas torneiras: 52 torneiras estão funcionando adequadamente, 19 apresentaram falha no sensor e 16 apresentaram falha no temporizador. Após a identificação da situação das torneiras, o serviço de manutenção será realizado em três etapas distintas:
+
+\begin{itemize}
+  \item 1ª etapa: torneiras com falhas somente no temporizador;
+  \item 2ª etapa: torneiras com falhas somente no sensor;
+  \item 3ª etapa: torneiras com falhas no temporizador e no sensor simultaneamente.
+\end{itemize}
+
+A quantidade de torneiras a serem consertadas na segunda etapa é exatamente igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 7.
+  \item 9.
+  \item 12.
+  \item 16.
+  \item 28.
+\end{enumerate}
+\label{qe20}
+\end{blocoquestao}
+
+% ===== Questão 21 - [Bernoulli/04/2025] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q136/04/2025]}}\label{qs21}
+Um motorista está organizando uma excursão na qual fará duas viagens: uma da cidade A até a cidade B, com a passagem custando R\$ 45{,}00; e outra, da cidade B até a cidade C, com a passagem custando R\$ 60{,}00. Caso algum passageiro compre passagem para as duas viagens, ou seja, da cidade A até a cidade C, será oferecido um desconto, de modo que o valor total passará a ser R\$ 90{,}00.
+
+Para a primeira viagem, esse motorista vendeu 45 passagens e, para a segunda, foram vendidas 32. Por questões de segurança, todo passageiro deve fazer um cadastro, sendo válido para todas as viagens que fizer. Após cadastrar todos os passageiros, o motorista percebeu que a lista contava com 59 nomes.
+
+Ao somar os valores pagos por todos os passageiros dessa lista, o valor total obtido será de
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 3\,675{,}00.
+  \item R\$ 3\,945{,}00.
+  \item R\$ 4\,755{,}00.
+  \item R\$ 5\,310{,}00.
+  \item R\$ 5\,565{,}00.
+\end{enumerate}
+\label{qe21}
+\end{blocoquestao}
+
+% ===== Questão 22 - [Bernoulli/05/2025] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q145/05/2025]}}\label{qs22}
+Uma editora realiza uma campanha para promover a assinatura de duas revistas, uma de Moda e outra de Tecnologia. Assim, para atrair novos clientes, ela oferece um desconto para quem aderir à campanha e assinar as duas revistas. Ao final da campanha, a editora deseja avaliar o perfil dos novos assinantes que optaram por apenas um tipo de publicação, ou seja, apenas Moda ou apenas Tecnologia. Sabe-se que o número de novas assinaturas apenas de Moda é o dobro do número de novas assinaturas apenas de Tecnologia. Ao analisar os dados da campanha, a editora verificou que foram realizadas 1\,300 assinaturas no total, sendo que 400 pessoas aderiram à campanha.
+
+Quantas pessoas ao todo optaram por assinar apenas a revista de Moda?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 300
+  \item 450
+  \item 600
+  \item 650
+  \item 900
+\end{enumerate}
+\label{qe22}
+\end{blocoquestao}
+
+% ===== Questão 23 - [Bernoulli/05/2025] - Questão 171 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q171/05/2025]}}\label{qs23}
+Uma cidade organizou um festival anual de cinema, no qual três cinemas (I, II e III) exibem filmes dos gêneros ficção científica e drama, sendo que todos os espectadores, ao preencher uma ficha de cadastro, ganhava um kit promocional, limitado a uma unidade por CPF, sem repetição. Após o festival, constatou-se que o Cinema I vendeu 300 ingressos para ficção científica e 220 ingressos para drama e que, entre os compradores nesse cinema, 60 pessoas compraram ingressos para ambos os gêneros. O Cinema II vendeu 270 ingressos para ficção científica e 255 ingressos para drama e, entre os compradores, 127 pessoas compraram ingressos para ambos os gêneros nesse cinema. Por fim, o Cinema III vendeu 350 ingressos para ficção científica e 265 ingressos para drama e, entre os compradores, 85 pessoas compraram ingressos para ambos os gêneros nesse cinema. Sabe-se que, nesse festival, nenhum dos compradores adquiriu ingressos em mais de um cinema.
+
+Com base nessas informações e considerando os três cinemas, quantos kits promocionais foram entregues ao todo nesse festival?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 544
+  \item 904
+  \item 1\,388
+  \item 1\,660
+  \item 1\,932
+\end{enumerate}
+\label{qe23}
+\end{blocoquestao}
+
+% ===== Questão 24 - [Bernoulli/06/2025] - Questão 176 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q176/06/2025]}}\label{qs24}
+Os estudantes de uma escola decidiram montar o grêmio estudantil de uma maneira diferente: optaram por eleições abertas, em que seriam escolhidos dois representantes entre os candidatos para compor a chapa representativa dos estudantes. Assim, os 1\,000 alunos eleitores poderiam votar em até dois candidatos, totalizando 2\,000 votos no máximo para o pleito.
+
+Realizada a votação, entre os candidatos, três se destacaram: Júlia, Gabriel e Lara. Do total de eleitores, 30\% escolheram os candidatos Júlia e Gabriel; 10\% votaram em Gabriel e Lara; 20\% votaram em Júlia e Lara; 10\% só votaram em Júlia, 5\% só votaram em Gabriel, e 5\% só votaram em Lara.
+
+Dessa forma, a soma dos votos obtidos pelos três candidatos que se destacaram representa que porcentagem do total máximo de votos para o grêmio estudantil daquele colégio?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 20\%
+  \item 40\%
+  \item 50\%
+  \item 70\%
+  \item 80\%
+\end{enumerate}
+\label{qe24}
+\end{blocoquestao}
+
+% ===== Questão 25 - [Bernoulli/07/2025] - Questão 180 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q180/07/2025]}}\label{qs25}
+Em um programa de monitoramento da qualidade da água de uma bacia hidrográfica, equipes de engenharia ambiental instalaram diversas estações de amostragem ao longo dos cursos d’água. Cada estação é monitorada em múltiplos parâmetros de contaminação. O excesso de nitrato, turbidez e clorofila-A em uma estação indica o grau de poluição da bacia. Para esse monitoramento, concluiu-se que, se o número de estações que apresentarem simultaneamente excessos nesses três parâmetros se enquadrar nos intervalos descritos a seguir, o Índice de Qualidade da Água (IQA) dos cursos d’água dessa bacia pode ser classificado como:
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Nível} & \textbf{Quantidade de estações} \\ \hline
+Péssimo & Acima de 39 \\ \hline
+Ruim & De 30 a 39 \\ \hline
+Razoável & De 20 a 29 \\ \hline
+Bom & De 10 a 19 \\ \hline
+Ótimo & Abaixo de 10 \\ \hline
+\end{tabular}
+\end{center}
+
+Durante a avaliação anual dos cursos d’água de uma bacia hidrográfica brasileira, os engenheiros ambientais observaram que, das 250 estações de amostragem instaladas:
+
+\begin{itemize}
+  \item 132 estações estavam com excesso de nitrato.
+  \item 128 estações estavam com excesso de turbidez.
+  \item 151 estações estavam com excesso de clorofila-A.
+  \item 55 estações estavam com excesso de nitrato e turbidez.
+  \item 75 estações estavam com excesso de nitrato e clorofila-A.
+  \item 70 estações estavam com excesso de turbidez e clorofila-A.
+  \item 14 estações não apresentavam excesso em nenhum dos três parâmetros.
+\end{itemize}
+
+Dessa forma, o IQA dos cursos d’água dessa bacia hidrográfica brasileira pode ser classificado como nível
+
+\begin{enumerate}[label=\Alph*)]
+  \item péssimo.
+  \item ruim.
+  \item razoável.
+  \item bom.
+  \item ótimo.
+\end{enumerate}
+\label{qe25}
+\end{blocoquestao}
+
+% ===== Questão 26 - [Bernoulli/08/2025] - Questão 158 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q158/08/2025]}}\label{qs26}
+Uma empresa planeja selecionar intérpretes capazes de atuar em conferências internacionais, para isso o candidato deve ter domínio de ao menos dois dos três idiomas, além do português: inglês, espanhol e francês. Uma pesquisa interna apurou que 70 colaboradores falam inglês, 65 falam espanhol, 50 falam francês; 30 falam inglês e espanhol, 25 falam inglês e francês, 20 falam espanhol e francês e 10 colaboradores falam os três idiomas. Sabe-se que todos os colaboradores falam pelo menos um dos três idiomas exigidos.
+
+Quantos colaboradores ao todo participaram da pesquisa interna dessa empresa?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 120
+  \item 185
+  \item 195
+  \item 225
+  \item 270
+\end{enumerate}
+\label{qe26}
+\end{blocoquestao}
+
+% ===== Questão 27 - [Evolucional/04/2025] - Questão 169 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q169/04/2025]}}\label{qs27}
+Em uma sala de aula, 60\% dos alunos estão matriculados em Música, 33\% em Robótica e 26\% em Judô. Sabe-se que 4\% dos alunos estudam apenas Música e Robótica, 7\% dos alunos estudam Música e Judô, e todos os alunos estão inscritos em pelo menos uma dessas aulas. Além disso, sabe-se que a probabilidade de um aluno estar matriculado em exatamente duas aulas, dado que ele está matriculado em Música, é $\dfrac{1}{6}$.
+
+Escolhendo um aluno dessa escola aleatoriamente, qual é a probabilidade de que ele curse apenas Robótica ou apenas Judô?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 7\%
+  \item 18\%
+  \item 21\%
+  \item 33\%
+  \item 49\%
+\end{enumerate}
+\label{qe27}
+\end{blocoquestao}
+% ===== Questão 28 - [Poliedro/01/2025] - Questão 167 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q167/01/2025]}}\label{qs28}
+No período vespertino de uma escola de Ensino Infantil, as refeições servidas para os estudantes no refeitório são almoço, lanche da tarde e jantar, conforme o contrato firmado pela família junto à instituição de ensino. Das 320 crianças matriculadas no período vespertino dessa escola, 110 almoçam na escola, 190 jantam na escola e 60 não fazem nenhuma dessas duas refeições. O lanche da tarde é a única refeição servida para todos os estudantes.
+
+Entre os estudantes que estudam no período vespertino dessa escola, o número daqueles que apenas almoçam e lancham é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 40.
+  \item 70.
+  \item 90.
+  \item 110.
+  \item 170.
+\end{enumerate}
+\label{qe28}
+\end{blocoquestao}
+
+% ===== Questão 29 - [SAS/04/2025] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q179/04/2025]}}\label{qs29}
+Em um estudo sobre os efeitos de três tipos de medicamentos (A, B e C), foram coletados dados de 300 pacientes. Cada paciente recebeu um ou mais medicamentos, de acordo com sua resposta ao tratamento, exceto o grupo de controle, que recebeu apenas placebos. O estudo revelou os seguintes resultados:
+
+\begin{itemize}
+  \item 160 pacientes utilizaram o medicamento A;
+  \item 140 pacientes utilizaram o medicamento B;
+  \item 200 pacientes utilizaram o medicamento C;
+  \item 80 pacientes utilizaram os medicamentos A e B;
+  \item 90 pacientes utilizaram os medicamentos A e C;
+  \item 100 pacientes utilizaram os medicamentos B e C;
+  \item 10 pacientes não utilizaram nenhum dos medicamentos.
+\end{itemize}
+
+Com base nesses dados, o número de pacientes que utilizaram apenas um dos três medicamentos foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item 60.
+  \item 90.
+  \item 140.
+  \item 150.
+  \item 290.
+\end{enumerate}
+\label{qe29}
+\end{blocoquestao}
+
+% ===== Questão 30 - [Somos/05/2025] - Questão 156 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q156/05/2025]}}\label{qs30}
+Uma pesquisa foi realizada com o objetivo de identificar a qualidade da alimentação da população, consultando os entrevistados sobre o consumo diário de frutas, vegetais e grãos. Após as entrevistas, os dados foram organizados da seguinte maneira:
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Consumo diário} & \textbf{Porcentagem do total} \\ \hline
+Apenas frutas & 15\% \\ \hline
+Apenas vegetais & 20\% \\ \hline
+Apenas grãos & 10\% \\ \hline
+Frutas e vegetais & 30\% \\ \hline
+Frutas e grãos & 10\% \\ \hline
+Vegetais e grãos & 15\% \\ \hline
+Nenhum dos três & 10\% \\ \hline
+\end{tabular}
+\end{center}
+
+A partir dos dados apresentados, qual é a porcentagem da população entrevistada que tem uma alimentação mais saudável, ou seja, que consome diariamente os três tipos de alimentos citados?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5\%
+  \item 10\%
+  \item 45\%
+  \item 55\%
+  \item 60\%
+\end{enumerate}
+\label{qe30}
+\end{blocoquestao}
+
+% ===== Questão 31 - [SAS/01/2025] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q179/01/2025]}}\label{qs31}
+Uma pesquisa acerca dos receios do consumidor brasileiro em relação ao uso de aplicativos móveis contou com a participação de 2\,000 pessoas. Cada uma delas escolheu entre dois indicadores: invasão de privacidade ou fraudes, sendo possível a escolha de ambos. Os resultados revelaram que 61{,}3\% dos entrevistados possuem receio de invasão de privacidade e que 54{,}5\% possuem receio de fraudes.
+
+Qual foi o número de entrevistados que escolheu ambos os indicadores em relação ao uso de aplicativos móveis?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 116
+  \item 136
+  \item 316
+  \item 1\,090
+  \item 1\,226
+\end{enumerate}
+\label{qe31}
+\end{blocoquestao}
+
+% ===== Questão 32 - [SAS/06/2025] - Questão 141 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q141/06/2025]}}\label{qs32}
+Um instituto que estuda os efeitos da atividade física sobre o corpo humano realizou uma pesquisa com 2\,000 pessoas acerca das atividades realizadas por elas. A pesquisa considerava as modalidades musculação, natação e corrida de forma principal e mostrou que apenas 2{,}5\% dos entrevistados praticam essas três modalidades simultaneamente. O gráfico a seguir apresenta os resultados da pesquisa.
+
+\begin{center}
+  \includegraphics[width=17.0cm]{figuras/SAS-06-2025-q141-enunciado.png}
+\end{center}
+
+Com base nos resultados dessa pesquisa, quantos entrevistados praticam musculação?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 262
+  \item 634
+  \item 956
+  \item 1\,006
+  \item 1\,742
+\end{enumerate}
+\label{qe32}
+\end{blocoquestao}
+
+% ===== Questão 33 - [Bernoulli/01/2024] - Questão 161 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q161/01/2024]}}\label{qs33}
+O uso de recursos de Inteligência Artificial (IA) tem se popularizado em diversos setores da indústria. A fim de analisar os impactos positivos e negativos da IA sobre o setor de manufatura, foi conduzida uma pesquisa em quatro grupos de trabalho de uma empresa desse setor. O resultado parcial dessa pesquisa encontra-se no gráfico a seguir, sendo que foram omitidos os dados sobre os trabalhadores do grupo A que acreditavam que a IA veio para beneficiar o setor manufatureiro.
+
+\begin{center}
+  \includegraphics[width=15.0cm]{figuras/Bernoulli-01-2024-q161-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.brasil247.com\textgreater{}. Acesso em: 21 out. 2023 (Adaptação).\end{flushright}
+
+No momento da pesquisa em que foi divulgado esse resultado parcial, inclusive considerando os dados omitidos, a razão entre a quantidade de trabalhadores do grupo A que acreditavam que a IA veio para beneficiar o setor manufatureiro e a quantidade de trabalhadores desse mesmo grupo que julgavam que a IA veio para prejudicar o setor, nessa ordem, era igual à razão entre a quantidade de trabalhadores do grupo B que acreditavam que a IA veio para beneficiar o setor manufatureiro e a quantidade de trabalhadores do grupo B que julgavam que a IA veio para prejudicar o setor, também nessa ordem. Sabe-se que todos os entrevistados votaram em apenas uma das duas opções e que nenhum trabalhador entrevistado trabalha em mais de um desses grupos.
+
+Desse modo, considerando inclusive os dados da coluna omitida no resultado parcial, a quantidade de pessoas do grupo A que já haviam respondido à pesquisa era igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 13.
+  \item 16.
+  \item 28.
+  \item 36.
+  \item 40.
+\end{enumerate}
+\label{qe33}
+\end{blocoquestao}
+
+% ===== Questão 34 - [Bernoulli/01/2024] - Questão 170 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q170/01/2024]}}\label{qs34}
+A comissão de formatura do 3º ano do Ensino Médio de uma determinada escola fez uma enquete com os 150 alunos dessa série a respeito do buffet que seria servido na festa, sendo que as opções do cardápio eram comida japonesa, italiana ou mexicana. Nessa enquete, era possível que o aluno votasse em mais de uma opção. Caso o aluno não gostasse das opções dadas, ele poderia votar em branco. O voto em branco, porém, impedia o voto nas demais opções. O resultado da enquete está apresentado a seguir:
+
+\begin{itemize}
+  \item 35 alunos queriam que fosse servida apenas comida japonesa.
+  \item 23 alunos queriam que fosse servida apenas comida italiana.
+  \item 26 alunos queriam que fosse servida apenas comida mexicana.
+  \item 9 alunos não gostaram das opções e votaram em branco nessa enquete.
+\end{itemize}
+
+Para os alunos que escolheram duas ou três opções, sabe-se que:
+
+\begin{itemize}
+  \item 30 alunos queriam as comidas japonesa e italiana.
+  \item 20 alunos queriam as comidas italiana e mexicana.
+  \item 23 alunos queriam as comidas japonesa e mexicana.
+\end{itemize}
+
+De acordo com as informações apresentadas, o total de alunos que escolheram exatamente duas entre as três opções de cardápio dadas foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item 49.
+  \item 57.
+  \item 65.
+  \item 73.
+  \item 81.
+\end{enumerate}
+\label{qe34}
+\end{blocoquestao}
+
+% ===== Questão 35 - [Bernoulli/01/2024] - Questão 178 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q178/01/2024]}}\label{qs35}
+O gestor de uma empresa realizou uma pesquisa com seus 75 funcionários a respeito do meio de transporte utilizado por eles para se deslocarem até o trabalho em seu trajeto usual. Nessa pesquisa, foi constatado que:
+
+\begin{itemize}
+  \item As pessoas que utilizam carro não utilizam nenhum outro meio de transporte;
+  \item Algumas pessoas utilizam apenas metrô ou apenas ônibus, porém, há aquelas que utilizam ambos os meios de transporte no trajeto;
+  \item 30 funcionários utilizam apenas carro para ir ao trabalho;
+  \item 34 funcionários utilizam ônibus para ir ao trabalho;
+  \item 8 funcionários utilizam ônibus e metrô para ir ao trabalho;
+  \item 6 funcionários vão a pé.
+\end{itemize}
+
+Para calcular o gasto com o cartão de transporte, o gestor deve identificar a quantidade de funcionários que vão de ônibus ou de metrô para o serviço, sendo que aqueles que utilizam metrô receberão um cartão especial, que é aceito em ambos os meios de transporte.
+
+Segundo os dados da pesquisa, a quantidade de funcionários que receberão o cartão especial é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4.
+  \item 5.
+  \item 13.
+  \item 19.
+  \item 26.
+\end{enumerate}
+\label{qe35}
+\end{blocoquestao}
+
+% ===== Questão 36 - [Bernoulli/02/2024] - Questão 143 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q143/02/2024]}}\label{qs36}
+Uma determinada instituição de ensino superior busca professores polivalentes para a sua equipe. Nessa instituição, os professores podem lecionar até duas disciplinas. Para o ciclo básico de Engenharia, são oferecidas as disciplinas de Cálculo, Geometria Analítica, Álgebra Linear e Desenho Técnico, sendo que essas disciplinas são separadas em duas frentes: A e B. A frente A é composta por Cálculo e Álgebra Linear e a frente B é composta por Geometria Analítica e Desenho Técnico.
+
+Nessa instituição:
+
+\begin{itemize}
+  \item 8 professores lecionam Cálculo e Geometria Analítica;
+  \item 7 professores lecionam Desenho Técnico e Geometria Analítica;
+  \item 6 professores lecionam Desenho Técnico e Álgebra Linear;
+  \item 11 professores lecionam Álgebra Linear e Cálculo;
+  \item Nenhum professor leciona Cálculo e Desenho Técnico simultaneamente;
+  \item Nenhum professor leciona Álgebra Linear e Geometria Analítica simultaneamente;
+  \item 31 professores lecionam Cálculo;
+  \item 30 professores lecionam Geometria Analítica;
+  \item 21 professores lecionam Desenho Técnico;
+  \item 24 professores lecionam Álgebra Linear.
+\end{itemize}
+
+De acordo com as informações, o total de professores que lecionam apenas uma disciplina da frente B é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 15.
+  \item 19.
+  \item 23.
+  \item 32.
+  \item 42.
+\end{enumerate}
+\label{qe36}
+\end{blocoquestao}
+
+% ===== Questão 37 - [Bernoulli/02/2024] - Questão 149 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q149/02/2024]}}\label{qs37}
+Em uma escola, o quadro de professores é composto por homens e mulheres, todos já graduados. Entre esses professores, alguns possuem mestrado e outros, doutorado, sendo que todos que possuem doutorado também possuem mestrado.
+
+O quadro dos docentes (professores e professoras) é formado da seguinte maneira:
+
+\begin{itemize}
+  \item São 60 docentes no total.
+  \item 15 homens e 18 mulheres possuem apenas a graduação.
+  \item A quantidade de mulheres com apenas mestrado é igual ao dobro da quantidade de homens nessa mesma categoria de escolarização.
+  \item A quantidade de mulheres com doutorado é igual ao dobro da quantidade de homens nessa mesma categoria de escolarização.
+\end{itemize}
+
+A quantidade de mulheres professoras dessa escola com mestrado ou doutorado é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4.
+  \item 8.
+  \item 9.
+  \item 18.
+  \item 27.
+\end{enumerate}
+\label{qe37}
+\end{blocoquestao}
+
+% ===== Questão 38 - [Bernoulli/02/2024] - Questão 160 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q160/02/2024]}}\label{qs38}
+Um depósito de construção vende 44 tipos de cerâmica, dos quais 21 devem ser usados exclusivamente em pisos e os 23 restantes devem ser usados exclusivamente nas paredes. Dos tipos de cerâmica para pisos, 9 são brancos, e dos tipos de cerâmica para paredes, 17 são brancos. Nesse depósito, 42 tipos de material, sejam de cerâmica ou não, são da cor branca.
+
+Com base nessas informações, quantos tipos de material da cor branca não são de cerâmica?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 14
+  \item 16
+  \item 18
+  \item 23
+  \item 26
+\end{enumerate}
+\label{qe38}
+\end{blocoquestao}
+
+% ===== Questão 39 - [Bernoulli/02/2024] - Questão 169 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q169/02/2024]}}\label{qs39}
+Em um determinado condomínio, foi realizada uma votação com os 72 moradores para decidir as melhorias a serem realizadas no ano seguinte, havendo três opções: reforma da área de convivência, instalação do elevador e construção de uma piscina.
+
+Todos os moradores votaram em pelo menos uma das três melhorias e o resultado foi o seguinte:
+
+\begin{itemize}
+  \item 12 moradores votaram pelas três melhorias;
+  \item 29 moradores votaram pela instalação do elevador e pela construção da piscina;
+  \item 20 moradores votaram pela construção da piscina e pela reforma da área de convivência;
+  \item 25 moradores votaram pela instalação do elevador e pela reforma da área de convivência.
+\end{itemize}
+
+Com base nas informações apresentadas, o total de moradores que votaram em apenas uma das melhorias foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item 22.
+  \item 30.
+  \item 42.
+  \item 54.
+  \item 60.
+\end{enumerate}
+\label{qe39}
+\end{blocoquestao}
+
+% ===== Questão 40 - [Bernoulli/03/2024] - Questão 164 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q164/03/2024]}}\label{qs40}
+Para a avaliar os seus alunos, um professor de Matemática elaborou uma prova contendo 80 questões de três áreas: Geometria Plana, Geometria Espacial e Geometria Analítica. Para que os alunos se preparassem, ele informou à sua turma que distribuiria as questões entre as três áreas do mesmo modo que havia feito na última prova aplicada a essa turma.
+
+Sabe-se que, na última prova aplicada pelo professor a essa turma, duas questões exigiam conhecimento das três áreas, três questões precisavam de conhecimento apenas de Geometria Plana e Geometria Espacial, onze questões dependiam do conhecimento apenas de Geometria Espacial e Geometria Analítica e nove questões exigiam conhecimento apenas de Geometria Plana e Geometria Analítica. Além disso, metade da prova era composta pela soma de questões que eram apenas de Geometria Espacial e apenas de Geometria Analítica. Sabendo que, na prova que será aplicada, a soma das questões que precisam de conhecimento apenas de Geometria Plana e apenas de Geometria Analítica é 33, quantas questões que precisam do conhecimento de Geometria Espacial terá na prova?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 15
+  \item 18
+  \item 22
+  \item 29
+  \item 38
+\end{enumerate}
+\label{qe40}
+\end{blocoquestao}
+
+% ===== Questão 41 - [Bernoulli/03/2024] - Questão 171 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q171/03/2024]}}\label{qs41}
+Em uma loja na qual é vendido açaí, a gerente responsável pretende avaliar os complementos mais pedidos (banana, leite em pó e granola), a fim de gerir melhor o estoque, reduzindo desperdícios. Em determinado dia, a loja recebeu 44 clientes. Cada cliente comprou um açaí, e foram contabilizados 22 pedidos com banana, 20 pedidos com leite em pó e 19 pedidos com granola, sendo registrado que:
+
+\begin{itemize}
+  \item 5 pessoas pediram os três complementos juntos;
+  \item 8 pessoas não pediram esses complementos;
+  \item 8 pessoas pediram banana e leite em pó.
+\end{itemize}
+
+Adicionalmente, a quantidade de pessoas que pediram somente granola e leite em pó (ao mesmo tempo) foi o dobro da quantidade de pessoas que pediram somente granola e banana (ao mesmo tempo).
+
+Sendo assim, a quantidade de pessoas que pediram banana ou leite em pó foi igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 17.
+  \item 31.
+  \item 34.
+  \item 37.
+  \item 42.
+\end{enumerate}
+\label{qe41}
+\end{blocoquestao}
+
+% ===== Questão 42 - [Bernoulli/04/2024] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q145/04/2024]}}\label{qs42}
+Em um estudo com um grupo de idosos a respeito de acompanhamento médico e prática de atividades físicas, foram obtidas as seguintes informações:
+
+\begin{itemize}
+  \item 34\% desses idosos praticam atividades físicas;
+  \item 53\% desses idosos fazem acompanhamento médico regularmente;
+  \item 27\% desses idosos não praticam atividades físicas nem fazem acompanhamento médico regularmente.
+\end{itemize}
+
+O intuito dessa pesquisa era de descobrir a quantidade de idosos que, apesar de fazerem acompanhamento médico com regularidade, não praticam atividades físicas. Esse grupo foi classificado como o alvo da pesquisa. Com esse número, as autoridades poderiam implementar medidas adequadas para o incentivo da prática de atividades físicas para esse grupo-alvo.
+
+Qual percentual de idosos nessa pesquisa faz parte do grupo-alvo?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 13\%
+  \item 14\%
+  \item 20\%
+  \item 26\%
+  \item 39\%
+\end{enumerate}
+\label{qe42}
+\end{blocoquestao}
+
+% ===== Questão 43 - [Bernoulli/04/2024] - Questão 173 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q173/04/2024]}}\label{qs43}
+Na primeira fase de um concurso, os candidatos deveriam tirar no mínimo 7{,}5 em um total de 10 nas provas de Conhecimentos Gerais e de Redação para estarem qualificados para a fase seguinte. Ao analisar os resultados dos candidatos na primeira fase desse concurso, a comissão organizadora verificou que, dos 700 participantes:
+
+\begin{itemize}
+  \item 220 tiraram 7{,}5 ou mais na prova de Conhecimentos Gerais;
+  \item 80 tiraram 7{,}5 ou mais na Redação;
+  \item 470 tiraram nota menor que 7{,}5 nas duas provas.
+\end{itemize}
+
+A quantidade de candidatos nesse concurso que se classificaram para a fase seguinte foi igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 40.
+  \item 70.
+  \item 140.
+  \item 230.
+  \item 300.
+\end{enumerate}
+\label{qe43}
+\end{blocoquestao}
+
+% ===== Questão 44 - [Bernoulli/06/2024] - Questão 149 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q149/06/2024]}}\label{qs44}
+É muito comum no Brasil algumas pessoas se declararem como torcedoras de mais de um time de futebol, normalmente um time local e outro time pertencente a um dos centros de comunicação do país, as capitais dos estados do Rio de Janeiro e de São Paulo, por exemplo.
+
+O único time de futebol de uma cidade do interior do estado de São Paulo, desejando fazer um sorteio promocional, lançou uma pesquisa para verificar o perfil dos torcedores de futebol da sua cidade. Nessa pesquisa, foi entrevistado um grupo de 200 moradores da cidade, entre os quais verificou-se que 12\% torciam para um time da capital e o time local ao mesmo tempo, 62\% torciam para um time da capital e 20\% não torciam para nenhum time. No sorteio promocional, uma camisa do time local será sorteada entre os moradores da cidade que responderam à pesquisa e que torcem exclusivamente para esse time.
+
+A quantidade de moradores dessa cidade que irão concorrer a essa camisa do time local é exatamente igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 18.
+  \item 30.
+  \item 36.
+  \item 60.
+  \item 68.
+\end{enumerate}
+\label{qe44}
+\end{blocoquestao}
+
+% ===== Questão 45 - [Bernoulli/06/2024] - Questão 170 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q170/06/2024]}}\label{qs45}
+Medicina lidera com folga o \textit{ranking} dos cursos com mais interessados. Ao todo, 298\,316 pessoas selecionaram Medicina como uma das duas opções permitidas pelo Sistema de Seleção Unificada (SiSU) 2024. Já o Direito, o segundo curso com maior procura, reuniu 157\,364 inscritos.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.correiobraziliense.com.br\textgreater{}. Acesso em: 20 maio 2024.\end{flushright}
+
+Em determinado estudo, estimou-se que o número de pessoas que se inscreveram em Medicina ou em Direito no SiSU 2024 foi igual a 400\,000.
+
+Considerando essa estimativa e as quantidades de inscritos divulgadas, o número de pessoas que se inscreveram em apenas um entre esses dois cursos foi igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 101\,684.
+  \item 111\,360.
+  \item 140\,952.
+  \item 242\,636.
+  \item 344\,320.
+\end{enumerate}
+\label{qe45}
+\end{blocoquestao}
+
+% ===== Questão 46 - [Poliedro/04/2024] - Questão 175 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q175/04/2024]}}\label{qs46}
+Um fazendeiro vai fazer um novo pasto para sua criação de gado. Para isso, ele pretende aproveitar duas cercas retilíneas que formam um ângulo de 120º e que têm comprimentos iguais a 12 m e 20 m. A ideia consiste em conectar as extremidades livres dessas duas cercas por meio de uma terceira cerca retilínea, de modo a delimitar uma área triangular para o novo pasto, como mostra a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=7.3cm]{figuras/Poliedro-04-2024-q175-enunciado.png}
+\end{center}
+
+Qual é o comprimento, em metro, da nova cerca que será instalada?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 28
+  \item 26
+  \item 23
+  \item 17
+  \item 16
+\end{enumerate}
+\label{qe46}
+\end{blocoquestao}
+
+% ===== Questão 47 - [Poliedro/05/2024] - Questão 137 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q137/05/2024]}}\label{qs47}
+Uma pesquisa realizada com os alunos de um colégio analisou os meios de transporte mais usados por eles no trajeto até a escola. Os dados da pesquisa mostraram que o ônibus é utilizado por 40\% dos alunos, dos quais 25\% realizam parte do trajeto de metrô. Além disso, sabe-se que há 1\,200 estudantes matriculados nesse colégio e que todos eles participaram da pesquisa.
+
+O número de alunos desse colégio que utilizam ônibus e metrô para ir à escola é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 120.
+  \item 180.
+  \item 300.
+  \item 480.
+  \item 780.
+\end{enumerate}
+\label{qe47}
+\end{blocoquestao}
+
+% ===== Questão 48 - [Poliedro/05/2024] - Questão 159 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q159/05/2024]}}\label{qs48}
+\begin{center}\textbf{Número de empreendedores individuais}\end{center}
+
+\begin{center}\textbf{explode em 2023}\end{center}
+
+O mercado de trabalho passou por uma transformação profunda nos últimos anos. Na última década, o grupo de trabalhadores com registro em carteira cresceu menos que o número de pessoas ocupadas. Isso indica que o aumento das vagas acontece fora do emprego tradicional. E a fatia dos microempreendedores individuais – os conhecidos MEIs – explica boa parte desse fenômeno. No ano de 2023, a proporção ficou em um MEI a cada 2{,}4 trabalhadores formais no regime CLT.
+
+\begin{flushright}\footnotesize Disponível em: https://www.cnnbrasil.com.br. Acesso em: 23 mar. 2024 (adaptado).\end{flushright}
+
+Uma feira de empreendedorismo contou com a participação de 6\,120 pessoas, entre trabalhadores formais e MEIs, na mesma proporção observada no ano de 2023 para esses dois grupos. Considere que, entre os participantes do evento, não havia representantes de ambas as modalidades de trabalho.
+
+O total de MEIs que participaram desse evento é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1\,800.
+  \item 2\,040.
+  \item 2\,550.
+  \item 3\,060.
+  \item 4\,320.
+\end{enumerate}
+\label{qe48}
+\end{blocoquestao}
+
+% ===== Questão 49 - [Poliedro/02/2024] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q142/02/2024]}}\label{qs49}
+No contraturno de uma escola, os alunos podem cursar aulas de duas línguas estrangeiras. O curso de Inglês tem 227 alunos matriculados, e o curso de Espanhol tem 173 alunos matriculados. Além disso, sabe-se que 98 alunos estão matriculados em ambos os cursos.
+
+O número total de alunos que estudam línguas estrangeiras no contraturno dessa escola é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 498.
+  \item 400.
+  \item 346.
+  \item 302.
+  \item 204.
+\end{enumerate}
+\label{qe49}
+\end{blocoquestao}
+
+% ===== Questão 50 - [Poliedro/02/2024] - Questão 160 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q160/02/2024]}}\label{qs50}
+\begin{center}\textbf{Usuários de internet, por dispositivo utilizado}\end{center}
+
+\begin{center}\textbf{de forma exclusiva ou simultânea}\end{center}
+
+Realizada anualmente desde 2005, a pesquisa TIC Domicílios tem o objetivo de mapear o acesso às Tecnologias de Informação e Comunicação (TIC) nos domicílios urbanos e rurais do país e as suas formas de uso por indivíduos de 10 anos de idade ou mais.
+
+De acordo com a pesquisa que detalhou os usuários de internet por tipo de dispositivo (celular e computador), verificou-se que, do total de pessoas entrevistadas que acessam a internet:
+
+\begin{itemize}
+  \item 99{,}4\% utilizam o celular para ter acesso;
+  \item 37{,}8\% utilizam tanto o celular como o computador para ter acesso;
+  \item 0{,}2\% não utilizam nenhum dos dois dispositivos para ter acesso;
+  \item 0{,}4\% utilizam apenas o computador para ter acesso.
+\end{itemize}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://data.cetic.br\textgreater{}. Acesso em: 30 set. 2023. (Adaptado)\end{flushright}
+
+Qual é o percentual de usuários entrevistados que utilizam apenas o celular para acessar a internet?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 38{,}2\%
+  \item 61{,}2\%
+  \item 61{,}6\%
+  \item 62{,}0\%
+  \item 99{,}0\%
+\end{enumerate}
+\label{qe50}
+\end{blocoquestao}
+
+% ===== Questão 51 - [Poliedro/02/2024] - Questão 167 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q167/02/2024]}}\label{qs51}
+Um colégio realizou uma pesquisa com os seus alunos da 3$^{a}$ série do Ensino Médio para saber em que área que eles pretendem seguir os seus estudos. Para participar da pesquisa, o estudante precisou escolher ao menos uma das seguintes áreas: Humanas, Biológicas ou Exatas. O quadro a seguir apresenta o resultado dessa pesquisa.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Área} & \textbf{Quantidade de alunos} \\ \hline
+Biológicas & 160 \\ \hline
+Humanas & 155 \\ \hline
+Exatas & 180 \\ \hline
+Biológicas e Humanas & 60 \\ \hline
+Biológicas e Exatas & 47 \\ \hline
+Humanas e Exatas & 65 \\ \hline
+Biológicas, Humanas e Exatas & 23 \\ \hline
+\end{tabular}
+\end{center}
+
+O número total de participantes dessa pesquisa é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 690.
+  \item 621.
+  \item 552.
+  \item 415.
+  \item 346.
+\end{enumerate}
+\label{qe51}
+\end{blocoquestao}
+
+% ===== Questão 52 - [Poliedro/02/2024] - Questão 171 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q171/02/2024]}}\label{qs52}
+Em um condomínio residencial, há 312 unidades habitacionais construídas. Porém, os corretores são autorizados a vender apenas as unidades cujas redes de energia elétrica, água e gás já estão operantes. O quadro a seguir mostra a quantidade de unidades habitacionais em que cada uma dessas redes já está em funcionamento.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Rede} & \textbf{Quantidade de habitações com essa rede instalada e ligada} \\ \hline
+Energia elétrica & 205 \\ \hline
+Água & 173 \\ \hline
+Gás & 168 \\ \hline
+\end{tabular}
+\end{center}
+
+Sabe-se que, em todas as residências construídas nesse condomínio, pelo menos uma das três redes está funcionando. Sabe-se ainda que as redes:
+
+\begin{itemize}
+  \item de água e de gás estão instaladas em 70 residências;
+  \item de gás e de energia elétrica estão instaladas em 80 residências;
+  \item de energia elétrica e de água estão instaladas em 94 residências.
+\end{itemize}
+
+Com base nessas informações, quantas unidades habitacionais estão disponíveis para venda pelos corretores?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10
+  \item 34
+  \item 68
+  \item 234
+  \item 302
+\end{enumerate}
+\label{qe52}
+\end{blocoquestao}
+
+% ===== Questão 53 - [Bernoulli/07/2024] - Questão 175 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q175/07/2024]}}\label{qs53}
+Os concursos públicos atingem órgãos de nível municipal, estadual e nacional. É a partir dessa especificação que o concurseiro encontra diversas alternativas de carreiras e salários. Geralmente o salário aumenta de acordo com a abrangência do concurso, porém, tanto o nível de dificuldade das provas quanto a concorrência são maiores.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://ceisc.com.br\textgreater{}. Acesso em: 28 jun. 2024 (Adaptação).\end{flushright}
+
+Em uma das turmas de uma escola preparatória para concursos públicos há 44 alunos. Sabe-se que cada aluno recebe uma apostila referente a cada tipo de concurso que escolher, podendo receber uma ou mais apostilas de acordo com a categoria de concurso escolhido (municipal, estadual ou federal). Desse grupo, tem-se as seguintes informações:
+
+\begin{itemize}
+  \item 12 pessoas receberam as apostilas dos três tipos;
+  \item 6 pessoas receberam as apostilas municipal e estadual, mas não a federal;
+  \item 5 pessoas receberam as apostilas estadual e federal, mas não a municipal;
+  \item 2 pessoas receberam as apostilas municipal e federal, mas não a estadual.
+\end{itemize}
+
+Sabe-se que, para essa turma, foram impressas 81 apostilas, sendo quantidades iguais para cada modalidade de concurso (municipal, estadual e federal).
+
+De acordo com as informações apresentadas, a quantidade de alunos que recebeu apenas a apostila do concurso federal foi exatamente igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 7.
+  \item 8.
+  \item 13.
+  \item 19.
+  \item 27.
+\end{enumerate}
+\label{qe53}
+\end{blocoquestao}
+
+% ===== Questão 54 - [SAS/01/2024] - Questão 143 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q143/01/2024]}}\label{qs54}
+Existem bicicletas ideais para cada funcionalidade escolhida por um ciclista. A mountain bike é o modelo mais indicado para trilhas. A road bike é indicada para ciclismo em estradas. O modelo gravel bike pode ser utilizado tanto para trilhas quanto para ciclismo em estradas. Há, também, os modelos simples, que são mais indicados para vias urbanas.
+
+Uma equipe de ciclismo possui 12 bicicletas ao todo, sendo uma mais indicada para vias urbanas e sete mais indicadas para trilhas, entre as quais três também podem ser utilizadas para ciclismo em estradas.
+
+Supondo que o modelo gravel bike pode ser considerado tanto mountain bike quanto road bike, a quantidade de bicicletas exclusivamente do modelo road bike que essa equipe possui é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4.
+  \item 3.
+  \item 1.
+  \item 2.
+  \item 5.
+\end{enumerate}
+\label{qe54}
+\end{blocoquestao}
+
+% ===== Questão 55 - [SAS/04/2024] - Questão 138 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q138/04/2024]}}\label{qs55}
+Uma pesquisa sobre o hábito de consumo de notícias foi realizada com 880 pessoas. Após a compilação dos dados, notou-se que 45\% das pessoas obtinham informações por meio de redes sociais; 20\%, por meio de mídias impressas; e 35\%, por meio de portais de notícia.
+
+Suponha que, para os participantes que optaram por “mídia impressa” como a principal fonte de informação, 77 pessoas leem revistas, 115 leem jornais e 5 não leem revistas nem jornais, preferindo outros tipos de veículos. Além disso, há um grupo de pessoas que leem tanto revistas como jornais.
+
+No caso das pessoas que optaram por “mídia impressa”, qual é o número de participantes que leem apenas jornais?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 94
+  \item 197
+  \item 176
+  \item 21
+  \item 56
+\end{enumerate}
+\label{qe55}
+\end{blocoquestao}
+
+% ===== Questão 56 - [Bernoulli/01/2023] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q137/01/2023]}}\label{qs56}
+O Festival de Parintins é um tradicional evento folclórico que é realizado no final de junho em Parintins, cidade do interior amazonense. Esse festival é famoso pela disputa entre os Bois Caprichoso e Garantido.
+
+Em uma determinada pesquisa, foram feitas duas perguntas: a primeira a respeito dos nomes dos bois e a segunda sobre o estado em que o Festival de Parintins acontece. Dos participantes, 76 acertaram a primeira pergunta, 58 acertaram a segunda pergunta e 34 acertaram as duas perguntas. Por outro lado, 26 participantes erraram as duas perguntas.
+
+Dessa maneira, o total de participantes na pesquisa foi exatamente igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 100.
+  \item 126.
+  \item 142.
+  \item 168.
+  \item 194.
+\end{enumerate}
+\label{qe56}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 57 - [Bernoulli/02/2023] - Questão 143 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q143/02/2023]}}\label{qs57}
+Em uma pesquisa de opinião a respeito da preferência de 84 clientes que alugam carros, uma empresa obteve o seguinte resultado acerca das marcas A, B e C:
+
+\begin{itemize}
+  \item 10 pessoas alugariam os carros tanto da marca A, quanto B ou C.
+  \item 25 pessoas alugariam os carros das marcas A ou B.
+  \item 20 pessoas alugariam os carros das marcas A ou C.
+  \item 15 pessoas alugariam os carros das marcas B ou C.
+  \item O número de pessoas que alugariam apenas os carros da marca A é a metade do número de pessoas que alugariam apenas os da marca B.
+  \item O número de pessoas que alugariam apenas os carros da marca B é a metade do número de pessoas que alugariam apenas os da marca C.
+  \item 16 pessoas não alugariam carros das marcas A, nem B ou C.
+\end{itemize}
+
+De acordo com os dados, a quantidade de pessoas que alugariam apenas os carros da marca B é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4.
+  \item 8.
+  \item 16.
+  \item 30.
+  \item 38.
+\end{enumerate}
+\label{qe57}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 58 - [Bernoulli/02/2023] - Questão 144 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q144/02/2023]}}\label{qs58}
+Uma escola possui, em seu quadro de professores, profissionais que lecionam mais de uma disciplina. Mais especificamente, há professores que lecionam as disciplinas de Matemática, Física e Química.
+
+Mapeando o corpo docente, o coordenador pedagógico montou o seguinte diagrama:
+
+\begin{center}
+  \includegraphics[width=6.4cm]{figuras/Bernoulli-02-2023-q144-enunciado.png}
+\end{center}
+
+Para o preenchimento do quadro de horários de aulas, ele realizou uma análise e concluiu que, para as aulas faltantes, é necessário escalar professores do grupo (F $\cup$ M) – Q.
+
+Os professores do grupo (F $\cup$ M) – Q podem ser representados pela área cinza em:
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-02-2023-q144-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-02-2023-q144-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-02-2023-q144-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-02-2023-q144-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-02-2023-q144-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe58}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 59 - [Bernoulli/02/2023] - Questão 154 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q154/02/2023]}}\label{qs59}
+Para exemplificar sobre a proporção de moradores que frequentam a academia de um conjunto residencial, o síndico utilizou o seguinte diagrama. Nele, foram representados os moradores do conjunto, separados por gênero e se frequentam a academia.
+
+\begin{center}
+  \includegraphics[width=6.7cm]{figuras/Bernoulli-02-2023-q154-enunciado.png}
+\end{center}
+
+O gráfico mostra à esquerda os homens do condomínio, à direita, as mulheres e, na parte interna, a separação dos que frequentam a academia.
+
+Seja A o conjunto dos moradores desse condomínio que frequentam a academia, e M o total de moradores do condomínio, o conjunto A$^{C}$, em relação a M, será dado por:
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-02-2023-q154-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-02-2023-q154-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-02-2023-q154-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-02-2023-q154-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-02-2023-q154-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe59}
+\end{blocoquestao}
+
+% ===== Questão 60 - [Bernoulli/02/2023] - Questão 164 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q164/02/2023]}}\label{qs60}
+Em uma escola de música com 300 estudantes, foi realizada uma pesquisa com os alunos a respeito dos instrumentos praticados para uma turma de apreciação musical. Sabe-se que 160 alunos tocam violino, 120 alunos tocam flauta, 30 alunos tocam violino e flauta e os demais estudantes tocam outros instrumentos diferentes dos citados.
+
+Desse modo, o total de estudantes que não tocam violino e nem tocam flauta é igual a:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 25
+  \item 40
+  \item 50
+  \item 65
+  \item 80
+\end{enumerate}
+\label{qe60}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 61 - [Bernoulli/02/2023] - Questão 172 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q172/02/2023]}}\label{qs61}
+Uma loja trabalha com a venda de vários tipos de instrumentos musicais, entre eles, violões.
+
+Há três tipos de violões:
+
+\begin{itemize}
+  \item Elétricos: necessitam da utilização de amplificadores.
+  \item Acústicos: não necessitam da utilização de amplificadores.
+  \item Mistos: a utilização de amplificadores é opcional.
+\end{itemize}
+
+Nessa loja, a quantidade de violões mistos excede em 15 unidades a quantidade de violões acústicos. A quantidade de violões elétricos equivale ao dobro da quantidade de violões mistos, acrescidos de 30 unidades.
+
+Sabendo-se que, ao todo, nessa loja, a quantidade de violões é de 135 unidades, quantos violões são apenas acústicos?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 15
+  \item 30
+  \item 45
+  \item 90
+  \item 120
+\end{enumerate}
+\label{qe61}
+\end{blocoquestao}
+
+% ===== Questão 62 - [Bernoulli/03/2023] - Questão 167 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q167/03/2023]}}\label{qs62}
+Água cinza pode ser definida como qualquer efluente gerado por uma residência, exceto esgoto sanitário. Ela é gerada em chuveiros, pias e tanques, máquinas de lavar e demais processos domésticos. O tratamento de água cinza é importante para garantir que seu reúso seja feito de maneira segura, gerando economia e ajudando a preservar a água potável.
+
+Em determinado projeto residencial, foi sugerido que a água cinza fosse reaproveitada. Para isso, foram identificados os setores cozinha (C), área de serviço (A), banho (B) e vaso sanitário (V).
+
+O diagrama que melhor representa as possibilidades de captação para armazenar a água cinza dessa residência é:
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-03-2023-q167-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-03-2023-q167-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-03-2023-q167-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-03-2023-q167-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-03-2023-q167-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe62}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 63 - [Bernoulli/04/2023] - Questão 141 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q141/04/2023]}}\label{qs63}
+Três colecionadores de moedas, Poliana, Laíne e Paulo, se encontraram para conversar sobre seus acervos.
+
+Ao todo, eles tinham 276 moedas, entre as quais 207 não se repetiam na coleção um do outro. Laíne possui 9 moedas a mais que Paulo, e Poliana possui 9 moedas a menos que Paulo.
+
+Paulo percebeu que possui 42 moedas em comum com Laíne e 20 moedas em comum com Poliana. Poliana percebeu que possui 25 moedas em comum com Laíne.
+
+O número de moedas que os três possuem em comum é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 75.
+  \item 69.
+  \item 18.
+  \item 9.
+  \item 6.
+\end{enumerate}
+\label{qe63}
+\end{blocoquestao}
+
+% ===== Questão 64 - [Bernoulli/04/2023] - Questão 152 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q152/04/2023]}}\label{qs64}
+Em um campeonato escolar, todos os 133 alunos da 3ª série do Ensino Médio irão praticar pelo menos um esporte entre as três modalidades disponíveis: futebol, basquete e vôlei. Conforme as inscrições, 80 alunos jogarão futebol; 60, basquete e 40, vôlei. Além disso, 25 alunos jogarão futebol e basquete, 15 jogarão basquete e vôlei, 10 jogarão vôlei e futebol e 3 jogarão todos os esportes.
+
+Com base nessas informações, a quantidade de estudantes que jogarão pelo menos dois esportes é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 18.
+  \item 23.
+  \item 44.
+  \item 48.
+  \item 89.
+\end{enumerate}
+\label{qe64}
+\end{blocoquestao}
+
+% ===== Questão 65 - [Bernoulli/04/2023] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q179/04/2023]}}\label{qs65}
+Nas olimpíadas escolares, verificou-se que duas modalidades esportivas eram as que mais tinham estudantes competindo: vôlei e futebol. No vôlei, observou-se que havia 100 alunas e 80 alunos participando. Já no futebol, havia 80 alunas e 100 alunos participando. Sabe-se que 60 alunas participaram das modalidades vôlei e futebol e que, ao todo, 230 alunos participaram em pelo menos uma das modalidades.
+
+De acordo com as informações, o número de estudantes que participaram do futebol e não participaram do vôlei foi igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 30.
+  \item 50.
+  \item 70.
+  \item 80.
+  \item 100.
+\end{enumerate}
+\label{qe65}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 66 - [Bernoulli/05/2023] - Questão 161 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q161/05/2023]}}\label{qs66}
+Em uma academia de ginástica, há três tipos de atividades disponíveis: crossfit, musculação e dança. Sabe-se que há 140 alunos nessa academia e que todos eles praticam ao menos uma dessas atividades. Desses alunos, 10 participam das três modalidades, 114 fazem as aulas de dança ou musculação e 110 praticam musculação ou crossfit.
+
+Tem-se que o número de alunos que fazem exatamente dois tipos de atividades é o quádruplo daqueles que fazem as três modalidades oferecidas na academia.
+
+Desse modo, o número de alunos que praticam apenas musculação é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 30.
+  \item 34.
+  \item 40.
+  \item 50.
+  \item 56.
+\end{enumerate}
+\label{qe66}
+\end{blocoquestao}
+
+% ===== Questão 67 - [Bernoulli/06/2023] - Questão 143 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q143/06/2023]}}\label{qs67}
+O dono de uma academia pretende revender suplementos alimentares em seu estabelecimento. Para decidir quais suplementos alimentares vender, realizou uma pesquisa com os seus clientes para saber quais os produtos utilizados por eles, entre os tipos I e II. Dos 400 clientes que responderam ao questionário, ele obteve o seguinte resultado:
+
+\begin{itemize}
+  \item 257 utilizam o tipo I;
+  \item 161 utilizam o tipo II;
+  \item 73 utilizam os dois tipos do produto.
+\end{itemize}
+
+De acordo com os dados levantados na pesquisa, a quantidade de clientes que não consomem nenhum desses dois tipos de produto é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 18.
+  \item 55.
+  \item 91.
+  \item 128.
+  \item 345.
+\end{enumerate}
+\label{qe67}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 68 - [Bernoulli/06/2023] - Questão 160 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q160/06/2023]}}\label{qs68}
+Durante o processo seletivo para uma vaga, um analista de recursos humanos recebeu uma quantidade x de currículos para análise. A empresa que oferece a vaga pediu uma análise para saber, entre os candidatos, quantos tinham idade igual ou superior a 25 anos e tinham pós-graduação.
+
+Ao verificar as informações dos currículos recebidos, o analista levantou os seguintes dados:
+
+\begin{itemize}
+  \item 350 pessoas têm menos de 25 anos e possuem pós-graduação;
+  \item 500 pessoas não possuem pós-graduação;
+  \item Das pessoas com pós-graduação, a quantidade de pessoas com menos de 25 anos excede em 50 o dobro da quantidade de pessoas com idade igual ou superior a 25;
+  \item A quantidade de pessoas com menos de 25 anos excede em 30 a quantidade de pessoas com idade igual ou superior a 25.
+\end{itemize}
+
+De acordo com os dados levantados, a quantidade de pessoas que possuem pós-graduação e têm idade igual ou superior a 25 é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 350.
+  \item 320.
+  \item 200.
+  \item 180.
+  \item 150.
+\end{enumerate}
+\label{qe68}
+\end{blocoquestao}
+
+% ===== Questão 69 - [Poliedro/02/2023] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q137/02/2023]}}\label{qs69}
+O administrador de uma rede social dedicada a técnicas de sobrevivência na mata e de utilização sustentável dos recursos naturais decidiu organizar uma live com especialistas na área para debater diferentes assuntos desse universo. Para definir o horário de início da live, o administrador realizou uma pesquisa com todos os membros da rede social, em que eles indicaram o(s) período(s) do dia – na data escolhida para a live – de maior disponibilidade para participar do evento. O quadro a seguir apresenta as informações obtidas com a pesquisa.
+
+\begin{center}
+{\small\setlength{\tabcolsep}{3pt}\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+\hline
+\textbf{Período(s) do dia} & \textbf{Manhã} & \textbf{Tarde} & \textbf{Noite} & \textbf{Manhã e tarde} & \textbf{Manhã e noite} & \textbf{Tarde e noite} & \textbf{Manhã, tarde e noite} & \textbf{Nenhum dos três períodos} \\ \hline
+Número de membros & 480 & 520 & 352 & 95 & 110 & 122 & 75 & 100 \\ \hline
+\end{tabularx}}
+\end{center}
+
+Qual é o número de membros dessa rede social que responderam à pesquisa?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1\,025
+  \item 1\,098
+  \item 1\,100
+  \item 1\,200
+  \item 1\,854
+\end{enumerate}
+\label{qe69}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 70 - [Poliedro/02/2023] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q155/02/2023]}}\label{qs70}
+Um portal de notícias especializado em música realizou uma pesquisa para saber dos internautas se comprariam ingressos para dois grandes festivais de música que ocorrerão no Brasil em 2023. As possíveis respostas para a pesquisa eram:
+
+\begin{itemize}
+  \item sim, para ambos os festivais;
+  \item sim, mas apenas para o festival A;
+  \item sim, mas apenas para o festival B;
+  \item não compraria para nenhum festival.
+\end{itemize}
+
+Sabe-se que cada participante da pesquisa marcou apenas uma das opções de resposta. Assim, após o encerramento da pesquisa, verificou-se que, dos respondentes, 40\% comprariam ingressos apenas para o festival A e 35\% comprariam ingressos apenas para o festival B. Além disso, a diferença entre o percentual de participantes que não comprariam ingressos para nenhum festival e o percentual de participantes que comprariam ingressos para ambos os festivais, nessa ordem, é igual a 5\%.
+
+Com base nessas informações, qual é o percentual de participantes que compraria ingressos para o festival B?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 35\%
+  \item 40\%
+  \item 45\%
+  \item 50\%
+  \item 55\%
+\end{enumerate}
+\label{qe70}
+\end{blocoquestao}
+
+% ===== Questão 71 - [Somos/04/2023] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q142/04/2023]}}\label{qs71}
+Para evitar surtos de doenças, é comum que os governos promovam campanhas de vacinação a fim de imunizar populações. As vacinas são aplicadas em pessoas de diferentes idades (de crianças a idosos) e registradas em um cartão individual para cada uma. Em uma pesquisa realizada para verificar o grau de imunização de um grupo de 1\,000 indivíduos, descobriu-se, por análise dos cartões individuais, que 920 receberam a vacina de sarampo, 880 receberam a vacina de tétano e 850 tomaram as duas vacinas. Considerando os dados apresentados, a porcentagem de indivíduos desse grupo que não foram vacinados é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3\%.
+  \item 5\%.
+  \item 7\%.
+  \item 10\%.
+  \item 15\%.
+\end{enumerate}
+\label{qe71}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 72 - [SAS/02/2023] - Questão 159 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q159/02/2023]}}\label{qs72}
+De terça a quinta-feira, uma hamburgueria realiza promoções de quatro opções de hambúrguer.
+
+Para realizar um melhor controle dos produtos em estoque, na segunda-feira de certa semana, essa hamburgueria divulgou previamente as quatro opções – I, II, III e IV, sendo esta última vegana – que estariam em promoção e lançou uma enquete em uma de suas redes sociais para saber as preferências dos seus clientes em relação a elas.
+
+Foram coletadas respostas de 450 pessoas, das quais 75 pessoas assinalaram as opções I, II e III; 65, apenas a opção I; 61, apenas a opção II; 34, apenas a opção III; 155, as opções I e II; 142, as opções I e III; e 127, as opções II e III.
+
+Considerando que as pessoas que assinalaram a opção IV escolheram apenas essa opção, qual o número de pessoas que votaram preferir o hambúrguer vegano?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 16
+  \item 26
+  \item 176
+  \item 209
+  \item 290
+\end{enumerate}
+\label{qe72}
+\end{blocoquestao}
+
+% ===== Questão 73 - [Bernoulli/01/2022] - Questão 139 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q139/01/2022]}}\label{qs73}
+Nas regiões metropolitanas, as emissões dos veículos rodoviários são as principais fontes de poluição. Essa emissão é composta de gases como: monóxido de carbono (CO), óxidos de nitrogênio (NOx), hidrocarbonetos (HC), óxidos de enxofre (SOx), material particulado (MP), etc.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://cetesb.sp.gov.br\textgreater{}. Acesso em: 8 nov. 2021 (Adaptação).\end{flushright}
+
+Um grupo de pesquisadores, preocupados com essa problemática, decidiu fazer um estudo da emissão de dois dos gases citados no texto, o monóxido de carbono (CO) e os óxidos de nitrogênio (NOx). Uma frota de 200 veículos foi analisada e constatou-se que:
+
+\begin{itemize}
+  \item 75\% dos veículos analisados emitiam monóxido de carbono (CO);
+  \item 32 veículos não emitiam nenhum dos dois gases pesquisados;
+  \item 84 veículos emitiam óxidos de nitrogênio (NOx).
+\end{itemize}
+
+De acordo com essa pesquisa, a quantidade de veículos que emitiam os dois tipos de gases juntos era igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 32.
+  \item 34.
+  \item 42.
+  \item 66.
+  \item 98.
+\end{enumerate}
+\label{qe73}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 74 - [Bernoulli/01/2022] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q179/01/2022]}}\label{qs74}
+Uma pesquisa de opinião foi realizada com 1\,000 programadores para saber qual era a linguagem de programação mais utilizada entre eles. Havia três opções disponíveis para escolha: Python, Go e JavaScript. Após a análise dos resultados, constatou-se que:
+
+\begin{itemize}
+  \item Metade dos programadores usam Python, sendo que, desses, 25\% também usam Go;
+  \item 350 programadores utilizam apenas JavaScript, 100 usam JavaScript e Go, e 150 usam JavaScript e Python;
+  \item 100 programadores utilizam apenas Go e 275 usam apenas Python.
+\end{itemize}
+
+Dessa maneira, a quantidade de programadores que utilizam as três linguagens de programação é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 50.
+  \item 75.
+  \item 100.
+  \item 125.
+  \item 150.
+\end{enumerate}
+\label{qe74}
+\end{blocoquestao}
+
+% ===== Questão 75 - [Bernoulli/02/2022] - Questão 141 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q141/02/2022]}}\label{qs75}
+Em uma cidade há três universidades, uma federal, uma estadual e uma particular, que destinam parte de suas vagas exclusivamente para o vestibular tradicional. Sabendo disso, um curso pré-vestibular fez um levantamento de seus alunos matriculados que participarão dos vestibulares dessas três instituições para planejar uma metodologia que atenda às necessidades dos estudantes.
+
+Verificou-se que todos os alunos consultados farão o vestibular tradicional em, pelo menos, uma das universidades. Desses, 320 farão os vestibulares nas três universidades, 240 não tentarão uma vaga na universidade federal, 80 farão os vestibulares apenas na federal e na particular, 100 apenas na federal e na estadual, 50 apenas na estadual e particular e 240 farão provas apenas na universidade federal.
+
+Dessa maneira, se 70\% dos alunos matriculados responderam ao questionário, o número de alunos desse pré-vestibular é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1\,274.
+  \item 1\,400.
+  \item 1\,470.
+  \item 1\,500.
+  \item 1\,512.
+\end{enumerate}
+\label{qe75}
+\end{blocoquestao}
+
+% ===== Questão 76 - [Bernoulli/02/2022] - Questão 162 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q162/02/2022]}}\label{qs76}
+As competições dos jogos escolares de um colégio tiveram basquete, voleibol e futsal com o total de 90, 120 e 230 inscrições para participação nessas modalidades, respectivamente. Do total de alunos do colégio, 120 não participaram de nenhuma das modalidades.
+
+Sabendo que 85 alunos se inscreveram para mais de uma modalidade, 165 optaram apenas por futsal, 40 apenas por basquete e 50 apenas por vôlei, a diferença entre o número de estudantes que não se inscreveram para nenhum esporte e os estudantes que se inscreveram para as três modalidades é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 15.
+  \item 35.
+  \item 85.
+  \item 100.
+  \item 105.
+\end{enumerate}
+\label{qe76}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 77 - [Bernoulli/02/2022] - Questão 165 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q165/02/2022]}}\label{qs77}
+Um grupo de amigos resolveu rifar duas cestas, uma cesta de café da manhã e uma cesta de chocolate, para ajudar com as despesas da festa de formatura do Ensino Médio. A rifa da cesta de café da manhã custava R\$ 2{,}00, e a rifa da cesta de chocolate, R\$ 5{,}00.
+
+Sabe-se que 55 pessoas adquiriram apenas uma rifa cada, 30 compraram a rifa de café da manhã e 10 adquiriram as duas rifas.
+
+Dessa maneira, o valor total arrecadado com as rifas foi de
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 185{,}00.
+  \item R\$ 205{,}00.
+  \item R\$ 235{,}00.
+  \item R\$ 285{,}00.
+  \item R\$ 385{,}00.
+\end{enumerate}
+\label{qe77}
+\end{blocoquestao}
+
+% ===== Questão 78 - [Bernoulli/02/2022] - Questão 167 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q167/02/2022]}}\label{qs78}
+Um sindicato dos trabalhadores oferece dois cursos opcionais de capacitação aos seus associados: informática básica e técnico em contabilidade. Esse sindicato tem hoje 500 associados. Desses, 200 fizeram o curso de informática básica, 150 fizeram o de técnico em contabilidade e 70 fizeram os dois cursos.
+
+O Departamento de Pessoal do sindicato está fazendo uma pesquisa sobre a qualidade dos cursos ofertados e sorteia aleatoriamente, entre seus associados, aqueles que responderão a um questionário.
+
+Há quantos associados que não fizeram nenhum dos dois cursos e que não estão aptos para responder à pesquisa?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 70
+  \item 80
+  \item 130
+  \item 200
+  \item 220
+\end{enumerate}
+\label{qe78}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 79 - [Bernoulli/03/2022] - Questão 153 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q153/03/2022]}}\label{qs79}
+O gráfico a seguir apresenta as informações a respeito da disponibilidade de computador portátil, computador de mesa e tablet nos domicílios dos alunos de escolas públicas urbanas em 2020.
+
+\begin{center}
+  \includegraphics[width=13.3cm]{figuras/Bernoulli-03-2022-q153-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://g1.globo.com\textgreater{}. Acesso em: 3 jan. 2022 (Adaptação).\end{flushright}
+
+Sabe-se que 31\% dos entrevistados tinham mais de um dos itens listados em casa, e os alunos que possuíam tablet não possuíam os outros itens.
+
+Dessa maneira, a porcentagem de alunos que tinham apenas um dos itens pesquisados em seu domicílio era igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 31\%.
+  \item 30\%.
+  \item 26\%.
+  \item 9\%.
+  \item 4\%.
+\end{enumerate}
+\label{qe79}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 80 - [Bernoulli/04/2022] - Questão 159 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q159/04/2022]}}\label{qs80}
+Em uma academia de ginástica, foi realizada uma pesquisa com 140 alunos para identificar qual isotônico, Alpha ou Beta, eles usavam após os treinos ao longo da semana. De acordo com o resultado, a academia firmaria uma parceria com a empresa mais votada. A tabela a seguir apresenta os resultados obtidos:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Isotônico} & \textbf{Apenas Alpha} & \textbf{Alpha e Beta} & \textbf{Nenhum dos dois} \\ \hline
+Quantidade de alunos & 50 & 40 & 15 \\ \hline
+\end{tabular}
+\end{center}
+
+Dessa maneira, a quantidade de alunos que utilizam apenas o isotônico Beta é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 25.
+  \item 35.
+  \item 65.
+  \item 75.
+  \item 85.
+\end{enumerate}
+\label{qe80}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 81 - [Bernoulli/04/2022] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q179/04/2022]}}\label{qs81}
+Um criador de gado foi orientado pelo veterinário a usar dois tipos de rações, A e B, para a alimentação da maioria dos animais que possui, sendo um total de 100 animais. Sabe-se que 44 dos animais se alimentam da ração A, 36 se alimentam da ração B e alguns animais não se alimentam nem da ração A nem da B, possuindo uma dieta especial. Se 12 desses animais se alimentam das duas rações, A e B, quantos animais não se alimentam nem da ração A nem da B?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12
+  \item 20
+  \item 24
+  \item 32
+  \item 44
+\end{enumerate}
+\label{qe81}
+\end{blocoquestao}
+
+% ===== Questão 82 - [Bernoulli/06/2022] - Questão 139 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q139/06/2022]}}\label{qs82}
+Em uma escola, ocorreu uma pesquisa a respeito do tipo de mesa a ser destinada a cada aluno em função da mão utilizada para a escrita, pois, na classe de 50 pessoas, há alunos destros, canhotos e ambidestros. O resultado da pesquisa foi o descrito a seguir:
+
+\begin{itemize}
+  \item Dois homens são ambidestros e seis mulheres são ambidestras;
+  \item Dez homens não escrevem com a mão esquerda e dez mulheres não escrevem com a mão direita;
+  \item O número de mulheres na turma excede em vinte o de homens.
+\end{itemize}
+
+A escola irá comprar mesas específicas para canhotos dessa turma e as demais mesas serão para destros, ou seja, alunos destros e ambidestros usarão mesas iguais.
+
+A quantidade de mesas para canhotos que serão compradas é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5
+  \item 8
+  \item 13
+  \item 21
+  \item 29
+\end{enumerate}
+\label{qe82}
+\end{blocoquestao}
+
+% ===== Questão 83 - [Bernoulli/07/2022] - Questão 161 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q161/07/2022]}}\label{qs83}
+Em uma escola de idiomas, foi feita uma pesquisa com 85 alunos para identificar os tópicos em que eles tinham mais dificuldades no ensino de um idioma e, assim, a escola iria oferecer mais aulas práticas dos tópicos mais votados. Após a pesquisa, verificou-se que os tópicos Adjetivos, Perguntas e Alimentação foram os mais votados, sendo que cada aluno podia votar em mais de um tópico. A tabela a seguir mostra o resultado dessa pesquisa:
+
+\begin{center}
+{\small\setlength{\tabcolsep}{3pt}\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+\hline
+\textbf{Tópicos} & \textbf{Apenas Adjetivos} & \textbf{Apenas Perguntas} & \textbf{Apenas Alimentação} & \textbf{Adjetivos e Perguntas} & \textbf{Adjetivos e Alimentação} & \textbf{Perguntas e Alimentação} & \textbf{Outros tópicos} \\ \hline
+Votos & 13 & 23 & 3 & 15 & 10 & 5 & 20 \\ \hline
+\end{tabularx}}
+\end{center}
+
+Nessas condições, a quantidade de alunos dessa escola que votaram nos três tópicos, Adjetivos, Perguntas e Alimentação, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2.
+  \item 4.
+  \item 8.
+  \item 15.
+  \item 17.
+\end{enumerate}
+\label{qe83}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 84 - [Bernoulli/Extra/2022] - Questão 157 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q157/Extra/2022]}}\label{qs84}
+Os 50 moradores de um condomínio participaram de uma pesquisa para determinar qual das empresas, A, B ou C, realizaria a reforma do estacionamento. Os moradores podiam votar em uma, duas, três ou, ainda, em nenhuma das empresas, sendo que o resultado obtido foi o seguinte:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+\textbf{Categoria} & \textbf{Apenas A} & \textbf{Apenas B} & \textbf{Apenas C} & \textbf{A e B} & \textbf{A e C} & \textbf{B e C} & \textbf{A, B e C} \\ \hline
+Quantidade de votos & 1 & 11 & 12 & 9 & 13 & 12 & 5 \\ \hline
+\end{tabular}
+\end{center}
+
+De acordo com as informações, a quantidade de pessoas que escolheu nenhuma empresa foi:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0
+  \item 2
+  \item 5
+  \item 13
+  \item 24
+\end{enumerate}
+\label{qe84}
+\end{blocoquestao}
+
+% ===== Questão 85 - [Bernoulli/Extra/2022] - Questão 170 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q170/Extra/2022]}}\label{qs85}
+Uma empresa fornece o almoço de seus funcionários em um restaurante próprio. Em função de restrições alimentares de algumas pessoas, o cardápio precisa ser cuidadosamente preparado, pois, entre seus colaboradores, há intolerantes à lactose, celíacos (intolerantes ao glúten) e pessoas com as duas condições. O dono desse restaurante resolveu analisar o conjunto de pessoas que possuem uma ou duas dessas condições alimentares.
+
+Sendo C o conjunto das pessoas celíacas dessa empresa e L o das intolerantes à lactose, o dono do restaurante encontrou que o conjunto de pessoas que são apenas intolerantes à lactose está representado por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item C
+  \item L
+  \item C $\cap$ L
+  \item L – C
+  \item C – L
+\end{enumerate}
+\label{qe85}
+\end{blocoquestao}
+
+% ===== Questão 86 - [Poliedro/01/2022] - Questão 171 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q171/01/2022]}}\label{qs86}
+Em uma pesquisa sobre o uso de redes sociais, 200 pessoas foram entrevistadas a respeito da preferência por duas redes específicas: A e B. Com base nas informações coletadas, verificou-se que, entre os entrevistados,
+
+\begin{itemize}
+  \item 25 utilizam ambas as redes;
+  \item 60 não utilizam nenhuma delas;
+  \item o número de usuários de A é o dobro do número de usuários de B.
+\end{itemize}
+
+Considerando apenas as duas redes sociais citadas, o número de entrevistados que utilizam apenas a rede social A é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 85.
+  \item 110.
+  \item 115.
+  \item 125.
+  \item 150.
+\end{enumerate}
+\label{qe86}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 87 - [Poliedro/02/2022] - Questão 157 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q157/02/2022]}}\label{qs87}
+Em determinado município, as empresas A e B são as duas maiores operadoras de telefonia móvel e a probabilidade de que um residente:
+
+\begin{itemize}
+  \item seja cliente da empresa A é de 30\%;
+  \item seja cliente da empresa B é de 40\%;
+  \item não seja cliente de nenhuma dessas empresas é de 46\%.
+\end{itemize}
+
+Nesse município, a probabilidade de que um residente seja cliente de pelo menos uma dessas duas empresas é de 
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12\%.
+  \item 16\%.
+  \item 54\%.
+  \item 58\%.
+  \item 70\%.
+\end{enumerate}
+\label{qe87}
+\end{blocoquestao}
+
+% ===== Questão 88 - [Poliedro/03/2022] - Questão 141 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q141/03/2022]}}\label{qs88}
+Durante a fase inicial da produção de um filme, um diretor de cinema recebeu uma lista com 225 nomes de atores para selecionar o elenco principal. Essa lista indica, para cada ator, se ele tem experiência prévia em filmes de drama, de comédia e/ou de ação. Com relação a essas indicações, sabe-se que:
+\begin{itemize}
+  \item 40 atores têm experiência em filmes de comédia e de drama;
+  \item 50 atores têm experiência em filmes de drama e de ação;
+  \item 60 atores têm experiência em filmes de ação e de comédia;
+  \item 95 atores têm experiência em filmes de drama;
+  \item 55 atores têm experiência apenas em filmes de ação ou apenas em filmes de comédia;
+  \item 30 atores não têm experiência em filmes desses gêneros.
+\end{itemize}
+
+Com base nessas informações, quantos atores da lista têm experiência em filmes de drama e, exatamente, em mais um gênero?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 45
+  \item 55
+  \item 60
+  \item 75
+  \item 80
+\end{enumerate}
+\label{qe88}
+\end{blocoquestao}
+% ===== Questão 89 - [Poliedro/03/2022] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q179/03/2022]}}\label{qs89}
+No início do ano, um motorista pesquisou a melhor opção de seguradora para seu veículo. Após verificar um total de 30 empresas, ele compilou os tipos de cobertura oferecidos na tabela a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Tipo de cobertura} & \textbf{Quantidade de empresas} \\ \hline
+Roubo & 30 \\ \hline
+Colisão & 30 \\ \hline
+Incêndio & 15 \\ \hline
+Pane & 12 \\ \hline
+\end{tabular}
+\end{center}
+
+Considere que apenas sete das seguradoras consultadas não oferecem cobertura contra incêndio nem contra pane.
+
+A quantidade de empresas pesquisadas que oferecem os quatro tipos de cobertura indicados na tabela é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3.
+  \item 4.
+  \item 10.
+  \item 20.
+  \item 26.
+\end{enumerate}
+\label{qe89}
+\end{blocoquestao}
+% ===== Questão 90 - [SAS/01/2022] - Questão 141 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q141/01/2022]}}\label{qs90}
+Em um concurso para o cargo de professor de uma rede de ensino municipal, inscreveram-se 40 candidatos para a área de Matemática. A primeira fase desse concurso consistia em uma prova escrita com questões de Língua Portuguesa, Legislação e Conhecimentos Específicos. Para um candidato passar para a segunda fase do concurso, ele deveria ser aprovado em cada um dos três componentes da prova. Sabe-se que, dos 40 candidatos inscritos, 7 foram aprovados apenas em Língua Portuguesa; 5, apenas em Conhecimentos Específicos; 12, em Língua Portuguesa e Conhecimentos Específicos; 20, em Legislação; e 5 não foram aprovados em nenhum dos três componentes.
+
+Com base nessas informações, quantos candidatos foram aprovados para a segunda fase do concurso?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2
+  \item 4
+  \item 5
+  \item 7
+  \item 9
+\end{enumerate}
+\label{qe90}
+\end{blocoquestao}
+
+% ===== Questão 91 - [SAS/01/2022] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q150/01/2022]}}\label{qs91}
+Uma empresa realizou uma enquete com seus funcionários acerca do modelo de trabalho preferido por eles. As opções de resposta presentes na enquete eram: modelo presencial, para aqueles funcionários que preferem que o cumprimento da carga horária ocorra na empresa; modelo home office, para os que preferem que o cumprimento da carga horária ocorra em casa; e neutro, para os funcionários que não têm preferência por qualquer das duas opções anteriores. A opção de modelo híbrido, em que parte da carga horária é cumprida em modelo home office e outra parte em modelo presencial, deveria ter ficado disponível na enquete, mas não ficou, por um erro não identificado. Assim, os funcionários que tivessem essa preferência foram orientados a marcar as opções de modelos presencial e home office, simultaneamente.
+
+Analisando-se o resultado da enquete, verificou-se que, das 500 respostas recebidas, 280 delas indicavam a opção de modelo presencial; 390, a opção de modelo home office; e 20, a opção neutro.
+
+Dessa forma, dos funcionários que foram submetidos à enquete, quantos têm preferência pelo modelo híbrido?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 110
+  \item 130
+  \item 150
+  \item 170
+  \item 190
+\end{enumerate}
+\label{qe91}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 92 - [SAS/01/2022] - Questão 161 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q161/01/2022]}}\label{qs92}
+Ao contratar novos funcionários, uma empresa solicita a eles que preencham um formulário informando sobre a adesão (ou não) ao plano odontológico e ao plano de saúde oferecidos. As opções de adesão disponibilizadas pela empresa estão mostradas na tabela a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Opção de adesão} & \textbf{Plano de saúde} & \textbf{Plano odontológico} \\ \hline
+Tipo I & Não & Não \\ \hline
+Tipo II & Não & Sim \\ \hline
+Tipo III & Sim & Não \\ \hline
+Tipo IV & Sim & Sim \\ \hline
+\end{tabular}
+\end{center}
+
+Em determinado mês, essa empresa contratou 120 funcionários, dos quais 36 escolheram a opção de adesão do tipo I, 64 aderiram ao plano de saúde e 52 aderiram ao plano odontológico.
+
+A quantidade de funcionários que escolheram a opção de adesão do tipo IV foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item 16.
+  \item 32.
+  \item 42.
+  \item 58.
+  \item 80.
+\end{enumerate}
+\label{qe92}
+\end{blocoquestao}
+
+% ===== Questão 93 - [Bernoulli/01/2021] - Questão 165 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q165/01/2021]}}\label{qs93}
+Uma pesquisa revelou os gostos de 1,200 pessoas em relação a dois gêneros de filmes. Constatou-se que uma em cada duas pessoas gosta de filmes de terror e duas em cada três pessoas gostam de filmes de comédia, sendo que 200 pessoas gostam dos dois gêneros.
+
+Sabendo que todos os entrevistados gostam de pelo menos um desses dois tipos de filmes, a relação entre o número de pessoas que gostam dos dois gêneros e o total de entrevistados é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1 em cada 2.
+  \item 1 em cada 3.
+  \item 1 em cada 6.
+  \item 2 em cada 3.
+  \item 5 em cada 6.
+\end{enumerate}
+\label{qe93}
+\end{blocoquestao}
+% ===== Questão 94 - [Bernoulli/02/2021] - Questão 156 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q156/02/2021]}}\label{qs94}
+Em um posto de saúde, fez-se o levantamento dos pacientes que recebem gratuitamente os remédios para o tratamento de pressão alta e diabetes. Após a apuração, concluiu-se que um total de 50 pacientes não recebem os dois tipos de remédio. Desse total, 27 são homens. Em relação às mulheres, 14 recebem somente o remédio para regular a pressão.
+
+Sabendo-se que 21 pacientes, entre homens e mulheres, tomam remédio somente para diabetes, as quantidades de mulheres e homens, respectivamente, que recebem apenas o remédio para controlar diabetes são
+
+\begin{enumerate}[label=\Alph*)]
+  \item 9 e 12.
+  \item 12 e 9.
+  \item 13 e 8.
+  \item 14 e 7.
+  \item 7 e 14.
+\end{enumerate}
+\label{qe94}
+\end{blocoquestao}
+% ===== Questão 95 - [Bernoulli/02/2021] - Questão 169 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q169/02/2021]}}\label{qs95}
+Telma e Amanda irão abrir um salão de beleza em sociedade. Devido à variedade dos produtos de beleza disponíveis no mercado, elas decidiram que cada uma iria analisar o catálogo de produtos do fornecedor e marcar os itens que achassem importante comprar para a inauguração.
+
+Sabe-se que, dos 500 itens analisados, Telma escolheu 160 diferentes de Amanda, que, por sua vez, selecionou 115 itens diferentes de Telma. Não foram escolhidos 98 itens por nenhuma das duas.
+
+Sabendo-se que elas comprarão apenas os produtos que foram selecionados por ambas, o número de produtos que serão comprados será igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 42.
+  \item 126.
+  \item 127.
+  \item 225.
+  \item 275.
+\end{enumerate}
+\label{qe95}
+\end{blocoquestao}
+% ===== Questão 96 - [Bernoulli/02/2021] - Questão 170 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q170/02/2021]}}\label{qs96}
+Uma escola de Taekwondo fez um levantamento de alunos matriculados para os treinos. A tabela a seguir mostra o quantitativo de alunos por modalidade e por gênero.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+ & \textbf{Infantil} & \textbf{Cadete} & \textbf{Juvenil} & \textbf{Sub-21} & \textbf{Adulto} \\ \hline
+\textbf{Mulheres} & 1 & 9 & 3 & 2 & 1 \\ \hline
+\textbf{Homens} & 8 & 16 & 10 & 13 & 1 \\ \hline
+\end{tabular}
+\end{center}
+
+Atualmente, a escola tem disponíveis apenas dois salões de treino, pois as outras salas estão passando por reformas. Assim, para uma melhor distribuição de alunos por categoria e por faixa etária, o diretor determinou a união entre as categorias Infantil e Cadete no salão A e, no salão B, a união entre as categorias Juvenil, Sub-21 e Adulto.
+
+Considerando-se os conjuntos A (alunos do salão A), B (alunos do salão B), M (alunas mulheres) e H (alunos homens), a união das interseções de A e M e de B e M é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6.
+  \item 10.
+  \item 16.
+  \item 32.
+  \item 48.
+\end{enumerate}
+\label{qe96}
+\end{blocoquestao}
+% ===== Questão 97 - [Bernoulli/02/2021] - Questão 171 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q171/02/2021]}}\label{qs97}
+Um professor sugeriu às suas quatro turmas, que possuem a mesma quantidade de alunos, que baixassem aplicativos de geometria para ampliar a perspectiva de visualização das figuras geométricas. Como sugestão, o professor apresentou os aplicativos A, B e C para eles escolherem e testarem. Na semana seguinte, o professor verificou a quantidade de alunos que baixaram um, dois, três ou nenhum desses aplicativos, e o resultado foi:
+\begin{itemize}
+\item 65 alunos baixaram o aplicativo A.
+\item 85 alunos baixaram o aplicativo B.
+\item 80 alunos baixaram o aplicativo C.
+\item 30 alunos baixaram os aplicativos A e B.
+\item 15 alunos baixaram os aplicativos A e C.
+\item 25 alunos baixaram os aplicativos B e C.
+\item 10 alunos baixaram os três aplicativos, A, B e C.
+\item 30 alunos não baixaram nenhum aplicativo.
+\end{itemize}
+
+De acordo com as informações, o número de alunos por sala é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 40.
+  \item 50.
+  \item 65.
+  \item 80.
+  \item 200.
+\end{enumerate}
+\label{qe97}
+\end{blocoquestao}
+% ===== Questão 98 - [Bernoulli/02/2021] - Questão 172 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q172/02/2021]}}\label{qs98}
+Os donos de uma academia encomendaram uma pesquisa para saber o turno do dia em que seus clientes preferem se exercitar. As informações iniciais cumulativas dessa pesquisa constam na tabela a seguir.
+
+\begin{center}
+\small
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+\textbf{Turno} & Manhã & Tarde & Noite & \begin{tabular}[c]{@{}c@{}}Manhã\\ e tarde\end{tabular} & \begin{tabular}[c]{@{}c@{}}Manhã\\ e noite\end{tabular} & \begin{tabular}[c]{@{}c@{}}Tarde\\ e noite\end{tabular} & \begin{tabular}[c]{@{}c@{}}Manhã, tarde\\ e noite\end{tabular} \\ \hline
+\begin{tabular}[c]{@{}c@{}}\textbf{Número de}\\ \textbf{clientes}\end{tabular} & 450 & 150 & 190 & 65 & 90 & 40 & 25 \\ \hline
+\end{tabular}
+\end{center}
+
+Vários frequentadores demonstraram preferência por, pelo menos, um dos turnos de funcionamento.
+
+Ao analisar os dados, os donos da academia identificaram que o número de entrevistados que responderam à pesquisa e afirmaram que preferem frequentar o estabelecimento no turno da tarde e da noite e evitam o turno da manhã é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 15.
+  \item 40.
+  \item 55.
+  \item 65.
+  \item 90.
+\end{enumerate}
+\label{qe98}
+\end{blocoquestao}
+% ===== Questão 99 - [Bernoulli/02/2021] - Questão 175 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q175/02/2021]}}\label{qs99}
+Em uma empresa, 35\% dos funcionários possuem formação superior e 55\% têm formação técnica. Sabe-se que 25\% não possuem formação superior nem formação técnica e que a empresa possui 3,800 funcionários.
+
+Qual é o número de funcionários dessa empresa que possuem formação superior e técnica?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 285
+  \item 570
+  \item 760
+  \item 950
+  \item 1,330
+\end{enumerate}
+\label{qe99}
+\end{blocoquestao}
+% ===== Questão 100 - [Bernoulli/03/2021] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q145/03/2021]}}\label{qs100}
+Um grupo de 40 amigos resolveu passar um sábado em um clube. Nesse estabelecimento são cobradas taxas diferenciadas caso o usuário utilize apenas a piscina (Categoria I), apenas a quadra de esportes (Categoria II) ou os dois espaços (Categoria III).
+
+Sabe-se que 28 dessas pessoas utilizaram a piscina, 25 utilizaram a quadra e que todas elas utilizaram ao menos um desses espaços.
+
+O número de pessoas desse grupo que se enquadraram na Categoria III foi igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12.
+  \item 13.
+  \item 15.
+  \item 17.
+  \item 18.
+\end{enumerate}
+\label{qe100}
+\end{blocoquestao}
+% ===== Questão 101 - [Bernoulli/04/2021] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q163/04/2021]}}\label{qs101}
+Um artista plástico foi chamado para expor algumas de suas obras, que são compostas de até três materiais: ferro, alumínio e bronze. Ao procurar em seu inventário, que totalizava 97 peças, verificou que havia:
+\begin{itemize}
+\item 47 peças que utilizam alumínio;
+\item 58 peças que utilizam bronze;
+\item 49 peças que utilizam ferro;
+\item 21 peças que utilizam alumínio e ferro;
+\item 23 peças que utilizam alumínio e bronze;
+\item 27 peças que utilizam bronze e ferro;
+\item 14 peças que utilizam alumínio, bronze e ferro.
+\end{itemize}
+
+Sabe-se que serão expostas nesse evento apenas peças compostas de um único material, ou seja, peças que utilizam apenas ferro, apenas alumínio e apenas bronze.
+
+Para esse evento, esse artista pode levar um total de peças igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 154.
+  \item 54.
+  \item 22.
+  \item 17.
+  \item 15.
+\end{enumerate}
+\label{qe101}
+\end{blocoquestao}
+% ===== Questão 102 - [Bernoulli/05/2021] - Questão 138 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q138/05/2021]}}\label{qs102}
+Um time de futebol possui 30 jogadores, dos quais 3 são goleiros, 12 jogam na defesa, 7 no meio campo e 8 no ataque. Os jogadores do ataque podem jogar pela direita, esquerda ou em ambos os lados.
+
+Se 5 atacantes jogam pela direita e 6 pela esquerda, a quantidade de jogadores que atuam nessa posição e que podem jogar em ambos os lados é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3.
+  \item 4.
+  \item 5.
+  \item 6.
+  \item 7.
+\end{enumerate}
+\label{qe102}
+\end{blocoquestao}
+% ===== Questão 103 - [Bernoulli/05/2021] - Questão 172 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q172/05/2021]}}\label{qs103}
+Uma pesquisa de intenção de votos foi realizada com um grupo de pessoas a respeito dos candidatos A, B e C. Sabe-se que quem vota em A nunca votaria em C, assim como quem vota em C nunca votaria em A.
+
+A pesquisa obteve os seguintes resultados:
+\begin{itemize}
+\item 10\% dos entrevistados votariam em A e B;
+\item 15\% dos entrevistados votariam em B e C;
+\item 33\% dos entrevistados votariam em A;
+\item 34\% dos entrevistados votariam em B;
+\item 32\% dos entrevistados votariam em C.
+\end{itemize}
+
+De acordo com os resultados, a porcentagem de entrevistados que não votariam em candidato algum é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1\%.
+  \item 8\%.
+  \item 12\%.
+  \item 20\%.
+  \item 26\%.
+\end{enumerate}
+\label{qe103}
+\end{blocoquestao}
+% ===== Questão 104 - [Bernoulli/06/2021] - Questão 147 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q147/06/2021]}}\label{qs104}
+No estudo da Teoria dos Conjuntos, define-se como complementar de B em relação a A, o conjunto formado pelos elementos de A que não estão contidos em B, sendo que B é um subconjunto de A. Após apresentar essa definição, o professor pediu aos alunos que dessem exemplos de conjuntos A e B e do complementar de B em relação a A, usando elementos do cotidiano. Os exemplos elaborados por alguns dos alunos estão apresentados no quadro a seguir.
+
+\begin{center}
+{\small
+\begin{tabular}{|c|>{\centering\arraybackslash}p{3.3cm}|>{\centering\arraybackslash}p{3.3cm}|>{\centering\arraybackslash}p{3.5cm}|}
+\hline
+\textbf{Aluno} & \textbf{Conjunto A} & \textbf{Conjunto B} & \textbf{Complementar de B em relação a A} \\ \hline
+\textbf{I} & Camisas de um time de futsal numeradas de 1 a 5 & Camisas de números 1 a 5 & Camisas de números 6 a 11 \\ \hline
+\textbf{II} & Alunos do turno da manhã & Alunos do turno da tarde & Alunos da escola nos turnos da manhã e da tarde \\ \hline
+\textbf{III} & Dias da semana & Sábado e domingo & Final de semana \\ \hline
+\textbf{IV} & Carros no estacionamento da escola & Carros fabricados até 2015 nesse estacionamento & Carros fabricados após 2015 nesse estacionamento \\ \hline
+\textbf{V} & Números na face de um dado numerado de 1 a 6 & Números maiores do que 2 & Números menores do que 2 \\ \hline
+\end{tabular}}
+\end{center}
+
+Com base nessas informações, a associação correta foi feita pelo aluno
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe104}
+\end{blocoquestao}
+% ===== Questão 105 - [Bernoulli/07/2021] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q150/07/2021]}}\label{qs105}
+Um grupo formado por 50 alunos de um curso viajaram para um acampamento nas férias. No primeiro dia no acampamento, os alunos poderiam participar de duas atividades: trilha ou tirolesa. Do total de alunos, 8 quiseram participar das duas atividades, o número de alunos que escolheram apenas a tirolesa foi quatro vezes maior do que o número de alunos que só quiseram explorar a trilha. Além disso, devido à exaustão da viagem, 7 alunos decidiram não participar de nenhuma das atividades propostas no primeiro dia no acampamento.
+
+De acordo com as informações, o número de alunos que não quiseram participar da tirolesa é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 36.
+  \item 28.
+  \item 20.
+  \item 15.
+  \item 14.
+\end{enumerate}
+\label{qe105}
+\end{blocoquestao}
+% ===== Questão 106 - [Bernoulli/08/2021] - Questão 146 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q146/08/2021]}}\label{qs106}
+Uma clínica que oferece atendimento para exames médicos necessários para renovar a Carteira Nacional de Habilitação fez um levantamento sobre a quantidade de pacientes atendidos em determinado mês, considerando a categoria da habilitação. Entre os 823 pacientes atendidos no mês da pesquisa, 417 possuíam categoria de habilitação A, que permite conduzir motos e triciclos, 524 possuíam a categoria de habilitação B, que permite conduzir carros de passeio, e 98 pacientes procuraram a clínica para outro tipo de exame.
+
+De acordo com a pesquisa feita pela clínica no mês informado, o número de pessoas que possuem categoria de habilitação A e B é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 107.
+  \item 118.
+  \item 201.
+  \item 216.
+  \item 308.
+\end{enumerate}
+\label{qe106}
+\end{blocoquestao}
+% ===== Questão 107 - [Poliedro/02/2021] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q179/02/2021]}}\label{qs107}
+A comissão de formatura de uma faculdade preparou uma pesquisa com os formandos para definir qual será a banda principal da festa de colação de grau. Ao participar da pesquisa, o formando deveria votar em uma, duas ou três opções entre as bandas representadas por A, B e C.
+
+Com base nos resultados da pesquisa, as seguintes informações foram obtidas:
+\begin{itemize}
+\item $\dfrac{7}{8}$ dos formandos participaram da pesquisa;
+\item $\dfrac{1}{3}$ dos formandos votou em A;
+\item $\dfrac{1}{12}$ dos formandos votou tanto em A como em B, mas não em C;
+\item $\dfrac{1}{7}$ dos votantes votou tanto em B como em C, mas não em A;
+\item $\dfrac{1}{6}$ dos formandos votou tanto em A como em C;
+\item 500 pessoas votaram apenas em B ou apenas em C.
+\end{itemize}
+
+O número de pessoas que votou apenas em A é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 100.
+  \item 150.
+  \item 200.
+  \item 300.
+  \item 400.
+\end{enumerate}
+\label{qe107}
+\end{blocoquestao}
+% ===== Questão 108 - [Poliedro/04/2021] - Questão 151 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q151/04/2021]}}\label{qs108}
+Os chás, além de serem deliciosos e proporcionarem momentos de satisfação, podem trazer inúmeros benefícios à saúde. De acordo com Nairana Borim, nutricionista do Centro de Nutrição do Hospital Alemão Oswaldo Cruz, todos os chás contêm polifenóis, que trazem inúmeros benefícios: melhoram os níveis de concentração e energia, previnem e tratam a aterosclerose, previnem a diabetes e diminuem o risco de doenças cardiovasculares.
+
+\begin{flushright}\footnotesize Disponível em: www.hospitaloswaldocruz.org.br. Acesso em: 6 abr. 2021.\end{flushright}
+
+Atenta aos benefícios terapêuticos do consumo de chás, a equipe de uma clínica de nutrição com 200 clientes recomenda regularmente a ingestão da bebida nos intervalos entre as refeições.
+
+Considere que, ao longo de um mês de atendimentos nessa clínica, em que cada um dos clientes realizou uma consulta, 70 pacientes foram orientados a consumir chá verde, 84 a consumir chá de camomila e 64 a consumir outros tipos de chá, que não eram chá verde nem de camomila.
+
+Ao final do período analisado, a quantidade de pacientes orientados ao consumo exclusivo de chá de camomila foi igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 14.
+  \item 18.
+  \item 46.
+  \item 52.
+  \item 66.
+\end{enumerate}
+\label{qe108}
+\end{blocoquestao}
+% ===== Questão 109 - [SAS/01/2021] - Questão 151 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q151/01/2021]}}\label{qs109}
+Em uma pesquisa, vários professores foram entrevistados acerca da utilização dos programas de videoconferência A, B e C nas transmissões das aulas remotas. Os resultados da pesquisa indicaram que:
+\begin{itemize}
+  \item 240 professores usam o programa A;
+  \item 195 professores usam o programa B;
+  \item 162 professores usam o programa C;
+  \item 28 professores usam os três programas;
+  \item 52 professores usam os programas A e B;
+  \item 40 professores usam os programas A e C;
+  \item 33 professores usam os programas B e C.
+\end{itemize}
+
+Sabendo que todos os entrevistados utilizam pelo menos um dos três programas, quantos professores participaram da pesquisa?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 472
+  \item 500
+  \item 597
+  \item 694
+  \item 750
+\end{enumerate}
+\label{qe109}
+\end{blocoquestao}
+% ===== Questão 110 - [SAS/01/2021] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q168/01/2021]}}\label{qs110}
+Uma faculdade possui 1,500 estudantes e pretende realizar uma série de palestras que serão veiculadas em uma plataforma virtual. Durante uma reunião de planejamento, cogitaram-se três possíveis plataformas. Todavia, para assegurar a melhor forma possível de transmissão, realizou-se uma enquete com parte dos estudantes para compreender qual seria a plataforma mais acessível. A enquete permitia que o estudante votasse em mais de uma das três plataformas disponíveis e o resultado obtido foi compilado na tabela a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Plataforma} & \textbf{Votos} \\ \hline
+A & 600 \\ \hline
+B & 570 \\ \hline
+C & 480 \\ \hline
+A e B & 180 \\ \hline
+A e C & 240 \\ \hline
+B e C & 300 \\ \hline
+A, B e C & 120 \\ \hline
+Outras & 60 \\ \hline
+\end{tabular}
+\end{center}
+
+O percentual de estudantes dessa faculdade que responderam à enquete foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item 50\%.
+  \item 58\%.
+  \item 66\%.
+  \item 70\%.
+  \item 74\%.
+\end{enumerate}
+\label{qe110}
+\end{blocoquestao}
+% ===== Questão 111 - [Bernoulli/02/2020] - Questão 140 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q140/02/2020]}}\label{qs111}
+Dos 2,480 alunos de uma academia de ginástica, sabe-se que 25\% gostam de malhar aos sábados ou aos domingos. Sabe-se, ainda, que 45\% dos que malham no fim de semana frequentam a academia aos sábados e que $\dfrac{1}{3}$ dos que frequentam a academia aos sábados também a frequentam aos domingos.
+
+O número total de alunos que frequenta a academia em apenas um dos dias do final de semana é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 93.
+  \item 186.
+  \item 279.
+  \item 434.
+  \item 527.
+\end{enumerate}
+\label{qe111}
+\end{blocoquestao}
+% ===== Questão 112 - [Bernoulli/02/2020] - Questão 165 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q165/02/2020]}}\label{qs112}
+Os amigos Armando, Breno e Camilo possuem contas em uma rede social e, após analisar o número de amigos de cada um, perceberam um fato muito interessante:
+\begin{itemize}
+  \item Armando possuía 4,050 amigos;
+  \item Breno possuía 3,750 amigos;
+  \item Camilo possuía 3,150 amigos;
+  \item Armando e Breno possuíam 1,100 amigos em comum;
+  \item Armando e Camilo possuíam 1,200 amigos em comum;
+  \item Breno e Camilo possuíam 1,400 amigos em comum;
+  \item Armando, Breno e Camilo possuíam, juntos, 750 amigos em comum.
+\end{itemize}
+Após analisar esses dados, os três concluíram que o número total de amigos diferentes que possuíam (ou seja, aqueles que não tinham em comum) era igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5,800.
+  \item 7,900.
+  \item 8,000.
+  \item 8,100.
+  \item 8,200.
+\end{enumerate}
+\label{qe112}
+\end{blocoquestao}
+% ===== Questão 113 - [Bernoulli/03/2020] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q142/03/2020]}}\label{qs113}
+Uma pesquisa feita com os 250 alunos do terceiro ano de uma escola constatou que:
+\begin{itemize}
+  \item 30 alunos gostam de disciplinas de Exatas;
+  \item 110 alunos gostam de disciplinas de Humanas;
+  \item 151 alunos gostam de disciplinas de Biológicas;
+  \item 10 alunos gostam de disciplinas de Exatas e Humanas;
+  \item 11 alunos gostam de disciplinas de Biológicas e Exatas;
+  \item 27 alunos gostam de disciplinas de Biológicas e Humanas;
+  \item 7 alunos gostam das três áreas do conhecimento.
+\end{itemize}
+Quantos alunos dessa escola gostam de apenas uma das áreas do conhecimento?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 120
+  \item 200
+  \item 216
+  \item 223
+  \item 243
+\end{enumerate}
+\label{qe113}
+\end{blocoquestao}
+% ===== Questão 114 - [Bernoulli/03/2020] - Questão 153 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q153/03/2020]}}\label{qs114}
+Uma empresa de televisão por assinatura oferece pacotes com três tipos de canais: notícias, filmes e esportes. Cabe ao cliente optar por um, dois ou todos os tipos de canais.
+
+Sabe-se que, no último mês, foram realizadas 120 novas adesões. Dessas, 60 optaram por ter os canais de esportes na programação, 60 por não ter os canais de notícias, 25 escolheram todos os canais disponíveis, 10 escolheram ter apenas os canais de esportes e de filmes e 30 escolheram apenas os canais de filmes. Além disso, o número de clientes que aderiram exclusivamente aos canais de notícias é igual ao daqueles que escolheram apenas os canais de notícias e de filmes.
+
+O pacote que obteve o maior número de adesões foi o com canais de
+
+\begin{enumerate}[label=\Alph*)]
+  \item filmes.
+  \item notícias.
+  \item filmes e notícias.
+  \item filmes e esportes.
+  \item notícias e esportes.
+\end{enumerate}
+\label{qe114}
+\end{blocoquestao}
+% ===== Questão 115 - [Bernoulli/04/2020] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q145/04/2020]}}\label{qs115}
+Um estatístico, contratado por uma rede de notícias, coletou dados para uma pesquisa que procura relacionar os hábitos de consumo de álcool e nicotina com idade e sexo dos habitantes de uma cidade. Cada entrevistado respondeu a quatro perguntas simples: sexo, idade, se era consumidor de álcool e se era consumidor de nicotina.
+
+Para agilizar a análise dos dados, o estatístico utilizou um programa de computador que rastreia as informações dos entrevistados baseando-se nos seguintes conjuntos: A = \{conjunto de todos os entrevistados\}, B = \{conjunto de entrevistados do sexo feminino\}, C = \{conjunto de entrevistados acima de 25 anos\}, D = \{conjunto de entrevistados que não bebem\}, E = \{conjunto de entrevistados que fumam\}. Assim, se o estatístico quiser saber o número de mulheres entrevistadas acima de 25 anos, o programa determinará $B\cap C$.
+
+De acordo com o que foi exposto, para encontrar o número de homens entrevistados acima de 25 anos que fumam ou bebem, o programa de computador determinará:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $(A\cap C)\cap(D-E)$
+  \item $(A-(B\cap C))\cup(D\cap E)$
+  \item $((A-B)\cup C)\cap(D\cup E)$
+  \item $((A-C)\cap B)\cap((A-D)\cap E)$
+  \item $((A-B)\cap C)\cap((A-D)\cup E)$
+\end{enumerate}
+\label{qe115}
+\end{blocoquestao}
+% ===== Questão 116 - [Bernoulli/04/2020] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q177/04/2020]}}\label{qs116}
+Uma pessoa deseja montar um aquário com peixes que podem conviver juntos devido à espécie. Em suas pesquisas, ela verificou que peixes africanos / borboletas podem conviver com todas as espécies de cascudo, com algumas espécies de ciclídeos americanos, mas não podem estar no mesmo aquário que os peixes oscars.
+
+Os cascudos podem conviver com ciclídeos americanos, mas também não podem conviver com oscars. Já os oscars só podem conviver com algumas espécies de oscars.
+
+Ao avaliar os conjuntos, ela elaborou um diagrama para melhor visualizar como poderia compor seu aquário.
+
+O diagrama que melhor descreve a situação entre essas espécies de peixes africanos / borboletas, oscars e ciclídeos americanos é:
+
+\begin{center}
+\begin{tabular}{ccc}
+\textbf{A)} \includegraphics[height=1.9cm]{figuras/Bernoulli-04-2020-q177-alternativaA.png} & \textbf{B)} \includegraphics[height=1.9cm]{figuras/Bernoulli-04-2020-q177-alternativaB.png} & \textbf{C)} \includegraphics[height=1.9cm]{figuras/Bernoulli-04-2020-q177-alternativaC.png} \\[1.2em]
+\textbf{D)} \includegraphics[height=1.9cm]{figuras/Bernoulli-04-2020-q177-alternativaD.png} & \textbf{E)} \includegraphics[height=1.9cm]{figuras/Bernoulli-04-2020-q177-alternativaE.png} & 
+\end{tabular}
+\end{center}
+\label{qe116}
+\end{blocoquestao}
+% ===== Questão 117 - [Bernoulli/07/2020] - Questão 157 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q157/07/2020]}}\label{qs117}
+A comissão de formatura do Ensino Médio de uma escola está definindo detalhes a respeito do \textit{buffet}. Por isso, foi realizada uma pesquisa com os 115 alunos do 3º ano a respeito das marcas de refrigerante que serão utilizadas no evento. Foram dadas três opções de marcas, A, B e C, das quais deveriam ser escolhidas uma ou duas opções, já que apenas as duas marcas de refrigerante mais votadas serão compradas pela comissão.
+
+Sabe-se que 50 alunos escolheram a marca A, 80 alunos optaram pela marca B e 20 alunos escolheram apenas a marca C. Além disso, nenhum aluno escolheu as marcas A e C juntas.
+
+Dessa maneira, o número de alunos que votaram para que as marcas A e B fossem servidas juntas é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 15.
+  \item 35.
+  \item 45.
+  \item 50.
+  \item 60.
+\end{enumerate}
+\label{qe117}
+\end{blocoquestao}
+% ===== Questão 118 - [Bernoulli/07/2020] - Questão 176 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q176/07/2020]}}\label{qs118}
+Em uma sala de aula com 100 alunos, dois deles se candidataram para representante de turma, André e Bruna. Todos os alunos irão participar da votação, tendo a opção de votar em apenas um deles, nos dois ou anular o voto.
+
+Após a apuração, obteve-se o seguinte resultado:
+\begin{itemize}
+\item 20 pessoas votaram em ambos os candidatos;
+\item 60 pessoas votaram em André;
+\item 50 pessoas votaram em Bruna.
+\end{itemize}
+De acordo com as informações, o número de alunos que anularam seu voto nessa eleição é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0.
+  \item 5.
+  \item 10.
+  \item 15.
+  \item 20.
+\end{enumerate}
+\label{qe118}
+\end{blocoquestao}
+% ===== Questão 119 - [Bernoulli/08/2020] - Questão 140 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q140/08/2020]}}\label{qs119}
+Em uma empresa que presta serviços educacionais, há 150 funcionários, entre professores e redatores de material didático. Alguns professores também são redatores. 50\% dos funcionários são professores e 80\% dos funcionários são redatores.
+
+O percentual de funcionários dessa empresa que são apenas redatores de material didático é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 20\%.
+  \item 30\%.
+  \item 40\%.
+  \item 50\%.
+  \item 60\%.
+\end{enumerate}
+\label{qe119}
+\end{blocoquestao}
+% ===== Questão 120 - [Bernoulli/08/2020] - Questão 170 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q170/08/2020]}}\label{qs120}
+Em uma escola de Ensino Médio foi realizada uma pesquisa com 60 alunos a fim de se escolher o melhor horário para a feira de profissões daquele ano. As opções oferecidas eram manhã, tarde e noite, sendo possível escolher mais de um turno, mas não os três juntos.
+
+Entre os alunos, 30 escolheram o turno da noite e 18 escolheram apenas o turno da tarde. Sabe-se que o número de alunos que escolheram apenas o turno da manhã é o dobro daqueles que votaram em manhã e tarde.
+
+Dessa maneira, o número de alunos que votaram para que a feira acontecesse apenas durante o turno da manhã foi igual a:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4
+  \item 6
+  \item 8
+  \item 10
+  \item 12
+\end{enumerate}
+\label{qe120}
+\end{blocoquestao}
+% ===== Questão 121 - [Bernoulli/09/2020] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q155/09/2020]}}\label{qs121}
+Em um recinto, estão reunidas 200 pessoas de quatro nacionalidades diferentes: belgas, franceses, holandeses e brasileiros. Os belgas falam holandês e francês, e todos os outros indivíduos nesse ambiente falam apenas a sua língua natal.
+
+Se 60\% das pessoas no recinto falam francês, 140 falam holandês e 10\% são brasileiros, o número de holandeses é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 30.
+  \item 40.
+  \item 50.
+  \item 60.
+  \item 70.
+\end{enumerate}
+\label{qe121}
+\end{blocoquestao}
+% ===== Questão 122 - [Bernoulli/09/2020] - Questão 172 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q172/09/2020]}}\label{qs122}
+Em uma pesquisa de opinião sobre a qualidade de três produtos distintos, A, B e C, tem-se que apenas 20\% dos entrevistados aprovam os três produtos, 20\% dos entrevistados desaprovam as três marcas e 36\% dos entrevistados aprovam apenas duas marcas.
+
+Se a porcentagem de entrevistados que aprovam A é igual à porcentagem dos que aprovam B, que é igual à porcentagem dos que aprovam C, então a porcentagem de entrevistados que aprovam A vale
+
+\begin{enumerate}[label=\Alph*)]
+  \item 32\%.
+  \item 44\%.
+  \item 52\%.
+  \item 60\%.
+  \item 68\%.
+\end{enumerate}
+\label{qe122}
+\end{blocoquestao}
+% ===== Questão 123 - [Bernoulli/Extra I/2020] - Questão 140 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q140/Extra I/2020]}}\label{qs123}
+As cores da camisa do uniforme do time de futsal de uma escola de esportes foram definidas por votação realizada entre os alunos matriculados na escola, independentemente de participarem do time de futsal ou não. Como as cores que representavam a escola eram branco, verde e azul, foi definido que a camisa teria uma dessas cores ou as três juntas, não havendo opção de camisa com duas cores. O símbolo da escola foi bordado após a confecção das camisas e não houve votação para definir as cores dele.
+
+Sabe-se que 18 alunos votaram para que a camisa do uniforme fosse apenas verde e 8 alunos votaram na opção tricolor. Além disso, 30 alunos votaram para que a cor azul estivesse na camisa do uniforme e 20 alunos votaram para que a cor branca estivesse na camisa do uniforme.
+
+Se todos os alunos dessa escola participaram da votação e não houve novas matrículas, o total de alunos matriculados nessa escola de esportes é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 52.
+  \item 60.
+  \item 64.
+  \item 68.
+  \item 76.
+\end{enumerate}
+\label{qe123}
+\end{blocoquestao}
+% ===== Questão 124 - [Bernoulli/Extra II/2020] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q155/Extra II/2020]}}\label{qs124}
+Uma empresa de festas e cerimoniais fez um plano de pagamento para os alunos de uma turma de um curso superior que irão se formar. Os serviços oferecidos por essa empresa são: ensaios fotográficos (A), formatura (B) e festa (C). O aluno pode escolher apenas um desses serviços, dois deles ou as três opções, sendo que os alunos que escolherem pelo menos dois itens terão um desconto no valor final a pagar.
+
+Para saber o valor a ser arrecadado, levando em conta o desconto a ser dado, a empresa fez uma pesquisa com os formandos do curso. Contudo, o resultado da relação entre a quantidade de alunos por serviços escolhidos foi assinalado de forma acumulativa, conforme apresentado na tabela a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+\textbf{Serviço} & \textbf{A} & \textbf{B} & \textbf{C} & \textbf{A e B} & \textbf{A e C} & \textbf{B e C} & \textbf{A, B e C} \\ \hline
+\textbf{Quantidade de alunos} & 22 & 18 & 20 & 14 & 12 & 10 & 8 \\ \hline
+\end{tabular}
+\end{center}
+
+Sabendo que todos os alunos que irão se formar responderam à pesquisa, a quantidade de alunos que receberão o desconto será
+
+\begin{enumerate}[label=\Alph*)]
+  \item 20.
+  \item 24.
+  \item 28.
+  \item 36.
+  \item 44.
+\end{enumerate}
+\label{qe124}
+\end{blocoquestao}
+% ===== Questão 125 - [Poliedro/Digital 01/2020] - Questão 41 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q41/Digital 01/2020]}}\label{qs125}
+O arquiteto responsável pelo projeto de uma praça deseja construir no local um espaço de recreação para crianças. Para definir esse espaço no projeto, ele traçou sobre a área da praça três grandes circunferências, que se cruzam em seis pontos distintos, conforme a figura a seguir, em que a área destacada corresponde ao espaço de recreação. Além disso, cada uma das áreas delimitadas por essas circunferências foi identificada por meio de uma letra distinta: A, B e C.
+
+\begin{center}
+  \includegraphics[width=0.3\linewidth]{figuras/Poliedro-Digital-01-2020-q41-enunciado.png}
+\end{center}
+
+Considere que as áreas indicadas por A, B e C representam, cada uma, um conjunto.
+
+A área destinada à recreação pode ser matematicamente representada por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $(A\cup B)-C$
+  \item $(A\cap B)-C$
+  \item $(A\cup C)-B$
+  \item $(A\cap C)-B$
+  \item $(A\cap B\cap C)$
+\end{enumerate}
+\label{qe125}
+\end{blocoquestao}
+% ===== Questão 126 - [Poliedro/Digital 01/2020] - Questão 44 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q44/Digital 01/2020]}}\label{qs126}
+Durante uma feira de livros, um dos expositores ofereceu às pessoas que visitaram o seu estande três tipos de brinde: A, B e C. O visitante podia optar por levar um, dois ou até mesmo os três brindes, porém sem repetir o tipo de brinde. Além disso, o visitante também podia deixar o local sem levar nenhum dos três brindes. A tabela a seguir relaciona as quantidades de visitantes e suas escolhas em relação aos brindes oferecidos ao longo de um dia de feira.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Brinde(s)} & \textbf{Visitantes} \\ \hline
+A & 85 \\ \hline
+B & 75 \\ \hline
+C & 120 \\ \hline
+A e B & 35 \\ \hline
+A e C & 25 \\ \hline
+B e C & 50 \\ \hline
+Nenhum & 10 \\ \hline
+\end{tabular}
+\end{center}
+
+Sabendo que, no dia em questão, um total de 195 pessoas visitaram o estande, o número de pessoas que escolheram exclusivamente o brinde A é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5.
+  \item 15.
+  \item 40.
+  \item 60.
+  \item 85.
+\end{enumerate}
+\label{qe126}
+\end{blocoquestao}
+% ===== Questão 127 - [Poliedro/Digital 01/2020] - Questão 51 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q51/Digital 01/2020]}}\label{qs127}
+Em 2017, o Sindicato Nacional da Indústria de Componentes para Veículos Automotores (Sindipeças) fez um levantamento da idade média da frota de veículos no Brasil. No caso dos automóveis, que totalizavam 37 milhões, 5,439,000 tinham até 3 anos, 17,501,000 de 4 a 10 anos, 11,840,000 de 11 a 20 anos, e 2,220,000 estavam em uso há mais de 20 anos.
+
+\begin{flushright}\footnotesize Disponível em: https://truckcenter.com.br. Acesso em: 4 dez. 2019 (Adaptado).\end{flushright}
+
+Uma concessionária classifica como tipo A os veículos que têm até 10 anos de circulação, enquanto outra concessionária classifica como tipo B os automóveis que têm de 4 a 20 anos de circulação.
+
+Com base nas duas classificações apresentadas, à época em que o levantamento foi publicado, qual era o número de automóveis no Brasil que podiam ser classificados como tipo A, de acordo com a primeira concessionária, ou como pertencentes ao complementar do conjunto dos veículos classificados como tipo B, de acordo com a segunda concessionária?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2,220,000
+  \item 5,439,000
+  \item 19,499,000
+  \item 25,160,000
+  \item 30,599,000
+\end{enumerate}
+\label{qe127}
+\end{blocoquestao}
+% ===== Questão 128 - [Poliedro/Digital 03/2020] - Questão 82 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q82/Digital 03/2020]}}\label{qs128}
+Um grupo de ex-alunos de uma faculdade, formado por 200 pessoas, faz um encontro que acontece a cada cinco anos em um restaurante que tem um grande espaço para recepções. Para a organização do próximo evento, foi realizada uma pesquisa para verificar a opinião dessas pessoas sobre três tipos de bebidas previstas no bufê: suco, refrigerante e chá gelado. Depois que todos responderam à pesquisa, verificou-se que 70\% gostam de suco, 75\% não gostam de refrigerante e 40\% gostam de chá gelado -- as únicas respostas possíveis eram ``gosta'' ou ``não gosta''. Diante disso, ficou acordado que as pessoas que não gostam de nenhuma das três bebidas deverão levar a sua própria bebida e que apenas essas pessoas levarão bebida no dia do encontro.
+
+Quantas pessoas, no máximo, levarão sua própria bebida?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 50
+  \item 60
+  \item 80
+  \item 120
+  \item 150
+\end{enumerate}
+\label{qe128}
+\end{blocoquestao}
+% ===== Questão 129 - [SAS/01/2020] - Questão 158 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q158/01/2020]}}\label{qs129}
+Uma fábrica de automóveis produz um modelo de carro que é vendido em quatro versões: básica, clássica, esportiva e elegante. Dependendo da versão escolhida, o veículo do cliente pode vir com pacotes de segurança e/ou estilo. A tabela mostra quais pacotes estão presentes em cada versão.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Versão} & \textbf{Pacote de segurança} & \textbf{Pacote de estilo} \\ \hline
+Básica & Não & Não \\ \hline
+Clássica & Não & Sim \\ \hline
+Esportiva & Sim & Não \\ \hline
+Elegante & Sim & Sim \\ \hline
+\end{tabular}
+\end{center}
+
+Em determinado mês, foram vendidos 1,200 veículos, dos quais a versão básica correspondeu a 30\% das unidades vendidas. Dos veículos vendidos, 640 unidades tinham o pacote de segurança, enquanto 520 saíram com o pacote de estilo.
+
+A quantidade de carros da versão elegante vendidos durante esse mês foi de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 40.
+  \item 280.
+  \item 300.
+  \item 320.
+  \item 1,160.
+\end{enumerate}
+\label{qe129}
+\end{blocoquestao}
+% ===== Questão 130 - [SAS/01/2020] - Questão 165 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q165/01/2020]}}\label{qs130}
+Um concurso para professores é dividido em três etapas de prova: escrita, oral e de títulos. Se um candidato reprova em todas as etapas, ele é desclassificado do concurso. Caso contrário, o candidato é classificado de acordo com a quantidade de provas em que foi aprovado.
+
+Dos 13,500 inscritos que participaram do concurso, 3,300 foram desclassificados, 5,800 foram aprovados na prova escrita, 4,900 foram aprovados na prova oral, 4,200 foram aprovados na prova de títulos, e 4,100 foram aprovados em pelo menos duas das provas.
+
+A quantidade de candidatos que conseguiu aprovação nas três etapas de prova foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item 300.
+  \item 600.
+  \item 2,600.
+  \item 2,700.
+  \item 4,700.
+\end{enumerate}
+\label{qe130}
+\end{blocoquestao}
+% ===== Questão 131 - [SAS/03/2020] - Questão 169 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q169/03/2020]}}\label{qs131}
+A rede social mais utilizada entre os internautas brasileiros é o YouTube, seguido pelo Facebook, com percentuais de 95\% e 90\% de usuários ativos, respectivamente.
+
+\begin{flushright}\footnotesize Disponível em: https://www.techtudo.com.br. Acesso em: 20 dez. 2019. (adaptado)\end{flushright}
+
+Considerando que 4\% dos internautas brasileiros não utilizam nenhuma dessas duas redes sociais, a probabilidade de, ao sortear um internauta brasileiro ao acaso, ele utilizar tanto o YouTube como o Facebook é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 77\%.
+  \item 85\%.
+  \item 89\%.
+  \item 90\%.
+  \item 96\%.
+\end{enumerate}
+\label{qe131}
+\end{blocoquestao}
+% ===== Questão 132 - [SAS/05/2020] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q142/05/2020]}}\label{qs132}
+Os extintores de incêndios são classificados de acordo com o tipo de fogo a que são direcionados. As principais classes de extintores de incêndios são:
+
+Classe A -- Água: utilizada para o controle de incêndios com papel, tecidos e outros materiais sólidos, a fim de resfriar e abafar o fogo.
+
+Classe B -- Pó químico seco: utilizado para o controle de incêndios com líquidos inflamáveis. Também pode ser utilizado para o controle de incêndios de classe A.
+
+Classe C -- Gás carbônico: utilizado para incêndios que envolvem equipamentos elétricos, ou seja, que envolvem eletricidade.
+
+\begin{flushright}\footnotesize Disponível em: https://www.brasilseguranca.com. Acesso em: 3 mar. 2020. (adaptado)\end{flushright}
+
+Em uma inspeção de prevenção e combate a incêndios, o Corpo de Bombeiros Militar de uma determinada região analisou prédios e verificou os tipos e as condições dos extintores disponíveis nesses locais. A tabela a seguir apresenta os dados obtidos durante essa inspeção.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Tipo de Extintor} & \textbf{Quantidade de prédios} \\ \hline
+A & 24 \\ \hline
+B & 33 \\ \hline
+C & 28 \\ \hline
+A e B & 8 \\ \hline
+A e C & 9 \\ \hline
+B e C & 10 \\ \hline
+A, B e C & 3 \\ \hline
+\end{tabular}
+\end{center}
+
+Sabe-se que, nessa inspeção, foram verificados 10 prédios que não possuíam extintores.
+
+A quantidade total de prédios inspecionados pelo Corpo de Bombeiros Militar dessa região foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item 61.
+  \item 65.
+  \item 71.
+  \item 74.
+  \item 99.
+\end{enumerate}
+\label{qe132}
+\end{blocoquestao}
+% ===== Questão 133 - [Bernoulli/02/2019] - Questão 139 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q139/02/2019]}}\label{qs133}
+\begin{center}\textbf{Américas}\end{center}
+
+É o segundo maior continente do mundo, com 35 países e 18 dependências, banhado a leste pelo Oceano Atlântico e a oeste pelo Oceano Pacífico. Formado por duas grandes massas de terra, unidas por uma faixa estreita, divide-se em três partes: América do Norte, Central (englobando as nações do mar do Caribe) e do Sul.
+
+\begin{flushright}\footnotesize Disponível em: <http://www.portalbrasil.net.htm>. Acesso em: 29 out. 2019.\end{flushright}
+
+Considere que o continente americano é um conjunto denominado Américas, contendo os subconjuntos América do Norte, América Central e América do Sul, que possui, entre outros, o elemento Brasil.
+
+A figura que descreve o elemento Brasil no conjunto Américas é:
+
+\begin{center}
+\begin{tabular}{ccc}
+\textbf{A)} \includegraphics[height=2.4cm]{figuras/Bernoulli-02-2019-q139-alternativaA.png} & \textbf{B)} \includegraphics[height=2.4cm]{figuras/Bernoulli-02-2019-q139-alternativaB.png} & \textbf{C)} \includegraphics[height=2.4cm]{figuras/Bernoulli-02-2019-q139-alternativaC.png} \\[1.2em]
+\textbf{D)} \includegraphics[height=2.4cm]{figuras/Bernoulli-02-2019-q139-alternativaD.png} & \textbf{E)} \includegraphics[height=2.4cm]{figuras/Bernoulli-02-2019-q139-alternativaE.png} & 
+\end{tabular}
+\end{center}
+\label{qe133}
+\end{blocoquestao}
+% ===== Questão 134 - [Bernoulli/02/2019] - Questão 141 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q141/02/2019]}}\label{qs134}
+Uma pesquisa foi realizada com algumas pessoas sobre sua preferência de compra de roupas dos fabricantes A e B.
+
+O resultado obtido foi o seguinte:
+\begin{itemize}
+  \item 80 pessoas comprariam roupas de ambos os fabricantes;
+  \item 280 pessoas comprariam do fabricante A;
+  \item 255 pessoas comprariam do fabricante B;
+  \item 45 pessoas não comprariam de nenhum dos fabricantes.
+\end{itemize}
+
+Dessa forma, o total de pessoas entrevistadas nessa pesquisa é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 615.
+  \item 570.
+  \item 525.
+  \item 500.
+  \item 475.
+\end{enumerate}
+\label{qe134}
+\end{blocoquestao}
+% ===== Questão 135 - [Bernoulli/02/2019] - Questão 159 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q159/02/2019]}}\label{qs135}
+Um restaurante oferece pratos com até três tipos de carnes: picanha, frango e salmão. Em um determinado dia, 3 pessoas pediram as 3 carnes, 8 pediram picanha e salmão, 13 pediram frango e salmão, e 11 pediram frango e picanha. Foram servidos 30 pratos com picanha, 40 com frango e 45 com salmão. Dez pessoas escolheram refeições sem carne.
+
+O total de clientes nesse dia foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item 86.
+  \item 96.
+  \item 101.
+  \item 125.
+  \item 135.
+\end{enumerate}
+\label{qe135}
+\end{blocoquestao}
+% ===== Questão 136 - [Bernoulli/03/2019] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q155/03/2019]}}\label{qs136}
+Um empresário solicitou ao coordenador de sua empresa que realizasse um levantamento a respeito da possibilidade de os funcionários cumprirem horas extras, que poderiam ser realizadas de segunda-feira a sábado.
+
+Após fazer o levantamento, o coordenador apresentou um relatório com os seguintes dados:
+\begin{itemize}
+  \item Ao todo, são 80 funcionários;
+  \item Do total, 41 são mulheres;
+  \item 5 mulheres podem fazer horas extras de segunda-feira a sábado;
+  \item 30 homens não podem fazer horas extras aos sábados;
+  \item Do total, 41 funcionários não têm disponibilidade para fazer horas extras;
+  \item 6 homens podem fazer horas extras somente de segunda a sexta-feira;
+  \item 17 funcionários podem fazer horas extras somente de segunda a sexta-feira;
+  \item 11 funcionários podem fazer horas extras somente aos sábados.
+\end{itemize}
+Com esses dados, foi feito o seguinte Diagrama de Venn, com cada letra referindo-se à disponibilidade de cada funcionário.
+
+\begin{center}
+  \includegraphics[width=0.43\linewidth]{figuras/Bernoulli-03-2019-q155-enunciado.png}
+\end{center}
+
+De acordo com os dados do relatório, o número de homens que podem fazer horas extras de segunda-feira a sábado, valor representado por $c$, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3.
+  \item 4.
+  \item 5.
+  \item 6.
+  \item 7.
+\end{enumerate}
+\label{qe136}
+\end{blocoquestao}
+% ===== Questão 137 - [Bernoulli/04/2019] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q163/04/2019]}}\label{qs137}
+Em uma pesquisa feita com 20,000 moradores da cidade de Ponte Nova-MG sobre a audiência de uma emissora de televisão local em transmissões de jogos dos três grandes clubes da cidade, o Palmeirense, o Pontenovense e o Primeiro de Maio, foram obtidos os seguintes resultados:
+
+\begin{itemize}
+  \item 6,000 moradores já assistiram a jogos do Palmeirense;
+  \item 5,500 moradores já assistiram a jogos do Pontenovense;
+  \item 3,500 moradores já assistiram a jogos do Primeiro de Maio;
+  \item 4,000 moradores já assistiram a jogos do Palmeirense e do Pontenovense;
+  \item 1,800 moradores já assistiram a jogos do Palmeirense e do Primeiro de Maio;
+  \item 1,500 moradores já assistiram a jogos do Primeiro de Maio e do Pontenovense;
+  \item 500 moradores já assistiram a jogos do Palmeirense, do Primeiro de Maio e do Pontenovense;
+\end{itemize}
+
+Concluída a pesquisa, verificou-se que N corresponde ao total de pessoas que assistiram a jogos de apenas um dos três clubes.
+
+A soma dos algarismos do número N é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6.
+  \item 8.
+  \item 10.
+  \item 12.
+  \item 14.
+\end{enumerate}
+\label{qe137}
+\end{blocoquestao}
+% ===== Questão 138 - [Poliedro/01/2019] - Questão 67 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q67/01/2019]}}\label{qs138}
+Em um supermercado, foi feita uma pesquisa com 200 clientes a fim de estudar o perfil de consumo para três marcas de sabão em pó: A, B e C. Do total de entrevistados, 80 consomem a marca A, 60 consomem a marca B, e 50 consomem a marca C. Além disso, constatou-se que 10 dos entrevistados consomem com regularidade as três marcas e que 40 não consomem nenhuma delas.
+
+Escolhendo-se aleatoriamente um dos entrevistados da pesquisa, a probabilidade de que ele consuma apenas uma das três marcas é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5\%.
+  \item 10\%.
+  \item 70\%.
+  \item 75\%.
+  \item 80\%.
+\end{enumerate}
+\label{qe138}
+\end{blocoquestao}
+% ===== Questão 139 - [Poliedro/02/2019] - Questão 54 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q54/02/2019]}}\label{qs139}
+Após uma pesquisa sobre a preferência entre os jornais A, B e C, averiguou-se que, entre os participantes da pesquisa:
+\begin{itemize}
+  \item 400 leem A ou B;
+  \item 212 leem A, mas não leem B;
+  \item 93 leem B, mas não leem A;
+  \item 25 leem os três jornais.
+\end{itemize}
+Assim, o número de pesquisados que leem tanto o jornal A quanto o jornal B, mas não leem C, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 30.
+  \item 45.
+  \item 60.
+  \item 70.
+  \item 95.
+\end{enumerate}
+\label{qe139}
+\end{blocoquestao}
+% ===== Questão 140 - [Poliedro/02/2019] - Questão 66 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q66/02/2019]}}\label{qs140}
+Com o objetivo de conhecer melhor o perfil de seus estudantes, uma escola resolveu aplicar, para todos os seus alunos, um questionário a respeito de seus núcleos familiares. Porém, no dia da aplicação, 30 alunos faltaram e 10 dos presentes deixaram em branco o formulário fornecido.
+
+De acordo com os resultados obtidos das pessoas que preencheram o formulário, sabe-se que 15 alunos têm tanto irmão quanto irmã mais velhos, 390 não têm irmã mais velha e 360 não têm irmão (homem) mais velho. Sabe-se ainda que exatamente 165 alunos se enquadram em um dos três seguintes perfis: têm apenas irmão mais velho, têm apenas irmã mais velha ou têm tanto irmão quanto irmã mais velhos. Por fim, há também alunos que não têm nem irmão nem irmã mais velhos.
+
+A partir dos resultados apresentados e sabendo que não existem irmãos estudando juntos nessa escola, o total de alunos dessa escola é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 445.
+  \item 465.
+  \item 475.
+  \item 495.
+  \item 505.
+\end{enumerate}
+\label{qe140}
+\end{blocoquestao}
+% ===== Questão 141 - [Poliedro/02/2019] - Questão 84 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q84/02/2019]}}\label{qs141}
+Em uma das etapas de um teste de aptidão, foram propostos aos interessados dois problemas: um de caráter cognitivo e outro de caráter lúdico. Sabe-se que 300 participantes acertaram somente um dos problemas, 260 acertaram o lúdico, 100 acertaram os dois problemas e 210 erraram o problema cognitivo.
+
+Sendo assim, o número total de participantes dessa etapa do teste de aptidão foi igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 310.
+  \item 350.
+  \item 400.
+  \item 450.
+  \item 510.
+\end{enumerate}
+\label{qe141}
+\end{blocoquestao}
+% ===== Questão 142 - [SAS/02/2019] - Questão 139 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q139/02/2019]}}\label{qs142}
+Uma pesquisa realizada com um grupo de 57 crianças verificou a preferência delas em relação às cores. A maioria das crianças demonstrou interesse em duas cores: vermelha, com 25 votos, e amarela, com 18 votos. As outras cores receberam 17 votos. Sabe-se que somente há interseção entre o conjunto de crianças que escolheram as cores vermelha e amarela.
+
+A quantidade de crianças que escolheram vermelho e amarelo como cores preferidas é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 3.
+  \item 14.
+  \item 40.
+  \item 43.
+\end{enumerate}
+\label{qe142}
+\end{blocoquestao}
+% ===== Questão 143 - [SAS/04/2019] - Questão 144 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q144/04/2019]}}\label{qs143}
+Quase 90\% dos brasileiros se informam pela televisão sobre o que acontece no país, sendo que 63\% têm, na TV, o principal meio de informação. A internet está em segundo lugar como meio preferido de 26\% dos entrevistados e foi citada como uma das duas principais fontes de informação por 49\% deles. Os dados são da ``Pesquisa Brasileira de Mídia 2016 -- Hábitos de Consumo de Mídia pela População Brasileira''. Depois da TV e da internet, aparece como principal meio de informação citado pelos entrevistados o rádio (7\%).
+
+\begin{flushright}\footnotesize Disponível em: https://g1.globo.com. Acesso em: 13 fev. 2019 (adaptado).\end{flushright}
+
+Considere que os dados da pesquisa serão representados em um diagrama de Venn.
+
+O gráfico que destaca toda a região relativa às pessoas que utilizam mais de uma das três fontes de informação citadas é
+
+\begin{center}
+\begin{tabular}{ccc}
+\textbf{A)} \includegraphics[height=2.8cm]{figuras/SAS-04-2019-q144-alternativaA.png} & \textbf{B)} \includegraphics[height=2.8cm]{figuras/SAS-04-2019-q144-alternativaB.png} & \textbf{C)} \includegraphics[height=2.8cm]{figuras/SAS-04-2019-q144-alternativaC.png} \\[1.2em]
+\textbf{D)} \includegraphics[height=2.8cm]{figuras/SAS-04-2019-q144-alternativaD.png} & \textbf{E)} \includegraphics[height=2.8cm]{figuras/SAS-04-2019-q144-alternativaE.png} & 
+\end{tabular}
+\end{center}
+\label{qe143}
+\end{blocoquestao}
+% ===== Questão 144 - [Poliedro/03/2018] - Questão 73 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q73/03/2018]}}\label{qs144}
+Considere um planeta fictício, chamado Paralator, habitado por 4 grupos étnicos: \textit{Armok} (A), do qual descendem os demais, que são \textit{Boofr} (B), \textit{Czartz} (C) e \textit{Droxor} (D). A análise do DNA dos paralatorianos, em termos de miscigenação, é indicada na tabela a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Possuem DNA dos grupos étnicos} & \textbf{Quantidade de paralatorianos} \\ \hline
+B, C e D & 2 \\ \hline
+B e C & 12 \\ \hline
+B & 50 \\ \hline
+B e D & 10 \\ \hline
+C e D & 37 \\ \hline
+D & 102 \\ \hline
+C & 50 \\ \hline
+\end{tabular}
+\end{center}
+
+Sabe-se, ainda, que 207 paralatorianos possuem DNA da etinia \textit{Armok}. Desse modo, conclui-se corretamente que a quantidade de paralatorianos que possuem DNA somente \textit{armokiano} é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 207.
+  \item 62.
+  \item 57.
+  \item 35.
+  \item 30.
+\end{enumerate}
+\label{qe144}
+\end{blocoquestao}
+% ===== Questão 145 - [Poliedro/04/2018] - Questão 65 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q65/04/2018]}}\label{qs145}
+A equipe de eventos de um colégio fez uma pesquisa com 100 alunos para verificar qual de três esportes (futebol, vôlei ou basquete) eles jogariam em um campeonato escolar. Sabe-se que todos os alunos entrevistados escolheram pelo menos um esporte. Dos 100 alunos entrevistados, 42 alunos jogariam vôlei, 36 jogariam futebol e 12 jogariam futebol e vôlei. A equipe responsável pela pesquisa, contudo, perdeu as entrevistas dos alunos que jogariam basquete e, por isso, pediu ao professor de matemática uma ajuda para descobrir a quantidade de alunos que jogariam apenas basquete.
+
+O professor de Matemática fez alguns cálculos e afirmou que a quantidade de alunos que jogariam apenas basquete é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10.
+  \item 22.
+  \item 33.
+  \item 34.
+  \item 35.
+\end{enumerate}
+\label{qe145}
+\end{blocoquestao}
+% ===== Questão 146 - [SAS/02/2018] - Questão 146 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q146/02/2018]}}\label{qs146}
+As estatísticas comprovam que, em grande parte do país, os recursos básicos para o funcionamento de uma escola estão disponíveis. De acordo com os dados do Censo Escolar, todos os indicadores de infraestrutura melhoraram. Entre 1999 e 2009, os índices de escolas com água encanada, acesso à rede de esgoto e energia elétrica cresceram.
+
+\begin{center}
+  \includegraphics[width=0.36\linewidth]{figuras/SAS-02-2018-q146-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize Fonte: Censo Escolar 2009. RATIER, Rodrigo; MONROE, Camila. Melhorar e ampliar a infraestrutura das escolas. \textit{Nova Escola}, 1º fev. 2011. Disponível em: <https://novaescola.org.br>. Acesso em: 1º fev. 2018. (adaptado)\end{flushright}
+
+De acordo com os dados do gráfico, o percentual de escolas que apresentam, simultaneamente, água, esgoto e energia elétrica é, no mínimo, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6{,}3\%.
+  \item 10\%.
+  \item 19\%.
+  \item 81\%.
+  \item 93{,}7\%.
+\end{enumerate}
+\label{qe146}
+\end{blocoquestao}
+% ===== Questão 147 - [SAS/04/2018] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q145/04/2018]}}\label{qs147}
+Uma pesquisa está sendo realizada entre os agricultores de determinada região, tendo o objetivo de classificá-los em dois grupos, I e II. 47\% dos agricultores podem ser enquadrados no grupo I, enquanto 35\% podem ser classificados no grupo II.
+
+O percentual de agricultores que não podem ser classificados em nenhum dos grupos é, no mínimo, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12\%.
+  \item 18\%.
+  \item 41\%.
+  \item 53\%.
+  \item 65\%.
+\end{enumerate}
+\label{qe147}
+\end{blocoquestao}
+% ===== Questão 148 - [SAS/05/2018] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q168/05/2018]}}\label{qs148}
+Um colégio incentiva a prática de esporte desde a Educação Infantil. Os 800 alunos matriculados podem escolher entre os três principais esportes praticados: futebol, voleibol e judô. O quadro a seguir indica a quantidade de matrículas nos três esportes.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Esporte escolhido} & \textbf{Quantidade de alunos} \\ \hline
+Futebol & 390 \\ \hline
+Voleibol & 310 \\ \hline
+Judô & 250 \\ \hline
+Futebol e voleibol & 95 \\ \hline
+Futebol e judô & 125 \\ \hline
+Voleibol e judô & 95 \\ \hline
+Futebol, voleibol e judô & 80 \\ \hline
+\end{tabular}
+\end{center}
+
+O aluno não é obrigado a matricular-se em algum esporte e pode matricular-se em mais de um.
+
+De acordo com as informações, a quantidade de alunos que não estão matriculados no judô é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 465.
+  \item 550.
+  \item 585.
+  \item 690.
+  \item 795.
+\end{enumerate}
+\label{qe148}
+\end{blocoquestao}
+% ===== Questão 149 - [SAS/01/2017] - Questão 147 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q147/01/2017]}}\label{qs149}
+Uma empresa de turismo realizou uma pesquisa sobre os destinos mais procurados da Europa. Feita com 500 potenciais clientes, a pesquisa apontou que 380 gostariam de conhecer a França, 330 gostariam de conhecer a Alemanha e 400 gostariam de conhecer a Itália. Após análise da pesquisa, a empresa preparou um pacote que contempla os três destinos citados em uma única viagem, a fim de oferecê-lo aos clientes que manifestaram vontade de conhecer os três países.
+
+Com base nos dados apresentados, pode-se concluir que esse pacote pode atender ao interesse de, no mínimo,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 100 pessoas.
+  \item 110 pessoas.
+  \item 170 pessoas.
+  \item 370 pessoas.
+  \item 390 pessoas.
+\end{enumerate}
+\label{qe149}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Diagrama de Venn}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & A & 2 & C & 3 & B & 4 & A & 5 & C \\ \cline{1-10}
+6 & B & 7 & E & 8 & C & 9 & E & 10 & C \\ \cline{1-10}
+11 & A & 12 & C & 13 & A & 14 & A & 15 & C \\ \cline{1-10}
+16 & C & 17 & A & 18 & B & 19 & D & 20 & C \\ \cline{1-10}
+21 & A & 22 & C & 23 & C & 24 & D & 25 & C \\ \cline{1-10}
+26 & A & 27 & D & 28 & B & 29 & C & 30 & A \\ \cline{1-10}
+31 & C & 32 & D & 33 & C & 34 & A & 35 & C \\ \cline{1-10}
+36 & C & 37 & D & 38 & B & 39 & A & 40 & E \\ \cline{1-10}
+41 & C & 42 & E & 43 & B & 44 & C & 45 & E \\ \cline{1-10}
+46 & A & 47 & A & 48 & A & 49 & D & 50 & C \\ \cline{1-10}
+51 & E & 52 & A & 53 & B & 54 & A & 55 & A \\ \cline{1-10}
+56 & B & 57 & B & 58 & C & 59 & B & 60 & C \\ \cline{1-10}
+61 & A & 62 & C & 63 & D & 64 & C & 65 & B \\ \cline{1-10}
+66 & B & 67 & B & 68 & E & 69 & D & 70 & C \\ \cline{1-10}
+71 & B & 72 & A & 73 & D & 74 & A & 75 & B \\ \cline{1-10}
+76 & E & 77 & D & 78 & E & 79 & B & 80 & B \\ \cline{1-10}
+81 & D & 82 & C & 83 & A & 84 & B & 85 & D \\ \cline{1-10}
+86 & A & 87 & C & 88 & C & 89 & B & 90 & E \\ \cline{1-10}
+91 & E & 92 & B & 93 & C & 94 & A & 95 & C \\ \cline{1-10}
+96 & C & 97 & B & 98 & A & 99 & B & 100 & B \\ \cline{1-10}
+101 & B & 102 & A & 103 & E & 104 & D & 105 & E \\ \cline{1-10}
+106 & D & 107 & A & 108 & E & 109 & B & 110 & E \\ \cline{1-10}
+111 & E & 112 & A & 113 & C & 114 & A & 115 & E \\ \cline{1-10}
+116 & E & 117 & B & 118 & C & 119 & D & 120 & C \\ \cline{1-10}
+121 & D & 122 & C & 123 & B & 124 & A & 125 & D \\ \cline{1-10}
+126 & C & 127 & D & 128 & B & 129 & D & 130 & B \\ \cline{1-10}
+131 & C & 132 & C & 133 & C & 134 & D & 135 & B \\ \cline{1-10}
+136 & D & 137 & C & 138 & C & 139 & D & 140 & E \\ \cline{1-10}
+141 & D & 142 & B & 143 & C & 144 & B & 145 & D \\ \cline{1-10}
+146 & D & 147 & B & 148 & B & 149 & B \\ \cline{1-8}
+\end{longtable}
+
+
+\end{document}

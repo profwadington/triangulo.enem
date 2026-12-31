@@ -1,0 +1,604 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{noto}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Função Modular - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Bernoulli/06/2026] - Questão 156 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q156/06/2026]}}\label{qs1}
+Em uma esteira automatizada de um centro logístico, uma caixa se desloca em linha reta a partir do ponto inicial da esteira, considerado como origem do sistema. A posição $P$ dessa caixa, em metro, após $t$ segundos de deslocamento, é dada pela expressão $P(t) = 2t$.
+
+Durante o trajeto, um sistema de leitura a laser é acionado exatamente nos instantes em que a distância entre a caixa e um marcador fixo, situado na posição de 6 metros da esteira, é igual a 2 metros.
+
+Os instantes $t$, em segundo, nos quais esse sistema de leitura é acionado são
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2 e 4.
+  \item 2 e 6.
+  \item 3 e 4.
+  \item 3 e 5.
+  \item 4 e 8.
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [Bernoulli/06/2025] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q145/06/2025]}}\label{qs2}
+Em uma aula experimental sobre medidas, cinco alunos (I, II, III, IV, V) foram submetidos a uma atividade que consistia em medir, por meio de passos e sem o auxílio de nenhum outro instrumento de medição, uma determinada distância. A partir dessa contagem de passos, cada aluno deveria estimar a distância na unidade internacional padrão: o metro.
+
+As respectivas distâncias estimadas pelos alunos, em metro, estão listadas na tabela a seguir:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Aluno} & \textbf{I} & \textbf{II} & \textbf{III} & \textbf{IV} & \textbf{V} \\ \hline
+Estimativa da distância (m) & 19{,}6 & 21{,}2 & 18{,}2 & 20{,}2 & 22{,}1 \\ \hline
+\end{tabular}
+\end{center}
+
+Em seguida, para verificar qual aluno se aproximou mais da medida real, eles calcularam os respectivos erros relativos de medição (E), em porcentagem, por meio da seguinte função:
+
+$$E(x) = \left|\dfrac{D - x}{D}\right| \cdot 100$$
+
+Nessa função, D é a distância medida por meio de instrumentos, considerada o valor real, e x é a estimativa feita pelo aluno.
+
+Sabendo-se que D = 20 m, o aluno que apresentou o menor erro relativo na estimativa da distância foi o
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+
+% ===== Questão 3 - [Bernoulli/07/2025] - Questão 167 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q167/07/2025]}}\label{qs3}
+Um pequeno robô humanoide foi programado para caminhar em superfícies planas e está sendo testado em diversas condições. Conforme o padrão da programação, para evitar quedas e danos ao robô, as superfícies de teste não podem ter desnível superior a 2 dm. A equipe responsável pelo teste mapeou uma calçada em que o trecho a ser utilizado variava sua altura conforme a função $h(x) = |x - 3| - 1$, em que h(x) representa o desnível, em decímetro, da calçada no ponto x em relação à altura de referência, e x é a distância, dada em decímetro, em relação ao ponto inicial da caminhada do robô.
+
+Com base nessas informações, o mais amplo intervalo numérico dos valores da distância x para os quais o trecho da calçada está dentro do padrão adequado para o robô é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $[0, 3]$
+  \item $[0, 4]$
+  \item $[0, 6]$
+  \item $[2, 4]$
+  \item $[2, 8]$
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+
+% ===== Questão 4 - [Evolucional/04/2025] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q179/04/2025]}}\label{qs4}
+Em um laboratório, um pesquisador está realizando um experimento que envolve a reação química entre dois compostos. Para que a reação ocorra corretamente, ele precisa garantir que o volume total de um dos compostos, $Y$, em mililitro, esteja dentro de um intervalo específico e, com esse propósito, utiliza 9 mL do composto $X$. Para isso, o pesquisador utiliza a seguinte relação:
+
+\begin{center}
+$|2x - 3y + 6| \leq x + y - 3$
+\end{center}
+
+Em que $x$ e $y$ representam, respectivamente, o volume dos compostos $X$ e $Y$, em mililitros.
+
+Para que as regras sejam satisfeitas, qual é o melhor intervalo ao qual o volume do composto $Y$ deve pertencer?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $y \leq 15{,}0$
+  \item $y \leq 27{,}0$
+  \item $y \geq 4{,}5$
+  \item $4{,}5 \leq y \leq 15{,}0$
+  \item $5{,}0 \leq y \leq 27{,}0$
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+% ===== Questão 5 - [Evolucional/06/2025] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q145/06/2025]}}\label{qs5}
+Uma empresa confecciona camisetas e, em uma das coleções desse ano, decide utilizar majoritariamente figuras geométricas em suas estampas. Para um dos modelos, o \textit{designer} responsável deseja desenhar dois triângulos retângulos. A partir de um \textit{software} gráfico, ele plota as figuras no plano cartesiano para guiar seu molde. No gráfico, as medidas para um dos triângulos já foram delimitadas, conforme a figura. No entanto, ele ainda está decidindo o tamanho do triângulo representado com linhas pontilhadas. Por essa razão, no \textit{software}, o artista utiliza como um dos vértices do triângulo pontilhado o ponto $(x, 1)$, em que $x$ é um número real.
+
+\begin{center}
+  \includegraphics[width=5cm]{figuras/Evolucional-06-2025-q145-enunciado.png}
+\end{center}
+
+O designer faz testes com diferentes valores para o parâmetro $x$, de modo a determinar o melhor efeito visual. Sua única restrição é, entretanto, que o triângulo pontilhado ocupe uma área menor que a do triângulo cujas medidas já foram determinadas, mesmo que seus lados o ultrapassem.
+
+Com base nos pontos já escolhidos, a área do triângulo pontilhado é expressa em função do parâmetro $x$ por $\dfrac{|3x-6|}{2}$.
+
+Os valores que o designer pode escolher estão compreendidos no intervalo
+
+\begin{enumerate}[label=\Alph*)]
+  \item $-18 < x < 22$
+  \item $-8 < x < 12$
+  \item $-3 < x < 7$
+  \item $0 < x < 12$
+  \item $0 < x < 15$
+\end{enumerate}
+\label{qe5}
+\end{blocoquestao}
+% ===== Questão 6 - [Bernoulli/07/2024] - Questão 178 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q178/07/2024]}}\label{qs6}
+O proprietário de uma determinada empresa modelou o custo de produção de acordo com a expressão C(x) = 10x + 40 . |x – m|, na qual x indica a quantidade de itens produzidos e m representa a meta proposta a partir da otimização dos recursos disponíveis. A tabela a seguir apresenta o relatório referente aos cinco primeiros meses do ano:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Mês} & \textbf{Janeiro} & \textbf{Fevereiro} & \textbf{Março} & \textbf{Abril} & \textbf{Maio} \\ \hline
+Meta & 100 & 80 & 120 & 130 & 105 \\ \hline
+Quantidade produzida & 100 & 70 & 90 & 110 & 125 \\ \hline
+\end{tabular}
+\end{center}
+
+Com base nas informações apresentadas, o mês, entre os listados, no qual houve o maior custo de produção foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item janeiro.
+  \item fevereiro.
+  \item março.
+  \item abril.
+  \item maio.
+\end{enumerate}
+\label{qe6}
+\end{blocoquestao}
+
+% ===== Questão 7 - [SAS/05/2024] - Questão 145 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q145/05/2024]}}\label{qs7}
+Em determinada área de uma comunidade urbana, o deslocamento de pedestres e ciclistas acontece em espaços distintos: uma calçada pavimentada para pedestres e uma ciclovia para ciclistas. Entre essas áreas, há uma faixa isolada delimitada por meio-fio, postes ou árvores, garantindo a separação segura entre pedestres e ciclistas.
+
+Após alguns anos, foi constatado que a área destinada aos pedestres não estava comportando adequadamente o fluxo de pessoas que ali circulavam. Portanto, foi necessário redefinir as dimensões desses espaços.
+
+A modificação deve atender às seguintes condições:
+
+\begin{itemize}
+\item ser modelada pela inequação $|2d+c-3L|\leq 0{,}5$, em que L é medida da largura da calçada pavimentada, e $c$ e $d$ são, respectivamente, as distâncias dela até a ciclofaixa e dela até o meio-fio;
+\item a distância $d$ da calçada ao meio-fio deve ser igual a 1{,}5 metro e a largura L, 2{,}5 metros.
+\end{itemize}
+
+O intervalo numérico mais amplo para a distância $c$, que garanta a satisfação das condições, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $c\leq 5$
+  \item $c\leq 0$
+  \item $c\geq 0$
+  \item $1\leq c\leq 0$
+  \item $4\leq c\leq 5$
+\end{enumerate}
+\label{qe7}
+\end{blocoquestao}
+
+% ===== Questão 8 - [Bernoulli/06/2023] - Questão 138 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q138/06/2023]}}\label{qs8}
+Um estudante de Matemática, ao atirar uma pedra lisa em um lago, viu a pedra atingir o espelho-d’água uma vez, ricochetear e ganhar altura novamente, quando, perdendo altura, tocou o espelho-d’água novamente, ricocheteou e sumiu de vista.
+
+Encantado pelo que viu, o estudante decidiu construir o gráfico que representa a trajetória da pedra considerando o primeiro contato dela com o lago como a origem do sistema cartesiano e representando o movimento até x = 15 metros. Para tanto, a trajetória da pedra foi descrita pela função a seguir, em que x representa a distância horizontal, em metro, que a pedra percorreu até sumir de vista e y, a altura em relação ao espelho-d’água do lago, em decímetro.
+
+y = |–0{,}05x(x – 10)|
+
+O gráfico da trajetória da pedra está mais bem representado em:
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-06-2023-q138-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-06-2023-q138-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-06-2023-q138-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-06-2023-q138-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-06-2023-q138-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe8}
+\end{blocoquestao}
+
+% ===== Questão 9 - [Bernoulli/07/2023] - Questão 172 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q172/07/2023]}}\label{qs9}
+Na tabela a seguir, estão apresentadas as temperaturas de uma cidade ao longo de algumas horas de determinado dia:
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Horário} & \textbf{Temperatura (°C)} \\ \hline
+08:00 & 17{,}5 \\ \hline
+10:00 & 25{,}0 \\ \hline
+12:00 & 28{,}5 \\ \hline
+14:00 & 26{,}5 \\ \hline
+16:00 & 24{,}3 \\ \hline
+18:00 & 23{,}0 \\ \hline
+20:00 & 18{,}5 \\ \hline
+\end{tabular}
+\end{center}
+
+A equação cujo resultado representa as temperaturas mínima e máxima dessa cidade no período observado é dada por
+
+\begin{enumerate}[label=\Alph*)]
+  \item |x + 17{,}5| = 28{,}5.
+  \item |x + 23{,}0| = 5{,}5.
+  \item |x + 23{,}0| = 0{,}0.
+  \item |x + 5{,}5| = 23{,}0.
+  \item |x + 5{,}5| = 0{,}0.
+\end{enumerate}
+\label{qe9}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 10 - [SAS/06/2023] - Questão 171 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q171/06/2023]}}\label{qs10}
+Em certo modelo de carro, o cálculo das dimensões do banco leva em consideração a inclinação dele e a altura média dos usuários. De acordo com as regras estabelecidas pela montadora, devem-se ter |h + 2i – 180| $\leq$ 2 e 150 $\leq$ h $\leq$ 180, em que h representa a altura, medida em centímetro, e i indica a inclinação, medida em percentual. Após a realização de uma pesquisa, identificou-se que, para garantir o conforto do usuário, a altura ideal a ser considerada seria de 1{,}70 m. A qual intervalo numérico a inclinação do banco deve pertencer para as regras serem satisfeitas?
+
+\begin{enumerate}[label=\Alph*)]
+  \item {}[–0{,}02; 0{,}02]
+  \item {}[0; 0{,}06]
+  \item {}[0{,}04; 0{,}06]
+  \item {}[0{,}08; 0{,}12]
+  \item {}[0{,}14; 0{,}16]
+\end{enumerate}
+\label{qe10}
+\end{blocoquestao}
+
+% ===== Questão 11 - [Bernoulli/05/2022] - Questão 172 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q172/05/2022]}}\label{qs11}
+Uma broca industrial utilizada para realizar perfurações cilíndricas com 22 mm de diâmetro possui uma margem de erro E(x) no raio, em milímetro, das perfurações que pode ser expressa pela inequação:
+
+E(x) = |x – 0{,}011| $\leq$ 0{,}002
+
+Desse modo, o erro no diâmetro do furo produzido por essa broca, em milímetro, pode se encontrar no intervalo:
+
+\begin{enumerate}[label=\Alph*)]
+  \item {}[0{,}018; 0{,}026]
+  \item {}[0{,}009; 0{,}013]
+  \item {}[0{,}18; 0{,}26]
+  \item {}[9; 13]
+  \item {}[18; 26]
+\end{enumerate}
+\label{qe11}
+\end{blocoquestao}
+
+% ===== Questão 12 - [Bernoulli/06/2022] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q180/06/2022]}}\label{qs12}
+Observe a imagem a seguir, que retrata o movimento da pá de um moinho de água.
+
+\begin{center}
+  \includegraphics[width=8.1cm]{figuras/Bernoulli-06-2022-q180-enunciado.png}
+\end{center}
+
+Quando representado num eixo cartesiano, o centro do moinho possui abscissa nula e o espelho-d’água pode ser representado pela reta y = 0. Na posição representada, a pá se encontra perpendicular ao espelho-d’água e, sempre que a pá estiver perpendicular ao espelho d’água, o comprimento da extremidade da pá até o espelho d’água é dado pela equação modular $|x - 5| = 3$.
+
+De acordo com as informações, na posição perpendicular, a maior distância entre a extremidade da pá até o espelho d’água é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2.
+  \item 3.
+  \item 5.
+  \item 8.
+  \item 10.
+\end{enumerate}
+\label{qe12}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 13 - [Bernoulli/07/2022] - Questão 171 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q171/07/2022]}}\label{qs13}
+Um artista plástico está planejando a confecção de uma escultura de maneira que sua vista lateral seja uma função modular quadrática. Para isso, ele criou, em um plano cartesiano, a seguinte representação para a vista lateral dessa escultura, em que x e y estão em metros:
+
+\begin{center}
+  \includegraphics[width=8.7cm]{figuras/Bernoulli-07-2022-q171-enunciado.png}
+\end{center}
+
+A expressão da função, usada pelo artista plástico para criar a representação da vista lateral da escultura no plano cartesiano, para 0 $\leq$ x $\leq$ 3 é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item y = |x$^{2}$ – 2x + 3|
+  \item y = |– x$^{2}$ + 2x – 3|
+  \item y = |x$^{2}$ – 3x + 2|
+  \item y = |– x$^{2}$ – 3x + 2|
+  \item y = |x$^{2}$ – 3x – 2|
+\end{enumerate}
+\label{qe13}
+\end{blocoquestao}
+
+% ===== Questão 14 - [Bernoulli/05/2021] - Questão 170 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q170/05/2021]}}\label{qs14}
+Quatro corredores estavam participando de uma corrida em uma pista quadrada. Todos partiram no mesmo instante da linha P, indicada na imagem, e, após os dois primeiros colocados terem completado uma volta, a posição deles em determinado instante foi registrada por um \textit{software}, como mostra a imagem a seguir.
+
+\begin{center}
+  \includegraphics[width=12cm]{figuras/Bernoulli-05-2021-q170-enunciado.png}
+\end{center}
+
+Com base na imagem, o \textit{software} calculou que, nesse instante, a distância do quarto colocado ao primeiro colocado era dada pela função $f(x)=|2x-9|+x$, em que x indica a distância do primeiro colocado à linha de partida e de chegada P, em metro.
+
+Considerando que o primeiro colocado estava a 2 metros da linha P no instante registrado pelo \textit{software}, a distância entre o primeiro e o quarto colocados nesse momento, segundo o \textit{software}, era de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2 m.
+  \item 3 m.
+  \item 5 m.
+  \item 7 m.
+  \item 8 m.
+\end{enumerate}
+\label{qe14}
+\end{blocoquestao}
+% ===== Questão 15 - [Bernoulli/06/2021] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q137/06/2021]}}\label{qs15}
+Os biguás são aves que realizam pescarias coletivas. Grandes grupos nadam lado a lado, na mesma direção, bloqueando um rio ou canal e mergulhando para apanhar os peixes que tentam furar o bloqueio. Os biguás também mergulham até quinze metros para capturar os peixes.
+
+\begin{flushright}\footnotesize Disponível em: <www.portalsaofrancisco.com.br>. Acesso em: 27 maio 2021 (Adaptação).\end{flushright}
+
+Em uma dessas pescarias, um biguá, que está a 25 m do espelho-d'água (superfície) de um lago, desce em linha reta, perpendicular ao espelho-d'água, até a profundidade máxima que essas aves podem alcançar em um mergulho.
+
+A equação que expressa a distância y entre a ave e o espelho-d'água, em função da distância x percorrida do início da descida na água até ela atingir a profundidade máxima, é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $y(x)=40-x$ ou $y(x)=x-40$
+  \item $y(x)=25-x$ ou $y(x)=x-25$
+  \item $y(x)=|25-x|$ ou $y(x)=|x-25|$
+  \item $y(x)=|40-x|$
+  \item $y(x)=|x-40|$
+\end{enumerate}
+\label{qe15}
+\end{blocoquestao}
+% ===== Questão 16 - [Bernoulli/07/2021] - Questão 160 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q160/07/2021]}}\label{qs16}
+Uma indústria vende presilhas metálicas para a área da construção civil. Como essas peças geralmente são compradas em atacado, o preço P dessa presilha está relacionado com a quantidade M de presilhas compradas de acordo com a necessidade de cada cliente. Para calcular o preço dessa presilha, essa indústria utiliza a seguinte regra:
+
+\[|11P+M-1\,027|\le101{,}5;\quad 2\le P\le5\]
+
+Para fechar o próximo contrato de venda, a empresa definiu que o preço P de cada presilha será de R\$ 3{,}50, seguindo apenas a regra anteriormente definida e desconsiderando quaisquer outras negociações.
+
+Nessas condições, o maior intervalo de quantidade de presilhas possível para que o preço definido seja respeitado é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $140\le M$
+  \item $140\le M\le988{,}5$
+  \item $140\le M\le1\,090$
+  \item $887\le M\le1\,090$
+  \item $M\le1\,090$
+\end{enumerate}
+\label{qe16}
+\end{blocoquestao}
+% ===== Questão 17 - [Bernoulli/09/2020] - Questão 170 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q170/09/2020]}}\label{qs17}
+Uma fábrica de materiais esportivos produz discos para competições de lançamento de disco, uma modalidade esportiva olímpica.
+
+O diâmetro padrão dos discos fabricados é de 22 cm. O departamento de controle de qualidade da fábrica admite, para a medida desse diâmetro, um erro máximo de 0{,}5\%, para mais ou para menos. Caso uma unidade fabricada não se enquadre nessa norma, ela é descartada.
+
+Se um disco produzido por essa fábrica tem diâmetro de x cm, para que ele não seja descartado, x deve satisfazer:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $|x| \leq 22{,}11$
+  \item $|x - 0{,}11| \leq 22$
+  \item $|x + 0{,}11| \leq 22$
+  \item $|x - 22| \leq 0{,}11$
+  \item $|x + 22| \leq 0{,}11$
+\end{enumerate}
+\label{qe17}
+\end{blocoquestao}
+% ===== Questão 18 - [SAS/07/2020] - Questão 175 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q175/07/2020]}}\label{qs18}
+Um edifício residencial será construído em um terreno plano. O engenheiro responsável pelo projeto de construção desse edifício especificou que a altura deste, a partir do térreo, deverá ser igual ao dobro da profundidade ($a$) do subsolo e que, além disso, essa profundidade, em metro, deve obedecer à equação $\sqrt{(a-6)^2} = 40$.
+
+Considerando tanto os andares acima do térreo quanto os que estão no subsolo, a altura total desse edifício, em metro, é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 46.
+  \item 68.
+  \item 92.
+  \item 102.
+  \item 138.
+\end{enumerate}
+\label{qe18}
+\end{blocoquestao}
+% ===== Questão 19 - [Bernoulli/05/2019] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q136/05/2019]}}\label{qs19}
+Um fabricante de estampas recebeu um pedido para confeccionar a logo de determinada empresa da seguinte forma:
+
+A área a ser bordada está acima do gráfico de $f(x)=\big||x|-3\big|$ e abaixo do gráfico de $g(x)=\left|\dfrac{x^2}{3}-3\right|$ no intervalo $-3\leq x\leq 3$.
+
+Após verificar as orientações de seu cliente, o fabricante expressou o gráfico das duas funções dadas no mesmo eixo cartesiano e sombreou a área que representará a logo.
+
+A representação da logo que será estampada é:
+
+\begin{center}
+\begin{tabular}{ccc}
+\textbf{A)} \includegraphics[height=2.6cm]{figuras/Bernoulli-05-2019-q136-alternativaA.png} & \textbf{B)} \includegraphics[height=2.6cm]{figuras/Bernoulli-05-2019-q136-alternativaB.png} & \textbf{C)} \includegraphics[height=2.6cm]{figuras/Bernoulli-05-2019-q136-alternativaC.png} \\[1.2em]
+\textbf{D)} \includegraphics[height=2.6cm]{figuras/Bernoulli-05-2019-q136-alternativaD.png} & \textbf{E)} \includegraphics[height=2.6cm]{figuras/Bernoulli-05-2019-q136-alternativaE.png} & 
+\end{tabular}
+\end{center}
+\label{qe19}
+\end{blocoquestao}
+% ===== Questão 20 - [SAS/01/2019] - Questão 175 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q175/01/2019]}}\label{qs20}
+Considere que o custo de produção, em dezenas de reais, de uma fábrica de sapatos seja obtido pela função $C(n)=5(|n-4|+|n-6|)$, em que $n$ indica a quantidade de pares de sapatos produzidos.
+
+O custo mínimo de produção, em dezenas de reais, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10.
+  \item 25.
+  \item 50.
+  \item 100.
+  \item 500.
+\end{enumerate}
+\label{qe20}
+\end{blocoquestao}
+% ===== Questão 21 - [Poliedro/04/2018] - Questão 55 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q55/04/2018]}}\label{qs21}
+Em função de um longo período de chuvas, o trecho de uma rodovia que corta determinada cidade sofreu duas grandes quedas de barreiras, causando a interdição de uma das pistas da rodovia nesses dois locais, entre os quais localiza-se um posto policial rodoviário. A primeira barreira que caiu estende-se por um trecho que está situado a, no mínimo, 50 m e, no máximo, 200 m de distância do posto policial. Coincidentemente, a segunda barreira que caiu sobre a rodovia estende-se de maneira simétrica à primeira, em relação ao mesmo posto policial.
+
+Considerando um eixo $x$, graduado em metros, para representar as posições na estrada, e atribuindo a posição 0 (origem) para a posição do posto, os trechos da estrada que estão interditados por conta das quedas das barreiras podem ser representados pelas posições
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\{x \mid |x| > 200 \text{ m}\}$
+  \item $\{x \mid |x| > 50 \text{ m}\}$
+  \item $\{x \mid |x| < 50 \text{ m ou } |x| > 200 \text{ m}\}$
+  \item $\{x \mid |x| > 50 \text{ m ou } |x| < 200 \text{ m}\}$
+  \item $\{x \mid 50 \text{ m} \leq |x| \leq 200 \text{ m}\}$
+\end{enumerate}
+\label{qe21}
+\end{blocoquestao}
+% ===== Questão 22 - [Poliedro/04/2018] - Questão 58 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q58/04/2018]}}\label{qs22}
+Certa empresa de segurança institucional instalou em um museu um sofisticado sistema de alarme baseado na reflexão da luz. Nele, um LED (E) emite uma luz infravermelha que reflete sobre uma redoma de vidro -- a qual protege o artefato do museu -- e incide em um fotosensor (R), conforme demonstrado a seguir.
+
+\begin{center}
+  \includegraphics[width=0.25\linewidth]{figuras/Poliedro-04-2018-q58-enunciado.png}
+\end{center}
+
+O LED emissor e o fotosensor ficam a uma altura $h = 5$ m em relação ao piso, distantes $d = 2$ m um do outro, e o topo da redoma está a uma altura $a = 1{,}6$ m em relação ao piso. Quando o alarme está ativo, porém não acionado, há uma reflexão regular da luz.
+
+Sendo assim, os raios luminosos, no caminho LED -- redoma -- fotosensor, descrevem uma trajetória, em relação ao plano cartesiano definido pelos eixos $x$ e $y$ inseridos sobre a imagem, dada pela função
+
+\begin{enumerate}[label=\Alph*)]
+  \item $|3{,}4x - 3{,}4|$
+  \item $|3{,}4x + 3{,}4|$
+  \item $|-3{,}4x + 5|$
+  \item $|3{,}4x + 5|$
+  \item $-3{,}4x + 5$
+\end{enumerate}
+\label{qe22}
+\end{blocoquestao}
+% ===== Questão 23 - [Poliedro/04/2018] - Questão 68 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q68/04/2018]}}\label{qs23}
+João sabia, a partir das aulas de Física, que a distância efetivamente percorrida por uma partícula entre dois instantes pode ser obtida a partir do gráfico do módulo de sua função velocidade $v(t)$. A distância efetivamente percorrida neste caso é numericamente igual à área compreendida entre o eixo do tempo $t$ e o gráfico de $|v(t)|$, entre os dois instantes.
+
+Para estimar a distância efetivamente percorrida por uma partícula que se move em linha reta, tendo sua velocidade em função do tempo descrita pela equação $v(t) = t^2 - 5t + 4$, $t$ em s e $v$ em m/s, João esboçou corretamente o gráfico de $|v(t)|$ para, mediante aproximações na figura, calcular a área.
+
+A figura que contém a melhor representação do gráfico de $|v(t)|$ é a figura
+
+\begin{center}
+\begin{tabular}{ccc}
+\textbf{A)} \includegraphics[height=3.6cm]{figuras/Poliedro-04-2018-q68-alternativaA.png} & \textbf{B)} \includegraphics[height=3.6cm]{figuras/Poliedro-04-2018-q68-alternativaB.png} & \textbf{C)} \includegraphics[height=3.6cm]{figuras/Poliedro-04-2018-q68-alternativaC.png} \\[1.2em]
+\textbf{D)} \includegraphics[height=3.6cm]{figuras/Poliedro-04-2018-q68-alternativaD.png} & \textbf{E)} \includegraphics[height=3.6cm]{figuras/Poliedro-04-2018-q68-alternativaE.png} & 
+\end{tabular}
+\end{center}
+\label{qe23}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Função Modular}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & A & 2 & D & 3 & C & 4 & D & 5 & B \\ \cline{1-10}
+6 & C & 7 & E & 8 & C & 9 & B & 10 & C \\ \cline{1-10}
+11 & A & 12 & D & 13 & C & 14 & D & 15 & C \\ \cline{1-10}
+16 & D & 17 & D & 18 & E & 19 & B & 20 & A \\ \cline{1-10}
+21 & E & 22 & A & 23 & A \\ \cline{1-6}
+\end{longtable}
+
+
+\end{document}

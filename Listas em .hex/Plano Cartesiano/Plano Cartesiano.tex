@@ -1,0 +1,1015 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Plano Cartesiano - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Bernoulli/06/2026] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q145/06/2026]}}\label{qs1}
+Em uma competição de robótica, as equipes utilizam duas configurações: controle manual e movimentação programada. Nesse último, o robô executa sempre a mesma sequência de movimentos ao acionar um botão específico. No plano cartesiano a seguir, está representado o deslocamento completo correspondente a um desses acionamentos, composto por cinco trechos (I, II, III, IV e V), da posição ``Início'' até a posição ``Fim''.
+
+\begin{center}
+  \includegraphics[width=9.5cm]{figuras/Bernoulli-06-2026-q145-enunciado.png}
+\end{center}
+
+Em um segundo teste, o robô foi colocado em uma nova posição inicial. A previsão era a de que, após o acionamento do botão e seguindo o mesmo padrão utilizado anteriormente, ele terminasse o movimento programado exatamente no ponto $(-1,\ 3)$. No entanto, a bateria descarregou e o robô parou de se mover quando se encontrava no ponto $(0,\ 2)$.
+
+Em qual dos trechos do novo deslocamento o robô se encontrava quando parou por falta de carga na bateria?
+
+\begin{enumerate}[label=\Alph*)]
+  \item I
+  \item II
+  \item III
+  \item IV
+  \item V
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [Bernoulli/07/2026] - Questão 173 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q173/07/2026]}}\label{qs2}
+Um equipamento automatizado é utilizado em inspeções industriais, percorrendo trajetos previamente programados. Para monitorar o deslocamento do dispositivo, a equipe de engenharia mapeou o piso do galpão utilizando um plano cartesiano graduado em metro, considerando direita e esquerda no eixo horizontal e cima e baixo no eixo vertical. Certa rotina de movimento do equipamento parte da origem $(0,\ 0)$ e consiste na repetição de ciclos idênticos de deslocamento orientados sequencialmente em 4 etapas da seguinte forma:
+\begin{itemize}
+  \item Etapa I: Avançar 4 unidades para a direita;
+  \item Etapa II: Avançar 3 unidades para cima;
+  \item Etapa III: Avançar 2 unidades para a esquerda;
+  \item Etapa IV: Avançar 2 unidades para baixo.
+\end{itemize}
+
+Sabe-se que não há obstáculos que forcem o equipamento a modificar a trajetória ou parar antes do previsto e que, após 5 execuções completas dessa rotina, o equipamento para e inicia o processo de carga.
+
+Ao parar para iniciar o processo de carga, a posição do equipamento no plano cartesiano mapeado será dada por qual par ordenado?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $(35,\ 20)$
+  \item $(30,\ 25)$
+  \item $(15,\ 0)$
+  \item $(10,\ 5)$
+  \item $(2,\ 1)$
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+
+% ===== Questão 3 - [Poliedro/02/2026] - Questão 138 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q138/02/2026]}}\label{qs3}
+Um entregador está percorrendo a região central de uma cidade para deixar uma encomenda no próximo endereço de sua lista. Essa região é representada pela malha quadriculada a seguir, em que as linhas verticais e horizontais correspondem às ruas que se cruzam, formando as quadras.
+
+\begin{center}
+  \includegraphics[width=10.0cm]{figuras/Poliedro-02-2026-q138-enunciado.png}
+\end{center}
+
+Nessa malha, o ponto P indica a posição atual do entregador e os pontos de A até E correspondem a cinco possíveis endereços da lista. Como as entregas são feitas de carro, ele utiliza um aplicativo que mostra, em tempo real, o trajeto mais rápido até o endereço buscado, considerando o tráfego de veículos nas vias adjacentes.
+
+Para chegar ao próximo endereço da lista, partindo do ponto P, o aplicativo recomendou o seguinte trajeto:
+\begin{enumerate}[label=\arabic*.]
+  \item Siga em frente na direção norte por 3 quadras;
+  \item Vire à esquerda e siga por 5 quadras;
+  \item Vire à direita e siga por 3 quadras;
+  \item Vire à direita e siga por 9 quadras;
+  \item Vire à esquerda e siga por 2 quadras;
+  \item Vire à direita e siga por 5 quadras.
+\end{enumerate}
+
+Na malha quadriculada, o próximo endereço da lista desse entregador é indicado pelo ponto
+
+\begin{enumerate}[label=\Alph*)]
+  \item A.
+  \item B.
+  \item C.
+  \item D.
+  \item E.
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+
+% ===== Questão 4 - [Poliedro/03/2026] - Questão 137 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q137/03/2026]}}\label{qs4}
+Nas planilhas eletrônicas, as colunas são representadas, da esquerda para a direita, por letras organizadas em ordem alfabética. Já as linhas são representadas, de cima para baixo, pela sequência dos números naturais iniciada em 1. Assim, é possível identificar cada célula da planilha pela união de uma letra com um número. Por exemplo, a célula F5 ocupa a sexta coluna e a quinta linha.
+
+Ao fazer a conferência de uma planilha, um técnico administrativo encontrou dois erros: um de digitação e outro de acentuação. O recorte a seguir da planilha mostra o erro de digitação encontrado por ele, que consiste na troca da letra M pela letra N na palavra ``ENEM''.
+
+\begin{center}
+  \includegraphics[width=8.7cm]{figuras/Poliedro-03-2026-q137-enunciado.png}
+\end{center}
+
+Sabe-se que a célula que contém o erro de acentuação está 4 colunas à esquerda e 6 linhas acima do erro indicado no recorte anterior.
+
+A célula com erro de acentuação é a
+
+\begin{enumerate}[label=\Alph*)]
+  \item J14.
+  \item J26.
+  \item K15.
+  \item R14.
+  \item R26.
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+
+% ===== Questão 5 - [Poliedro/03/2026] - Questão 169 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q169/03/2026]}}\label{qs5}
+No gráfico a seguir, que relaciona temperatura, em graus Celsius, e umidade relativa do ar, em porcentagem, cores distintas reúnem conjuntos de pontos em que a combinação dessas grandezas tem pouca ou nenhuma influência no aumento da temperatura corporal central --- área verde --- ou, pelo contrário, representa um risco real para quem é submetido a tais condições climáticas --- áreas amarela e vermelha. Exatamente sobre a curva que separa as cores amarela e vermelha está o limite ambiental crítico médio para homens e mulheres jovens, acima do qual a temperatura interna do corpo tende a aumentar, mesmo para pessoas saudáveis em estado de atividade mínima.
+
+\begin{center}
+  \includegraphics[width=10.3cm]{figuras/Poliedro-03-2026-q169-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: www.ihu.unisinos.br. Acesso em: 14 nov. 2025 (adaptado).\end{flushright}
+
+Nesse gráfico, considere os pontos A, B, C, D e E a seguir, com coordenadas $(x, y)$, em que $x$ representa a temperatura e $y$ a umidade relativa.
+\begin{center}
+$A = (38, 50)$ \quad $B = (40, 50)$ \quad $C = (42, 40)$ \quad $D = (44, 30)$ \quad $E = (46, 20)$
+\end{center}
+
+Dos cinco pontos indicados, aquele que está abaixo, porém mais próximo do limite ambiental crítico médio para homens e mulheres jovens, é o ponto
+
+\begin{enumerate}[label=\Alph*)]
+  \item A.
+  \item B.
+  \item C.
+  \item D.
+  \item E.
+\end{enumerate}
+\label{qe5}
+\end{blocoquestao}
+
+% ===== Questão 6 - [Poliedro/05/2026] - Questão 141 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q141/05/2026]}}\label{qs6}
+A imagem a seguir mostra o piso de cerâmica quadriculado de um banheiro.
+
+\begin{center}
+  \includegraphics[width=5.8cm]{figuras/Poliedro-05-2026-q141-enunciado.png}
+\end{center}
+
+Sobre o plano desse piso, considere um sistema de coordenadas cartesianas $xOy$, em que o sentido positivo do eixo das abscissas aponta para o leste e o sentido positivo dos eixos das ordenadas aponta para o norte. Tomando por unidade a medida dos lados das peças quadradas de cerâmica que formam o piso, suponha que uma formiga inicia um deslocamento a partir do ponto P(1, 2). Em linha reta, o inseto segue um caminho na direção noroeste, percorrendo por completo as diagonais colineares de três peças quadradas de cerâmica, antes de parar em um vértice da terceira peça.
+
+Quais são as coordenadas do ponto em que a formiga interrompe o seu deslocamento?
+
+\begin{enumerate}[label=\Alph*)]
+  \item (4, 5)
+  \item (4, $-1$)
+  \item ($-2$, $-1$)
+  \item ($-3$, 3)
+  \item ($-2$, 5)
+\end{enumerate}
+\label{qe6}
+\end{blocoquestao}
+
+% ===== Questão 7 - [Somos/01/2026] - Questão 155 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q155/01/2026]}}\label{qs7}
+Em uma competição de robótica, a mesa em que os robôs se movimentam foi associada a um plano cartesiano, com os eixos nas direções dos pontos cardeais, como mostra a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=15.9cm]{figuras/Somos-01-2026-q155-enunciado.png}
+\end{center}
+
+Em uma das provas, o robô deveria partir do ponto P(2, 3), indicado na figura, e deslocar-se 4 unidades para leste, seguir 2 unidades para norte e, por fim, seguir 7 unidades para oeste, parando imediatamente.
+
+O ponto em que o robô deveria parar, nessa prova, tem coordenadas
+
+\begin{enumerate}[label=\Alph*)]
+  \item $(-1,\ 5)$
+  \item $(5,\ -1)$
+  \item $(0,\ 4)$
+  \item $(4,\ 0)$
+  \item $(0,\ 0)$
+\end{enumerate}
+\label{qe7}
+\end{blocoquestao}
+
+% ===== Questão 8 - [Somos/01/2026] - Questão 177 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q177/01/2026]}}\label{qs8}
+O saguão de um museu em forma de losango é dividido em quatro alas, cada uma das quais com uma exposição diferente, conforme ilustra o esquema a seguir:
+
+\begin{center}
+  \includegraphics[width=4.0cm]{figuras/Somos-01-2026-q177-enunciado.png}
+\end{center}
+
+Um quadro Q é posicionado em um ponto da ala D, de coordenadas Q(5, 10), se tomarmos como ponto de origem do sistema cartesiano o vértice do losango localizado entre as alas C e D.
+
+A administração pretende posicionar um outro quadro P em um ponto na ala A, de forma que haja simetria entre as obras em relação ao centro do museu.
+
+Dessa forma, se tomarmos como ponto de origem o vértice localizado entre as alas A e B, o ponto onde se localiza o quadro P tem coordenadas
+
+\begin{enumerate}[label=\Alph*)]
+  \item P($-10$, $-5$), afinal, por simetria, o sinal e a posição das coordenadas dos quadros são opostos.
+  \item P($-5$, $-10$), afinal, os pontos estão em posições opostas em relação às suas respectivas origens.
+  \item P($-5$, $-10$), afinal, a distância em relação à primeira origem se mantém, mas a posição muda.
+  \item P($-5$, 10), afinal, o novo quadro se mantém acima da origem, mas passa para sua esquerda.
+  \item P($-5$, 10), afinal, as distâncias e as posições em relação às origens não se alteram.
+\end{enumerate}
+\label{qe8}
+\end{blocoquestao}
+
+% ===== Questão 9 - [Somos/04/2026] - Questão 164 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q164/04/2026]}}\label{qs9}
+Um campeonato de videogame é um evento em que jogadores profissionais e amadores se reúnem para competir em jogos eletrônicos. Os campeonatos podem ser organizados por empresas especializadas em \textit{e-sports}, ligas oficiais ou comunidades de jogadores. Alguns dos principais campeonatos de videogame no Brasil são: CBLOL (Campeonato Brasileiro de League of Legends), Free Fire Pro League, Brasileirão Rainbow Six, ESL Pro League Brasil.
+
+\begin{flushright}\footnotesize Disponível em: www.\allowbreak{}google.\allowbreak{}com/\allowbreak{}search?q=campeonato+de+videogame\&\allowbreak{}oq=campeonato+de+vide\&\allowbreak{}aqs=chrome.\allowbreak{}0.\allowbreak{}0i512j69i57j0i512l2j0i22i30l6.\allowbreak{}6232j0j15\&\allowbreak{}sourceid=chrome\&\allowbreak{}ie=UTF-8.\allowbreak{} Acesso em: 4 nov. 2024.\end{flushright}
+
+Em um campeonato organizado por uma comunidade de jogadores, dois competidores, A e B, enfrentaram-se na 1ª fase jogando um determinado jogo que, ao final de certo tempo estipulado, vencia aquele competidor que acumulasse o maior número de pontos no placar desse jogo. A cada vitória o competidor ganhava 1 ponto e a cada derrota perdia 2 pontos e, ao final de dez jogos, o competidor que acumulasse um total de pontos maior avançava para a próxima fase. Veja a seguir os placares dos dez jogos da primeira fase disputados entre os competidores A e B, em que cada jogo é indicado por J e os pontos feitos durante o jogo pelas coordenadas.
+
+\begin{center}
+  \includegraphics[width=10.2cm]{figuras/Somos-04-2026-q164-enunciado.png}
+\end{center}
+
+Sabe-se que o competidor B foi quem avançou para a próxima fase e que no jogo $J_1$, por exemplo, ambos os competidores pontuaram 0 pontos.
+
+Quantos pontos o jogador B obteve nos jogos que disputou nessa primeira fase?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $-5$
+  \item $-3$
+  \item $-2$
+  \item $+1$
+  \item $+4$
+\end{enumerate}
+\label{qe9}
+\end{blocoquestao}
+
+% ===== Questão 10 - [Somos/05/2026] - Questão 161 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q161/05/2026]}}\label{qs10}
+Uma empresa de logística utiliza drones para realizar entregas em um armazém automatizado de grandes dimensões. O armazém é representado no espaço tridimensional, onde:
+\begin{itemize}
+  \item O eixo $x$ representa a largura (em metros);
+  \item O eixo $y$ representa o comprimento (em metros);
+  \item O eixo $z$ representa a altura dos andares (em metros).
+\end{itemize}
+
+Os drones realizam entregas em prateleiras posicionadas em diferentes pontos do armazém. Três entregas foram programadas para as seguintes coordenadas:
+\begin{itemize}
+  \item Entrega 1: (4,3,2);
+  \item Entrega 2: (4,7,5);
+  \item Entrega 3: (10,3,2).
+\end{itemize}
+
+No sistema de monitoramento, as trajetórias dos drones são representadas em um mapa bidimensional, projetado no plano $xy$ (largura e comprimento), ignorando o eixo $z$. No mapa, as coordenadas dos pontos repetidos em $x$ e $y$ aparecem como um único local, mesmo que o $z$ seja diferente.
+
+Adicionalmente, o sistema considera que:
+\begin{itemize}
+  \item Cada unidade no plano cartesiano equivale a 10 metros de distância real.
+  \item O drone se move apenas nos eixos principais (norte-sul ou leste-oeste), sem sobrevoar em diagonal.
+  \item O drone parte da posição inicial na origem (0,0,0) antes de realizar as entregas.
+\end{itemize}
+
+Com base nesses dados, é possível analisar as trajetórias percorridas por um drone e calcular as distâncias em cada etapa da operação.
+
+Neste caso, quantos metros o drone sobrevoou para realizar as três entregas e voltar até a origem percorrendo a menor distância possível?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 210
+  \item 340
+  \item 380
+  \item 420
+  \item 480
+\end{enumerate}
+\label{qe10}
+\end{blocoquestao}
+
+% ===== Questão 11 - [Bernoulli/06/2025] - Questão 170 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q170/06/2025]}}\label{qs11}
+O projeto de uma rampa, elaborado dentro das conformidades da norma brasileira, a NBR 9050, que estipula uma inclinação máxima de 8{,}3\% para as rampas para garantir acessibilidade, conta com um software de elaboração em que os pontos inicial e final da rampa devem ser indicados por coordenadas, considerando-se um plano cartesiano. Assim, marcando o início da rampa no ponto P(0{,}0), o projeto pretende definir o ponto final Q da rampa de modo a alcançar precisamente a inclinação máxima permitida, dado que o espaço plano disponível para a sua construção limita a 12 m o seu comprimento horizontal, a fim de garantir a otimização do espaço enquanto mantém a conformidade regulatória, como mostra o esboço a seguir:
+
+\begin{center}
+  \includegraphics[width=16.9cm]{figuras/Bernoulli-06-2025-q170-enunciado.png}
+\end{center}
+
+Para que o objetivo do projeto seja atingido, quais devem ser as coordenadas do ponto Q?
+
+\begin{enumerate}[label=\Alph*)]
+  \item (1, 12)
+  \item (8, 12)
+  \item (12, 1)
+  \item (12, 8)
+  \item (12, 12)
+\end{enumerate}
+\label{qe11}
+\end{blocoquestao}
+
+% ===== Questão 12 - [Evolucional/01/2025] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q168/01/2025]}}\label{qs12}
+As ensecadeiras são estruturas de contenção temporárias, nas quais é necessário bombear a água para fora a fim de criar um ambiente seco, e podem ser utilizadas em barragens ou represas. O gráfico a seguir apresenta a relação entre o volume, em litro, retirado em um tempo, em minuto, de cinco modelos de bombas que estão sendo avaliadas para a execução de um projeto de contenção de um pequeno rio:
+
+\begin{center}
+  \includegraphics[width=10cm]{figuras/Evolucional-01-2025-q168-enunciado.png}
+\end{center}
+
+Dentre os modelos apresentados, o responsável pelo projeto deve descartar aquele que retira a menor quantidade de água por minuto.
+
+Dessa maneira, o modelo de bomba a ser descartado deve ser o
+
+\begin{enumerate}[label=\Alph*)]
+  \item Alfa.
+  \item Beta.
+  \item Gama.
+  \item Delta.
+  \item Zeta.
+\end{enumerate}
+\label{qe12}
+\end{blocoquestao}
+% ===== Questão 13 - [Evolucional/08/2025] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q142/08/2025]}}\label{qs13}
+O cubo mágico é muito utilizado por quem busca desenvolver o raciocínio e a agilidade mental. O modelo original é formado por um cubo com seis faces, cada uma composta por nove quadrados coloridos. Uma empresa especializada nesse segmento está avaliando a produção de um modelo diferenciado de cubo mágico, ainda com seis faces, mas com cada face composta por 49 quadriláteros. A imagem abaixo representa o projeto de uma das seis faces desse cubo, com medidas meramente proporcionais, utilizadas apenas para ilustrar a relação entre os lados. Todas as faces terão o mesmo padrão.
+
+\begin{center}
+  \includegraphics[width=5.5cm]{figuras/Evolucional-08-2025-q142-enunciado.png}
+\end{center}
+
+A superfície desse modelo de cubo é composta por um total de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 25 quadrados e 20 quadriláteros irregulares.
+  \item 29 quadrados e 20 quadriláteros irregulares.
+  \item 120 quadrados e 174 quadriláteros irregulares.
+  \item 150 quadrados e 120 quadriláteros irregulares.
+  \item 174 quadrados e 120 quadriláteros irregulares.
+\end{enumerate}
+\label{qe13}
+\end{blocoquestao}
+% ===== Questão 14 - [Poliedro/03/2025] - Questão 154 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q154/03/2025]}}\label{qs14}
+A figura a seguir mostra o mapa de um bairro da cidade de Elche, na Espanha, posicionado sobre um sistema de coordenadas cartesianas.
+
+\begin{center}
+  \includegraphics[width=13.5cm]{figuras/Poliedro-03-2025-q154-enunciado.png}
+\end{center}
+
+Considere que um turista estava localizado na esquina mais próxima do ponto de coordenadas (5, 3), quando iniciou uma caminhada ao longo de cinco quarteirões na direção leste. Em seguida, ele virou a esquina e caminhou por quatro quarteirões na direção norte, antes de virar à direita e seguir em frente por mais três quarteirões. Por fim, ele virou à direita novamente, andou ao longo de dois quarteirões na direção sul e parou em uma esquina. A esquina em que o turista finalizou esse trajeto é mais próxima do ponto de coordenadas
+
+\begin{enumerate}[label=\Alph*)]
+  \item (14, 6).
+  \item (13, 6).
+  \item (8, 6).
+  \item (6, 14).
+  \item (6, 13).
+\end{enumerate}
+\label{qe14}
+\end{blocoquestao}
+
+% ===== Questão 15 - [Somos/06/2025] - Questão 173 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q173/06/2025]}}\label{qs15}
+A Prefeitura de uma cidade está monitorando a movimentação de pessoas em uma região central onde há alto fluxo de pedestres. Para isso, foram instaladas câmeras em três prédios diferentes, localizados em posições estratégicas. A localização dos prédios foi registrada em um sistema de coordenadas da seguinte forma: Prédio A: de ordenada 3; Prédio B: de ordenada 5; Prédio C: (6, 12), conforme representado pela imagem.
+
+\begin{center}
+  \includegraphics[width=14.3cm]{figuras/Somos-06-2025-q173-enunciado.png}
+\end{center}
+
+Sabe-se que esse plano foi projetado sobre uma malha quadriculada em que cada quadrado possui lados que equivalem a 100 m na distância real. Uma pessoa foi capturada pela câmera saindo exatamente do ponto (4, 4) desse plano, passou pelo prédio B e, em seguida, parou no prédio C. Duas horas depois, essa pessoa foi vista no entrando no prédio A. Sabe-se que só é possível caminhar sobre as malhas quadriculadas.
+
+Se essa pessoa optou sempre pela menor distância possível, quantos metros ela caminhou ao todo desde o início da trajetória até entrar no prédio A?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1\,200 m
+  \item 1\,350 m
+  \item 1\,450 m
+  \item 1\,500 m
+  \item 2\,700 m
+\end{enumerate}
+\label{qe15}
+\end{blocoquestao}
+
+% ===== Questão 16 - [Poliedro/04/2024] - Questão 150 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q150/04/2024]}}\label{qs16}
+A figura a seguir mostra um desafio de xadrez para computador. Nesse jogo, um plano cartesiano é sobreposto ao tabuleiro para associar cada uma de suas casas a algum ponto de coordenadas (x, y), de modo que x e y são número naturais tais que 1 $\leq$ x $\leq$ 8 e 1 $\leq$ y $\leq$ 8.
+
+\begin{center}
+  \includegraphics[width=10.1cm]{figuras/Poliedro-04-2024-q150-enunciado.png}
+\end{center}
+
+Nessa etapa do desafio, há um cavalo preto na casa (3, 5) que deve ser levado até a casa (4, 5), marcada com um X no tabuleiro. Para isso, o jogador deve fazer o menor número de movimentos possível utilizando as teclas A, B, C, D, E, F, G e H do teclado. Na figura anterior, as marcações feitas no tabuleiro com essas letras indicam para qual casa o cavalo seria movido caso a tecla dessa letra fosse acionada primeiro. Os movimentos específicos que cada tecla impõe ao cavalo são descritos no quadro a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Tecla} & \textbf{Movimentos} \\ \hline
+A & 1 casa para a esquerda e 2 casas para cima \\ \hline
+B & 2 casas para a esquerda e 1 casa para cima \\ \hline
+C & 2 casas para a esquerda e 1 casa para baixo \\ \hline
+D & 1 casa para a esquerda e 2 casas para baixo \\ \hline
+E & 1 casa para a direita e 2 casas para baixo \\ \hline
+F & 2 casas para a direita e 1 casa para baixo \\ \hline
+G & 2 casas para a direita e 1 casa para cima \\ \hline
+H & 1 casa para a direita e 2 casas para cima \\ \hline
+\end{tabular}
+\end{center}
+
+Uma sequência de teclas que resolve o desafio com o menor número de movimentos possível é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item E – A
+  \item G – D
+  \item E – B – H
+  \item H – F – C
+  \item G – F – B
+\end{enumerate}
+\label{qe16}
+\end{blocoquestao}
+
+% ===== Questão 17 - [Poliedro/04/2024] - Questão 161 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q161/04/2024]}}\label{qs17}
+Em uma escola de idiomas, há três turmas de inglês para crianças, cada uma com um professor designado. Em ordem crescente de estudantes, o número de meninas de uma mesma turma é dado pelo conjunto A = {1, 2, 3}, e o número de meninos de uma mesma turma é dado pelo conjunto B = {2, 3, 4}.
+
+Em qual plano cartesiano os pontos destacados representam possíveis configurações das turmas de inglês para crianças dessa escola?
+
+% Alternativas em figura (A a E)
+\begin{center}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/Poliedro-04-2024-q161-alternativaA.png}} \hfill
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/Poliedro-04-2024-q161-alternativaB.png}} \hfill
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/Poliedro-04-2024-q161-alternativaC.png}} \hfill
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/Poliedro-04-2024-q161-alternativaD.png}} \hfill
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=2.9cm]{figuras/Poliedro-04-2024-q161-alternativaE.png}}
+\end{center}
+\label{qe17}
+\end{blocoquestao}
+
+% ===== Questão 18 - [Poliedro/01/2024] - Questão 160 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q160/01/2024]}}\label{qs18}
+A figura a seguir mostra uma esfera cujo centro está situado no ponto (2, 1) de um plano cartesiano x0y.
+
+\begin{center}
+  \includegraphics[width=9.0cm]{figuras/Poliedro-01-2024-q160-enunciado.png}
+\end{center}
+
+A partir da posição ilustrada, a esfera se move três unidades cartesianas no sentido negativo do eixo x e duas unidades cartesianas no sentido positivo do eixo y.
+
+Qual é a coordenada do ponto ocupado pelo centro da esfera após a realização desses movimentos?
+
+\begin{enumerate}[label=\Alph*)]
+  \item (–1, –1)
+  \item (–1, 3)
+  \item (4, 4)
+  \item (5, –1)
+  \item (5, 3)
+\end{enumerate}
+\label{qe18}
+\end{blocoquestao}
+
+% ===== Questão 19 - [Poliedro/02/2024] - Questão 166 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q166/02/2024]}}\label{qs19}
+Um computador que joga partidas de xadrez utiliza um sistema que identifica cada casa do tabuleiro como um par ordenado (x, y) pertencente ao produto cartesiano dos conjuntos A e B. Ambos os conjuntos são compostos de oito números inteiros e consecutivos, de modo que x é elemento de A e y é elemento de B. A identificação das casas do tabuleiro é feita conforme a figura a seguir, em que o par (0, 0) representa a casa branca imediatamente à frente do peão colocado diante da rainha branca.
+
+\begin{center}
+  \includegraphics[width=10.3cm]{figuras/Poliedro-02-2024-q166-enunciado.png}
+\end{center}
+
+Com base nessas informações, é correto afirmar que os elementos dos conjuntos A e B são respectivamente definidos pelas condições
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0 $\leq$ x $\leq$ 4 e 0 $\leq$ y $\leq$ 5.
+  \item -4 $\leq$ x $\leq$ 5 e -3 $\leq$ y $\leq$ 6.
+  \item -2 $\leq$ x $\leq$ 5 e -3 $\leq$ y $\leq$ 4.
+  \item -4 $\leq$ x $\leq$ 4 e -3 $\leq$ y $\leq$ 5.
+  \item -3 $\leq$ x $\leq$ 4 e -2 $\leq$ y $\leq$ 5.
+\end{enumerate}
+\label{qe19}
+\end{blocoquestao}
+
+% ===== Questão 20 - [Bernoulli/07/2024] - Questão 167 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q167/07/2024]}}\label{qs20}
+Um artista plástico foi contratado para pintar o quadro que ficará na entrada de uma empresa. Foi especificado que o quadro deveria ser composto por regiões triangulares iguais em diferentes posições e rotações. Para iniciar a pintura, o artista desenhou uma região triangular cinza em um plano cartesiano conforme a imagem a seguir e, a partir dele, ele construiria as outras regiões triangulares.
+
+\begin{center}
+  \includegraphics[width=7.3cm]{figuras/Bernoulli-07-2024-q167-enunciado.png}
+\end{center}
+
+Para a construção da primeira região triangular, o artista usou o conjunto de pontos (x, y) tais que:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0 $\leq$ x = y $\leq$ 10
+  \item 0 $\leq$ y $\leq$ x $\leq$ 10
+  \item 0 $\leq$ x $\leq$ y $\leq$ 10
+  \item 5 $\leq$ y $\leq$ x $\leq$ 10
+  \item 5 $\leq$ x $\leq$ y $\leq$ 10
+\end{enumerate}
+\label{qe20}
+\end{blocoquestao}
+
+% ===== Questão 21 - [Somos/02/2024] - Questão 160 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q160/02/2024]}}\label{qs21}
+Na construção de uma aranha mecânica que anda sobre superfícies horizontais ou verticais, foi usado como parâmetro de navegação o sistema de coordenadas cartesianas, com os eixos x e y. O projetista usou um paralelepípedo (Figura II) para testar alguns caminhos da aranha e depois projetou um desses caminhos no plano cartesiano (Figura I). As arestas TI e IX do paralelepípedo medem 4 e a aresta EI mede 5, na mesma unidade de medida do plano cartesiano, de modo que o eixo vertical coincide com a aresta EI do paralelepípedo, a origem coincide com o vértice I e a aresta IX esteja sobre a parte positiva do eixo horizontal. A partir da face EOIX, o paralelepípedo seria “aberto” no plano cartesiano, de forma que a face AEIT fique posicionada na parte negativa do eixo x e a face NOXR fique posicionada a partir da abscissa 5. No caminho projetado, a aranha deve se posicionar nas coordenadas (4, 2) e, em seguida, seguir os comandos referenciados pelo plano cartesiano: descer 1 unidade, se deslocar 4 unidades à esquerda e subir 2 unidades.
+
+\begin{center}
+  \includegraphics[width=10.0cm]{figuras/Somos-02-2024-q160-enunciado1.png}
+\end{center}
+
+\begin{center}
+  \includegraphics[width=4.1cm]{figuras/Somos-02-2024-q160-enunciado2.png}
+\end{center}
+
+Após seguir os comandos, a aranha ficará localizada sobre a aresta
+
+\begin{enumerate}[label=\Alph*)]
+  \item EI
+  \item EA
+  \item NR
+  \item NO
+  \item OX
+\end{enumerate}
+\label{qe21}
+\end{blocoquestao}
+
+% ===== Questão 22 - [Somos/05/2024] - Questão 140 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q140/05/2024]}}\label{qs22}
+A figura representa a estrutura de um toldo de cobertura metálica sustentada por três pilares. Os pontos de apoio dos pilares no chão são representados pelos pontos A (–10, 0), B (0, –15) e C (x, y) do plano cartesiano, que contém o triângulo, com unidades medidas em metros.
+
+\begin{center}
+  \includegraphics[width=7.0cm]{figuras/Somos-05-2024-q140-enunciado.png}
+\end{center}
+
+O desenho encontra-se fora de escala.
+
+Telhas de policarbonato fixadas à estrutura serão usadas nessa cobertura, e o custo por metro quadrado desse material é de R\$ 45{,}00. As telhas podem ser adquiridas já cortadas no formato desejado. As coordenadas do ponto C serão definidas em etapas posteriores do projeto da cobertura, após estudo financeiro.
+
+Qual é a expressão que modela o custo da cobertura em função das coordenadas do ponto C?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $C=\dfrac{15}{2}x$
+  \item $C=\dfrac{675}{2}x$
+  \item $C=75+\dfrac{15}{2}x+5y$
+  \item $C=3\,375-\dfrac{675}{2}x-225y$
+  \item $C=3\,375+\dfrac{675}{2}x+225y$
+\end{enumerate}
+\label{qe22}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 23 - [Bernoulli/07/2023] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q179/07/2023]}}\label{qs23}
+Um designer foi contratado para criar a logomarca de uma empresa de engenharia. Para tanto, ele utilizou um software de desenho, munido de um plano cartesiano, no qual é possível traçar retas, circunferências, polígonos e gráficos em geral, bastando, para isso, digitar as equações relativas à figura que se deseja desenhar.
+
+No processo criativo, o designer decidiu que a região do plano cartesiano destinada ao desenho da logomarca deveria satisfazer ao seguinte sistema de inequações:
+
+$$\begin{cases} y \geq 0 \\ y - x \leq 0 \\ y + x \leq 4 \end{cases}$$
+
+A região destinada à produção da logomarca está delimitada pelo triângulo formado por essas três retas.
+
+Se o plano cartesiano do software estiver graduado em decímetro, a área destinada ao desenho dessa logomarca será de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2 dm$^{2}$.
+  \item 4 dm$^{2}$.
+  \item 6 dm$^{2}$.
+  \item 8 dm$^{2}$.
+  \item 9 dm$^{2}$.
+\end{enumerate}
+\label{qe23}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 24 - [Bernoulli/08/2023] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q145/08/2023]}}\label{qs24}
+O plano cartesiano a seguir representa a localização, em um determinado bairro, das residências de Almir, Breno, Cleiton, Denílson e Éder, representadas pelos pontos, A, B, C, D e E, respectivamente.
+
+\begin{center}
+  \includegraphics[width=9.0cm]{figuras/Bernoulli-08-2023-q145-enunciado.png}
+\end{center}
+
+As linhas verticais e horizontais representam as ruas desse bairro, que é formado por quarteirões quadrados, congruentes, cujos lados medem 500 m cada. As casas indicadas estão localizadas exatamente na esquina de seus respectivos quarteirões. Todos os sábados, esses amigos se encontram em trios nos seguintes locais:
+
+\begin{itemize}
+  \item Manhã: Almir, Breno e Cleiton se encontram em uma esquina equidistante às suas residências, percorrendo caminhos exclusivamente pelas ruas.
+  \item Tarde: Breno, Éder e Denílson também se encontram em uma esquina equidistante às suas residências, percorrendo, também, caminhos exclusivamente pelas ruas.
+\end{itemize}
+
+Desprezando-se as larguras das ruas, para sair de um encontro ao outro pelo menor caminho possível, Breno deve percorrer uma distância igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 500 m.
+  \item 1\,000 m.
+  \item 1\,500 m.
+  \item 2\,000 m.
+  \item 2\,500 m.
+\end{enumerate}
+\label{qe24}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 25 - [Poliedro/02/2023] - Questão 139 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q139/02/2023]}}\label{qs25}
+O técnico de atletismo de um clube esportivo preparou um treino de precisão para a sua equipe de arremesso de peso. Para isso, ele restringiu tanto o alcance horizontal do lançamento, que poderia variar de 10 m a 15 m, como a sua altura máxima, que deveria ser, necessariamente, maior do que 4 m e menor do que 6 m.
+
+Com base nas restrições apresentadas, sejam A e B, respectivamente, o conjunto dos possíveis alcances horizontais e o conjunto das possíveis alturas máximas de um arremesso realizado nesse treino.
+
+Qual é o gráfico que melhor representa o produto cartesiano dos conjuntos A e B, nessa ordem?
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-02-2023-q139-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-02-2023-q139-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-02-2023-q139-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-02-2023-q139-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Poliedro-02-2023-q139-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe25}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 26 - [Poliedro/04/2023] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q155/04/2023]}}\label{qs26}
+Uma pessoa fez uso do mapa de seu bairro que utiliza um sistema de coordenadas cartesianas para dividir a região e localizar alguns estabelecimentos comerciais. A figura apresenta alguns desses estabelecimentos representados por pontos nesse sistema cartesiano com suas respectivas referências.
+
+\begin{center}
+  \includegraphics[width=4.3cm]{figuras/Poliedro-04-2023-q155-enunciado.png}
+\end{center}
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Ponto} & \textbf{Estabelecimento} \\ \hline
+S & Restaurante \\ \hline
+T & Mercado \\ \hline
+U & Banco \\ \hline
+V & Lotérica \\ \hline
+W & Papelaria \\ \hline
+X & Açougue \\ \hline
+\end{tabular}
+\end{center}
+
+Certo dia, guiando-se por esse mapa, a pessoa foi até a papelaria do bairro, depois ao mercado e, em seguida, parou para almoçar no restaurante.
+
+Nesse dia, a movimentação dessa pessoa se deu de acordo com qual sequência de pontos?
+
+\begin{enumerate}[label=\Alph*)]
+  \item (0, 5) $\to$ (1, 3) $\to$ (3, 0)
+  \item (5, 0) $\to$ (3, 1) $\to$ (0, 3)
+  \item (0, 5) $\to$ (3, 1) $\to$ (3, 0)
+  \item (5, 0) $\to$ (0, 3) $\to$ (3, 1)
+  \item (5, 5) $\to$ (3, 1) $\to$ (3, 3)
+\end{enumerate}
+\label{qe26}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 27 - [Poliedro/04/2023] - Questão 161 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q161/04/2023]}}\label{qs27}
+Um navio equipado com um sonar está realizando uma missão de busca no oceano para encontrar uma embarcação desaparecida há dias. O sonar é capaz de detectar a presença de objetos e fornecer suas coordenadas no plano cartesiano. Os pontos que aparecem na tela do sonar representam a localização de alguns objetos próximos ao navio, o qual é representado pelo centro do círculo.
+
+\begin{center}
+  \includegraphics[width=9.9cm]{figuras/Poliedro-04-2023-q161-enunciado.png}
+\end{center}
+
+Durante a missão, o navio detectou um objeto que, pela trajetória, poderia ser a embarcação desaparecida. Esse objeto está localizado a exatos 20 quilômetros à oeste do navio e a exatos 10 quilômetros ao norte do navio.
+
+Qual é a coordenada do objeto que o navio detectou e que pode ser a embarcação desaparecida?
+
+\begin{enumerate}[label=\Alph*)]
+  \item (-2, 1)
+  \item (-1, -2)
+  \item (-1, 2)
+  \item (1, -2)
+  \item (2, -1)
+\end{enumerate}
+\label{qe27}
+\end{blocoquestao}
+
+% ===== Questão 28 - [Poliedro/05/2023] - Questão 167 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q167/05/2023]}}\label{qs28}
+Um estudante vai cursar a graduação em uma faculdade em outra cidade e, por esse motivo, precisa alugar um apartamento nesse município. Ao fazer uma pesquisa no entorno da universidade, o estudante encontrou cinco opções de apartamento que lhe interessaram tanto pela localização como pelo custo do aluguel. Na malha quadriculada a seguir, que representa a região pesquisada, os pontos numerados de 1 a 5 indicam a localização desses apartamentos e o ponto U indica a localização da faculdade em que ele fará o curso.
+
+\begin{center}
+  \includegraphics[width=8.5cm]{figuras/Poliedro-05-2023-q167-enunciado.png}
+\end{center}
+
+Considere que, para se deslocar entre a universidade e qualquer um dos apartamentos, o estudante pode utilizar apenas os segmentos pontilhados da malha quadriculada e que, por não ter veículo próprio, o objetivo dele é alugar o apartamento com o menor percurso até a faculdade.
+
+Com base nesse critério, o estudante deve alugar o apartamento
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 2.
+  \item 3.
+  \item 4.
+  \item 5.
+\end{enumerate}
+\label{qe28}
+\end{blocoquestao}
+
+% ===== Questão 29 - [Somos/05/2021] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q148/05/2021]}}\label{qs29}
+Pedro e Ricardo estão participando de um jogo de caça ao tesouro em duplas e precisam trabalhar juntos para conseguir encontrar o prêmio final. A cada pista, um dos amigos lê as instruções de deslocamento enquanto o outro as segue para chegar à dica seguinte. Na última etapa, João indica o caminho que Pedro deverá fazer para chegar ao tesouro:
+\begin{itemize}
+  \item Siga em direção ao Leste por 3 m;
+  \item Vire em direção ao Norte e siga por 2 m;
+  \item Vire em direção ao Oeste e siga por 4 m;
+  \item Vire em direção ao Noroeste e siga por 5 m.
+\end{itemize}
+
+O plano cartesiano representa a posição inicial de Pedro e 5 possíveis localizações do prêmio. Além disso, sabe-se que o lado de cada quadradinho representa 1 m e que o último movimento de João foi equivalente a um deslocamento de 3 m no eixo x.
+
+\begin{center}
+  \includegraphics[width=7cm]{figuras/Somos-05-2021-q148-enunciado.png}
+\end{center}
+
+Interpretando corretamente as pistas para se chegar ao prêmio, os amigos descobrirão que o tesouro está escondido no ponto
+
+\begin{enumerate}[label=\Alph*)]
+  \item A.
+  \item B.
+  \item C.
+  \item D.
+  \item E.
+\end{enumerate}
+\label{qe29}
+\end{blocoquestao}
+% ===== Questão 30 - [Bernoulli/09/2020] - Questão 174 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q174/09/2020]}}\label{qs30}
+Um engenheiro representou a planta de um lote retangular no centro do plano cartesiano com escala 1 : 200. Na planta, os vértices do lote foram representados pelos pontos A, B, C e D, em que as coordenadas do ponto A são (10, 8), o ponto B é simétrico a A em relação ao eixo y, o ponto C é simétrico ao ponto B em relação ao eixo x e o ponto D é simétrico ao ponto C em relação ao eixo y e simétrico ao ponto A em relação ao eixo x.
+
+De acordo com essa representação, o perímetro real do lote é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 18 m.
+  \item 36 m.
+  \item 72 m.
+  \item 144 m.
+  \item 1,800 m.
+\end{enumerate}
+\label{qe30}
+\end{blocoquestao}
+% ===== Questão 31 - [Bernoulli/05/2019] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q155/05/2019]}}\label{qs31}
+Certa empresa irá construir uma sede própria para a sua filial em uma grande cidade brasileira. Com o intuito de inovar no projeto do edifício que abrigará a filial e impressionar os novos clientes, os engenheiros responsáveis decidiram que o prédio teria base quadrada e seria construído de forma que a diagonal da base fosse paralela à calçada, como na figura 1, a seguir:
+
+\begin{center}Figura 1\end{center}
+\begin{center}
+  \includegraphics[width=0.3\linewidth]{figuras/Bernoulli-05-2019-q155-enunciado1.png}
+\end{center}
+
+Para começar o projeto, os engenheiros usaram um plano cartesiano, figura 2, para facilitar os cálculos e determinar exatamente as coordenadas da base do edifício.
+
+\begin{center}Figura 2\end{center}
+\begin{center}
+  \includegraphics[width=0.33\linewidth]{figuras/Bernoulli-05-2019-q155-enunciado2.png}
+\end{center}
+
+Porém, antes de viajar de volta para a matriz da empresa, o engenheiro calculista só especificou que o ponto A = (2, 3) e que o ponto B = (7, 6).
+
+Para prosseguirem com o projeto, os demais engenheiros determinaram que as coordenadas dos pontos C e D são, respectivamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item (4, 11) e ($-$1, 8).
+  \item (4, 11) e ($-$1, 9).
+  \item (3, 12) e ($-$2, 7).
+  \item (3, 11) e ($-$2, 8).
+  \item (4, 13) e ($-$1, 7).
+\end{enumerate}
+\label{qe31}
+\end{blocoquestao}
+% ===== Questão 32 - [Bernoulli/05/2019] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q179/05/2019]}}\label{qs32}
+O projeto de uma praça circular de 10 m de diâmetro foi elaborado de tal forma que foi inserido um sistema cartesiano, com origem no centro da praça, conforme a figura a seguir. Nesse projeto, constam bancos na praça nos pontos A e B.
+
+\begin{center}
+  \includegraphics[width=0.3\linewidth]{figuras/Bernoulli-05-2019-q179-enunciado.png}
+\end{center}
+
+Sabe-se que as coordenadas do ponto A são (3, 4) e que os raios traçados nos pontos A e B são perpendiculares. Nessas condições, as coordenadas do ponto B são
+
+\begin{enumerate}[label=\Alph*)]
+  \item ($-$4, 3).
+  \item ($-$3, 4).
+  \item ($-$2, 4).
+  \item ($-$3, 3).
+  \item ($-$4, 2).
+\end{enumerate}
+\label{qe32}
+\end{blocoquestao}
+% ===== Questão 33 - [SAS/02/2019] - Questão 152 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q152/02/2019]}}\label{qs33}
+Ao preparar sua viagem para um congresso, um palestrante percebe que perdeu o prazo de reserva do hotel e que deverá escolher um novo. Analisando o mapa de trânsito da região, ele decide escolher o hotel com o menor trajeto de carro até o Centro de Convenções (C). O sentido do trânsito de cada rua está indicado no gráfico.
+
+\begin{center}
+  \includegraphics[width=0.6\linewidth]{figuras/SAS-02-2019-q152-enunciado.png}
+\end{center}
+
+Seguindo os requisitos apresentados pelo palestrante, o hotel que ele deverá escolher é o
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe33}
+\end{blocoquestao}
+% ===== Questão 34 - [Poliedro/01/2018] - Questão 74 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q74/01/2018]}}\label{qs34}
+As praias de tombo são assim chamadas por apresentarem ondas fortes que provocam uma espécie de depressão repentina no solo submerso, o que, por vezes, causa a queda dos banhistas. O perfil das praias desse tipo é bastante inclinado, de modo que ocorre um aumento rápido da profundidade após alguns passos em direção às águas mais profundas.
+
+Um topógrafo descreveu o perfil do relevo submerso em uma praia de tombo como semelhante ao gráfico da função $y=-\sqrt{x}$ em um sistema cartesiano, o qual está mais bem representado em
+
+\begin{center}
+\begin{tabular}{ccc}
+\textbf{A)} \includegraphics[height=3.6cm]{figuras/Poliedro-01-2018-q74-alternativaA.png} & \textbf{B)} \includegraphics[height=3.6cm]{figuras/Poliedro-01-2018-q74-alternativaB.png} & \textbf{C)} \includegraphics[height=3.6cm]{figuras/Poliedro-01-2018-q74-alternativaC.png} \\[1.2em]
+\textbf{D)} \includegraphics[height=3.6cm]{figuras/Poliedro-01-2018-q74-alternativaD.png} & \textbf{E)} \includegraphics[height=3.6cm]{figuras/Poliedro-01-2018-q74-alternativaE.png} & 
+\end{tabular}
+\end{center}
+\label{qe34}
+\end{blocoquestao}
+% ===== Questão 35 - [Poliedro/01/2018] - Questão 79 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q79/01/2018]}}\label{qs35}
+A figura a seguir representa uma análise cartesiana da planta baixa de um dos andares de um edifício, contendo dois apartamentos. Nessa análise, os eixos foram posicionados de modo que cada apartamento ficou totalmente situado em um quadrante do sistema.
+
+\begin{center}
+  \includegraphics[width=0.45\linewidth]{figuras/Poliedro-01-2018-q79-enunciado.png}
+\end{center}
+
+As varandas, que na figura estão separadas das regiões interiores dos apartamentos por linhas pontilhadas, têm formatos retangulares com largura igual a 1 m e comprimento igual a 3 m; já a região retangular cinza, que é destinada ao hall e aos elevadores, tem largura igual a 2 m e comprimento igual a 4 m, estando metade desse comprimento no 1º quadrante e a outra metade no 2º quadrante.
+
+Sabendo que os apartamentos são simétricos em relação ao eixo $y$, que os pontos A, B e C são colineares e que as coordenadas do ponto P são (7, 9), conclui-se que as coordenadas do ponto Q são
+
+\begin{enumerate}[label=\Alph*)]
+  \item ($-$8, 4).
+  \item ($-$7, 5).
+  \item (8, $-$4).
+  \item (7, $-$4).
+  \item ($-$8, 5).
+\end{enumerate}
+\label{qe35}
+\end{blocoquestao}
+% ===== Questão 36 - [Poliedro/02/2018] - Questão 64 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q64/02/2018]}}\label{qs36}
+A fim de tomar decisões para melhorar o plantio de um certo tipo de grão, um agricultor fez um gráfico da produção durante os seus primeiros cinco anos da atividade, de acordo com a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=0.4\linewidth]{figuras/Poliedro-02-2018-q64-enunciado.png}
+\end{center}
+
+Considerando a produção $P(t)$ do grão, em toneladas, em função do tempo $t$, em anos, verifica-se corretamente que
+
+\begin{enumerate}[label=\Alph*)]
+  \item $P(t)$ é injetora no intervalo {[}0, 3{]}.
+  \item $P(t)$ é injetora apenas nos intervalos {[}0, 2{]} e {[}4, 5{]}.
+  \item $P(t)$ é par no intervalo {[}1, 3{]}.
+  \item $P(t)$ é par no intervalo {[}2, 3{]}.
+  \item $P(t)$ é injetora no intervalo {[}2, 4{]}.
+\end{enumerate}
+\label{qe36}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Plano Cartesiano}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & E & 2 & D & 3 & E & 4 & A & 5 & D \\ \cline{1-10}
+6 & E & 7 & A & 8 & B & 9 & C & 10 & B \\ \cline{1-10}
+11 & C & 12 & D & 13 & E & 14 & A & 15 & B \\ \cline{1-10}
+16 & D & 17 & A & 18 & B & 19 & E & 20 & B \\ \cline{1-10}
+21 & A & 22 & E & 23 & B & 24 & D & 25 & A \\ \cline{1-10}
+26 & B & 27 & A & 28 & B & 29 & C & 30 & D \\ \cline{1-10}
+31 & A & 32 & A & 33 & D & 34 & C & 35 & A \\ \cline{1-10}
+36 & E \\ \cline{1-2}
+\end{longtable}
+
+
+\end{document}

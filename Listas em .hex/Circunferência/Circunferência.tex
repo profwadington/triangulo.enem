@@ -1,0 +1,3230 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{noto}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Circunferência - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Bernoulli/00/2026] - Questão 138 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q138/00/2026]}}\label{qs1}
+Uma pessoa utiliza uma mangueira de 1{,}5 m de comprimento, disposta com as duas pontas juntas em formato circular para marcar a região a ser adubada no quintal. Para abranger uma área maior com adubo, será utilizada uma nova mangueira, 12 cm maior, mantendo o formato circular da região.
+
+Considerando-se $\pi \cong 3$, após a alteração, o raio da nova região, quando comparado ao anterior, aumentará em
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1 cm.
+  \item 2 cm.
+  \item 4 cm.
+  \item 5 cm.
+  \item 6 cm.
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [Bernoulli/00/2026] - Questão 141 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q141/00/2026]}}\label{qs2}
+Um serralheiro está fabricando uma mesa redonda de vidro. Ele fará uma armação de ferro paralela ao solo que servirá como suporte do vidro, formada por uma circunferência de diâmetro 2 m e por triângulos equiláteros congruentes, conforme mostra a imagem. Posteriormente, o serralheiro fará a estrutura que manterá a mesa em pé.
+
+\begin{center}
+  \includegraphics[width=4.0cm]{figuras/Bernoulli-00-2026-q141-enunciado.png}
+\end{center}
+
+Desconsiderando a junção entre as partes da armação, o comprimento total exato de ferro que o serralheiro utilizará para construir o suporte de ferro que ficará em contato com a parte de vidro da mesa será, em metro:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $8\sqrt{3}$
+  \item $16\sqrt{3}$
+  \item $8\sqrt{3}+2\pi$
+  \item $12\sqrt{3}+2\pi$
+  \item $16\sqrt{3}+2\pi$
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+
+% ===== Questão 3 - [Bernoulli/02/2026] - Questão 155 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q155/02/2026]}}\label{qs3}
+Nos lançamentos de disco e martelo, os atletas devem permanecer dentro da área de lançamento enquanto realizam os giros para o arremesso. Para garantir a segurança das pessoas ao redor, é utilizada uma gaiola de proteção ao redor dessa área. No esquema a seguir, está apresentada a vista superior da área de lançamento e da gaiola de proteção representada pela curva que liga os pontos A e E passando pelos pontos B, C e D, em que o arco BCD forma um semicírculo com o dobro do raio da área de lançamento e os trechos AB e DE são segmentos retilíneos, sendo que cada um deles tem comprimento igual ao do raio da parte curva da gaiola de proteção:
+
+\begin{center}
+  \includegraphics[width=6.9cm]{figuras/Bernoulli-02-2026-q155-enunciado.png}
+\end{center}
+
+Considerando $\pi = 3$, o comprimento da estrutura da base da gaiola de proteção, em metro, é de, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 22{,}5.
+  \item 20{,}0.
+  \item 15{,}0.
+  \item 12{,}5.
+  \item 10{,}0.
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+
+% ===== Questão 4 - [Bernoulli/03/2026] - Questão 161 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q161/03/2026]}}\label{qs4}
+A área destinada a uma fonte de água num projeto de jardinagem é circular com raio de 10 m. Uma revisão do projeto aumentou essa área em 21\%, mantendo seu formato original. Para cercar a fonte com uma grade metálica, é necessário tomar como referência o comprimento da circunferência que delimita a área destinada à fonte. Use 3 como valor aproximado para $\pi$.
+
+Após a revisão do projeto, o comprimento da grade de contorno da fonte, em metro, será mais próximo de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 60.
+  \item 66.
+  \item 73.
+  \item 300.
+  \item 363.
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+
+% ===== Questão 5 - [Bernoulli/06/2026] - Questão 154 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q154/06/2026]}}\label{qs5}
+A prefeitura de uma cidade realizará uma exposição botânica em uma praça pública e precisa cercar os canteiros de plantas com uma grade de proteção cujo metro linear, contando com a instalação, custa R\$ 40{,}00. O escritório de arquitetura responsável pela estrutura apresentou dois projetos do espaço:
+\begin{itemize}
+  \item Projeto I: um único canteiro circular central, com 20 m de diâmetro;
+  \item Projeto II: três canteiros circulares idênticos, cada um com 8 m de diâmetro.
+\end{itemize}
+
+O projeto selecionado será o de menor custo com material e mão de obra para instalação.
+
+Considere 3 como aproximação para $\pi$.
+
+Com base nessas informações, o projeto selecionado e o valor da economia obtida foram
+
+\begin{enumerate}[label=\Alph*)]
+  \item I, com economia de R\$ 160{,}00.
+  \item I, com economia de R\$ 480{,}00.
+  \item I, com economia de R\$ 960{,}00.
+  \item II, com economia de R\$ 1\,440{,}00.
+  \item II, com economia de R\$ 2\,880{,}00.
+\end{enumerate}
+\label{qe5}
+\end{blocoquestao}
+
+% ===== Questão 6 - [Bernoulli/06/2026] - Questão 166 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q166/06/2026]}}\label{qs6}
+A logomarca de uma empresa foi obtida a partir de uma semicircunferência, sendo que o seu contorno é dado por dois segmentos de cores diferentes e de mesmo comprimento. Esses dois segmentos tem os pontos A e B como extremidades, porém, um deles passa apenas pela borda da circunferência e o outro passa pelo centro da circunferência e uma parte do contorno, como ilustrado a seguir.
+
+\begin{center}
+  \includegraphics[width=7.5cm]{figuras/Bernoulli-06-2026-q166-enunciado.png}
+\end{center}
+
+Sabe-se que essa logomarca vai ser aplicada sobre uma parede e terá 1 metro de raio. Desse modo, os segmentos serão feitos a partir de fitas de LED de cores diferentes.
+
+O comprimento de cada um desses segmentos, em metro, é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\pi + 1$
+  \item $\pi + 2$
+  \item $\pi + \dfrac{1}{2}$
+  \item $\dfrac{\pi}{2} + 1$
+  \item $\dfrac{\pi}{2} + 2$
+\end{enumerate}
+\label{qe6}
+\end{blocoquestao}
+
+% ===== Questão 7 - [Bernoulli/07/2026] - Questão 143 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q143/07/2026]}}\label{qs7}
+Um palco com formato de semicírculo será montado para uma apresentação de teatro. Em determinado momento da peça, os artistas ficarão posicionados lado a lado, de mãos dadas, formando uma fila que, em linha reta, ocupa o espaço de 18 m. Para a montagem do palco há 5 opções disponíveis, em que será escolhido o modelo cuja borda curva seja suficiente para acomodar todos os artistas em fila e que, ao mesmo tempo, tenha o menor raio possível. As opções, junto às medidas de raio do semicírculo estão descritas a seguir:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Opção} & \textbf{I} & \textbf{II} & \textbf{III} & \textbf{IV} & \textbf{V} \\ \hline
+\textbf{Medida do raio (em metro)} & 3{,}0 & 12{,}0 & 9{,}0 & 3{,}5 & 6{,}0 \\ \hline
+\end{tabular}
+\end{center}
+
+Use 3 como valor aproximado para $\pi$.
+
+Entre as opções apresentadas, a que melhor atende às especificações é a
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe7}
+\end{blocoquestao}
+
+% ===== Questão 8 - [Bernoulli/Extra I/2026] - Questão 167 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q167/Extra I/2026]}}\label{qs8}
+Uma designer de joias criou uma coleção de brincos inspirada em formas circulares. Cada par é composto por duas argolas de ouro interligadas. Como o custo do metal precioso é o principal fator na formação do preço, o valor de venda de cada modelo é diretamente proporcional ao comprimento total das duas argolas.
+
+Os cinco modelos disponíveis na coleção possuem as seguintes medidas de raio para suas argolas:
+\begin{itemize}
+  \item Modelo I: 2 cm e 4 cm;
+  \item Modelo II: 3 cm e 3 cm;
+  \item Modelo III: 3 cm e 5 cm;
+  \item Modelo IV: 1 cm e 4 cm;
+  \item Modelo V: 6 cm e 1 cm.
+\end{itemize}
+
+Em uma promoção da joalheria, será realizado um sorteio cujo prêmio é o modelo de maior valor disponível na coleção dessa designer.
+
+Nessas condições, o modelo de par de brincos a ser sorteado será o
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe8}
+\end{blocoquestao}
+
+% ===== Questão 9 - [Poliedro/03/2026] - Questão 154 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q154/03/2026]}}\label{qs9}
+O Abaporu é um famoso quadro pintado por Tarsila do Amaral no ano de 1928. Ele representa um homem com pés e mãos desproporcionais sentado ao sol. Essa obra se tornou um dos símbolos do Modernismo brasileiro e da Antropofagia, movimento que defendia a ideia de que as influências culturais europeias deveriam ser absorvidas e transformadas pelos artistas nacionais em produções autenticamente brasileiras.
+
+\begin{center}
+  \includegraphics[width=8.0cm]{figuras/Poliedro-03-2026-q154-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: www.bbc.com. Acesso em: 12 set. 2025.\end{flushright}
+
+Nesse quadro, o sol e a luz por ele emitida são representados em dois tons de amarelo, um mais escuro (interno) e outro mais claro (externo), formando duas regiões concêntricas.
+
+Na representação do sol feita nessa obra, a região em amarelo-claro é classificada geometricamente como um(a)
+
+\begin{enumerate}[label=\Alph*)]
+  \item corda.
+  \item círculo.
+  \item coroa circular.
+  \item circunferência.
+  \item segmento circular.
+\end{enumerate}
+\label{qe9}
+\end{blocoquestao}
+
+% ===== Questão 10 - [Somos/01/2026] - Questão 164 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q164/01/2026]}}\label{qs10}
+Um piloto acrobático planeja sua próxima apresentação. Para isso, ele plota em um plano cartesiano alguns pontos por onde pode passar com seu avião.
+
+\begin{center}
+  \includegraphics[width=10.5cm]{figuras/Somos-01-2026-q164-enunciado.png}
+\end{center}
+
+Se o piloto decide passar sucessivamente pelos pontos I e II descrevendo entre eles um arco de circunferência, quantos dos pontos plotados podem representar o seu centro?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1
+  \item 2
+  \item 3
+  \item 4
+  \item 5
+\end{enumerate}
+\label{qe10}
+\end{blocoquestao}
+
+% ===== Questão 11 - [Somos/01/2026] - Questão 166 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q166/01/2026]}}\label{qs11}
+Certo teatro foi construído a partir de um projeto arquitetônico especial: o palco tem formato de arco de circunferência, e a plateia se distribui em poltronas enfileiradas que, juntas, formam outro arco de mesma circunferência, conforme ilustra o esquema.
+
+\begin{center}
+  \includegraphics[width=7.4cm]{figuras/Somos-01-2026-q166-enunciado.png}
+\end{center}
+
+Durante certa cena, um ator percorre uma distância de 15 metros para andar de uma extremidade do palco a outra. Nesse momento, um espectador sentado na poltrona C precisa girar a cabeça em 40° para acompanhar o ator com o olhar.
+
+Considere $\pi = 3$.
+
+O raio da circunferência que contém os arcos que representam o palco e as poltronas desse teatro é, em metro, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6{,}67.
+  \item 11{,}25.
+  \item 13{,}33.
+  \item 18{,}75.
+  \item 22{,}50.
+\end{enumerate}
+\label{qe11}
+\end{blocoquestao}
+
+% ===== Questão 12 - [Somos/02/2026] - Questão 142 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q142/02/2026]}}\label{qs12}
+Desde remotos tempos, o homem, ao observar o Sol, percebeu que ele provocava a sombra dos objetos. Ao fazer essas observações, notou que ao longo do dia o tamanho dessas sombras variava. O homem primitivo, primeiramente, usou a própria sombra para estimar as horas (sombras moventes), mas logo depois viu que podia, através de uma vareta fincada no chão na posição vertical, fazer essas mesmas estimativas: estava criado o pai de todos os ``Relógios de Sol'', o famoso ``Gnômon'' [\ldots].
+
+\begin{center}
+  \includegraphics[width=17.0cm]{figuras/Somos-02-2026-q142-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: www.\allowbreak{}ime.\allowbreak{}unicamp.\allowbreak{}br/\allowbreak{}\textasciitilde{}eliane/\allowbreak{}ma241/\allowbreak{}trabalhos/\allowbreak{}relogio.\allowbreak{} Acesso em: 4 nov. 2021.\end{flushright}
+
+As imagens mostram que o próprio eixo da Terra pode ser tomado como um gnômon, e, nesse caso, sua sombra, formada a partir da iluminação solar, varia de posição conforme a mudança de horário do dia.
+
+As duas sombras do eixo representadas, na ordem em que aparecem nas imagens, podem ser tomadas como
+
+\begin{enumerate}[label=\Alph*)]
+  \item duas retas.
+  \item dois segmentos de reta.
+  \item um arco e um diâmetro.
+  \item uma esfera e um círculo.
+  \item uma semicircunferência e um raio.
+\end{enumerate}
+\label{qe12}
+\end{blocoquestao}
+
+% ===== Questão 13 - [Somos/02/2026] - Questão 164 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q164/02/2026]}}\label{qs13}
+José adquiriu recentemente um terreno que apresenta formato de um quarto de circunferência. Para conhecer melhor o terreno e confirmar suas medidas, ele usa uma motocicleta e inicia seu deslocamento no ponto O até o ponto A. Em seguida, José sai do ponto A e segue para o ponto D, localizado exatamente na borda curvilínea do terreno.
+
+José determina as distâncias que percorreu entre os pontos com base nos valores assinalados no \textit{display} de quilometragem (odômetro) da moto; assim, as distâncias estimadas por ele estão mostradas na figura, em que estão representados o terreno e os deslocamentos.
+
+\begin{center}
+  \includegraphics[width=4.7cm]{figuras/Somos-02-2026-q164-enunciado.png}
+\end{center}
+
+Finalmente, José também pretende medir a distância entre os pontos A e B; contudo, ele decide estimá-la manualmente, relacionando-a às distâncias já calculadas, e não percorrer a distância entre os pontos A e B de moto.
+
+Quanto vale a distância entre os pontos A e B?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $|AB| = 15$ km
+  \item $|AB| = 12$ km
+  \item $|AB| = 9$ km
+  \item $|AB| = 6$ km
+  \item $|AB| = 3$ km
+\end{enumerate}
+\label{qe13}
+\end{blocoquestao}
+
+% ===== Questão 14 - [Somos/03/2026] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q168/03/2026]}}\label{qs14}
+A roda-gigante de Londres já foi considerada a maior do mundo, com seus 135 metros de altura, considerando apenas a roda em si, e capacidade para 25 pessoas em cada uma das 32 cabines de vidro. Hoje, o posto não é mais da London Eye, e sim da roda-gigante do Parque de Shangai, na China.
+
+Mas a roda-gigante de Londres continua sendo icônica e é um dos pontos turísticos de Londres mais famosos.
+
+\begin{flushright}\footnotesize Disponível em: www.dicasdeviagem.com. Acesso em: 10 set. 2022 (adaptado).\end{flushright}
+
+Suponha que a circunferência de contorno da London Eye foi desenhada em um sistema cartesiano, com unidades em metros, de modo que seu centro esteja sobre o eixo das ordenadas e seu ponto mais baixo sobre o eixo das abscissas.
+
+A equação dessa circunferência é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $x^2 + y^2 = 18\,225$
+  \item $x^2 + (y - 67{,}5)^2 = 4\,556{,}25$
+  \item $(x - 67{,}5)^2 + y^2 = 4\,556{,}25$
+  \item $x^2 + (y - 135)^2 = 18\,225$
+  \item $(x - 67{,}5)^2 + (y - 67{,}5)^2 = 4\,556{,}25$
+\end{enumerate}
+\label{qe14}
+\end{blocoquestao}
+
+% ===== Questão 15 - [Somos/04/2026] - Questão 177 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q177/04/2026]}}\label{qs15}
+Um relógio analógico convencional é formado por um painel circular contendo números de 1 a 12, igualmente espaçados entre si, e três ponteiros: das horas, dos minutos e dos segundos, os quais percorrem os números do painel. Um estudante observa o relógio analógico e repara que o caminho percorrido pelos ponteiros forma um arco. Ele decide calcular o comprimento do arco formado pelo ponteiro dos minutos, que mede 20 cm, entre 9:50 e 10:15.
+
+Considere $\pi = 3{,}14$.
+
+A medida do arco calculada pelo estudante, em centímetro, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 16{,}7.
+  \item 26{,}2.
+  \item 41{,}9.
+  \item 52{,}3.
+  \item 104{,}7.
+\end{enumerate}
+\label{qe15}
+\end{blocoquestao}
+
+% ===== Questão 16 - [SAS/02/2026] - Questão 147 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q147/02/2026]}}\label{qs16}
+Uma placa luminosa triangular será instalada na fachada de um edifício comercial. Essa placa, composta de fios estruturados de LED, possui lados de 36 cm, 48 cm e 60 cm. Sobre a sua superfície, será fixado um selo circular de identificação, o qual tocará simultaneamente os três lados da placa. A figura a seguir ilustra essa situação.
+
+\begin{center}
+  \includegraphics[width=6.1cm]{figuras/SAS-02-2026-q147-enunciado.png}
+\end{center}
+
+A medida do raio do círculo que dá forma ao selo deve ser, em centímetro, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12{,}0.
+  \item 14{,}4.
+  \item 20{,}0.
+  \item 24{,}0.
+  \item 28{,}8.
+\end{enumerate}
+\label{qe16}
+\end{blocoquestao}
+
+% ===== Questão 17 - [SAS/06/2026] - Questão 155 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q155/06/2026]}}\label{qs17}
+Um engenheiro de robótica está projetando um sistema de engrenagens planetárias para um braço mecânico de alta precisão. Nesse sistema, uma engrenagem solar de raio R permanece fixa no centro, enquanto uma engrenagem satélite de raio r gira externamente em torno da solar, mantendo-se sempre acoplada a ela.
+
+Um sensor de posição foi instalado exatamente no centro da engrenagem satélite para monitorar sua trajetória.
+
+Durante o movimento, a distância entre os centros das duas engrenagens permanece constante e é igual à soma de seus raios.
+
+\begin{center}
+  \includegraphics[width=7.8cm]{figuras/SAS-06-2026-q155-enunciado.png}
+\end{center}
+
+Para o perfeito funcionamento do braço mecânico, o sensor deve percorrer uma trajetória circular cujo comprimento total, após uma volta completa da engrenagem satélite ao redor da solar, seja de exatos 150 cm.
+
+O engenheiro dispõe de cinco projetos com diferentes combinações de tamanhos de engrenagens, conforme o quadro a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Projeto} & \textbf{Raio da engrenagem solar (R)} & \textbf{Raio da engrenagem satélite (r)} \\ \hline
+I & 11 cm & 8 cm \\ \hline
+II & 15 cm & 5 cm \\ \hline
+III & 18 cm & 7 cm \\ \hline
+IV & 20 cm & 10 cm \\ \hline
+V & 23 cm & 8 cm \\ \hline
+\end{tabular}
+\end{center}
+
+Considere 3 como aproximação para $\pi$.
+
+O projeto que apresenta os raios das engrenagens solar e satélite capazes de satisfazer à especificação técnica da trajetória do sensor é o
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe17}
+\end{blocoquestao}
+
+% ===== Questão 18 - [SAS/06/2026] - Questão 172 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q172/06/2026]}}\label{qs18}
+Para aumentar a segurança dos frequentadores no período noturno, a administração de um parque ecológico decidiu instalar postes de iluminação ao longo de uma pista de corrida circular, que contorna uma área de preservação ambiental. Essa pista possui diâmetro igual a 1\,600 m. O projeto estabelece que cada poste iluminará de forma eficiente um trecho da pista correspondente a um arco de circunferência de, no máximo, 80 m de comprimento.
+
+A figura a seguir ilustra um dos postes e a extensão do trecho iluminado por ele.
+
+\begin{center}
+  \includegraphics[width=6.5cm]{figuras/SAS-06-2026-q172-enunciado.png}
+\end{center}
+
+Desconsidere a largura da pista e utilize 3 como aproximação para $\pi$.
+
+Nessas condições, o número mínimo de postes necessários para iluminar completamente a pista é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 15.
+  \item 30.
+  \item 60.
+  \item 120.
+  \item 240.
+\end{enumerate}
+\label{qe18}
+\end{blocoquestao}
+
+% ===== Questão 19 - [Bernoulli/05/2025] - Questão 173 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q173/05/2025]}}\label{qs19}
+Em um jardim será construído um lago ornamental formado por dois arcos circulares: o maior com 6 metros de raio e centro em A, e o menor com $3\sqrt{2}$ metros de raio e centro em B, como apresentado na figura a seguir, na qual os pontos C e D são comuns a esses dois arcos.
+
+\begin{center}
+  \includegraphics[width=9.8cm]{figuras/Bernoulli-05-2025-q173-enunciado.png}
+\end{center}
+
+A borda desse lago será feita de pedra e, de acordo com o projeto, o ângulo $C\hat{B}D$ é reto. Caso necessário, considere $\sqrt{2} = 1{,}4$ e $\pi = 3$.
+
+O valor encontrado para o perímetro desse lago, em metro, é mais próximo de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 27.
+  \item 36.
+  \item 49.
+  \item 54.
+  \item 61.
+\end{enumerate}
+\label{qe19}
+\end{blocoquestao}
+
+% ===== Questão 20 - [Bernoulli/06/2025] - Questão 180 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q180/06/2025]}}\label{qs20}
+No mercado automobilístico, os testes de rodagem são utilizados para medir o desempenho e desgaste dos pneus, além de outros componentes do veículo. Na Fórmula 1, por exemplo, os pneus passaram de 660 mm de diâmetro para 720 mm de diâmetro em 2022. O quadro a seguir apresenta a quantidade de voltas completas dos pneus em cinco testes de rodagem realizados com pneus dos modelos antigo e atual, separadamente, de um carro de Fórmula 1:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Pneu / Teste} & \textbf{I} & \textbf{II} & \textbf{III} & \textbf{IV} & \textbf{V} \\ \hline
+Antigo (nº de voltas) & 300 & 350 & 250 & 400 & 200 \\ \hline
+Atual (nº de voltas) & 240 & 320 & 250 & 280 & 180 \\ \hline
+\end{tabular}
+\end{center}
+
+Considerando-se $\pi = 3$, o teste no qual as distâncias percorridas pelos pneus dos dois tipos foram mais próximas é o
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe20}
+\end{blocoquestao}
+
+% ===== Questão 21 - [Bernoulli/07/2025] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q145/07/2025]}}\label{qs21}
+Um ourives confeccionou, inicialmente, a pedido de um cliente, um anel de ouro de formato circular com raio de 8 mm. No entanto, o cliente achou-o grande ao colocá-lo no dedo. Para ajustar o tamanho, o ourives cortou uma parte do anel e o remodelou, reduzindo o raio para 7 mm. Após o corte, ele informou ao cliente que, considerando a largura e a espessura – que permaneceram inalteradas – ao estender o pedaço removido em linha reta, cada milímetro de comprimento do pedaço continha 20 mg de ouro. Sabe-se que o cliente solicitou que o pedaço retirado do anel fosse usado para fazer um pingente de ouro maciço. Com base nessas informações e utilizando $\pi = 3$, a massa do pingente, em miligrama, era de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 40.
+  \item 60.
+  \item 90.
+  \item 120.
+  \item 240.
+\end{enumerate}
+\label{qe21}
+\end{blocoquestao}
+
+% ===== Questão 22 - [Bernoulli/08/2025] - Questão 156 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q156/08/2025]}}\label{qs22}
+A Roda Rico é uma roda-gigante de observação localizada na zona oeste da cidade de São Paulo. Com 90 metros de altura e 80 metros de diâmetro, é a maior da América Latina.
+
+\begin{center}
+  \includegraphics[width=10.0cm]{figuras/Bernoulli-08-2025-q156-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://www.parquevillalobos.net/\textgreater{}. Acesso em: 7 maio 2025 (Adaptação).\end{flushright}
+
+No passeio, a roda-gigante dá exatamente 2 voltas completas em um tempo de 30 minutos, sendo que, antes e após isso, para completar o processo, as cabines são rotacionadas, em sentido anti-horário, até chegarem ao ponto mais baixo da estrutura para o embarque ou desembarque adequado, o que acarreta exatamente mais uma volta completa para cada cabine, por passeio. Considerando $\pi = 3$, a distância que cada cabine percorre ao longo de todo o processo de embarque, passeio e desembarque, em metro, é de, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 240.
+  \item 270.
+  \item 480.
+  \item 720.
+  \item 810.
+\end{enumerate}
+\label{qe22}
+\end{blocoquestao}
+
+% ===== Questão 23 - [Evolucional/03/2025] - Questão 162 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q162/03/2025]}}\label{qs23}
+Uma roda de bicicleta é composta por um pneu, um aro, um raio e os cubos, podendo ter ou não uma câmara de ar. O aro é a circunferência exterior da roda, local onde são colocados os pneus. A nomenclatura do aro é definida pela medida de seu diâmetro, em polegada, assim, um aro 16 tem o formato de uma circunferência com medida do diâmetro igual a 16 polegadas.
+
+Uma pessoa precisa calcular o comprimento, em polegada, do arco circular entre os pontos $A$ e $B$, que passa por $C$, em um aro de uma bicicleta de aro 16, como apresentado na imagem. Tem-se que o segmento $AB$ é um diâmetro da circunferência e que o ponto $R$ é o seu centro.
+
+\begin{center}
+  \includegraphics[width=6cm]{figuras/Evolucional-03-2025-q162-enunciado.png}
+\end{center}
+
+Use 3 como uma aproximação para $\pi$.
+
+O comprimento, em polegada, do aro entre os pontos $A$ e $B$ é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 8.
+  \item 12.
+  \item 24
+  \item 48.
+  \item 96.
+\end{enumerate}
+\label{qe23}
+\end{blocoquestao}
+% ===== Questão 24 - [Evolucional/06/2025] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q155/06/2025]}}\label{qs24}
+Um ciclista participará de um campeonato de corrida. As provas acontecerão em pistas circulares, mas o local ainda está em definição. A organização do campeonato divulgou cinco opções de pistas possíveis, de modo que a escolha será entre uma delas. Com o conhecimento prévio das opções, o ciclista treina em todas as pistas e registra a velocidade média realizada em cada treino. Pelas diferenças de terreno, o competidor obtém diferentes velocidades nas pistas, além disso, para cada pista, há um número específico de voltas caso a prova seja realizada nesse local. Os dados sobre o raio das pistas, o número de voltas caso a opção seja escolhida, bem como o desempenho do atleta nos treinos, são apresentados na tabela a seguir:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Pista} & \textbf{Raio da pista (m)} & \textbf{Velocidade média (km/h)} & \textbf{Número de voltas} \\ \hline
+A & 50 & 15 & 10 \\ \hline
+B & 50 & 25 & 15 \\ \hline
+C & 40 & 15 & 12 \\ \hline
+D & 45 & 20 & 12 \\ \hline
+E & 45 & 20 & 15 \\ \hline
+\end{tabular}
+\end{center}
+
+Por se tratar de uma prova de velocidade, o vencedor da corrida será aquele que completar o total de voltas determinadas no menor tempo. Por esse motivo, o competidor almeja que a prova seja realizada na pista em que ele conseguiu concluir a prova em menor tempo entre os treinos realizados.
+
+Para que esse ciclista tenha seu melhor desempenho, conforme os critérios apresentados, a prova deve ser realizada na pista
+
+\begin{enumerate}[label=\Alph*)]
+  \item A.
+  \item B.
+  \item C.
+  \item D.
+  \item E.
+\end{enumerate}
+\label{qe24}
+\end{blocoquestao}
+% ===== Questão 25 - [Evolucional/06/2025] - Questão 167 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q167/06/2025]}}\label{qs25}
+Para a divulgação de \textit{Pac-Man}, será feito um \textit{outdoor} com a figura do personagem principal estampada, que pode ser aproximada por um setor circular de centro $O$ e raio igual a 1{,}2 metro. Além disso, a fim de destacar a imagem, o desenho será completamente contornado por uma fita especial, que tem valor de R\$ 10{,}00 por metro utilizado. Na figura, está uma representação do desenho e suas dimensões.
+
+\begin{center}
+  \includegraphics[width=5.5cm]{figuras/Evolucional-06-2025-q167-enunciado.png}
+\end{center}
+
+Considere 3 como aproximação de $\pi$.
+
+Qual é o valor gasto, em real, para contornar toda a figura do \textit{Pac-Man} nesse \textit{outdoor}?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 51
+  \item 54
+  \item 72
+  \item 78
+  \item 96
+\end{enumerate}
+\label{qe25}
+\end{blocoquestao}
+% ===== Questão 26 - [Evolucional/08/2025] - Questão 151 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q151/08/2025]}}\label{qs26}
+Uma empresa especializada em soluções inovadoras para mobilidade está desenvolvendo dois modelos experimentais de pneus, A e B, formados por duas circunferências concêntricas, conforme a imagem abaixo. Esses modelos estão sendo testados para uso em equipamentos de transporte autônomo leve, e um dos critérios avaliados é a eficiência em deslocamentos contínuos.
+
+\begin{center}
+  \includegraphics[width=6.5cm]{figuras/Evolucional-08-2025-q151-enunciado.png}
+\end{center}
+
+Em um dos testes, buscou-se avaliar o desempenho de cada modelo com base no tempo necessário para percorrer uma mesma distância. O modelo com melhor desempenho será aquele que completar o trajeto em menor tempo. Para isso, ambos foram submetidos a um percurso de 1,116 metros. O Modelo A apresentou uma velocidade média de 55{,}8 metros por minuto. Já o Modelo B realizou 10 giros por minuto a mais que o Modelo A.
+
+Considere 3 como aproximação para $\pi$.
+
+Qual foi o tempo, em minuto, do modelo que obteve o melhor desempenho no teste?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 13{,}1
+  \item 14{,}6
+  \item 15{,}5
+  \item 19{,}4
+  \item 20{,}0
+\end{enumerate}
+\label{qe26}
+\end{blocoquestao}
+% ===== Questão 27 - [Poliedro/02/2025] - Questão 165 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q165/02/2025]}}\label{qs27}
+Um designer tipográfico criou uma fonte exclusiva para os anúncios de uma campanha publicitária. Nessa fonte, o algarismo zero foi desenvolvido a partir de quadrados e circunferências concêntricos. A figura a seguir mostra o processo de criação desse algarismo (representado pelas linhas mais grossas), em que cada quadrado apresenta uma circunferência inscrita, e os dois quadrados menores são circunscritos pelas duas circunferências maiores.
+
+\begin{center}
+  \includegraphics[width=6.5cm]{figuras/Poliedro-02-2025-q165-enunciado.png}
+\end{center}
+
+Sabe-se que o contorno do algarismo zero nessa fonte é formado por diferentes elementos geométricos que podem ser relacionados a uma circunferência.
+
+A partir das circunferências mostradas na figura anterior, o designer tipográfico fez os contornos do algarismo utilizando
+
+\begin{enumerate}[label=\Alph*)]
+  \item arcos e raios.
+  \item arcos e cordas.
+  \item cordas e raios.
+  \item cordas e flechas.
+  \item diâmetros e raios.
+\end{enumerate}
+\label{qe27}
+\end{blocoquestao}
+
+% ===== Questão 28 - [Somos/01/2025] - Questão 178 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q178/01/2025]}}\label{qs28}
+O geriatra que atende o avô de Débora recomendou que ele fizesse caminhadas de 1{,}5 km diariamente, em ritmo leve, para evitar problemas de saúde e manter a disposição para as tarefas cotidianas. Assim, Débora acompanha seu avô todo fim de tarde nos exercícios que faz em um parque da cidade onde moram. Nesse parque, a pista tem formato circular, mas elas não sabem qual é o comprimento dela. Para determinar tal comprimento, Débora utiliza, então, um mapa digital interativo para ter uma visualização aérea da pista circular, fixando seu centro na origem (0, 0) e determinando as coordenadas de somente um de seus pontos, a saber, (3 m, 4 m).
+
+Considere 3{,}14 como valor aproximado para $\pi$.
+
+O menor número inteiro de voltas que o avô de Débora deve dar na pista para cumprir a recomendação médica é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 20.
+  \item 48.
+  \item 60.
+  \item 80.
+  \item 96.
+\end{enumerate}
+\label{qe28}
+\end{blocoquestao}
+
+% ===== Questão 29 - [SAS/03/2025] - Questão 146 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q146/03/2025]}}\label{qs29}
+No mês de junho, a prefeitura pretende decorar a praça principal da cidade com bandeirinhas. Essa praça, centrada no ponto C, possui formato circular de raio igual a 8 metros. Para a decoração, será comprado um cordão com bandeirinhas coloridas. Esse cordão será fixado, à mesma altura e perfeitamente esticado, nos postes $P_{1}$, $P_{2}$ e $P_{3}$, conforme indicado na figura a seguir, em que os pontos $P_{1}$, C e $P_{3}$ são colineares.
+
+\begin{center}
+  \includegraphics[width=9.6cm]{figuras/SAS-03-2025-q146-enunciado.png}
+\end{center}
+
+Considere que a distância entre os postes $P_{1}$ e $P_{3}$ é de 25 metros e que o cordão é comprado no metro linear. Quantos metros de cordão devem ser comprados, no mínimo, para a decoração da praça ser realizada conforme a expectativa da prefeitura?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 15
+  \item 37
+  \item 40
+  \item 42
+  \item 48
+\end{enumerate}
+\label{qe29}
+\end{blocoquestao}
+
+% ===== Questão 30 - [Bernoulli/00/2024] - Questão 163 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q163/00/2024]}}\label{qs30}
+Em uma oficina de artesanato, são produzidos enfeites para casamento compostos por três esferas iguais inscritas em um cilindro, sendo que a esfera central é tangente às outras esferas. A seção de um desses enfeites é apresentada a seguir.
+
+\begin{center}
+  \includegraphics[width=3.9cm]{figuras/Bernoulli-00-2024-q163-enunciado.png}
+\end{center}
+
+Para fixar as esferas dentro do cilindro, foram utilizados cordões contínuos de cola quente em todos os pontos de tangência das três esferas com a lateral interna do cilindro, não sendo necessário usar cola nos pontos de tangência das esferas com as bases do cilindro, nem em outros pontos. Considerando que não houve sobreposição de cola e que $\pi$ ≅ 3, a expressão que apresenta o comprimento total dos cordões de cola quente em função do raio R da esfera em cada enfeite é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6R
+  \item 9R
+  \item 16R
+  \item 18R
+  \item 24R
+\end{enumerate}
+\label{qe30}
+\end{blocoquestao}
+
+% ===== Questão 31 - [Bernoulli/05/2024] - Questão 164 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q164/05/2024]}}\label{qs31}
+No ano de 2023, foi confirmada a confecção da maior pizza já produzida no Brasil até aquele momento, em um evento que mobilizou a comunidade de Serafina Corrêa, no Rio Grande do Sul. O prato foi reproduzido em formato de um círculo de 7 metros de diâmetro, pesando cerca de 150 quilos.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.jornaldocomercio.com\textgreater{}. Acesso em: 20 mar. 2024 (Adaptação).\end{flushright}
+
+Suponha-se uma divisão da pizza citada no texto em 12 fatias iguais, no formato de setores circulares.
+
+Considerando $\pi$ ≅ 3, o comprimento do arco de cada um desses setores circulares, em metro, seria de aproximadamente
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}875.
+  \item 1{,}750.
+  \item 3{,}500.
+  \item 12{,}250.
+  \item 12{,}500.
+\end{enumerate}
+\label{qe31}
+\end{blocoquestao}
+
+% ===== Questão 32 - [Bernoulli/05/2024] - Questão 174 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q174/05/2024]}}\label{qs32}
+A maior araucária registrada no norte do Rio Grande do Sul (RS) tem 5{,}6 metros de circunferência e 35 metros de altura, tamanho que equivale a um prédio de 13 andares. A planta fica em uma fazenda em Coqueiros do Sul, no norte do estado, e foi reconhecida nesta quinta-feira, no primeiro concurso Árvores Gigantes do Planalto Médio.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://gauchazh.clicrbs.com.br\textgreater{}. Acesso em: 20 mar. 2024 (Adaptação).\end{flushright}
+
+Considerando o formato de uma circunferência para o contorno da araucária citada na notícia e adotando $\pi$ ≅ 3{,}1, é possível calcular o raio dessa árvore.
+
+A medida do raio dessa araucária, em metro, é de aproximadamente
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}90.
+  \item 1{,}40.
+  \item 1{,}80.
+  \item 2{,}50.
+  \item 2{,}80.
+\end{enumerate}
+\label{qe32}
+\end{blocoquestao}
+
+% ===== Questão 33 - [Bernoulli/06/2024] - Questão 180 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q180/06/2024]}}\label{qs33}
+Um ourives, fabricante de joias, que utiliza como matéria-prima metais preciosos como o ouro, recebeu uma encomenda de um par de brincos do tipo argola, em formato circular, a partir da modelagem de um fio grosso banhado a ouro. Como mostra a imagem a seguir, os brincos devem ter uma abertura para fixação da tarraxa e encaixe na orelha, assim, conforme o modelo escolhido, essa abertura corresponderá a um arco de 60°.
+
+\begin{center}
+  \includegraphics[width=12.1cm]{figuras/Bernoulli-06-2024-q180-enunciado.png}
+\end{center}
+
+O ourives cobra R\$ 40{,}00 por cada centímetro de fio utilizado e, para confecções em formato circular, adota a aproximação de $\pi = 3{,}1$. Sabe-se que apenas a quantidade de fio utilizado é considerada na composição do preço final desse produto, sendo que o cliente solicitou que cada um dos brincos confeccionados tivesse 6 cm de diâmetro.
+
+Considerando essas informações, o valor total que esse cliente irá pagar por esse par de brincos é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 600{,}00.
+  \item R\$ 651{,}00.
+  \item R\$ 1\,240{,}00.
+  \item R\$ 1\,364{,}00.
+  \item R\$ 1\,488{,}00.
+\end{enumerate}
+\label{qe33}
+\end{blocoquestao}
+
+% ===== Questão 34 - [Poliedro/03/2024] - Questão 171 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q171/03/2024]}}\label{qs34}
+Uma pizzaria que funciona no sistema de rodízio oferece um cardápio com mais de cem sabores de pizza. Para que os clientes possam experimentar a maior variedade possível de sabores, as pizzas são servidas em fatias mais finas do que o usual. Como forma de compensar o formato mais estreito das fatias, as pizzas produzidas no local têm um diâmetro maior do que a média das pizzas servidas nesse sistema. A figura a seguir representa uma pizza desse estabelecimento, com destaque para o tamanho reduzido das fatias servidas no rodízio.
+
+\begin{center}
+  \includegraphics[width=6.0cm]{figuras/Poliedro-03-2024-q171-enunciado.png}
+\end{center}
+
+Figura fora de escala
+
+Nessa figura, o ponto O corresponde ao centro da pizza circular, e o setor circular que representa uma fatia é tal que med($A\hat{O}B$) = 10° e med($\overset{\frown}{AB}$) = $\dfrac{7\pi}{6}$ cm.
+
+Qual é o diâmetro, em centímetro, de uma pizza produzida nesse estabelecimento?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12
+  \item 21
+  \item 42
+  \item 84
+  \item 126
+\end{enumerate}
+\label{qe34}
+\end{blocoquestao}
+
+% ===== Questão 35 - [Poliedro/01/2024] - Questão 169 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q169/01/2024]}}\label{qs35}
+Um vitral foi projetado para adornar a parte superior do batente de uma porta. Essa peça é composta de um setor circular e dois triângulos congruentes, como mostra a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=5.9cm]{figuras/Poliedro-01-2024-q169-enunciado.png}
+\end{center}
+
+Nesse projeto, os triângulos ABC e ADE são retângulos em B e E, respectivamente. Além disso, AC = AD = 60 cm, BC = DE = 30 cm e os catetos AE e AB são colineares. Por sua vez, o setor circular ACD é obtido de uma circunferência com centro em A e raio igual a 60 cm. Para dar sustentação a esse vitral, o projeto prevê ainda a utilização de uma estrutura metálica com o formato do arco de circunferência $\overset{\frown}{CD}$.
+
+Com base nessas informações, o comprimento, em centímetro, do arco metálico utilizado nesse vitral é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 20$\pi$.
+  \item 30$\pi$.
+  \item 40$\pi$.
+  \item 50$\pi$.
+  \item 60$\pi$.
+\end{enumerate}
+\label{qe35}
+\end{blocoquestao}
+
+% ===== Questão 36 - [Poliedro/02/2024] - Questão 143 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q143/02/2024]}}\label{qs36}
+Nas imagens a seguir, o padrão geométrico do painel representado à esquerda é formado pela repetição da figura indicada à direita, que, por sua vez, é definida por alguns arcos de circunferência traçados na parte interna de um quadrado ABCD com 24 cm de lado.
+
+\begin{center}
+  \includegraphics[width=9.7cm]{figuras/Poliedro-02-2024-q143-enunciado.png}
+\end{center}
+
+Nesse quadrado, dos três arcos que cercam a figura, o centro dos dois menores fica sobre os vértices A e D, e o do maior fica sobre o ponto central do quadrilátero. Adote a aproximação $\pi$ ≅ 3{,}14.
+
+Com base nessas informações, o comprimento do contorno da figura que se repete no padrão do painel pode ser estimado, em centímetro, em
+
+\begin{enumerate}[label=\Alph*)]
+  \item 72.
+  \item 75.
+  \item 96.
+  \item 132.
+  \item 151.
+\end{enumerate}
+\label{qe36}
+\end{blocoquestao}
+
+% ===== Questão 37 - [Bernoulli/07/2024] - Questão 138 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q138/07/2024]}}\label{qs37}
+Uma praça circular de pedra, que foi descoberta no Peru em 2018, data de 4\,750 anos atrás, é tão remota quanto as pirâmides do Egito e o monumento megalítico de Stonehenge, como confirmou um grupo de cientistas após realizar testes de radiocarbono. O local se caracteriza por sua construção única de grandes pedras colocadas verticalmente, que formam uma estrutura de 20 metros de diâmetro.
+
+\begin{flushright}\footnotesize Praça circular descoberta no Peru é tão antiga quanto pirâmides do Egito, dizem cientistas. Disponível em: \textless{}https://gauchazh.clicrbs.com.br\textgreater{} Acesso em: 27 maio 2024.\end{flushright}
+
+Uma equipe de arqueólogos pretende posicionar uma cerca circular em volta de todo o contorno dessa praça de pedra para interditar o local durante uma obra de restauração, deixando um vão de 2 metros entre o contorno externo dessa praça e a cerca.
+
+Considerando $\pi$ = 3, o comprimento total dessa cerca circular a ser instalada, em metro, será de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 60.
+  \item 66.
+  \item 72.
+  \item 120.
+  \item 132.
+\end{enumerate}
+\label{qe37}
+\end{blocoquestao}
+
+% ===== Questão 38 - [Somos/01/2024] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q148/01/2024]}}\label{qs38}
+A maior roda-gigante sem raios do mundo, de 145 metros de altura e que é, além disso, a quarta maior do planeta, foi inaugurada hoje na cidade de Weifang, na província oriental de Shandong, na China. Finalizada em 2017, esta roda-gigante fica no centro de uma ponte que cruza o rio Bailing e também é conhecida como “Olho de Bohai”, em honra ao mar de mesmo nome que banha o litoral norte da província de Shandong. A estrutura tem 125 metros de diâmetro e 36 cabines com capacidade cada uma delas para dez passageiros.
+
+\begin{flushright}\footnotesize Disponível em: www.exame.com. Acesso em: 11 set. 2023.\end{flushright}
+
+Suponha que a roda-gigante mencionada no texto seja projetada em um eixo de coordenadas cartesianas na escala de 1 cm no plano equivalente a 10 m no real com o seu centro no ponto (4, 9).
+
+Nesse caso, a equação que determina a circunferência dessa roda-gigante será:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $(x-4)^{2}+(y-9)^{2}=6{,}25$
+  \item $(x-4)^{2}+(y-9)^{2}=12{,}5$
+  \item $(x-4)^{2}+(y-9)^{2}=(6{,}25)^{2}$
+  \item $(x-4)^{2}+(y-9)^{2}=(12{,}5)^{2}$
+  \item $(x-4)^{2}-(y-9)^{2}=(6{,}25)^{2}$
+\end{enumerate}
+\label{qe38}
+\end{blocoquestao}
+
+% ===== Questão 39 - [Bernoulli/00/2023] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q150/00/2023]}}\label{qs39}
+Um navio sai da origem de um sistema de coordenadas cartesianas, com as medidas dadas em km, na direção da reta y = x, no sentido crescente de x. Adiante de seu percurso, o navio para num ponto D, que tem abscissa 8, e avista duas pessoas numa ilha delimitada pela região (x – 12)$^{2}$ + (y – 8)$^{2}$ = 4.Uma pessoa se encontra no ponto O, centro da ilha, e outra, no ponto F, tal que DF é tangente à ilha, conforme a imagem a seguir:
+
+\begin{center}
+  \includegraphics[width=8.8cm]{figuras/Bernoulli-00-2023-q150-enunciado.png}
+\end{center}
+
+Nesse momento, saem dois barcos menores do navio, cada um na direção de uma pessoa para prestar o socorro. O valor do menor ângulo entre a direção das duas equipes de salvamento é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 30°.
+  \item 45°.
+  \item 60°.
+  \item 90°.
+  \item 150°.
+\end{enumerate}
+\label{qe39}
+\end{blocoquestao}
+
+% ===== Questão 40 - [Bernoulli/00/2023] - Questão 156 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q156/00/2023]}}\label{qs40}
+Em projetos arquitetônicos, são utilizados programas de computador para efetuar os desenhos de forma correta. Ao desenhar uma mesa redonda com quatro bancos também redondos, um projetista indicou a posição de cada item usando a equação da circunferência que representa cada um desses móveis no plano cartesiano.
+
+O resultado do projeto gráfico ficou conforme a figura a seguir:
+
+\begin{center}
+  \includegraphics[width=7.1cm]{figuras/Bernoulli-00-2023-q156-enunciado.png}
+\end{center}
+
+Ao analisar o resultado, ele notou que uma das equações foi inserida de maneira incorreta.
+
+Dessa maneira, para posicionar o banco de forma correta e simétrica aos demais, o projetista deverá inserir a equação:
+
+\begin{enumerate}[label=\Alph*)]
+  \item x$^{2}$ + y$^{2}$ = 1
+  \item x$^{2}$ + (y + 1)$^{2}$ = 1
+  \item x$^{2}$ + (y + 2)$^{2}$ = 1
+  \item (x + 1)$^{2}$ + y$^{2}$ = 1
+  \item (x + 2)$^{2}$ + (y + 2)$^{2}$ = 1
+\end{enumerate}
+\label{qe40}
+\end{blocoquestao}
+
+% ===== Questão 41 - [Bernoulli/06/2023] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q177/06/2023]}}\label{qs41}
+\begin{center}\textbf{Os Sangakus e a Matemática Japonesa}\end{center}
+
+Os sangakus são tábuas comemorativas, em madeira, presentes em pequenos santuários budistas japoneses. O conteúdo e a forma dos sangakus são enunciados de problemas, propostos por um indivíduo, com ou sem solução conhecida. Eles são relativamente sucintos e inspirados, na maioria dos casos, em composições geométricas complexas, nas quais quadrados, círculos, elipses, esferas ou cubos se cruzam ou tangenciam harmoniosamente.
+
+\begin{center}
+  \includegraphics[width=6.0cm]{figuras/Bernoulli-06-2023-q177-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}http://matematicarev.blogspot.com\textgreater{}. Acesso em: 5 jul. 2023 (Adaptação).\end{flushright}
+
+Em um sangaku, há desenhado um triângulo ABC, retângulo em A, em que os lados AB e BC medem, respectivamente, 9 cm e 15 cm. Nesse sangaku, é pedido o diâmetro da maior circunferência que se pode desenhar na região interior a esse triângulo.
+
+A solução, em centímetro, para esse sangaku é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3.
+  \item 6.
+  \item 9.
+  \item 12.
+  \item 15.
+\end{enumerate}
+\label{qe41}
+\end{blocoquestao}
+
+% ===== Questão 42 - [Bernoulli/07/2023] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q163/07/2023]}}\label{qs42}
+Oito postes, igualmente espaçados, utilizados na iluminação de uma praça circular de centro O, de 32 metros de diâmetro, estão distribuídos sobre a circunferência dessa praça e são indicados, na figura, pelos pontos A, B, C, D, E, F, G e H.
+
+\begin{center}
+  \includegraphics[width=4.8cm]{figuras/Bernoulli-07-2023-q163-enunciado.png}
+\end{center}
+
+Para resolver um problema de instalação elétrica nos postes localizados nos pontos F e A, um fio será conduzido do ponto O até o ponto F, pelo raio OF, e, em seguida, o fio será conduzido pelo arco $\overset{\frown}{FA}$, até o ponto A.
+
+Considerando $\pi$ $\cong$ 3{,}14, o comprimento mínimo de fio a ser utilizado nesse procedimento será de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 37{,}68 m.
+  \item 53{,}68 m.
+  \item 75{,}36 m.
+  \item 107{,}36 m.
+  \item 139{,}36 m.
+\end{enumerate}
+\label{qe42}
+\end{blocoquestao}
+
+% ===== Questão 43 - [Poliedro/01/2023] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q168/01/2023]}}\label{qs43}
+O mecanismo de um relógio analógico utiliza duas engrenagens circulares tangentes internamente entre si, de modo que a engrenagem menor fica inscrita em uma região determinada por um diâmetro, uma corda e um arco de circunferência da engrenagem maior, respectivamente indicados por AB, AC e $\overset{\frown}{BC}$ na figura a seguir, em que P e Q correspondem aos pontos de tangência da engrenagem menor com AC e AB, respectivamente.
+
+\begin{center}
+  \includegraphics[width=4.9cm]{figuras/Poliedro-01-2023-q168-enunciado.png}
+\end{center}
+
+Para garantir o bom funcionamento do relógio, um relojoeiro precisa relacionar corretamente as medidas dos menores arcos $\overset{\frown}{PQ}$ e $\overset{\frown}{BC}$ das circunferências que representam as engrenagens.
+
+Nessas condições, se a medida do menor arco $\overset{\frown}{BC}$ for igual a 78°, a medida do menor arco $\overset{\frown}{PQ}$ será igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 282°.
+  \item 219°.
+  \item 204°.
+  \item 141°.
+  \item 102°.
+\end{enumerate}
+\label{qe43}
+\end{blocoquestao}
+
+% ===== Questão 44 - [Poliedro/02/2023] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q179/02/2023]}}\label{qs44}
+Durante o teste de um carro de corrida em um autódromo plano e circular, o piloto percorre o trajeto entre os pontos de referência A e B da pista, de modo que, no centro da circunferência delimitada pelo circuito, um engenheiro que analisa a volta observa o carro em teste descrever o arco $\overset{\frown}{AB}$ de medida igual a 183°. Ao longo desse percurso, o piloto, chamado de P, olha algumas vezes para a direção do interior do autódromo e consegue enxergar os dois pontos de referência citados.
+
+Nessas condições, o ângulo de visão $A\hat{P}B$ do piloto ao avistar, do interior do veículo em movimento, os pontos A e B da pista vale
+
+\begin{enumerate}[label=\Alph*)]
+  \item 59{,}0°.
+  \item 61{,}0°.
+  \item 88{,}5°.
+  \item 91{,}5°.
+  \item 177{,}0°.
+\end{enumerate}
+\label{qe44}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 45 - [Poliedro/04/2023] - Questão 158 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q158/04/2023]}}\label{qs45}
+Um artesão produz diversas réplicas em tamanho real de charretes usadas no século XIX. Antes de anexar uma roda a um dos eixos da charrete, o artesão faz três testes de estabilidade, de modo que cada roda percorre alguns trechos em linha reta. O quadro apresenta os índices de deslocamento de uma roda com diâmetro de 1{,}2 m que foi testada pelo artesão.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+ & \textbf{Deslocamento total em cada teste} \\ \hline
+Teste I & 3 voltas \\ \hline
+Teste II & 5 voltas e meia \\ \hline
+Teste III & 4 voltas e meia \\ \hline
+\end{tabular}
+\end{center}
+
+Com base nessas informações, qual é a distância total percorrida por essa roda, em metro, considerando o número de voltas realizadas nos três testes que foram feitos?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5{,}4$\pi$
+  \item 7{,}8$\pi$
+  \item 14{,}4$\pi$
+  \item 15{,}6$\pi$
+  \item 31{,}2$\pi$
+\end{enumerate}
+\label{qe45}
+\end{blocoquestao}
+
+% ===== Questão 46 - [Poliedro/04/2023] - Questão 170 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q170/04/2023]}}\label{qs46}
+TEXTO I
+
+O Brasil é uma potência mundial do skate desde que Bob Burnquist e Sandro Dias, no início dos anos 2000, elevaram o nome do país dentro do esporte. Mas para se manter no topo é preciso ter capacidade de renovação, algo que os brasileiros vêm fazendo nos últimos anos. Em 2004, o Mineirinho foi o primeiro brasileiro a acertar o 900°, manobra realizada até hoje por apenas 16 atletas no mundo todo. E o último a conseguir a façanha foi Guillherme Khury, de apenas 8 anos.
+
+\begin{flushright}\footnotesize FERA, R. M. “Brasileiro de 8 anos acerta 900°, quebra recorde e sonha voar ainda mais alto”. Disponível em: https://esportefera.com.br. Acesso em: 12 jun. 2023.\end{flushright}
+
+\begin{center}
+  \includegraphics[width=11.8cm]{figuras/Poliedro-04-2023-q170-enunciado.png}
+\end{center}
+
+Adote a aproximação $\pi = 3$.
+
+No ângulo da manobra mencionada no Texto I, considerando o ponto A do Texto II como centro de rotação, qual será a distância percorrida pela extremidade B do skate?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 261{,}0 cm
+  \item 276{,}0 cm
+  \item 652{,}5 cm
+  \item 690{,}0 cm
+  \item 847{,}5 cm
+\end{enumerate}
+\label{qe46}
+\end{blocoquestao}
+
+% ===== Questão 47 - [Poliedro/05/2023] - Questão 152 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q152/05/2023]}}\label{qs47}
+Um motorista que seguia viagem pela estrada passou em alta velocidade por um buraco no asfalto, e, apesar de um dos pneus do seu carro ter sido levemente danificado, ele conseguiu dirigir sem parar até o posto de combustível mais próximo. No estabelecimento, um funcionário do posto realizou um conserto provisório com uma proteção colocada sobre a região danificada do pneu, como mostra a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=4.8cm]{figuras/Poliedro-05-2023-q152-enunciado.png}
+\end{center}
+
+Sabe-se que a proteção colocada ocupou um terço da circunferência externa do pneu, cujo diâmetro é 60 cm. Adote a aproximação $\pi \cong 3$.
+
+O comprimento, em centímetro, dessa proteção mede, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 30.
+  \item 60.
+  \item 90.
+  \item 120.
+  \item 180.
+\end{enumerate}
+\label{qe47}
+\end{blocoquestao}
+
+% ===== Questão 48 - [SAS/02/2023] - Questão 169 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q169/02/2023]}}\label{qs48}
+Pode ter durado 100 anos, mas o primeiro presidente dos Estados Unidos, George Washington, finalmente recebeu um monumento em sua homenagem, em 9 de outubro de 1888.
+
+O Monumento a Washington foi construído no formato de um obelisco egípcio. É composto de 36 mil peças de mármore e granito que pesam mais de 73 mil toneladas. Sua base é cercada por uma circunferência de 73 metros de diâmetro com 50 bandeiras americanas, que representam os 50 estados.
+
+\begin{flushright}\footnotesize Disponível em: https://share.america.gov. Acesso em: 8 dez. 2022. (adaptado)\end{flushright}
+
+Considere que as bandeiras foram dispostas igualmente espaçadas e utilize 3 como aproximação para $\pi$.
+
+Seguindo pela circunferência que cerca a base do Monumento a Washington, a distância entre duas bandeiras consecutivas, em metro, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}46.
+  \item 2{,}19.
+  \item 2{,}92.
+  \item 4{,}38.
+  \item 8{,}76.
+\end{enumerate}
+\label{qe48}
+\end{blocoquestao}
+
+% ===== Questão 49 - [SAS/03/2023] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q145/03/2023]}}\label{qs49}
+Uma atleta amadora treina para competições de atletismo em 3 pistas de corrida, as quais têm diferentes comprimentos, conforme indicado no quadro a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Pista} & \textbf{Comprimento} \\ \hline
+A & 90 m \\ \hline
+B & 35 dam \\ \hline
+C & 7{,}2 hm \\ \hline
+\end{tabular}
+\end{center}
+
+Em certa semana, essa atleta treinou em dois dias – terça-feira e quinta-feira –, realizando diferentes percursos em cada um deles. Na terça-feira, ela deu 4 voltas na pista A, 3 na pista B e 1 na pista C. Já o treino de quinta-feira consistiu em 2 voltas na pista A, 4 na pista B e 2 na pista C.
+
+Em comparação com o treino de terça-feira, essa atleta percorreu, durante o treino de quinta-feira,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 890 m a mais.
+  \item 242 m a mais.
+  \item 138 m a menos.
+  \item 242 m a menos.
+  \item 890 m a menos.
+\end{enumerate}
+\label{qe49}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 50 - [Bernoulli/04/2022] - Questão 161 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q161/04/2022]}}\label{qs50}
+Na feira cultural de uma escola, estava sendo montada uma apresentação para representar a lenda do Rei Arthur e os 12 cavaleiros da Távola Redonda. A távola utilizada tinha formato circular e 1{,}8 metro de diâmetro. Para transportar essa mesa até a entrada do local da apresentação, os responsáveis deram 25 voltas completas nessa mesa, sem arrastar, a partir da portaria da escola, sendo que uma volta completa da mesa correspondeu a um deslocamento igual ao perímetro da mesa. A tabela a seguir mostra as distâncias da portaria até cinco locais diferentes dessa escola.
+
+\begin{center}
+{\small\setlength{\tabcolsep}{3pt}\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+\hline
+\textbf{Local} & \textbf{Auditório} & \textbf{Anfiteatro} & \textbf{Pátio externo} & \textbf{Estacionamento} & \textbf{Ginásio poliesportivo} \\ \hline
+Distância (metro) & 22{,}5 & 45{,}0 & 67{,}5 & 135{,}0 & 270{,}0 \\ \hline
+\end{tabularx}}
+\end{center}
+
+Sabendo que foi percorrido o menor caminho possível com essa mesa até o local da apresentação e considerando $\pi \cong 3$, a apresentação foi realizada no
+
+\begin{enumerate}[label=\Alph*)]
+  \item auditório.
+  \item anfiteatro.
+  \item pátio externo.
+  \item estacionamento.
+  \item ginásio poliesportivo.
+\end{enumerate}
+\label{qe50}
+\end{blocoquestao}
+
+% ===== Questão 51 - [Bernoulli/05/2022] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q177/05/2022]}}\label{qs51}
+Para realizar um corte em uma peça cilíndrica de metal, um serralheiro recebeu o seguinte esboço do projeto, com a representação circular do corte transversal da peça.
+
+\begin{center}
+  \includegraphics[width=6.0cm]{figuras/Bernoulli-05-2022-q177-enunciado.png}
+\end{center}
+
+Ele precisa realizar esse corte de tal forma que o triângulo representado no esboço esteja inscrito na circunferência e, por isso, deve inicialmente escolher uma peça cilíndrica que tenha o raio igual ao da circunferência indicada.
+
+O raio da peça que atende às exigências, em centímetro, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2.
+  \item 4.
+  \item 8.
+  \item 16.
+  \item 32.
+\end{enumerate}
+\label{qe51}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 52 - [Bernoulli/05/2022] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q180/05/2022]}}\label{qs52}
+A praça circular de uma cidade possui uma câmera de segurança localizada no ponto C, centro da praça, que tem um ângulo $\alpha$ de visão relativo ao arco menor $\overset{\frown}{AB}$, conforme a figura a seguir:
+
+\begin{center}
+  \includegraphics[width=8.2cm]{figuras/Bernoulli-05-2022-q180-enunciado.png}
+\end{center}
+
+Devido a uma obra na praça, a câmera será transportada para o ponto P, formando o ângulo inscrito $A\hat{P}B$.
+
+Dessa forma, para que, na nova posição da câmera, o ângulo de visão ainda seja relativo ao menor arco $\overset{\frown}{AB}$, ele deve equivaler
+
+\begin{enumerate}[label=\Alph*)]
+  \item ao quádruplo de $\alpha$.
+  \item ao dobro de $\alpha$.
+  \item a $\alpha$.
+  \item à metade de $\alpha$.
+  \item à quarta parte de $\alpha$.
+\end{enumerate}
+\label{qe52}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 53 - [Bernoulli/06/2022] - Questão 144 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q144/06/2022]}}\label{qs53}
+A pedido dos moradores de um bairro, será construído um caminho interno a uma praça circular para melhorar o deslocamento dos pedestres entre duas ruas tangentes a essa praça. O responsável por esse projeto construiu uma planta da região, identificando o caminho a ser construído como PQ, em que P e Q são os pontos de tangências das ruas M e N, respectivamente, com a praça, conforme a imagem a seguir:
+
+\begin{center}
+  \includegraphics[width=9.2cm]{figuras/Bernoulli-06-2022-q144-enunciado.png}
+\end{center}
+
+Sabe-se que o menor arco PQ tem medida 140° e que o responsável precisava determinar o ângulo $\alpha$ para iniciar a construção pedida pelos moradores.
+
+Dessa maneira, o ângulo $\alpha$ será igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 40°.
+  \item 60°.
+  \item 70°.
+  \item 87°.
+  \item 100°.
+\end{enumerate}
+\label{qe53}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 54 - [Bernoulli/06/2022] - Questão 166 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q166/06/2022]}}\label{qs54}
+Um carroceiro de uma região rural, durante sua viagem, verificou que uma das rodas de madeira do seu veículo havia estragado e, para o conserto, irá realizar a seguinte construção na roda.
+
+\begin{center}
+  \includegraphics[width=6.5cm]{figuras/Bernoulli-06-2022-q166-enunciado.png}
+\end{center}
+
+A avaria ocorreu no ponto C e, para estabilizar a roda, ele irá fixar 4 hastes AP, BP, AB e PC. O diâmetro AB da roda mede 50 cm e C é o centro da circunferência.
+
+De acordo com as informações, a medida, em centímetro, do segmento PC que deve ser instalado na roda é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 20.
+  \item 25.
+  \item 30.
+  \item 40.
+  \item 50.
+\end{enumerate}
+\label{qe54}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 55 - [Bernoulli/06/2022] - Questão 172 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q172/06/2022]}}\label{qs55}
+Uma pessoa, durante suas férias, estava realizando saltos em um lago, utilizando uma corda de 15 metros, com um ponto fixo em uma árvore, conforme a ilustração a seguir:
+
+\begin{center}
+  \includegraphics[width=9.9cm]{figuras/Bernoulli-06-2022-q172-enunciado.png}
+\end{center}
+
+Para o salto representado, a pessoa descreveu, em sua trajetória, um arco com abertura igual a $\alpha = \dfrac{\pi}{2}$ rad.
+
+Considerando $\pi$ = 3{,}14, o comprimento do arco circular percorrido por essa pessoa durante o balanço, em metro, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 47{,}10.
+  \item 45{,}00.
+  \item 23{,}55.
+  \item 22{,}50.
+  \item 11{,}76.
+\end{enumerate}
+\label{qe55}
+\end{blocoquestao}
+
+% ===== Questão 56 - [Bernoulli/07/2022] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q137/07/2022]}}\label{qs56}
+Para participar de um torneio de futebol, o presidente de um clube encomendou uma nova bandeira para o time, na qual, no centro, se localizaria o escudo do time, formado por um triângulo inscrito em uma circunferência de raio 2{,}5 m.
+
+O responsável pela encomenda anotou que a área do triângulo é 6 m$^{2}$ e que os lados do triângulo medem 3 m, 5 m e x m.
+
+Para calcular a medida x do lado do triângulo, o responsável pela encomenda usou a informação de que a área de um triângulo inscrito em uma circunferência é igual ao produto das medidas dos lados dividido por quatro vezes o raio dessa circunferência.
+
+Desse modo, a medida x do lado desse triângulo, em metro, encontrada pelo responsável pela encomenda é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2{,}5.
+  \item 3{,}0.
+  \item 4{,}0.
+  \item 4{,}5.
+  \item 5{,}0.
+\end{enumerate}
+\label{qe56}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 57 - [Bernoulli/07/2022] - Questão 175 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q175/07/2022]}}\label{qs57}
+Um churrasqueiro irá reformar uma grelha, composta por uma circunferência metálica e duas hastes retilíneas, conforme representação a seguir, fora de escala, em que CD = 21 cm, AB = 15 cm e PA = 5 cm.
+
+\begin{center}
+  \includegraphics[width=8.2cm]{figuras/Bernoulli-07-2022-q175-enunciado.png}
+\end{center}
+
+O churrasqueiro sabe que a relação entre as medidas é dada por $PC \cdot PD = PA \cdot PB$.
+
+Dessa maneira, para o conserto, ele irá solicitar a um serralheiro uma haste com o mesmo comprimento do segmento $\overline{PC}$, que, em centímetro, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4.
+  \item 5.
+  \item 14.
+  \item 25.
+  \item 28.
+\end{enumerate}
+\label{qe57}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 58 - [Bernoulli/Extra/2022] - Questão 141 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q141/Extra/2022]}}\label{qs58}
+O símbolo de uma empresa é formado por um trapézio isósceles circunscrito a uma circunferência. Na proposta original enviada para a gráfica que vai imprimir esse símbolo, a base maior do trapézio mede 14 cm e a base menor mede 10 cm, conforme imagem a seguir:
+
+\begin{center}
+  \includegraphics[width=7.0cm]{figuras/Bernoulli-Extra-2022-q141-enunciado.png}
+\end{center}
+
+A fim de garantir a exatidão das medidas e a fidelidade à proposta original, o designer responsável pela reprodução do símbolo no software da gráfica calculou a medida x de cada um dos lados não paralelos do trapézio.
+
+A medida encontrada pelo designer, para cada lado não paralelo do trapézio, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 8 cm.
+  \item 10 cm.
+  \item 12 cm.
+  \item 15 cm.
+  \item 18 cm.
+\end{enumerate}
+\label{qe58}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 59 - [Poliedro/01/2022] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q137/01/2022]}}\label{qs59}
+Durante uma operação de busca de um fugitivo, a polícia foi informada de que o indivíduo procurado estava escondido em uma casa abandonada, em uma área de mata fechada. Para impedir uma nova fuga, a equipe policial montou um cerco com raio de 8 km em torno da casa onde o fugitivo se escondia. A figura a seguir representa o cerco montado pela polícia, em que a casa corresponde ao centro da região circular cercada.
+
+\begin{center}
+  \includegraphics[width=4.5cm]{figuras/Poliedro-01-2022-q137-enunciado.png}
+\end{center}
+
+Ao representar a região cercada em um plano cartesiano de coordenadas x e y, dadas em quilômetro, considere que a casa onde se encontra o fugitivo corresponde ao ponto de coordenadas (4, 5).
+
+Nesse plano, a curva correspondente ao cerco policial é determinada pela equação:
+
+\begin{enumerate}[label=\Alph*)]
+  \item x$^{2}$ + y$^{2}$ = 8
+  \item x$^{2}$ + y$^{2}$ = 64
+  \item (x – 4)$^{2}$ + (y – 5)$^{2}$ = 8
+  \item (x – 4)$^{2}$ + (y – 5)$^{2}$ = 64
+  \item (x + 4)$^{2}$ + (y + 5)$^{2}$ = 64
+\end{enumerate}
+\label{qe59}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 60 - [Poliedro/01/2022] - Questão 161 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q161/01/2022]}}\label{qs60}
+Um homem deseja instalar um vitral de formato circular em uma das paredes da sala de sua casa. Para que a instalação seja feita, é necessário que o vitral, que é constituído de uma única peça, passe pela porta da sala, que tem formato retangular e cujas dimensões internas são mostradas na figura.
+
+\begin{center}
+  \includegraphics[width=4.0cm]{figuras/Poliedro-01-2022-q161-enunciado.png}
+\end{center}
+
+O homem dispõe de cinco opções de tamanho para o vitral a ser instalado e, uma vez que o tamanho máximo da peça é restringido pelas dimensões da porta, deseja escolher o de maior diâmetro possível. As opções disponíveis estão indicadas na tabela. Desconsidere a espessura dos vitrais.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Vitral} & \textbf{Diâmetro (cm)} \\ \hline
+1 & 230 \\ \hline
+2 & 220 \\ \hline
+3 & 210 \\ \hline
+4 & 200 \\ \hline
+5 & 190 \\ \hline
+\end{tabular}
+\end{center}
+
+Nessas condições, o vitral que o homem deve escolher é o de número
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 2.
+  \item 3.
+  \item 4.
+  \item 5.
+\end{enumerate}
+\label{qe60}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 61 - [Poliedro/01/2022] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q177/01/2022]}}\label{qs61}
+No século XIX, o engenheiro Franz Reuleaux projetou mecanismos capazes de substituírem os cilindros no processo de transporte por rolagem. A ilustração mostra o exemplo de uma substituição proposta em seus projetos.
+
+\begin{center}
+  \includegraphics[width=14.8cm]{figuras/Poliedro-01-2022-q177-enunciado.png}
+\end{center}
+
+A forma geométrica utilizada no exemplo ilustrado à direita ficou conhecida como triângulo de Reuleaux e, embora não seja exatamente um triângulo, é construída a partir dos vértices de um triângulo equilátero ABC. Os arcos que contornam a “roda triangular” de Reuleaux têm centros nos vértices do triângulo. Além disso, de acordo com os projetos ilustrados, tanto o par de rodas circulares como o par de rodas “triangulares” elevam em 1 m o bloco retangular transportado.
+
+Sejam $P_{C}$ e $P_{T}$ o perímetro da roda circular e o da roda “triangular”, respectivamente. A relação entre essas medidas é expressa por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $P_{C} = P_{T}$
+  \item $P_{C} = 2P_{T}$
+  \item $P_{C} = \sqrt{3}P_{T}$
+  \item $P_{C} = 3P_{T}$
+  \item $P_{C} = 2\sqrt{3}P_{T}$
+\end{enumerate}
+\label{qe61}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 62 - [Poliedro/02/2022] - Questão 162 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q162/02/2022]}}\label{qs62}
+O projeto de um portão de ferro será digitalizado em um software que, com o auxílio de dois eixos cartesianos, parametriza formas geométricas de acordo com conceitos da Geometria Analítica, conforme mostrado na figura.
+
+Sabe-se que as três circunferências presentes na imagem do portão são concêntricas e que a equação da menor circunferência é x$^{2}$ + y$^{2}$ – 100x – 200y + 11\,600 = 0. Com base nessas informações, a equação da maior circunferência é dada por:
+
+\begin{center}
+  \includegraphics[width=8.6cm]{figuras/Poliedro-02-2022-q162-enunciado.png}
+\end{center}
+
+\begin{enumerate}[label=\Alph*)]
+  \item x$^{2}$ + y$^{2}$ – 100x – 200y + 10\,000 = 0
+  \item x$^{2}$ + y$^{2}$ – 100x – 200y + 2\,500 = 0
+  \item x$^{2}$ + y$^{2}$ – 100x – 200y + 1\,000 = 0
+  \item x$^{2}$ + y$^{2}$ + 100x + 200y + 2\,500 = 0
+  \item x$^{2}$ + y$^{2}$ + 100x + 200y + 10\,000 = 0
+\end{enumerate}
+\label{qe62}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 63 - [Poliedro/02/2022] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q180/02/2022]}}\label{qs63}
+Uma empresa do setor de telecomunicações instalou, ao longo de uma região circular, nove antenas igualmente espaçadas, as quais são representadas na imagem pelos pontos A, B, C, D, E, F, G, H e I.
+
+\begin{center}
+  \includegraphics[width=8.1cm]{figuras/Poliedro-02-2022-q180-enunciado.png}
+\end{center}
+
+O sinal enviado do ponto S por um celular é captado pelas antenas C e E e, em seguida, redirecionado para as antenas A, I, H e G sob os ângulos de transmissão $\alpha$, $\beta$ e $\theta$.
+
+A soma $\alpha$ + $\beta$ + $\theta$ vale
+
+\begin{enumerate}[label=\Alph*)]
+  \item 100°.
+  \item 170°.
+  \item 180°.
+  \item 260°.
+  \item 360°.
+\end{enumerate}
+\label{qe63}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 64 - [SAS/01/2022] - Questão 151 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q151/01/2022]}}\label{qs64}
+Um fabricante de tubulações precisa enviar quatro canos feitos sob medida para um de seus clientes. Os canos têm a forma de um cilindro de raio externo R e serão acomodados em uma caixa de forma que cada um deles tangencie outros dois e as paredes da caixa. Para evitar danos no transporte, um cano menor será inserido entre os demais canos, tangenciando-os, conforme indicado na figura a seguir.
+
+\begin{center}
+  \includegraphics[width=4.6cm]{figuras/SAS-01-2022-q151-enunciado.png}
+\end{center}
+
+Nessas condições, o comprimento da circunferência do cano menor em função de R deve ser igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item $4\pi R \cdot (\sqrt{2} - 1)$
+  \item $2\pi R \cdot (\sqrt{2} + 2)$
+  \item $2\pi R \cdot (\sqrt{2} + 1)$
+  \item $2\pi R \cdot (\sqrt{2} - 1)$
+  \item $2\pi R \cdot (\sqrt{2} - 2)$
+\end{enumerate}
+\label{qe64}
+\end{blocoquestao}
+
+% ===== Questão 65 - [SAS/02/2022] - Questão 147 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q147/02/2022]}}\label{qs65}
+O tiro inicial, ou de saída, é executado no início ou reinício de uma partida de futebol. Para realizá-lo, a bola é colocada no chão sobre o ponto central do campo, e todos os jogadores, exceto o jogador executante do tiro de saída, devem se encontrar no próprio meio-campo, de modo que os adversários da equipe que executará o tiro se encontrem a uma distância de pelo menos 9{,}15 m da bola, medida que corresponde ao raio da circunferência central. O jogador que executa o tiro, por sua vez, deve se posicionar dentro da circunferência central do campo.
+
+\begin{flushright}\footnotesize Disponível em: https://conteudo.cbf.com.br. Acesso em: 25 nov. 2021. (adaptado)\end{flushright}
+
+Considere um plano cartesiano xOy com origem no ponto central de um campo e com medidas expressas em metro e o eixo das abscissas paralelo ao maior lado deste.
+
+Nesse plano cartesiano, a posição do jogador que executa o tiro de saída satisfaz a expressão
+
+\begin{enumerate}[label=\Alph*)]
+  \item x$^{2}$ + y$^{2}$ = 9{,}15
+  \item x$^{2}$ + y$^{2}\geq$ 9{,}15
+  \item x$^{2}$ + y$^{2}$ = (9{,}15)$^{2}$
+  \item x$^{2}$ + y$^{2}$ < (9{,}15)$^{2}$
+  \item x$^{2}$ + y$^{2}\geq$ (9{,}15)$^{2}$
+\end{enumerate}
+\label{qe65}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 66 - [Somos/01/2022] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q145/01/2022]}}\label{qs66}
+Um grupo de 5 alunos está fazendo um trabalho de Matemática que consiste em construir uma horta em formato circular no pátio da escola. Para isso, a professora dividiu o pátio em 4 quadrantes, como num plano cartesiano, e deu a seguinte equação para os alunos: x$^{2}$ + y$^{2}$ - 10x - 6y + 25 = 0, para que eles descobrissem as dimensões da circunferência e o local correto onde a horta deve estar localizada.
+
+Cada um fez a sua representação, desenhou com um giz no pátio e mostrou os seus resultados aos colegas para conferirem.
+
+O esquema apresentado que representou corretamente a equação foi:
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-01-2022-q145-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-01-2022-q145-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-01-2022-q145-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-01-2022-q145-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Somos-01-2022-q145-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe66}
+\end{blocoquestao}
+
+% ===== Questão 67 - [Somos/05/2022] - Questão 149 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q149/05/2022]}}\label{qs67}
+Desejando levar a magia do Presépio do Pipiripau para sua cidade, Carlos resolveu montar sua própria versão da atração. Para fazer funcionar uma das cenas do presépio, ele precisou ligar duas polias de 20 cm de diâmetro, distantes 25 cm uma da outra por meio de uma correia, como mostra a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=7.4cm]{figuras/Somos-05-2022-q149-enunciado.png}
+\end{center}
+
+Para ligar essas polias, Carlos deverá usar uma correia de quantos centímetros de diâmetro? (Use $\pi$ = 3)
+
+\begin{enumerate}[label=\Alph*)]
+  \item 25
+  \item 45
+  \item 50
+  \item 65
+  \item 70
+\end{enumerate}
+\label{qe67}
+\end{blocoquestao}
+
+% ===== Questão 68 - [Bernoulli/05/2021] - Questão 143 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q143/05/2021]}}\label{qs68}
+Uma pizzaria tem como diferencial rechear a borda de suas \textit{pizzas} de 40 cm de diâmetro, sempre vendidas em fatias, com diferentes variedades de queijos. Sabe-se que cada fatia dessa \textit{pizza} representa um setor circular de $0{,}25\pi$ rad e que toda a borda é recheada.
+
+Desconsiderando a espessura da borda, o maior comprimento linear da borda recheada de queijo, em uma fatia dessa \textit{pizza}, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2{,}5 cm.
+  \item 5{,}0 cm.
+  \item 10{,}0 cm.
+  \item 5{,}0$\pi$ cm.
+  \item 10{,}0$\pi$ cm.
+\end{enumerate}
+\label{qe68}
+\end{blocoquestao}
+% ===== Questão 69 - [Bernoulli/05/2021] - Questão 166 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q166/05/2021]}}\label{qs69}
+Uma pessoa caminha diariamente em uma praça circular de centro C próxima de seu apartamento. O prédio em que essa pessoa mora fica em uma esquina do cruzamento entre as ruas r e s, que são tangentes à praça nos pontos B e A, respectivamente. Todos os dias, ao sair de seu prédio no ponto P, a pessoa caminha pela rua r até o ponto B, percorre o caminho $\overline{BA}$ interno à praça e dá algumas voltas na praça terminando no ponto A, de onde saiu para circular essa praça, e retorna para o seu prédio pela rua s.
+
+A representação esquemática da configuração das ruas e da praça pode ser vista na imagem a seguir.
+
+\begin{center}
+  \includegraphics[width=4cm]{figuras/Bernoulli-05-2021-q166-enunciado.png}
+\end{center}
+
+Sabendo que o ângulo central desse arco é $B\hat{C}A=108°$, a medida do ângulo $P\hat{B}A=x$, formado pelo trajeto AB percorrido e a rua r, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 36°.
+  \item 45°.
+  \item 54°.
+  \item 60°.
+  \item 72°.
+\end{enumerate}
+\label{qe69}
+\end{blocoquestao}
+% ===== Questão 70 - [Bernoulli/05/2021] - Questão 169 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q169/05/2021]}}\label{qs70}
+Para um trabalho escolar, um estudante desenhou quatro circunferências idênticas de raio 1 cm, tangentes umas às outras, e contornou a parte externa a partir dos pontos de tangência, conforme a imagem a seguir.
+
+\begin{center}
+  \includegraphics[width=4.5cm]{figuras/Bernoulli-05-2021-q169-enunciado.png}
+\end{center}
+
+Sabendo que um dos itens do trabalho do estudante era determinar o comprimento da parte contornada e que ele respondeu corretamente, a resposta dada pelo estudante, em centímetro, foi:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $2\pi$
+  \item $3\pi$
+  \item $6\pi$
+  \item $\dfrac{5\pi}{3}$
+  \item $\dfrac{20\pi}{3}$
+\end{enumerate}
+\label{qe70}
+\end{blocoquestao}
+% ===== Questão 71 - [Bernoulli/06/2021] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q179/06/2021]}}\label{qs71}
+Um pintor utiliza uma fita para revestir os rodapés de paredes a fim de impedir que a tinta ultrapasse lugares indesejáveis no projeto. Essa fita é mantida em carretéis circulares de 10 cm de diâmetro, que não se altera ao desenrolar a fita. Sabe-se que, no projeto atual, o pintor precisa revestir o rodapé de uma parede de comprimento 2{,}40 m.
+
+Considerando $\pi\cong3$, e supondo desprezível a espessura da fita, o número de voltas que o pintor terá que dar no carretel para revestir a parte desejada é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3.
+  \item 4.
+  \item 8.
+  \item 16.
+  \item 32.
+\end{enumerate}
+\label{qe71}
+\end{blocoquestao}
+% ===== Questão 72 - [Bernoulli/06/2021] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q180/06/2021]}}\label{qs72}
+Uma pessoa instalou um balanço em seu jardim para que seu filho pudesse brincar, composto de um banco e duas cordas que foram instaladas paralelas no banco. Enquanto seu filho brincava, ela observou, na vista lateral, que ele se balançava descrevendo o movimento ilustrado a seguir.
+
+\begin{center}
+  \includegraphics[width=7.5cm]{figuras/Bernoulli-06-2021-q180-enunciado.png}
+\end{center}
+
+Considerando $\pi\cong3$ e sabendo que o ângulo entre as duas posições descritas é de 60° e que o comprimento da corda esticada após a instalação é 5 m, o comprimento d do arco percorrido pela criança é igual a, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 30 m.
+  \item 20 m.
+  \item 15 m.
+  \item 5 m.
+  \item 3 m.
+\end{enumerate}
+\label{qe72}
+\end{blocoquestao}
+% ===== Questão 73 - [Bernoulli/07/2021] - Questão 158 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q158/07/2021]}}\label{qs73}
+A concessionária responsável pela manutenção de estradas em uma região constatou a necessidade de reparos nas estradas que ligam quatro cidades, A, B, C e D, e da construção de uma nova estrada ligando as cidades D e B. A equipe responsável por esse projeto analisou o mapa da região e verificou que os pontos que representavam as quatro cidades faziam parte de uma circunferência desenhada no mapa e que as estradas que ligavam essas cidades eram segmentos de retas, conforme ilustração a seguir.
+
+\begin{center}
+  \includegraphics[width=6cm]{figuras/Bernoulli-07-2021-q158-enunciado.png}
+\end{center}
+
+Para não alterar a configuração original das estradas, a equipe determinou os ângulos entre as estradas $\overline{AD}$ e $\overline{AB}$, $\overline{AC}$ e $\overline{AD}$, e $\overline{BC}$ e $\overline{BA}$, que são, respectivamente, 25°, 40° e 70°. Além disso, foi definido que a nova estrada ligando as cidades D e B seria o menor segmento de reta entre elas.
+
+Nessas condições, o ângulo x entre a estrada $\overline{AD}$ e a nova estrada $\overline{DB}$ será de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 40{,}0°.
+  \item 42{,}5°.
+  \item 45{,}0°.
+  \item 70{,}0°.
+  \item 85{,}0°.
+\end{enumerate}
+\label{qe73}
+\end{blocoquestao}
+% ===== Questão 74 - [Poliedro/01/2021] - Questão 57 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q57/01/2021]}}\label{qs74}
+Considere uma chapa de madeira representada pelo retângulo ABCD. A fim de fazer o encosto de uma cadeira, um marceneiro precisa realizar um corte nessa peça no formato do arco circular $\overset{\frown}{GLF}$, tangente ao lado $\overline{AD}$ em L, ponto médio desse segmento. Além disso, após o corte ser concluído, o centro do arco $\overset{\frown}{GLF}$ deverá pertencer ao eixo de simetria do encosto.
+
+\begin{center}
+  \includegraphics[width=4.5cm]{figuras/Poliedro-01-2021-q57-enunciado.png}
+\end{center}
+
+Considere AD = 30 cm e AG = DF = 3 cm.
+
+O raio, em centímetro, do arco $\overset{\frown}{GLF}$ é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 26.
+  \item 27.
+  \item 36.
+  \item 37.
+  \item 39.
+\end{enumerate}
+\label{qe74}
+\end{blocoquestao}
+% ===== Questão 75 - [Poliedro/02/2021] - Questão 171 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q171/02/2021]}}\label{qs75}
+Como parte de um plano de contingência para casos de desabastecimento de água, três cisternas cilíndricas idênticas foram instaladas na parte superior de um prédio comercial. O engenheiro responsável pela obra dimensionou as cisternas para que elas ficassem delimitadas em um espaço com formato de triângulo equilátero de lado igual a 4 m, de modo que os reservatórios cilíndricos fossem tangentes tanto entre si como em relação aos lados do triângulo. A figura apresenta a vista superior das cisternas.
+
+\begin{center}
+  \includegraphics[width=5cm]{figuras/Poliedro-02-2021-q171-enunciado.png}
+\end{center}
+
+Qual é o diâmetro, em metro, das cisternas?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\sqrt{3}-1$
+  \item $3-\sqrt{3}$
+  \item 1
+  \item $2\cdot(\sqrt{3}-1)$
+  \item $2\cdot(3-\sqrt{3})$
+\end{enumerate}
+\label{qe75}
+\end{blocoquestao}
+% ===== Questão 76 - [Poliedro/03/2021] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q148/03/2021]}}\label{qs76}
+A figura mostra um transportador de correia, equipamento utilizado em linhas de montagem de várias áreas industriais para realizar a transferência e a movimentação de materiais. Esse transportador utiliza dois roletes (rolos cilíndricos que dão sustentação à correia e são responsáveis por movimentá-la), cada um deles com 0{,}5 m de diâmetro. A distância entre os centros dos dois roletes mede 2 m.
+
+\begin{center}
+  \includegraphics[width=6cm]{figuras/Poliedro-03-2021-q148-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: https://dlpng.com/png/7110372\end{flushright}
+
+Considere que a correia está completamente tensionada (sem folga) e tem espessura desprezível. Utilize 3{,}14 como aproximação para $\pi$.
+
+O comprimento, em metro, da correia utilizada nesse transportador é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 7{,}14.
+  \item 5{,}57.
+  \item 5{,}14.
+  \item 5{,}00.
+  \item 3{,}57.
+\end{enumerate}
+\label{qe76}
+\end{blocoquestao}
+% ===== Questão 77 - [Poliedro/04/2021] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q137/04/2021]}}\label{qs77}
+A figura representa uma piscina circular construída em um \textit{deck} triangular de madeira, cujos vértices correspondem aos pontos A, B e C. Os três lados desse \textit{deck} tangenciam a borda da piscina nos pontos P, Q e R, e as medidas indicadas para os segmentos $\overline{BR}$ e $\overline{AQ}$ são dadas em metro.
+
+\begin{center}
+  \includegraphics[width=4.5cm]{figuras/Poliedro-04-2021-q137-enunciado.png}
+\end{center}
+
+Considere que o \textit{deck} tem 48 m de perímetro e que os lados $\overline{AB}$ e $\overline{AC}$ são congruentes.
+
+A medida, em metro, do raio dessa piscina é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4
+  \item $\dfrac{9}{2}$
+  \item $\dfrac{8\sqrt{3}}{3}$
+  \item 5
+  \item $\dfrac{16\sqrt{3}}{3}$
+\end{enumerate}
+\label{qe77}
+\end{blocoquestao}
+% ===== Questão 78 - [Poliedro/05/2021] - Questão 146 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q146/05/2021]}}\label{qs78}
+Em uma cidade onde o sistema viário conta com duas rotatórias de acesso congruentes, $R_1$ e $R_2$, a prefeitura iniciará a construção de uma terceira rotatória, $R_3$, com as mesmas dimensões das duas primeiras.
+
+A figura apresenta o projeto dessa obra, que contém a representação das três rotatórias em um sistema de coordenadas cartesianas com os eixos cotados em hectômetros (1 hm = 100 m).
+
+\begin{center}
+  \includegraphics[width=7cm]{figuras/Poliedro-05-2021-q146-enunciado.png}
+\end{center}
+
+De acordo com esse projeto, sabe-se que:
+\begin{itemize}
+\item os centros das três rotatórias formam um triângulo equilátero com medida dos lados igual a 1 km;
+\item os centros das rotatórias $R_1$ e $R_2$ estão situados sobre o eixo das abscissas;
+\item o centro da rotatória $R_3$ está situado sobre o eixo das ordenadas;
+\item as três rotatórias têm 200 m de diâmetro cada.
+\end{itemize}
+
+A equação cartesiana da circunferência que representa a rotatória $R_3$ é dada por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $x^2+y^2+74=0$
+  \item $x^2+y^2-10\sqrt{3}x+74=0$
+  \item $x^2+y^2-10\sqrt{3}y+74=0$
+  \item $x^2+y^2+10\sqrt{3}x+74=0$
+  \item $x^2+y^2+10\sqrt{3}y+74=0$
+\end{enumerate}
+\label{qe78}
+\end{blocoquestao}
+% ===== Questão 79 - [Somos/01/2021] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q177/01/2021]}}\label{qs79}
+Suponha que parte de uma passarela esteja sofrendo uma reforma e, para segurança dos pedestres, uma parte dela tenha sido interditada utilizando um contorno de cabo de aço. Tal reforma será feita em uma região que determina um ângulo central de 60°, como ilustra a figura.
+
+\begin{center}
+  \includegraphics[width=8cm]{figuras/Somos-01-2021-q177-enunciado1.png}
+\end{center}
+\begin{flushright}\footnotesize Songquan Deng/Shutterstock\end{flushright}
+\begin{center}
+  \includegraphics[width=5.8cm]{figuras/Somos-01-2021-q177-enunciado2.png}
+\end{center}
+
+Considere que a largura da ponte é de 5{,}5 metros e suponha que o diâmetro do círculo maior seja de 141 metros.
+
+Considere $\pi=3{,}0$.
+
+A quantidade de cabo de aço, em metros, necessária para contornar a região da reforma é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 135{,}5.
+  \item 146{,}5.
+  \item 271{,}0.
+  \item 282{,}0.
+  \item 372{,}5.
+\end{enumerate}
+\label{qe79}
+\end{blocoquestao}
+% ===== Questão 80 - [Somos/02/2021] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q150/02/2021]}}\label{qs80}
+Em um projeto da faculdade, dois alunos de engenharia estão criando um robô que auxiliaria em alguns processos culinários. Na programação desse robô, eles posicionaram a borda esquerda inferior de um fogão no ponto (0, 0) de um gráfico cartesiano, no qual os eixos positivos das abscissas e das ordenadas representam, respectivamente, o comprimento e a largura do fogão, em centímetros. Finalmente, eles representaram a localização de uma panela por uma equação de circunferência. No dia do teste, uma das panelas tinha sua borda representada pela equação $x^2-50x+y^2-40y+800=0$.
+
+O gráfico cartesiano que representa a borda da panela no fogão no dia do teste é
+
+\begin{center}
+\begin{tabular}{ccc}
+\textbf{A)} \includegraphics[height=3.6cm]{figuras/Somos-02-2021-q150-alternativaA.png} & \textbf{B)} \includegraphics[height=3.6cm]{figuras/Somos-02-2021-q150-alternativaB.png} & \textbf{C)} \includegraphics[height=3.6cm]{figuras/Somos-02-2021-q150-alternativaC.png} \\[1.2em]
+\textbf{D)} \includegraphics[height=3.6cm]{figuras/Somos-02-2021-q150-alternativaD.png} & \textbf{E)} \includegraphics[height=3.6cm]{figuras/Somos-02-2021-q150-alternativaE.png} & 
+\end{tabular}
+\end{center}
+\label{qe80}
+\end{blocoquestao}
+% ===== Questão 81 - [Somos/02/2021] - Questão 158 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q158/02/2021]}}\label{qs81}
+Uma fonte no formato de um círculo com 4 m de diâmetro será construída no centro de uma praça. Para a iluminação, serão colocados quatro postes, igualmente distantes um do outro, fixados na borda da fonte. Uma tubulação subterrânea ligará os postes entre si para comportar a fiação elétrica.
+
+Considere $\pi=3{,}14$.
+
+A menor quantidade de tubo, em metro, que será necessária para ligar dois postes consecutivos contornando a fonte é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2{,}80.
+  \item 3{,}14.
+  \item 5{,}60.
+  \item 12{,}56.
+  \item 25{,}12.
+\end{enumerate}
+\label{qe81}
+\end{blocoquestao}
+% ===== Questão 82 - [Somos/02/2021] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q180/02/2021]}}\label{qs82}
+Na construção da piscina de sua casa, Alberto gostaria que ela tivesse formato retangular, porém, com um dos cantos compondo o restante de $\dfrac{3}{4}$ de um círculo de 5 m de diâmetro, para que ali fosse adicionado um sistema de hidromassagem.
+
+\begin{center}
+  \includegraphics[width=4cm]{figuras/Somos-02-2021-q180-enunciado.png}
+\end{center}
+
+Essa piscina deverá ter uma saída de hidromassagem por pessoa, considerando o máximo possível de pessoas que cabem na circunferência dela e respeitando o comprimento mínimo para cada pessoa. Para determinar a quantidade de saídas de hidromassagem da piscina, o engenheiro responsável pelo projeto considerou que cada pessoa deve ocupar um comprimento de, no mínimo, 1{,}5 m da circunferência.
+
+Considere 3 como aproximação para $\pi$.
+
+A quantidade máxima de saídas de hidromassagem que essa piscina deverá ter, para que a distância mínima entre duas pessoas seja respeitada, é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 7.
+  \item 8.
+  \item 10.
+  \item 15.
+  \item 20.
+\end{enumerate}
+\label{qe82}
+\end{blocoquestao}
+% ===== Questão 83 - [Somos/04/2021] - Questão 170 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q170/04/2021]}}\label{qs83}
+A prefeitura de uma cidade vai plantar flores em canteiros de uma praça pública. Estes canteiros têm dois formatos: retangular e circular de centro O, cujas dimensões estão expressas nas figuras. Para proteger as flores, será colada uma tela em todo o contorno de cada canteiro.
+
+\begin{center}
+  \includegraphics[width=6cm]{figuras/Somos-04-2021-q170-enunciado.png}
+\end{center}
+
+Ao fazer o orçamento em cinco lojas diferentes para saber o gasto com cada tipo de canteiro, o setor financeiro da prefeitura percebeu algumas incoerências nos valores, apresentados na tabela.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{} & \textbf{Preço por metro de tela} & \textbf{Canteiro retangular} & \textbf{Canteiro circular} \\ \hline
+\textbf{Loja 1} & R\$ 11{,}00 & R\$ 103{,}62 & R\$ 207{,}24 \\ \hline
+\textbf{Loja 2} & R\$ 10{,}00 & R\$ 216{,}80 & R\$ 188{,}40 \\ \hline
+\textbf{Loja 3} & R\$ 12{,}00 & R\$ 226{,}08 & R\$ 452{,}16 \\ \hline
+\textbf{Loja 4} & R\$ 9{,}00 & R\$ 169{,}56 & R\$ 254{,}34 \\ \hline
+\textbf{Loja 5} & R\$ 11{,}00 & R\$ 207{,}24 & R\$ 207{,}24 \\ \hline
+\end{tabular}
+\end{center}
+
+Foi decidido comprar a tela na loja que calculou corretamente o orçamento do mínimo de material necessário para realizar o serviço.
+
+Considere 3{,}14 como aproximação para $\pi$.
+
+Considerando a decisão do setor financeiro, em qual loja a prefeitura vai realizar a compra da tela?
+
+\begin{enumerate}[label=\Alph*)]
+  \item Loja 1
+  \item Loja 2
+  \item Loja 3
+  \item Loja 4
+  \item Loja 5
+\end{enumerate}
+\label{qe83}
+\end{blocoquestao}
+% ===== Questão 84 - [Somos/05/2021] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q137/05/2021]}}\label{qs84}
+Um eclipse solar acontece sempre que há um alinhamento astronômico entre a Terra, o Sol e a Lua, de modo que a última se encontra posicionada entre os dois primeiros, projetando uma sombra em uma área da superfície, que fica sem poder observar o brilho do Sol ou com visualização parcial.
+
+Eclipse solar anular ou anelar: é quando a Lua está a uma distância maior da Terra e o seu tamanho aparente não é o suficiente para recobrir toda a projeção solar. Por essa razão, forma-se um anel em torno da sombra da Lua.
+
+\begin{center}
+  \includegraphics[width=6.5cm]{figuras/Somos-05-2021-q137-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: www.mundoeducacao.uol.com.br. Acesso em: 15 mar. 2021.\end{flushright}
+
+Ao olhar para o céu, não é possível ver o formato esférico de astros celestes, como o Sol e a Lua, durante um eclipse solar anular, como mostrado na imagem, é vista uma imagem bidimensional.
+
+Considerando que a sombra da Lua e a projeção solar possam ser modeladas por círculos e que, em determinado momento do eclipse anular, estes sejam concêntricos, o anel de luz formado nesse momento é classificado como
+
+\begin{enumerate}[label=\Alph*)]
+  \item fuso esférico.
+  \item setor circular.
+  \item zona esférica.
+  \item coroa circular.
+  \item segmento circular.
+\end{enumerate}
+\label{qe84}
+\end{blocoquestao}
+% ===== Questão 85 - [Somos/05/2021] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q177/05/2021]}}\label{qs85}
+Um técnico em segurança eletrônica vai colocar dois sensores de movimento no teto de um galpão. As regiões do piso cobertas pelos sensores 1 e 2 são circunferências, cujos centros são as projeções desses sensores. As regiões de cobertura dos sensores, no plano do chão, podem ser representadas pelas seguintes equações:
+\[C_1=(x-3)^2+(y-2)^2=4\quad\text{e}\quad C_2=x^2+(y+2)^2=9.\]
+
+Fazendo um desenho dessas regiões, o técnico vai verificar que a circunferência $C_1$ é
+
+\begin{enumerate}[label=\Alph*)]
+  \item tangente exteriormente a $C_2$.
+  \item tangente interiormente a $C_2$.
+  \item secante a $C_2$.
+  \item exterior a $C_2$.
+  \item interior a $C_2$.
+\end{enumerate}
+\label{qe85}
+\end{blocoquestao}
+% ===== Questão 86 - [Somos/06/2021] - Questão 143 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q143/06/2021]}}\label{qs86}
+Um arquiteto foi contrato por um gerente de um clube para fazer um projeto de uma piscina redonda. O gerente pediu que nas bordas dessa piscina fossem instaladas duas escadas de ferro e uma cascata de água. Atendendo ao pedido que foi feito, o arquiteto projetou as escadas distantes, em linha reta, 20 m uma da outra, sendo instaladas nos pontos A e B. O ponto O coincide com o centro dessa piscina e o ponto C representa o local onde será instalada a cascata de água, sendo OC o raio que essa piscina terá. Veja na figura abaixo o projeto apresentado por esse arquiteto, onde a parte mais escura representa uma calçada.
+
+\begin{center}
+  \includegraphics[width=7.5cm]{figuras/Somos-06-2021-q143-enunciado.png}
+\end{center}
+
+A fim de que a cascata ficasse num ponto que facilitasse a entrada e a saída das pessoas, o arquiteto observou que o raio da piscina deveria ter como medida a mesma distância, em linha reta, entre as escadas e que o triângulo ABC não deveria ser obtusângulo. Para que ele consiga obter essas distâncias iguais é necessário que o ângulo ACB meça quantos graus?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 15º.
+  \item 30º.
+  \item 45º.
+  \item 60º.
+  \item 80º.
+\end{enumerate}
+\label{qe86}
+\end{blocoquestao}
+% ===== Questão 87 - [Somos/06/2021] - Questão 172 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q172/06/2021]}}\label{qs87}
+Para construir uma cadeira de balanço como a do esquema, o carpinteiro precisou moldar a madeira de base de modo a formar um arco de circunferência de raio igual a um metro. A intenção do carpinteiro é que a cadeira possa balançar em um ângulo de 72º. Considere que $\pi$ é igual a 3.
+
+\begin{center}
+  \includegraphics[width=4.5cm]{figuras/Somos-06-2021-q172-enunciado.png}
+\end{center}
+
+Qual será o comprimento do arco de circunferência da base da cadeira feita pelo carpinteiro, em centímetro?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 60
+  \item 72
+  \item 120
+  \item 144
+  \item 150
+\end{enumerate}
+\label{qe87}
+\end{blocoquestao}
+% ===== Questão 88 - [SAS/01/2021] - Questão 156 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q156/01/2021]}}\label{qs88}
+Na figura a seguir, está representado um símbolo de origem celta conhecido como triquetra. Formado por três semicircunferências côngruas entrelaçadas, esse símbolo ganhou notoriedade após a exibição em uma série sobre viagem no tempo, em que os acontecimentos ocorriam em três realidades conectadas.
+
+\begin{center}
+  \includegraphics[width=4.5cm]{figuras/SAS-01-2021-q156-enunciado.png}
+\end{center}
+
+Percebendo a popularidade da série, um artesão resolveu fabricar e vender pingentes em formato de triquetra. Em seus pingentes, cada semicircunferência tem raio igual a 1{,}5 cm e é moldada a partir de um fio de prata que custa R\$ 4{,}20/cm.
+
+Considere 3 como aproximação para $\pi$.
+
+Considerando apenas a quantidade de fio de prata utilizada, o custo de fabricação de um pingente é de, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 13{,}50.
+  \item R\$ 18{,}90.
+  \item R\$ 37{,}80.
+  \item R\$ 56{,}70.
+  \item R\$ 113{,}40.
+\end{enumerate}
+\label{qe88}
+\end{blocoquestao}
+% ===== Questão 89 - [SAS/01/2021] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q180/01/2021]}}\label{qs89}
+Para fazer um pedido de lanche em um aplicativo de entrega de comida, um usuário configurou a busca filtrando por restaurantes que estivessem a, no máximo, 5 km de distância de sua localização, considerando qualquer direção. O aplicativo, então, exibiu a figura a seguir, em que o ponto A representa a localização do usuário e corresponde ao centro da região onde serão procurados os restaurantes.
+
+\begin{center}
+  \includegraphics[width=5.5cm]{figuras/SAS-01-2021-q180-enunciado.png}
+\end{center}
+
+Representando a região de busca sobre o plano cartesiano e considerando que a localização do usuário tem coordenadas (1, 2), as coordenadas dos restaurantes apresentados ao usuário, após a busca do aplicativo, devem satisfazer a inequação
+
+\begin{enumerate}[label=\Alph*)]
+  \item $x^2+y^2\leq5$
+  \item $x^2+y^2\leq25$
+  \item $(x-1)^2+(y-2)^2\leq5$
+  \item $(x-1)^2+(y-2)^2\leq25$
+  \item $(x+1)^2+(y+2)^2\leq25$
+\end{enumerate}
+\label{qe89}
+\end{blocoquestao}
+% ===== Questão 90 - [SAS/02/2021] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q150/02/2021]}}\label{qs90}
+A tabela a seguir traz a relação entre a medida do diâmetro interno de algumas alianças e o seu tamanho usual em joalherias.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Tamanho da aliança} & \textbf{Medida do diâmetro interno (mm)} \\ \hline
+10 & 14{,}80 \\ \hline
+11 & 15{,}20 \\ \hline
+12 & 15{,}50 \\ \hline
+13 & 15{,}80 \\ \hline
+14 & 16{,}20 \\ \hline
+15 & 16{,}50 \\ \hline
+16 & 16{,}80 \\ \hline
+17 & 17{,}20 \\ \hline
+18 & 17{,}50 \\ \hline
+\end{tabular}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: https://www.wmjoias.com.br. Acesso em: 10 nov. 2020. (adaptado)\end{flushright}
+
+Considere 3{,}14 como aproximação para $\pi$.
+
+A medida aproximada, em mm, da circunferência interna de uma aliança de tamanho 14 é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 14{,}0.
+  \item 16{,}2.
+  \item 50{,}9.
+  \item 87{,}9.
+  \item 101{,}7.
+\end{enumerate}
+\label{qe90}
+\end{blocoquestao}
+% ===== Questão 91 - [SAS/03/2021] - Questão 165 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q165/03/2021]}}\label{qs91}
+Para confeccionar certo modelo de saia godê, uma costureira construiu e utilizou o molde apresentado na figura a seguir, em que a região cinza corresponde à modelagem plana da saia.
+
+\begin{center}
+  \includegraphics[width=5cm]{figuras/SAS-03-2021-q165-enunciado.png}
+\end{center}
+
+No molde apresentado, ABCD é um quadrado, as medidas dos segmentos $\overline{AE}$ e $\overline{CF}$ são iguais e correspondem ao comprimento desejado para a saia, a medida do arco $\overset{\frown}{EF}$ corresponde ao comprimento da circunferência da cintura da saia, e o arco $\overset{\frown}{AC}$ tem medida igual à circunferência da abertura inferior dela.
+
+Sabe-se que a saia terá 56 cm de comprimento e que ela será confeccionada para uma pessoa que tem 66 cm de cintura. Desconsidere que há comprimento reservado para costurar a peça e utilize 3 como aproximação para $\pi$.
+
+Nessas condições, a medida do lado do quadrado ABCD, em cm, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 65{,}4.
+  \item 67{,}0.
+  \item 72{,}5.
+  \item 100{,}0.
+  \item 122{,}0.
+\end{enumerate}
+\label{qe91}
+\end{blocoquestao}
+% ===== Questão 92 - [SAS/05/2021] - Questão 140 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q140/05/2021]}}\label{qs92}
+Uma empresa produz certo modelo de leque que, em sua abertura máxima, possui o formato de um setor circular de raio $r_1$ e de arco de comprimento $L_1$. Pensando em aumentar a variedade do produto, um segundo modelo será lançado, de modo que, em sua abertura máxima, ele também possua formato de um setor circular, porém com raio $r_2=2\cdot r_1$ e arco de comprimento $L_2=2\cdot L_1$.
+
+Em relação à medida do ângulo central do primeiro modelo, a medida do ângulo central do segundo, em radiano, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item um quarto.
+  \item um meio.
+  \item igual.
+  \item o dobro.
+  \item o quádruplo.
+\end{enumerate}
+\label{qe92}
+\end{blocoquestao}
+% ===== Questão 93 - [Bernoulli/05/2020] - Questão 146 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q146/05/2020]}}\label{qs93}
+O maratonista queniano Eliud Kipchoge entrou para a história do atletismo ao se tornar a primeira pessoa do mundo a terminar uma maratona em menos de duas horas, numa prova não oficial ocorrida na cidade de Viena, na Áustria. Foram 42{,}195 km em 1 h, 59 min e 40 s, quase dois minutos abaixo do recorde mundial, que era de 2 h, 1 min e 39 s.
+
+\begin{flushright}\footnotesize Disponível em: www.terra.com.br. Acesso em: 10 mar. 2020 (Adaptação).\end{flushright}
+
+Se Eliud tivesse que percorrer a distância da maratona não oficial ocorrida em Viena, em uma pista circular de raio igual a 48{,}5 m, usando 3 como aproximação para $\pi$, quantas voltas ele percorreria?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 29
+  \item 87
+  \item 145
+  \item 154
+  \item 174
+\end{enumerate}
+\label{qe93}
+\end{blocoquestao}
+% ===== Questão 94 - [Bernoulli/05/2020] - Questão 151 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q151/05/2020]}}\label{qs94}
+Em uma missão espacial de exploração do solo lunar, um robô será enviado para coletar materiais do solo em todo o perímetro de uma cratera circular de 20 km de diâmetro. A tabela apresenta a autonomia de cinco modelos de robôs, ou seja, a distância que eles percorrem antes que seja consumido todo o combustível disponível, desconsiderando a reserva para casos de emergência.
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Robô} & \textbf{Alpha} & \textbf{Beta} & \textbf{Gamma} & \textbf{Delta} & \textbf{Epsilon} \\ \hline
+\textbf{Autonomia (em km)} & 60 & 65 & 70 & 130 & 140 \\ \hline
+\end{tabular}
+\end{center}
+
+Os pesquisadores desejam que o robô faça o menor percurso em uma única viagem, saindo da base, que fica a uma distância ($d$) de 5 km da cratera, dando a volta completa na cratera, sem se desviar da rota, e retornando à base após a coleta do material, conforme a figura.
+
+\begin{center}
+  \includegraphics[width=0.25\linewidth]{figuras/Bernoulli-05-2020-q151-enunciado.png}
+\end{center}
+
+Considere 3 como aproximação para $\pi$.
+
+Dessa maneira, o robô que tem a autonomia mais próxima da necessária para completar a missão é o
+
+\begin{enumerate}[label=\Alph*)]
+  \item Alpha.
+  \item Beta.
+  \item Gamma.
+  \item Delta.
+  \item Epsilon.
+\end{enumerate}
+\label{qe94}
+\end{blocoquestao}
+% ===== Questão 95 - [Bernoulli/05/2020] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q155/05/2020]}}\label{qs95}
+Um competidor profissional de atletismo, que atua nas corridas de média distância, treina em uma pista de corrida circular de diâmetro igual a 200 m, que é dividida em quatro partes iguais marcadas nas posições 12h, 9h, 6h e 3h, conforme a imagem. Nessa pista, ele percorre, regularmente, 4,950 m em seus treinos, saindo sempre da posição 6h e correndo no sentido anti-horário.
+
+\begin{center}
+  \includegraphics[width=0.25\linewidth]{figuras/Bernoulli-05-2020-q155-enunciado.png}
+\end{center}
+
+Nessas condições, após terminar o seu treino e considerando 3 como aproximação $\pi$, o competidor terá dado quantas voltas inteiras aproximadamente e estará em qual posição da pista, respectivamente?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4 voltas e posição 3h.
+  \item 4 voltas e posição 9h.
+  \item 8 voltas e posição 3h.
+  \item 8 voltas e posição 9h.
+  \item 9 voltas e posição 3h.
+\end{enumerate}
+\label{qe95}
+\end{blocoquestao}
+% ===== Questão 96 - [Bernoulli/06/2020] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q137/06/2020]}}\label{qs96}
+Um atleta faz, todos os dias, um treinamento para se preparar para uma competição que será realizada em determinado ano. No seu planejamento, durante um mês, ele pretende percorrer, de segunda a sexta, 8 voltas por dia numa pista circular de raio igual a 500 m, e, aos sábados e domingos, 6 voltas por dia numa pista de 1 km de raio.
+
+Sabe-se que esse mês tem 31 dias e que o primeiro dia dele será uma segunda-feira.
+
+Considerando 3 como uma aproximação para $\pi$, a distância total a ser percorrida por esse atleta, durante esse mês, será igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 552 km.
+  \item 744 km.
+  \item 840 km.
+  \item 930 km.
+  \item 1,116 km.
+\end{enumerate}
+\label{qe96}
+\end{blocoquestao}
+% ===== Questão 97 - [Bernoulli/07/2020] - Questão 144 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q144/07/2020]}}\label{qs97}
+As espirais sempre geraram verdadeira fascinação entre os matemáticos e foram definidas por Arquimedes como uma curva plana que gira em torno de um ponto, podendo ora afastar-se ou aproximar-se, segundo uma determinada lei. A figura a seguir ilustra uma espiral formada por arcos que possuem centros nos vértices do quadrado ABCD, sendo A, B, C e D os centros das partes $A_1$, $A_2$, $A_3$ e $A_4$, respectivamente.
+
+\begin{center}
+  \includegraphics[width=0.4\linewidth]{figuras/Bernoulli-07-2020-q144-enunciado.png}
+\end{center}
+
+Uma pessoa usou um arame de comprimento x cm para delimitar os arcos formados pelas partes $A_1$, $A_2$, $A_3$ e $A_4$ e estabeleceu a medida do lado do quadrado como 10 cm.
+
+Considerando $\pi = 3{,}1$, o valor, em cm, encontrado para x foi:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 62
+  \item 77
+  \item 140
+  \item 155
+  \item 275
+\end{enumerate}
+\label{qe97}
+\end{blocoquestao}
+% ===== Questão 98 - [Bernoulli/07/2020] - Questão 151 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q151/07/2020]}}\label{qs98}
+O sistema de segurança de um salão de formato circular é composto por quatro câmeras posicionadas no ponto central O do salão. Os ângulos indicados na figura representam os ângulos de alcance máximos de cada uma dessas câmeras.
+
+\begin{center}
+  \includegraphics[width=0.32\linewidth]{figuras/Bernoulli-07-2020-q151-enunciado.png}
+\end{center}
+
+Sabendo que AC = 16 m é o diâmetro desse salão e considerando $\pi \cong 3{,}14$, o comprimento máximo do arco de alcance da câmera cujo ângulo de alcance máximo mede 2x é igual, aproximadamente, a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}26 m.
+  \item 5{,}33 m.
+  \item 16{,}75 m.
+  \item 60{,}00 m.
+  \item 120{,}00 m.
+\end{enumerate}
+\label{qe98}
+\end{blocoquestao}
+% ===== Questão 99 - [Bernoulli/07/2020] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q180/07/2020]}}\label{qs99}
+Um parque de ecoturismo tem como uma das atrações a tirolesa sobre uma piscina circular. A figura a seguir mostra o desenho plano da vista de cima dessa atração, que oferece duas possibilidades de percurso partindo do ponto P, indicadas pelos segmentos $\overline{PQ}$ e $\overline{PD}$.
+
+\begin{center}
+  \includegraphics[width=0.3\linewidth]{figuras/Bernoulli-07-2020-q180-enunciado.png}
+\end{center}
+
+Sabe-se que, no desenho plano, PA = QB = 4 m, PD = $4\sqrt{13}$ m e que o segmento $\overline{QD}$ tangencia a piscina no ponto D de modo que $Q\hat{D}P = 90^{\circ}$.
+
+Dessa maneira, no desenho plano da vista de cima da tirolesa desse parque, o comprimento do segmento $\overline{AB}$ é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 8 m.
+  \item 13 m.
+  \item $4\sqrt{3}$ m.
+  \item $8\sqrt{3}$ m.
+  \item $8\sqrt{13}$ m.
+\end{enumerate}
+\label{qe99}
+\end{blocoquestao}
+% ===== Questão 100 - [Bernoulli/08/2020] - Questão 158 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q158/08/2020]}}\label{qs100}
+Um grupo de biólogos está acompanhando o crescimento do tronco circular de um determinado tipo de árvore. Para isso, são realizadas medições constantes no diâmetro deste, usando instrumentos de precisão. A primeira medida indicou que o perímetro desse tronco era de 57 cm. Com os estudos, foi constatado um aumento anual de 6 mm no diâmetro desse tronco.
+
+Considerando que a taxa de crescimento observada se mantém constante e que $\pi = 3$, o perímetro do tronco após 5 anos desde a primeira medição será igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 60 cm.
+  \item 66 cm.
+  \item 75 cm.
+  \item 87 cm.
+  \item 90 cm.
+\end{enumerate}
+\label{qe100}
+\end{blocoquestao}
+% ===== Questão 101 - [Bernoulli/08/2020] - Questão 175 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q175/08/2020]}}\label{qs101}
+A principal função de um farol é orientar os navegantes a respeito da presença de recifes de corais e de outros obstáculos que possam vir a causar sérios danos às embarcações. Em uma determinada ilha de formato circular, o farol está posicionado exatamente no centro desta, sendo que os dois fachos de luz desse farol juntos levam 15 segundos para cobrir toda a redondeza.
+
+Sabe-se que um dos corais da região faz um arco em torno do farol, sendo necessários 5 segundos para que o farol ilumine toda a sua extensão. A figura a seguir ilustra esse farol e a posição do recife de corais.
+
+\begin{center}
+  \includegraphics[width=0.35\linewidth]{figuras/Bernoulli-08-2020-q175-enunciado.png}
+\end{center}
+
+Dessa maneira, o arco correspondente ao tamanho do recife de corais é igual a:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12°
+  \item 30°
+  \item 60°
+  \item 120°
+  \item 168°
+\end{enumerate}
+\label{qe101}
+\end{blocoquestao}
+% ===== Questão 102 - [Bernoulli/09/2020] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q148/09/2020]}}\label{qs102}
+Uma empresa de construção de piscinas foi contratada para instalar o azulejo em uma piscina de formato circular. O cliente solicitou que fossem usados azulejos brancos e azuis, sendo que os azulejos azuis deveriam ser instalados de maneira a formar o desenho de um peixe, composto por um quadrilátero AEBP e um triângulo isósceles CDP, conforme a imagem.
+
+\begin{center}
+  \includegraphics[width=0.35\linewidth]{figuras/Bernoulli-09-2020-q148-enunciado.png}
+\end{center}
+
+Para facilitar o corte dos azulejos e o encaixe correto, a empresa calculou cada ângulo do desenho do peixe, encontrando que a medida do arco $\overset{\frown}{CD}$ contendo o ponto F é igual a 70° e o ângulo $A\hat{E}B = 95^{\circ}$.
+
+A medida do ângulo x no triângulo CDP encontrada pela empresa é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 15°.
+  \item 20°.
+  \item 25°.
+  \item 30°.
+  \item 55°.
+\end{enumerate}
+\label{qe102}
+\end{blocoquestao}
+% ===== Questão 103 - [Bernoulli/09/2020] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q163/09/2020]}}\label{qs103}
+Uma praça circular de diâmetro 60 m tem dois caminhos perpendiculares para pedestres, que se intersectam no centro da praça. Ao redor da praça, também há um caminho para pedestres de largura 2 m, dentro do diâmetro da praça, que possui uma sinalização tracejada no chão na metade da largura do caminho. Nessa praça há quatro áreas verdes localizadas nos quadrantes, sendo que na metade de cada quadrante há um banco que dá acesso ao caminho no entorno da praça, como mostra a imagem.
+
+\begin{center}
+  \includegraphics[width=0.35\linewidth]{figuras/Bernoulli-09-2020-q163-enunciado.png}
+\end{center}
+
+Uma pessoa se dirigiu ao centro da praça em linha reta iniciando no ponto A, no centro da praça seguiu pelo outro caminho reto até o ponto B, andou no caminho ao redor da praça em cima da linha tracejada em sentido anti-horário e parou no ponto C sentando no banco. Durante cada trecho do percurso a pessoa seguiu uma mesma direção sem retroceder.
+
+O percurso total, em metro, feito por essa pessoa ao entrar na praça no ponto A e caminhar até o ponto C foi de
+
+\begin{enumerate}[label=\Alph*)]
+  \item $59 + 21{,}75\pi$
+  \item $59 + 22{,}50\pi$
+  \item $59 + 36{,}25\pi$
+  \item $60 + 22{,}50\pi$
+  \item $60 + 24{,}16\pi$
+\end{enumerate}
+\label{qe103}
+\end{blocoquestao}
+% ===== Questão 104 - [Bernoulli/Extra I/2020] - Questão 160 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q160/Extra I/2020]}}\label{qs104}
+\begin{center}\textbf{Circunferência da cintura}\end{center}
+
+A circunferência da cintura é muito melhor do que o IMC para avaliar se você pode ou não ter um problema de peso, já que o IMC não leva em conta sua massa muscular ou gordura intra-abdominal.
+
+O indicador usado nos principais estudos é a relação cintura-quadril apresentada na tabela a seguir, que é feita através da medição da circunferência do quadril na parte mais larga, sobre as nádegas. Em seguida, a cintura deve ser medida na menor circunferência da cintura natural, um pouco acima do umbigo. Por fim, a medida da cintura deve ser dividida pela medida do quadril para obter a relação.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Relação cintura $\times$ quadril} & \textbf{Homens} & \textbf{Mulheres} \\ \hline
+Ideal & 0{,}8 & 0{,}7 \\ \hline
+Baixo risco & $<$ 0{,}95 & $<$ 0{,}8 \\ \hline
+Risco moderado & 0{,}96-0{,}99 & 0{,}81-0{,}84 \\ \hline
+Alto risco & $>$ 1{,}0 & $>$ 0{,}85 \\ \hline
+\end{tabular}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: <https://ideianutri.com>. Acesso em: 8 jun. 2020 (Adaptação).\end{flushright}
+
+Considere que a circunferência do quadril e da cintura são circunferências geométricas.
+
+De acordo com as informações, se uma mulher tem a relação cintura $\times$ quadril ideal e medida da circunferência da cintura igual a 91 cm, então os raios da sua cintura e do seu quadril são, em centímetros, respectivamente, iguais a
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{45{,}5}{\pi}$ e $\dfrac{30{,}8}{\pi}$
+  \item $\dfrac{44}{\pi}$ e $\dfrac{55}{\pi}$
+  \item $\dfrac{45{,}5}{\pi}$ e $\dfrac{65}{\pi}$
+  \item $\dfrac{65}{\pi}$ e $\dfrac{45{,}5}{\pi}$
+  \item $\dfrac{65}{\pi}$ e $\dfrac{30{,}8}{\pi}$
+\end{enumerate}
+\label{qe104}
+\end{blocoquestao}
+% ===== Questão 105 - [Bernoulli/Extra I/2020] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q179/Extra I/2020]}}\label{qs105}
+O parque ArtsPark at Young Circle fica na região de Hollywood, na Flórida. Inaugurado em 2007, o ArtsPark é um parque circular de raio aproximado de 114 metros, que fica no final da avenida principal Hollywood Boulevard e é muito frequentado pelos moradores da região e por moradores de Miami.
+
+\begin{flushright}\footnotesize Disponível em: <https://dicasdaflorida.com.br>. Acesso em: 12 jun. 2020 (Adaptação).\end{flushright}
+
+Considerando que uma pessoa partiu de um ponto na borda do ArtsPark e deu a volta no perímetro do parque parando no ponto em que havia iniciado a caminhada, então, em metro, ela percorreu aproximadamente
+
+\begin{enumerate}[label=\Alph*)]
+  \item $114\pi$.
+  \item $228\pi$.
+  \item $342\pi$.
+  \item $456\pi$.
+  \item $570\pi$.
+\end{enumerate}
+\label{qe105}
+\end{blocoquestao}
+% ===== Questão 106 - [Bernoulli/Extra II/2020] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q136/Extra II/2020]}}\label{qs106}
+O triângulo de Reuleaux, apesar do nome, não é um triângulo. Na verdade, ele é formado pela união de três arcos de circunferência. Alguns lápis e canetas têm, em suas seções transversais, o formato do triângulo de Reuleaux, assim como algumas palhetas de violão e guitarra.
+
+\begin{flushright}\footnotesize Disponível em: https://repositorio.ufpb.br. Acesso em: 22 dez. 2019 (Adaptação).\end{flushright}
+
+Com o intuito de dar palhetas de violão de brinde a seus clientes, uma loja de instrumentos musicais enviou um modelo de palheta com formato de um triângulo de Reuleaux a uma empresa especializada nesse tipo de fabricação. Nesse modelo, foi definido que a largura de cada palheta seria L, conforme a imagem.
+
+\begin{center}
+  \includegraphics[width=0.22\linewidth]{figuras/Bernoulli-Extra-II-2020-q136-enunciado.png}
+\end{center}
+
+Sabe-se que uma das propriedades do triângulo de Reuleaux é que um triângulo equilátero pode ser inscrito nele.
+
+A razão entre o perímetro do triângulo de Reuleaux e a sua largura L, do modelo enviado pela loja de instrumentos musicais para fabricação, é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{1}{\pi}$
+  \item $\dfrac{\pi}{2}$
+  \item $\pi$
+  \item $\pi\cdot L$
+  \item $\pi\cdot L^2$
+\end{enumerate}
+\label{qe106}
+\end{blocoquestao}
+% ===== Questão 107 - [Bernoulli/Extra II/2020] - Questão 162 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q162/Extra II/2020]}}\label{qs107}
+Um joalheiro desenhou um pingente com dois arcos de prata no formato de duas circunferências secantes de centros $C_1$ e $C_2$. Para unir os arcos, ele colará os pontos P e Q e fará um segmento reto, também de prata, ligando os dois centros de circunferência, conforme a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=0.35\linewidth]{figuras/Bernoulli-Extra-II-2020-q162-enunciado.png}
+\end{center}
+
+A menor distância de P a Q mede $2\sqrt{2}$ cm, já o comprimento do arco $\overset{\frown}{PQ}$ mede um quarto do comprimento da circunferência de centro $C_1$ e um quarto do comprimento da circunferência de centro $C_2$.
+
+Considerando $\pi=3$, a quantidade de prata, em centímetro linear, que será usada para fazer o pingente é igual a:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $12+\sqrt{2}$
+  \item $12+2\sqrt{2}$
+  \item $12+4\sqrt{2}$
+  \item $24+\sqrt{2}$
+  \item $24+2\sqrt{2}$
+\end{enumerate}
+\label{qe107}
+\end{blocoquestao}
+% ===== Questão 108 - [Poliedro/Digital 01/2020] - Questão 57 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q57/Digital 01/2020]}}\label{qs108}
+A fim de decorar a fachada de um estabelecimento com o logotipo da empresa que funciona no local, um metalúrgico precisa soldar duas hastes retilíneas de metal em um aro metálico, conforme a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=0.3\linewidth]{figuras/Poliedro-Digital-01-2020-q57-enunciado.png}
+\end{center}
+
+Sabe-se que a haste pequena, correspondente ao segmento $\overline{AB}$, deve tangenciar o aro metálico no ponto de soldagem B e que a haste grande, correspondente ao segmento $\overline{AD}$, deve ser soldada em três pontos distintos: na extremidade A da primeira haste e nos pontos de soldagem C e D do aro metálico. Por fim, sabe-se ainda que a medida AC da haste grande é 1 m menor do que a medida total da haste pequena e que a medida CD da haste grande é três vezes maior do que a medida AC dessa mesma haste.
+
+Se o metalúrgico quiser obter essas duas hastes metálicas por meio de um corte feito em uma única haste maior, o comprimento desta deve ser de, no mínimo,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2 m.
+  \item 3 m.
+  \item 4 m.
+  \item 5 m.
+  \item 6 m.
+\end{enumerate}
+\label{qe108}
+\end{blocoquestao}
+% ===== Questão 109 - [Poliedro/Digital 02/2020] - Questão 71 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q71/Digital 02/2020]}}\label{qs109}
+Em uma exposição de robótica, foram programados dois robôs, A e B, para se locomoverem em uma superfície plana, em que estão destacados dois pontos, P e Q, distantes 120 m um do outro. Cada um dos robôs foi programado para que seu percurso obedeça a esta regra: a distância do robô até o ponto Q deve ser sempre igual ao quádruplo da distância do robô até o ponto P.
+
+Durante as movimentações desses robôs sobre a superfície plana, a maior distância, em metros, possível entre eles deve ser igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 16.
+  \item 32.
+  \item 64.
+  \item 120.
+  \item 128.
+\end{enumerate}
+\label{qe109}
+\end{blocoquestao}
+% ===== Questão 110 - [Poliedro/Digital 03/2020] - Questão 54 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q54/Digital 03/2020]}}\label{qs110}
+Correias e polias são um conjunto amplamente utilizado na transmissão de movimento em máquinas. As polias são peças cilíndricas geralmente movimentadas pela rotação do eixo de um motor e pelas correias (tiras estreitas e compridas feitas de material resistente). A figura mostra a vista lateral de um sistema de transmissão que utiliza uma correia e polias cujos raios das bases medem 15 cm e 60 cm. Considere que os círculos correspondentes às polias são coplanares e que a distância entre seus centros mede 90 cm.
+
+\begin{center}
+  \includegraphics[width=0.45\linewidth]{figuras/Poliedro-Digital-03-2020-q54-enunciado.png}
+\end{center}
+
+O comprimento mínimo, em centímetro, que a correia desse sistema pode ter é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $50\pi+90\sqrt{3}$
+  \item $75\pi+90\sqrt{3}$
+  \item $90\pi+90\sqrt{3}$
+  \item $75\pi+180$
+  \item $90\pi+180$
+\end{enumerate}
+\label{qe110}
+\end{blocoquestao}
+% ===== Questão 111 - [Poliedro/Digital 03/2020] - Questão 76 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q76/Digital 03/2020]}}\label{qs111}
+Um evento será realizado em um salão com uma entrada principal e uma entrada secundária, que distam 60 metros uma da outra. De acordo com as dimensões do espaço onde ocorrerá o evento, os organizadores decidiram instalar duas guaritas de segurança no local. Cada guarita ficará posicionada de modo que sua distância à entrada secundária, que é menos movimentada, seja o dobro de sua distância à entrada principal, de mais fácil acesso e bastante movimentada.
+
+Nessas condições, se as duas guaritas forem posicionadas à maior distância possível uma da outra, tal distância, em metro, deverá ser
+
+\begin{enumerate}[label=\Alph*)]
+  \item 60.
+  \item 80.
+  \item 100.
+  \item 120.
+  \item 180.
+\end{enumerate}
+\label{qe111}
+\end{blocoquestao}
+% ===== Questão 112 - [Poliedro/Digital 05/2020] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q177/Digital 05/2020]}}\label{qs112}
+Em uma oficina mecânica, duas polias idênticas, com eixos paralelos, estão acopladas a uma correia perfeitamente esticada, que faz com que as duas girem de forma sincronizada, ou seja, qualquer rotação de uma das polias em torno de seu próprio eixo é repetida simultaneamente pela outra no mesmo sentido, conforme a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/Poliedro-Digital-05-2020-q177-enunciado.png}
+\end{center}
+
+Considere 3 como aproximação para $\pi$.
+
+Se a distância entre os centros das duas polias é de 1 m e o diâmetro de cada polia é de 40 cm, então o comprimento da correia, em metro, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4{,}4.
+  \item 3{,}6.
+  \item 3{,}2.
+  \item 2{,}8.
+  \item 2{,}6.
+\end{enumerate}
+\label{qe112}
+\end{blocoquestao}
+% ===== Questão 113 - [SAS/01/2020] - Questão 153 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q153/01/2020]}}\label{qs113}
+Em 240 a.C., o matemático grego Eratóstenes calculou o comprimento aproximado da circunferência da Terra. Ele descobriu que, em Assuã (então Siena), localizada a 800 km ao sul de Alexandria, os raios solares incidiam no fundo de um profundo poço ao meio-dia de 21 de julho de cada ano (solstício de verão). Então, naquela data, ao meio-dia, Eratóstenes mediu o ângulo que os raios solares faziam com uma coluna vertical localizada em Alexandria, obtendo 7{,}2°, como esquematizado na imagem a seguir.
+
+\begin{center}
+  \includegraphics[width=0.55\linewidth]{figuras/SAS-01-2020-q153-enunciado.png}
+\end{center}
+
+Sabe-se que Eratóstenes considerou que as duas cidades estavam localizadas no mesmo meridiano.
+
+Considerando que os raios solares são paralelos e que os antigos gregos sabiam que o comprimento de um arco é proporcional à medida do seu ângulo central, o matemático descobriu que o comprimento da circunferência da Terra mede, em km,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4,000.
+  \item 4,800.
+  \item 9,600.
+  \item 40,000.
+  \item 288,000.
+\end{enumerate}
+\label{qe113}
+\end{blocoquestao}
+% ===== Questão 114 - [SAS/01/2020] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q177/01/2020]}}\label{qs114}
+Um \textit{arbelos} é uma região plana delimitada por três semicírculos com centros alinhados e raios iguais a, respectivamente, \textit{a}, \textit{b} e \textit{a} + \textit{b}, como mostra a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/SAS-01-2020-q177-enunciado.png}
+\end{center}
+
+O perímetro do \textit{arbelos} apresentado na figura é dado por
+
+\begin{enumerate}[label=\Alph*)]
+  \item $4\pi(a+b)$
+  \item $2\pi(a+b)$
+  \item $\pi(a+b)$
+  \item $2\pi ab$
+  \item $\pi ab$
+\end{enumerate}
+\label{qe114}
+\end{blocoquestao}
+% ===== Questão 115 - [SAS/02/2020] - Questão 157 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q157/02/2020]}}\label{qs115}
+No Brasil, as cidades de Palmas (TO) e Brasília (DF) estão localizadas, aproximadamente, no mesmo meridiano, ou seja, seus valores de longitude são muito próximos. Considere que os valores de latitude dessas cidades sejam 10° Sul e 16° Sul, respectivamente. Considere, ainda, que a circunferência terrestre mede 40,000 quilômetros e que a Terra é perfeitamente esférica.
+
+A menor distância possível, em quilômetro, entre as cidades de Palmas e Brasília é mais próxima de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 110.
+  \item 670.
+  \item 1,440.
+  \item 1,540.
+  \item 2,890.
+\end{enumerate}
+\label{qe115}
+\end{blocoquestao}
+% ===== Questão 116 - [SAS/02/2020] - Questão 165 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q165/02/2020]}}\label{qs116}
+Muitos profissionais trabalham durante várias horas dentro de um escritório, sentados à mesa, observando telas de computadores ou monitores fixos em paredes. Essa rotina pode influenciar na qualidade de vida do profissional e até implicar problemas de saúde. Pensando nisso, uma arquiteta projetou um escritório de modo que os usuários possam desenvolver suas atividades realizando o mínimo de esforço para visualizar as telas de trabalho e, desse modo, reduzir as possibilidades de desconforto ou dores nas costas e no pescoço.
+
+Na ilustração que segue, as duas pessoas representadas observam o monitor CD fixo em uma parede.
+
+\begin{center}
+  \includegraphics[width=0.6\linewidth]{figuras/SAS-02-2020-q165-enunciado.png}
+\end{center}
+
+Para garantir que os ângulos de visualização dos usuários para o monitor fixado na parede estejam de acordo com o projeto, a arquiteta traçou o círculo que passa pelos pontos C, D e E, de modo que a medida, em grau, do arco CD é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 14.
+  \item 26.
+  \item 38.
+  \item 52.
+  \item 66.
+\end{enumerate}
+\label{qe116}
+\end{blocoquestao}
+% ===== Questão 117 - [SAS/02/2020] - Questão 178 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q178/02/2020]}}\label{qs117}
+Uma família possui um balanço afixado por cordas de 1{,}5 metro em uma estrutura que está a 2 metros do chão em um quarto fechado, como na imagem.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/SAS-02-2020-q178-enunciado.png}
+\end{center}
+
+O ângulo de balanço vai de uma parede à outra, e os pais, preocupados com a segurança dos filhos que brincam no balanço, decidiram recriar o modelo de modo que a aceleração do balanço diminuísse. Para isso, eles concluíram que bastaria modificar a altura da estrutura e aumentar o tamanho das cordas até diminuir à metade o ângulo de balanço. Porém, desejam conservar os pontos A e B extremos da trajetória determinada pelo balanço.
+
+A altura da estrutura, em metro, deverá ser
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}5.
+  \item 2{,}0.
+  \item 3{,}0.
+  \item 3{,}5.
+  \item 4{,}0.
+\end{enumerate}
+\label{qe117}
+\end{blocoquestao}
+% ===== Questão 118 - [SAS/05/2020] - Questão 149 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q149/05/2020]}}\label{qs118}
+Certo modelo de máquina utilizado para a personalização de canecas funciona como uma espécie de prensa térmica, que comprime a imagem a ser gravada e aquece-a até que ela fixe completamente sobre a caneca.
+
+Sabe-se que esse modelo de máquina não envolve a caneca por inteiro, deixando uma margem de 1 cm de ambos os lados da alça, e que, para proteger a personalização, ele aplica um papel específico, armazenado em um rolo no interior da máquina, sobre toda a região de contato entre a prensa e a caneca.
+
+Considere que a personalização de cem canecas iguais, com 10 cm de diâmetro e 11 cm de altura, será realizada por uma máquina desse modelo e que a alça de cada uma dessas canecas ocupa 3 cm da circunferência dela.
+
+Utilize 3 como aproximação para $\pi$.
+
+Para realizar essa personalização, deve-se adquirir um rolo de 11 cm de altura cujo comprimento de papel envolto seja de, pelo menos,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 35 m.
+  \item 32 m.
+  \item 30 m.
+  \item 27 m.
+  \item 25 m.
+\end{enumerate}
+\label{qe118}
+\end{blocoquestao}
+% ===== Questão 119 - [SAS/06/2020] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q148/06/2020]}}\label{qs119}
+Um projeto de uma roda gigante para um parque de diversão foi produzido no primeiro quadrante de um sistema de coordenadas cartesianas x0y. Estava descrito no projeto, cujas medidas estão em metro, que os pontos (7, 8) e (19, 24) ficam diametralmente opostos na circunferência ocupada pelos assentos da roda gigante.
+
+Para promover o parque, foi divulgada a maior altura que um assento dessa roda gigante pode atingir.
+
+Essa altura, em metro, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10.
+  \item 16.
+  \item 20.
+  \item 24.
+  \item 26.
+\end{enumerate}
+\label{qe119}
+\end{blocoquestao}
+% ===== Questão 120 - [SAS/06/2020] - Questão 153 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q153/06/2020]}}\label{qs120}
+Uma escavadeira se desloca por meio de roldanas cilíndricas envolvidas por uma larga corrente. As duas roldanas têm raio de 40 cm, e a distância entre os centros delas é de 2 m, conforme indica a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=0.45\linewidth]{figuras/SAS-06-2020-q153-enunciado.png}
+\end{center}
+
+Considere que a corrente não está folgada e utilize 3 como aproximação para $\pi$.
+
+Desprezando a espessura da corrente, o comprimento desta, em metro, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4{,}0.
+  \item 4{,}4.
+  \item 4{,}8.
+  \item 6{,}4.
+  \item 8{,}8.
+\end{enumerate}
+\label{qe120}
+\end{blocoquestao}
+% ===== Questão 121 - [Poliedro/01/2019] - Questão 49 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q49/01/2019]}}\label{qs121}
+O Hotel Unique, localizado na cidade de São Paulo, tem uma arquitetura que chama a atenção pelo fato de sua fachada ter a forma de um arco.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/Poliedro-01-2019-q49-enunciado1.png}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: <https://blog.polomarmores.com.br>. Acesso em: 26 out. 2018.\end{flushright}
+
+Em seu projeto, o arquiteto Ruy Ohtake planejou a fachada do Hotel Unique como um arco de circunferência inscrito em um retângulo ABCD de 100 m de comprimento e 25 m de altura, como mostra a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/Poliedro-01-2019-q49-enunciado2.png}
+\end{center}
+
+Observe que o arco $\overset{\frown}{CD}$ tangencia a base $\overline{AB}$ do retângulo em seu ponto médio M.
+
+O raio da circunferência que contém o arco $\overset{\frown}{CD}$ é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 37{,}5 m.
+  \item 50 m.
+  \item 62{,}5 m.
+  \item 75 m.
+  \item 125 m.
+\end{enumerate}
+\label{qe121}
+\end{blocoquestao}
+% ===== Questão 122 - [SAS/02/2019] - Questão 154 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q154/02/2019]}}\label{qs122}
+No jogo Pac-Man, os jogadores controlam uma personagem, que tem o mesmo nome do jogo, com o objetivo de comer pastilhas que se encontram espalhadas em um labirinto.
+
+Suponha que os fãs desse jogo organizem uma corrida cujo objetivo é percorrer um percurso no formato da personagem. Partindo do ponto A, os corredores passam pelos pontos B e C, retornando ao ponto de origem A, nessa ordem, sendo $\overline{AC}=\overline{BC}=r$, e sendo $r$ o raio da circunferência.
+
+\begin{center}
+  \includegraphics[width=0.3\linewidth]{figuras/SAS-02-2019-q154-enunciado.png}
+\end{center}
+
+Sabe-se que o diâmetro da circunferência que delimita o percurso mede 400 m e que o ângulo $A\hat{C}B$ mede 60°.
+
+Considere 3 como aproximação para $\pi$.
+
+O percurso total ABCA mede
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1 km.
+  \item 1{,}2 km.
+  \item 1{,}4 km.
+  \item 2 km.
+  \item 2{,}4 km.
+\end{enumerate}
+\label{qe122}
+\end{blocoquestao}
+% ===== Questão 123 - [SAS/03/2019] - Questão 149 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q149/03/2019]}}\label{qs123}
+A prefeitura de uma cidade litorânea está planejando a construção de uma praça com 60 m de diâmetro que servirá como rotatória na estrada que dá acesso a uma de suas praias. O trajeto atual e o projeto do trajeto futuro estão esquematizados a seguir.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/SAS-03-2019-q149-enunciado.png}
+\end{center}
+
+Considere 3 como valor aproximado para $\pi$.
+
+Após a conclusão do projeto, uma pessoa que se deslocava da cidade até a praia antes da construção da praça, aumentará seu deslocamento para chegar à praia em, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 30 m.
+  \item 90 m.
+  \item 120 m.
+  \item 180 m.
+  \item 300 m.
+\end{enumerate}
+\label{qe123}
+\end{blocoquestao}
+% ===== Questão 124 - [SAS/03/2019] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q180/03/2019]}}\label{qs124}
+A piscina de um condomínio, cuja planta está representada a seguir, será enfeitada com azulejos decorativos que são vendidos por R\$ 10{,}00 o metro linear. Os azulejos serão colocados em toda a borda da piscina, um após o outro, formando uma fileira.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/SAS-03-2019-q180-enunciado.png}
+\end{center}
+
+O segmento $\overline{AB}$ foi traçado de modo que formasse três semicircunferências com a borda arredondada da piscina.
+
+Considere 3 como valor aproximado para $\pi$.
+
+Quanto será gasto com a compra dos azulejos?
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 29{,}00
+  \item R\$ 39{,}00
+  \item R\$ 44{,}00
+  \item R\$ 290{,}00
+  \item R\$ 440{,}00
+\end{enumerate}
+\label{qe124}
+\end{blocoquestao}
+% ===== Questão 125 - [SAS/04/2019] - Questão 157 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q157/04/2019]}}\label{qs125}
+Um chiclete se fixou ao pneu dianteiro de um carro e permaneceu fixado até o instante em que o pneu completou 200 voltas, as quais foram contadas a partir do momento em que o chiclete se prendeu. Sabe-se que, desse momento até o instante em que o chiclete se soltou do pneu, aquele percorreu, verticalmente, 232 metros.
+
+Considere 3 como aproximação para o valor de $\pi$.
+
+Durante esse espaço de tempo, a distância, em metro, percorrida pelo carro foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item 116.
+  \item 174.
+  \item 348.
+  \item 464.
+  \item 696.
+\end{enumerate}
+\label{qe125}
+\end{blocoquestao}
+% ===== Questão 126 - [SAS/05/2019] - Questão 153 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q153/05/2019]}}\label{qs126}
+Certo cata-vento é formado por uma hélice com pás que medem 80 m cada, igualmente espaçadas e presas a um poste de 180 m de comprimento. Suponha que as aeronaves devam trafegar a, no mínimo, 500 m acima do ponto mais alto atingido pela hélice de um cata-vento.
+
+Considerando apenas os comprimentos das hélices e do poste, a menor altitude, em metro, em que um avião deve estar ao passar por cima desse cata-vento é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 260.
+  \item 580.
+  \item 680.
+  \item 760.
+  \item 840.
+\end{enumerate}
+\label{qe126}
+\end{blocoquestao}
+% ===== Questão 127 - [Poliedro/01/2018] - Questão 55 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q55/01/2018]}}\label{qs127}
+Uma grade de contenção deve ser instalada em um duto cilíndrico de concreto cuja abertura é uma circunferência com 52 cm de diâmetro. Essa grade deve ser composta de quatro barras de ferro de mesmo comprimento, dispostas de modo que formem um quadrado de 20 cm de lado na região central do duto, conforme apresentado a seguir.
+
+\begin{center}
+  \includegraphics[width=0.32\linewidth]{figuras/Poliedro-01-2018-q55-enunciado.png}
+\end{center}
+
+A espessura do duto de concreto é de 10 cm. Cada barra deve ser acoplada dentro de perfurações com 6 cm de profundidade, feitas na superfície interna do duto. Depois disso, as barras devem ser soldadas umas às outras nos pontos que determinam os vértices do quadrado.
+
+Nessas condições, qual o comprimento máximo que essas barras poderão ter?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 60 cm
+  \item 56 cm
+  \item 54 cm
+  \item 48 cm
+  \item 26 cm
+\end{enumerate}
+\label{qe127}
+\end{blocoquestao}
+% ===== Questão 128 - [Poliedro/04/2018] - Questão 49 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q49/04/2018]}}\label{qs128}
+Um disco circular, de 50 cm de raio, está suspenso no teto, a partir de um ponto O, por dois fios idênticos, que estão perfeitamente presos ao disco nos pontos A e B, diametralmente opostos um do outro. A figura a seguir esquematiza esta situação, em que C é o centro do disco e T$_A$ e T$_B$ são pontos de tangência.
+
+\begin{center}
+  \includegraphics[width=0.25\linewidth]{figuras/Poliedro-04-2018-q49-enunciado.png}
+\end{center}
+
+Sabendo que a distância entre o teto e o centro do disco é de 1 m, o comprimento de cada fio é, em metros,
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{\pi}{12}$
+  \item $\dfrac{\sqrt{3}}{2}$
+  \item $\dfrac{6\sqrt{3}+\pi}{12}$
+  \item $\sqrt{3}$
+  \item $\dfrac{6\sqrt{3}+\pi}{6}$
+\end{enumerate}
+\label{qe128}
+\end{blocoquestao}
+% ===== Questão 129 - [Poliedro/04/2018] - Questão 62 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q62/04/2018]}}\label{qs129}
+Inaugurada em 1970, a Catedral de Brasília é uma das diversas obras do arquiteto Oscar Niemeyer.
+
+\begin{center}
+  \includegraphics[width=0.4\linewidth]{figuras/Poliedro-04-2018-q62-enunciado1.png}
+\end{center}
+
+Diferentemente do padrão de diversas outras igrejas, a Catedral tem formato circular, tanto externa quanto internamente. Um casamento se realizará na igreja e, como parte da decoração, um arranjo de flores será instalado no ponto P, conforme o esquema a seguir, em que a circunferência representa a vista superior do piso da igreja:
+
+\begin{center}
+  \includegraphics[width=0.22\linewidth]{figuras/Poliedro-04-2018-q62-enunciado2.png}
+\end{center}
+
+Se AB = 50 m, PD = 1{,}5PA e DC = 40 m, então a medida do trecho PB é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 8 m.
+  \item 20 m.
+  \item 25 m.
+  \item 12 m.
+  \item 42 m.
+\end{enumerate}
+\label{qe129}
+\end{blocoquestao}
+% ===== Questão 130 - [Poliedro/04/2018] - Questão 77 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q77/04/2018]}}\label{qs130}
+Um \textit{pizzaiolo} precisa encontrar os centros das \textit{pizzas} circulares que prepara, a fim de que possa fazer divisões mais precisas dos pedaços, deixando-os com o mesmo tamanho.
+
+O número mínimo de pontos distintos que o \textit{pizzaiolo} deve marcar na circunferência que representa a borda da \textit{pizza} circular, para que ele consiga localizar o seu centro, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 2.
+  \item 3.
+  \item 4.
+  \item 5.
+\end{enumerate}
+\label{qe130}
+\end{blocoquestao}
+% ===== Questão 131 - [Poliedro/04/2018] - Questão 79 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q79/04/2018]}}\label{qs131}
+Um brinquedo luminoso tem a forma de uma esfera transparente e contém um \textit{drone} que carrega um farol aceso, iluminando uma região em forma de cone com abertura fixa, e voa aleatoriamente pelo interior da esfera. As figuras a seguir mostram três momentos em que o \textit{drone} voa num mesmo plano, que contém o centro O da esfera.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/Poliedro-04-2018-q79-enunciado.png}
+\end{center}
+
+No primeiro momento, o \textit{drone} passa pelo centro da esfera, no segundo momento passa por um ponto P e, no terceiro momento, ainda no ponto P, vira-se na direção oposta. Os arcos AB, CD e EF representam os arcos da interseção do plano com a esfera, iluminados pelo farol em cada instante.
+
+Se a medida do arco AB é 40°, a medida do arco CD é 20° e a abertura do feixe de luz emitido pelo farol não se altera durante o movimento do \textit{drone}, então a medida do arco EF é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 40°.
+  \item 60°.
+  \item 80°.
+  \item 90°.
+  \item 100°.
+\end{enumerate}
+\label{qe131}
+\end{blocoquestao}
+% ===== Questão 132 - [Poliedro/04/2018] - Questão 84 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q84/04/2018]}}\label{qs132}
+Um toca-discos faz um disco de vinil, de diâmetro desconhecido, girar a 45 rpm (rotações por minuto). Ao executar uma música de exatos 4 minutos de duração, um ponto da extremidade do disco percorre um arco de comprimento 135 m.
+
+Considerando que $\pi = 3$ e que o disco de vinil é circular, sabe-se que o diâmetro deste disco mede
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}125 cm.
+  \item 0{,}250 cm.
+  \item 12{,}500 cm.
+  \item 25{,}000 cm.
+  \item 45{,}000 cm.
+\end{enumerate}
+\label{qe132}
+\end{blocoquestao}
+% ===== Questão 133 - [SAS/01/2018] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q155/01/2018]}}\label{qs133}
+Henk Hesseling e seus colegas do Laboratório Nacional do Aeroespaço (NAL), na Holanda, estão trabalhando em um projeto chamado ``Pista sem fim'', que propõe a substituição das longas pistas retilíneas de concreto por uma única pista circular. Para a gestão do tráfego em um aeroporto, as pistas circulares teriam de ser de grandes dimensões. O NAL sugeriu um diâmetro mínimo de 3 km.
+
+\begin{flushright}\footnotesize KLOTZEL, Ernesto. Aeroportos com pistas circulares. \textit{AERO Magazine}, 24 abr. 2017. Disponível em: http://aeromagazine.uol.com.br. Acesso em: 14 nov. 2017. (adaptado)\end{flushright}
+
+Considere 3 como aproximação para $\pi$.
+
+Seguindo a recomendação do NAL, uma pista construída nesse projeto deve ter um comprimento mínimo de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4{,}5 km.
+  \item 6{,}75 km.
+  \item 9 km.
+  \item 18 km.
+  \item 27 km.
+\end{enumerate}
+\label{qe133}
+\end{blocoquestao}
+% ===== Questão 134 - [SAS/05/2018] - Questão 151 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q151/05/2018]}}\label{qs134}
+Em um jogo de \textit{video game on-line}, um dos jogadores é um pirata, e os outros são tripulantes de um barco. Todos têm uma missão a ser cumprida. No decorrer do jogo, os participantes encontram um mapa do tesouro que diz: ``Procure a pintura de pescadores na ilha do tesouro! Ao achá-la, use a bússola para andar sete passos na direção sul-sudeste. O tesouro estará logo abaixo de você. É só cavar e encontrá-lo!''
+
+Em uma situação de jogo, um jogador encontrou a pintura, mas não soube utilizar a bússola.
+
+Considere $\pi = 3$.
+
+Supondo-se que a medida de um passo equivale a 50 cm e que cada buraco a ser cavado tem formato circular com diâmetro de 30 cm, considerando-se que não há impedimentos no terreno, o número máximo de buracos que o jogador deverá cavar para que consiga encontrar o tesouro é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 9.
+  \item 10.
+  \item 25.
+  \item 70.
+  \item 140.
+\end{enumerate}
+\label{qe134}
+\end{blocoquestao}
+% ===== Questão 135 - [SAS/01/2017] - Questão 159 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q159/01/2017]}}\label{qs135}
+Após uma pesquisa, uma empresa escolheu uma logomarca constituída por dois arcos de círculo idênticos, correspondentes, cada um, a $\dfrac{2}{3}$ de uma circunferência completa, conforme a imagem a seguir.
+
+\begin{center}
+  \includegraphics[width=0.25\linewidth]{figuras/SAS-01-2017-q159-enunciado.png}
+\end{center}
+
+A empresa decidiu colocar, na fachada do prédio de sua sede, uma réplica dessa logomarca, feita com arcos metálicos. A fachada do prédio tem 6 metros de comprimento, e a logomarca não poderá extrapolar os limites dessa fachada.
+
+Desse modo, desprezando a espessura dos arcos metálicos, a medida máxima do raio de cada círculo usado na construção da logomarca da empresa é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item $2+\sqrt{2}$ m.
+  \item 3 m.
+  \item 2 m.
+  \item $6-3\sqrt{2}$ m.
+  \item 1{,}5 m.
+\end{enumerate}
+\label{qe135}
+\end{blocoquestao}
+% ===== Questão 136 - [SAS/02/2017] - Questão 112 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q112/02/2017]}}\label{qs136}
+\begin{center}
+\textbf{Você sabe o que significam os cinco anéis\\coloridos da bandeira das Olimpíadas?}
+\end{center}
+\begin{center}
+  \includegraphics[width=0.25\linewidth]{figuras/SAS-02-2017-q112-enunciado.png}
+\end{center}
+
+Os anéis representam os cinco continentes habitados no mundo. Com as cinco cores, mais o branco do fundo, podem ser compostas todas as bandeiras do mundo. A cor azul representa a Europa; a amarela, a Ásia; a preta, a África; a verde, a Oceania; e a vermelha, a América.
+
+\begin{flushright}\footnotesize O SIGNIFICADO de cada cor. \textit{Cruzeiro do Sul}, 29 jul. 2012. Disponível em: http://www.jornalcruzeiro.com.br. Acesso em: 22 fev. 2017. (adaptado)\end{flushright}
+
+Escolhendo dois anéis entre os cinco da bandeira olímpica, eles podem ser
+
+\begin{enumerate}[label=\Alph*)]
+  \item secantes ou concêntricos.
+  \item secantes ou exteriores.
+  \item tangentes ou secantes.
+  \item tangentes ou exteriores.
+  \item tangentes ou concêntricos.
+\end{enumerate}
+\label{qe136}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Circunferência}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & B & 2 & C & 3 & D & 4 & B & 5 & B \\ \cline{1-10}
+6 & D & 7 & E & 8 & C & 9 & C & 10 & C \\ \cline{1-10}
+11 & B & 12 & E & 13 & D & 14 & B & 15 & D \\ \cline{1-10}
+16 & A & 17 & C & 18 & C & 19 & C & 20 & B \\ \cline{1-10}
+21 & D & 22 & D & 23 & C & 24 & D & 25 & D \\ \cline{1-10}
+26 & C & 27 & B & 28 & B & 29 & C & 30 & D \\ \cline{1-10}
+31 & B & 32 & A & 33 & C & 34 & C & 35 & C \\ \cline{1-10}
+36 & B & 37 & C & 38 & C & 39 & A & 40 & C \\ \cline{1-10}
+41 & B & 42 & B & 43 & D & 44 & C & 45 & D \\ \cline{1-10}
+46 & C & 47 & B & 48 & D & 49 & A & 50 & D \\ \cline{1-10}
+51 & C & 52 & D & 53 & A & 54 & B & 55 & C \\ \cline{1-10}
+56 & C & 57 & A & 58 & C & 59 & D & 60 & B \\ \cline{1-10}
+61 & A & 62 & A & 63 & C & 64 & D & 65 & D \\ \cline{1-10}
+66 & A & 67 & C & 68 & D & 69 & C & 70 & C \\ \cline{1-10}
+71 & C & 72 & D & 73 & C & 74 & E & 75 & D \\ \cline{1-10}
+76 & B & 77 & B & 78 & C & 79 & B & 80 & C \\ \cline{1-10}
+81 & B & 82 & A & 83 & E & 84 & D & 85 & A \\ \cline{1-10}
+86 & B & 87 & C & 88 & D & 89 & D & 90 & C \\ \cline{1-10}
+91 & D & 92 & C & 93 & C & 94 & C & 95 & C \\ \cline{1-10}
+96 & C & 97 & D & 98 & C & 99 & A & 100 & B \\ \cline{1-10}
+101 & C & 102 & D & 103 & A & 104 & C & 105 & B \\ \cline{1-10}
+106 & C & 107 & E & 108 & E & 109 & C & 110 & C \\ \cline{1-10}
+111 & B & 112 & C & 113 & D & 114 & B & 115 & B \\ \cline{1-10}
+116 & C & 117 & D & 118 & E & 119 & E & 120 & D \\ \cline{1-10}
+121 & C & 122 & C & 123 & A & 124 & D & 125 & C \\ \cline{1-10}
+126 & D & 127 & A & 128 & C & 129 & E & 130 & C \\ \cline{1-10}
+131 & B & 132 & D & 133 & C & 134 & D & 135 & C \\ \cline{1-10}
+136 & B \\ \cline{1-2}
+\end{longtable}
+
+
+\end{document}

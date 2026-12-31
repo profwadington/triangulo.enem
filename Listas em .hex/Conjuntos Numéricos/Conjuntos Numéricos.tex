@@ -1,0 +1,494 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{noto}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Conjuntos Numéricos - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Bernoulli/01/2023] - Questão 174 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q174/01/2023]}}\label{qs1}
+Em um determinado jogo de cartas adaptado para as aulas de Matemática, há seis naipes representando os conjuntos numéricos, em ordem alfabética dos símbolos: complexos (C), irracionais (I), naturais (N), racionais (Q), reais (R) e inteiros (Z). Sendo que um naipe é superior ao outro se o conjunto que o representa contém o conjunto representado pelo outro. Dessa maneira, o naipe superior à maior quantidade de naipes é o que representa o conjunto dos números
+
+\begin{enumerate}[label=\Alph*)]
+  \item complexos.
+  \item irracionais.
+  \item racionais.
+  \item inteiros.
+  \item reais.
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [Bernoulli/03/2023] - Questão 143 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q143/03/2023]}}\label{qs2}
+Se pensarmos em grandes nomes da Física, certamente citaremos o de Stephen Hawking. Mesmo que bastante doente, ele fez contribuições muito importantes na área da ciência. Publicou vários livros, preocupando-se sempre em utilizar uma linguagem que todos pudessem compreender, inclusive as pessoas fora do ambiente acadêmico. Os buracos negros, que são regiões do espaço-tempo com uma gravidade tão elevada das quais nem a luz consegue escapar, sempre despertaram a curiosidade desse físico. Uma das contribuições que podemos atribuir a Hawking é a obtenção de uma equação que relaciona a entropia de um buraco negro com sua área. Nas etapas de obtenção dessa equação, aparecem termos do tipo n = a + bi, em que $i = \sqrt{-1}$, e b $\neq$ 0.
+
+\begin{flushright}\footnotesize BASTOS FILHO, J. B.; ARAÚJO, R. M. X. A entropia de Hawking para buracos negros: um exercício de análise dimensional a partir de um texto de divulgação. Revista Brasileira de Ensino de Física, São Paulo, v. 29, n. 4, 2007 (Adaptação).\end{flushright}
+
+No texto, a expressão matemática referente ao valor de n representa um número do conjunto dos números
+
+\begin{enumerate}[label=\Alph*)]
+  \item complexos.
+  \item inteiros.
+  \item irracionais.
+  \item naturais.
+  \item reais.
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 3 - [Bernoulli/08/2023] - Questão 160 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q160/08/2023]}}\label{qs3}
+Um alfaiate desenvolveu um software para desenhar e imprimir os moldes para cortes de tecidos. Esse software recebe os dados apenas em formato de números racionais, sendo gerado um código de erro caso seja inserido outro tipo de número. Para realizar os modelos de uma nova coleção, ele precisa inserir as seguintes medidas no sistema:
+
+I. Manga: Comprimento de 24{,}5 cm.
+
+II. Gola: Comprimento da circunferência de raio 10 cm.
+
+III. Estampa: Área do quadrado de lado $\dfrac{\sqrt{2}}{2}$ m.
+
+IV. Detalhe da estampa: Diagonal do quadrado de lado $\dfrac{\sqrt{2}}{2}$ m.
+
+V. Comprimento da camisa: $\dfrac{3}{4}$ m.
+
+Em relação às medidas apresentadas, o código de erro será gerado quando for inserido o valor da medida
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 4 - [Poliedro/02/2023] - Questão 154 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q154/02/2023]}}\label{qs4}
+O conjunto define uma coleção de objetos relacionados entre si. A linguagem de programação Pascal segue as mesmas definições de conjuntos da Matemática. Os conjuntos podem, por exemplo, ser:
+
+\begin{itemize}
+  \item dias da semana;
+  \item vogais do alfabeto;
+  \item sequência de letras do alfabeto;
+  \item tipos de fruta.
+\end{itemize}
+
+A palavra reservada set define um conjunto na linguagem Pascal.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}http://marmsx.msxall.com\textgreater{}. Acesso em: 10 nov. 2022. (Adaptado)\end{flushright}
+
+Um software programado em linguagem Pascal tem quatro tipos de set que são subconjuntos do conjunto dos números naturais. São eles:
+
+\begin{itemize}
+  \item A = números pares;
+  \item B = números ímpares;
+  \item C = números quadrados perfeitos;
+  \item D = números primos.
+\end{itemize}
+
+Considere que, durante a programação desse software, as dúvidas a seguir foram levantadas pelo programador. I. A interseção de A e B é vazia?
+
+II. A interseção de A e D é vazia?
+
+III. A interseção de C e D é vazia?
+
+Após uma breve pesquisa, o programador concluiu corretamente que as respostas para as perguntas I, II e III são, respectivamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item sim, sim e sim.
+  \item sim, não e sim.
+  \item sim, não e não.
+  \item não, não e sim.
+  \item não, sim e não.
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 5 - [Bernoulli/03/2022] - Questão 151 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q151/03/2022]}}\label{qs5}
+Um professor de Matemática utilizou um jogo de dominó modificado para explicar o conteúdo a respeito dos conjuntos numéricos e a radiciação. Em cada peça desse jogo, há uma quantidade de estrelas e de quadrados que deverá ser substituída na raiz conforme o esquema a seguir, no qual o quadrado é precedido por um sinal negativo:
+
+\begin{center}
+  \includegraphics[width=4.0cm]{figuras/Bernoulli-03-2022-q151-enunciado1.png}
+\end{center}
+
+Inicialmente, todas as peças do jogo estão viradas, para que o aluno não veja a quantidade de estrelas e quadrados. Na sua vez, cada aluno vira uma peça do jogo e calcula a raiz, cujo índice é dado pela quantidade de estrelas e o radicando é a quantidade de quadrados que aparecem na peça precedida pelo sinal negativo. Nesse jogo, o número zero é considerado real. A imagem a seguir apresenta as peças de dominó tiradas por cinco alunos:
+
+\begin{center}
+  \includegraphics[width=16.3cm]{figuras/Bernoulli-03-2022-q151-enunciado2.png}
+\end{center}
+
+Desses alunos, aquele que tirou uma peça cujo resultado da operação fornecerá um imaginário puro foi o aluno
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe5}
+\end{blocoquestao}
+
+% ===== Questão 6 - [Bernoulli/03/2021] - Questão 139 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q139/03/2021]}}\label{qs6}
+Um professor de Matemática criou um jogo de tiro ao alvo baseado nos estudos a respeito do conjunto dos números complexos, considerando o eixo das abscissas como a parte real desses números e o eixo das ordenadas como a parte imaginária deles. A figura a seguir apresenta esse alvo após 10 arremessos (pontos de cor preta):
+
+\begin{center}
+  \includegraphics[width=5.5cm]{figuras/Bernoulli-03-2021-q139-enunciado.png}
+\end{center}
+
+Sabe-se que a maior pontuação será obtida caso se acerte a posição de um número imaginário puro, em que o número deve ter a parte real nula, mas a parte imaginária diferente de zero.
+
+Dessa maneira, entre os arremessos representados anteriormente, o número de acertos com a pontuação máxima foi igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 2.
+  \item 3.
+  \item 4.
+  \item 5.
+\end{enumerate}
+\label{qe6}
+\end{blocoquestao}
+% ===== Questão 7 - [Bernoulli/06/2021] - Questão 175 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q175/06/2021]}}\label{qs7}
+Um jardineiro pretende separar uma região retangular em torno de duas árvores fixando estacas igualmente espaçadas na diagonal dessa região, separando as árvores, conforme o projeto planejado a seguir.
+
+\begin{center}
+  \includegraphics[width=8cm]{figuras/Bernoulli-06-2021-q175-enunciado.png}
+\end{center}
+
+Para realizar esse projeto, o jardineiro comprou uma quantidade inteira de estacas. Entretanto, ao calcular o comprimento da diagonal dessa região, obteve um número irracional. Assim, ao fazer a separação das duas árvores na diagonal da região, as estacas não ficaram igualmente espaçadas conforme previa o projeto.
+
+A alteração no projeto do jardineiro ocorreu, pois
+
+\begin{enumerate}[label=\Alph*)]
+  \item a multiplicação entre um número irracional e um número racional é um número irracional.
+  \item a divisão entre um número irracional e um número racional é um número irracional.
+  \item a divisão entre um número racional e um número irracional é um número racional.
+  \item a divisão entre um número irracional e um número racional é um número racional.
+  \item a soma entre um número irracional e um número racional é um número irracional.
+\end{enumerate}
+\label{qe7}
+\end{blocoquestao}
+% ===== Questão 8 - [Bernoulli/Extra/2021] - Questão 172 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q172/Extra/2021]}}\label{qs8}
+Uma empresa desenvolveu uma plataforma que oferece o serviço de calcular a probabilidade de se acertar uma aposta em jogos da Loteria Federal. Essa probabilidade é calculada em função da quantidade de números que o jogador escolhe para apostar. Por exemplo, na mega-sena, é possível apostar de 6 a 15 números, entre os 60 disponíveis. Então, para calcular a probabilidade de acerto na mega-sena, a plataforma gera uma função que depende da quantidade de números que o jogador escolher, sendo esta de 6 a 15.
+
+Dessa forma, se um cliente escolher a mega-sena, ele pode calcular, usando essa plataforma, a probabilidade de se acertar desde que insira um número de 6 a 15.
+
+De acordo com essas informações, o domínio da função usada pela plataforma para calcular a probabilidade de acerto na mega-sena é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $D=\{1,\,2,\,\ldots,\,14,\,15\}$
+  \item $D=\{1,\,2,\,\ldots,\,59,\,60\}$
+  \item $D=\{6,\,7,\,\ldots,\,59,\,60\}$
+  \item $D=\{6,\,7,\,\ldots,\,14,\,15\}$
+  \item $D=\{7,\,8,\,\ldots,\,13,\,14\}$
+\end{enumerate}
+\label{qe8}
+\end{blocoquestao}
+% ===== Questão 9 - [SAS/01/2021] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q136/01/2021]}}\label{qs9}
+Os egípcios foram os primeiros povos a ``inventarem'' as ciências matemáticas. As principais fontes de informações sobre a matemática egípcia que resistiram ao tempo são os papiros. Entre esses documentos, os que se destacam pela quantidade de informações e problemas matemáticos são o papiro de Rhind (ou de Ahmes) e o de Moscou (ou de Golonishev). O papiro de Rhind apresenta diversos problemas envolvendo operações aritméticas, frações unitárias, álgebra, razões trigonométricas e geometria. Entre esses, o problema 48 consiste em obter um octógono a partir de um quadrado de lado 9 unidades de medida. Para isso, o quadrado era dividido em outros nove quadrados menores, de lados medindo $\dfrac{1}{3}$ do lado do quadrado maior. Em seguida, os quatro triângulos isósceles dos cantos do quadrado maior eram retirados, conforme ilustra a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=5.5cm]{figuras/SAS-01-2021-q136-enunciado.png}
+\end{center}
+
+Visualmente é perceptível que o octógono representado se aproxima da circunferência inscrita em um quadrado de lado 9 unidades de medida.
+
+\begin{flushright}\footnotesize Disponível em: http://www.fecilcam.br. Acesso em: 25 set. 2020. (adaptado)\end{flushright}
+
+Considerando a unidade de medida indicada no texto, os números que expressam a área do quadrado ABCD, a do octógono EFGHIJKL e a área do círculo de centro M e raio ME são, respectivamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item inteiro, inteiro e racional.
+  \item racional, inteiro e irracional.
+  \item racional, racional e racional.
+  \item inteiro, irracional e irracional.
+  \item racional, irracional e irracional.
+\end{enumerate}
+\label{qe9}
+\end{blocoquestao}
+% ===== Questão 10 - [Bernoulli/01/2020] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q168/01/2020]}}\label{qs10}
+Todo número real se classifica em uma, e somente uma, das duas categorias: racionais ou irracionais.
+
+Na Geometria, é de grande importância o número real $\pi$ (pi). Ele é a razão entre o perímetro de uma circunferência e o respectivo diâmetro.
+
+É muito comum utilizarmos, em cálculos, valores aproximados de $\pi$. Dois desses valores são a fração $\dfrac{22}{7}$ e o número decimal 3{,}14.
+
+Os números reais $\pi$, $\dfrac{22}{7}$ e 3{,}14 são classificados, respectivamente, como
+
+\begin{enumerate}[label=\Alph*)]
+  \item irracional, irracional e irracional.
+  \item irracional, racional e irracional.
+  \item irracional, racional e racional.
+  \item racional, irracional e racional.
+  \item racional, racional e racional.
+\end{enumerate}
+\label{qe10}
+\end{blocoquestao}
+% ===== Questão 11 - [Bernoulli/02/2020] - Questão 170 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q170/02/2020]}}\label{qs11}
+No conjunto dos números reais, são definidas quatro operações, chamadas de adição, subtração, multiplicação e divisão.
+
+Um conjunto $A\subset\mathbb{R}$ é dito fechado em relação a uma dessas operações quando a realizamos com dois elementos do conjunto A e o resultado também é um elemento de A. Por exemplo, o conjunto dos números naturais é fechado em relação à adição, pois a soma de dois números naturais sempre é um número natural. Por outro lado, ele não é fechado em relação à subtração, pois nem sempre, ao subtrairmos dois números naturais, o resultado será um número natural.
+
+Sendo assim, um subconjunto de $\mathbb{R}$ fechado em relação à multiplicação e em relação à divisão é de números
+
+\begin{enumerate}[label=\Alph*)]
+  \item inteiros.
+  \item racionais negativos.
+  \item racionais positivos.
+  \item irracionais.
+  \item reais negativos.
+\end{enumerate}
+\label{qe11}
+\end{blocoquestao}
+% ===== Questão 12 - [Bernoulli/04/2020] - Questão 172 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q172/04/2020]}}\label{qs12}
+O número irracional mais famoso da Matemática, tendo até um dia em sua homenagem, é o ``pi'', que tem representação infinita e é, aproximadamente, igual a
+
+\begin{center}
+  \includegraphics[width=0.45\linewidth]{figuras/Bernoulli-04-2020-q172-enunciado.png}
+\end{center}
+
+Para comemorar o dia do ``pi'', um professor fez uma brincadeira em sala de aula pedindo que cinco alunos escrevessem um número na lousa, sendo que o primeiro aluno deveria escrever o número ``pi'' e os demais deveriam escrever números reais distintos dos que já haviam sido escritos. Em seguida, os alunos deveriam determinar a ordem crescente dos cinco números, vencendo aquele que o fizesse em menor tempo.
+
+Os números escritos por cinco alunos dessa turma são vistos na tabela a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Aluno} & Ana (A) & Bia (B) & Caio (C) & Dani (D) & Elias (E) \\ \hline
+\textbf{Número} & $\pi$ & $\dfrac{22}{7}$ & $\dfrac{311}{99}$ & 3{,}14 & 3{,}1 \\[2ex] \hline
+\end{tabular}
+\end{center}
+
+Considerando a tabela, qual sequência o aluno vencedor disse?
+
+\begin{enumerate}[label=\Alph*)]
+  \item EDBCA
+  \item EDCBA
+  \item ECBDA
+  \item EDCAB
+  \item EDBCA
+\end{enumerate}
+\label{qe12}
+\end{blocoquestao}
+% ===== Questão 13 - [Bernoulli/08/2020] - Questão 172 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q172/08/2020]}}\label{qs13}
+Os planetas do Sistema Solar são oito e receberam os nomes em referência aos deuses da mitologia romana. Em ordem crescente, em relação à distância para o Sol, estão: Mercúrio, Vênus, Terra, Marte, Júpiter, Saturno, Urano e Netuno. Em uma atividade interdisciplinar, foram entregues aos alunos 8 números, pertencentes ao conjunto dos números reais, que deveriam ser classificados em ordem crescente e associados a um dos planetas de acordo com a distância crescente de cada um deles em relação ao Sol. A tabela a seguir exibe a lista desses números, não necessariamente em ordem.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+$\pi$ & $\dfrac{4}{3}$ & $3{,}\overline{1}$ & 3 & $\sqrt{8}$ & $\dfrac{10}{3}$ & $\sqrt{17}$ & $\dfrac{19}{6}$ \\ \hline
+\end{tabular}
+\end{center}
+
+Sabe-se que os alunos classificaram os números corretamente. Dessa maneira, o número $\pi$ (aproximadamente 3{,}14) estará associado ao planeta
+
+\begin{enumerate}[label=\Alph*)]
+  \item Mercúrio.
+  \item Vênus.
+  \item Terra.
+  \item Marte.
+  \item Júpiter.
+\end{enumerate}
+\label{qe13}
+\end{blocoquestao}
+% ===== Questão 14 - [Bernoulli/01/2019] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q179/01/2019]}}\label{qs14}
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/Bernoulli-01-2019-q179-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize STOOS, K. Disponível em: https://www.somatematica.com.br. Acesso em: 30 out. 2018.\end{flushright}
+
+Um conjunto numérico é uma reunião de elementos numerais que compartilham as mesmas características. A característica dos elementos que, assim como o amigo imaginário do texto, não pertencem ($\notin$) ao conjunto dos números reais, é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item O radicando é positivo, e o índice do radical é par.
+  \item O radicando é ímpar, e o índice do radical é ímpar.
+  \item O radicando é negativo, e o índice do radical é par.
+  \item O radicando é positivo, e o índice do radical é ímpar.
+  \item O radicando é negativo, e o índice do radical é ímpar.
+\end{enumerate}
+\label{qe14}
+\end{blocoquestao}
+% ===== Questão 15 - [Bernoulli/03/2019] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q148/03/2019]}}\label{qs15}
+Lucas criou algumas cartas para treinar operações matemáticas, as quais estão representadas a seguir:
+
+\begin{center}
+  \includegraphics[width=0.36\linewidth]{figuras/Bernoulli-03-2019-q148-enunciado.png}
+\end{center}
+
+Para o treino, ele escolhe uma carta da primeira fileira, depois saca uma carta de operação e, por fim, uma carta da terceira fileira. Ele deve realizar a operação e encontrar o resultado correto.
+
+Em uma jogada, ele sacou uma carta da primeira fileira, a carta de multiplicação e a carta de número 2 da terceira fileira. O resultado encontrado foi um número inteiro.
+
+A carta da primeira fileira escolhida por ele, para realizar a operação, deve ser a que contém o número
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\sqrt{2}$.
+  \item $\pi$.
+  \item $\sqrt[3]{-8}$.
+  \item $\sqrt{-5}$.
+  \item $-\sqrt{3}$.
+\end{enumerate}
+\label{qe15}
+\end{blocoquestao}
+% ===== Questão 16 - [Poliedro/01/2018] - Questão 69 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q69/01/2018]}}\label{qs16}
+Durante o processo seletivo de certa empresa, realizou-se uma dinâmica em grupo na qual os candidatos precisavam organizar folhas dentro de quatro pastas coloridas. Cada candidato tinha determinada quantidade de folhas para serem arquivadas de acordo com as regras a seguir:
+\begin{enumerate}
+  \item Se o número constante na folha fosse ímpar, ela devia ser arquivada na pasta amarela.
+  \item Se o número constante na folha fosse par, ela devia ser arquivada na pasta azul.
+  \item Se o número constante na folha fosse racional, ela devia ser arquivada na pasta verde.
+  \item Se o número constante na folha fosse irracional, ela devia ser arquivada na pasta vermelha.
+\end{enumerate}
+
+As regras deveriam ser aplicadas na ordem de 1 a 4, e o arquivamento teria de ocorrer assim que a primeira regra fosse satisfeita.
+
+João tinha 10 folhas com os seguintes números: 2018; 2107; $\pi^3$; $-\pi^2$; 0{,}55; $4^{0{,}5}$; $2^{0{,}5}$; $2^3$; $1\,000^{\frac{1}{3}}$ e $25^{0{,}5}$. Sabe-se que ele fez a distribuição corretamente.
+
+Desse modo, ao final da dinâmica, a quantidade de folhas arquivadas por João nas pastas amarela, azul, verde e vermelha era, respectivamente, de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0, 0, 7 e 3.
+  \item 1, 2, 1 e 6.
+  \item 1, 2, 0 e 7.
+  \item 2, 4, 0 e 4.
+  \item 2, 4, 1 e 3.
+\end{enumerate}
+\label{qe16}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Conjuntos Numéricos}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & A & 2 & A & 3 & B & 4 & B & 5 & D \\ \cline{1-10}
+6 & C & 7 & B & 8 & D & 9 & B & 10 & C \\ \cline{1-10}
+11 & C & 12 & D & 13 & E & 14 & C & 15 & C \\ \cline{1-10}
+16 & E \\ \cline{1-2}
+\end{longtable}
+
+
+\end{document}

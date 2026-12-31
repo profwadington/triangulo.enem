@@ -1,0 +1,653 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{noto}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Arranjo Simples - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Somos/01/2026] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q142/01/2026]}}\label{qs1}
+É comum que um chip de celular esteja associado a um código PIN (do inglês \textit{Personal Identification Number}), o qual é importante para a segurança do aparelho, haja vista que, quando ativado, impede a realização de determinadas funções e o acesso a informações sigilosas por terceiros. Em geral, o código PIN é formado por 4 (quatro) caracteres selecionados aleatoriamente entre os algarismos do sistema de numeração decimal (ou seja, 0, 1, 2, 3, 4, 5, 6, 7, 8 e 9). Nesse sentido, suponha que os quatro caracteres de um código PIN devem ser distintos entre si.
+
+Tendo em vista a suposição quanto aos caracteres, quantos códigos PINs diferentes podem ser obtidos?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 504
+  \item 720
+  \item 3\,024
+  \item 5\,040
+  \item 30\,240
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [Somos/03/2026] - Questão 167 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q167/03/2026]}}\label{qs2}
+Nas Olimpíadas de Tóquio, em 2021, o surfe, modalidade estreante nos Jogos Olímpicos, teve 8 participantes classificados para as oitavas de final, dentre os quais estavam dois representantes do Brasil, Gabriel Medina e Ítalo Ferreira. A partir desse momento, duplas seriam formadas aleatoriamente para disputas eliminatórias.
+
+Sendo assim, no momento da classificação dos 8 melhores surfistas, o número de configurações de pódios que garantiriam ao menos uma medalha para o Brasil podia ser calculado por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $A_{3,2}$
+  \item $A_{6,3}$
+  \item $A_{8,3}$
+  \item $A_{8,3} - A_{3,2}$
+  \item $A_{8,3} - A_{6,3}$
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+
+% ===== Questão 3 - [Somos/04/2026] - Questão 138 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q138/04/2026]}}\label{qs3}
+Os bráquetes são pequenas peças metálicas usadas em aparelhos ortodônticos. Cada dente recebe um bráquete, que se conecta ao fio metálico do aparelho, e cada bráquete recebe uma pequena borracha circular, que pode ter diferentes cores e deve ser trocada de tempos em tempos.
+
+O paciente de um dentista tem 24 bráquetes em seu aparelho, metade dos quais em seus dentes superiores e a outra metade em seus dentes inferiores. O consultório oferece 15 possíveis cores de borrachas, e o paciente decidiu usar a mesma sequência de cores nos dentes superiores e inferiores.
+
+Seguindo suas condições, de quantas maneiras as diferentes cores de borracha podem ser dispostas no aparelho desse paciente ao formar a sequência?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $A_{15,12}$
+  \item $A_{30,24}$
+  \item $2 \cdot A_{15,12}$
+  \item $2 \cdot A_{30,12}$
+  \item $(A_{15,12})^2$
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+
+% ===== Questão 4 - [Somos/05/2026] - Questão 136 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q136/05/2026]}}\label{qs4}
+Um padrão comum em bandeiras é o formado por três listras horizontais de cores diferentes, com um símbolo na faixa central, a exemplo da bandeira de Gana, representada na figura.
+
+\begin{center}
+  \includegraphics[width=6.4cm]{figuras/Somos-05-2026-q136-enunciado.png}
+\end{center}
+
+Inspirada por esse padrão, a equipe organizadora de um evento esportivo definiu que cada equipe contará com uma bandeira segundo esses moldes, todas com três faixas horizontais de cores distintas e o mesmo símbolo central.
+
+Para isso, as equipes devem escolher três cores diferentes para as faixas, entre 7 cores-base disponíveis, levando em conta a ordem entre elas, e uma cor para o símbolo, que não pode ser a mesma da faixa central.
+
+O número total de possibilidades de bandeiras para esse evento pode ser calculado por
+
+\begin{enumerate}[label=\Alph*)]
+  \item $A_{7,6}$
+  \item $C_{7,3}$
+  \item $6 \cdot A_{7,3}$
+  \item $6 \cdot A_{7,6}$
+  \item $7 \cdot C_{7,3}$
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+
+% ===== Questão 5 - [Bernoulli/00/2025] - Questão 154 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q154/00/2025]}}\label{qs5}
+Uma competição de natação será disputada entre atletas das regiões Sudeste e Sul do Brasil. Sabe-se que há 7 estados nessas regiões, sendo 4 no Sudeste e 3 no Sul. A primeira fase será realizada em todas as capitais desses estados. Dessas capitais, uma também irá sediar a segunda fase do torneio e uma outra também irá sediar a terceira fase do torneio.
+
+Dessa maneira, a expressão que indica a quantidade de maneiras distintas de se escolher as sedes para a 2ª e a 3ª fases é dada por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $A_{4,3}$
+  \item $A_{5,2}$
+  \item $A_{5,3}$
+  \item $A_{7,2}$
+  \item $A_{7,5}$
+\end{enumerate}
+\label{qe5}
+\end{blocoquestao}
+
+% ===== Questão 6 - [Bernoulli/08/2025] - Questão 180 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q180/08/2025]}}\label{qs6}
+Na Fórmula 1, principal competição mundial de automobilismo, participaram 20 pilotos no ano de 2024, que estavam distribuídos em 10 equipes, também chamadas de montadoras. Cada equipe é formada por uma dupla de pilotos que competem tanto individualmente quanto somando pontos para o campeonato de construtores. Sabe-se que o pódio é formado pelos 3 primeiros pilotos a completar cada corrida. Além disso, das montadoras, são 9 europeias e 1 estadunidense.
+
+Em quantas configurações distintas o pódio de uma corrida de Fórmula 1 no ano de 2024 poderia ser apenas por pilotos de montadoras europeias?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 504
+  \item 720
+  \item 1\,008
+  \item 4\,896
+  \item 6\,840
+\end{enumerate}
+\label{qe6}
+\end{blocoquestao}
+
+% ===== Questão 7 - [Evolucional/02/2025] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q137/02/2025]}}\label{qs7}
+Um estilista participará de um desfile para lançar sua mais recente coleção de moda. Das 12 peças desenvolvidas para a coleção, ele deve escolher 7 para apresentar no desfile, além de decidir a ordem de aparição dessas peças, criando uma narrativa que comunique o tema e as inspirações que o levaram a criar essa coleção.
+
+Qual é o total de maneiras distintas que a coleção pode ser apresentada?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $7!$
+  \item $\dfrac{7!}{5!}$
+  \item $\dfrac{12!}{5!}$
+  \item $\dfrac{12!}{7!}$
+  \item $\dfrac{12!}{7!\,5!}$
+\end{enumerate}
+\label{qe7}
+\end{blocoquestao}
+% ===== Questão 8 - [Evolucional/08/2025] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q150/08/2025]}}\label{qs8}
+Uma família de seis pessoas viajará em um carro que tem sete lugares. Todas as pessoas são adultas, e apenas três delas têm carteira de habilitação.
+
+De quantas maneiras distintas as pessoas podem se sentar nos lugares do carro para viajar?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 7,560
+  \item 5,040
+  \item 4,320
+  \item 2,160
+  \item 1,080
+\end{enumerate}
+\label{qe8}
+\end{blocoquestao}
+% ===== Questão 9 - [Poliedro/03/2025] - Questão 156 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q156/03/2025]}}\label{qs9}
+\begin{center}
+  \includegraphics[width=10.5cm]{figuras/Poliedro-03-2025-q156-enunciado.png}
+\end{center}
+
+De segunda-feira a sexta-feira, certo cliente come uma empada salgada nesse estabelecimento. Além de não repetir o sabor da empada na mesma semana, ele não pede nada que tenha frango ou cheddar, por uma questão de gosto pessoal.
+
+O número total de possibilidades para a ordem dos sabores das empadas que esse cliente pode comprar em uma mesma semana é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 720.
+  \item 2\,520.
+  \item 5\,040.
+  \item 6\,720.
+  \item 16\,807.
+\end{enumerate}
+\label{qe9}
+\end{blocoquestao}
+
+% ===== Questão 10 - [Somos/01/2025] - Questão 162 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q162/01/2025]}}\label{qs10}
+A federação de atletismo de determinado estado, com objetivo de incentivar os jovens a praticarem as diversas modalidades de corrida, resolveu mudar o atual sistema de premiação. Atualmente são premiados os 3 primeiros colocados entre os 12 participantes. Os vencedores recebem as medalhas de ouro, prata e bronze. A nova proposta é premiar os 5 primeiros colocados. Os vencedores receberão as medalhas de ouro, prata, bronze, platina e diamante.
+
+Com a mudança, quantas maneiras diferentes de formar o pódio o novo sistema 5 medalhas tem a mais que o atual sistema de 3 medalhas?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 572
+  \item 792
+  \item 1\,012
+  \item 93\,720
+  \item 96\,360
+\end{enumerate}
+\label{qe10}
+\end{blocoquestao}
+
+% ===== Questão 11 - [Somos/02/2025] - Questão 159 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q159/02/2025]}}\label{qs11}
+Uma pessoa possui uma conta de e-mail na qual acabou de receber uma mensagem importante, mas, para acessá-la, é preciso digitar a senha composta de seis algarismos distintos. Porém, pelo fato de ter um bom tempo que não utilizava essa conta, ele se esqueceu de alguns dígitos que a compõem. Só se lembra de que termina com o algarismo 2 e que o algarismo 9 ocupa alguma das outras posições.
+
+O número máximo de tentativas que essa pessoa possui para acertar a senha é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1280.
+  \item 1680.
+  \item 3360.
+  \item 4200.
+  \item 8400.
+\end{enumerate}
+\label{qe11}
+\end{blocoquestao}
+
+% ===== Questão 12 - [Somos/02/2025] - Questão 172 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q172/02/2025]}}\label{qs12}
+Uma livraria, no intuito de chamar a atenção dos seus clientes, resolveu diversificar a forma como coloca seus livros expostos em uma estante. Ela recebeu, no início do ano, 10 livros novos que serão colocados em uma estante. Cada livro tem um tema e uma capa diferente. O dono da livraria deseja criar uma exibição especial com 4 desses livros. Para isso, ele está testando várias sequências de modo que os mesmos livros formem sequências diferentes quando a ordem deles é trocada.
+
+De quantas maneiras diferentes o dono da livraria poderá escolher os 4 livros para exibir?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 24
+  \item 40
+  \item 210
+  \item 720
+  \item 5\,040
+\end{enumerate}
+\label{qe12}
+\end{blocoquestao}
+
+% ===== Questão 13 - [Somos/06/2025] - Questão 157 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q157/06/2025]}}\label{qs13}
+\begin{center}
+  \includegraphics[width=4.6cm]{figuras/Somos-06-2025-q157-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: www.cidadedesaopaulo.com. Acesso em: 15 mar. 2021.\end{flushright}
+
+Uma artista irá montar um mosaico feito com mapas da cidade de São Paulo, como o ilustrado na figura. Os mapas serão pintados utilizando as cores verde, vermelho, azul, amarelo, laranja, preto e roxo, de forma que cada zona tenha uma cor diferente da outra.
+
+Qual a quantidade de mapas diferentes que a artista poderá pintar?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $A_{7,5}$
+  \item $P_{5}$
+  \item $P_{7}$
+  \item $C_{7,5}$
+  \item $P_{5}^{7}$
+\end{enumerate}
+\label{qe13}
+\end{blocoquestao}
+
+% ===== Questão 14 - [SAS/06/2025] - Questão 148 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q148/06/2025]}}\label{qs14}
+Para uma exposição, cada peça do acervo recebeu um identificador próprio para controle e organização. Esse identificador é formado por quatro letras maiúsculas diferentes, selecionadas entre as 26 letras do alfabeto latino, seguidas por quatro algarismos distintos, escolhidos entre os 10 disponíveis no sistema decimal.
+
+A figura a seguir apresenta um exemplo de identificador utilizado.
+
+\begin{center}
+  \includegraphics[width=5.0cm]{figuras/SAS-06-2025-q148-enunciado.png}
+\end{center}
+
+O número de identificadores distintos que podem ser formados seguindo essa configuração é dado por
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{26!}{22!} \cdot \dfrac{10!}{6!}$
+  \item $\dfrac{26!}{22!} + \dfrac{10!}{6!}$
+  \item $\dfrac{26!}{4!\,22!} \cdot \dfrac{10!}{4!\,6!}$
+  \item $\dfrac{26!}{4!\,22!} + \dfrac{10!}{4!\,6!}$
+  \item $\dfrac{26!}{4!\,22!} \cdot \dfrac{10!}{4!\,6!} \cdot 2!$
+\end{enumerate}
+\label{qe14}
+\end{blocoquestao}
+
+% ===== Questão 15 - [Poliedro/03/2024] - Questão 175 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q175/03/2024]}}\label{qs15}
+A equipe responsável pela produção de um longa-metragem brasileiro recebeu um convite para participar de uma mostra internacional de cinema. Na sala em que o filme será exibido, a primeira fileira de cadeiras, que conta com nove lugares, é reservada para representantes do elenco e da produção do longa. Como a ocupação dessa fileira é exclusividade apenas do diretor e da atriz principal do filme, os demais membros da equipe concordaram em sortear os sete lugares restantes, com a condição de que quatro cadeiras fossem destinadas ao elenco e três cadeiras fossem destinadas aos integrantes da produção. Sabe-se que, descontados o diretor e a atriz principal, o elenco desse filme é composto de 24 atores e a produção conta com 144 profissionais de diferentes áreas.
+
+Nessas condições, o número de grupos distintos que podem se sentar na primeira fileira da sala para a exibição do filme é expresso por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $24 \cdot 23 \cdot 22 \cdot 21 \cdot 143 \cdot 142$
+  \item $25 \cdot 24 \cdot 23 \cdot 22 \cdot 145 \cdot 143$
+  \item $2 \cdot 23 \cdot 22 \cdot 21 \cdot 144 \cdot 143 \cdot 142$
+  \item $24 \cdot 23 \cdot 22 \cdot 21 \cdot 144 \cdot 143 \cdot 142$
+  \item $25 \cdot 24 \cdot 23 \cdot 22 \cdot 145 \cdot 144 \cdot 143$
+\end{enumerate}
+\label{qe15}
+\end{blocoquestao}
+
+% ===== Questão 16 - [Somos/01/2024] - Questão 149 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q149/01/2024]}}\label{qs16}
+\begin{center}\textbf{Regras Oficiais de Basquetebol 2020}\end{center}
+
+\begin{center}\textbf{4.2 Regra}\end{center}
+
+4.2.1 Cada equipe consistirá de:
+
+\begin{itemize}
+  \item Não mais que 12 membros de equipe com direito a jogar, incluindo o capitão.
+  \item Um técnico.
+  \item Um máximo de 8 membros acompanhantes de equipe que podem sentar no banco da equipe, incluindo um máximo de 2 assistentes técnicos, o primeiro assistente técnico deverá ser inscrito na súmula. 4.2.2 Durante o tempo de jogo, 5 membros de equipe deverão estar na quadra de jogo e podem ser substituídos.
+\end{itemize}
+
+\begin{flushright}\footnotesize Disponível em: www.cbb.com.br. Acesso em: 26 set. 2023.\end{flushright}
+
+Um torneio de basquetebol estudantil segue as regras mostradas no texto. Além delas, os jogadores em quadra devem usar coletes numerados de 1 a 5, passando-o ao companheiro que o substituir. Utilizando os membros da equipe com direito a jogar (jogadores), de quantas maneiras um técnico pode montar sua equipe para iniciar um jogo de basquetebol?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $5!$
+  \item $12!$
+  \item $\dfrac{12!}{5!}$
+  \item $\dfrac{12!}{7!}$
+  \item $\dfrac{12!}{5!\cdot 7!}$
+\end{enumerate}
+\label{qe16}
+\end{blocoquestao}
+
+% ===== Questão 17 - [Somos/04/2024] - Questão 138 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q138/04/2024]}}\label{qs17}
+Durante a Copa do Mundo da FIFA de 2022 realizada no Catar, um dos problemas enfrentados pelo técnico da seleção brasileira foi o de selecionar alguns jogadores para desempenharem funções específicas durante as partidas do campeonato. Boas escolhas podem levar um time a ter um desempenho superior ao das seleções adversárias. Antes da primeira partida, visando distribuir essas funções entre seus jogadores, o técnico da seleção deve escolher, entre seus 10 jogadores titulares (já excluído o goleiro), quatro jogadores da seguinte forma: um capitão, um cobrador de pênaltis, um cobrador de faltas e um cobrador de escanteios. Essas escolhas também serão feitas no segundo e no terceiro jogo, de forma que não se repita a mesma escolha em jogos distintos.
+
+Considerando que um jogador pode ser escolhido para desempenhar apenas uma função, de quantas maneiras essa escolha pode ser feita no terceiro jogo?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2\,100
+  \item 5\,038
+  \item 5\,040
+  \item 9\,998
+  \item 10\,000
+\end{enumerate}
+\label{qe17}
+\end{blocoquestao}
+
+% ===== Questão 18 - [Somos/04/2024] - Questão 146 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q146/04/2024]}}\label{qs18}
+Todos os anos uma escola de Ensino Médio realiza uma competição esportiva entre seus alunos. As equipes são montadas por turma, e cada uma tem um uniforme diferente. Neste ano, a escola tem duas turmas de 1º ano, duas turmas de 2º ano e uma turma de 3º ano. A escola tem um convênio com um fabricante de camisas para a confecção dos uniformes das equipes. Essa empresa oferece 8 cores diferentes para as camisas, e cada equipe escolhe uma única cor.
+
+Qual expressão representa de quantas maneiras diferentes essa escolha pode ser feita?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 8
+  \item $5!$
+  \item $8\cdot 5$
+  \item $\dfrac{8!}{5!\cdot 3!}$
+  \item $\dfrac{8!}{3!}$
+\end{enumerate}
+\label{qe18}
+\end{blocoquestao}
+
+% ===== Questão 19 - [SAS/02/2024] - Questão 166 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q166/02/2024]}}\label{qs19}
+Uma empresa de eventos foi contratada por um grupo de estudantes da 3ª série do Ensino Médio para organizar o baile de formatura de três turmas. Para facilitar o contato e a tomada de decisões, a empresa solicitou a esses estudantes que formassem uma comissão por turma. Sabe-se que cada turma possui 35 estudantes e que cada comissão deve ser composta de um representante, um vice-representante e um secretário.
+
+Qual a quantidade de comissões diferentes que podem ser formadas dentro das condições desejadas?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $3\cdot\dfrac{35!}{(35-9)!\,9!}$
+  \item $3\cdot\dfrac{35!}{(35-3)!\,3!}$
+  \item $3\cdot\dfrac{9!}{(9-3)!\,3!}$
+  \item $3\cdot\dfrac{35!}{(35-3)!}$
+  \item $3\cdot\dfrac{9!}{(9-3)!}$
+\end{enumerate}
+\label{qe19}
+\end{blocoquestao}
+
+% ===== Questão 20 - [SAS/06/2024] - Questão 149 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q149/06/2024]}}\label{qs20}
+O gerente de um estúdio fotográfico selecionou 10 fotografias para compor uma peça de propaganda que será exibida em um outdoor digital. Das fotos escolhidas, uma será colocada na primeira parte da peça, outra na segunda, mais uma na terceira e o restante na quarta parte. A quantidade de formas distintas de se escolher as três fotografias que irão compor as três primeiras partes dessa peça é dada por
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{10!}{3!\,7!}$
+  \item $\dfrac{10!}{7!}$
+  \item $10^{3}$
+  \item $\dfrac{10!}{6!}$
+  \item $10!$
+\end{enumerate}
+\label{qe20}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 21 - [Poliedro/01/2023] - Questão 165 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q165/01/2023]}}\label{qs21}
+A única aluna intercambista de um colégio cursa determinado itinerário formativo do qual participam, com ela, onze alunos ao todo. Como esse itinerário tem relação com assuntos de Matemática, o coordenador de olimpíadas científicas desse colégio decidiu sortear aleatoriamente quatro estudantes do grupo que cursa esse itinerário para participarem da próxima olimpíada regional.
+
+Nessas condições, o número máximo de resultados distintos desse sorteio que contemplam a aluna intercambista é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 120.
+  \item 330.
+  \item 720.
+  \item 5\,040.
+  \item 7\,920.
+\end{enumerate}
+\label{qe21}
+\end{blocoquestao}
+
+% ===== Questão 22 - [SAS/01/2023] - Questão 140 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q140/01/2023]}}\label{qs22}
+Com o objetivo de aumentar a segurança do seu sistema de dados, uma empresa estabeleceu, entre outras práticas, uma política de senhas fortes, em que todos os funcionários precisavam criar uma senha composta de dez caracteres distintos, dos quais quatro deveriam ser letras, outros quatro deveriam ser dígitos e os dois restantes, caracteres especiais.
+
+A nova política faz distinção entre letras maiúsculas e minúsculas e institui que os caracteres que compõem cada senha devem estar nesta ordem: letras, dígitos e caracteres especiais. Além disso, a nova política possibilita o uso das 26 letras do alfabeto da língua portuguesa, dos 10 algarismos indo-arábicos e de 6 caracteres especiais predeterminados.
+
+O número total de senhas possíveis de serem geradas com base nessa nova política é dado por
+
+\begin{enumerate}[label=\Alph*)]
+  \item $A_{52,4}$ $\cdot$ $A_{10,4}$ $\cdot$ $A_{6,2}$
+  \item $A_{52,4}$ + $A_{10,4}$ + $A_{6,2}$
+  \item 6 $\cdot$ $A_{52,4}$ $\cdot$ $A_{10,4}$ $\cdot$ $A_{6,2}$
+  \item 2 $\cdot$ $A_{26,4}$ $\cdot$ $A_{10,4}$ $\cdot$ $A_{6,2}$
+  \item 2 $\cdot$ $A_{26,4}$ + $A_{10,4}$ + $A_{6,2}$
+\end{enumerate}
+\label{qe22}
+\end{blocoquestao}
+
+% ===== Questão 23 - [SAS/03/2023] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q168/03/2023]}}\label{qs23}
+O boxe ou pugilismo é uma arte marcial que desde 1904 é presença frequente nos Jogos Olímpicos. A luta é disputada em diferentes categorias, de acordo com a massa dos atletas. Nas Olimpíadas de Tóquio, por exemplo, foram oito categorias masculinas e cinco categorias femininas. Além disso, quanto à premiação, há uma diferença em relação a outros esportes individuais. No boxe, são entregues quatro medalhas por categoria, em vez de três, sendo uma de ouro, uma de prata e duas de bronze.
+
+Na última edição dos jogos, em uma das categorias femininas, vinte e quatro representantes de diferentes países disputaram o pódio.
+
+A quantidade total de maneiras diferentes de formar o pódio, nessa categoria, era
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2\,024.
+  \item 10\,626.
+  \item 12\,144.
+  \item 127\,512.
+  \item 255\,024.
+\end{enumerate}
+\label{qe23}
+\end{blocoquestao}
+
+% ===== Questão 24 - [Poliedro/02/2022] - Questão 160 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q160/02/2022]}}\label{qs24}
+Uma criança tem um piano eletrônico de brinquedo com sete teclas, uma para cada nota musical (dó, ré, mi, fá, sol, lá, si). Ela quer reproduzir o trecho de uma melodia formado por três notas musicais (não necessariamente distintas entre si). Porém, ela se recorda apenas de que as três notas são tocadas em sequência e que ao menos uma delas é diferente das demais.
+
+Nessas condições, a quantidade máxima de sequências de três notas que a criança poderá reproduzir no piano até ouvir o trecho exato da melodia desejado é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 28.
+  \item 35.
+  \item 210.
+  \item 336.
+  \item 343.
+\end{enumerate}
+\label{qe24}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 25 - [SAS/02/2022] - Questão 149 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q149/02/2022]}}\label{qs25}
+Para cumprir o treino prescrito por seu personal trainer, uma pessoa deve realizar diariamente três exercícios distintos escolhidos entre cinco exercícios selecionados por ele. Segundo o treino, o primeiro exercício deve ser executado por 60 segundos, o segundo por 45 segundos, e o terceiro por 30 segundos. O treino deve ser realizado diariamente enquanto houver uma sequência de exercícios diferente a ser feita.
+
+Desse modo, a duração, em dia, desse treino será de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10.
+  \item 20.
+  \item 60.
+  \item 120.
+  \item 125.
+\end{enumerate}
+\label{qe25}
+\end{blocoquestao}
+
+% ===== Questão 26 - [SAS/02/2022] - Questão 162 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q162/02/2022]}}\label{qs26}
+Uma loja de cosméticos comercializa os produtos de apenas quatro marcas: A, B, C e D. A vitrine dessa loja possui três expositores que devem ser utilizados de modo que cada expositor acomode apenas um produto por vez. Na loja, há 10 cosméticos distintos da marca A, 15 da marca B, 8 da marca C e 12 da marca D. Os cosméticos citados são apenas expositores, ou seja, não podem ser vendidos. A cada dia, a gerente da loja modifica a aparência da vitrine, trocando a ordem dos produtos ou os cosméticos expostos. Contudo, devido a questões contratuais, as marcas A e D não podem ficar nos expositores em um mesmo dia, e, além disso, uma mesma marca não deve ocupar mais de um expositor. Dessa forma, por quantos dias consecutivos a gerente dessa loja conseguirá promover uma modificação na aparência da vitrine?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12\,001
+  \item 14\,190
+  \item 14\,400
+  \item 15\,840
+  \item 16\,560
+\end{enumerate}
+\label{qe26}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 27 - [SAS/04/2021] - Questão 149 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q149/04/2021]}}\label{qs27}
+Um artesão produziu uma escultura no formato de um prisma regular reto de base triangular. Com o intuito de exibir a peça em uma exposição, ele deseja realizar a pintura de cada uma das faces do prisma em uma cor distinta e, para isso, dispõe de 8 cores no total.
+
+De quantas formas distintas o artesão pode realizar a pintura?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 120
+  \item 336
+  \item 1,120
+  \item 5,040
+  \item 6,720
+\end{enumerate}
+\label{qe27}
+\end{blocoquestao}
+% ===== Questão 28 - [Poliedro/03/2018] - Questão 67 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q67/03/2018]}}\label{qs28}
+Certo torneio de futebol é realizado com um total de n times, tal que $n \geq 16$ e n é múltiplo de 4. Para a primeira fase do torneio, os times são divididos, por sorteio, em quatro grupos, cada qual com o mesmo número de times. Em cada um desses grupos, cada time deve jogar duas vezes com cada um dos outros times do seu grupo.
+
+Para a segunda fase, considerando todos os n times, são classificados apenas os oito times com melhor rendimento, e, por sorteio, são definidos os quatro jogos eliminatórios. Os quatro times vencedores passam para a terceira fase e, novamente por sorteio, são definidos os dois jogos eliminatórios. Por fim, os dois vencedores fazem o jogo final, para decidirem quem será o campeão, e os perdedores fazem um jogo extra, para decidirem quem será o terceiro colocado.
+
+Se p é o número total de partidas realizadas até o final do torneio, então a expressão que fornece p, em função de n, é dada por
+
+\begin{enumerate}[label=\Alph*)]
+  \item $p = 0{,}125n^2 - 0{,}5n + 7$
+  \item $p = 0{,}125n^2 - 0{,}5n + 8$
+  \item $p = 0{,}25n^2 - n + 7$
+  \item $p = 0{,}25n^2 - n + 8$
+  \item $p = n^2 - n + 8$
+\end{enumerate}
+\label{qe28}
+\end{blocoquestao}
+% ===== Questão 29 - [SAS/02/2018] - Questão 147 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q147/02/2018]}}\label{qs29}
+Em um escritório, existem cinco bancadas distintas e três funcionários. Com o propósito de evitar um ambiente de trabalho monótono, o gerente do escritório decide mudar os funcionários de bancada mensalmente, de modo que eles usufruam de todos as bancadas disponíveis.
+
+Para que ocorram todas as disposições possíveis, os três funcionários precisam trabalhar no escritório por um tempo mínimo de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10 meses.
+  \item 1 ano e 3 meses.
+  \item 4 anos e 8 meses.
+  \item 5 anos.
+  \item 30 anos.
+\end{enumerate}
+\label{qe29}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Arranjo Simples}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & D & 2 & E & 3 & A & 4 & C & 5 & D \\ \cline{1-10}
+6 & D & 7 & C & 8 & D & 9 & D & 10 & D \\ \cline{1-10}
+11 & E & 12 & E & 13 & A & 14 & A & 15 & A \\ \cline{1-10}
+16 & D & 17 & B & 18 & E & 19 & D & 20 & B \\ \cline{1-10}
+21 & A & 22 & A & 23 & D & 24 & D & 25 & C \\ \cline{1-10}
+26 & D & 27 & C & 28 & D & 29 & D \\ \cline{1-8}
+\end{longtable}
+
+
+\end{document}

@@ -1,0 +1,868 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{noto}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Orientação e Localização - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Somos/04/2026] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q168/04/2026]}}\label{qs1}
+João resolve visitar um amigo que mudou de bairro recentemente, mas ele não conhece o novo bairro, por isso toma um táxi que o deixa em frente à casa do amigo. Depois de terminar a visita, contudo, João deve pegar um ônibus a fim de voltar para casa. Para ajudar João, o amigo lhe dá um pequeno mapa e algumas instruções bastante atrapalhadas (afinal, o amigo se mudou há pouco para o novo bairro e também não o conhece bem), mas que ele deverá seguir para chegar à parada de ônibus mais próxima. No mapa (ver figura abaixo, em que as fileiras horizontais e verticais representam ruas, e os retângulos pretos, quadras) constam os seguintes locais de referência: igreja (I), cabeleireiro (C), mercearia (M), escola (E) e academia (A). Há também um ponto (J), o qual indica a localização atual de João, que está inicialmente virado para oeste.
+
+\begin{center}
+  \includegraphics[width=10.6cm]{figuras/Somos-04-2026-q168-enunciado.png}
+\end{center}
+
+A sequência de instruções que João deverá seguir é: ``(1) siga em frente e conte as ruas até se deparar com a quarta; (2) vire à direita; (3) siga em frente e conte as ruas até se deparar com a terceira; vire à direita; (4) siga em frente e conte as ruas até se deparar com a segunda; vire à esquerda; (5) ops! na realidade, era para ter virado à direita (perdão!); (6) siga em frente até chegar à próxima rua; (7) a parada de ônibus está à sua esquerda''.
+
+Qual ponto de referência certamente passa despercebido para João em seu caminho da casa do amigo até a parada de ônibus?
+
+\begin{enumerate}[label=\Alph*)]
+  \item Igreja
+  \item Escola
+  \item Mercearia
+  \item Academia
+  \item Cabeleireiro
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [SAS/02/2026] - Questão 152 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q152/02/2026]}}\label{qs2}
+Os assentos de um teatro são identificados pela letra correspondente à fileira e pelo número correspondente à coluna, nessa ordem. As fileiras de assento desse teatro, nomeadas de A a F, contêm oito poltronas cada uma, posicionadas em colunas numeradas de 1 a 8, conforme ilustra a figura a seguir.
+
+Um membro da equipe de segurança, que estava caminhando entre as poltronas antes de a próxima sessão iniciar, recebeu uma chamada para localizar um item esquecido por um espectador da sessão anterior. Durante toda a chamada, o segurança ficou posicionado no local indicado por $\otimes$, voltado para o leste.
+
+\begin{center}
+  \includegraphics[width=9.9cm]{figuras/SAS-02-2026-q152-enunciado.png}
+\end{center}
+
+Ao término da chamada, o segurança seguiu em frente, virou à direita após dois assentos, avançou três assentos e encontrou à sua esquerda aquele em que o item havia sido esquecido.
+
+Qual é a identificação do assento em que o item foi esquecido pelo espectador?
+
+\begin{enumerate}[label=\Alph*)]
+  \item A5
+  \item A6
+  \item B6
+  \item D8
+  \item F6
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+
+% ===== Questão 3 - [SAS/05/2026] - Questão 141 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q141/05/2026]}}\label{qs3}
+Uma empresa de energia solar foi notificada sobre a perda de rendimento de uma das placas fotovoltaicas instaladas em um telhado. Nesse telhado, as placas estão dispostas em 8 fileiras, identificadas pelas letras maiúsculas de A até H, e 9 colunas, identificadas pelas letras minúsculas de a até i, conforme a imagem a seguir. Cada placa é identificada por uma letra maiúscula seguida de uma letra minúscula.
+
+\begin{center}
+  \includegraphics[width=10.1cm]{figuras/SAS-05-2026-q141-enunciado.png}
+\end{center}
+
+Para resolver o problema, um técnico foi enviado ao local, subiu ao telhado pelo acesso 2 e caminhou, em direção ao norte, até ultrapassar exatamente 4 fileiras de placas. Depois, virou-se para o leste e ultrapassou exatamente 2 colunas. Ao olhar para a sua esquerda, viu que a placa onde deveria realizar a manutenção era a segunda.
+
+A placa onde o técnico deve realizar a manutenção é a
+
+\begin{enumerate}[label=\Alph*)]
+  \item Cc.
+  \item Ch.
+  \item Fc.
+  \item Fg.
+  \item Fh.
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+
+% ===== Questão 4 - [Evolucional/08/2025] - Questão 159 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q159/08/2025]}}\label{qs4}
+Uma pessoa precisa se deslocar de automóvel do ponto $P$ para o ponto $Q$, indicados na figura, na qual as linhas verticais e horizontais simbolizam ruas.
+
+\begin{center}
+  \includegraphics[width=5cm]{figuras/Evolucional-08-2025-q159-enunciado.png}
+\end{center}
+
+Por causa do sentido de tráfego nessas ruas, o caminho poligonal destacado é a possibilidade mais curta de efetuar esse deslocamento. Para descrevê-lo, deve-se especificar qual o sentido a ser tomado em cada cruzamento de ruas, em relação à direção de deslocamento do automóvel, que se movimentará continuamente. Para isso, empregam-se as letras E, F e D para indicar ``vire à esquerda'', ``siga em frente'' e ``vire à direita'', respectivamente.
+
+A sequência de letras que descreve o caminho poligonal destacado é
+
+\begin{enumerate}[label=\Alph*)]
+  \item DDEFDDEEFFD.
+  \item DFEFDDDEFFD.
+  \item DFEFDDEEFFD.
+  \item EFDFEEDDFFE.
+  \item EFDFEEEDFFE.
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+% ===== Questão 5 - [Poliedro/01/2025] - Questão 143 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q143/01/2025]}}\label{qs5}
+Dois casais de amigos compraram ingressos para assistirem a um show juntos em uma casa de eventos. Os ingressos davam direito a uma mesa no setor mais próximo do palco. Nesse setor, a identificação das mesas foi feita pela combinação de uma letra, indicativa da fileira, com um número, indicativo da posição da mesa na fileira, conforme a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=9.0cm]{figuras/Poliedro-01-2025-q143-enunciado.png}
+\end{center}
+
+Pouco tempo antes de o show começar, um dos casais enviou uma mensagem para avisar o outro casal que se atrasaria devido a um imprevisto. Como já havia muitas pessoas na casa de eventos, o casal que chegou mais cedo analisou o melhor caminho da entrada até a mesa em que eles estavam e respondeu à mensagem com a seguinte explicação: “Assim que vocês entrarem na casa de eventos, caminhem na direção leste até o corredor 2. Acessem esse corredor e caminhem na direção sul. Após a segunda fileira, virem à esquerda e caminhem na direção leste até o corredor 4. Virem à direita nesse corredor e caminhem na direção sul. Estaremos na terceira mesa à esquerda”.
+
+A identificação da mesa dos casais é
+
+\begin{enumerate}[label=\Alph*)]
+  \item C5.
+  \item D4.
+  \item D5.
+  \item E4.
+  \item E5.
+\end{enumerate}
+\label{qe5}
+\end{blocoquestao}
+
+% ===== Questão 6 - [Poliedro/02/2025] - Questão 152 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q152/02/2025]}}\label{qs6}
+A região central de uma cidade está representada no mapa a seguir, em que as distâncias de referência podem ser obtidas com o auxílio das dimensões informadas na malha quadriculada.
+
+\begin{center}
+  \includegraphics[width=10.3cm]{figuras/Poliedro-02-2025-q152-enunciado.png}
+\end{center}
+
+Considere um morador dessa cidade que, a partir da praça central, realiza a seguinte sequência de deslocamentos pela região mapeada:
+
+I. Caminhada de 20 m no sentido norte.
+
+II. Caminhada de 30 m no sentido leste.
+
+III. Caminhada de 40 m no sentido sul.
+
+Em qual dos pontos de referência destacados no mapa essa pessoa chegou após a sequência de deslocamentos?
+
+\begin{enumerate}[label=\Alph*)]
+  \item Na livraria.
+  \item No museu.
+  \item No hospital.
+  \item No restaurante.
+  \item Na loja de artesanato.
+\end{enumerate}
+\label{qe6}
+\end{blocoquestao}
+
+% ===== Questão 7 - [Poliedro/04/2025] - Questão 138 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q138/04/2025]}}\label{qs7}
+Um motorista precisa se deslocar do ponto A para o ponto B, indicados no mapa a seguir. As linhas tracejadas representam as ruas, e os trechos dessas ruas em destaque representam o trajeto realizado de A até B
+
+\begin{center}
+  \includegraphics[width=7.9cm]{figuras/Poliedro-04-2025-q138-enunciado.png}
+\end{center}
+
+Nesse percurso, o motorista se desloca continuamente e, ao se aproximar de cada cruzamento entre ruas, ele deve virar à direita (D), à esquerda (E) ou seguir em frente (F), tendo como referências para a definição desses comandos a direção e o sentido em que o carro se move.
+
+A sequência de movimentos que descreve o trajeto do ponto A ao ponto B, na perspectiva desse motorista, é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item DEDEFDFEEDD.
+  \item DEDEFDFEDDE.
+  \item DEDFEFDEEDD.
+  \item EDEDFEFDDEE.
+  \item EEDDFEFDEDE.
+\end{enumerate}
+\label{qe7}
+\end{blocoquestao}
+
+% ===== Questão 8 - [SAS/04/2025] - Questão 153 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q153/04/2025]}}\label{qs8}
+Um carteiro realizou a entrega de correspondências em um condomínio, cujas casas, numeradas de 1 a 36, estão dispostas em uma grade retangular, conforme indicado na figura a seguir.
+
+\begin{center}
+  \includegraphics[width=9.6cm]{figuras/SAS-04-2025-q153-enunciado.png}
+\end{center}
+
+A sequência de entregas do carteiro foi a seguinte: Casa 1 $\to$ Casa 4 $\to$ Casa 16 $\to$ Casa 15 $\to$ Casa 27 $\to$ Casa 25.
+
+Considere N, S, L e O designações para norte, sul, leste e oeste, respectivamente. Além disso, admita que a caixa de correios de cada casa fica localizada na extremidade esquerda da frente dela e que todas têm a frente direcionada para o norte.
+
+Partindo da frente da casa 1 (ponto A), a sequência de movimentos que o carteiro realizou para efetuar todas as demais entregas foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item N - S - O - S - O.
+  \item L - S - O - S - O.
+  \item L - S - O - S - L.
+  \item N - L - L - N - L.
+  \item O - N - L - N - L
+\end{enumerate}
+\label{qe8}
+\end{blocoquestao}
+
+% ===== Questão 9 - [Somos/02/2025] - Questão 144 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q144/02/2025]}}\label{qs9}
+Um investidor decidiu comprar um loteamento para construir um sítio e futuramente alugar para grandes eventos. Já dentro do condomínio onde os terrenos eram localizados, esse investidor errou o caminho e se perdeu. Então o corretor lhe enviou o mapa mostrado na imagem e lhe disse: “Você está exatamente no cruzamento entre as quadras 26, 27 e 33. Você deverá prosseguir duas quadras a leste, virar à esquerda e prosseguir 4 quadras a norte. Lá, deverá virar à direita, prosseguir 2 quadras a leste e, por fim, virar à direita e percorrer uma quadra a sul. A entrada do lote que você quer comprar estará à sua direita, nesta última quadra.
+
+\begin{center}
+  \includegraphics[width=9.6cm]{figuras/Somos-02-2025-q144-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https://upload.wikimedia.org/wikipedia/commons/ 9/91/Quadras.png; https://commons.wikimedia.org/wiki/File: Rosa\_dos\_Ventos.svg. Acesso em: 15 nov. 2023.\end{flushright}
+
+Sabendo que cada lote ocupa uma quadra inteira, o lote que esse investidor comprou é o de número
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2B.
+  \item 8B.
+  \item 9B.
+  \item 9.
+  \item 10.
+\end{enumerate}
+\label{qe9}
+\end{blocoquestao}
+
+% ===== Questão 10 - [Somos/06/2025] - Questão 139 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q139/06/2025]}}\label{qs10}
+Em uma caça ao tesouro, a equipe de João deverá preparar uma lista de instruções que ele deverá seguir para se deslocar em um labirinto até encontrar o tesouro e vencer a brincadeira. A equipe conhece os caminhos que poderão conduzir João até o tesouro; contudo, as instruções que podem constar na lista são somente as quatro a seguir (nota: bi e trifurcação são divisões do caminho em dois e três ramos, respectivamente):
+
+1. Seguir em frente até encontrar uma esquina, bifurcação
+
+ou trifurcação;
+
+2. Virar à sua direita;
+
+3. Virar à sua esquerda;
+
+4. Não virar.
+
+O esboço mostra o labirinto com destaque para o ponto J , em que João se localiza inicialmente, o ponto T , onde está o tesouro, e diversos pontos X , nos quais há “armadilhas” (no sentido figurado). João não pode andar pelas áreas cinza, não pode sair do labirinto, cujos limites são as linhas laterais (o encontro de duas dessas linhas é uma esquina), e também não pode esbarrar com uma “armadilha”, senão é eliminado da brincadeira. Ademais, no início da brincadeira, João está virado para leste.
+
+\begin{center}
+  \includegraphics[width=10.0cm]{figuras/Somos-06-2025-q139-enunciado.png}
+\end{center}
+
+Qual das seguintes sequências poderá ser elaborada pela equipe para que João chegue ao tesouro mediante um menor número de instruções e sem se deparar com “armadilhas”?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3, 1, 4, 1, 2, 1 (6 instruções).
+  \item 1, 3, 1, 4, 1, 3, 1 (7 instruções).
+  \item 3, 3, 1, 2, 1, 4, 1, 2, 1, 4, 1 (11 instruções).
+  \item 2, 1, 2, 1, 4, 1, 2, 1, 4, 1, 2, 1, 3, 1, 2, 1, 4, 1 (18 instruções).
+  \item 2, 1, 2, 1, 4, 1, 2, 1, 4, 1, 4, 1, 4, 1, 2, 1, 4, 1, 2, 1, 3, 1 (22 instruções).
+\end{enumerate}
+\label{qe10}
+\end{blocoquestao}
+
+% ===== Questão 11 - [SAS/02/2025] - Questão 140 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q140/02/2025]}}\label{qs11}
+No estacionamento de um centro de eventos, as vagas são identificadas por uma letra, de A até J, que indica a fileira, e um número, de 1 a 16, que fornece a posição da vaga na fileira, respectivamente.
+
+Em determinado momento, a central de segurança do local detectou o acionamento do alarme de um veículo. No instante da ocorrência, um membro da equipe de segurança, em uma moto, estava posicionado no local indicado por $\otimes$ no mapa, direcionado para o sul.
+
+\begin{center}
+  \includegraphics[width=17.0cm]{figuras/SAS-02-2025-q140-enunciado.png}
+\end{center}
+
+O membro dessa equipe recebeu as seguintes instruções da central para localizar o carro com o alarme acionado:
+
+\begin{itemize}
+  \item Mantenha a direção e siga em frente;
+  \item Vire à direita após passar em frente a doze vagas;
+  \item Siga em frente por quatro vagas e vire à direita novamente;
+  \item O carro estará localizado à sua esquerda, na fileira C.
+\end{itemize}
+
+O carro com o alarme acionado está estacionado na vaga de identificação
+
+\begin{enumerate}[label=\Alph*)]
+  \item C4.
+  \item C6.
+  \item C8.
+  \item C12.
+  \item C14.
+\end{enumerate}
+\label{qe11}
+\end{blocoquestao}
+
+% ===== Questão 12 - [SAS/03/2025] - Questão 160 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q160/03/2025]}}\label{qs12}
+Uma pessoa pretende comprar um lote de terreno em um novo loteamento, cuja planta baixa está ilustrada a seguir.
+
+\begin{center}
+  \includegraphics[width=7.9cm]{figuras/SAS-03-2025-q160-enunciado.png}
+\end{center}
+
+Depois de conversar com o corretor, essa pessoa demonstrou interesse em um dos lotes disponíveis e decidiu visitá-lo. Ao chegar ao loteamento, ainda em construção, o corretor que a atendeu lhe explicou que algumas ruas ainda estavam sendo construídas e que, por isso, ela deveria seguir exatamente o caminho recomendado, o qual está indicado a seguir.
+
+I. Ao entrar, seguir em frente e virar à esquerda
+
+após passar pelo 4$^{o}$ lote;
+
+II. Seguir em frente e virar à direita após passar pelo
+
+3$^{o}$ lote;
+
+III. Seguir em frente e virar à esquerda após passar
+
+pelo 5$^{o}$ lote;
+
+IV. Seguir em frente e virar à esquerda após passar
+
+pelo 2$^{o}$ lote;
+
+V. Com isso, o 2$^{o}$ lote à esquerda será o de seu
+
+interesse.
+
+O lote a ser visitado por essa pessoa é o
+
+\begin{enumerate}[label=\Alph*)]
+  \item H1.
+  \item H2.
+  \item I2.
+  \item K1.
+  \item K5.
+\end{enumerate}
+\label{qe12}
+\end{blocoquestao}
+
+% ===== Questão 13 - [Somos/02/2024] - Questão 139 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q139/02/2024]}}\label{qs13}
+Uma pessoa pegou um táxi na Praça 1 para ir até a Praça 2. Porém, o motorista do táxi alegou não saber chegar até essa praça e pediu que a pessoa descrevesse o caminho para ele. Assim, a pessoa disse “Saindo da Praça 1, o senhor vai reto, vira na primeira à direita, segue em frente e vira à esquerda, continua em frente e vira à esquerda novamente, vá direto e chegará na Praça 2”. As direções permitidas em cada rua estão representadas no mapa a seguir.
+
+\begin{center}
+  \includegraphics[width=10.4cm]{figuras/Somos-02-2024-q139-enunciado.png}
+\end{center}
+
+O trajeto indicado pela pessoa ao taxista passa pelos pontos
+
+\begin{enumerate}[label=\Alph*)]
+  \item C, A, H.
+  \item E, F, I, J.
+  \item C, B, G, I, J.
+  \item C, A, B, G, I, J.
+  \item C, B, D, E, F, I, J.
+\end{enumerate}
+\label{qe13}
+\end{blocoquestao}
+
+% ===== Questão 14 - [Somos/03/2024] - Questão 154 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q154/03/2024]}}\label{qs14}
+Uma pessoa mora em um bairro plano com ruas paralelas e perpendiculares, formando um perfeito traçado quadricular, em que cada quarteirão tem exatos 100 m. Ela sai de sua casa para fazer uma corrida e começa andando 300 m para norte, 500 m para leste, 200 m para norte, 300 m para oeste, 100 m para sul, 200 m para oeste, 400 m para sul, 400 m para leste, 200 m para norte e 100 m para oeste.
+
+Para conseguir retornar a sua casa, quantos metros ela precisa percorrer?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 100
+  \item 200
+  \item 300
+  \item 500
+  \item 2\,700
+\end{enumerate}
+\label{qe14}
+\end{blocoquestao}
+
+% ===== Questão 15 - [Somos/04/2024] - Questão 145 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q145/04/2024]}}\label{qs15}
+Um sítio arqueológico foi dividido em quadras identificadas por dois algarismos de 1 a 9, sendo o primeiro correspondente aos números na horizontal, e o segundo, ao da vertical. Na imagem a seguir, a seta está na quadra 31 (lê-se três um). A figura a seguir mostra as primeiras filas.
+
+\begin{center}
+  \includegraphics[width=4.9cm]{figuras/Somos-04-2024-q145-enunciado.png}
+\end{center}
+
+Um estagiário que participará da escavação recebeu um mapa do sítio com as seguintes orientações:
+
+\begin{itemize}
+  \item Você só pode colocar um pé de cada vez nas quadrículas por onde passar.
+  \item Entre na quadrícula 31, marcada em seu mapa.
+  \item Dê 4 passos à frente.
+  \item Vire à direita e dê 2 passos.
+  \item Vire à esquerda e dê mais 1 passo.
+  \item Você chegou ao seu local de trabalho.
+\end{itemize}
+
+O local de trabalho desse estagiário é a quadra
+
+\begin{enumerate}[label=\Alph*)]
+  \item 45.
+  \item 55.
+  \item 56.
+  \item 66.
+  \item 67.
+\end{enumerate}
+\label{qe15}
+\end{blocoquestao}
+
+% ===== Questão 16 - [SAS/04/2024] - Questão 146 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q146/04/2024]}}\label{qs16}
+Durante uma oficina de Mecatrônica, os alunos projetaram um pequeno robô capaz de traçar desenhos poligonais em uma malha quadriculada. Utilizando comandos virtuais que direcionam o robô para cima (C), para baixo (B), para a direita (D) ou para a esquerda (E), os alunos criaram sequências de códigos que determinam, de forma contínua, o trajeto do robô a partir do ponto central P. O código orienta a direção a ser tomada em cada cruzamento das linhas da malha. Assim, para traçar o desenho representado na Figura 1, por exemplo, o código indicado foi CDCDBBBECE.
+
+\begin{center}
+  \includegraphics[width=10.8cm]{figuras/SAS-04-2024-q146-enunciado.png}
+\end{center}
+
+Conforme esse padrão de movimento, um código que poderia ter sido utilizado para traçar o desenho da Figura 2 é
+
+\begin{enumerate}[label=\Alph*)]
+  \item DCDBBEBECEBECCCDBD.
+  \item ECEBBDBDCDBDCCCEBE.
+  \item DCDBBBECEBECECCDBD.
+  \item DBDDCDBBEBECEBECCC.
+  \item CCCDBDDCDBBEBECEBE.
+\end{enumerate}
+\label{qe16}
+\end{blocoquestao}
+
+% ===== Questão 17 - [SAS/06/2024] - Questão 144 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q144/06/2024]}}\label{qs17}
+A seguir, está representado o mapa de um evento organizado por uma cooperativa de produtores agrícolas.
+
+\begin{center}
+  \includegraphics[width=16.8cm]{figuras/SAS-06-2024-q144-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https://agrotecnoleitecomplem.com.br. Acesso em: 21 jun. 2024.\end{flushright}
+
+Considere que a numeração dos estandes não foi colocada no espaço físico e que, por esse motivo, cada expositor recebeu uma cópia desse mapa na região de acesso e um passo a passo para localizar onde deveria expor seus produtos.
+
+Certo expositor recebeu o seguinte passo a passo:
+
+\begin{itemize}
+\item \textbf{1º passo} – virar à esquerda na primeira rua;
+\item \textbf{2º passo} – virar à direita na próxima rua;
+\item \textbf{3º passo} – seguir em frente até chegar ao penúltimo estande à direita, onde deverá se posicionar.
+\end{itemize}
+
+Após seguir corretamente as instruções recebidas, o expositor deve concluir que a numeração do seu estande é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10.
+  \item 15.
+  \item 50.
+  \item 51.
+  \item 80.
+\end{enumerate}
+\label{qe17}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 18 - [Bernoulli/00/2023] - Questão 140 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q140/00/2023]}}\label{qs18}
+Em shoppings e supermercados é comum encontrar máquinas em que é possível pegar prêmios com uma garra controlada por um mecanismo fora da estrutura, conforme as imagens a seguir, que representam a máquina e os prêmios disponíveis em cada posição.
+
+\begin{center}
+  \includegraphics[width=9.2cm]{figuras/Bernoulli-00-2023-q140-enunciado1.png}
+\end{center}
+
+A garra encontra-se inicialmente sobre o buraco, representado pelo quadrado cinza, e, ao inserir créditos, a pessoa a comanda segundo os controles que indicam as posições norte, sul, leste e oeste. Cada vez que uma tecla direcional é apertada, a garra se desloca para o próximo quadrado na direção indicada, para que, quando na posição desejada pelo consumidor, seja apertada a tecla X.
+
+Nessa máquina, constam os seguintes prêmios:
+
+\begin{center}
+  \includegraphics[width=4.6cm]{figuras/Bernoulli-00-2023-q140-enunciado2.png}
+\end{center}
+
+O pai de uma criança que apertou as teclas na sequência N, N, O, O, S, L, N, N, O, O, S e X pegou o prêmio
+
+\begin{enumerate}[label=\Alph*)]
+  \item Bebê Tubarão.
+  \item Bebê Macaco.
+  \item Bebê Dragão.
+  \item Bebê Rato.
+  \item Bebê Robô.
+\end{enumerate}
+\label{qe18}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 19 - [Bernoulli/06/2023] - Questão 159 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q159/06/2023]}}\label{qs19}
+Um instrutor de autoescola levou dois alunos para o reconhecimento da área de exame de direção. Nesse local, ele destacou as ruas em que os alunos tinham mais dificuldade e focou o treino nessas ruas. Sabe-se que as ruas Pascal e Newton têm comprimentos distintos e são perpendiculares, que a rotatória está no ponto médio da rua Bernoulli e que a disposição dessas ruas se dá conforme mostra o esboço de mapa a seguir:
+
+\begin{center}
+  \includegraphics[width=9.4cm]{figuras/Bernoulli-06-2023-q159-enunciado.png}
+\end{center}
+
+Considerando-se que o primeiro aluno percorreu o trecho BCA, nessa ordem de pontos, para que o segundo aluno percorra a mesma distância, partindo de B, uma opção de circuito distinto seria o trecho descrito pelos pontos na seguinte ordem:
+
+\begin{enumerate}[label=\Alph*)]
+  \item BAC
+  \item BDA
+  \item BAD
+  \item BACD
+  \item BDAC
+\end{enumerate}
+\label{qe19}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 20 - [Somos/02/2022] - Questão 138 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q138/02/2022]}}\label{qs20}
+Um novo jogo de celular foi lançado no mercado. Nesse jogo, o usuário deve dar comandos a um robô para que ele se desloque de um ponto inicial a um ponto final. Os comandos são dados em três formatos de texto diferentes:
+
+\begin{itemize}
+  \item E é o comando de virar 90º para a esquerda;
+  \item D é o comando de virar 90º para a direita;
+  \item F é o comando de andar para frente até se aproximar do próximo obstáculo.
+\end{itemize}
+
+O mapa ilustra uma das fases iniciais desse jogo, e o robô, inicialmente virado para o sentido norte, deve sair do ponto A e ir ao ponto B.
+
+\begin{center}
+  \includegraphics[width=9.7cm]{figuras/Somos-02-2022-q138-enunciado.png}
+\end{center}
+
+Qual a sequência de comandos que leva o robô do ponto A ao ponto B com a menor quantidade de movimentos?
+
+\begin{enumerate}[label=\Alph*)]
+  \item F -- E -- E -- F -- D
+  \item F -- D -- D -- F -- E
+  \item F -- D -- F -- D -- F -- E -- F
+  \item F -- D -- F -- D -- F -- D -- F
+  \item F -- E -- F -- E -- F -- D -- F
+\end{enumerate}
+\label{qe20}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 21 - [Somos/06/2022] - Questão 153 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q153/06/2022]}}\label{qs21}
+Em uma viagem de avião para Porto Alegre, Pedro utilizou o metrô da cidade para chegar ao seu hotel, que ficava mais próximo da estação Guajuviras. Ele se guiou por um mapa que nomeava todas as estações da cidade e utilizou as linhas de metrô que passavam pelo menor número de estações entre o aeroporto e seu destino final.
+
+\begin{center}
+  \includegraphics[width=11.8cm]{figuras/Somos-06-2022-q153-enunciado.png}
+\end{center}
+
+Considere que cada nome corresponde a uma estação, e que é possível alternar entre linhas que se tocam.
+
+Por quantas estações Pedro passou, sem incluir a estação do aeroporto?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6
+  \item 10
+  \item 11
+  \item 12
+  \item 13
+\end{enumerate}
+\label{qe21}
+\end{blocoquestao}
+
+% ===== Questão 22 - [Somos/03/2021] - Questão 144 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q144/03/2021]}}\label{qs22}
+Durante um treinamento antiterrorismo, uma equipe da polícia federal testou uma câmera térmica que fornece imagens a partir das ondas de calor emitidas pelas pessoas, colocada em um helicóptero distante poucos metros do local fotografado. Na atividade, dois indivíduos, A e B, entraram em um prédio de três andares que tem todos os pisos iguais à planta mostrada a seguir.
+
+\begin{center}
+  \includegraphics[width=6.5cm]{figuras/Somos-03-2021-q144-enunciado.png}
+\end{center}
+
+O indivíduo A subiu até o 3º andar, caminhou pelo corredor à frente da escada e virou no corredor perpendicular, parando alguns metros à frente. O indivíduo B subiu ao 2º andar e parou logo que saiu da escada.
+
+Sabendo que as imagens são obtidas na mesma orientação da planta ilustrada, no instante em que o helicóptero estava diretamente sobre o prédio, qual era a posição dos dois indivíduos mostrada pela câmera?
+
+\begin{center}
+\begin{tabular}{ccc}
+\textbf{A)} \includegraphics[height=1.1cm]{figuras/Somos-03-2021-q144-alternativaA.png} & \textbf{B)} \includegraphics[height=1.1cm]{figuras/Somos-03-2021-q144-alternativaB.png} & \textbf{C)} \includegraphics[height=1.1cm]{figuras/Somos-03-2021-q144-alternativaC.png} \\[1.2em]
+\textbf{D)} \includegraphics[height=1.1cm]{figuras/Somos-03-2021-q144-alternativaD.png} & \textbf{E)} \includegraphics[height=1.1cm]{figuras/Somos-03-2021-q144-alternativaE.png} & 
+\end{tabular}
+\end{center}
+\label{qe22}
+\end{blocoquestao}
+% ===== Questão 23 - [Somos/06/2021] - Questão 138 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q138/06/2021]}}\label{qs23}
+Júlio mora em determinado bairro de uma cidade. Em um fim de semana, ele saiu de casa para se exercitar, quando encontrou uma pessoa que lhe pediu uma informação. Ela queria saber, naquele bairro, onde encontraria uma padaria mais próxima. Júlio, com base na rosa dos ventos, respondeu: ``Caminhando na direção norte, você vai ver uma esquina, então vire no sentido leste e caminhe mais um pouco, daí encontrará uma rotatória onde tem uma grande árvore plantada, caminhe no sentido norte e, em seguida, ao leste, ande mais um pouco e chegará à padaria''. A figura mostra a representação do mapa de algumas ruas desse bairro.
+
+\begin{center}
+  \includegraphics[width=8.5cm]{figuras/Somos-06-2021-q138-enunciado.png}
+\end{center}
+
+Conforme a orientação dada por Júlio, a pessoa que pediu essa informação estava em qual ponto assinalado no mapa?
+
+\begin{enumerate}[label=\Alph*)]
+  \item P
+  \item Q
+  \item R
+  \item S
+  \item T
+\end{enumerate}
+\label{qe23}
+\end{blocoquestao}
+% ===== Questão 24 - [Bernoulli/08/2020] - Questão 162 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q162/08/2020]}}\label{qs24}
+João utiliza um aplicativo de celular que registra a sua movimentação. Em uma certa tarde, João foi de táxi até a casa de seu amigo Mateus. Partindo da casa de João (ponto 1), o carro virou na segunda rua à esquerda e depois na primeira rua à direita, chegando ao destino (ponto 2). As posições da casa de João e de Mateus estão indicadas no mapa a seguir, no qual os cruzamentos entre as ruas são perpendiculares e desconsidera-se a largura das ruas.
+
+\begin{center}
+  \includegraphics[width=0.35\linewidth]{figuras/Bernoulli-08-2020-q162-enunciado.png}
+\end{center}
+
+Sabe-se que João retornou a pé para casa, porém, passando por alguns terrenos vazios, de tal modo que a distância percorrida por ele foi a menor possível.
+
+Dessa maneira, o desenho traçado no aplicativo para descrever os deslocamentos de ida e de volta de João, está melhor representado em:
+
+\begin{center}
+\textbf{A)} \includegraphics[height=2.6cm]{figuras/Bernoulli-08-2020-q162-alternativaA.png} \hspace{0.3cm}
+\textbf{B)} \includegraphics[height=2.6cm]{figuras/Bernoulli-08-2020-q162-alternativaB.png} \hspace{0.3cm}
+\textbf{C)} \includegraphics[height=2.6cm]{figuras/Bernoulli-08-2020-q162-alternativaC.png} \hspace{0.3cm}
+\textbf{D)} \includegraphics[height=2.6cm]{figuras/Bernoulli-08-2020-q162-alternativaD.png} \hspace{0.3cm}
+\textbf{E)} \includegraphics[height=2.6cm]{figuras/Bernoulli-08-2020-q162-alternativaE.png}
+\end{center}
+\label{qe24}
+\end{blocoquestao}
+% ===== Questão 25 - [SAS/03/2020] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q155/03/2020]}}\label{qs25}
+Em 1878, o canadense Sir Sanford Fleming sugeriu que o Greenwich Mean Time (GMT) -- Tempo Médio de Greenwich -- fosse adotado no mundo inteiro a partir do meridiano que passava pelo Observatório de Greenwich e propôs a divisão do planeta em 24 faixas ou fusos, cada uma correspondendo a uma hora.
+
+Em outubro de 1884, na Conferência Internacional do Primeiro Meridiano, foi decidido que:
+\begin{itemize}
+  \item o dia universal seria um dia solar médio e começaria à meia-noite, em Greenwich, contado no formato de 0 a 24 horas;
+  \item o primeiro fuso horário abrangeria uma faixa que vai de 07°30' L (de Leste) a 07°30' O (de Oeste), portanto 15° de longitude.
+\end{itemize}
+As horas aumentam no sentido leste e diminuem no sentido oeste até a longitude de 180° ou antimeridiano, localizado no Oceano Pacífico. Dessa forma, os fusos a leste de Greenwich recebem o sinal positivo, indicando que as suas horas são adiantadas em relação à hora do primeiro fuso; a oeste de Greenwich, o sinal é negativo, indicando horas atrasadas.
+
+\begin{flushright}\footnotesize Disponível em: http://www.ead.uepb.edu.br. Acesso em: 7 jan. 2020. (adaptado)\end{flushright}
+\begin{center}
+  \includegraphics[width=0.85\linewidth]{figuras/SAS-03-2020-q155-enunciado.png}
+\end{center}
+
+Sabendo que o meio-dia solar em uma determinada localidade ocorreu 4 horas e 12 minutos após o meio-dia solar em Greenwich, a longitude dessa localidade é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 117{,}0° O.
+  \item 63{,}0° O.
+  \item 61{,}8° O.
+  \item 117{,}0° L.
+  \item 63{,}0° L.
+\end{enumerate}
+\label{qe25}
+\end{blocoquestao}
+% ===== Questão 26 - [Bernoulli/01/2019] - Questão 167 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q167/01/2019]}}\label{qs26}
+Em um jogo de casais, um dos cônjuges é escolhido para descrever o caminho que o outro deve seguir até a saída de um labirinto. O primeiro casal a realizar a prova conseguiu cumprir o desafio, sem cometer erros no percurso. O caminho descrito pelo marido, considerando o sentido de quem está no labirinto, foi o seguinte:
+\begin{enumerate}[label=\arabic*.]
+  \item Siga em frente;
+  \item Vire a primeira à esquerda, três vezes;
+  \item Vire a primeira à direita, três vezes;
+  \item Vire a primeira à esquerda, três vezes;
+  \item Vire a primeira à direita, quatro vezes;
+  \item Vire a primeira à esquerda, depois à direita;
+  \item Vire a primeira à esquerda, duas vezes;
+  \item Vire a primeira à direita e encontre a saída.
+\end{enumerate}
+O labirinto que a esposa seguiu, com as instruções dadas pelo marido, foi
+
+\begin{center}
+\begin{tabular}{ccc}
+\textbf{A)} \includegraphics[height=3.2cm]{figuras/Bernoulli-01-2019-q167-alternativaA.png} & \textbf{B)} \includegraphics[height=3.2cm]{figuras/Bernoulli-01-2019-q167-alternativaB.png} & \textbf{C)} \includegraphics[height=3.2cm]{figuras/Bernoulli-01-2019-q167-alternativaC.png} \\[1.2em]
+\textbf{D)} \includegraphics[height=3.2cm]{figuras/Bernoulli-01-2019-q167-alternativaD.png} & \textbf{E)} \includegraphics[height=3.2cm]{figuras/Bernoulli-01-2019-q167-alternativaE.png} & 
+\end{tabular}
+\end{center}
+\label{qe26}
+\end{blocoquestao}
+% ===== Questão 27 - [SAS/04/2019] - Questão 166 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q166/04/2019]}}\label{qs27}
+O dono de uma livraria investiu na criação de um bicicletário para incentivar a utilização de um meio de transporte mais sustentável. O esquema a seguir representa a organização do bicicletário.
+
+\begin{center}
+  \includegraphics[width=0.45\linewidth]{figuras/SAS-04-2019-q166-enunciado.png}
+\end{center}
+
+O bicicletário está em frente à entrada da loja, e as distâncias entre os pontos consecutivos A, B, C, D e E são iguais. O ponto A está à distância de 2 m da entrada da loja, e o ponto E está a 6 m da mesma entrada.
+
+Se uma bicicleta estiver estacionada no ponto B, ela estará a quantos metros de distância da entrada da loja?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4
+  \item 3{,}6
+  \item 3
+  \item 2{,}8
+  \item 1
+\end{enumerate}
+\label{qe27}
+\end{blocoquestao}
+% ===== Questão 28 - [Poliedro/02/2018] - Questão 58 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q58/02/2018]}}\label{qs28}
+Algumas partes de certos bairros apresentam ruas paralelas entre si e ruas perpendiculares às paralelas, formando quarteirões que são quadrados, como se pode observar no mapa da figura a seguir.
+
+\begin{center}
+  \includegraphics[width=0.65\linewidth]{figuras/Poliedro-02-2018-q58-enunciado.png}
+\end{center}
+
+Aurora acaba de se mudar para o bairro representado no mapa, em que o ponto A representa a casa dela, o ponto E a escola em que estudará, e o ponto P uma papelaria.
+
+Para que Aurora vá da casa dela até a escola, há vários caminhos. A garota pode, por exemplo, percorrer quatro quadras até a Rua 7, virar 90° para a esquerda e percorrer mais três quadras até a Rua E, chegando à escola.
+
+No primeiro dia de aula, Aurora precisará, primeiro, ir até a papelaria para comprar um caderno e somente depois seguirá para a escola.
+
+Considerando essas informações, um possível caminho para Aurora realizar até chegar à escola é
+
+\begin{enumerate}[label=\Alph*)]
+  \item percorrer sete quadras até a Rua 10, virar 90° para a esquerda e percorrer sete quadras até a Rua A.
+  \item percorrer três quadras até a Rua E, virar 90° para a direita e percorrer quatro quadras até a Rua 7.
+  \item percorrer três quadras até a Rua E, virar 90° para a direita, percorrer quatro quadras até a Rua 7, virar 90° para a esquerda, percorrer quatro quadras até a Rua A, virar 90° para a direita e percorrer três quadras até a Rua 10.
+  \item percorrer sete quadras até a Rua A, virar 90° para a direita, percorrer sete quadras até a Rua 10, virar 90° para a direita, percorrer quatro quadras até a Rua E, virar 90° para a direita e percorrer três quadras até a Rua 7.
+  \item percorrer sete quadras até a Rua 10, virar 90° para a esquerda, percorrer sete quadras até a Rua A, virar 90° para a esquerda, percorrer sete quadras até a Rua 3, virar 90° para a esquerda e percorrer sete quadras até a Rua H.
+\end{enumerate}
+\label{qe28}
+\end{blocoquestao}
+% ===== Questão 29 - [Poliedro/02/2018] - Questão 70 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q70/02/2018]}}\label{qs29}
+Um avião particular decolou de São Paulo em direção ao Amazonas. O plano de voo previa que, durante o cruzeiro, a aeronave aproasse exatamente à direção noroeste (NO), como indicado na figura a seguir.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/Poliedro-02-2018-q70-enunciado.png}
+\end{center}
+
+Porém, logo na decolagem, devido a uma interferência eletromagnética na bússola da aeronave, o piloto aproou 30 graus no sentido horário em relação ao previsto no plano de voo.
+
+Assim, ao percorrer a distância prevista nesse plano, o avião estará sobrevoando o estado
+
+\begin{enumerate}[label=\Alph*)]
+  \item amazonense.
+  \item paraibano.
+  \item paranaense.
+  \item paraense.
+  \item maranhense.
+\end{enumerate}
+\label{qe29}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Orientação e Localização}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & A & 2 & B & 3 & B & 4 & C & 5 & E \\ \cline{1-10}
+6 & A & 7 & A & 8 & B & 9 & B & 10 & D \\ \cline{1-10}
+11 & A & 12 & B & 13 & C & 14 & D & 15 & C \\ \cline{1-10}
+16 & A & 17 & D & 18 & A & 19 & E & 20 & C \\ \cline{1-10}
+21 & B & 22 & B & 23 & C & 24 & D & 25 & B \\ \cline{1-10}
+26 & D & 27 & C & 28 & D & 29 & D \\ \cline{1-8}
+\end{longtable}
+
+
+\end{document}

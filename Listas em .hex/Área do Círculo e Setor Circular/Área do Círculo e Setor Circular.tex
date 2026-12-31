@@ -1,0 +1,3092 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Área do Círculo e Setor Circular - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Bernoulli/00/2026] - Questão 166 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q166/00/2026]}}\label{qs1}
+Um parque infantil será construído em formato circular em uma praça pública, de forma a ter um espaço reservado para dois jardins, de mesma área, e um espaço central no qual serão instalados um piso e os brinquedos, conforme a imagem. Para determinar a quantidade de materiais necessários para a construção desse parque, o engenheiro responsável verificou, no projeto, que o ângulo central da região formada pelos segmentos que ligam o centro do parque aos pontos de interseção do limite do jardim com a circunferência será de 60°.
+
+\begin{center}
+  \includegraphics[width=9.8cm]{figuras/Bernoulli-00-2026-q166-enunciado.png}
+\end{center}
+
+Considerando $\pi \cong 3$ e $\sqrt{3} \cong 1{,}7$, se o raio desse parque for de 10 m, a área do espaço de implantação de piso será, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 270 m$^2$.
+  \item 285 m$^2$.
+  \item 291 m$^2$.
+  \item 293 m$^2$.
+  \item 300 m$^2$.
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [Bernoulli/02/2026] - Questão 144 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q144/02/2026]}}\label{qs2}
+Uma fabricante de placas de sinalização pretende fabricar o modelo representado na figura a seguir:
+
+\begin{center}
+  \includegraphics[width=4.0cm]{figuras/Bernoulli-02-2026-q144-enunciado.png}
+\end{center}
+
+Cada placa desse modelo será formada por um círculo com 50 cm de diâmetro. Durante o processo de fabricação, toda a superfície circular da parte frontal da placa será pintada com tinta branca e, em seguida, uma faixa vermelha com o formato de coroa circular com 6 cm de largura será pintada no contorno externo da placa. Caso necessário, considere $\pi = 3$.
+
+Qual é a área da placa, em cm$^2$, que será pintada de tinta vermelha?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 108
+  \item 423
+  \item 792
+  \item 1\,692
+  \item 3\,168
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+
+% ===== Questão 3 - [Bernoulli/02/2026] - Questão 175 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q175/02/2026]}}\label{qs3}
+Os organizadores de um festival de música divulgaram um desenho esquemático com a intenção de mostrar para o público qual será o tamanho e a localização da região destinada ao setor frontal da plateia de um determinado espetáculo. A imagem a seguir representa esse desenho com algumas medidas indicadas, em que a medida do segmento $\overline{PQ}$ corresponde a 60 metros. Considere 3{,}1 como valor aproximado para $\pi$.
+
+\begin{center}
+  \includegraphics[width=7.9cm]{figuras/Bernoulli-02-2026-q175-enunciado.png}
+\end{center}
+
+De acordo com o desenho, a medida da área destinada ao setor frontal, em metro quadrado, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 33\,480.
+  \item 11\,160.
+  \item 7\,440.
+  \item 5\,580.
+  \item 3\,720.
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+
+% ===== Questão 4 - [Bernoulli/06/2026] - Questão 146 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q146/06/2026]}}\label{qs4}
+O sistema de frenagem de veículos utiliza discos que, ao serem acionados, entram em contato com pastilhas, gerando o atrito responsável pela redução da rotação das rodas. A figura ilustra um disco de freio automotivo, cuja região que efetivamente entra em contato com a pastilha tem o formato de uma coroa circular.
+
+\begin{center}
+  \includegraphics[width=7.7cm]{figuras/Bernoulli-06-2026-q146-enunciado.png}
+\end{center}
+
+Com o objetivo de melhorar a dissipação de calor, são realizados furos circulares nessa região, que removem, ao todo, 10\% da área com formato de coroa circular.
+
+Para garantir o funcionamento adequado do sistema, a área da pastilha de freio acoplada ao disco deve corresponder a $\dfrac{1}{4}$ da área útil restante do disco após a perfuração.
+
+Para atender a essas especificações, a área da pastilha de freio utilizada nesse sistema, em centímetro quadrado, deve ser igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item $144{,}0\pi$.
+  \item $108{,}0\pi$.
+  \item $97{,}2\pi$.
+  \item $29{,}7\pi$.
+  \item $24{,}3\pi$.
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+
+% ===== Questão 5 - [Bernoulli/06/2026] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q179/06/2026]}}\label{qs5}
+No ano de 2021, foi registrado um recorde no raio de alcance do sinal de internet móvel 5G a partir da antena. O feito foi obtido nos Estados Unidos, sendo que o sinal alcançou 10 km de distância da antena via tecnologia 5G. Naquele ano, esse fato tratou-se de um recorde mundial nesse quesito.
+
+\begin{flushright}\footnotesize Disponível em: https://www.oficinadanet.com.br. Acesso em: 30 abr. 2024 (fragmento adaptado).\end{flushright}
+
+De forma simplificada, a área coberta pelo sinal dessa antena é um círculo limitado por uma circunferência cujo raio corresponde ao alcance máximo do sinal emitido.
+
+Sabe-se que um pesquisador deseja determinar a área total de alcance desse sinal, usando 3{,}14 como aproximação para $\pi$.
+
+Com base nas informações apresentadas, a área indicada por ele foi de aproximadamente
+
+\begin{enumerate}[label=\Alph*)]
+  \item 31{,}4 km$^2$.
+  \item 62{,}8 km$^2$.
+  \item 314 km$^2$.
+  \item 628 km$^2$.
+  \item 3\,140 km$^2$.
+\end{enumerate}
+\label{qe5}
+\end{blocoquestao}
+
+% ===== Questão 6 - [Bernoulli/07/2026] - Questão 138 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q138/07/2026]}}\label{qs6}
+No projeto de reforma da praça principal de uma cidade será construída uma fonte no formato de um setor circular com 4 metros de raio e ângulo central de 150°. Ao redor dessa fonte, serão construídas duas faixas com a mesma abertura angular: um jardim e uma calçada, ambos com a mesma largura, como mostrado na figura.
+
+\begin{center}
+  \includegraphics[width=8.8cm]{figuras/Bernoulli-07-2026-q138-enunciado.png}
+\end{center}
+
+Na primeira fase do projeto, será feito apenas o revestimento da calçada. O material utilizado nesse revestimento custa R\$ 200{,}00 por metro quadrado.
+
+Considere 3 como aproximação para $\pi$ e desconsidere as espessuras das separações entre os espaços.
+
+Segundo esse orçamento, o valor total, em real, que será gasto para revestir essa parte da calçada, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12\,000.
+  \item 20\,000.
+  \item 32\,000.
+  \item 36\,000.
+  \item 48\,000.
+\end{enumerate}
+\label{qe6}
+\end{blocoquestao}
+
+% ===== Questão 7 - [Bernoulli/Extra I/2026] - Questão 156 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q156/Extra I/2026]}}\label{qs7}
+Um artista conhecido por criar murais urbanos com ilusões de ótica, explorando composições geométricas, foi contratado para revitalizar a lateral de um centro cultural. Para o novo painel, ele idealizou uma figura formada a partir de um quadrado OPMQ e de dois setores circulares congruentes.
+
+No projeto, o quadrado possui 4 metros de lado, e os centros dos setores circulares estão localizados nos pontos O e M, vértices opostos desse quadrilátero. Cada setor tem raio igual à medida do lado do quadrado, de modo que seus arcos passam pelos vértices P e Q, compondo o desenho ilustrado na figura.
+
+\begin{center}
+  \includegraphics[width=4.8cm]{figuras/Bernoulli-Extra-I-2026-q156-enunciado.png}
+\end{center}
+
+Para destacar o efeito visual e intensificar o contraste com a parede, o artista pretende preencher completamente a região correspondente aos dois setores circulares com tinta envernizada e manter em branco a parte do quadrado.
+
+Utilize 3 como aproximação para $\pi$.
+
+A medida, em metro quadrado, da área total a ser pintada com a tinta envernizada é de, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 16.
+  \item 24.
+  \item 36.
+  \item 72.
+  \item 96.
+\end{enumerate}
+\label{qe7}
+\end{blocoquestao}
+
+% ===== Questão 8 - [Poliedro/01/2026] - Questão 141 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q141/01/2026]}}\label{qs8}
+A figura mostra a planta baixa de um quarto retangular. A área útil do quarto é definida como a superfície interna livre do piso, em que se excluem as regiões destinadas às paredes e ao espaço de giro da porta.
+
+\begin{center}
+  \includegraphics[width=8.3cm]{figuras/Poliedro-01-2026-q141-enunciado.png}
+\end{center}
+
+Considere que as paredes desse quarto têm 15 cm de espessura e que a porta tem 90 cm de largura. Adote a aproximação $\pi \cong 3$.
+
+A área útil, em m$^2$, desse quarto é de, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 7{,}56.
+  \item 8{,}54.
+  \item 9{,}38.
+  \item 10{,}97.
+  \item 11{,}39.
+\end{enumerate}
+\label{qe8}
+\end{blocoquestao}
+
+% ===== Questão 9 - [Poliedro/01/2026] - Questão 173 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q173/01/2026]}}\label{qs9}
+Uma empresa de usinagem de peças realiza, entre outras atividades, a produção de tubos metálicos por meio da conformação de chapas planas. A figura a seguir mostra a logomarca dessa empresa, em que quatro círculos congruentes, tangentes dois a dois, são tangenciados por um círculo maior.
+
+\begin{center}
+  \includegraphics[width=4.1cm]{figuras/Poliedro-01-2026-q173-enunciado.png}
+\end{center}
+
+Na capa de um material de divulgação dessa empresa, os círculos menores presentes na logomarca foram impressos com a medida do raio igual a 10 cm. Considere as aproximações $\pi \cong 3$ e $\sqrt{2} \cong 1{,}4$.
+
+Nessas condições, a região dessa capa correspondente às partes em cinza na figura anterior tem área, em cm$^2$, de aproximadamente
+
+\begin{enumerate}[label=\Alph*)]
+  \item 267.
+  \item 528.
+  \item 828.
+  \item 1\,128.
+  \item 1\,728.
+\end{enumerate}
+\label{qe9}
+\end{blocoquestao}
+
+% ===== Questão 10 - [Poliedro/02/2026] - Questão 145 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q145/02/2026]}}\label{qs10}
+Segundo o Regulamento Brasileiro da Aviação Civil Nº 155, publicado pela ANAC (Agência Nacional de Aviação Civil), os helipontos podem ser quadrados, retangulares ou circulares. No caso de helipontos circulares, a área de pouso e decolagem, TLOF (sigla em inglês para \textit{Touchdown and Lift-Off}), deve ser circundada por uma área de segurança de mesmo formato e com $0{,}25D$ de largura, em que $D$ indica o diâmetro da TLOF, como mostra a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=9.6cm]{figuras/Poliedro-02-2026-q145-enunciado.png}
+\end{center}
+
+No terraço de um hospital, há um heliponto circular que está sendo reformado para poder receber aeronaves maiores. Com as mudanças previstas, o novo heliponto, que permanecerá circular e concêntrico ao anterior, terá o diâmetro de sua TLOF ampliado de 12 m para 18 m. A equipe responsável pela pintura pretende aproveitar o que for possível do heliponto antigo e, para isso, manterá as cores originais branca, para a TLOF, e cinza, para a área de segurança. Assim, a área a ser pintada ficará restrita a duas coroas circulares: uma branca, ao redor da TLOF antiga, ampliando o diâmetro desta; e uma cinza, ao redor da região branca ampliada, referente à nova área de segurança.
+
+Considere que nesse hospital há estoques com quantidades iguais das duas cores de tinta necessárias, cujo rendimento por metro quadrado pintado é o mesmo para ambas. Considere ainda que a quantidade de tinta cinza disponível é suficiente para realizar a pintura da nova área de segurança sem deixar sobras desse material.
+
+Nessa reforma, a quantidade de tinta branca disponível no estoque é
+
+\begin{enumerate}[label=\Alph*)]
+  \item insuficiente, pois a área a ser pintada de branco é $99\pi$ m$^2$ maior do que a nova área de segurança.
+  \item insuficiente, pois a área a ser pintada de branco é $36\pi$ m$^2$ maior do que a nova área de segurança.
+  \item suficiente, pois a área a ser pintada de branco é $225\pi$ m$^2$ menor do que a nova área de segurança.
+  \item suficiente, pois a área a ser pintada de branco é $65{,}25\pi$ m$^2$ menor do que a nova área de segurança.
+  \item suficiente, pois a área a ser pintada de branco é $56{,}25\pi$ m$^2$ menor do que a nova área de segurança.
+\end{enumerate}
+\label{qe10}
+\end{blocoquestao}
+
+% ===== Questão 11 - [Poliedro/03/2026] - Questão 150 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q150/03/2026]}}\label{qs11}
+O jardim de uma casa será equipado com um irrigador automático. Cinco modelos (I, II, III, IV e V) adequados para o formato do jardim foram comparados com base na amplitude do movimento de irrigação e no raio do setor circular coberto pelo irrigador. Para isso, utilizou-se o esquema a seguir, em que o centro O da circunferência representa a posição dos equipamentos analisados.
+
+\begin{center}
+  \includegraphics[width=6.9cm]{figuras/Poliedro-03-2026-q150-enunciado.png}
+\end{center}
+
+\begin{itemize}
+  \item Irrigador I: cobre o setor circular de B até E, com raio $r = 5$ m;
+  \item Irrigador II: cobre o setor circular de C até H, com raio $r = 4$ m;
+  \item Irrigador III: cobre o setor circular de D até F, com raio $r = 7$ m;
+  \item Irrigador IV: cobre o setor circular de G até I, com raio $r = 8$ m;
+  \item Irrigador V: cobre o setor circular de H até A, com raio $r = 5$ m.
+\end{itemize}
+
+Considere que os pontos de A até L estão igualmente espaçados na circunferência e que os setores circulares cobertos pelos irrigadores são os menores possíveis. Adote 3 como aproximação para $\pi$.
+
+O irrigador cujo funcionamento resulta na menor área irrigada é o do modelo
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe11}
+\end{blocoquestao}
+
+% ===== Questão 12 - [Poliedro/03/2026] - Questão 151 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q151/03/2026]}}\label{qs12}
+Para pintar um painel circular com 4 m de raio, um pintor fez uma pesquisa em uma loja de tintas e encontrou dois tipos de galão em promoção, cujas especificações são dadas a seguir.
+\begin{itemize}
+  \item Tipo A: galão de 4 L com rendimento de 4 m$^2$/L por R\$ 20,00.
+  \item Tipo B: galão de 5 L com rendimento de 9 m$^2$/L por R\$ 50,00.
+\end{itemize}
+
+Para essa compra, o profissional pretende gastar, no máximo, R\$ 90,00, e o excedente de tinta poderá ser utilizado por ele em trabalhos futuros. Além disso, a pintura do painel requer a aplicação de apenas uma camada (demão) de tinta. Desconsidere qualquer desperdício de material e adote 3 como aproximação para $\pi$.
+
+Nessas condições, para fazer a pintura completa do painel gastando o menor valor com a tinta efetivamente aplicada nesse processo, o pintor deverá utilizar
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3 galões completos do tipo A.
+  \item apenas 1 galão completo do tipo B.
+  \item 1 galão completo do tipo B e a quantidade ainda necessária de 1 galão do tipo A.
+  \item 2 galões completos do tipo A e a quantidade ainda necessária de 1 galão do tipo B.
+  \item 1 galão completo do tipo B e a quantidade ainda necessária de outro galão do mesmo tipo.
+\end{enumerate}
+\label{qe12}
+\end{blocoquestao}
+
+% ===== Questão 13 - [Poliedro/04/2026] - Questão 151 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q151/04/2026]}}\label{qs13}
+Em um clube poliesportivo, uma piscina com formato circular foi reformada e ampliou sua área útil (correspondente à região cercada pela borda) em 25\%. Essa ampliação gerou uma parte nova, mais rasa e com formato de coroa circular, ao redor da parte original, mais funda, formando uma piscina com duas profundidades distintas e 40 m de diâmetro, como mostra a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=5.7cm]{figuras/Poliedro-04-2026-q151-enunciado.png}
+\end{center}
+
+Antes da reforma, o diâmetro, em metro, da piscina original era igual a:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 27
+  \item 32
+  \item $16\sqrt{5}$
+  \item $\dfrac{40\sqrt{3}}{3}$
+  \item $\dfrac{80\sqrt{7}}{7}$
+\end{enumerate}
+\label{qe13}
+\end{blocoquestao}
+
+% ===== Questão 14 - [Poliedro/04/2026] - Questão 162 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q162/04/2026]}}\label{qs14}
+Em uma feira escolar de Ciências, um grupo apresentou as camadas internas da Terra utilizando um círculo com 50 cm de raio para representar o planeta. Nesse esquema, um círculo com 30 cm de raio ilustra o núcleo, que se divide em duas partes, o núcleo interno e o externo, ambos concêntricos em relação ao círculo maior, como mostra a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=7.5cm]{figuras/Poliedro-04-2026-q162-enunciado.png}
+\end{center}
+
+Nesse modelo, os núcleos interno e externo foram pintados nas cores laranja e amarelo, respectivamente. As outras partes do interior do planeta receberam outras cores, diferentes dessas duas. Além disso, a circunferência que delimita o núcleo externo equidista das circunferências que delimitam o planeta e o núcleo interno.
+
+A região colorida de amarelo nessa representação tem área, em cm$^2$, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item $100\pi$.
+  \item $400\pi$.
+  \item $800\pi$.
+  \item $900\pi$.
+  \item $1\,600\pi$.
+\end{enumerate}
+\label{qe14}
+\end{blocoquestao}
+
+% ===== Questão 15 - [Somos/01/2026] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q163/01/2026]}}\label{qs15}
+Uma pessoa tem em seu quintal uma piscina retangular de 15 metros de comprimento e 8 metros de largura, mas pretende fazer reformas para ampliá-la e alterar o seu formato.
+
+A intenção é que a área superficial da piscina aumente em 25\%, e seu formato, em vez de retangular, passe a ser circular. Além disso, ao redor das bordas de toda a piscina, o morador pretende instalar uma área de lazer em forma de coroa circular, de forma que a área total ocupada pela piscina e pela área de lazer seja de 867 metros quadrados.
+
+Considere as aproximações $\pi = 3$ e $\sqrt{2} = 1{,}4$.
+
+Para atender às especificações dessa pessoa, a largura da faixa que representa a área de lazer instalada ao redor da piscina deve ser de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 7 metros.
+  \item 10 metros.
+  \item 12 metros.
+  \item 15 metros.
+  \item 17 metros.
+\end{enumerate}
+\label{qe15}
+\end{blocoquestao}
+
+% ===== Questão 16 - [Somos/02/2026] - Questão 155 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q155/02/2026]}}\label{qs16}
+Um condomínio oferece a seus moradores um \textit{deck} retangular de madeira com duas piscinas, uma adulta, com grande profundidade e área superficial de 192 m$^2$, e uma infantil, com baixa profundidade e área superficial de 27 m$^2$. Ambas têm superfície circular, conforme a ilustração.
+
+\begin{center}
+  \includegraphics[width=10.2cm]{figuras/Somos-02-2026-q155-enunciado.png}
+\end{center}
+
+Uma nova piscina será construída com profundidade intermediária entre as outras duas para que os pais possam brincar junto com seus filhos. Além da profundidade intermediária, a administração do condomínio determinou que o raio da superfície circular da nova piscina correspondesse à média dos raios das outras duas piscinas.
+
+Considere 3 como aproximação para $\pi$.
+
+Após a construção da nova piscina, qual será, em metro quadrado, a área remanescente de madeira no \textit{deck}?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 309{,}75
+  \item 328{,}50
+  \item 1\,171{,}50
+  \item 1\,190{,}25
+  \item 1\,409{,}25
+\end{enumerate}
+\label{qe16}
+\end{blocoquestao}
+
+% ===== Questão 17 - [Somos/02/2026] - Questão 168 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q168/02/2026]}}\label{qs17}
+Um trenzinho de brinquedo percorre o trilho representado na imagem.
+
+\begin{center}
+  \includegraphics[width=5.3cm]{figuras/Somos-02-2026-q168-enunciado.png}
+\end{center}
+
+Todas as curvas desse trilho são representadas por arcos de mesmo raio e mesma medida de 90°. Os trechos retilíneos mais curtos medem 20 cm, e os mais longos, 40 cm. Utilize 3 como aproximação para $\pi$.
+
+Sendo assim, qual é a distância aproximada percorrida pelo trenzinho após uma volta completa pelo trilho?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}27 m
+  \item 2{,}08 m
+  \item 3{,}76 m
+  \item 4{,}16 m
+  \item 10{,}64 m
+\end{enumerate}
+\label{qe17}
+\end{blocoquestao}
+
+% ===== Questão 18 - [Somos/02/2026] - Questão 179 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q179/02/2026]}}\label{qs18}
+Um carrinho de bate-bate tem sua vista superior e suas dimensões esquematizadas na figura, na qual os pontos demarcados representam simultaneamente os centros dos semicírculos anterior e posterior e os pontos médios dos segmentos que representam a largura de 1{,}0 m do carrinho:
+
+\begin{center}
+  \includegraphics[width=9.8cm]{figuras/Somos-02-2026-q179-enunciado.png}
+\end{center}
+
+Um parque de diversões projeta uma nova pista de formato retangular na qual circularão 15 desses carrinhos. Para que a atração funcione adequadamente, é recomendado que a largura da pista seja correspondente ao comprimento total de 3 carrinhos enfileirados com a dianteira de um encostado na traseira do outro. Além disso, a área total da pista deve ser 75\% maior do que a área ocupada pelos carrinhos em conjunto.
+
+Considere $\pi = 3$.
+
+A partir dessas recomendações, qual deverá ser o comprimento aproximado da nova pista?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4{,}40 m
+  \item 6{,}60 m
+  \item 7{,}80 m
+  \item 8{,}10 m
+  \item 14{,}20 m
+\end{enumerate}
+\label{qe18}
+\end{blocoquestao}
+
+% ===== Questão 19 - [Somos/03/2026] - Questão 180 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q180/03/2026]}}\label{qs19}
+Um quarto tem sua planta baixa representada na figura, que também traz as dimensões de seus móveis. A distância entre os móveis e as respectivas paredes mais próximas são desprezíveis:
+
+\begin{center}
+  \includegraphics[width=10.5cm]{figuras/Somos-03-2026-q180-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize DINIZ, D. textbf{Planta de quarto}: 15 formas de organizar os móveis. Disponível em: https:/\allowbreak{}/\allowbreak{}www.\allowbreak{}fashionbubbles.\allowbreak{}com/\allowbreak{}decoracao-2/\allowbreak{}planta-de-quarto/\allowbreak{}.\allowbreak{} Acesso em: 20 maio 2022 (adaptado).\end{flushright}
+
+A dona desse quarto quer começar a praticar yoga nesse espaço e, para isso, precisa comprar um tapete especial sobre o qual fará os movimentos.
+
+O objetivo dessa mulher é que o tapete ocupe a maior área possível, desde que ele possa ser estendido em uma área livre do piso, ou seja, que nenhuma de suas partes tenha que ficar debaixo de móveis, com exceção da porta.
+
+Para isso, ela analisa algumas opções:
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Tapete} & \textbf{Formato} & \textbf{Dimensões (m)} \\ \hline
+A & Quadrado & L = 2{,}5 \\ \hline
+B & Quadrado & L = 3{,}0 \\ \hline
+C & Retangular & 2{,}0 $\times$ 4{,}5 \\ \hline
+D & Circular & R = 2{,}5 \\ \hline
+E & Circular & R = 3{,}0 \\ \hline
+\end{tabular}
+\end{center}
+
+Dessa forma, considerando $\pi = 3$, o tapete que mais se aproxima das expectativas da compradora é o do modelo
+
+\begin{enumerate}[label=\Alph*)]
+  \item A.
+  \item B.
+  \item C.
+  \item D.
+  \item E.
+\end{enumerate}
+\label{qe19}
+\end{blocoquestao}
+
+% ===== Questão 20 - [Somos/04/2026] - Questão 141 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q141/04/2026]}}\label{qs20}
+Um fazendeiro amplia sua produção de vegetais para consumo e, para suprir a demanda por água, decide cavar um poço. O buraco no solo é circular, de diâmetro $d$, e a borda externa construída ao seu redor, também circular e concêntrica ao buraco do poço, tem área equivalente a $n\%$ da área do buraco.
+
+Qual é a expressão que define a distância do centro do poço até a extremidade exterior da borda?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\left(\dfrac{n}{100} + 1\right) \cdot \left(\dfrac{d}{2}\right)^2$
+  \item $\left(\dfrac{n}{100} + 1\right) \cdot d^2$
+  \item $\sqrt{\left(\dfrac{n}{100} + 1\right) \cdot \dfrac{d}{2}}$
+  \item $\sqrt{\left(\dfrac{n}{100} + 1\right)} \cdot \dfrac{d}{2}$
+  \item $\sqrt{\left(\dfrac{n}{100} + 1\right) \cdot d}$
+\end{enumerate}
+\label{qe20}
+\end{blocoquestao}
+
+% ===== Questão 21 - [Somos/05/2026] - Questão 148 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q148/05/2026]}}\label{qs21}
+Uma praça circular será construída conforme o desenho. Nessa representação, C é o centro da praça, Q é um quiosque de informações, F é uma farmácia, L é uma lanchonete, S é uma sorveteria, B são banheiros e T é um teatro.
+
+\begin{center}
+  \includegraphics[width=7.5cm]{figuras/Somos-05-2026-q148-enunciado.png}
+\end{center}
+
+As informações técnicas de construção são:
+\begin{itemize}
+  \item A menor distância entre a farmácia e o teatro mede $2k$.
+  \item O ângulo entre o teatro, o centro da praça e os banheiros mede 45°.
+  \item O ângulo entre a lanchonete, o centro da praça e a sorveteria mede 60° e é complementar ao ângulo entre a sorveteria, o centro da praça e os banheiros.
+  \item Na região sombreada haverá iluminação especial para marcar a inauguração da praça.
+\end{itemize}
+
+Considerando que os pontos Q, C, S e F, C, T pertencem a retas que se interceptam no centro da praça, qual será a área da região, em função de $k$, com iluminação especial?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\pi k^2$
+  \item $\dfrac{\pi k^2}{6}$
+  \item $\dfrac{\pi k^2}{12}$
+  \item $\dfrac{3\pi k^2}{8}$
+  \item $\dfrac{5\pi k^2}{24}$
+\end{enumerate}
+\label{qe21}
+\end{blocoquestao}
+
+% ===== Questão 22 - [Somos/05/2026] - Questão 162 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q162/05/2026]}}\label{qs22}
+Durante a escavação de poços, é comum a utilização de tampas provisórias para evitar que pessoas ou animais caiam em seu interior. Essas tampas costumam ser totalmente ou em parte feitas em grade para permitir a ventilação. Uma tampa circular foi fabricada para fechar um poço. Nessa chapa foi tirado um furo, também circular, em seu centro, em que será colocada uma grade. A figura mostra como será essa tampa.
+
+\begin{center}
+  \includegraphics[width=4.9cm]{figuras/Somos-05-2026-q162-enunciado.png}
+\end{center}
+
+O raio do furo corresponde a 30\% do raio da chapa.
+
+Com relação à área total da chapa, a área remanescente após tirarem o furo corresponde a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10\%.
+  \item 30\%.
+  \item 49\%.
+  \item 70\%.
+  \item 91\%.
+\end{enumerate}
+\label{qe22}
+\end{blocoquestao}
+
+% ===== Questão 23 - [SAS/02/2026] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q137/02/2026]}}\label{qs23}
+Uma praça circular é composta de duas partes: uma interna e uma externa. A parte interna corresponde a um jardim circular com diâmetro de 16 m, enquanto a externa, que contorna esse jardim, corresponde a uma pista de caminhada com largura constante de 2 m.
+
+Essa praça passará por uma reforma, tendo a pista de caminhada pintada com uma tinta antiderrapante. Cada lata da tinta que será utilizada nessa pintura tem rendimento de 4 m$^{2}$.
+
+Considere 3 como aproximação para $\pi$.
+
+Com base nessas informações, ao todo, quantas latas de tinta antiderrapante serão necessárias para a pintura dessa pista?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 14
+  \item 17
+  \item 27
+  \item 51
+  \item 54
+\end{enumerate}
+\label{qe23}
+\end{blocoquestao}
+
+% ===== Questão 24 - [SAS/02/2026] - Questão 171 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q171/02/2026]}}\label{qs24}
+Um jardineiro pretende instalar um esguicho para regar parte de um gramado circular. Para isso, pesquisou os cinco modelos mais populares disponíveis no mercado. Todos esses modelos possuem um ângulo de abertura de 60°, o que lhes permite irrigar uma área em forma de setor circular com esse valor de ângulo central. A diferença entre eles está no raio de alcance do jato de água, que varia de acordo com cada modelo, como mostrado no quadro a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Modelo} & \textbf{Raio de alcance (em metro)} \\ \hline
+1 & 12 \\ \hline
+2 & 14 \\ \hline
+3 & 15 \\ \hline
+4 & 16 \\ \hline
+5 & 18 \\ \hline
+\end{tabular}
+\end{center}
+
+O jardineiro irá escolher o modelo de esguicho que cobrir a maior área possível sem ultrapassar 115 m$^{2}$, a fim de evitar desperdício de água.
+
+Use 3 como aproximação para $\pi$.
+
+Nessas condições, o jardineiro irá optar pelo modelo de esguicho
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 2.
+  \item 3.
+  \item 4.
+  \item 5.
+\end{enumerate}
+\label{qe24}
+\end{blocoquestao}
+
+% ===== Questão 25 - [SAS/03/2026] - Questão 157 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q157/03/2026]}}\label{qs25}
+Um agricultor pretende instalar em seu pomar um sistema de irrigação formado por aspersores giratórios de 360°. Cada aspersor, denotado pelo ponto A na figura a seguir, libera água em uma região com formato circular, cuja área molhada depende do alcance do jato, dado pelo raio R, conforme a figura.
+
+\begin{center}
+  \includegraphics[width=4.0cm]{figuras/SAS-03-2026-q157-enunciado.png}
+\end{center}
+
+Sabendo que, quanto maior a área de cobertura, maior o custo do equipamento, o agricultor deseja comprar o aspersor que cubra pelo menos 100 m$^{2}$ e que seja o mais barato possível.
+
+Há cinco tipos de aspersores disponíveis no mercado, com os seguintes alcances:
+
+\begin{itemize}
+  \item Tipo I: R = 5 m;
+  \item Tipo II: R = 6 m;
+  \item Tipo III: R = 10 m;
+  \item Tipo IV: R = 16 m;
+  \item Tipo V: R = 17 m.
+\end{itemize}
+
+Use 3 como valor aproximado para $\pi$.
+
+O agricultor deverá adquirir o aspersor do tipo
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe25}
+\end{blocoquestao}
+
+% ===== Questão 26 - [SAS/05/2026] - Questão 146 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q146/05/2026]}}\label{qs26}
+Um município implantará, em um parque urbano, uma pista destinada à caminhada e à corrida leve. A figura a seguir apresenta a planta do projeto na escala 1 : 200. Nessa representação, a pista corresponde à coroa circular delimitada pelos círculos concêntricos de raios 15 cm e 18 cm. O círculo interno será preservado como gramado permeável.
+
+\begin{center}
+  \includegraphics[width=6.9cm]{figuras/SAS-05-2026-q146-enunciado.png}
+\end{center}
+
+Considere 3 como valor aproximado para $\pi$.
+
+Qual é a área real dessa pista, em metro quadrado?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1\,188
+  \item 2\,700
+  \item 2\,970
+  \item 3\,888
+  \item 6\,588
+\end{enumerate}
+\label{qe26}
+\end{blocoquestao}
+
+% ===== Questão 27 - [SAS/05/2026] - Questão 172 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q172/05/2026]}}\label{qs27}
+Para a restauração de uma escultura em um museu, o espaço de trabalho dos restauradores será isolado visando garantir a segurança dos visitantes e a integridade do serviço.
+
+A zona de proteção terá a forma de uma coroa circular concêntrica à base da escultura, a qual tem formato circular com 1 metro de raio.
+
+O planejamento define que a área correspondente ao espaço de trabalho dos restauradores deverá ser de exatamente 24 m$^{2}$.
+
+Para delimitar o alcance da zona de proteção, foram apresentadas cinco opções que variam apenas na medida do raio externo, conforme indicado a seguir.
+
+\begin{itemize}
+  \item Opção I: 2 metros
+  \item Opção II: 3 metros
+  \item Opção III: 4 metros
+  \item Opção IV: 7 metros
+  \item Opção V: 9 metros
+\end{itemize}
+
+Utilize 3 como valor aproximado para $\pi$.
+
+Qual opção atende ao planejamento?
+
+\begin{enumerate}[label=\Alph*)]
+  \item I
+  \item II
+  \item III
+  \item IV
+  \item V
+\end{enumerate}
+\label{qe27}
+\end{blocoquestao}
+
+% ===== Questão 28 - [Bernoulli/00/2025] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q136/00/2025]}}\label{qs28}
+Autoridades do Chile se esforçam para explicar como uma cratera de 32 metros de diâmetro, de forma circular, surgiu ao norte do país. A medida inicial do buraco foi de 24 metros de diâmetro e continuou aumentando até alcançar o valor indicado anteriormente.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://gauchazh.clicrbs.com.br\textgreater{}. Acesso em: 6 ago. 2022. [Fragmento adaptado]\end{flushright}
+
+Considerando-se que as crateras têm o formato circular em seus contornos e que $\pi =$ 3, o aumento da área da cratera entre os dois períodos observados, em metro quadrado, foi de, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 336.
+  \item 768.
+  \item 1\,344.
+  \item 2\,352.
+  \item 3\,072.
+\end{enumerate}
+\label{qe28}
+\end{blocoquestao}
+
+% ===== Questão 29 - [Bernoulli/06/2025] - Questão 155 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q155/06/2025]}}\label{qs29}
+Um robô aspirador foi programado de modo a limpar parte de uma sala quadrada de 6 m de lado, destacada na imagem a seguir:
+
+\begin{center}
+  \includegraphics[width=6.6cm]{figuras/Bernoulli-06-2025-q155-enunciado.png}
+\end{center}
+
+Em cada ciclo de funcionamento desse robô, ele é capaz de limpar uma área equivalente a 0{,}6$\pi$ m$^{2}$, porém sem sair da área de limpeza correspondente ao círculo destacado na figura anterior. Adicionalmente, os ciclos não se sobrepõem, de modo que nunca se limpa um mesmo trecho da superfície duas vezes.
+
+Sendo assim, a quantidade de ciclos de funcionamento necessários para que o robô limpe a região delimitada pelo círculo mostrado na figura é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6.
+  \item 9.
+  \item 10.
+  \item 15.
+  \item 36.
+\end{enumerate}
+\label{qe29}
+\end{blocoquestao}
+
+% ===== Questão 30 - [Bernoulli/07/2025] - Questão 166 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q166/07/2025]}}\label{qs30}
+Em uma estamparia, uma chapa de aço, de espessura desprezível, foi cortada para criar calços em formato de coroas circulares, usados no ajuste e no alinhamento de determinadas peças de tratores, conforme ilustrado na figura a seguir:
+
+\begin{center}
+  \includegraphics[width=5.8cm]{figuras/Bernoulli-07-2025-q166-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://tractorgyn.com.br/\textgreater{}. Acesso em: 2 maio 2025 (Adaptação).\end{flushright}
+
+Para aproveitar melhor o material, a estamparia reutiliza a parte interna da primeira coroa circular de aço para confeccionar uma segunda coroa de área igual à da primeira, destinada ao ajuste de outras peças do trator. Nessa nova coroa, o raio externo é igual ao raio interno da primeira. Por fim, o interior circular de aço da segunda coroa, em vez de ser descartado, é destinado para a reciclagem na própria empresa.
+
+Dessa forma, o diâmetro da peça de aço destinada para a reciclagem após o processamento da segunda coroa, em centímetro, é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2.
+  \item 3.
+  \item 4.
+  \item 6.
+  \item 8.
+\end{enumerate}
+\label{qe30}
+\end{blocoquestao}
+
+% ===== Questão 31 - [Evolucional/01/2025] - Questão 160 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q160/01/2025]}}\label{qs31}
+Uma pessoa deseja construir a calçada de sua casa, de formato retangular com pedras portuguesas brancas e pretas. A calçada tem 2 m de largura e 6 m de comprimento, e a pessoa deseja desenhar três semicírculos idênticos com as pedras pretas e o restante da calçada com as pedras brancas. Ela já possui todas as pedras portuguesas pretas necessárias, mas não possui pedras brancas, e sabe que o preço do metro quadrado de pedra portuguesa branca é igual a R\$ 80{,}00. A figura a seguir ilustra o desenho da calçada:
+
+\begin{center}
+  \includegraphics[width=10cm]{figuras/Evolucional-01-2025-q160-enunciado.png}
+\end{center}
+
+Utilize 3 como aproximação para $\pi$.
+
+O valor gasto pela pessoa, em real, caso compre a quantidade exata de pedra portuguesa branca necessária, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 240.
+  \item 360.
+  \item 600.
+  \item 720.
+  \item 750.
+\end{enumerate}
+\label{qe31}
+\end{blocoquestao}
+% ===== Questão 32 - [Evolucional/02/2025] - Questão 151 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q151/02/2025]}}\label{qs32}
+A prefeitura de uma cidade está construindo uma nova praça, a fim de aumentar os espaços de lazer para a população. A praça tem formato circular, com raio de 12 m, e é composta por cinco regiões. Uma delas é coberta de grama, com formato quadrangular, e está inscrita no contorno da praça. As outras quatro regiões são ladrilhadas, idênticas entre si, e estão localizadas entre o contorno da praça e a região coberta de grama, como ilustrado na imagem a seguir:
+
+\begin{center}
+  \includegraphics[width=5cm]{figuras/Evolucional-02-2025-q151-enunciado.png}
+\end{center}
+
+Considere 3 como aproximação para $\pi$.
+
+Qual é a área, em metro quadrado, de cada região ladrilhada?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 18
+  \item 36
+  \item 72
+  \item 144
+  \item 288
+\end{enumerate}
+\label{qe32}
+\end{blocoquestao}
+% ===== Questão 33 - [Evolucional/03/2025] - Questão 144 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q144/03/2025]}}\label{qs33}
+Um marceneiro recebeu como encomenda a fabricação de um banco em que o assento tem o formato de um hexágono regular, com medida de lado igual a 40 cm. Depois que a peça ficou pronta, o cliente pediu para que fosse alterada para um formato circular. Com o objetivo de evitar desperdícios de material, a peça com formato hexagonal será cortada para confeccionar uma em formato circular, de modo que a nova peça possua a maior área possível.
+
+Considere 3 como aproximação para $\pi$.
+
+Qual será a maior medida possível para a área da peça circular, em centímetro quadrado?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 900
+  \item 1,200
+  \item 3,600
+  \item 4,080
+  \item 4,800
+\end{enumerate}
+\label{qe33}
+\end{blocoquestao}
+% ===== Questão 34 - [Evolucional/07/2025] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q155/07/2025]}}\label{qs34}
+Um cortador de grama elétrico tem o cabo plugado em uma tomada fixa rente ao solo plano de um gramado. O cabo de energia mede 5 metros, e o cortador tem uma lâmina que corta 1 metro de largura. Atualmente ele corta, portanto, uma região no formato de círculo de raio 6 m, como ilustra a figura. Pretende-se usar adicionalmente um cabo extensor, de modo que seja possível cortar uma região com o dobro da área que corta atualmente.
+
+\begin{center}
+  \includegraphics[width=5.5cm]{figuras/Evolucional-07-2025-q155-enunciado.png}
+\end{center}
+
+Qual a medida aproximada, em metro, do comprimento do cabo extensor?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12{,}0
+  \item 8{,}5
+  \item 6{,}0
+  \item 3{,}0
+  \item 2{,}5
+\end{enumerate}
+\label{qe34}
+\end{blocoquestao}
+% ===== Questão 35 - [Evolucional/08/2025] - Questão 141 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q141/08/2025]}}\label{qs35}
+Em uma cidade, foi construído um monumento em formato de paralelepípedo reto retângulo, com 4 metros de largura, 4 metros de comprimento e 10 metros de altura. Um artista foi contratado para revestir toda a superfície lateral do monumento com painéis quadrados de 2 metros de lado, cada um com um design geométrico decorativo. No modelo original, cada painel continha um círculo e um losango. Nesse modelo, o losango e as demais áreas visíveis do quadrado seriam pintadas com o tom de cor I, enquanto as partes visíveis do círculo seriam pintadas com o tom de cor II, conforme a imagem a seguir:
+
+\begin{center}
+  \includegraphics[width=5cm]{figuras/Evolucional-08-2025-q141-enunciado1.png}
+\end{center}
+
+Após uma reavaliação, o design foi alterado. Os painéis permaneceram quadrados, com 2 metros de lado, mas agora continham dois círculos, cada um com diâmetro igual à metade do lado do quadrado. Nesse novo padrão, as áreas visíveis dos círculos seriam pintadas com o tom de cor II e a parte restante do painel, ou seja, o fundo do quadrado, receberia o tom de cor I, como na imagem a seguir:
+
+\begin{center}
+  \includegraphics[width=5cm]{figuras/Evolucional-08-2025-q141-enunciado2.png}
+\end{center}
+
+Considere 3 como aproximação para $\pi$.
+
+Após a mudança entre os modelos de painéis, o módulo da variação da área do monumento pintada com o tom de cor II, em metro quadrado, foi igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 20.
+  \item 40.
+  \item 60.
+  \item 80.
+  \item 100.
+\end{enumerate}
+\label{qe35}
+\end{blocoquestao}
+% ===== Questão 36 - [Poliedro/03/2025] - Questão 137 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q137/03/2025]}}\label{qs36}
+Durante um evento esportivo que reuniu representantes de diferentes países, os organizadores distribuíram bottons circulares com as bandeiras dos países para os atletas colocarem em suas mochilas e uniformes. A figura a seguir mostra o botton com a bandeira nacional do Azerbaijão.
+
+\begin{center}
+  \includegraphics[width=5.4cm]{figuras/Poliedro-03-2025-q137-enunciado.png}
+\end{center}
+
+A bandeira do Azerbaijão é um retângulo dividido, de cima para baixo, em três faixas horizontais nas cores azul, vermelho e verde, respectivamente. Além disso, há duas figuras brancas no centro da bandeira: uma lua crescente e uma estrela.
+
+O formato geométrico da região azul na figura do botton é um(a)
+
+\begin{enumerate}[label=\Alph*)]
+  \item semicírculo.
+  \item setor circular.
+  \item coroa circular.
+  \item circunferência.
+  \item segmento circular.
+\end{enumerate}
+\label{qe36}
+\end{blocoquestao}
+
+% ===== Questão 37 - [Poliedro/03/2025] - Questão 159 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q159/03/2025]}}\label{qs37}
+O radar de varredura setorial, diferentemente do radar de 360°, faz a verificação de regiões mais específicas, as quais têm formato de setor circular. Considere um radar de varredura setorial configurado para monitorar cinco regiões distintas no fundo do mar, identificadas por I, II, III, IV e V. O quadro a seguir apresenta, para cada uma dessas regiões, o ângulo central, o raio e a quantidade de objetos de interesse encontrados com o auxílio do radar.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Região} & \textbf{Ângulo central} & \textbf{Raio (km)} & \textbf{Objetos encontrados} \\ \hline
+I & 30° & 2 & 180 \\ \hline
+II & 72° & 1 & 105 \\ \hline
+III & 45° & 4 & 660 \\ \hline
+IV & 24° & 5 & 650 \\ \hline
+V & 36° & 3 & 405 \\ \hline
+\end{tabular}
+\end{center}
+
+Sabe-se que uma equipe de pesquisadores será enviada para as cinco regiões em um submarino e que a primeira região a ser explorada será aquela com a maior quantidade de objetos de interesse por quilômetro quadrado. Utilize 3 como aproximação para $\pi$.
+
+Qual será a primeira região visitada pelos pesquisadores?
+
+\begin{enumerate}[label=\Alph*)]
+  \item I
+  \item II
+  \item III
+  \item IV
+  \item V
+\end{enumerate}
+\label{qe37}
+\end{blocoquestao}
+
+% ===== Questão 38 - [Poliedro/01/2025] - Questão 137 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q137/01/2025]}}\label{qs38}
+O gira-gira é um brinquedo comum em áreas de recreação infantil, em que uma ou mais crianças se sentam e brincam de girar simultaneamente. O gira-gira é constituído de um eixo central fixado no chão, de uma estrutura metálica circular cujo centro é acoplado ao eixo e de um assento circular (geralmente de madeira) apoiado sobre a estrutura metálica e centrado no mesmo eixo, como mostra a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=6.9cm]{figuras/Poliedro-01-2025-q137-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https://www.madeiramadeira.com.br. Acesso em: 14 out. 2024.\end{flushright}
+
+Para brincar no gira-gira com segurança, as crianças devem se sentar voltadas para o eixo central e segurar no corrimão circular posicionado à frente delas.
+
+Nesse gira-gira, o formato de cada um dos oito espaços por onde as crianças passam as pernas ao se sentarem no brinquedo corresponde a um(a)
+
+\begin{enumerate}[label=\Alph*)]
+  \item círculo.
+  \item cilindro.
+  \item setor circular.
+  \item coroa circular.
+  \item arco de circunferência.
+\end{enumerate}
+\label{qe38}
+\end{blocoquestao}
+
+% ===== Questão 39 - [Poliedro/02/2025] - Questão 175 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q175/02/2025]}}\label{qs39}
+A pista de atletismo de uma escola tem formato circular com raio de 15 m e foi recentemente pintada com tinta vermelha. O diretor da escola pretende ampliar a pista aumentando o diâmetro de sua borda externa em 10 m. Para isso, ele precisa verificar se a quantidade de tinta vermelha que restou da última pintura é suficiente para cobrir apenas a nova área da pista ampliada, ou seja, que ainda não recebeu aplicação de tinta. Sabe-se que a quantidade de tinta vermelha disponível na escola permite pintar uma área com até 420 m$^{2}$. Utilize 3 como aproximação para $\pi$.
+
+Para a ampliação da pista de atletismo, a tinta disponível na escola será
+
+\begin{enumerate}[label=\Alph*)]
+  \item suficiente, pois a área a ser pintada mede aproximadamente 75 m$^{2}$.
+  \item suficiente, pois a área a ser pintada mede aproximadamente 300 m$^{2}$.
+  \item insuficiente, pois a área a ser pintada mede aproximadamente 525 m$^{2}$.
+  \item insuficiente, pois a área a ser pintada mede aproximadamente 1\,050 m$^{2}$.
+  \item insuficiente, pois a área a ser pintada mede aproximadamente 1\,200 m$^{2}$.
+\end{enumerate}
+\label{qe39}
+\end{blocoquestao}
+
+% ===== Questão 40 - [Poliedro/04/2025] - Questão 158 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q158/04/2025]}}\label{qs40}
+Um fabricante de peças automotivas precisa revestir as arruelas que produz com uma película protetora antiferrugem. Para isso, a área de cada arruela deve ser avaliada considerando ambos os lados da peça e desprezando sua espessura. A imagem a seguir mostra o resultado do processo de medição, em que uma régua foi posicionada de maneira tangente à circunferência do orifício interno da arruela, que tem formato de coroa circular.
+
+\begin{center}
+  \includegraphics[width=6.3cm]{figuras/Poliedro-04-2025-q158-enunciado.png}
+\end{center}
+
+Utilize 3 como aproximação para $\pi$.
+
+A área, em mm$^{2}$, revestida com película protetora em cada peça é mais próxima de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 100.
+  \item 750.
+  \item 1\,500.
+  \item 3\,000.
+  \item 6\,100.
+\end{enumerate}
+\label{qe40}
+\end{blocoquestao}
+
+% ===== Questão 41 - [SAS/04/2025] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q136/04/2025]}}\label{qs41}
+Uma pista de patinação de formato circular está passando por uma reforma de ampliação. Atualmente, a pista possui raio igual a 10 metros. Após a ampliação, o novo raio da pista será de 12 metros.
+
+Desse modo, a reforma prevê um aumento da área da pista de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 17\%.
+  \item 20\%.
+  \item 31\%.
+  \item 44\%.
+  \item 69\%.
+\end{enumerate}
+\label{qe41}
+\end{blocoquestao}
+
+% ===== Questão 42 - [Somos/05/2025] - Questão 169 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q169/05/2025]}}\label{qs42}
+Uma árvore de 10 metros de altura foi infestada por cupins em uma altura de 3 metros em relação ao chão. Com risco de tombamento da árvore a partir da região infestada, uma área circular em torno dela será interditada, enquanto não são iniciadas as obras de manutenção. A imagem mostra um possível cenário de tombamento da árvore.
+
+\begin{center}
+  \includegraphics[width=10.5cm]{figuras/Somos-05-2025-q169-enunciado.png}
+\end{center}
+
+Considere 3 como aproximação para $\pi$.
+
+Desconsiderando a espessura da árvore, se o raio de interdição deve ser 20\% superior ao raio da região que a árvore pode atingir com sua queda, a área da região interditada será de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 120 m$^{2}$, já que seu raio é de 40 m.
+  \item 172{,}8 m$^{2}$, já que seu raio é de $2{,}4\sqrt{10}$ m.
+  \item 172{,}8 m$^{2}$, 20\% da área maior àquela que pode ser atingida pela árvore.
+  \item 120 m$^{2}$, correspondente ao espaço possivelmente atingido pelo tombamento.
+  \item $2{,}4\sqrt{10}$ m$^{2}$, que equivale à distância entre a base da árvore e a ponta da região tombada.
+\end{enumerate}
+\label{qe42}
+\end{blocoquestao}
+
+% ===== Questão 43 - [Somos/05/2025] - Questão 172 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q172/05/2025]}}\label{qs43}
+Em um canteiro circular foram plantadas 900 mudas de flores de mesmo tamanho para preencher completamente sua superfície.
+
+Para preencher um segundo canteiro circular, que possui metade do diâmetro do primeiro, a quantidade de mudas idênticas às anteriores que será necessária é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 225.
+  \item 300.
+  \item 450.
+  \item 850.
+  \item 900.
+\end{enumerate}
+\label{qe43}
+\end{blocoquestao}
+
+% ===== Questão 44 - [SAS/02/2025] - Questão 158 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q158/02/2025]}}\label{qs44}
+A prefeitura de uma cidade planeja construir um espaço de lazer em forma de círculo em uma região circular de 18\,252 m$^{2}$. Considerando as características geográficas da região, foram apresentadas as cinco propostas a seguir para a medida do raio desse espaço de lazer.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Proposta} & \textbf{Raio} \\ \hline
+I & 50 m \\ \hline
+II & 60 m \\ \hline
+III & 70 m \\ \hline
+IV & 80 m \\ \hline
+V & 90 m \\ \hline
+\end{tabular}
+\end{center}
+
+Após a análise das propostas, foi escolhida a medida do raio que determina o espaço de lazer com a área mais próxima da disponível, sem ultrapassá-la.
+
+Use 3 como aproximação para $\pi$.
+
+Sendo assim, a proposta aprovada foi a
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe44}
+\end{blocoquestao}
+
+% ===== Questão 45 - [SAS/05/2025] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q145/05/2025]}}\label{qs45}
+Um clube esportivo está reformulando suas instalações e planeja construir uma nova piscina de formato circular. Essa piscina contará com um deck ao redor de toda sua extensão com a forma de uma coroa circular de 1 metro de largura. A administração possui, no momento, material suficiente para construir 30 m$^{2}$ desse deck e não pretende utilizar mais do que isso na construção.
+
+Considere 3 como aproximação para $\pi$.
+
+Para atender à pretensão da administração, o raio máximo da piscina deve ser, em metro, de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2{,}2.
+  \item 3{,}2.
+  \item 3{,}5.
+  \item 4{,}5.
+  \item 5{,}5.
+\end{enumerate}
+\label{qe45}
+\end{blocoquestao}
+
+% ===== Questão 46 - [SAS/06/2025] - Questão 168 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q168/06/2025]}}\label{qs46}
+Um arquiteto paisagista está desenvolvendo um projeto para a instalação de uma fonte no centro do jardim de uma escola. A bacia da fonte ocupará uma região circular de 3 metros de raio, a qual será contornada por uma borda decorativa composta de pedras. Essa borda terá a forma de uma coroa circular de 1 metro de largura.
+
+As pedras decorativas são vendidas em sacos que cobrem, cada um, 2 m$^{2}$ de área. A escola dispõe de um orçamento que permite a compra de até 15 sacos de pedras iguais a esse.
+
+Utilize 3 como valor aproximado para $\pi$ e considere que não haverá desperdício de material na aplicação. Nesse contexto, o orçamento disponibilizado pela escola para a compra dos sacos de pedras será
+
+\begin{enumerate}[label=\Alph*)]
+  \item suficiente, pois a área destinada às pedras mede 9{,}75 m$^{2}$.
+  \item suficiente, pois a área destinada às pedras mede 21{,}00 m$^{2}$.
+  \item suficiente, pois a área destinada às pedras mede 27{,}00 m$^{2}$.
+  \item insuficiente, pois a área destinada às pedras mede 36{,}75 m$^{2}$.
+  \item insuficiente, pois a área destinada às pedras mede 48{,}00 m$^{2}$.
+\end{enumerate}
+\label{qe46}
+\end{blocoquestao}
+
+% ===== Questão 47 - [Bernoulli/00/2024] - Questão 151 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q151/00/2024]}}\label{qs47}
+Uma empresa fabrica alvos para competições ao ar livre. Cada um dos alvos consiste de um diagrama de dez anéis concêntricos de mesma largura, sendo os dois anéis centrais amarelos, os dois seguintes vermelhos, seguidos de dois azuis, dois pretos e os dois últimos externos são verdes. O raio do ponto central é muito pequeno e, por isso, é desconsiderado. A figura a seguir ilustra esse alvo.
+
+\begin{center}
+  \includegraphics[width=6.2cm]{figuras/Bernoulli-00-2024-q151-enunciado.png}
+\end{center}
+
+Recentemente, essa empresa recebeu uma encomenda personalizada de 750 alvos de papel de 100 cm de diâmetro. Porém, ao verificar os estoques, notou-se a ausência de cartuchos de tinta azul, dos quais, cada cartucho é capaz de imprimir 250\,000 cm$^{2}$, mantendo a qualidade de imagem adequada.
+
+Sendo assim, considerando $\pi$ ≅ 3{,}1, a quantidade mínima de cartuchos de tinta azul a ser comprada para a realização desse trabalho é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2.
+  \item 3.
+  \item 4.
+  \item 5.
+  \item 6.
+\end{enumerate}
+\label{qe47}
+\end{blocoquestao}
+
+% ===== Questão 48 - [Bernoulli/00/2024] - Questão 175 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q175/00/2024]}}\label{qs48}
+No design do primeiro modelo da moeda de 25 centavos, que foi lançado no ano de 1994, nota-se um heptágono inscrito em uma circunferência. Sabe-se que o diâmetro da moeda é de 23{,}5 mm.
+
+\begin{center}
+  \includegraphics[width=7.3cm]{figuras/Bernoulli-00-2024-q175-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://collectgram.com\textgreater{}. Acesso em: 5 nov. 2020 (Adaptação).\end{flushright}
+
+A área da moeda, considerando $\pi$ = 3, é igual a:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 35{,}2500 mm$^{2}$
+  \item 70{,}5000 mm$^{2}$
+  \item 141{,}0000 mm$^{2}$
+  \item 414{,}1875 mm$^{2}$
+  \item 1\,656{,}7500 mm$^{2}$
+\end{enumerate}
+\label{qe48}
+\end{blocoquestao}
+
+% ===== Questão 49 - [Bernoulli/06/2024] - Questão 159 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q159/06/2024]}}\label{qs49}
+O projeto do jardim de uma casa foi representado pelo trapézio retângulo MNOP na imagem a seguir. Os quatro vértices do trapézio são os pontos em que foram instalados quatro postes de iluminação, sendo que cada um deles ilumina um raio de 2 metros a partir de sua localização, como mostra a imagem.
+
+\begin{center}
+  \includegraphics[width=13.8cm]{figuras/Bernoulli-06-2024-q159-enunciado.png}
+\end{center}
+
+A pedido da proprietária, os responsáveis pelo projeto precisam fazer ajustes para garantir que toda a área do jardim seja iluminada. Para dar uma resposta inicial, calcularam, usando a aproximação de $\pi = 3$, qual a área do jardim que ainda não está sendo iluminada pelos postes instalados.
+
+A área que ainda não está sendo iluminada nesse jardim, em metro quadrado, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12.
+  \item 16.
+  \item 18.
+  \item 21.
+  \item 24.
+\end{enumerate}
+\label{qe49}
+\end{blocoquestao}
+
+% ===== Questão 50 - [Bernoulli/06/2024] - Questão 176 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q176/06/2024]}}\label{qs50}
+Em certa cidade, o fontanário da praça central será reformado. O objetivo é transformar a estrutura que circunda a água em um jardim. O projeto a seguir indica que a vista de cima do espaço que se deseja transformar em um jardim é justamente a área de uma coroa circular, com raio externo medindo 3{,}5 m.
+
+\begin{center}
+  \includegraphics[width=9.2cm]{figuras/Bernoulli-06-2024-q176-enunciado.png}
+\end{center}
+
+Conforme o projeto, metade do jardim deve ser coberto com flores, e a outra metade deve ser coberta de grama. Para que metade do jardim seja coberto de grama, deseja-se calcular a área de grama a ser comprada. Sabe-se que o raio do espaço do fontanário coberto com água é de 2{,}5 m.
+
+Considerando $\pi = 3$, a área de grama a ser comprada para cobrir esse jardim, em metro quadrado, é igual a, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6.
+  \item 9.
+  \item 15.
+  \item 19.
+  \item 21.
+\end{enumerate}
+\label{qe50}
+\end{blocoquestao}
+
+% ===== Questão 51 - [Poliedro/04/2024] - Questão 147 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q147/04/2024]}}\label{qs51}
+Ao elaborar a planta baixa de uma casa, um arquiteto planejou um quarto quadrado com medida dos lados igual a 4 m. Para projetar a varanda desse quarto, o arquiteto delimitou uma área entre um dos lados do quadrado e a circunferência que o circunscreve, como mostra a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=4.3cm]{figuras/Poliedro-04-2024-q147-enunciado.png}
+\end{center}
+
+Adote a aproximação $\pi \cong 3{,}14$.
+
+A área, em metro quadrado, da varanda desse quarto mede aproximadamente
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2{,}28.
+  \item 4{,}00.
+  \item 4{,}56.
+  \item 6{,}28.
+  \item 12{,}56.
+\end{enumerate}
+\label{qe51}
+\end{blocoquestao}
+
+% ===== Questão 52 - [Poliedro/04/2024] - Questão 166 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q166/04/2024]}}\label{qs52}
+Em um escoamento de água através de um tubo, a equação de continuidade afirma que o produto entre o módulo da velocidade e a área transversal desse tubo é sempre constante. Assim, se a água escoa através do tubo a seguir, tem-se que $A_{1} \cdot v_{1} = A_{2} \cdot v_{2}$, em que $A_{1}$ e $A_{2}$ são as áreas transversais desse tubo através das quais a água escoa com velocidade $v_{1}$ e $v_{2}$, respectivamente.
+
+\begin{center}
+  \includegraphics[width=8.9cm]{figuras/Poliedro-04-2024-q166-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https://www2.ufjf.br/ufjf. Acesso em: 14 fev. 2024 (adaptado).\end{flushright}
+
+Com base nesse princípio, uma pessoa decide aumentar a velocidade com que a água sai pela abertura circular de uma mangueira reduzindo em 50\% o diâmetro dessa abertura. Sabe-se que as seções transversais dessa mangueira são círculos e que a velocidade de escoamento da água pela abertura, antes da redução, é de 40 cm/s.
+
+A velocidade, em centímetro por segundo, com que a água passa a sair da mangueira após a redução do diâmetro da abertura é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 50.
+  \item 60.
+  \item 80.
+  \item 120.
+  \item 160.
+\end{enumerate}
+\label{qe52}
+\end{blocoquestao}
+
+% ===== Questão 53 - [Poliedro/05/2024] - Questão 147 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q147/05/2024]}}\label{qs53}
+Para confeccionar um enfeite de mesa, um artesão utilizou algumas flores artificiais, uma rede formada por fios de arame e um cone oco de latão com 20 cm de altura e 7{,}5 cm de raio da base. Inicialmente, para fazer o suporte do enfeite, ele seccionou o cone paralelamente à base, o que gerou um tronco de cone com abertura na base superior e um cone com abertura na base. Em seguida, o cone foi posicionado de ponta-cabeça dentro do tronco e suas aberturas foram soldadas, de modo que o vértice do cone ficou a 4 cm de distância do centro da base inferior do tronco, conforme ilustrado na figura.
+
+\begin{center}
+  \includegraphics[width=10.4cm]{figuras/Poliedro-05-2024-q147-enunciado.png}
+\end{center}
+
+As flores artificiais são depositadas no orifício cônico do suporte. Para organizar a disposição das flores, a abertura circular na base superior do tronco de cone que dá forma ao suporte deve ser coberta com a rede de arame. Com isso, os espaços vazados na trama formada pelos fios de arame podem ser cuidadosamente escolhidos para inserir o cabo de cada flor. Utilize 3 como aproximação para $\pi$. A área, em cm$^{2}$, que deve ser coberta com a rede de arame vale, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 27{,}00.
+  \item 33{,}75.
+  \item 67{,}50.
+  \item 101{,}25.
+  \item 168{,}75.
+\end{enumerate}
+\label{qe53}
+\end{blocoquestao}
+
+% ===== Questão 54 - [Poliedro/02/2024] - Questão 177 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q177/02/2024]}}\label{qs54}
+A fotografia a seguir mostra um tanque de água circular situado na cidade australiana de Merredin.
+
+\begin{center}
+  \includegraphics[width=10.2cm]{figuras/Poliedro-02-2024-q177-enunciado1.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://www.watercorporation.com.au\textgreater{}. Acesso em: 2 dez. 2023.\end{flushright}
+
+Suponha que a pessoa que tirou a fotografia se posicionou a uma distância tal do tanque que o seu ângulo de observação era igual a 36°, como mostra a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=7.9cm]{figuras/Poliedro-02-2024-q177-enunciado2.png}
+\end{center}
+
+Nessas condições, a fração da superfície lateral externa do tanque que foi capturada na imagem vale:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{1}{10}$
+  \item $\dfrac{1}{5}$
+  \item $\dfrac{1}{4}$
+  \item $\dfrac{2}{5}$
+  \item $\dfrac{1}{2}$
+\end{enumerate}
+\label{qe54}
+\end{blocoquestao}
+
+% ===== Questão 55 - [Bernoulli/07/2024] - Questão 152 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q152/07/2024]}}\label{qs55}
+Uma determinada moeda comemorativa é composta por uma parte central circular feita completamente de aço, cujo raio mede 20 milímetros, envolvida por uma coroa circular feita de bronze, com uma distância de 5 milímetros entre a borda do círculo de aço e a borda externa da moeda, conforme apresentado na figura a seguir:
+
+\begin{center}
+  \includegraphics[width=4.8cm]{figuras/Bernoulli-07-2024-q152-enunciado.png}
+\end{center}
+
+Ao adquirir materiais para a confecção dessas moedas, a entidade responsável precisou informar ao fabricante a razão entre as quantidades de bronze e aço, nessa ordem, que seriam usadas na produção de cada lote de moedas. Considerando que a moeda tem a mesma espessura independentemente do material utilizado, essa razão é igual a:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{1}{4}$
+  \item $\dfrac{1}{5}$
+  \item $\dfrac{5}{8}$
+  \item $\dfrac{9}{16}$
+  \item $\dfrac{9}{25}$
+\end{enumerate}
+\label{qe55}
+\end{blocoquestao}
+
+% ===== Questão 56 - [Somos/01/2024] - Questão 164 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q164/01/2024]}}\label{qs56}
+A explosão causou um incêndio que durou 10 dias e lançou imensas quantidades de material radioativo no meio ambiente da região, bem como por extensas áreas da Europa, especialmente Ucrânia, Belarus e Rússia. A área em volta da usina de Chernobyl foi evacuada, e a zona de exclusão, que se estende por um raio de 30 km, é patrulhada por policiais armados com fuzis AK-47.
+
+\begin{flushright}\footnotesize Disponível em: www.bbc.com. Acesso em: 15 mar. 2021.\end{flushright}
+
+Considerando que um campo de futebol oficial tem 105 m de comprimento por 68 m de largura, em um acidente nuclear como o de Chernobyl, seria necessária a evacuação de uma área equivalente a, aproximadamente, quantos campos de futebol?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 300
+  \item 400
+  \item 30 mil
+  \item 130 mil
+  \item 400 mil
+\end{enumerate}
+\label{qe56}
+\end{blocoquestao}
+
+% ===== Questão 57 - [Somos/02/2024] - Questão 136 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q136/02/2024]}}\label{qs57}
+O sistema pivô central é um sistema de movimentação circular, movido a energia elétrica ou diesel. Possui uma linha lateral de aspersores suspensa por torres dotadas de rodas. As torres se movimentam independentemente por possuírem motores individuais. Irriga áreas de até 200 ha. [...]
+
+Recentemente, esse método de irrigação via pivô central [...] vem sendo praticado em algumas lavouras de arroz irrigado da fronteira oeste do estado do Rio Grande do Sul. Com o uso da aspersão via pivô central é possível obter economia de mais de 50\% no uso da água em comparação ao sistema tradicional de irrigação por inundação. Além disso, é possível também viabilizar a rotação de culturas.
+
+\begin{flushright}\footnotesize Disponível em: www.embrapa.br. Acesso em: 20 out. 2023.\end{flushright}
+
+\begin{center}
+  \includegraphics[width=7.6cm]{figuras/Somos-02-2024-q136-enunciado1.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: www.educapoint.com.br/blog/pastagens-forragens/ pastagens-irrigadas-por-pivo/. Acesso em: 20 out. 2023.\end{flushright}
+
+Veja a seguir um esboço de uma dessas áreas de plantação com área máxima.
+
+\begin{center}
+  \includegraphics[width=4.8cm]{figuras/Somos-02-2024-q136-enunciado2.png}
+\end{center}
+
+Considere 1 ha = 10\,000 m$^{2}$ e $\pi$ = 3.
+
+Considerando que para o esboço apresentado a área de irrigação máxima é de 50 ha, qual é o comprimento da tubulação sobre rodas (segmento AO)?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\sqrt{\dfrac{250\,000}{3}}$
+  \item $\sqrt{\dfrac{500\,000}{3}}$
+  \item $2\sqrt{\dfrac{500\,000}{3}}$
+  \item $\dfrac{250\,000}{3}$
+  \item $\dfrac{500\,000}{3}$
+\end{enumerate}
+\label{qe57}
+\end{blocoquestao}
+
+% ===== Questão 58 - [Somos/03/2024] - Questão 161 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q161/03/2024]}}\label{qs58}
+TEXTO I
+
+\begin{center}\textbf{Torta de Cerejas}\end{center}
+
+Rendimento: 5 tortas de 23 cm de diâmetro
+
+\begin{itemize}
+  \item 2{,}83 kg de cereja sem caroço, congelada
+  \item 4{,}2 L de suco de cereja
+  \item 284 g de amido de milho
+  \item 567 g de açúcar cristal
+  \item 28 g de sal
+  \item 300 mL de suco de limão-siciliano
+  \item 300 mL de egg wash
+\end{itemize}
+
+TEXTO II
+
+\begin{center}\textbf{Egg Wash}\end{center}
+
+Rendimento: 480 mL
+
+\begin{itemize}
+  \item 5 ovos
+  \item 142 g de leite
+  \item 1 pitada de sal
+\end{itemize}
+
+\begin{flushright}\footnotesize Chef Profissional. 9. ed. São Paulo: Editora Senac São Paulo, 2017.\end{flushright}
+
+Um cozinheiro está fazendo essa torta de cerejas e percebeu que tem todos os ingredientes, mas só tem um ovo em casa. Além disso, para fazer a torta, comprou um conjunto de formas redondas de diâmetros 14 cm, 18 cm, 22 cm, 30 cm e 50 cm. Suponha que a altura da torta seja a mesma para as formas de 23 cm de diâmetro e para a receita feita pelo cozinheiro e, ainda, que o diâmetro da nova forma seja o menor possível. Qual das opções disponíveis deve ser utilizada pelo cozinheiro para que toda a massa de torta feita por ele caiba em uma forma?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 14
+  \item 18
+  \item 22
+  \item 30
+  \item 50
+\end{enumerate}
+\label{qe58}
+\end{blocoquestao}
+
+% ===== Questão 59 - [Somos/03/2024] - Questão 173 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q173/03/2024]}}\label{qs59}
+TEXTO I
+
+O atletismo é a modalidade esportiva mais antiga dos Jogos Olímpicos. [...] Nos arremessos, apenas o melhor resultado de cada competidor é considerado. O atleta pode interromper o arremesso a qualquer momento, desde que ainda não tenha soltado o objeto a ser lançado ou pisado na área proibida. Quem ultrapassar a marca da zona de lançamento, mesmo após o arremesso, é desclassificado.
+
+\begin{flushright}\footnotesize Disponível em: www.cob.org.br. Acesso em: 12 dez. 2018.\end{flushright}
+
+TEXTO II
+
+O lançamento do disco é efetuado a partir de um círculo com 2{,}5 metros de diâmetro.
+
+\begin{flushright}\footnotesize Disponível em: www.fpatletismo.pt. Acesso em: 12 dez. 2018.\end{flushright}
+
+Suponha que, ao redor do círculo onde se realiza a prova de lançamento de disco, seja construída uma faixa de segurança, de 1 metro de largura, como ilustra a figura.
+
+Área de segurança
+
+\begin{center}
+  \includegraphics[width=4.0cm]{figuras/Somos-03-2024-q173-enunciado.png}
+\end{center}
+
+A faixa de segurança será pintada com listras amarelas e vermelhas, na proporção de área, respectivamente, de 1 : 3.
+
+Considere $\pi$ = 3{,}0.
+
+Qual é, aproximadamente, a área da região que será pintada de vermelho?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3{,}5 m$^{2}$
+  \item 7{,}9 m$^{2}$
+  \item 10{,}5 m$^{2}$
+  \item 11{,}4 m$^{2}$
+  \item 13{,}5 m$^{2}$
+\end{enumerate}
+\label{qe59}
+\end{blocoquestao}
+
+% ===== Questão 60 - [Somos/04/2024] - Questão 140 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q140/04/2024]}}\label{qs60}
+\begin{center}\textbf{Rajada de vento destrói parte do moinho da entrada de Macau, RN}\end{center}
+
+\begin{center}
+  \includegraphics[width=8.2cm]{figuras/Somos-04-2024-q140-enunciado.png}
+\end{center}
+
+Uma equipe foi contratada para restaurar o moinho mostrado na figura. Para tanto, fez-se necessário calcular a área do monumento que ainda poderia ser aproveitada. Após medições e análises, constatou-se que o moinho tem raio de 2{,}5 m e 40\% de sua área foi destruída.
+
+O número que, multiplicado a $\pi$, representa a área passível de reaproveitamento após a rajada de vento, em metro quadrado, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6{,}25.
+  \item 3{,}75.
+  \item 2{,}50.
+  \item 1{,}50.
+  \item 1{,}00.
+\end{enumerate}
+\label{qe60}
+\end{blocoquestao}
+
+% ===== Questão 61 - [Somos/05/2024] - Questão 167 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q167/05/2024]}}\label{qs61}
+A fim de aumentar a segurança de uma região, a prefeitura da cidade decidiu mudar o modelo das câmeras de segurança utilizadas em espaços públicos, de CM1 para CM2. Estão disponíveis 2 modelos na empresa responsável pela segurança:
+
+\begin{itemize}
+  \item Modelo CM1, que monitora uma região circular com raio de 5 m;
+  \item Modelo CM2, que monitora uma região circular com raio de 8 m.
+\end{itemize}
+
+Qual é a porcentagem a mais de área que cada câmera do modelo CM2 monitora em relação ao modelo CM1?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 39\%
+  \item 56\%
+  \item 60\%
+  \item 62{,}5\%
+  \item 156\%
+\end{enumerate}
+\label{qe61}
+\end{blocoquestao}
+
+% ===== Questão 62 - [SAS/02/2024] - Questão 153 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q153/02/2024]}}\label{qs62}
+O dono de um buffet está interessado em adquirir uma toalha de mesa redonda cuja área seja a maior possível, mas que não ultrapasse 2 m$^{2}$. Em uma pesquisa, ele encontrou cinco modelos de toalhas redondas de uma marca de seu interesse. O fabricante avisou que, após a primeira lavagem, é normal ocorrer uma redução no raio das toalhas, conforme os dados a seguir.
+
+\begin{itemize}
+\item \textbf{Modelo I:} raio original – 84 cm; redução no raio – 24 cm.
+\item \textbf{Modelo II:} raio original – 120 cm; redução no raio – 10 cm.
+\item \textbf{Modelo III:} raio original – 84 cm; redução no raio – 4 cm.
+\item \textbf{Modelo IV:} raio original – 80 cm; redução no raio – 10 cm.
+\item \textbf{Modelo V:} raio original – 95 cm; redução no raio – 5 cm.
+\end{itemize}
+
+Considere 3 como aproximação para $\pi$.
+
+Considerando as reduções citadas, o modelo de toalha que o dono do buffet deverá escolher será o
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe62}
+\end{blocoquestao}
+
+% ===== Questão 63 - [SAS/04/2024] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q145/04/2024]}}\label{qs63}
+Um bolo com superfície reta e um furo no centro foi preparado em uma forma circular com raio interno (r) de 4 cm e raio externo (R) de 12 cm, conforme o esboço da vista superior apresentado a seguir.
+
+\begin{center}
+  \includegraphics[width=7.5cm]{figuras/SAS-04-2024-q145-enunciado.png}
+\end{center}
+
+Para a decoração, o confeiteiro aplicou uma camada de creme chantili que cobriu por completo a parte superior desse bolo, a qual tem formato de coroa circular. Em seguida, cortou o bolo em 12 fatias iguais e as dispôs em embalagens para venda.
+
+Utilize 3 como aproximação para $\pi$.
+
+Qual é a área, em centímetro quadrado, da superfície coberta por creme chantili de uma fatia desse bolo?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 32
+  \item 48
+  \item 36
+  \item 16
+  \item 24
+\end{enumerate}
+\label{qe63}
+\end{blocoquestao}
+
+% ===== Questão 64 - [SAS/05/2024] - Questão 144 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q144/05/2024]}}\label{qs64}
+Uma represa tem um sistema de escoamento que se baseia na abertura de quatro tubulações, cujos raios são apresentados no quadro a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Tubulação} & \textbf{Raio} \\ \hline
+I & 1 m \\ \hline
+II & 2 m \\ \hline
+III & 4 m \\ \hline
+IV & 5 m \\ \hline
+\end{tabular}
+\end{center}
+
+Devido à pressão da água, a cada segundo, o volume escoado por cada metro quadrado de seção transversal das tubulações é de 100 L.
+
+Utilize 3 como aproximação para $\pi$.
+
+Quais tubulações devem ser abertas para que sejam escoados exatamente 6\,000 L a cada segundo?
+
+\begin{enumerate}[label=\Alph*)]
+  \item I e II
+  \item I e IV
+  \item II e III
+  \item I, III e IV
+  \item I, II, III e IV
+\end{enumerate}
+\label{qe64}
+\end{blocoquestao}
+
+% ===== Questão 65 - [SAS/05/2024] - Questão 160 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q160/05/2024]}}\label{qs65}
+Durante os preparativos para um evento cultural em uma cidade, a equipe organizadora optou por um palco com formato de hexágono regular, cujos lados medem 10 metros, no qual as apresentações serão realizadas.
+
+Em volta do palco, será construída uma área \textit{vip} delimitada por uma circunferência, conforme representado na figura a seguir.
+
+\begin{center}
+  \includegraphics[width=6.3cm]{figuras/SAS-05-2024-q160-enunciado.png}
+\end{center}
+
+A densidade esperada para a área \textit{vip} foi inicialmente estabelecida em 0{,}7 pessoa por metro quadrado. No entanto, após o começo da venda dos ingressos, houve uma demanda de 350 ingressos a mais para essa área. Diante disso, foram sugeridas duas medidas: aumentar a área \textit{vip} para 1\,800 m$^{2}$ e elevar a densidade para 0{,}8 pessoa por metro quadrado.
+
+Use 3 como aproximação para $\pi$ e 1{,}7 como aproximação para $\sqrt{3}$.
+
+Considerando o atendimento da demanda citada, as medidas sugeridas são
+
+\begin{enumerate}[label=\Alph*)]
+  \item ineficientes, pois permitiriam acomodar apenas 180 pessoas a mais.
+  \item ineficientes, pois permitiriam acomodar apenas 204 pessoas a mais.
+  \item ineficientes, pois permitiriam acomodar apenas 306 pessoas a mais.
+  \item eficientes, pois permitiriam acomodar 1\,415 pessoas a mais.
+  \item eficientes, pois permitiriam acomodar 1\,500 pessoas a mais.
+\end{enumerate}
+\label{qe65}
+\end{blocoquestao}
+
+% ===== Questão 66 - [SAS/05/2024] - Questão 164 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q164/05/2024]}}\label{qs66}
+Um arquiteto projetou uma área circular com 27 metros quadrados para as crianças brincarem no parque de uma cidade. A fim de garantir a segurança dos usuários, será instalada uma tela de proteção no entorno dessa área.
+
+O projeto foi analisado pelos engenheiros do comitê de infraestrutura da cidade; no entanto, foi reprovado por não haver espaço suficiente para a demanda de crianças que o local espera receber. Diante disso, foi solicitada uma expansão que resultou em um local cuja superfície equivale a 2{,}25 vezes a área projetada inicialmente.
+
+Utilize 3 como aproximação para $\pi$ e $\sqrt{20{,}25}=4{,}5$.
+
+Com essa alteração, quantos metros adicionais da mesma tela de proteção serão necessários para manter toda a área segura para os usuários?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4{,}5
+  \item 7{,}5
+  \item 9{,}0
+  \item 18{,}0
+  \item 27{,}0
+\end{enumerate}
+\label{qe66}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 67 - [Bernoulli/00/2023] - Questão 144 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q144/00/2023]}}\label{qs67}
+Durante o recesso escolar, uma pizzaria lançou uma promoção para impulsionar um novo sabor, a Pizza Du Chef, com o preço fixo de R\$ 50{,}00, conforme a tabela a seguir:
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Pizza Du Chef} &  &  \\ \hline
+Promoção & Descrição & Valor \\ \hline
+1 & Uma pizza gigante & R\$ 50{,}00 \\ \hline
+2 & Duas pizzas grandes & R\$ 50{,}00 \\ \hline
+3 & Quatro pizzas médias & R\$ 50{,}00 \\ \hline
+\end{tabular}
+\end{center}
+
+Sabe-se que as pizzas gigante, grande e média possuem 40 cm, 28 cm e 20 cm de diâmetro, respectivamente, e que a promoção é válida somente para pizzas com o novo sabor. Considerando a melhor promoção como aquela que fornece maior área de pizza pelo mesmo valor, a(s) promoção(ões) mais vantajosa(s) é(são)
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 2.
+  \item 3.
+  \item 1 e 3.
+  \item 2 e 3.
+\end{enumerate}
+\label{qe67}
+\end{blocoquestao}
+
+% ===== Questão 68 - [Bernoulli/00/2023] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q177/00/2023]}}\label{qs68}
+Para estudar o alcance do sinal das emissoras de rádio, inseriu-se o mapa de um estado em um sistema cartesiano cuja unidade é o quilômetro. Sabe-se que, uma vez instalada uma antena de transmissão de rádio de alcance R km, a região que receberá o sinal dessa antena é representada por um círculo com centro na antena e raio R km.
+
+Nesse plano cartesiano, as regiões que recebem o sinal das emissoras A e B são representadas pelas equações x$^{2}$ + y$^{2}$ – 2x – 2y = 98 e (x – 11)$^{2}$ + (y – 1)$^{2}$ = 100, respectivamente.
+
+Considerando essas informações, a área, em km$^{2}$, da região que recebe simultaneamente o sinal das emissoras A e B vale
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{200\pi}{3} - 25\sqrt{3}$
+  \item $\dfrac{200\pi}{3} - 50\sqrt{3}$
+  \item $45\sqrt{3}$
+  \item $\dfrac{100\pi}{3} - 25\sqrt{3}$
+  \item $\dfrac{100\pi}{3} - 50\sqrt{3}$
+\end{enumerate}
+\label{qe68}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 69 - [Bernoulli/03/2023] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q168/03/2023]}}\label{qs69}
+A vitória-régia é uma planta aquática típica da região amazônica. Ela possui uma grande folha circular, com bordas levantadas. A vitória-régia cresce rápido, aumentando seu raio em 10 cm por dia.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://noticias.r7.com\textgreater{}. Acesso em: 16 jan. 2023 (Adaptação).\end{flushright}
+
+Considerando uma vitória-régia que tem raio r, a sua área A é dada por A = $\pi$ . r$^{2}$ e, no dia seguinte, a sua área A’ é dada por A’ = $\pi$ . (r + 10)$^{2}$.
+
+A expressão que indica a diferença das áreas da superfície da vitória-régia, de um dia para o outro, em centímetro quadrado, é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\pi(2r + 40)$
+  \item $\pi(r^{2} + 100)$
+  \item $2\pi(r + 10)$
+  \item $20\pi(r + 5)$
+  \item $40\pi(r + 10)$
+\end{enumerate}
+\label{qe69}
+\end{blocoquestao}
+
+% ===== Questão 70 - [Bernoulli/05/2023] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q180/05/2023]}}\label{qs70}
+Rodrigo decidiu construir, no quintal de sua residência, uma área para que seu filho Fernando pudesse jogar bolinha de gude com seus colegas. A princípio, seu desejo era delimitar um semicírculo, conforme mostra a figura 1. Porém, ao compartilhar sua ideia com seu filho, o garoto perguntou ao pai se poderia modificar o projeto. O pai consentiu, e o menino apresentou seu desejo, conforme a figura 2.
+
+\begin{center}
+  \includegraphics[width=6.9cm]{figuras/Bernoulli-05-2023-q180-enunciado.png}
+\end{center}
+
+Fernando afirmou que somente a parte sombreada da figura 2 será utilizada nas brincadeiras. O pai concordou e ficou combinado que a nova área terá o formato de um trapézio isósceles, com 240 cm de altura, de maneira que a base maior coincida com o diâmetro do semicírculo da figura 1 e que a base menor meça 80 cm. Além disso, os lados não paralelos medirão, cada um, 300 cm.
+
+Considerando $\pi$ = 3, ao analisar o pedido do filho, Rodrigo descobriu que a nova área tem, em relação ao projeto original,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10\,000 cm$^{2}$ a mais.
+  \item 10\,200 cm$^{2}$ a mais.
+  \item 12\,000 cm$^{2}$ a mais.
+  \item 10\,000 cm$^{2}$ a menos.
+  \item 10\,200 cm$^{2}$ a menos.
+\end{enumerate}
+\label{qe70}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 71 - [Bernoulli/06/2023] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q179/06/2023]}}\label{qs71}
+Em um projeto de paisagismo, o arquiteto responsável pretende construir um jardim como o indicado na figura a seguir.
+
+\begin{center}
+  \includegraphics[width=10.3cm]{figuras/Bernoulli-06-2023-q179-enunciado.png}
+\end{center}
+
+No projeto, constituído de dois círculos concêntricos de raios R e r, a área destinada ao jardim é justamente a coroa circular, pontilhada na imagem. Adicionalmente, AB, tangente ao círculo menor, representa a divisão que será usada para separar duas áreas distintas de cultivo. Sabe-se que a medida de AB é 12 metros.
+
+Considerando $\pi$ = 3, a medida da área total do jardim, em metro quadrado, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 36.
+  \item 42.
+  \item 72.
+  \item 96.
+  \item 108.
+\end{enumerate}
+\label{qe71}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 72 - [Bernoulli/07/2023] - Questão 157 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q157/07/2023]}}\label{qs72}
+Nos estádios de futebol, por questões de segurança, os torcedores da equipe mandante e os torcedores da equipe visitante ficam em setores distintos. Em um determinado estádio, a torcida visitante deverá ficar no espaço com as dimensões indicadas na figura a seguir:
+
+\begin{center}
+  \includegraphics[width=7.4cm]{figuras/Bernoulli-07-2023-q157-enunciado.png}
+\end{center}
+
+De acordo com as recomendações, nesse espaço deve haver, no máximo, duas pessoas por metro quadrado.
+
+Considerando $\pi = 3$, de acordo com as recomendações, a capacidade máxima de torcedores nesse setor é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 600 pessoas.
+  \item 900 pessoas.
+  \item 1\,200 pessoas.
+  \item 1\,800 pessoas.
+  \item 2\,400 pessoas.
+\end{enumerate}
+\label{qe72}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 73 - [Poliedro/05/2023] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q180/05/2023]}}\label{qs73}
+Em um ateliê, o preço das pinturas à venda é diretamente proporcional à área da tela utilizada como suporte, independentemente do seu formato. Nesse local, por exemplo, uma pintura em tela retangular de 0{,}4 m por 0{,}6 m é vendida por R\$ 14{,}40.
+
+Considere que as novas obras desse ateliê foram pintadas em telas circulares. Adote a aproximação $\pi \cong 3{,}14$ e utilize a incógnita $r$ para representar o raio, em metro, de cada uma dessas telas.
+
+A expressão que melhor aproxima o preço, em real, de uma nova pintura é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $188{,}40 \cdot r$.
+  \item $376{,}80 \cdot r$.
+  \item $188{,}40 \cdot r^{2}$.
+  \item $376{,}80 \cdot r^{2}$.
+  \item $753{,}60 \cdot r^{2}$.
+\end{enumerate}
+\label{qe73}
+\end{blocoquestao}
+
+% ===== Questão 74 - [Somos/03/2023] - Questão 159 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q159/03/2023]}}\label{qs74}
+Um artista, para economizar, pretende saber a quantidade exata de tinta que usará para pintar uma tela quadrada com 1 m de comprimento. Sua arte é composta de um setor circular inscrito no quadrado com centro no ponto A, como na figura.
+
+\begin{center}
+  \includegraphics[width=5.4cm]{figuras/Somos-03-2023-q159-enunciado.png}
+\end{center}
+
+Além disso, ele fará uma divisão no quadrado traçando um segmento do ponto médio E ao ponto C, e denotando por F a intersecção deste segmento com o limite do setor circular, traça um segmento FG formando um triângulo retângulo FGC, sendo esta a única região a qual ele pintará com uma tinta rara.
+
+A razão da área que o artista pintará com a tinta rara em relação a área total da tela será
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4{,}0\%
+  \item 6{,}25\%
+  \item 9{,}0\%
+  \item 12{,}5\%
+  \item 21{,}5\%
+\end{enumerate}
+\label{qe74}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 75 - [Somos/05/2023] - Questão 154 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q154/05/2023]}}\label{qs75}
+Para iniciar a produção de uma obra, um artista decide representar uma curva finita em forma de espiral em um plano cartesiano, representação parcialmente mostrada na imagem. A curva é feita a partir da união de semicircunferências com valores de raio cada vez maiores, com diferentes centros, representadas pela linha contínua. Já as linhas pontilhadas representam circunferências crescentes, tendo a menor delas raio unitário, e as demais seguem com raios de valores inteiros correspondentes de 1 a 11.
+
+\begin{center}
+  \includegraphics[width=9.6cm]{figuras/Somos-05-2023-q154-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Espiral de Arquimedes. Disponível em: www.webpages.ciencias.ulisboa.pt. Acesso em: 5 nov. 2021.\end{flushright}
+
+O artista dividirá sua obra em duas regiões: a região interna às semicircunferências, correspondente à soma de todos os semicírculos delimitados por elas, será pintada de azul, enquanto a região externa delimitada pelos círculos pontilhados, que não faz parte de semicírculo algum, será pintada de vermelho.
+
+O artista decide finalizar sua curva após a união das 5 semicircunferências, conforme o desenho, e marca no plano alguns pontos.
+
+Qual é o valor da área em vermelho?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 32$\pi$
+  \item 50$\pi$
+  \item 39$\pi$
+  \item 82$\pi$
+  \item 121$\pi$
+\end{enumerate}
+\label{qe75}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 76 - [SAS/01/2023] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q148/01/2023]}}\label{qs76}
+A prefeitura de uma cidade realizou o mapeamento de alguns pontos do asfalto que necessitavam de recapeamento – processo que consiste em repavimentar totalmente o asfalto. Um dos trechos mapeados foi uma avenida de alto fluxo de veículos que contorna uma praça circular. A fim de calcular a área a ser recapeada, o engenheiro responsável desenhou um esboço da praça, centrada no ponto O e de 35 m de raio, e da avenida que a cerca, a qual possui 7 m de largura, conforme indica a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=6.8cm]{figuras/SAS-01-2023-q148-enunciado.png}
+\end{center}
+
+Utilize 3 como aproximação para $\pi$.
+
+A área a ser recapeada, em m$^{2}$, é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 126.
+  \item 231.
+  \item 1\,617.
+  \item 2\,992.
+  \item 10\,584.
+\end{enumerate}
+\label{qe76}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 77 - [SAS/06/2023] - Questão 144 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q144/06/2023]}}\label{qs77}
+O gráfico a seguir apresenta o número de países que bloquearam o acesso à internet no período de 2016 a 2022 em algum nível.
+
+\begin{center}
+  \includegraphics[width=10.7cm]{figuras/SAS-06-2023-q144-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https://www.accessnow.org. Acesso em: 20 jun. 2023. (adaptado)\end{flushright}
+
+Suponha que a estimativa é de que, no ano de 2023, cerca de 49 países terão bloqueado o acesso à internet em algum nível.
+
+Considere que a área de cada região circular do gráfico é diretamente proporcional ao respectivo número representado.
+
+Em comparação com o raio da região circular que representa o número de países que bloquearam o acesso à internet no ano de 2016, o aumento observado no raio da região circular que representará o número de 2023 será de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 26\%.
+  \item 40\%.
+  \item 49\%.
+  \item 51\%.
+  \item 96\%.
+\end{enumerate}
+\label{qe77}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 78 - [Bernoulli/05/2022] - Questão 160 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q160/05/2022]}}\label{qs78}
+Uma escola infantil contratou um pintor para desenhar e pintar no chão de seu pátio uma Amarelinha para que seus alunos possam se divertir em suas recreações. No modelo solicitado pela escola, cada retângulo será numerado de 1 a 8 e terá 0{,}5 m de comprimento e 0{,}4 m de largura, e o “CÉU” será representado por um semicírculo cujo raio será coincidente com o comprimento de um dos retângulos,
+
+\begin{center}
+  \includegraphics[width=5.0cm]{figuras/Bernoulli-05-2022-q160-enunciado.png}
+\end{center}
+
+Sabendo que não há espaçamento entre os retângulos e o semicírculo que compõem a Amarelinha, a área total, em metro quadrado, que o pintor usará no pátio da escola para pintar esse jogo é igual a:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}6 + 0{,}25$\pi$
+  \item 0{,}6 + 1{,}25$\pi$
+  \item 1{,}6 + 0{,}125$\pi$
+  \item 1{,}6 + 0{,}25$\pi$
+  \item 1{,}6 + 1{,}5$\pi$
+\end{enumerate}
+\label{qe78}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 79 - [Bernoulli/06/2022] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q179/06/2022]}}\label{qs79}
+Um colecionador de moedas comprou um álbum específico para o acondicionamento de moedas circulares iguais, conforme mostra a imagem a seguir de uma página desse álbum:
+
+\begin{center}
+  \includegraphics[width=5.2cm]{figuras/Bernoulli-06-2022-q179-enunciado.png}
+\end{center}
+
+Nesse álbum, cada moeda fica em uma célula retangular cuja área total de cada célula é 435{,}6 mm$^{2}$, sendo 20\% maior do que a área destinada a cada moeda.
+
+Considerando $\pi \cong 3$, a maior moeda que esse colecionador pode acondicionar na área destinada para a moeda possui raio aproximado de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 8 mm.
+  \item 9 mm.
+  \item 10 mm.
+  \item 11 mm.
+  \item 13 mm.
+\end{enumerate}
+\label{qe79}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 80 - [Bernoulli/07/2022] - Questão 146 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q146/07/2022]}}\label{qs80}
+Uma empresa solicitou que o logotipo da instituição fosse ampliado para ser exibido em um outdoor na rua de sua localização. A imagem a seguir mostra o logotipo com as medidas de ampliação solicitadas.
+
+\begin{center}
+  \includegraphics[width=7.2cm]{figuras/Bernoulli-07-2022-q146-enunciado.png}
+\end{center}
+
+A gráfica utilizará apenas a tinta cinza na impressão e, para calcular o custo, encontrou a área total das regiões cinza da imagem.
+
+A área total das regiões cinza dessa ampliação, em metro quadrado, encontrada pela gráfica é igual a:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1$\pi$
+  \item 4$\pi$
+  \item 5$\pi$
+  \item 6$\pi$
+  \item 10$\pi$
+\end{enumerate}
+\label{qe80}
+\end{blocoquestao}
+
+% ===== Questão 81 - [Poliedro/01/2022] - Questão 173 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q173/01/2022]}}\label{qs81}
+Uma frigideira de alumínio apresenta, em seu fundo plano, um revestimento antiaderente de formato circular com 16 cm de diâmetro.
+
+Utilize 3{,}14 como aproximação para $\pi$.
+
+A área, em centímetro quadrado, da superfície revestida no fundo dessa frigideira é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 25{,}12.
+  \item 50{,}24.
+  \item 100{,}48.
+  \item 200{,}96.
+  \item 803{,}84.
+\end{enumerate}
+\label{qe81}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 82 - [Poliedro/04/2022] - Questão 165 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q165/04/2022]}}\label{qs82}
+Para configurar a caixa de som de um \textit{home theater}, antes de mais nada, é importante entender que a diferença entre \textit{large} e \textit{small} se refere ao corte de frequência que vai para a caixa. O ouvido humano consegue escutar entre 20 Hz e 20 Khz, mas é muito difícil e caro produzir caixas de som com frequência muito baixa.
+
+Ademais, o próprio tipo de construção da caixa (embutida, torre, satélite etc.) pode não permitir o alcance de uma frequência muito baixa de áudio. Assim, de acordo com as principais fabricantes, as caixas de som \textit{large} são aquelas cujos alto-falantes tem diâmetros maiores do que $6\frac{1}{4}''$, e as caixas de som \textit{small} são aquelas cujo diâmetro dos alto-falantes são menores do que essa medida.
+
+\begin{flushright}\footnotesize Disponível em: https://blog.audioprime.com.br. Acesso em: 17 mar. 2022. (Adaptado)\end{flushright}
+
+Um técnico de som planeja comprar uma caixa de som do tipo \textit{large}, cujo diâmetro do alto-falante difere 6{,}1 cm do limite que define se a caixa de som é \textit{large} ou \textit{small}. Para decidir se a compra é adequada ao restante de seu equipamento, o técnico precisa saber a área do alto-falante dessa caixa.
+
+Considere que alto-falantes são objetos circulares e que a razão de conversão de centímetro para polegada é de, aproximadamente, 2{,}54 cm para 1''. Além disso, adote a aproximação $\pi\cong3$.
+
+Nessas condições, a área, em cm$^2$, que o técnico de som precisa descobrir é de, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 726.
+  \item 363.
+  \item 121.
+  \item 114.
+  \item 72.
+\end{enumerate}
+\label{qe82}
+\end{blocoquestao}
+% ===== Questão 83 - [Poliedro/04/2022] - Questão 175 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q175/04/2022]}}\label{qs83}
+A construção de uma capela está na etapa de instalação do vitral da janela principal. Esse vitral é dividido em seis partes com diferentes formatos, cujas áreas determinam o tipo de vidro utilizado na produção de cada peça. O quadrado ABCD ilustrado a seguir tem lado igual a 20 dm e representa o vitral e as partes nas quais ele se divide. As duas partes circulares, além de congruentes, tangenciam as laterais do vitral nos pontos E, F, G e H, e tangenciam uma a outra no ponto I, que corresponde ao centro do quadrado ABCD.
+
+\begin{center}
+  \includegraphics[width=0.35\linewidth]{figuras/Poliedro-04-2022-q175-enunciado.png}
+\end{center}
+
+Para a produção de cada uma das seis partes que compõem o vitral, deve-se utilizar a tabela a seguir, que relaciona a área da peça com o tipo de vidro a ser utilizado em sua fabricação.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Tipo de vidro} & \textbf{Área da peça} \\ \hline
+Vidro acidado & Até 20 dm$^2$ \\ \hline
+Vidro comum & De 20 dm$^2$ a 60 dm$^2$ \\ \hline
+Vidro reflexivo & De 60 dm$^2$ a 100 dm$^2$ \\ \hline
+Vidro laminado & De 100 dm$^2$ a 140 dm$^2$ \\ \hline
+Vidro temperado & Acima de 140 dm$^2$ \\ \hline
+\end{tabular}
+\end{center}
+
+Adote as aproximações $\pi\cong3{,}1$ e $\sqrt{2}\cong1{,}4$.
+
+Com base nessas informações, o tipo de vidro a ser utilizado na fabricação de cada uma das duas partes do vitral destacadas em cinza na figura anterior é o
+
+\begin{enumerate}[label=\Alph*)]
+  \item acidado.
+  \item comum.
+  \item reflexivo.
+  \item laminado.
+  \item temperado.
+\end{enumerate}
+\label{qe83}
+\end{blocoquestao}
+% ===== Questão 84 - [Poliedro/05/2022] - Questão 158 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q158/05/2022]}}\label{qs84}
+Na reforma do piso de um quarto com sacada, decidiu-se utilizar porcelanato comum em algumas partes e porcelanato líquido em outras, a fim de garantir um acabamento diferenciado para o ambiente. A figura a seguir mostra a vista superior da área a ser reformada, em que o quarto corresponde ao quadrado ABCD, que tem 4 m de lado, centro em E e ponto médio de $\overline{DC}$ em F. Além disso, a sacada corresponde à região delimitada pelo segmento $\overline{DC}$ e pelo arco $\overset{\frown}{DGC}$, cujo centro F está alinhado tanto com G como com E, ponto este que também serve de centro para outro arco, $\overset{\frown}{DC}$, mais interno do que o primeiro.
+
+\begin{center}
+  \includegraphics[width=0.35\linewidth]{figuras/Poliedro-05-2022-q158-enunciado.png}
+\end{center}
+
+Na figura, as regiões destacadas em cinza representam as áreas que serão revestidas com porcelanato líquido. Já as demais regiões, em branco, serão revestidas com porcelanato comum. Adote a aproximação $\pi\cong3{,}14$.
+
+Nessas condições, esse ambiente formado por quarto e sacada receberá a aplicação de porcelanato líquido em uma área, em m$^2$, aproximadamente igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6{,}28.
+  \item 7{,}42.
+  \item 8{,}00.
+  \item 8{,}56.
+  \item 10{,}28.
+\end{enumerate}
+\label{qe84}
+\end{blocoquestao}
+% ===== Questão 85 - [SAS/05/2022] - Questão 152 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q152/05/2022]}}\label{qs85}
+Antigamente, a indústria fonográfica utilizava discos de vinil – objetos em formato circular fabricados em vinil, cujo raio mede 15 cm – para o armazenamento de músicas. Tempos depois, elas passaram a ser armazenadas em CDs, que são objetos circulares mais compactos que os discos de vinil, com raio medindo 6 cm.
+
+Utilize 3 como aproximação para $\pi$.
+
+Desconsiderando o furo central, a área superficial de um CD, em relação à de um disco de vinil, apresenta uma redução percentual de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 16\%.
+  \item 19\%.
+  \item 40\%.
+  \item 60\%.
+  \item 84\%.
+\end{enumerate}
+\label{qe85}
+\end{blocoquestao}
+
+% ===== Questão 86 - [SAS/06/2022] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q155/06/2022]}}\label{qs86}
+Uma indústria fabrica tubos de concreto de 500 mm de diâmetro total e de 492 mm de diâmetro interno por meio do processo de adensamento. Nesse processo, após o concreto ser despejado em fôrmas de moldagem, que correspondem à região livre entre dois tambores metálicos cilíndricos e concêntricos, são utilizados vibradores eletromecânicos para o adensamento.
+
+
+
+\begin{center}
+  \includegraphics[width=9.0cm]{figuras/SAS-06-2022-q155-enunciado.png}
+\end{center}
+
+Considere 3 como aproximação para $\pi$.
+
+A área, em mm$^{2}$, da seção transversal anular (região cinza) desses tubos é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5\,952.
+  \item 60\,516.
+  \item 62\,500.
+  \item 181\,548.
+  \item 187\,500.
+\end{enumerate}
+\label{qe86}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 87 - [SAS/06/2022] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q163/06/2022]}}\label{qs87}
+Uma escola lançou um projeto de construção de uma horta. Para isso, destinou uma área circular, com diâmetro medindo 4 m, para os alunos e a comunidade plantarem hortaliças. O projeto teve muita aderência, o que conduziu a direção da escola a ampliar a área destinada ao plantio, mantendo o formato circular e aumentando em 50\% o diâmetro da região. Nesse momento, a escola possuía um estoque de adubo capaz de preparar uma área de 10 m$^{2}$.
+
+Considere 3 como valor aproximado para $\pi$.
+
+Quanto à preparação da região acrescida à área de construção da horta, o adubo disponível em estoque era
+
+\begin{enumerate}[label=\Alph*)]
+  \item suficiente, pois a região acrescida mede 6 m$^{2}$.
+  \item suficiente, pois a região acrescida mede 5 m$^{2}$.
+  \item insuficiente, pois a região acrescida mede 27 m$^{2}$.
+  \item insuficiente, pois a região acrescida mede 17 m$^{2}$.
+  \item insuficiente, pois a região acrescida mede 15 m$^{2}$.
+\end{enumerate}
+\label{qe87}
+\end{blocoquestao}
+
+% ===== Questão 88 - [Somos/06/2022] - Questão 143 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q143/06/2022]}}\label{qs88}
+Mini CDs são CDs com capacidade e tamanho reduzidos, normalmente utilizados para distribuição de material comercial. Enquanto os CDs normais têm 12 cm de diâmetro, os mini CDs têm 8 cm.
+
+\begin{center}
+  \includegraphics[width=8.1cm]{figuras/Somos-06-2022-q143-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https://pt.m.wikipedia.org. Acesso em: 12 jun. 2019.\end{flushright}
+
+Considere 3{,}1 como aproximação para $\pi$ e que o buraco central é idêntico nos dois CDs.
+
+A economia de material ao produzir um mini CD comparado ao CD normal é de, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6{,}2 cm$^{2}$.
+  \item 12{,}4 cm$^{2}$.
+  \item 20{,}0 cm$^{2}$.
+  \item 62{,}0 cm$^{2}$.
+  \item 248{,}2 cm$^{2}$.
+\end{enumerate}
+\label{qe88}
+\end{blocoquestao}
+
+% ===== Questão 89 - [Bernoulli/02/2021] - Questão 176 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q176/02/2021]}}\label{qs89}
+Em um \textit{shopping center}, estavam ocorrendo colisões com carros estacionados nas áreas destinadas a estacionamento, pois não havia área de manobra suficiente para os veículos de maior porte. Para resolver esse problema, foi solicitada à equipe de manutenção que sinalizasse as regiões nas quais os carros não poderiam estacionar, facilitando a manobra dos demais. A figura a seguir mostra o estacionamento e as regiões, em cinza, que foram pintadas pela equipe de manutenção, sendo que as regiões ímpares possuem a mesma área e as regiões pares possuem a mesma área.
+
+\begin{center}
+  \includegraphics[width=8cm]{figuras/Bernoulli-02-2021-q176-enunciado.png}
+\end{center}
+
+Sabe-se que as ruas A, B e C dentro do estacionamento são paralelas e não é possível estacionar nelas nem na rua D, pois são para trânsito de veículos e pedestres. A região 1 faz, com as ruas A e D, um ângulo de 60°; e a região 4 faz, com as ruas C e D, um ângulo de 120°.
+
+Considerando que para pintar as regiões 1 e 2 foram gastas três latas de tinta, o número de latas que foram utilizadas na sinalização de todas as regiões cinzas foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12.
+  \item 13.
+  \item 15.
+  \item 16.
+  \item 18.
+\end{enumerate}
+\label{qe89}
+\end{blocoquestao}
+% ===== Questão 90 - [Bernoulli/06/2021] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q168/06/2021]}}\label{qs90}
+Para fabricar escudos antigos de madeira em formato cilíndrico para uma apresentação teatral, um marceneiro marcou, em uma peça de madeira, um círculo cujo perímetro media 300 cm. Após o corte nesse perímetro, ele decidiu envernizar apenas um dos lados do escudo, já que a espessura era fina e desconsiderável e o outro lado ficaria escondido no braço do ator.
+
+Para verificar se o verniz que possuía seria suficiente, o marceneiro calculou a área do círculo que seria envernizado.
+
+Considerando $\pi\cong3$, o valor aproximado da área do círculo que será envernizado encontrado corretamente pelo marceneiro é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 50 cm$^2$.
+  \item 450 cm$^2$.
+  \item 675 cm$^2$.
+  \item 2,500 cm$^2$.
+  \item 7,500 cm$^2$.
+\end{enumerate}
+\label{qe90}
+\end{blocoquestao}
+% ===== Questão 91 - [Bernoulli/08/2021] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q168/08/2021]}}\label{qs91}
+Para estudar o alcance do sinal de duas emissoras de rádio, um técnico inseriu, no mapa da região em que as emissoras possuem suas antenas instaladas, um plano cartesiano cuja unidade é o quilômetro. Sabe-se que, uma vez instalada, uma antena de transmissão de rádio de alcance R km faz com que a região que receberá o sinal dessa antena seja representada por um círculo com centro na antena e raio R km.
+
+No plano cartesiano desenhado pelo técnico, as regiões que recebem o sinal das emissoras A e B são representadas, respectivamente, pelas equações $(x-1)^2+(y-1)^2=100$ e $(x-11)^2+(y-1)^2=100$.
+
+Nessas condições, a área, em quilômetro quadrado, da região que recebe simultaneamente o sinal das emissoras A e B é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $45\sqrt{3}$
+  \item $\dfrac{200\pi}{3}-50\sqrt{3}$
+  \item $\dfrac{100\pi}{3}-25\sqrt{3}$
+  \item $\dfrac{100\pi}{3}-50\sqrt{3}$
+  \item $\dfrac{200\pi}{3}-25\sqrt{3}$
+\end{enumerate}
+\label{qe91}
+\end{blocoquestao}
+% ===== Questão 92 - [Poliedro/01/2021] - Questão 87 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q87/01/2021]}}\label{qs92}
+O Marco Zero de São Paulo é um monumento geográfico localizado na Praça da Sé. O monumento consiste em um prisma hexagonal revestido de mármore e representa o centro geográfico da cidade de São Paulo, servindo como ponto de referência para definir o início da numeração das ruas da capital.
+
+\begin{center}
+  \includegraphics[width=3.8cm]{figuras/Poliedro-01-2021-q87-enunciado1.png}
+\end{center}
+
+Um escultor irá produzir uma réplica do Marco Zero de São Paulo. Ele fará a escultura sobre uma base circular plana de granito, de modo que a base hexagonal regular da escultura fique inscrita na base circular de granito, conforme representado na figura a seguir. A região cinza corresponde à área visível da base de granito e terá medida de 0{,}1125 m$^2$.
+
+\begin{center}
+  \includegraphics[width=3.8cm]{figuras/Poliedro-01-2021-q87-enunciado2.png}
+\end{center}
+
+Utilize 1{,}7 e 3 como valores aproximados para $\sqrt{3}$ e $\pi$, respectivamente.
+
+Nessas condições, a base circular de granito utilizada pelo escultor deverá ter diâmetro, em metro, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}25.
+  \item 0{,}5.
+  \item 1.
+  \item 5.
+  \item 10.
+\end{enumerate}
+\label{qe92}
+\end{blocoquestao}
+% ===== Questão 93 - [Poliedro/02/2021] - Questão 143 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q143/02/2021]}}\label{qs93}
+Escavações realizadas em Roque del Die, na comuna de Capendu, na França, revelaram três tumbas monumentais que têm por volta de 4 mil anos de idade. A impressionante descoberta cobre cerca de 3,500 m$^2$ do terreno. Das três sepulturas, duas apresentam formato circular, com 12 e 15 metros de diâmetro.
+
+\begin{flushright}\footnotesize BARREIROS, Isabela. ``Três tumbas monumentais de 4 mil anos são encontradas na França''. Disponível em: https://aventurasnahistoria.uol.com.br. Acesso em: 21 set. 2020. (Adaptado)\end{flushright}
+
+Utilize 3{,}14 como aproximação para $\pi$.
+
+Das duas sepulturas de formato circular descobertas em Roque del Die, a menor delas ocupa uma área, em metro quadrado, de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 37{,}68.
+  \item 75{,}36.
+  \item 113{,}04.
+  \item 452{,}16.
+  \item 1,808{,}64.
+\end{enumerate}
+\label{qe93}
+\end{blocoquestao}
+% ===== Questão 94 - [Somos/06/2021] - Questão 156 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q156/06/2021]}}\label{qs94}
+Ao redor de um parque municipal circular, com área igual a 7,500 m$^2$, será construído um calçadão de cimento com 2 m de largura e 5 cm de altura, de forma que as circunferências que delimitam a calçada e o parque sejam concêntricas.
+
+\begin{center}
+  \includegraphics[width=5.5cm]{figuras/Somos-06-2021-q156-enunciado.png}
+\end{center}
+
+Considere 3 como aproximação para $\pi$.
+
+Quantos metros cúbicos de cimento serão utilizados para a construção desse calçadão?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 30{,}6
+  \item 40{,}8
+  \item 62{,}5
+  \item 122{,}4
+  \item 306{,}0
+\end{enumerate}
+\label{qe94}
+\end{blocoquestao}
+% ===== Questão 95 - [SAS/01/2021] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q137/01/2021]}}\label{qs95}
+Stonehenge, um ícone da pré-história europeia que atrai mais de um milhão de visitantes por ano, é um monumento complicado e longevo, construído em cinco fases principais. A primeira, datada de cerca de 3000 a.C., compreendia uma área circular de 100 metros de diâmetro, delimitada por um banco e uma vala externa. Dentro havia várias estruturas de pedra e madeira e numerosos enterros de cremação.
+
+\begin{flushright}\footnotesize NASH, David; DARVILL, Timothy. Cientistas descobrem de onde saíram as maiores pedras de Stonehenge. Planeta, 30 jul. 2020. Disponível em: https://www.revistaplaneta.com.br. Acesso em: 17 set. 2020. (adaptado)\end{flushright}
+
+Utilize 3{,}14 como aproximação para $\pi$.
+
+A medida, em m$^2$, da área que compreendia a primeira fase de construção do monumento Stonehenge é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 314.
+  \item 628.
+  \item 7,850.
+  \item 31,400.
+  \item 125,600.
+\end{enumerate}
+\label{qe95}
+\end{blocoquestao}
+% ===== Questão 96 - [SAS/04/2021] - Questão 152 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q152/04/2021]}}\label{qs96}
+Um marceneiro recebeu uma encomenda para fabricar uma porta de 210 cm de altura por 100 cm de largura. A porta, em formato retangular, será fabricada em madeira, mas terá uma parte constituída de vidro a fim de favorecer a entrada de luz ao ambiente onde será instalada. A figura a seguir indica o formato da parte BCDE que será constituída de vidro.
+
+\begin{center}
+  \includegraphics[width=3.5cm]{figuras/SAS-04-2021-q152-enunciado.png}
+\end{center}
+
+Considere que ABCD é um retângulo, no qual $\overline{AB}$ mede 60 cm, $\overline{BC}$ mede 160 cm e $\overset{\frown}{EB}$ e $\overset{\frown}{CD}$ são arcos construídos a partir de circunferências centradas nos pontos A e O, respectivamente.
+
+Utilize 3{,}14 como aproximação para $\pi$ e 1{,}7 como aproximação para $\sqrt{3}$.
+
+Sabendo que $\overline{AB}$ e $\overline{OC}$ têm a mesma medida, qual é a área, em cm$^2$, da parte que será constituída de vidro?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2,472
+  \item 6,774
+  \item 7,128
+  \item 7,800
+  \item 13,872
+\end{enumerate}
+\label{qe96}
+\end{blocoquestao}
+% ===== Questão 97 - [SAS/05/2021] - Questão 139 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q139/05/2021]}}\label{qs97}
+A área externa de uma casa possui o formato de um setor circular de raio R, em metro, com ângulo central de 90°. Parte dessa área externa será destinada à construção de uma varanda \textit{gourmet}, que terá formato quadrangular e ocupará a maior área possível, e a parte restante será destinada a um projeto paisagístico, conforme indica a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=7cm]{figuras/SAS-05-2021-q139-enunciado.png}
+\end{center}
+
+Para gerenciar e executar o projeto, o dono dessa casa contratou um paisagista que cobrou um valor fixo de R\$ 100{,}00 para começar o projeto e mais R\$ 120{,}00 por metro quadrado de área de execução dele.
+
+Dessa forma, o preço (P) a ser pago ao paisagista pela realização do projeto pode ser expresso por
+
+\begin{enumerate}[label=\Alph*)]
+  \item $P=30\cdot R^2\cdot(\pi-2)+100$
+  \item $P=30\cdot R^2\cdot(4-\pi)+100$
+  \item $P=60\cdot R^2\cdot(2\pi-1)+100$
+  \item $P=60\cdot R^2\cdot(\pi-1)+100$
+  \item $P=60\cdot R^2\cdot(\pi-2)+100$
+\end{enumerate}
+\label{qe97}
+\end{blocoquestao}
+% ===== Questão 98 - [SAS/05/2021] - Questão 156 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q156/05/2021]}}\label{qs98}
+Uma escola adquiriu um novo modelo de mesa para equipar a sala de estudos disponível aos alunos, a fim de que eles pudessem estudar em grupo com maior facilidade. Cada mesa é composta de 3 partes que se encaixam perfeitamente, conforme mostrado na figura a seguir.
+
+\begin{center}
+  \includegraphics[width=6cm]{figuras/SAS-05-2021-q156-enunciado1.png}
+\end{center}
+
+Cada parte da mesa foi fabricada com tampo circular de 1 m de raio, e, para o perfeito encaixe, foi retirada de cada círculo que dá forma aos tampos uma região correspondente a dois segmentos circulares congruentes de arco de medida 30°, conforme ilustra a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=3cm]{figuras/SAS-05-2021-q156-enunciado2.png}
+\end{center}
+
+Dessa forma, qual é a área, em m$^2$, do tampo do novo modelo de mesa após a junção das três partes que o compõem?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{5\pi-3}{6}$
+  \item $\dfrac{5\pi+3}{6}$
+  \item $\dfrac{5\pi+3}{2}$
+  \item $\dfrac{17\pi-3}{6}$
+  \item $\dfrac{17\pi+3}{6}$
+\end{enumerate}
+\label{qe98}
+\end{blocoquestao}
+% ===== Questão 99 - [SAS/06/2021] - Questão 153 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q153/06/2021]}}\label{qs99}
+Uma criança ganhou um jogo de dardos de presente de sua mãe composto por um alvo circular e 15 dardos. O alvo possui um círculo central de 5 cm de raio e cinco coroas circulares adjacentes de 3 cm de largura cada.
+
+Utilize 3 como aproximação para $\pi$.
+
+Dessa forma, a área frontal total do alvo que compõe o jogo ganhado pela criança é, em cm$^2$, de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 75.
+  \item 192.
+  \item 675.
+  \item 750.
+  \item 1,200.
+\end{enumerate}
+\label{qe99}
+\end{blocoquestao}
+% ===== Questão 100 - [SAS/06/2021] - Questão 161 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q161/06/2021]}}\label{qs100}
+Uma casa possui um gramado de formato retangular que precisa ser irrigado com certa regularidade. Para irrigar parte desse gramado, os donos da casa resolveram comprar um aspersor (dispositivo utilizado para irrigações automáticas) capaz de cobrir uma área circular com raio de 10 m. Considere que o dispositivo seja instalado no ponto E, conforme ilustra a figura a seguir, em que os pontos A, B, C e D delimitam a região ocupada pelo gramado.
+
+\begin{center}
+  \includegraphics[width=5.5cm]{figuras/SAS-06-2021-q161-enunciado.png}
+\end{center}
+
+Sabe-se que a distância entre os pontos C e G equivale à distância entre os pontos C e H e que os pontos E, G e H são colineares. Utilize 3 como aproximação para $\pi$.
+
+A área aproximada, em m$^2$, da parte do gramado que o aspersor conseguirá irrigar é de, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 150.
+  \item 200.
+  \item 250.
+  \item 300.
+  \item 400.
+\end{enumerate}
+\label{qe100}
+\end{blocoquestao}
+% ===== Questão 101 - [SAS/06/2021] - Questão 178 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q178/06/2021]}}\label{qs101}
+Um terreno circular com raio de 20 m será completamente utilizado para a construção de uma casa de 210 m$^2$, de uma horta e de uma área de lazer. Sabe-se que a horta ocupará $\dfrac{2}{3}$ da área total do terreno.
+
+Utilize 3 como aproximação para $\pi$.
+
+Dessa forma, a área da parte do terreno destinada à construção da área de lazer será, em m$^2$, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 190.
+  \item 400.
+  \item 590.
+  \item 800.
+  \item 990.
+\end{enumerate}
+\label{qe101}
+\end{blocoquestao}
+% ===== Questão 102 - [Bernoulli/08/2020] - Questão 169 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q169/08/2020]}}\label{qs102}
+Após um acidente com duas lanchas em uma lagoa, houve uma liberação de óleo por parte de uma das lanchas e o óleo derramado foi espalhado pelo vento de modo que a mancha teve o formato de um setor circular, conforme figura a seguir, cujo raio aumentou seis metros a cada hora.
+
+\begin{center}
+  \includegraphics[width=0.25\linewidth]{figuras/Bernoulli-08-2020-q169-enunciado.png}
+\end{center}
+
+Ao final da primeira hora, a superfície coberta pelo óleo era de $3\pi$ m$^2$. Se o vento continuasse na mesma intensidade e a mancha permanecesse com o mesmo formato, conforme a figura, a mancha de óleo cobriria uma área igual a S metros quadrados da superfície da lagoa, durante a segunda hora após o vazamento.
+
+Dessa maneira, a área S é igual a:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $6\pi$
+  \item $8\pi$
+  \item $9\pi$
+  \item $10\pi$
+  \item $12\pi$
+\end{enumerate}
+\label{qe102}
+\end{blocoquestao}
+% ===== Questão 103 - [Bernoulli/09/2020] - Questão 165 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q165/09/2020]}}\label{qs103}
+Para a realização de um \textit{show}, foi construído um palco retangular na região central de uma arena circular. O maior lado desse palco e o diâmetro da arena medem, respectivamente, 8 e 60 metros. Traçado o raio da arena, a imagem a seguir mostra a relação que existe entre a medida de cada espaço em que a arena foi dividida, sendo x a medida da metade da diagonal do palco.
+
+\begin{center}
+  \includegraphics[width=0.4\linewidth]{figuras/Bernoulli-09-2020-q165-enunciado.png}
+\end{center}
+
+Sabe-se que, por segurança, há um corredor proibido para o público ao redor do palco com 1 m de largura. As saídas de emergência e os banheiros foram estrategicamente posicionados para não interferir na capacidade máxima de pessoas em cada setor. Para calcular a capacidade máxima de público, a empresa responsável considerou uma pessoa por metro quadrado e definiu os valores de R\$ 38{,}00 e R\$ 54{,}00 para os ingressos dos setores 1 e 2, respectivamente.
+
+Sabendo que não houve descontos nos ingressos para nenhum setor nesse \textit{show} e que os setores estavam com a capacidade máxima de público, considerando $\pi \cong 3$, quanto a empresa responsável arrecadou com a venda dos ingressos?
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 76,887{,}00
+  \item R\$ 109,080{,}00
+  \item R\$ 110,808{,}00
+  \item R\$ 113,400{,}00
+  \item R\$ 135,648{,}00
+\end{enumerate}
+\label{qe103}
+\end{blocoquestao}
+% ===== Questão 104 - [Poliedro/Digital 01/2020] - Questão 45 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q45/Digital 01/2020]}}\label{qs104}
+Em 2015, a prefeitura de Los Angeles, na Califórnia, despejou milhões de esferas pretas de plástico no reservatório de água Los Angeles Reservoir. O objetivo dessa ação consistia em economizar milhões de litros de água reduzindo a evaporação no local, além de prevenir a formação de algas.
+
+\begin{center}
+  \includegraphics[width=0.4\linewidth]{figuras/Poliedro-Digital-01-2020-q45-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: http://g1.globo.com. Acesso em: 3 jan. 2020.\end{flushright}
+
+Inspirado por essa ideia, um fazendeiro decidiu cobrir o lago de seu terreno com esferas de plástico pretas semelhantes às utilizadas no reservatório norte-americano, a fim de reduzir a evaporação no período de seca.
+
+Sabe-se que a superfície do lago a ser coberto é circular e tem raio igual a 20 m. Além disso, cada esfera tem raio igual a 2 cm, custo unitário de R\$ 0{,}05 e, devido à sua densidade, permanece exatamente com apenas um de seus hemisférios imerso após ser colocada no lago, ocupando uma área da superfície do lago equivalente à área da circunferência definida pela interseção da esfera com um plano que passa pelo seu centro.
+
+Desconsiderando a variação na altura do nível do lago e os espaços existentes entre as esferas após serem colocadas na água, para adquirir o número mínimo de esferas necessário para cobrir totalmente a superfície do lago, o fazendeiro irá pagar o valor, em real, de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 500{,}00.
+  \item 12,500{,}00.
+  \item 50,000{,}00.
+  \item 200,000{,}00.
+  \item 800,000{,}00.
+\end{enumerate}
+\label{qe104}
+\end{blocoquestao}
+% ===== Questão 105 - [Poliedro/Digital 02/2020] - Questão 65 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q65/Digital 02/2020]}}\label{qs105}
+Uma piscina circular tem uma pequena ilha, também circular, concêntrica com a piscina, conforme ilustra a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=0.4\linewidth]{figuras/Poliedro-Digital-02-2020-q65-enunciado1.png}
+\end{center}
+
+A ilha está sobre um cilindro de concreto que vai até o fundo da piscina, e uma de suas bases é exatamente igual ao círculo que forma a ilha. O piso da piscina está contido em um plano horizontal, e desse piso até o nível em que a água deve estar, há 1{,}5 m. A piscina está vazia, e pretende-se estimar a quantidade de água que deve ser colocada nela. Para isso, é preciso calcular a área da coroa circular de água que se forma na superfície quando a piscina está cheia.
+
+Como há uma árvore no centro da ilha, ela impede o cálculo exato dos raios da ilha e da piscina. Não tendo como medir os raios, um mestre de obras esticou uma linha reta tangenciando a ilha, com extremidades nos pontos P e Q, conforme ilustra a figura a seguir, e mediu o segmento PQ, encontrando PQ = 120 metros. Com essa medida, o mestre de obras encontrou a área da coroa de água formada e, também, o volume de água necessário para encher a piscina até o nível de 1{,}5 m.
+
+\begin{center}
+  \includegraphics[width=0.35\linewidth]{figuras/Poliedro-Digital-02-2020-q65-enunciado2.png}
+\end{center}
+
+O volume encontrado pelo mestre de obras é, em $\pi$ L, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 18,000.
+  \item 180,000.
+  \item 540,000.
+  \item 1,800,000.
+  \item 5,400,000.
+\end{enumerate}
+\label{qe105}
+\end{blocoquestao}
+% ===== Questão 106 - [Poliedro/Digital 03/2020] - Questão 59 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q59/Digital 03/2020]}}\label{qs106}
+Um ginásio de inverno será construído próximo a uma estação de esqui. No ginásio, haverá diversos espaços destinados à prática de esportes no gelo, entre eles um rinque de patinação circular com 30 metros de diâmetro.
+
+Utilize 3 como aproximação para $\pi$.
+
+A área do rinque de patinação, em metro quadrado, será
+
+\begin{enumerate}[label=\Alph*)]
+  \item 90.
+  \item 180.
+  \item 675.
+  \item 2,025.
+  \item 2,700.
+\end{enumerate}
+\label{qe106}
+\end{blocoquestao}
+% ===== Questão 107 - [Poliedro/Digital 03/2020] - Questão 86 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q86/Digital 03/2020]}}\label{qs107}
+Em determinada cidade, um restaurante especializado em frutos do mar tem três unidades, representadas por A, B e C. Elas encontram-se dispostas no plano da cidade tal como indicado na figura a seguir, que conecta as unidades com linhas retas.
+
+\begin{center}
+  \includegraphics[width=0.3\linewidth]{figuras/Poliedro-Digital-03-2020-q86-enunciado.png}
+\end{center}
+
+Sabe-se que a distância entre as unidades A e C é de 5 km. Além disso, os raios de atendimento dos serviços \textit{delivery} das unidades A, B e C são, respectivamente, 2 km, 4 km e 3 km. Considere $\sqrt{3} = 1{,}73$ e $\pi = 3$.
+
+Qual é, em km$^2$, a área situada entre as retas que ligam as três unidades que não é atendida por nenhuma delas?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 8{,}375
+  \item 10{,}125
+  \item 11{,}500
+  \item 12{,}375
+  \item 21{,}625
+\end{enumerate}
+\label{qe107}
+\end{blocoquestao}
+% ===== Questão 108 - [SAS/01/2020] - Questão 169 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q169/01/2020]}}\label{qs108}
+Os moradores de uma cidade se reuniram para pintar ciclofaixas em uma grande praça de formato circular. Para a pintura, dividiu-se a praça em quatro circunferências concêntricas, cujos raios são R\textsubscript{1} = 200 m, R\textsubscript{2} = 198 m, R\textsubscript{3} = 100 m e R\textsubscript{4} = 98 m. A praça está representada na figura a seguir, em que as regiões em cinza correspondem às ciclofaixas, e as partes brancas são regiões arborizadas.
+
+\begin{center}
+  \includegraphics[width=0.3\linewidth]{figuras/SAS-01-2020-q169-enunciado.png}
+\end{center}
+
+A medida da área, em metro quadrado, que será pintada pelos moradores é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 204$\pi$.
+  \item 400$\pi$.
+  \item 1,192$\pi$.
+  \item 29,204$\pi$.
+  \item 30,396$\pi$.
+\end{enumerate}
+\label{qe108}
+\end{blocoquestao}
+% ===== Questão 109 - [SAS/05/2020] - Questão 158 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q158/05/2020]}}\label{qs109}
+Uma paisagista projetou um canteiro de flores cujo formato foi definido a partir de dois círculos concêntricos. Na região delimitada pelo círculo menor, serão plantadas tulipas vermelhas, e, na região delimitada entre os dois círculos, serão plantadas tulipas amarelas.
+
+\begin{center}
+  \includegraphics[width=0.4\linewidth]{figuras/SAS-05-2020-q158-enunciado.png}
+\end{center}
+
+Os pontos P$_1$, P$_2$ e P$_3$, indicados no projeto, representam postes de iluminação que serão instalados na borda do canteiro de forma que o segmento $\overline{P_1P_2}$, que representa a distância entre os postes P$_1$ e P$_2$, possua 8 m de comprimento e seja tangente ao círculo menor.
+
+Utilize 3 como aproximação para $\pi$.
+
+A área do canteiro, em m$^2$, destinada ao plantio de tulipas amarelas será de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12.
+  \item 24.
+  \item 36.
+  \item 48.
+  \item 144.
+\end{enumerate}
+\label{qe109}
+\end{blocoquestao}
+% ===== Questão 110 - [SAS/05/2020] - Questão 172 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q172/05/2020]}}\label{qs110}
+Um determinado evento foi apresentado em três momentos por três apresentadores diferentes, C$_1$, C$_2$ e C$_3$. Ao final desse evento, os três apresentadores subiram ao palco para a realização do encerramento. Nessa fase final, foram utilizados três canhões refletores, que projetaram luz de forma centralizada sobre cada um dos apresentadores, conforme indicado nas figuras a seguir.
+
+\begin{center}
+  \includegraphics[width=0.33\linewidth]{figuras/SAS-05-2020-q172-enunciado1.png}\hspace{0.8cm}\includegraphics[width=0.28\linewidth]{figuras/SAS-05-2020-q172-enunciado2.png}
+\end{center}
+Sabe-se que a luz oriunda de cada um desses refletores projeta sobre o piso uma região circular de 1 metro de raio e que a interseção dessas regiões determina uma zona (R) de maior intensidade luminosa que proporciona ao público uma melhor visualização do palco.
+
+Sabendo que a distância entre quaisquer dois apresentadores é de 1 m, a área da zona R, em metro quadrado, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{\sqrt{3}}{4}$
+  \item $\dfrac{\pi}{6}$
+  \item $\dfrac{\pi}{2}$
+  \item $\dfrac{\pi - \sqrt{3}}{2}$
+  \item $\dfrac{2\pi - 3\sqrt{3}}{4}$
+\end{enumerate}
+\label{qe110}
+\end{blocoquestao}
+% ===== Questão 111 - [Bernoulli/05/2019] - Questão 159 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q159/05/2019]}}\label{qs111}
+Determinada empresa de cerâmica montou um \textit{showroom} de um novo modelo de mosaico constituído de várias regiões circulares e poligonais, representado na figura a seguir.
+
+\begin{center}
+  \includegraphics[width=0.45\linewidth]{figuras/Bernoulli-05-2019-q159-enunciado.png}
+\end{center}
+
+As regiões sombreadas dos anéis circulares são fabricadas com um material diferente das demais regiões, portanto possuem custos diferentes. O custo total de um mosaico pode ser estimado por $C(x)=3x+200$, sendo x o valor da área total das regiões sombreadas, em cm$^2$ e o custo, em reais.
+
+Considerando que $\pi=3$, o custo encontrado para a peça foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 6,800{,}00.
+  \item R\$ 6,900{,}00.
+  \item R\$ 7,000{,}00.
+  \item R\$ 7,200{,}00.
+  \item R\$ 7,400{,}00.
+\end{enumerate}
+\label{qe111}
+\end{blocoquestao}
+% ===== Questão 112 - [SAS/01/2019] - Questão 162 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q162/01/2019]}}\label{qs112}
+Devido aos problemas de trânsito, algumas prefeituras optam pela construção de trevos, que recebem esse nome devido à sua semelhança com a folha de um trevo. A prefeitura de uma cidade possui um projeto de construção de uma estrada nesse formato. O esquema para a construção da estrada está representado nas figuras A, B, C e D.
+
+\begin{center}
+  \includegraphics[width=0.6\linewidth]{figuras/SAS-01-2019-q162-enunciado1.png}
+\end{center}
+\begin{center}
+  \includegraphics[width=0.35\linewidth]{figuras/SAS-01-2019-q162-enunciado2.png}
+\end{center}
+
+Considere 3 como aproximação para $\pi$.
+
+Se a medida do lado do quadrado indicado na figura A é $x$, a área da figura D que representa o projeto da prefeitura é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{13x^2}{16}$
+  \item $\dfrac{15x^2}{16}$
+  \item $\dfrac{7x^2}{4}$
+  \item $\dfrac{13x^2}{4}$
+  \item $\dfrac{15x^2}{4}$
+\end{enumerate}
+\label{qe112}
+\end{blocoquestao}
+% ===== Questão 113 - [SAS/02/2019] - Questão 169 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q169/02/2019]}}\label{qs113}
+Uma catedral está passando por reformas e substituirá vinte janelas por vitrais. Cada vitral é formado por um quadrado de lado igual a 2 m e duas semicircunferências iguais com 2 m de diâmetro, como mostra a figura.
+
+\begin{center}
+  \includegraphics[width=0.25\linewidth]{figuras/SAS-02-2019-q169-enunciado.png}
+\end{center}
+
+A empresa responsável pela reforma cobra R\$ 20{,}00 por metro quadrado de vitral colocado e mais R\$ 50{,}00 pela instalação de cada um.
+
+Considere 3{,}1 como aproximação para $\pi$.
+
+O total gasto com a colocação dos vitrais será, em reais, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2,840.
+  \item 2,890.
+  \item 3,840.
+  \item 6,560.
+  \item 7,560.
+\end{enumerate}
+\label{qe113}
+\end{blocoquestao}
+% ===== Questão 114 - [SAS/03/2019] - Questão 143 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q143/03/2019]}}\label{qs114}
+Com objetivo de trabalhar segmentos circulares com sua turma, um professor propôs um exercício prático em que os alunos deveriam pintar pratos de cerâmica utilizando qualquer forma circular. Um dos alunos dessa turma pintou o prato como mostra a imagem a seguir.
+
+\begin{center}
+  \includegraphics[width=0.33\linewidth]{figuras/SAS-03-2019-q143-enunciado.png}
+\end{center}
+
+A pintura, que lembra um rosto sorrindo, é formada por:
+\begin{itemize}
+  \item um semicírculo com 10 cm de diâmetro;
+  \item dois círculos idênticos com 4 cm de diâmetro;
+  \item uma coroa circular com dois círculos concêntricos, que possuem 20 cm e 16 cm de diâmetro.
+\end{itemize}
+Considere 3 como aproximação para $\pi$.
+
+A área que corresponde à parte pintada é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 157{,}5 cm$^2$.
+  \item 169{,}5 cm$^2$.
+  \item 230{,}5 cm$^2$.
+  \item 253{,}5 cm$^2$.
+  \item 361{,}5 cm$^2$.
+\end{enumerate}
+\label{qe114}
+\end{blocoquestao}
+% ===== Questão 115 - [SAS/03/2019] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q163/03/2019]}}\label{qs115}
+A imensa cratera gerada pelo impacto do asteroide que exterminou os dinossauros está revelando pistas sobre a origem da vida na Terra.
+
+Cientistas perfuraram a Cratera de Chicxulub de 200 km de diâmetro soterrada debaixo da Península de Iucatã, no México.
+
+\begin{flushright}\footnotesize Disponível em: https://www.bbc.com. Acesso em: 28 nov. 2018.\end{flushright}
+
+Para ajudar a compreender grandes extensões, é usual adotar a área de um campo de futebol, que mede cerca de 8,000 m$^2$, como medida comparativa.
+
+Considere 3 como valor aproximado para $\pi$.
+
+Estima-se que a área atingida pelo meteoro que formou a Cratera de Chicxulub equivale a quantos milhões de campos de futebol?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3{,}75
+  \item 7{,}50
+  \item 10
+  \item 30
+  \item 60
+\end{enumerate}
+\label{qe115}
+\end{blocoquestao}
+% ===== Questão 116 - [SAS/03/2019] - Questão 178 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q178/03/2019]}}\label{qs116}
+Um parque privado aluga espaços ao ar livre com diferentes áreas para que grupos de pessoas montem acampamentos. Para impedir a lotação no espaço do parque, os responsáveis criaram uma regra que, para cada campo reservado para acampamentos, as barracas não ocupem mais do que 20\% do espaço alugado.
+
+Antes da implantação da regra, um grupo de 12 pessoas reservou um campo com área de 200 m$^2$. Cada pessoa desse grupo possui uma barraca individual com base circular e diâmetro igual a 2 m.
+
+Considere 3 como valor aproximado para $\pi$.
+
+O grupo ainda poderá acampar no espaço reservado, pois a porcentagem da área ocupada pelas doze barracas em relação à área do campo é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 36\%.
+  \item 18\%.
+  \item 12\%.
+  \item 6\%.
+  \item 3\%.
+\end{enumerate}
+\label{qe116}
+\end{blocoquestao}
+% ===== Questão 117 - [SAS/06/2019] - Questão 143 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q143/06/2019]}}\label{qs117}
+Uma mesa teve o tampo de vidro de 1 m de diâmetro quebrado próximo à borda. Para que esse tampo não seja trocado, ele foi cortado de modo que seu diâmetro diminuiu em 10 cm, mantendo o formato circular.
+
+Considerando a área original do tampo, conclui-se que, depois do corte, ela diminuiu, em centímetro quadrado, em
+
+\begin{enumerate}[label=\Alph*)]
+  \item $25\pi$
+  \item $475\pi$
+  \item $1{,}900\pi$
+  \item $2{,}025\pi$
+  \item $2{,}500\pi$
+\end{enumerate}
+\label{qe117}
+\end{blocoquestao}
+% ===== Questão 118 - [Poliedro/01/2018] - Questão 80 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q80/01/2018]}}\label{qs118}
+Os semáforos de um determinado município possuem três círculos nas cores vermelha, amarela e verde, e cada círculo indica, respectivamente, ``pare'', ``atenção'' e ``siga''. A particularidade desses semáforos é que, em cada um deles, os círculos de cores amarela e verde têm a mesma área, enquanto o círculo vermelho tem o dobro dessa área.
+
+Considerando $r$ a medida dos raios dos círculos amarelo e verde e $R$ a medida do raio do círculo vermelho, a relação entre $r$ e $R$ pode ser expressa corretamente como
+
+\begin{enumerate}[label=\Alph*)]
+  \item $R=2r$.
+  \item $R=2\sqrt{r}$.
+  \item $R=r+\sqrt{2}$.
+  \item $R=\sqrt{2r}$.
+  \item $R=r\sqrt{2}$.
+\end{enumerate}
+\label{qe118}
+\end{blocoquestao}
+% ===== Questão 119 - [Poliedro/04/2018] - Questão 60 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q60/04/2018]}}\label{qs119}
+Na final de um campeonato de futebol, durante o intervalo do jogo, vai acontecer o \textit{show} de uma pequena banda. A apresentação ocorrerá em um palco circular que ocupa toda a área central do campo, conforme mostrado a seguir.
+
+\begin{center}
+  \includegraphics[width=0.4\linewidth]{figuras/Poliedro-04-2018-q60-enunciado.png}
+\end{center}
+
+Para mensurar o impacto do \textit{show} na qualidade do gramado, deve-se calcular o quanto a área a ser ocupada pelo palco representa em relação à área total do campo.
+
+Sabe-se que o campo possui dimensões 100 m e 72 m e que o círculo central possui diâmetro de 18 m. Sendo assim, considerando que $\pi = 3$, a área a ser ocupada pelo palco representa
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}03375\% da área total do campo.
+  \item 0{,}135\% da área total do campo.
+  \item 3{,}375\% da área total do campo.
+  \item 6{,}75\% da área total do campo.
+  \item 13{,}5\% da área total do campo.
+\end{enumerate}
+\label{qe119}
+\end{blocoquestao}
+% ===== Questão 120 - [SAS/04/2018] - Questão 158 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q158/04/2018]}}\label{qs120}
+O trovão é o efeito sonoro do raio. O intervalo de tempo percebido entre os momentos em que o raio é visto e ouvido é resultado da diferença entre as velocidades da luz e do som. Com base nessa diferença, é possível estimar a distância entre o local onde o raio ocorreu e o ponto onde seu barulho foi escutado. Para isso, utiliza-se a velocidade do som como 340 m/s.
+
+Uma pessoa avistou um raio e contou três segundos e meio até que escutasse o trovão. Em seguida, avistou outro raio no sentido diametralmente oposto ao primeiro e contou cinco segundos e quatro décimos de segundo até ouvir o trovão.
+
+Considere 3 como aproximação para $\pi$.
+
+Sendo circular a nuvem de chuva e considerando que os raios ocorreram em sua extremidade, pode-se estimar que a área da cidade coberta pela chuva está entre
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0 e 1 km$^2$.
+  \item 1 e 2 km$^2$.
+  \item 4 e 5 km$^2$.
+  \item 6 e 7 km$^2$.
+  \item 10 e 11 km$^2$.
+\end{enumerate}
+\label{qe120}
+\end{blocoquestao}
+% ===== Questão 121 - [SAS/01/2017] - Questão 157 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q157/01/2017]}}\label{qs121}
+A economia brasileira é responsável por 3{,}15\% do PIB nominal global, liderado por Estados Unidos (23{,}32\%) e China (13{,}9\%). Isso pode ser visualizado em um diagrama publicado pelo HowMuch.net, um \textit{site} de informações de custos.
+
+\begin{center}
+  \includegraphics[width=0.55\linewidth]{figuras/SAS-01-2017-q157-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize CALEIRO, João Pedro. Veja toda a economia global em um diagrama. \textit{Exame}. Disponível em: http://exame.abril.com.br. Acesso em: 9 set. 2016 (adaptado).\end{flushright}
+
+Utilize 3{,}14 como aproximação para $\pi$.
+
+Considerando que o diagrama anterior representa um círculo de raio 10 cm, a área desse diagrama que corresponde à participação brasileira no PIB mundial é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 9{,}891 mm$^2$.
+  \item 314 mm$^2$.
+  \item 989{,}1 mm$^2$.
+  \item 98,910 mm$^2$.
+  \item 31,400 mm$^2$.
+\end{enumerate}
+\label{qe121}
+\end{blocoquestao}
+% ===== Questão 122 - [SAS/01/2017] - Questão 166 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q166/01/2017]}}\label{qs122}
+Um pasto de formato circular plano com raio de 7 m demora cinco horas para ser totalmente limpo por uma máquina.
+
+Quantas horas essa mesma máquina levará para limpar outro pasto com o mesmo formato do primeiro, mas com 14 m de raio?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10
+  \item 20
+  \item 70
+  \item 100
+  \item 140
+\end{enumerate}
+\label{qe122}
+\end{blocoquestao}
+% ===== Questão 123 - [SAS/02/2017] - Questão 113 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q113/02/2017]}}\label{qs123}
+A imagem a seguir representa um ralo de banheiro com formato circular, feito em aço inox. Nesse ralo, existem 8 fileiras com 5 furos circulares cada uma. Cada furo menor tem metade do diâmetro do furo imediatamente maior, e o pequeno círculo central, comum a todas as fileiras, tem 2 mm de diâmetro. Em cada fileira, os furos estão separados por 7 mm.
+
+\begin{center}
+  \includegraphics[width=0.33\linewidth]{figuras/SAS-02-2017-q113-enunciado.png}
+\end{center}
+
+Considerando que cada círculo maior está a 11 mm da borda do ralo, a quantidade de aço usada para fabricá-lo é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item $2\,721\pi$ mm$^2$.
+  \item $7\,279\pi$ mm$^2$.
+  \item $7\,480\pi$ mm$^2$.
+  \item $8\,636\pi$ mm$^2$.
+  \item $9\,659\pi$ mm$^2$.
+\end{enumerate}
+\label{qe123}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Área do Círculo e Setor Circular}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & B & 2 & C & 3 & C & 4 & E & 5 & C \\ \cline{1-10}
+6 & B & 7 & D & 8 & C & 9 & B & 10 & E \\ \cline{1-10}
+11 & A & 12 & C & 13 & C & 14 & C & 15 & B \\ \cline{1-10}
+16 & D & 17 & D & 18 & C & 19 & C & 20 & D \\ \cline{1-10}
+21 & E & 22 & E & 23 & C & 24 & C & 25 & B \\ \cline{1-10}
+26 & A & 27 & B & 28 & A & 29 & D & 30 & C \\ \cline{1-10}
+31 & C & 32 & B & 33 & C & 34 & E & 35 & A \\ \cline{1-10}
+36 & E & 37 & A & 38 & C & 39 & C & 40 & C \\ \cline{1-10}
+41 & D & 42 & B & 43 & A & 44 & C & 45 & D \\ \cline{1-10}
+46 & B & 47 & D & 48 & D & 49 & A & 50 & B \\ \cline{1-10}
+51 & A & 52 & E & 53 & A & 54 & D & 55 & D \\ \cline{1-10}
+56 & E & 57 & B & 58 & D & 59 & B & 60 & B \\ \cline{1-10}
+61 & E & 62 & C & 63 & A & 64 & C & 65 & C \\ \cline{1-10}
+66 & C & 67 & D & 68 & B & 69 & D & 70 & E \\ \cline{1-10}
+71 & E & 72 & D & 73 & C & 74 & A & 75 & C \\ \cline{1-10}
+76 & C & 77 & B & 78 & C & 79 & D & 80 & D \\ \cline{1-10}
+81 & D & 82 & B & 83 & C & 84 & D & 85 & E \\ \cline{1-10}
+86 & A & 87 & E & 88 & D & 89 & C & 90 & E \\ \cline{1-10}
+91 & B & 92 & C & 93 & C & 94 & A & 95 & C \\ \cline{1-10}
+96 & C & 97 & A & 98 & C & 99 & E & 100 & C \\ \cline{1-10}
+101 & A & 102 & E & 103 & B & 104 & C & 105 & E \\ \cline{1-10}
+106 & C & 107 & B & 108 & C & 109 & D & 110 & D \\ \cline{1-10}
+111 & E & 112 & D & 113 & C & 114 & B & 115 & A \\ \cline{1-10}
+116 & B & 117 & B & 118 & E & 119 & C & 120 & D \\ \cline{1-10}
+121 & C & 122 & B & 123 & B \\ \cline{1-6}
+\end{longtable}
+
+
+\end{document}

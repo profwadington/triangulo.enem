@@ -1,0 +1,2302 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{noto}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Polígonos Regulares - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Bernoulli/03/2026] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q142/03/2026]}}\label{qs1}
+Para realizar uma apresentação musical em uma praça, uma banda pretende montar um palco no formato de um polígono regular. Para despertar a curiosidade do público, os organizadores não revelaram o formato completo do palco. Em uma postagem nas redes sociais, foi divulgada apenas uma parte do projeto, mostrando dois lados consecutivos do palco, ambos com 5 metros de comprimento, e o ângulo interno formado entre eles.
+
+\begin{center}
+  \includegraphics[width=9.9cm]{figuras/Bernoulli-03-2026-q142-enunciado.png}
+\end{center}
+
+O perímetro desse palco, em metro, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10.
+  \item 60.
+  \item 75.
+  \item 140.
+  \item 150.
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [Bernoulli/04/2026] - Questão 147 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q147/04/2026]}}\label{qs2}
+Em 2019, o Instituto Inhotim, um dos maiores museus de arte contemporânea a céu aberto do mundo, localizado em Minas Gerais, inaugurou a obra que a própria instituição descreve como a maior já realizada por Robert Irwin, instalada de forma permanente em uma área do parque e apresentada na figura 1.
+
+Um museu interessado em construir uma obra semelhante a essa, de teto plano e um painel de vidro estrelado, precisa configurar uma máquina de corte industrial para fabricar as peças que compõem o polígono regular de oito lados visível na vista superior da obra, ilustrado na Figura 2, na qual algumas medidas de ângulo estão indicadas.
+
+\begin{center}
+  \includegraphics[width=9.6cm]{figuras/Bernoulli-04-2026-q147-enunciado1.png}
+\end{center}
+
+\begin{center}
+  \includegraphics[width=6.2cm]{figuras/Bernoulli-04-2026-q147-enunciado2.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https://revistacontinente.com.br/. Acesso em: 9 mar. 2026 (adaptado).\end{flushright}
+
+Para garantir o encaixe do polígono estrelado, é fundamental que o ângulo $\beta$ formado entre duas chapas triangulares consecutivas seja ajustado com precisão na máquina de corte.
+
+Nessas condições, o ângulo $\beta$ que deve ser configurado na máquina de corte corresponde a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 15°.
+  \item 20°.
+  \item 45°.
+  \item 60°.
+  \item 75°.
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+
+% ===== Questão 3 - [Bernoulli/08/2026] - Questão 146 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q146/08/2026]}}\label{qs3}
+Em uma fábrica de tubos metálicos, além dos tubos redondos, também são produzidos tubos com perfil de polígono regular, etiquetados com cores distintas de acordo com a quantidade de lados, conforme apresentado na tabela a seguir:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+\textbf{Cor} & \textbf{Amarelo} & \textbf{Roxo} & \textbf{Preto} & \textbf{Verde} & \textbf{Laranja} & \textbf{Branco} \\ \hline
+\textbf{Quantidade de lados} & 3 & 4 & 5 & 6 & 8 & 9 \\ \hline
+\end{tabular}
+\end{center}
+
+Para a conferência das medidas dos ângulos internos, o responsável pela qualidade seleciona três tubos de cada cor e trava o transferidor naquela medida, enviando para retrabalho os tubos que não estejam conforme o solicitado. Após conferir um lote, ele parte para o próximo, na ordem crescente do número de lados. Sabe-se que, antes de sair para o intervalo, ele travou a medida do transferidor em um ângulo 15° maior do que a medida anterior, a fim de agilizar a conferência do próximo lote quando regressasse.
+
+A cor do primeiro lote de tubos a ser conferido após o intervalo é
+
+\begin{enumerate}[label=\Alph*)]
+  \item roxa.
+  \item preta.
+  \item verde.
+  \item laranja.
+  \item branca.
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+
+% ===== Questão 4 - [Poliedro/01/2026] - Questão 169 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q169/01/2026]}}\label{qs4}
+A imagem a seguir mostra um par de brincos formados por aros poligonais regulares com oito lados cada.
+
+\begin{center}
+  \includegraphics[width=7.5cm]{figuras/Poliedro-01-2026-q169-enunciado.png}
+\end{center}
+
+Um ourives pretende fabricar um par de brincos semelhante ao da imagem, porém com aros no formato de eneágonos regulares. Depois de pesquisar sobre as características das formas geométricas regulares, ele verificou que os ângulos internos dos aros poligonais utilizados nos brincos da imagem têm determinada medida e que, para confeccionar o par de brincos pretendido, será necessário alterar essa medida.
+
+Nessas condições, em relação às peças mostradas na imagem, a medida do ângulo interno dos aros poligonais do novo par de brincos fabricado pelo ourives deverá ser
+
+\begin{enumerate}[label=\Alph*)]
+  \item exatamente 5° maior.
+  \item exatamente 5° menor.
+  \item exatamente 2{,}5° maior.
+  \item aproximadamente 6{,}5° maior.
+  \item aproximadamente 6{,}5° menor.
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+
+% ===== Questão 5 - [Poliedro/02/2026] - Questão 175 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q175/02/2026]}}\label{qs5}
+Lançado em dezembro de 2021, o Telescópio Espacial James Webb (JWST, na sigla em inglês) utiliza quatro espelhos minuciosamente alinhados para captar imagens distantes do Universo. O maior desses espelhos, conhecido como espelho primário, é tão grande que, para ser transportado no foguete que conduziu o JWST ao espaço, foi projetado na forma de uma estrutura dobrável, composta de 18 partes com formato de hexágonos regulares congruentes (Figura 1). Cada uma dessas partes hexagonais tem 1{,}32 m de distância entre lados opostos (Figura 2).
+
+\begin{center}
+  \includegraphics[width=4.7cm]{figuras/Poliedro-02-2026-q175-enunciado.png}
+\end{center}
+
+Adote 1{,}7 como aproximação para $\sqrt{3}$ e considere que a estrutura formada pela composição dos hexágonos é plana.
+
+O perímetro externo, em metro, do espelho primário do telescópio James Webb é um valor situado no intervalo de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 11 a 15.
+  \item 16 a 20.
+  \item 21 a 25.
+  \item 26 a 30.
+  \item 31 a 35.
+\end{enumerate}
+\label{qe5}
+\end{blocoquestao}
+
+% ===== Questão 6 - [Somos/01/2026] - Questão 137 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q137/01/2026]}}\label{qs6}
+Em um quintal em formato de pentágono regular, um morador instala um gramado em formato de decágono equilátero, cujos vértices não adjacentes coincidem com os vértices do pentágono conforme ilustra a imagem.
+
+\begin{center}
+  \includegraphics[width=5.7cm]{figuras/Somos-01-2026-q137-enunciado.png}
+\end{center}
+
+Os perímetros do gramado decagonal e do quintal pentagonal são de, respectivamente, 40 centímetros e $20\sqrt{3}$ centímetros.
+
+A medida do ângulo $\beta$ entre dois limites do gramado é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{\pi}{6}$.
+  \item $\dfrac{\pi}{3}$.
+  \item $\dfrac{2\pi}{3}$.
+  \item $\dfrac{3\pi}{4}$.
+  \item $\dfrac{5\pi}{3}$.
+\end{enumerate}
+\label{qe6}
+\end{blocoquestao}
+
+% ===== Questão 7 - [Somos/04/2026] - Questão 156 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q156/04/2026]}}\label{qs7}
+Os donos de um clube decidiram reformar a pista de dança de seu estabelecimento e, para isso, trocarão todo o assoalho de madeira por um mosaico de azulejos. A pista tem dois andares separados que serão preenchidos por ladrilhos de formatos diferentes, mas com um único tipo de azulejo em cada um deles.
+
+Uma exigência dos donos é que os ladrilhos de cada andar tenham um encaixe perfeito entre si, isto é, que não haja espaços vazios nas junções entre eles.
+
+Pesquisando em diferentes lojas de construção, encontraram disponíveis azulejos nas formas dos seguintes polígonos regulares: quadrados, pentágonos, hexágonos e octógonos.
+
+Na situação descrita, os donos do clube devem optar pelo uso de azulejos nos formatos de
+
+\begin{enumerate}[label=\Alph*)]
+  \item quadrados e pentágonos.
+  \item quadrados e hexágonos.
+  \item quadrados e octógonos.
+  \item pentágonos e octógonos.
+  \item hexágonos e octógonos.
+\end{enumerate}
+\label{qe7}
+\end{blocoquestao}
+
+% ===== Questão 8 - [SAS/03/2026] - Questão 149 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q149/03/2026]}}\label{qs8}
+O monumento mais antigo da Piazza del Duomo está bem na frente da fachada da Catedral de Florença, é o Batistério de San Giovanni.
+
+A cúpula interna do Batistério tem oito faixas, que são cobertas por um mosaico em um fundo dourado. Todo o trabalho de decoração da cúpula foi longo e árduo e durou de 1270 até o início de 1300, contando com artistas importantes locais, como Cimabue, Coppo di Marcovaldo e Meliore.
+
+\begin{center}
+  \includegraphics[width=10.8cm]{figuras/SAS-03-2026-q149-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https://passeiosnatoscana.com. Acesso em: 5 dez. 2025 (adaptado).\end{flushright}
+
+Ao observar a forma geométrica central da cúpula interna, que se repete de modo concêntrico em diferentes níveis, identifica-se um polígono que caracteriza a base dessa estrutura arquitetônica.
+
+Que polígono é esse?
+
+\begin{enumerate}[label=\Alph*)]
+  \item Pentágono.
+  \item Hexágono.
+  \item Heptágono.
+  \item Octógono.
+  \item Decágono.
+\end{enumerate}
+\label{qe8}
+\end{blocoquestao}
+
+% ===== Questão 9 - [SAS/04/2026] - Questão 156 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q156/04/2026]}}\label{qs9}
+Uma das provas de uma gincana consiste na travessia de um túnel cuja entrada possui a forma de um polígono regular. Nessa entrada, fios tensionados foram dispostos de modo a conectar dois vértices não consecutivos do polígono, interceptando sua região interna.
+
+A fim de assegurar o grau de complexidade pretendido para a prova, estabeleceu-se que o emaranhado de fios na entrada deve conter, no mínimo, 44 fios distintos.
+
+Sob tais condições, o número mínimo de vértices do polígono que dá forma à entrada do túnel deve ser igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 8.
+  \item 9.
+  \item 10.
+  \item 11.
+  \item 12.
+\end{enumerate}
+\label{qe9}
+\end{blocoquestao}
+
+% ===== Questão 10 - [Bernoulli/00/2025] - Questão 141 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q141/00/2025]}}\label{qs10}
+No jogo de tabuleiro Cerco de Paris, os personagens são representados por figuras geométricas planas e regulares, conforme apresentado a seguir:
+
+\begin{center}
+  \includegraphics[width=11.3cm]{figuras/Bernoulli-00-2025-q141-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://ludosofia.com.br\textgreater{}. Acesso em: 9 ago. 2022.\end{flushright}
+
+Em uma atividade interdisciplinar, os alunos foram convidados a construir essas figuras usando instrumentos de desenho geométrico como régua, compasso e transferidor. Sabe-se que a peça de um dos personagens apresentados tem o ângulo interno igual a 108°.
+
+Qual é o personagem em questão?
+
+\begin{enumerate}[label=\Alph*)]
+  \item Capitão.
+  \item Coronel.
+  \item General.
+  \item Soldado.
+  \item Tenente.
+\end{enumerate}
+\label{qe10}
+\end{blocoquestao}
+
+% ===== Questão 11 - [Bernoulli/04/2025] - Questão 154 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q154/04/2025]}}\label{qs11}
+No alto de um prédio de base quadrada será instalado um heliporto, no formato circular. Visando distribuir a carga de apoio, a borda do heliporto deve ser construída sobre três pilares igualmente espaçados, formando um triângulo equilátero com 12 metros de lado, tal como esboçado na figura a seguir (fora de escala). Além disso, para segurança dos usuários, deve haver uma distância mínima de 20 metros entre a circunferência externa e as laterais do prédio.
+
+\begin{center}
+  \includegraphics[width=6.9cm]{figuras/Bernoulli-04-2025-q154-enunciado.png}
+\end{center}
+
+Considerando $\sqrt{3} = 1{,}7$, e sendo atendidas as especificações citadas, estima-se que a base do prédio seja um quadrado cujos lados, em metro, medem
+
+\begin{enumerate}[label=\Alph*)]
+  \item 18{,}8.
+  \item 26{,}8.
+  \item 33{,}6.
+  \item 46{,}8.
+  \item 53{,}6.
+\end{enumerate}
+\label{qe11}
+\end{blocoquestao}
+
+% ===== Questão 12 - [Bernoulli/04/2025] - Questão 159 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q159/04/2025]}}\label{qs12}
+Em um torneio de robótica competem equipes iniciantes, intermediárias e avançadas. As tarefas no nível iniciante consistem em atividades básicas de montagem e programação. Em uma dessas tarefas, as equipes têm a missão de programar um robô para executar um trajeto poligonal no menor tempo possível. Nesse trajeto, o robô deve seguir os seguintes passos:
+
+I. Percorrer, em linha reta, uma distância de 3 dm;
+
+II. Parar;
+
+III. Girar 60° no sentido anti-horário.
+
+O robô deverá, então, repetir os passos I, II e III até que retorne ao ponto de partida inicial.
+
+A distância total, em decímetro, que o robô percorrerá nesse trajeto é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3.
+  \item 6.
+  \item 9.
+  \item 12.
+  \item 18.
+\end{enumerate}
+\label{qe12}
+\end{blocoquestao}
+
+% ===== Questão 13 - [Bernoulli/05/2025] - Questão 136 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q136/05/2025]}}\label{qs13}
+Uma vidraça poligonal será montada a partir de um mosaico de peças triangulares idênticas. Sabe-se que cada uma dessas peças tem o formato de um triângulo isósceles cujos ângulos da base medem 75°. Uma possível montagem desse mosaico se dá pela justaposição dos lados congruentes das peças, tal como mostra a figura a seguir. Nela, as linhas tracejadas representam a continuidade da montagem, na intenção de se obter um polígono regular para formar essa vidraça.
+
+\begin{center}
+  \includegraphics[width=8.5cm]{figuras/Bernoulli-05-2025-q136-enunciado.png}
+\end{center}
+
+De acordo com as informações apresentadas, a vidraça, quando completa, assumirá a forma de um
+
+\begin{enumerate}[label=\Alph*)]
+  \item pentágono.
+  \item hexágono.
+  \item heptágono.
+  \item eneágono.
+  \item dodecágono.
+\end{enumerate}
+\label{qe13}
+\end{blocoquestao}
+
+% ===== Questão 14 - [Bernoulli/05/2025] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q150/05/2025]}}\label{qs14}
+Durante o período de treinamento, um técnico recém-contratado por uma empresa de comunicação tem a função de vistoriar certa quantidade de antenas em uma cidade. Finalizado o período de treinamento, a quantidade de antenas é aumentada. No mapa afixado na sede da empresa, as antenas a serem vistoriadas são identificadas por pontos que, unidos por segmentos retilíneos, formam os polígonos convexos que identificam as regiões $P_{1}$ e $P_{2}$. O polígono $P_{1}$ se refere às antenas vistoriadas durante o período de treinamento, enquanto o polígono $P_{2}$ é referente ao conjunto total de antenas a serem vistoriadas com a efetivação. Nesse mapa existe uma linha unindo duas antenas distintas formando uma rota, de modo que, de acordo com o sistema, cada técnico recebe uma rota de vistoria com as duas antenas a serem vistoriadas em determinada oportunidade. Sabe-se que, após o período de treinamento, a quantidade de antenas é 7 a mais do que a quantidade de antenas do período de treinamento, enquanto a quantidade de rotas a serem visitadas aumentou em 77. Quantas antenas ao todo estarão disponíveis para serem vistoriadas por esse técnico após a fase de treinamento?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 11
+  \item 14
+  \item 15
+  \item 21
+  \item 23
+\end{enumerate}
+\label{qe14}
+\end{blocoquestao}
+
+% ===== Questão 15 - [Bernoulli/06/2025] - Questão 137 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q137/06/2025]}}\label{qs15}
+Em um cofre de segurança, foram instalados sensores de presença de alta tecnologia. Os sensores foram dispostos de tal maneira que pudessem ser considerados como vértices de um polígono regular cujos ângulos internos medem o triplo dos ângulos externos. Quando em funcionamento, esses sensores ativam feixes retilíneos de luz infravermelha, que se conectam entre todos os pares de sensores que não sejam consecutivos, formando uma rede interna de feixes de luz simples e eficaz. Vale notar que, tomando dois sensores não consecutivos A e B, o feixe de luz de A para B é considerado como o mesmo feixe de luz de B para A.
+
+A quantidade de feixes de luz emitidos por essa rede de sensores é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 8.
+  \item 9.
+  \item 15.
+  \item 20.
+  \item 45.
+\end{enumerate}
+\label{qe15}
+\end{blocoquestao}
+
+% ===== Questão 16 - [Bernoulli/06/2025] - Questão 171 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q171/06/2025]}}\label{qs16}
+Em uma aula de arte com dobraduras de papel, os alunos devem formar um envelope de medidas 148{,}5 $\times$ 61{,}5 mm a partir de uma folha A4 (297 $\times$ 210 mm). Para ajudar os alunos a seguirem as instruções corretamente, uma imagem com a folha de papel aberta com todas as dobras foi projetada no quadro. Cauã conseguiu seguir apenas os passos referentes à primeira e à segunda dobra, descritos a seguir:
+
+\begin{itemize}
+  \item Com a folha disposta na posição de paisagem (horizontal), dobre-a ao meio juntando as extremidades com precisão;
+  \item Gire o papel dobrado em 90°, de modo a manter as pontas soltas para baixo;
+  \item Pegue a borda superior direita da folha e dobre de modo a trazê-la paralelamente à borda inferior do papel, trazendo o ponto M ao ponto P.
+\end{itemize}
+
+A imagem a seguir mostra a marca, com traços contínuos, que a primeira e a segunda dobra fazem e, com traços pontilhados, as demais marcas.
+
+\begin{center}
+  \includegraphics[width=8.3cm]{figuras/Bernoulli-06-2025-q171-enunciado.png}
+\end{center}
+
+Considerando as dobras realizadas por Cauã, tomando o papel dobrado como um todo, é formada uma figura de
+
+\begin{enumerate}[label=\Alph*)]
+  \item triângulo acutângulo.
+  \item triângulo equilátero.
+  \item trapézio retângulo.
+  \item retângulo.
+  \item losango.
+\end{enumerate}
+\label{qe16}
+\end{blocoquestao}
+
+% ===== Questão 17 - [Bernoulli/07/2025] - Questão 154 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q154/07/2025]}}\label{qs17}
+O Telescópio Espacial Webb (WST, de Webb Space Telescope) possui um espelho segmentado, inscrito em uma circunferência de 6{,}5 metros de diâmetro. Esse espelho é formado por segmentos feitos do metal berílio, cobertos por uma fina camada de ouro.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}http://lilith.fisica.ufmg.br\textgreater{}. Acesso em: 18 abr. 2023 (Adaptação).\end{flushright}
+
+Em um projeto interdisciplinar, os alunos do 3º ano de uma escola foram convidados a estimar o perímetro de um espelho único, em formato hexagonal regular, que pode ser inscrito em uma circunferência com o mesmo diâmetro do Telescópio Espacial Webb. As respostas dadas por cinco grupos de alunos foram as seguintes:
+
+\begin{center}
+{\small\setlength{\tabcolsep}{3pt}\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+\hline
+\textbf{Grupo} & \textbf{I} & \textbf{II} & \textbf{III} & \textbf{IV} & \textbf{V} \\ \hline
+Perímetro do hexágono (m) & Entre 18 e 20 & Entre 20 e 22 & Entre 22 e 26 & Entre 26 e 30 & Entre 30 e 34 \\ \hline
+\end{tabularx}}
+\end{center}
+
+Com base nas informações apresentadas, o grupo que apresentou o intervalo mais adequado para o perímetro do espelho foi o
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe17}
+\end{blocoquestao}
+
+% ===== Questão 18 - [Bernoulli/07/2025] - Questão 176 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q176/07/2025]}}\label{qs18}
+No ano de 2017, o Reino Unido lançou um novo formato para a moeda de 1 libra esterlina. O Ministério das Finanças do Reino Unido afirmou que a nova moeda é “a mais segura do gênero no mundo”, o que torna mais fácil evitar falsificações. A moeda dodecagonal regular traz a primeira mudança em sua forma desde sua introdução em 1983. A imagem a seguir apresenta uma versão de 2023 dessa moeda com a imagem do Rei Charles III:
+
+\begin{center}
+  \includegraphics[width=10.3cm]{figuras/Bernoulli-07-2025-q176-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://economia.uol.com.br/\textgreater{}. Acesso em: 20 maio 2025 (Adaptação).\end{flushright}
+
+Caso um dos testes usados para verificar a autenticidade da moeda fosse a medição de um dos ângulos internos, a medida de referência desse ângulo seria igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 15°.
+  \item 30°.
+  \item 144°.
+  \item 150°.
+  \item 162°.
+\end{enumerate}
+\label{qe18}
+\end{blocoquestao}
+
+% ===== Questão 19 - [Bernoulli/08/2025] - Questão 149 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q149/08/2025]}}\label{qs19}
+O uso de lápis poligonais, ou seja, com o corpo em formato de prisma e seção transversal dada por um polígono regular, facilita a pegada, quando comparado aos lápis do tipo cilíndrico, e auxilia na acessibilidade e no processo de alfabetização. Uma empresa fabricante de lápis desenvolveu modelos em três formatos de lápis poligonais distintos, como apresentado na tabela a seguir:
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Modelo de lápis} & \textbf{Comprimento do lado do polígono} \\ \hline
+Triangular & 8 mm \\ \hline
+Quadrangular & 6 mm \\ \hline
+Hexagonal & 4 mm \\ \hline
+\end{tabular}
+\end{center}
+
+Com o intuito de economizar material durante a fabricação dos lápis, o responsável pela área solicitou que fosse priorizado o modelo com a menor área de seção transversal entre os apresentados.
+
+O modelo a ser escolhido como prioridade é o
+
+\begin{enumerate}[label=\Alph*)]
+  \item triangular, pois sua área é de $4\sqrt{3}$ mm$^{2}$.
+  \item triangular, pois sua área é de $16\sqrt{3}$ mm$^{2}$.
+  \item quadrangular, pois sua área é de 36 mm$^{2}$.
+  \item hexagonal, pois sua área é de 24 mm$^{2}$.
+  \item hexagonal, pois sua área é de $24\sqrt{3}$ mm$^{2}$.
+\end{enumerate}
+\label{qe19}
+\end{blocoquestao}
+
+% ===== Questão 20 - [Evolucional/07/2025] - Questão 146 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q146/07/2025]}}\label{qs20}
+A prefeitura de uma cidade planeja revitalizar uma praça circular de 18 metros de diâmetro, transformando-a em um ponto turístico e de lazer. Como parte do projeto arquitetônico, será construída uma pista de caminhada com 3 m de largura, de formato hexagonal regular, circunscrito à praça.
+
+A empreiteira responsável pela obra realizou o orçamento da pista com base na área total que ela terá, calculando, assim, o total de material necessário para sua construção.
+
+Considere 1{,}7 como aproximação para $\sqrt{3}$.
+
+A área total da pista calculada pela empreiteira, em metro quadrado, foi aproximadamente
+
+\begin{enumerate}[label=\Alph*)]
+  \item 184.
+  \item 214.
+  \item 245.
+  \item 275.
+  \item 324.
+\end{enumerate}
+\label{qe20}
+\end{blocoquestao}
+% ===== Questão 21 - [Evolucional/07/2025] - Questão 157 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q157/07/2025]}}\label{qs21}
+Um mesatenista deseja trocar sua raquete clássica por uma de formato hexagonal e montará seu novo instrumento. A montagem consiste em colar uma folha de borracha em cada um dos dois lados da área de contato da base de madeira da raquete. A base de madeira da nova raquete terá uma área de contato equivalente à área de um hexágono regular com 7 cm de lado. O mesatenista tem à disposição duas folhas de borracha em formato quadrangular, com 8{,}5 cm de lado, e deseja saber se a quantidade disponível será suficiente para cobrir a área de contato da raquete, maximizando o uso das borrachas.
+
+Considere 1{,}7 como aproximação para $\sqrt{3}$.
+
+A conclusão correta do mesatenista é que a quantidade de borracha disponível será
+
+\begin{enumerate}[label=\Alph*)]
+  \item suficiente, pois sobrará aproximadamente 4{,}5 cm$^2$ de borracha.
+  \item insuficiente, pois faltará aproximadamente 16{,}0 cm$^2$ de borracha.
+  \item suficiente, pois sobrará aproximadamente 46{,}5 cm$^2$ de borracha.
+  \item insuficiente, pois faltará aproximadamente 105{,}5 cm$^2$ de borracha.
+  \item insuficiente, pois faltará aproximadamente 135{,}0 cm$^2$ de borracha.
+\end{enumerate}
+\label{qe21}
+\end{blocoquestao}
+% ===== Questão 22 - [Poliedro/03/2025] - Questão 178 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q178/03/2025]}}\label{qs22}
+Um designer de joias recebeu uma encomenda para fazer um anel com pedras preciosas. Para projetar a lapidação da principal pedra do anel, o profissional fez o desenho mostrado a seguir, em que representou apenas três tipos de polígonos convexos (dois deles quadriláteros notáveis) e não regulares em diferentes posições no espaço.
+
+\begin{center}
+  \includegraphics[width=4.3cm]{figuras/Poliedro-03-2025-q178-enunciado.png}
+\end{center}
+
+Na superfície dessa pedra, é possível identificar apenas um polígono equiângulo e oito polígonos que podem ser classificados como isósceles.
+
+Quantas figuras geométricas planas de cada tipo formam, no desenho, a superfície da pedra projetada pelo designer?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1 quadrado, 2 triângulos e 4 trapézios.
+  \item 1 retângulo, 4 triângulos e 4 trapézios.
+  \item 1 retângulo, 2 triângulos e 2 trapézios.
+  \item 1 quadrado, 4 triângulos e 4 paralelogramos.
+  \item 1 retângulo, 4 triângulos e 4 paralelogramos.
+\end{enumerate}
+\label{qe22}
+\end{blocoquestao}
+
+% ===== Questão 23 - [Poliedro/01/2025] - Questão 168 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q168/01/2025]}}\label{qs23}
+O tangram clássico tem sete peças: dois triângulos grandes congruentes, um triângulo médio, dois triângulos pequenos congruentes, um quadrado e um paralelogramo. Com essas peças podem ser formadas diversas figuras, mas apenas algumas delas são polígonos convexos.
+
+Uma pessoa tem dois conjuntos de tangram iguais. Com um deles, ela montou a figura mostrada a seguir.
+
+\begin{center}
+  \includegraphics[width=5.0cm]{figuras/Poliedro-01-2025-q168-enunciado1.png}
+\end{center}
+
+Com o segundo tangram, essa pessoa pretende montar uma nova figura convexa que possa ser unida à primeira e, ainda assim, resultar em um polígono convexo composto de 14 peças. Para isso, ela analisou as possibilidades de montagem indicadas a seguir.
+
+Nessas condições, a pessoa deve utilizar o segundo tangram para fazer a montagem
+
+\begin{center}
+  \includegraphics[width=4.0cm]{figuras/Poliedro-01-2025-q168-enunciado2.png}
+\end{center}
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe23}
+\end{blocoquestao}
+
+% ===== Questão 24 - [Poliedro/01/2025] - Questão 170 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q170/01/2025]}}\label{qs24}
+A imagem a seguir mostra um nicho de parede de ferro e madeira cujo formato característico é definido por um polígono regular.
+
+\begin{center}
+  \includegraphics[width=7.6cm]{figuras/Poliedro-01-2025-q170-enunciado.png}
+\end{center}
+
+Com base na largura do nicho indicada na figura, pode-se concluir que a altura, em cm, desse objeto deve ser igual a:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 40
+  \item 30
+  \item $20\sqrt{3}$
+  \item $20\sqrt{2}$
+  \item $\dfrac{40\sqrt{3}}{3}$
+\end{enumerate}
+\label{qe24}
+\end{blocoquestao}
+
+% ===== Questão 25 - [Poliedro/02/2025] - Questão 139 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q139/02/2025]}}\label{qs25}
+Uma loja de doces vende uma de suas linhas de produtos em caixas com tampas em formato de pentágono regular. O perímetro de cada tampa pentagonal, cuja medida de um lado vale 0{,}25 m, deve ser revestido com fita de cetim, e a pessoa responsável pela compra desse material precisa calcular a quantidade de fita necessária para revestir uma encomenda de 50 caixas de doces. A quantidade mínima, em metro, de fita de cetim necessária para revestir as tampas de todas as caixas dessa encomenda é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12{,}5.
+  \item 50{,}0.
+  \item 62{,}5.
+  \item 75{,}0.
+  \item 87{,}5.
+\end{enumerate}
+\label{qe25}
+\end{blocoquestao}
+
+% ===== Questão 26 - [Bernoulli/04/2024] - Questão 158 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q158/04/2024]}}\label{qs26}
+O vidro traseiro de um determinado veículo tem o formato de um hexágono, no qual os segmentos AB e ED são paralelos e congruentes, como mostrado a seguir:
+
+\begin{center}
+  \includegraphics[width=15.2cm]{figuras/Bernoulli-04-2024-q158-enunciado.png}
+\end{center}
+
+Sabe-se que, sobre esse vidro, será feita a plotagem de um adesivo retangular, tendo as bases médias dos trapézios isósceles ABCF e EDCF como dois dos lados.
+
+Com base nas informações dadas, a melhor representação desse adesivo aplicado é:
+
+% Alternativas em figura (A a E)
+\begin{center}
+\begin{tabular}{@{}l@{\hspace{6mm}}l@{\hspace{6mm}}l@{}}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-04-2024-q158-alternativaA.png}} &
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-04-2024-q158-alternativaB.png}} &
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-04-2024-q158-alternativaC.png}} \\[10pt]
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-04-2024-q158-alternativaD.png}} &
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=0.26\linewidth,height=4.6cm,keepaspectratio]{figuras/Bernoulli-04-2024-q158-alternativaE.png}}
+\end{tabular}
+\end{center}
+\label{qe26}
+\end{blocoquestao}
+
+% ===== Questão 27 - [Bernoulli/06/2024] - Questão 148 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q148/06/2024]}}\label{qs27}
+Uma peneira artesanal está sendo construída a partir de uma base de madeira, a qual tem o formato de um polígono regular de 30 lados. Uma estrutura de peneira, feita de linhas de plástico, é encaixada nessa base. Os lugares de encaixe de cada uma das linhas dessa peneira são exatamente os lugares de cada diagonal do polígono, como mostra a imagem a seguir, em que algumas dessas linhas de plástico já estão posicionadas:
+
+\begin{center}
+  \includegraphics[width=7.8cm]{figuras/Bernoulli-06-2024-q148-enunciado.png}
+\end{center}
+
+A quantidade de linhas de plástico que formarão essa peneira, quando estiver completa, será igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 405.
+  \item 420.
+  \item 450.
+  \item 810.
+  \item 840.
+\end{enumerate}
+\label{qe27}
+\end{blocoquestao}
+
+% ===== Questão 28 - [Poliedro/04/2024] - Questão 165 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q165/04/2024]}}\label{qs28}
+Uma empresa especializada em cortes de chapas de alumínio recebeu uma encomenda de placas com formato de octógono regular e medida dos lados igual a 10 cm. A equipe responsável pelo serviço preparou chapas quadradas de alumínio que, após a retirada de quatro cantos triangulares congruentes, resultarão no modelo de placa encomendado, como mostra a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=5.4cm]{figuras/Poliedro-04-2024-q165-enunciado.png}
+\end{center}
+
+Para a obtenção de uma placa octogonal dessa encomenda, cada chapa quadrada de alumínio sofrerá uma redução de sua área, em centímetro quadrado, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 200.
+  \item 170.
+  \item 100.
+  \item 50.
+  \item 25.
+\end{enumerate}
+\label{qe28}
+\end{blocoquestao}
+
+% ===== Questão 29 - [Poliedro/02/2024] - Questão 170 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q170/02/2024]}}\label{qs29}
+O distribuidor de cartas automático tem se tornado bastante popular entre os entusiastas de jogos de baralho. Esse pequeno aparelho facilita a distribuição das cartas em um jogo, pois basta colocar o baralho no dispositivo, informar o número de jogadores e o número de cartas por jogador para que o distribuidor comece a realizar, em torno de si mesmo, rotações de mesma angulação intercaladas pela ejeção das cartas (uma por vez). Como resultado, as cartas distribuídas são regularmente dispostas ao redor do aparelho, como mostra a imagem a seguir, em que é representada a distribuição de cartas para oito jogadores.
+
+\begin{center}
+  \includegraphics[width=8.8cm]{figuras/Poliedro-02-2024-q170-enunciado.png}
+\end{center}
+
+Com base nas informações do enunciado e de acordo com o destaque da imagem, qual é a medida do ângulo $\alpha$ formado sobre a mesa em que as cartas foram distribuídas?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 112{,}5°
+  \item 135{,}0°
+  \item 140{,}0°
+  \item 144{,}0°
+  \item 157{,}5°
+\end{enumerate}
+\label{qe29}
+\end{blocoquestao}
+
+% ===== Questão 30 - [Bernoulli/07/2024] - Questão 173 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q173/07/2024]}}\label{qs30}
+Um arquiteto, planejando a decoração de uma sala de jantar retangular de 8 metros de comprimento por 6 metros de largura, pretende colocar uma mesa no formato de um hexágono regular de modo que a área ocupada pela mesa seja a maior possível, desde que não ultrapasse 25\% da área da sala de jantar, por causa do restante do mobiliário que também deverá ser posicionado nesse cômodo. No mercado, esse arquiteto encontrou cinco modelos de mesas no formato desejado, com as medidas dos seus respectivos perímetros listadas na tabela a seguir:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Modelo} & \textbf{I} & \textbf{II} & \textbf{III} & \textbf{IV} & \textbf{V} \\ \hline
+Perímetro (m) & 6 & 9 & 12 & 15 & 18 \\ \hline
+\end{tabular}
+\end{center}
+
+De acordo com as especificações do arquiteto, e utilizando 1{,}7 como aproximação para o valor de $\sqrt{3}$, a mesa que deverá ser escolhida para a sala é a do modelo
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe30}
+\end{blocoquestao}
+
+% ===== Questão 31 - [Bernoulli/07/2024] - Questão 180 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q180/07/2024]}}\label{qs31}
+Os mosaicos são comumente utilizados como elementos decorativos e podem, por exemplo, proporcionar efeitos tridimensionais, como é o caso da figura a seguir, que apresenta um mosaico constituído por azulejos no formato de losango de três cores distintas:
+
+\begin{center}
+  \includegraphics[width=10.5cm]{figuras/Bernoulli-07-2024-q180-enunciado.png}
+\end{center}
+
+Nessa situação, a associação de três losangos de cores distintas passa a impressão de que se trata de um cubo. Porém, pode-se verificar que, na verdade, a figura formada é um polígono regular.
+
+Quanto mede o menor ângulo interno em cada um desses azulejos coloridos?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 15°
+  \item 30°
+  \item 45°
+  \item 60°
+  \item 75°
+\end{enumerate}
+\label{qe31}
+\end{blocoquestao}
+
+% ===== Questão 32 - [Somos/01/2024] - Questão 174 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q174/01/2024]}}\label{qs32}
+Um cubo mágico, também conhecido como cubo mágico de Rubik, ou apenas cubo Rubik, é um quebra-cabeça tridimensional que se tornou extremamente popular desde sua criação, na década de 1970. Apesar de receber o nome de cubo, existem variações do cubo mágico que não são formadas por cubos clássicos, como o cubo 3x3x3. Estas variações são conhecidas como “cubos mágicos modificados” ou “quebra-cabeças de Rubik modificados”.
+
+Observe a figura do cubo mágico abaixo.
+
+\begin{center}
+  \includegraphics[width=4.9cm]{figuras/Somos-01-2024-q174-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https://pixabay.com/pt/photos/cubo-m\%C3\%A1gico- jogos-de-paci\%C3\%AAncia-232278/. Acesso em: 22 set. 2023.\end{flushright}
+
+Em cada face desse cubo, identifica-se a representação de figuras geométricas planas coloridas.
+
+Essas figuras têm formato de
+
+\begin{enumerate}[label=\Alph*)]
+  \item triângulos.
+  \item quadriláteros.
+  \item pentágonos.
+  \item cubos.
+  \item prismas.
+\end{enumerate}
+\label{qe32}
+\end{blocoquestao}
+
+% ===== Questão 33 - [Somos/03/2024] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q150/03/2024]}}\label{qs33}
+Uma pessoa deseja pintar uma das paredes de um quarto com um grande hexágono regular, de modo que o hexágono caiba inteiramente na parede e cubra a maior área possível da parede. A parede é retangular, com altura de 3 metros e comprimento de 4 metros. Considere 1{,}7 como valor aproximado para $\sqrt{3}$.
+
+A área coberta pelo hexágono será, em metro quadrado, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3{,}83.
+  \item 6{,}80.
+  \item 7{,}65.
+  \item 13{,}60.
+  \item 15{,}30.
+\end{enumerate}
+\label{qe33}
+\end{blocoquestao}
+
+% ===== Questão 34 - [Somos/03/2024] - Questão 168 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q168/03/2024]}}\label{qs34}
+O claustro é uma parte da arquitetura de um mosteiro que consiste em quatro corredores que formam uma área com um jardim. Pensando em fazer uma maquete do claustro mostrado na imagem, um arquiteto iniciou um esboço a partir da figura geométrica formada pelos corredores que o delimitam.
+
+\begin{center}
+  \includegraphics[width=7.9cm]{figuras/Somos-03-2024-q168-enunciado.png}
+\end{center}
+
+O arquiteto iniciou o desenho a partir de um
+
+\begin{enumerate}[label=\Alph*)]
+  \item quadrilátero.
+  \item pentágono.
+  \item hexágono.
+  \item octógono.
+  \item triângulo.
+\end{enumerate}
+\label{qe34}
+\end{blocoquestao}
+
+% ===== Questão 35 - [Somos/05/2024] - Questão 175 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q175/05/2024]}}\label{qs35}
+Uma escola promoveu um passeio ciclístico para comemorar o Dia das Crianças. Nesse passeio, foi realizado um concurso no qual os alunos deveriam enfeitar as rodas da bicicleta usando figuras geométricas.
+
+Álvaro usou fita plástica e montou um retângulo inscrito em cada roda, com suas diagonais, e usando um único pedaço de fita de um vértice a outro, sem emendas, como mostra a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=6.9cm]{figuras/Somos-05-2024-q175-enunciado.png}
+\end{center}
+
+Pedro, usando a ideia do colega, fez o mesmo, só que inscrevendo na roda um hexágono regular com suas diagonais, também usando pedaços de fita plástica rígida. Para enfeitar cada roda de sua bicicleta, Pedro precisou de, no mínimo, quantos pedaços de fita plástica?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 9
+  \item 12
+  \item 14
+  \item 15
+  \item 24
+\end{enumerate}
+\label{qe35}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 36 - [Bernoulli/04/2023] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q142/04/2023]}}\label{qs36}
+Para enfeitar as rodas de sua bicicleta, uma pessoa marcou nove pontos, igualmente distribuídos sobre as extremidades do aro da roda, e fixou cordões coloridos desses pontos ao centro do aro e ligando um ponto ao outro, conforme a imagem a seguir.
+
+\begin{center}
+  \includegraphics[width=9.8cm]{figuras/Bernoulli-04-2023-q142-enunciado.png}
+\end{center}
+
+\begin{center}\textbf{cordões coloridos}\end{center}
+
+De acordo com as informações, o ângulo formado entre duas ligações consecutivas de cordões coloridos de um ponto marcado por essa pessoa ao centro do aro é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10{,}0°.
+  \item 20{,}0°.
+  \item 22{,}5°.
+  \item 40{,}0°.
+  \item 140{,}0°.
+\end{enumerate}
+\label{qe36}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 37 - [Bernoulli/04/2023] - Questão 159 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q159/04/2023]}}\label{qs37}
+Entre as placas de sinalização de trânsito, a placa “PARE” é uma das mais importantes. Essa placa tem o formato de um octógono regular e as suas dimensões dependem do local em que essa placa se encontra:
+
+\begin{itemize}
+  \item 60 cm $\times$ 60 cm – ambiente urbano (cidades) – Perímetro de 184 cm (aproximadamente);
+  \item 80 cm $\times$ 80 cm – rodovias por onde circulam veículos em altas velocidades – Perímetro de 244 cm (aproximadamente).
+\end{itemize}
+
+\begin{center}
+  \includegraphics[width=5.8cm]{figuras/Bernoulli-04-2023-q159-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.onixestruturas.com.br\textgreater{}. Acesso em: 1 mar. 2023 (Adaptação).\end{flushright}
+
+Sabe-se que as dimensões indicadas representam o comprimento e a largura dessas placas. Assim, cada placa de ambiente urbano e de rodovias pode ser dividida em 8 triângulos iguais de altura medindo, respectivamente, 30 cm e 40 cm. Adicionalmente, a área de um triângulo é dada pela metade do produto entre sua base e sua altura. Dessa maneira, a diferença entre as áreas das placas de rodovias e de ambiente urbano, em centímetro quadrado, é de, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1\,200.
+  \item 2\,120.
+  \item 2\,800.
+  \item 4\,240.
+  \item 8\,480.
+\end{enumerate}
+\label{qe37}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 38 - [Bernoulli/05/2023] - Questão 176 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q176/05/2023]}}\label{qs38}
+Um artista decidiu criar um mosaico com pedaços de azulejos cinza e brancos, como na figura a seguir, em que as peças cinza correspondem a polígonos regulares. Adicionalmente, nesse mosaico, H, G e D são colineares, bem como C, A e D.
+
+\begin{center}
+  \includegraphics[width=8.6cm]{figuras/Bernoulli-05-2023-q176-enunciado.png}
+\end{center}
+
+A diferença, em grau, entre os ângulos $A\hat{C}B$ e $D\hat{F}E$ é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0.
+  \item 6.
+  \item 12.
+  \item 15.
+  \item 30.
+\end{enumerate}
+\label{qe38}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 39 - [Bernoulli/06/2023] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q137/06/2023]}}\label{qs39}
+A logomarca na parte externa de uma determinada empresa é formada por um hexágono regular com 2 metros de lado, no qual está contido um triângulo equilátero, conforme a imagem a seguir:
+
+\begin{center}
+  \includegraphics[width=5.8cm]{figuras/Bernoulli-06-2023-q137-enunciado.png}
+\end{center}
+
+Sabe-se que, para a pintura dessa logomarca, serão utilizados dois tipos de tintas diferentes, sendo a tinta especial usada para o triângulo e a tinta comum usada para o restante da logomarca. A tabela a seguir apresenta o valor gasto para pintar 1 m$^{2}$ com cada uma das tintas indicadas:
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Tinta} & \textbf{Comum} & \textbf{Especial} \\ \hline
+Valor por m$^{2}$ & R\$ 10{,}00 & R\$ 30{,}00 \\ \hline
+\end{tabular}
+\end{center}
+
+Dessa maneira, considerando $\sqrt{3} \cong 1{,}7$, o valor total gasto na pintura dessa logomarca é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 136{,}00.
+  \item R\$ 153{,}00.
+  \item R\$ 160{,}00.
+  \item R\$ 204{,}00.
+  \item R\$ 272{,}00.
+\end{enumerate}
+\label{qe39}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 40 - [Bernoulli/07/2023] - Questão 143 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q143/07/2023]}}\label{qs40}
+A maioria das moedas utilizadas mundo afora possui o formato circular. No entanto, existem aquelas que não seguem esse padrão, tendo o formato de polígonos. Um exemplo é a moeda de 50 centavos de dólar australiano, que possui o formato de um dodecágono, conforme apresentado a seguir:
+
+\begin{center}
+  \includegraphics[width=5.6cm]{figuras/Bernoulli-07-2023-q143-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://colnect.com\textgreater{}. Acesso em: 3 jul. 2023.\end{flushright}
+
+Ao traçar as diagonais a partir de um dos vértices dessa moeda, a quantidade total de triângulos formados será igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 8.
+  \item 9.
+  \item 10.
+  \item 11.
+  \item 12.
+\end{enumerate}
+\label{qe40}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 41 - [Bernoulli/07/2023] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q168/07/2023]}}\label{qs41}
+O Baguá é um mapa com formato de um octógono regular, utilizado na cultura oriental para a organização de elementos de ambientes diversos, combinando cores e materiais de acordo com oito princípios.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.personare.com.br\textgreater{}. Acesso em: 11 ago. 2023 (Adaptação).\end{flushright}
+
+A imagem a seguir apresenta o esboço de um Baguá com os princípios indicados sobre cada lado do mapa:
+
+\begin{center}
+  \includegraphics[width=11.3cm]{figuras/Bernoulli-07-2023-q168-enunciado.png}
+\end{center}
+
+Para facilitar a visualização desses princípios, um decorador imprimiu um Baguá, como o indicado na imagem, com 15 cm de lado. Sabe-se que a distância entre dois lados paralelos é de, aproximadamente, 36 cm.
+
+A área desse Baguá é de, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1\,080 cm$^{2}$.
+  \item 1\,296 cm$^{2}$.
+  \item 2\,160 cm$^{2}$.
+  \item 3\,888 cm$^{2}$.
+  \item 4\,320 cm$^{2}$.
+\end{enumerate}
+\label{qe41}
+\end{blocoquestao}
+
+% ===== Questão 42 - [Poliedro/02/2023] - Questão 147 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q147/02/2023]}}\label{qs42}
+O dono de uma ótica especializada em óculos customizados recebeu a encomenda de uma armação de metal cujos aros devem ter o formato de um polígono regular de n lados. Como ele já tinha em seu estoque uma armação com características semelhantes às da encomenda, porém feita para lentes poligonais com n – 2 lados, ele decidiu reformar os aros da armação do estoque e, para isso, teve que aumentar o ângulo interno do vértice de cada aro em 9°.
+
+Com base nessas informações, o valor absoluto da diferença dos algarismos de n + n – 2 é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3.
+  \item 4.
+  \item 5.
+  \item 6.
+  \item 7.
+\end{enumerate}
+\label{qe42}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 43 - [Poliedro/02/2023] - Questão 153 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q153/02/2023]}}\label{qs43}
+A parte interna de um cabo de fibra óptica com seção transversal circular de centro O contém um material com seção transversal no formato do eneágono regular ABCDEFGHI, por onde as informações são transmitidas. Para reforçar a proteção contra impactos, o cabo foi inserido dentro de um conduíte, cuja seção transversal quadrilátera tangencia a seção transversal do cabo em quatro pontos, dentre os quais estão os vértices B e I do eneágono, como mostra a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=10.0cm]{figuras/Poliedro-02-2023-q153-enunciado.png}
+\end{center}
+
+Considere que o eneágono regular está inscrito na circunferência de centro O.
+
+Nessas condições, a medida do ângulo $B\hat{P}I$ vale
+
+\begin{enumerate}[label=\Alph*)]
+  \item 80°.
+  \item 90°.
+  \item 100°.
+  \item 108°.
+  \item 120°.
+\end{enumerate}
+\label{qe43}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 44 - [Poliedro/03/2023] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q142/03/2023]}}\label{qs44}
+O participante de um jogo on-line que consiste em criar um país para se governar precisa de uma bandeira para a sua nação. Assim, ele elaborou a figura a seguir, que ocupará a posição central da sua flâmula.
+
+\begin{center}
+  \includegraphics[width=4.2cm]{figuras/Poliedro-03-2023-q142-enunciado.png}
+\end{center}
+
+Para obter essa figura, o jogador desenhou, primeiramente, um hexágono regular de lado $\ell$ e, a partir dos vértices desse polígono, criou seis hexágonos regulares congruentes de lado $\dfrac{\ell}{3}$, os quais delimitam, na região interna da figura, a imagem de uma estrela de seis pontas. Nesses hexágonos menores, o vértice mais distante da estrela central corresponde ao vértice compartilhado com o primeiro hexágono desenhado.
+
+Nessas condições, a área total correspondente aos seis hexágonos que formam o contorno da estrela é, em função de $\ell$, igual a:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $2\ell^{2}\sqrt{3}$
+  \item $\dfrac{3\ell^{2}\sqrt{3}}{2}$
+  \item $\ell^{2}\sqrt{3}$
+  \item $\dfrac{\ell^{2}\sqrt{3}}{3}$
+  \item $\dfrac{\ell^{2}\sqrt{3}}{6}$
+\end{enumerate}
+\label{qe44}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 45 - [Somos/02/2023] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q168/02/2023]}}\label{qs45}
+Para revestir o piso de uma área de churrasco, serão utilizadas peças de cerâmica em formato de pentágonos regulares. A figura a seguir mostra como ficará um dos cantos dessa área.
+
+\begin{center}
+  \includegraphics[width=4.0cm]{figuras/Somos-02-2023-q168-enunciado.png}
+\end{center}
+
+A parte colorida de cinza, na figura, representa um dos recortes necessários para completar o revestimento. Para que as bases das peças pentagonais fiquem paralelas à parede 1, o recorte destacado deverá ter a forma de um triângulo retângulo com
+
+\begin{enumerate}[label=\Alph*)]
+  \item dois ângulos de 30º.
+  \item dois ângulos de 45º.
+  \item um ângulo de 18º e um de 72º.
+  \item um ângulo de 30º e um de 60º.
+  \item um ângulo de 36º e um de 54º.
+\end{enumerate}
+\label{qe45}
+\end{blocoquestao}
+
+% ===== Questão 46 - [SAS/02/2023] - Questão 165 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q165/02/2023]}}\label{qs46}
+A fim de mudar a aparência de determinado ambiente, uma pessoa aplicou um papel de parede autocolante em uma parede de 3 m de comprimento por 2{,}5 m de altura. Em seguida, instalou um espelho decorativo, formado por doze peças hexagonais regulares de 20 cm de lado, justapondo-as conforme indicado na figura a seguir.
+
+\begin{center}
+  \includegraphics[width=6.1cm]{figuras/SAS-02-2023-q165-enunciado.png}
+\end{center}
+
+Utilize 1{,}7 como aproximação para $\sqrt{3}$.
+
+Após a instalação do espelho, a área do papel de parede que ficou visível, em dm$^{2}$, passou a ser de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 750{,}0.
+  \item 739{,}8.
+  \item 627{,}6.
+  \item 244{,}8.
+  \item 122{,}4.
+\end{enumerate}
+\label{qe46}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 47 - [SAS/05/2023] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q179/05/2023]}}\label{qs47}
+Uma empresa de construção civil precisa revestir uma região retangular de 3 m de comprimento por 6{,}92 m de largura com azulejos de formato hexagonal regular, deixando uma região de grama entre eles, conforme a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=8.6cm]{figuras/SAS-05-2023-q179-enunciado.png}
+\end{center}
+
+Cada azulejo tem 10 cm de lado, e a razão entre a quantidade de grama e a de azulejo utilizadas no revestimento será de 1 para 3.
+
+Ao entrar em contato com cinco fornecedores, essa empresa recebeu as seguintes indicações.
+
+\begin{itemize}
+  \item Fornecedor I: 6 caixas de azulejo, cada uma contendo 100 peças.
+  \item Fornecedor II: 9 caixas de azulejo, cada uma contendo 90 peças.
+  \item Fornecedor III: 4 caixas de azulejo, cada uma contendo 55 peças.
+  \item Fornecedor IV: 5 caixas de azulejo, cada uma contendo 110 peças.
+  \item Fornecedor V: 4 caixas de azulejo, cada uma contendo 70 peças.
+\end{itemize}
+
+Considere 1{,}73 como aproximação para $\sqrt{3}$.
+
+Sabendo-se que a empresa deseja a menor sobra de material possível, ela deve seguir a indicação do fornecedor
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe47}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 48 - [Bernoulli/04/2022] - Questão 158 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q158/04/2022]}}\label{qs48}
+Um engenheiro foi contratado para criar o projeto de uma piscina cuja vista de cima será em formato de hexágono convexo. Nas especificações do contrato, foi pedido que três ângulos internos do hexágono tivessem medida de 90° cada um, e que os outros três ângulos internos fossem iguais. Para o engenheiro criar o projeto no modelo pedido, cada um dos ângulos não retos da vista de cima dessa piscina deve ser igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 120°.
+  \item 130°.
+  \item 140°.
+  \item 150°.
+  \item 160°.
+\end{enumerate}
+\label{qe48}
+\end{blocoquestao}
+
+% ===== Questão 49 - [Bernoulli/04/2022] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q168/04/2022]}}\label{qs49}
+Em uma atividade de Matemática, os alunos foram divididos em grupos para montarem diferentes polígonos regulares. Para isso, cada grupo recebeu uma quantidade de triângulos que deveriam ser postos lado a lado para formar o polígono que recebeu.
+
+Sabe-se que o grupo de Rafael ficou responsável pela representação de um hexágono regular, e o grupo montou, com seis triângulos iguais, a imagem a seguir:
+
+\begin{center}
+  \includegraphics[width=5.1cm]{figuras/Bernoulli-04-2022-q168-enunciado.png}
+\end{center}
+
+De acordo com a montagem feita pelo grupo de Rafael, a medida do ângulo x é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 30°.
+  \item 36°.
+  \item 45°.
+  \item 60°.
+  \item 72°.
+\end{enumerate}
+\label{qe49}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 50 - [Bernoulli/05/2022] - Questão 165 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q165/05/2022]}}\label{qs50}
+Para construir uma pipa, uma pessoa utilizou como molde um dodecágono convexo. Após recortar o tecido que seria utilizado na confecção da pipa no formato do polígono, ela irá utilizar varetas de bambu para a estrutura do objeto, tantas quantas forem as diagonais do polígono utilizado.
+
+Dessa maneira, a quantidade de varetas de bambu a serem utilizadas por essa pessoa para a confecção da pipa é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6.
+  \item 12.
+  \item 27.
+  \item 54.
+  \item 108.
+\end{enumerate}
+\label{qe50}
+\end{blocoquestao}
+
+% ===== Questão 51 - [Bernoulli/06/2022] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q145/06/2022]}}\label{qs51}
+Uma empresa fabrica pequenas sombrinhas para as danças de frevo, típicas de Pernambuco. Para essa confecção, a empresa usa um tecido apropriado que é cortado em formato de pentágono regular, conforme a imagem a seguir. Após o corte, o tecido é costurado na armação da sombrinha.
+
+\begin{center}
+  \includegraphics[width=6.5cm]{figuras/Bernoulli-06-2022-q145-enunciado.png}
+\end{center}
+
+Desse modo, considerando $\text{tg}(54°) \cong 1{,}4$, a área desse tecido usada na confecção de uma sombrinha é igual a:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{25}{28}$
+  \item $\dfrac{25}{14}$
+  \item $\dfrac{25}{7}$
+  \item $\dfrac{5}{28}$
+  \item $\dfrac{5}{14}$
+\end{enumerate}
+\label{qe51}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 52 - [Bernoulli/07/2022] - Questão 151 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q151/07/2022]}}\label{qs52}
+Uma loja vende caixas de presentes cuja base tem o formato de um hexágono regular de lado 20 cm. Para decorar a base de uma dessas caixas, um funcionário dessa loja usou uma fita cujo comprimento coincide com o dobro do apótema desse polígono, como mostra a imagem.
+
+\begin{center}
+  \includegraphics[width=4.5cm]{figuras/Bernoulli-07-2022-q151-enunciado.png}
+\end{center}
+
+O funcionário irá decorar uma nova caixa idêntica à anterior e com o mesmo comprimento de fita.
+
+Para não desperdiçar nenhum pedaço da fita, o funcionário calculou a medida exata que usará da fita, encontrando uma medida igual a:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{10\sqrt{2}}{3}$
+  \item $\dfrac{10\sqrt{3}}{3}$
+  \item $5\sqrt{3}$
+  \item $10\sqrt{3}$
+  \item $20\sqrt{3}$
+\end{enumerate}
+\label{qe52}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 53 - [Bernoulli/Extra/2022] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q136/Extra/2022]}}\label{qs53}
+O mosaico é um padrão de recobrimento de um plano envolvendo figuras planas, sem sobreposições das figuras ou espaços vazios. A figura a seguir mostra um mosaico formado por triângulos equiláteros e quadrados.
+
+\begin{center}
+  \includegraphics[width=8.8cm]{figuras/Bernoulli-Extra-2022-q136-enunciado.png}
+\end{center}
+
+A figura formada por esse mosaico é um polígono não convexo cuja medida do maior ângulo interno é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 60°.
+  \item 90°.
+  \item 120°.
+  \item 150°.
+  \item 210°.
+\end{enumerate}
+\label{qe53}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 54 - [Poliedro/01/2022] - Questão 141 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q141/01/2022]}}\label{qs54}
+A imagem mostra a bandeira de Israel, em cujo centro se destaca o símbolo conhecido como estrela de Davi.
+
+\begin{center}
+  \includegraphics[width=7.2cm]{figuras/Poliedro-01-2022-q141-enunciado.png}
+\end{center}
+
+Embora esse símbolo possa ser obtido por meio da sobreposição concêntrica de dois triângulos equiláteros congruentes, de modo que seus lados fiquem paralelos aos pares, outros polígonos convexos também podem ser observados nele.
+
+Além do triângulo, quais formas geométricas convexas podem ser observadas na estrela de Davi?
+
+\begin{enumerate}[label=\Alph*)]
+  \item Losango, pentágono irregular e heptágono regular.
+  \item Paralelogramo, pentágono regular e hexágono regular.
+  \item Losango, trapézio isósceles, pentágono irregular e hexágono regular.
+  \item Losango, trapézio isósceles, pentágono regular e hexágono irregular.
+  \item Paralelogramo, trapézio escaleno, pentágono irregular e hexágono regular.
+\end{enumerate}
+\label{qe54}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 55 - [Poliedro/01/2022] - Questão 157 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q157/01/2022]}}\label{qs55}
+De acordo com o Conselho Nacional de Trânsito, a placa “Parada obrigatória” (identificada pelo código R-1 no conjunto de sinais de regulamentação) é utilizada em locais em que os condutores devem obrigatoriamente parar os seus veículos antes de acessar ou cruzar a via/pista, devido ao potencial de risco de acidentes. Essa placa é a única com formato de octógono regular, o que facilita sua identificação de diferentes pontos de vista.
+
+Ao pesquisar uma placa R-1 para colocar em um dos cruzamentos de seu condomínio, um síndico percebeu que a identificação das dimensões da placa no site era basicamente 80 cm $\times$ 80 cm, o que ele considerou se tratar do comprimento horizontal e vertical da placa, conforme indicado na figura.
+
+\begin{center}
+  \includegraphics[width=5.2cm]{figuras/Poliedro-01-2022-q157-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}www.isinaliza.com/\textgreater{}.\end{flushright}
+
+Com base na consideração do síndico, a área, em cm$^{2}$, da placa pesquisada é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item $12\,800(\sqrt{2} - 1)$
+  \item $6\,400(3 - 2\sqrt{2})$
+  \item $3\,200(2\sqrt{2} - 1)$
+  \item $1\,600(2\sqrt{2} + 1)$
+  \item $640(\sqrt{2} - 1)$
+\end{enumerate}
+\label{qe55}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 56 - [Poliedro/04/2022] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q155/04/2022]}}\label{qs56}
+Um relógio de parede com formato de dodecágono regular tem um fundo que muda de cor de acordo com o horário, como mostram as figuras a seguir.
+
+\begin{center}
+  \includegraphics[width=0.4\linewidth]{figuras/Poliedro-04-2022-q155-enunciado.png}
+\end{center}
+
+Nesse relógio, quando os ponteiros estão sobrepostos, o fundo com formato de dodecágono fica preenchido com uma cor somente; porém, quando os ponteiros não estão sobrepostos, eles determinam a divisão desse mesmo fundo em dois polígonos preenchidos com cores distintas. Além disso, nesse segundo caso, com exceção do horário das 6h00 e das 18h00, os ponteiros formam sempre um polígono convexo e outro côncavo.
+
+Com base nessas informações, a soma das medidas dos ângulos internos do polígono convexo que aparece no fundo desse relógio às 19h00 é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 360°.
+  \item 540°.
+  \item 900°.
+  \item 1,260°.
+  \item 1,800°.
+\end{enumerate}
+\label{qe56}
+\end{blocoquestao}
+% ===== Questão 57 - [Somos/02/2022] - Questão 156 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q156/02/2022]}}\label{qs57}
+Um projeto arquitetônico prevê a construção de um condomínio formado por grandes terrenos em formato de hexágonos regulares de perímetro x metros. Cada um desses grandes terrenos será dividido em lotes menores, em formato de triângulos equiláteros, sendo todos de mesma área. A figura destaca um desses terrenos.
+
+\begin{center}
+  \includegraphics[width=5.4cm]{figuras/Somos-02-2022-q156-enunciado.png}
+\end{center}
+
+A área de cada um desses terrenos triangulares, em metro quadrado, é dada por
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{x^{2}\sqrt{3}}{144}$
+  \item $\dfrac{x^{2}\sqrt{2}}{144}$
+  \item $\dfrac{x^{2}\sqrt{3}}{24}$
+  \item $\dfrac{x^{2}\sqrt{3}}{4}$
+  \item $\dfrac{x^{2}\sqrt{2}}{4}$
+\end{enumerate}
+\label{qe57}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 58 - [Somos/05/2022] - Questão 152 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q152/05/2022]}}\label{qs58}
+Um painel no formato de um hexágono regular com lado L foi montado para um evento e, com o objetivo de dar sustentação, planeja-se colocar barras de ferro formando os segmentos AD, AE, BD, BE, e CF.
+
+\begin{center}
+  \includegraphics[width=5.5cm]{figuras/Somos-05-2022-q152-enunciado.png}
+\end{center}
+
+Qual é o comprimento total das barras de ferro que devem ser compradas para essa fixação?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $6L$
+  \item $10L$
+  \item $10L\dfrac{\sqrt{3}}{2}$
+  \item $2L\left(2+\dfrac{3\sqrt{3}}{2}\right)$
+  \item $2L(3+\sqrt{3})$
+\end{enumerate}
+\label{qe58}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 59 - [Somos/06/2022] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q163/06/2022]}}\label{qs59}
+Em um concurso de desenho, um competidor deve desenhar um hexágono regular usando apenas um lápis, uma borracha e um dos seguintes instrumentos:
+
+\begin{center}
+  \includegraphics[width=3.5cm]{figuras/Somos-06-2022-q163-enunciado.png}
+\end{center}
+
+Para realizar a tarefa, o candidato deverá utilizar o(a)
+
+\begin{enumerate}[label=\Alph*)]
+  \item régua T.
+  \item compasso.
+  \item esquadro 45º.
+  \item esquadro 30º e 60º.
+  \item régua não graduada.
+\end{enumerate}
+\label{qe59}
+\end{blocoquestao}
+
+% ===== Questão 60 - [Bernoulli/06/2021] - Questão 141 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q141/06/2021]}}\label{qs60}
+Um artista que faz pinturas em azulejos recebeu uma encomenda para pintar alguns azulejos conforme a imagem a seguir, em que, inicialmente, deveria pintar um octógono regular, em seguida, pintar oito quadrados, cada um com um dos lados em comum com o octógono, e finalizar ligando os vértices dos quadrados vizinhos de forma a gerar oito triângulos.
+
+\begin{center}
+  \includegraphics[width=7.5cm]{figuras/Bernoulli-06-2021-q141-enunciado.png}
+\end{center}
+
+Para que o desenho ficasse igual ao pedido, o artista calculou a medida do ângulo x indicada de um dos triângulos, que é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 22{,}5°.
+  \item 45{,}0°.
+  \item 50{,}0°.
+  \item 60{,}0°.
+  \item 67{,}5°.
+\end{enumerate}
+\label{qe60}
+\end{blocoquestao}
+% ===== Questão 61 - [Bernoulli/07/2021] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q177/07/2021]}}\label{qs61}
+Uma determinada empresa produz redes de proteção para camas elásticas. Um dos modelos de rede de proteção é formado por um polígono de 48 lados e suas diagonais. Sabe-se que cada uma dessas diagonais forma um fio interno dessa rede. Com base nas solicitações de alguns clientes, a empresa responsável passou a produzir redes de proteção formadas por polígonos de 60 lados e suas diagonais, sendo cada uma delas um fio interno da rede.
+
+Dessa maneira, a diferença entre o número de fios internos do modelo de rede de 60 lados e o de 48 lados é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 240.
+  \item 630.
+  \item 1,260.
+  \item 1,710.
+  \item 2,160.
+\end{enumerate}
+\label{qe61}
+\end{blocoquestao}
+% ===== Questão 62 - [Bernoulli/08/2021] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q142/08/2021]}}\label{qs62}
+Em um curso de Engenharia, foi solicitado que os estudantes construíssem uma visão 3D digital de uma ponte. Para essa construção, um estudante utilizou, entre outras figuras planas não poligonais, os polígonos: triângulo isósceles, quadrado e retângulo. Para que as figuras se encaixassem perfeitamente, o estudante calculou os ângulos de cada um desses polígonos.
+
+O ângulo externo do único polígono regular usado na composição dessa ponte tem medida igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 90°.
+  \item 120°.
+  \item 180°.
+  \item 270°.
+  \item 360°.
+\end{enumerate}
+\label{qe62}
+\end{blocoquestao}
+% ===== Questão 63 - [Bernoulli/Extra/2021] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q142/Extra/2021]}}\label{qs63}
+Para a construção do mosaico apresentado a seguir, utilizaremos apenas polígonos e circunferências. O passo inicial é a confecção da base de seu padrão, ilustrada na imagem.
+
+\begin{center}
+  \includegraphics[width=4.8cm]{figuras/Bernoulli-Extra-2021-q142-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: <http://www.uel.br>. Acesso em: 15 maio 2020 (Adaptação).\end{flushright}
+
+Uma pessoa estava acompanhando o tutorial de construção do mosaico anterior e percebeu que cada base do padrão tem o formato de um dodecágono regular formado por tipos diferentes de polígonos convexos.
+
+A quantidade de tipos diferentes de polígonos que formam a base do padrão do mosaico desse tutorial é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 20.
+  \item 16.
+  \item 13.
+  \item 6.
+  \item 3.
+\end{enumerate}
+\label{qe63}
+\end{blocoquestao}
+% ===== Questão 64 - [SAS/01/2021] - Questão 144 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q144/01/2021]}}\label{qs64}
+A cúpula da catedral de Florença, também conhecida como cúpula de Brunelleschi, é um dos símbolos da cidade toscana. A cúpula octogonal é notável pela sua elegância e seu tamanho: com um diâmetro externo de 54 metros e altura, até no alto da lanterna, de 114 metros.
+
+\begin{flushright}\footnotesize Disponível em: https://www.passeiosnatoscana.com. Acesso em: 24 set. 2020. (adaptado)\end{flushright}
+
+Arquitetos costumam explorar as simetrias existentes nas diversas formas geométricas para imprimir sensações de segurança, estabilidade, proporção e um agradável senso estético.
+
+Considerando o formato de octógono regular da cúpula de Brunelleschi, quantos eixos de simetria ela admite?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4
+  \item 8
+  \item 12
+  \item 16
+  \item 20
+\end{enumerate}
+\label{qe64}
+\end{blocoquestao}
+% ===== Questão 65 - [SAS/01/2021] - Questão 160 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q160/01/2021]}}\label{qs65}
+Uma figura é simétrica quando admite pelo menos um eixo de simetria, ou seja, uma reta que divide a figura em duas regiões espelhadas. Os polígonos regulares são figuras simétricas e, por isso, costumam ser muito utilizados na construção de logomarcas de empresas. A figura a seguir apresenta todos os eixos de simetria de um quadrado.
+
+\begin{center}
+  \includegraphics[width=4.5cm]{figuras/SAS-01-2021-q160-enunciado.png}
+\end{center}
+
+Pode-se perceber que alguns eixos de simetria contêm diagonais do polígono, enquanto outros não.
+
+Considere que um empresário deseja que a logomarca de sua empresa seja formada por um icoságono regular com todas as diagonais que representam eixos de simetria.
+
+Quantas diagonais devem ser traçadas para a formação dessa logomarca?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10
+  \item 20
+  \item 85
+  \item 160
+  \item 170
+\end{enumerate}
+\label{qe65}
+\end{blocoquestao}
+% ===== Questão 66 - [SAS/02/2021] - Questão 172 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q172/02/2021]}}\label{qs66}
+O geoplano circular consiste em um tabuleiro de madeira com pinos ou pregos fixados de modo que um deles se encontre no centro, e os demais, igualmente espaçados, formem um círculo. Essa ferramenta nos permite, entre outras coisas, construir polígonos regulares e suas diagonais. A figura a seguir mostra um geoplano circular de 24 pinos.
+
+\begin{center}
+  \includegraphics[width=6.5cm]{figuras/SAS-02-2021-q172-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: http://mat.unb.br. Acesso em: 13 nov. 2020. (adaptado)\end{flushright}
+
+Quantas diagonais terá o maior polígono regular construído nesse geoplano?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 20
+  \item 40
+  \item 54
+  \item 252
+  \item 504
+\end{enumerate}
+\label{qe66}
+\end{blocoquestao}
+% ===== Questão 67 - [SAS/05/2021] - Questão 176 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q176/05/2021]}}\label{qs67}
+As bebidas de uma festa serão servidas em taças de base hexagonal e borda circular de 8 cm de diâmetro, e estas serão transportadas em bandejas retangulares com capacidade máxima para quatro taças. As figuras 1 e 2 a seguir apresentam o formato das taças e a vista superior de uma bandeja com ocupação máxima.
+
+\begin{center}
+  \includegraphics[width=2.5cm]{figuras/SAS-05-2021-q176-enunciado1.png}
+\end{center}
+\begin{center}
+  \includegraphics[width=4.5cm]{figuras/SAS-05-2021-q176-enunciado2.png}
+\end{center}
+
+O hexágono que dá forma à base das taças é regular e inscritível ao círculo que dá forma à borda delas. Conforme indica a figura 2, a borda de uma taça tangencia a borda de duas outras, e um dos lados do polígono da base da taça coincide com um dos lados da bandeja.
+
+Utilize 1{,}7 como aproximação para $\sqrt{3}$.
+
+Nessas condições, as dimensões, em cm, das bandejas que serão utilizadas nessa festa são
+
+\begin{enumerate}[label=\Alph*)]
+  \item $14{,}8\times14{,}8$.
+  \item $14{,}8\times16{,}0$.
+  \item $16{,}0\times16{,}0$.
+  \item $21{,}6\times21{,}6$.
+  \item $29{,}6\times32{,}0$.
+\end{enumerate}
+\label{qe67}
+\end{blocoquestao}
+% ===== Questão 68 - [Bernoulli/05/2020] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q148/05/2020]}}\label{qs68}
+A praça de alimentação de um \textit{shopping center} foi construída com a união de cinco hexágonos regulares iguais de lados medindo 2 m. Um restaurante e uma sorveteria têm seus caixas localizados nos pontos A e B, respectivamente, dessa praça de alimentação, conforme a imagem.
+
+\begin{center}
+  \includegraphics[width=0.4\linewidth]{figuras/Bernoulli-05-2020-q148-enunciado.png}
+\end{center}
+
+Uma pessoa, após pagar seu almoço no caixa do restaurante, se dirigiu ao caixa da sorveteria em que comprou um picolé, percorrendo a menor distância possível entre os caixas A e B.
+
+A distância percorrida por essa pessoa foi, em metro, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item $2\sqrt{3}$.
+  \item $6\sqrt{3}$.
+  \item $4\sqrt{7}$.
+  \item $16\sqrt{7}$.
+  \item $2\sqrt{19}$.
+\end{enumerate}
+\label{qe68}
+\end{blocoquestao}
+% ===== Questão 69 - [Bernoulli/05/2020] - Questão 154 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q154/05/2020]}}\label{qs69}
+Uma nova marca de sabonetes tem um polígono regular de 12 lados, o dodecágono, como logotipo, conforme mostra a figura.
+
+\begin{center}
+  \includegraphics[width=0.25\linewidth]{figuras/Bernoulli-05-2020-q154-enunciado.png}
+\end{center}
+
+A estampagem dessa marca na superfície do sabonete será feita por uma ferramenta com o mesmo formato do logotipo, prensada sobre o material. Para a construção dessa ferramenta, a empresa responsável pela marca de sabonetes enviou uma imagem com as características do polígono.
+
+A medida do ângulo $\alpha$ dessa ferramenta, que foi enviada pela marca de sabonetes, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 15°.
+  \item 30°.
+  \item 120°.
+  \item 150°.
+  \item 165°.
+\end{enumerate}
+\label{qe69}
+\end{blocoquestao}
+% ===== Questão 70 - [Bernoulli/05/2020] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q177/05/2020]}}\label{qs70}
+Um \textit{designer}, utilizando figuras planas, desenhou um painel com formas geométricas. Nesse painel, RSTPQ é um pentágono regular, ABCP é um quadrado e BED é um triângulo equilátero, todos com lados de mesma medida.
+
+\begin{center}
+  \includegraphics[width=0.55\linewidth]{figuras/Bernoulli-05-2020-q177-enunciado.png}
+\end{center}
+
+O painel foi construído de forma que os pontos S, T, A e D são colineares.
+
+Para verificar que todas as formas estavam corretamente posicionadas, o \textit{designer} calculou o ângulo $C\hat{B}E$, encontrando a medida:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 57°
+  \item 60°
+  \item 63°
+  \item 66°
+  \item 69°
+\end{enumerate}
+\label{qe70}
+\end{blocoquestao}
+% ===== Questão 71 - [Bernoulli/06/2020] - Questão 173 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q173/06/2020]}}\label{qs71}
+Um garoto construiu um hexágono regular usando um barbante e seis tachinhas, as quais foram fixadas nos pontos A, B, C, D, E e F, conforme a figura a seguir:
+
+\begin{center}\textbf{Figura 1}\end{center}
+\begin{center}
+  \includegraphics[width=0.18\linewidth]{figuras/Bernoulli-06-2020-q173-enunciado1.png}
+\end{center}
+
+Dispondo de outro pedaço de barbante menor que o anterior e mais seis tachinhas nos pontos M, N, P, Q, R e S, o garoto construiu outro hexágono regular unindo os pontos médios dos lados do hexágono ABCDEF, obtendo a figura a seguir:
+
+\begin{center}\textbf{Figura 2}\end{center}
+\begin{center}
+  \includegraphics[width=0.18\linewidth]{figuras/Bernoulli-06-2020-q173-enunciado2.png}
+\end{center}
+
+A razão entre os perímetros dos hexágonos ABCDEF e MNPQRS, construídos pelo garoto, nessa ordem, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{\sqrt{3}}{3}$
+  \item $\dfrac{2\sqrt{3}}{3}$
+  \item $\dfrac{4\sqrt{3}}{3}$
+  \item $\dfrac{5\sqrt{3}}{3}$
+  \item $\dfrac{7\sqrt{3}}{3}$
+\end{enumerate}
+\label{qe71}
+\end{blocoquestao}
+% ===== Questão 72 - [Bernoulli/07/2020] - Questão 173 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q173/07/2020]}}\label{qs72}
+Uma empresa de decoração de festas está preparando embalagens com a base sextavada para envolver os vasos cilíndricos de 20 cm de diâmetro que já havia no salão onde será realizado o evento. A figura a seguir ilustra o conjunto visto de cima em que a base circular do vaso fica inscrita na base da embalagem.
+
+\begin{center}
+  \includegraphics[width=0.28\linewidth]{figuras/Bernoulli-07-2020-q173-enunciado.png}
+\end{center}
+
+Sabe-se que todos os lados da base são iguais e considera-se que $\sqrt{3} = 1{,}7$.
+
+O perímetro de cada uma dessas bases sextavadas será, em centímetro, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 60.
+  \item 68.
+  \item 102.
+  \item 120.
+  \item 136.
+\end{enumerate}
+\label{qe72}
+\end{blocoquestao}
+% ===== Questão 73 - [Bernoulli/08/2020] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q136/08/2020]}}\label{qs73}
+O símbolo a seguir é parte do livro \textit{Harry Potter e as Relíquias da Morte}.
+
+\begin{center}
+  \includegraphics[width=0.3\linewidth]{figuras/Bernoulli-08-2020-q136-enunciado.png}
+\end{center}
+
+É um círculo dentro de um triângulo equilátero, por sua vez dividido por uma linha transversal -- ou, sob outra ótica, um círculo partido por dois triângulos retângulos adjacentes. As relíquias da morte englobam a capa da invisibilidade (triângulo equilátero), a varinha das varinhas (linha transversal) e a pedra da ressurreição (círculo).
+
+\begin{flushright}\footnotesize Disponível em: https://www.bbc.com. Acesso em: 16 set. 2020 (Adaptação).\end{flushright}
+
+Considerando que a linha transversal que representa a varinha das varinhas mede $18\sqrt{3}$ cm e $\pi\cong 3$, qual é a soma do comprimento do círculo inscrito que representa a pedra da ressurreição e o perímetro do triângulo equilátero que representa a capa da invisibilidade, em centímetros?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $72\sqrt{3}$
+  \item $144\sqrt{3}$
+  \item $360\sqrt{3}$
+  \item $36+36\sqrt{3}$
+  \item $108+36\sqrt{3}$
+\end{enumerate}
+\label{qe73}
+\end{blocoquestao}
+% ===== Questão 74 - [Bernoulli/08/2020] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q142/08/2020]}}\label{qs74}
+Apesar de não serem tão comuns, há edifícios cujos formatos são diferentes do tradicional retangular. Na figura a seguir, está representada a planta baixa de um edifício de formato octogonal. Em um dos andares, há um \textit{hall} central com formato igual ao do prédio, 14 escritórios congruentes e trapezoidais (E1 a E14) e um espaço com cozinha, banheiros e elevador, com medidas iguais a de dois escritórios juntos.
+
+\begin{center}
+  \includegraphics[width=0.4\linewidth]{figuras/Bernoulli-08-2020-q142-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: https://www.vitruvius.com.br. Acesso em: set. 2020 (Adaptação).\end{flushright}
+
+Sabe-se que uma equipe de marceneiros deve instalar uma bancada no escritório E7, e esse móvel será posicionado no encontro das paredes que formam o menor ângulo dentro do recinto, $\alpha$.
+
+A fim de se fazer o encaixe, o valor desse ângulo $\alpha$ deverá ser igual a:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 22{,}5°
+  \item 45{,}0°
+  \item 54{,}0°
+  \item 60{,}0°
+  \item 67{,}5°
+\end{enumerate}
+\label{qe74}
+\end{blocoquestao}
+% ===== Questão 75 - [Bernoulli/08/2020] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q168/08/2020]}}\label{qs75}
+A figura a seguir representa um parque ecológico no formato de um hexágono regular. A parte sombreada é um lago no qual os visitantes podem praticar pesca esportiva.
+
+\begin{center}
+  \includegraphics[width=0.28\linewidth]{figuras/Bernoulli-08-2020-q168-enunciado1.png}
+\end{center}
+
+Para facilitar a atividade da pesca, os administradores decidiram construir uma ponte que liga o ponto E à margem AC do lago. A ponte será retilínea e perpendicular a AC, conforme a figura a seguir:
+
+\begin{center}
+  \includegraphics[width=0.28\linewidth]{figuras/Bernoulli-08-2020-q168-enunciado2.png}
+\end{center}
+
+Se a área do parque equivale a $600\sqrt{3}$, o comprimento da ponte, em metros, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $10\sqrt{3}$
+  \item 20
+  \item $20\sqrt{3}$
+  \item 30
+  \item $30\sqrt{3}$
+\end{enumerate}
+\label{qe75}
+\end{blocoquestao}
+% ===== Questão 76 - [Bernoulli/09/2020] - Questão 138 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q138/09/2020]}}\label{qs76}
+O proprietário de uma fazenda irá fazer um calçamento em um trecho da estrada interna à sua propriedade devido à situação precária e atolamentos dos veículos em épocas de chuva. O trecho é reto e tem o formato retangular com 100 m de comprimento e 6{,}8 m de largura. Esse espaço será calçado com placas de cimento hexagonais, todas iguais a um hexágono regular de lado 20 cm. A figura a seguir mostra o início dessa pavimentação, em que os espaços em branco entre as placas hexagonais continuarão sem pavimentação.
+
+\begin{center}
+  \includegraphics[width=0.2\linewidth]{figuras/Bernoulli-09-2020-q138-enunciado.png}
+\end{center}
+
+Sabendo que toda a estrada será pavimentada seguindo o modelo da imagem, e considerando $\sqrt{3} \cong 1{,}7$, a área desse trecho da estrada composta pelas peças de cimento hexagonais é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 680 m².
+  \item 510 m².
+  \item 300 m².
+  \item 176 m².
+  \item 85 m².
+\end{enumerate}
+\label{qe76}
+\end{blocoquestao}
+% ===== Questão 77 - [Bernoulli/09/2020] - Questão 173 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q173/09/2020]}}\label{qs77}
+Um professor de Matemática levou uma caixa de \textit{pizza} em formato octogonal regular para a sala de aula a fim de demonstrar a soma dos ângulos internos de um polígono regular. Para isso, primeiramente recortou o fundo da caixa deixando apenas um octógono regular. Depois, de um dos vértices, traçou linhas para alcançar os vértices não adjacentes a esse e recortou as figuras formadas.
+
+Após o corte de todas as figuras, foram obtidos exatamente
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4 triângulos.
+  \item 5 triângulos.
+  \item 6 triângulos.
+  \item 7 triângulos.
+  \item 8 triângulos.
+\end{enumerate}
+\label{qe77}
+\end{blocoquestao}
+% ===== Questão 78 - [Bernoulli/10/2020] - Questão 164 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q164/10/2020]}}\label{qs78}
+Para a confecção de um vitral, um artista corta 8 quadriláteros e 8 triângulos de vidro, conforme a figura a seguir:
+
+\begin{center}
+  \includegraphics[width=0.22\linewidth]{figuras/Bernoulli-10-2020-q164-enunciado.png}
+\end{center}
+
+Os quadriláteros são losangos, todos congruentes entre si, e os triângulos são isósceles. Para cortar o triângulo, o artista deve medir o ângulo $\alpha$ da base do triângulo, que deve ser igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 40°.
+  \item 45°.
+  \item 50°.
+  \item 60°.
+  \item 75°.
+\end{enumerate}
+\label{qe78}
+\end{blocoquestao}
+% ===== Questão 79 - [Bernoulli/Extra I/2020] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q168/Extra I/2020]}}\label{qs79}
+Estacas pré-moldadas de concreto são usadas na fundação de construções e possuem alta capacidade de carga, suportando até 450,000 kg, além de proporcionarem economia de custos para as construtoras. Esse tipo de estaca pode ter base quadrada, circular ou octogonal, sendo que o diâmetro da circunferência da estaca ou que circunscreve a estaca varia de 250 mm a 400 mm. Frequentemente, essas estacas possuem o centro oco.
+
+\begin{flushright}\footnotesize ALLEN, E.; IANO, J. \textit{Fundamentos da Engenharia de Edificações}: Materiais e Métodos. Porto Alegre: Bookman, 2013 (Adaptação).\end{flushright}
+
+Para a fundação de um edifício, uma construtora está utilizando estacas pré-moldadas de base regular octogonal. Sabe-se que, antes da fixação das estacas, a construtora marca o local da instalação localizando o centro da circunferência e o ângulo central $\alpha$ da circunferência formado pelos lados do triângulo cuja base é o lado do octógono, conforme a imagem.
+
+\begin{center}
+  \includegraphics[width=0.35\linewidth]{figuras/Bernoulli-Extra-I-2020-q168-enunciado.png}
+\end{center}
+
+A medida do ângulo central $\alpha$, que a construtora encontrou, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 135°.
+  \item 90°.
+  \item 60°.
+  \item 45°.
+  \item 30°.
+\end{enumerate}
+\label{qe79}
+\end{blocoquestao}
+% ===== Questão 80 - [Bernoulli/Extra II/2020] - Questão 164 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q164/Extra II/2020]}}\label{qs80}
+Uma empresa aluga barracas para eventos cuja base tem o formato hexagonal regular, conforme mostra a figura 1, em que as barras verticais são perpendiculares à base.
+
+\begin{center}
+  \includegraphics[width=0.3\linewidth]{figuras/Bernoulli-Extra-II-2020-q164-enunciado1.png}
+\end{center}
+
+Para fixar as barras verticais e as barras da base, a empresa usa um conector em cada vértice da base, cujo modelo é visto na figura 2, tal que $\alpha$ é o ângulo entre duas barras consecutivas da base.
+
+\begin{center}
+  \includegraphics[width=0.3\linewidth]{figuras/Bernoulli-Extra-II-2020-q164-enunciado2.png}
+\end{center}
+
+De acordo com as informações, o ângulo $\alpha$ entre duas barras consecutivas da base das barracas que a empresa aluga mede
+
+\begin{enumerate}[label=\Alph*)]
+  \item 60°.
+  \item 90°.
+  \item 100°.
+  \item 120°.
+  \item 150°.
+\end{enumerate}
+\label{qe80}
+\end{blocoquestao}
+% ===== Questão 81 - [Bernoulli/Extra II/2020] - Questão 171 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q171/Extra II/2020]}}\label{qs81}
+Para a construção de uma mandala, um artesão pregou, em uma peça de madeira, doze pregos distribuídos na mesma distância em torno de uma circunferência delineada apenas para a perfeita distribuição deles. No passo 1, seis fios de linha são transpassados entre os pontos diretamente opostos. No passo 2, uma estrela é transpassada de um ponto para o quinto ponto seguinte e, assim por diante, até retornar ao ponto inicial. No passo 3, são transpassados quatro triângulos equiláteros. No passo 4, são transpassados três quadrados. No passo 5, são transpassados dois hexágonos. A sexta figura mostra a mandala finalizada, conforme a imagem a seguir.
+
+\begin{center}
+  \includegraphics[width=0.75\linewidth]{figuras/Bernoulli-Extra-II-2020-q171-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: https://www.pinterest.ca. Acesso em: 14 jul. 2020 (Adaptação).\end{flushright}
+
+O polígono convexo regular formado pelos pregos que dão origem à mandala possui $n$ ângulos internos congruentes cuja medida de cada um deles é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 30°.
+  \item 60°.
+  \item 120°.
+  \item 135°.
+  \item 150°.
+\end{enumerate}
+\label{qe81}
+\end{blocoquestao}
+% ===== Questão 82 - [Poliedro/Digital 03/2020] - Questão 52 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q52/Digital 03/2020]}}\label{qs82}
+Uma empresa participante de uma feira de tecnologia resolveu dividir seu espaço de exposição em dois ambientes, um externo e outro interno. A figura representa a configuração do estande montado pela empresa, formado por dois hexágonos regulares concêntricos, cujos lados correspondentes são paralelos e medem 20 m e 8 m. As quatro portas de entrada dos dois ambientes estão alinhadas entre si.
+
+\begin{center}
+  \includegraphics[width=0.45\linewidth]{figuras/Poliedro-Digital-03-2020-q52-enunciado.png}
+\end{center}
+
+A distância, em metro, que um visitante deve caminhar, em linha reta, de uma porta de entrada externa até a porta de entrada interna mais próxima é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $2\sqrt{3}$.
+  \item 6.
+  \item $6\sqrt{3}$.
+  \item 12.
+  \item $12\sqrt{3}$.
+\end{enumerate}
+\label{qe82}
+\end{blocoquestao}
+% ===== Questão 83 - [SAS/01/2020] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q148/01/2020]}}\label{qs83}
+Fazendo uso de artesanato para mostrar uma interação entre Geometria e Arte, uma professora pede a seus alunos que colem uma folha de papel sobre um pedaço de madeira e dá a eles as seguintes orientações.
+\begin{enumerate}
+  \item Desenhem um polígono regular na folha;
+  \item Fixem um alfinete em cada vértice do polígono;
+  \item Liguem os alfinetes utilizando um barbante de modo a traçar todas as diagonais que não passam pelo centro do polígono.
+\end{enumerate}
+O resultado é um bonito artesanato semelhante ao mostrado na imagem a seguir.
+
+\begin{center}
+  \includegraphics[width=0.4\linewidth]{figuras/SAS-01-2020-q148-enunciado.png}
+\end{center}
+
+Um dos estudantes desenhou um polígono regular com doze lados, uma quantidade de lados diferente do polígono da imagem, e seguiu todas as orientações da professora sem repetir e se esquecer de alguma diagonal.
+
+A quantidade de diagonais que esse estudante traçou com o barbante foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item 27.
+  \item 30.
+  \item 42.
+  \item 48.
+  \item 54.
+\end{enumerate}
+\label{qe83}
+\end{blocoquestao}
+% ===== Questão 84 - [SAS/01/2020] - Questão 172 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q172/01/2020]}}\label{qs84}
+Uma designer de interiores projetou, em uma parede, uma estrutura em formato de flor feita de caixas cúbicas regularmente dispostas, conforme mostra a imagem a seguir.
+
+\begin{center}
+  \includegraphics[width=0.55\linewidth]{figuras/SAS-01-2020-q172-enunciado.png}
+\end{center}
+
+Observando os pontos em destaque na parte central dessa estrutura, identifica-se um polígono regular de 12 pontas em forma de estrela.
+
+A soma dos ângulos agudos internos desse polígono é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 540°.
+  \item 720°.
+  \item 1,440°.
+  \item 1,800°.
+  \item 3,960°.
+\end{enumerate}
+\label{qe84}
+\end{blocoquestao}
+% ===== Questão 85 - [SAS/07/2020] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q145/07/2020]}}\label{qs85}
+Uma professora utilizou adesivos com o formato de figuras planas para estimular os seus estudantes a explorar conceitos e formas geométricas. Em uma de suas atividades, a professora solicitou a utilização de alguns desses adesivos para criar uma representação para a fachada de um castelo. Um dos estudantes apresentou a seguinte estrutura, composta de quadrados, hexágonos regulares, trapézios isósceles, losangos e triângulos equiláteros.
+
+\begin{center}
+  \includegraphics[width=0.55\linewidth]{figuras/SAS-07-2020-q145-enunciado.png}
+\end{center}
+
+Considerando o losango destacado na figura, conclui-se que a medida do maior de seus ângulos internos é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 105°.
+  \item 120°.
+  \item 135°.
+  \item 150°.
+  \item 165°.
+\end{enumerate}
+\label{qe85}
+\end{blocoquestao}
+% ===== Questão 86 - [Bernoulli/03/2019] - Questão 147 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q147/03/2019]}}\label{qs86}
+Os povos clássicos eram engenhosos na construção dos polígonos regulares, inclusive os polígonos mais complexos, como o heptágono regular. Na cultura celta, o polígono de 7 lados era obtido com o uso de uma figura auxiliar e um conjunto de pedaços iguais de madeira, que eram dispostos em uma formação básica transmitida de geração para geração. A ilustração a seguir mostra essa configuração.
+
+\begin{center}
+  \includegraphics[width=0.43\linewidth]{figuras/Bernoulli-03-2019-q147-enunciado.png}
+\end{center}
+
+Na construção do polígono pelo povo celta, a medida do ângulo B\^{A}C era reproduzida como uma forma angular.
+
+A medida do ângulo B\^{A}C, em graus, encontrada por um historiador que decidiu calcular seu valor aproximado, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 18{,}7.
+  \item 21{,}7.
+  \item 25{,}7.
+  \item 27{,}7.
+  \item 29{,}7.
+\end{enumerate}
+\label{qe86}
+\end{blocoquestao}
+% ===== Questão 87 - [Bernoulli/04/2019] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q137/04/2019]}}\label{qs87}
+Uma arquiteta criou um modelo de churrasqueira diferente, cujo sistema é suspenso sobre pedras que são aquecidas a gás, sendo o calor transferido das pedras até a base de metal da chapa. A chapa é circular e o suporte interliga 3 pontos sobre a circunferência de contorno, que são vértices de um triângulo equilátero. A seguir, estão a fotografia e a ilustração da churrasqueira.
+
+\begin{center}
+  \includegraphics[height=4cm]{figuras/Bernoulli-04-2019-q137-enunciado1.png}\hspace{0.5cm}
+  \includegraphics[height=4cm]{figuras/Bernoulli-04-2019-q137-enunciado2.png}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: http://gilberg.dk/?page\_id=82. Acesso em: 02 abr. 2019.\end{flushright}
+
+O prato da chapa metálica possui raio de 50 cm e, para garantir o equilíbrio, os furos do suporte devem estar a uma mesma distância do centro da chapa. A distância entre os furos na circunferência representa o lado do triângulo equilátero.
+
+O valor dessa distância, em cm, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item $50\sqrt{3}$.
+  \item $52\sqrt{3}$.
+  \item $54\sqrt{3}$.
+  \item $55\sqrt{3}$.
+  \item $58\sqrt{3}$.
+\end{enumerate}
+\label{qe87}
+\end{blocoquestao}
+% ===== Questão 88 - [Bernoulli/05/2019] - Questão 151 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q151/05/2019]}}\label{qs88}
+Um exemplo de brinquedo educativo é o de encaixe, no qual a criança deve encaixar algumas formas em orifícios específicos.
+
+A figura a seguir representa a tampa com os furos nos quais as formas devem ser encaixadas.
+
+\begin{center}
+  \includegraphics[width=0.4\linewidth]{figuras/Bernoulli-05-2019-q151-enunciado.png}
+\end{center}
+
+Os fabricantes tomam os devidos cuidados para que peças diferentes não sejam colocadas em orifícios diferentes, ou seja, a peça com base circular só se encaixa no orifício circular, e a peça quadrada só no orifício quadrado, e assim por diante.
+
+A peça com formato de hexágono regular tem 2 cm de lado. Para que a peça circular não se encaixe na hexagonal e para que a hexagonal não se encaixe na circular, a medida R do raio da peça circular é tal que
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\sqrt{2}<R<2$
+  \item $\sqrt{2}<R<3$
+  \item $\sqrt{3}<R<2$
+  \item $\sqrt{3}<R<3$
+  \item $\sqrt{5}<R<3$
+\end{enumerate}
+\label{qe88}
+\end{blocoquestao}
+% ===== Questão 89 - [Poliedro/02/2019] - Questão 47 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q47/02/2019]}}\label{qs89}
+Em 1966, a arquiteta e artista plástica Mirthes Bernardes venceu um concurso para eleger o padrão que seria utilizado nas calçadas da cidade de São Paulo. O padrão criado por ela consiste em polígonos que lembram o formato do estado de São Paulo, dispostos lado a lado, como mostra a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=0.6\linewidth]{figuras/Poliedro-02-2019-q47-enunciado.png}
+\end{center}
+
+A soma das medidas, em graus, dos ângulos internos de cada um desses polígonos é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 450°.
+  \item 540°.
+  \item 720°.
+  \item 1,080°.
+  \item 1,440°.
+\end{enumerate}
+\label{qe89}
+\end{blocoquestao}
+% ===== Questão 90 - [Poliedro/02/2019] - Questão 53 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q53/02/2019]}}\label{qs90}
+Para fazer um trabalho escolar da disciplina de Educação Artística, uma estudante decidiu desenhar uma estrela. Para tanto, utilizando um lápis, primeiro ela desenhou um polígono regular e traçou todas as suas 20 diagonais. Depois, utilizando uma caneta colorida, ela pintou a superfície da figura da estrela.
+
+Considere que os pontos A, B, C, D e E são vértices consecutivos desse polígono regular, cujo lado mede $\sqrt{2}$ dm.
+
+O comprimento do segmento $\overline{AE}$, em decímetros, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item $2\sqrt{2}$.
+  \item $2\cdot\sqrt{\left(2+\sqrt{2}\right)}$.
+  \item $\sqrt{6}$.
+  \item $\sqrt{2\cdot\left(2+\sqrt{2}\right)}$.
+  \item $2+\sqrt{2}$.
+\end{enumerate}
+\label{qe90}
+\end{blocoquestao}
+% ===== Questão 91 - [SAS/03/2019] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q177/03/2019]}}\label{qs91}
+Uma decoradora de interiores deseja colocar um relógio de parede circular dentro de uma moldura, como na imagem.
+
+\begin{center}
+  \includegraphics[width=0.33\linewidth]{figuras/SAS-03-2019-q177-enunciado.png}
+\end{center}
+
+A moldura possui formato hexagonal regular com 15 cm de lado. A madeira utilizada na confecção da moldura possui $\sqrt{3}$ cm de espessura.
+
+Considere 1{,}7 como valor aproximado para $\sqrt{3}$.
+
+Para ser adequadamente encaixado na parte interna da moldura, o maior diâmetro que o relógio pode ter é, em centímetros,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 28{,}3.
+  \item 26{,}6.
+  \item 25{,}9.
+  \item 24{,}2.
+  \item 22{,}1.
+\end{enumerate}
+\label{qe91}
+\end{blocoquestao}
+% ===== Questão 92 - [Poliedro/03/2018] - Questão 81 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q81/03/2018]}}\label{qs92}
+Para valorizar os condomínios residenciais, as construtoras têm acrescentado mais áreas comuns de convívio. Em certo empreendimento imobiliário, foram feitas quatro pequenas praças em forma de octógonos regulares em sua área comum.
+
+Considerando que todos os lados de cada um desses octógonos mede $\sqrt{2}$ m, a área total ocupada por essas praças no condomínio vale
+
+\begin{enumerate}[label=\Alph*)]
+  \item $8\sqrt{2}$ m$^2$.
+  \item $32\sqrt{2}$ m$^2$.
+  \item $4\left(1+\sqrt{2}\right)$ m$^2$.
+  \item $16\left(1+\sqrt{2}\right)$ m$^2$.
+  \item $32\left(1+\sqrt{2}\right)$ m$^2$.
+\end{enumerate}
+\label{qe92}
+\end{blocoquestao}
+% ===== Questão 93 - [SAS/01/2018] - Questão 152 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q152/01/2018]}}\label{qs93}
+Uma arquiteta projetou um espelho com 90 cm de altura e composto por hexágonos regulares idênticos perfeitamente justapostos, conforme a imagem.
+
+\begin{center}
+  \includegraphics[width=0.31\linewidth]{figuras/SAS-01-2018-q152-enunciado.png}
+\end{center}
+
+A superfície desse espelho tem área, em centímetro quadrado, equivalente a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 450$\sqrt{3}$.
+  \item 900$\sqrt{3}$.
+  \item 1,350$\sqrt{3}$.
+  \item 3,150$\sqrt{3}$.
+  \item 9,450$\sqrt{3}$.
+\end{enumerate}
+\label{qe93}
+\end{blocoquestao}
+% ===== Questão 94 - [SAS/01/2018] - Questão 156 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q156/01/2018]}}\label{qs94}
+A arte do ladrilhamento consiste em preencher um plano com polígonos, sem superposições ou buracos. A figura a seguir exibe um exemplo de ladrilhamento composto apenas de polígonos regulares.
+
+\begin{center}
+  \includegraphics[width=0.34\linewidth]{figuras/SAS-01-2018-q156-enunciado.png}
+\end{center}
+
+Considerando apenas os ângulos internos de cada polígono que aparece nesse ladrilhamento, o maior ângulo que pode ser encontrado é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 150°.
+  \item 144°.
+  \item 135°.
+  \item 120°.
+  \item 90°.
+\end{enumerate}
+\label{qe94}
+\end{blocoquestao}
+% ===== Questão 95 - [SAS/04/2018] - Questão 153 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q153/04/2018]}}\label{qs95}
+A figura 1 representa a logomarca de uma construtora e é constituída por dois hexágonos idênticos e justapostos a um retângulo central. A logomarca foi construída a partir de três hexágonos regulares, como exibido na figura 2.
+
+\begin{center}
+\begin{tabular}{cc}
+\includegraphics[width=0.38\linewidth]{figuras/SAS-04-2018-q153-enunciado1.png} & \includegraphics[width=0.38\linewidth]{figuras/SAS-04-2018-q153-enunciado2.png}\\
+{\small Figura 1} & {\small Figura 2}
+\end{tabular}
+\end{center}
+
+Considere $L$ como a medida do lado do hexágono central na figura 2.
+
+A área da logomarca é expressa, em função de $L$, por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $7L^2\sqrt{3}$
+  \item $10L^2\sqrt{3}$
+  \item $13L^2\sqrt{3}$
+  \item $19L^2\sqrt{3}$
+  \item $25L^2\sqrt{3}$
+\end{enumerate}
+\label{qe95}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Polígonos Regulares}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & E & 2 & A & 3 & D & 4 & A & 5 & C \\ \cline{1-10}
+6 & C & 7 & B & 8 & D & 9 & D & 10 & B \\ \cline{1-10}
+11 & E & 12 & E & 13 & E & 14 & C & 15 & D \\ \cline{1-10}
+16 & C & 17 & A & 18 & D & 19 & B & 20 & B \\ \cline{1-10}
+21 & D & 22 & B & 23 & E & 24 & C & 25 & C \\ \cline{1-10}
+26 & B & 27 & A & 28 & C & 29 & B & 30 & C \\ \cline{1-10}
+31 & D & 32 & B & 33 & C & 34 & A & 35 & D \\ \cline{1-10}
+36 & D & 37 & B & 38 & B & 39 & A & 40 & C \\ \cline{1-10}
+41 & A & 42 & E & 43 & C & 44 & C & 45 & E \\ \cline{1-10}
+46 & C & 47 & A & 48 & D & 49 & D & 50 & D \\ \cline{1-10}
+51 & N & 52 & E & 53 & E & 54 & C & 55 & A \\ \cline{1-10}
+56 & C & 57 & A & 58 & E & 59 & D & 60 & B \\ \cline{1-10}
+61 & B & 62 & A & 63 & E & 64 & B & 65 & A \\ \cline{1-10}
+66 & D & 67 & B & 68 & C & 69 & D & 70 & D \\ \cline{1-10}
+71 & B & 72 & B & 73 & E & 74 & E & 75 & D \\ \cline{1-10}
+76 & B & 77 & C & 78 & B & 79 & D & 80 & D \\ \cline{1-10}
+81 & E & 82 & C & 83 & D & 84 & B & 85 & D \\ \cline{1-10}
+86 & C & 87 & A & 88 & C & 89 & D & 90 & B \\ \cline{1-10}
+91 & E & 92 & D & 93 & D & 94 & A & 95 & B \\ \cline{1-10}
+\end{longtable}
+
+
+\end{document}

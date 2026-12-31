@@ -1,0 +1,180 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{noto}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Dízimas Periódicas - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Bernoulli/05/2026] - Questão 162 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q162/05/2026]}}\label{qs1}
+Um pesquisador precisa configurar a senha numérica de acesso ao cofre principal de seu laboratório. Para não a esquecer, ele decide utilizar uma constante matemática que apareceu em um de seus experimentos principais: a dízima periódica $0{,}374\overline{8}$. A regra de segurança criada por ele estabelece que a senha será formada pela junção do numerador e do denominador, estritamente nessa ordem, da fração geratriz dessa dízima periódica apresentada na forma irredutível.
+
+Nessas condições, qual é a senha configurada pelo pesquisador para abrir o cofre?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 611500
+  \item 9372250
+  \item 16874500
+  \item 33749990
+  \item 37489000
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [Bernoulli/05/2025] - Questão 139 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q139/05/2025]}}\label{qs2}
+Victor cursa Engenharia e, no momento, estuda a disciplina Noções de Programação na Linguagem C, que trata especificamente de objetos matemáticos. A linguagem reconhece ou expressa os números reais contabilizando até 40 casas decimais após a vírgula.
+
+Analisando uma pesquisa que realizou na faculdade, ele percebeu que alguns dados necessariamente seriam expressos de forma exata, ou seja, os resultados teriam menos de 40 casas decimais após a vírgula. Entre as medidas analisadas por Victor, está a porcentagem de mulheres da turma dele, sendo que a turma tem um total de 20 pessoas. Ao calcular essa porcentagem, Victor percebeu que, independentemente da quantidade de mulheres da turma, necessariamente essa porcentagem seria expressa na linguagem C de forma exata.
+
+O fato observado por Victor ocorre porque a porcentagem de mulheres da turma dele é, necessariamente, um número inteiro múltiplo de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2.
+  \item 4.
+  \item 5.
+  \item 10.
+  \item 20.
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+
+% ===== Questão 3 - [Bernoulli/02/2021] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q179/02/2021]}}\label{qs3}
+Um grupo de pesquisadores estava investigando as características das pessoas que, ao contrair determinada doença, não apresentam sintomas. Em uma das famílias que participaram do estudo, todos os membros contraíram a doença, mas nem todos apresentaram sintomas. No relatório final dessa pesquisa, ao exemplificar o caso dessa família, os pesquisadores dividiram a quantidade dos que tiveram sintomas pela quantidade dos que não tiveram sintomas, encontrando como resultado 0{,}4444...
+
+De acordo com o informado no relatório, a quantidade mínima de pessoas dessa família é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4.
+  \item 9.
+  \item 13.
+  \item 18.
+  \item 44.
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+% ===== Questão 4 - [Bernoulli/03/2019] - Questão 167 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q167/03/2019]}}\label{qs4}
+Uma dízima periódica é um número racional que possui infinitas casas depois da vírgula, porém essas infinitas casas possuem um padrão de repetição chamado de período da dízima, como a dízima 0{,}555..., que tem período igual a 5, e a dízima 1{,}232323..., que possui período igual a 23.
+
+Algumas dízimas possuem dígitos localizados depois da vírgula e antes do período. Esses dígitos são chamados de anteperíodo da dízima, como a dízima 0{,}8333..., que possui período igual a 3 e anteperíodo igual a 8, a dízima 3{,}14789789789..., que possui período igual a 789 e anteperíodo igual a 14. O algarismo 3, situado à esquerda da vírgula, não faz parte do período nem do anteperíodo, sendo chamado de parte inteira da dízima.
+
+Considere a dízima periódica gerada pela divisão do número 2,171 pelo número 1,650. A diferença entre o período e o anteperíodo dessa dízima, nessa ordem, é um número cuja soma dos algarismos é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5.
+  \item 6.
+  \item 7.
+  \item 8.
+  \item 9.
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Dízimas Periódicas}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & C & 2 & C & 3 & C & 4 & D \\ \cline{1-8}
+\end{longtable}
+
+
+\end{document}

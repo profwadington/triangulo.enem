@@ -1,0 +1,309 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{noto}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Função Composta - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Bernoulli/00/2026] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q145/00/2026]}}\label{qs1}
+Na Ciência da Computação, é muito comum o desenvolvimento de \textit{softwares} que se baseiam em métodos de iteração. Esses métodos consistem em usar, repetidamente, uma função para realizar os cálculos, partindo-se de um valor inicial.
+
+Suponha que em um desses \textit{softwares} sejam utilizadas as funções $\psi(x) = 2x^2 + 3$ e $\rho(x) = \dfrac{x+3}{4}$. A sequência de cálculos programada é a seguinte:
+\begin{itemize}
+  \item Um valor de $x$ (dado de entrada) é inserido em $\psi(x)$;
+  \item Calcula-se o valor correspondente de $\psi$ (dado de saída);
+  \item O resultado da etapa anterior é inserido em $\psi(x)$;
+  \item O resultado da etapa anterior é inserido em $\rho(x)$.
+\end{itemize}
+
+Nesse caso, o valor obtido após todas as etapas descritas, utilizando-se o número 1 como dado de entrada, será
+
+\begin{enumerate}[label=\Alph*)]
+  \item 14.
+  \item 16.
+  \item 20.
+  \item 22.
+  \item 26.
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [Poliedro/02/2023] - Questão 176 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q176/02/2023]}}\label{qs2}
+Durante uma pesquisa sobre operadoras de telefonia, uma pessoa percebeu que as operadoras A, B e C têm as melhores coberturas na região na qual reside. Assim, para representar o valor, em real, que cada operadora cobra por t minutos de chamada telefônica, ela construiu os gráficos das funções A(t), B(t) e C(t) mostrados a seguir.
+
+\begin{center}
+  \includegraphics[width=17.0cm]{figuras/Poliedro-02-2023-q176-enunciado.png}
+\end{center}
+
+Ao adotar o domínio [0, 60] e o contradomínio [0, 50], as funções A(t), B(t) e C(t) são classificadas, respectivamente, como
+
+\begin{enumerate}[label=\Alph*)]
+  \item injetora, bijetora e sobrejetora.
+  \item injetora, sobrejetora e sobrejetora.
+  \item sobrejetora, bijetora e bijetora.
+  \item sobrejetora, bijetora e injetora.
+  \item sobrejetora, sobrejetora e injetora.
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 3 - [Bernoulli/Extra/2022] - Questão 139 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q139/Extra/2022]}}\label{qs3}
+Uma determinada empresa modela o valor de venda de seu produto em função do preço de custo da matéria-prima utilizada na sua fabricação, em real, segundo a função R(p) = 0{,}5p + 3{,}8, em que R(p) é o valor de venda e p é o preço de custo da matéria-prima. Já o seu fornecedor calcula o valor p a partir da cotação mensal média do dólar, a partir da função p(d) = 1{,}2d + 0{,}8, em que d é a cotação mensal média do dólar do mês anterior ao da venda.
+
+De acordo com as informações, a função que representa o valor de venda do produto dessa empresa em função da cotação mensal média do dólar usada pelo fornecedor é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item R(d) = 1{,}6d + 4{,}6
+  \item R(d) = 1{,}6d + 3{,}8
+  \item R(d) = 0{,}6d + 4{,}2
+  \item R(d) = 0{,}6d + 4{,}6
+  \item R(d) = 0{,}6d + 8{,}36
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+
+% ===== Questão 4 - [Bernoulli/05/2021] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q142/05/2021]}}\label{qs4}
+A vazão V de uma determinada torneira, que abastece um reservatório, pode ser expressa, em litro por minuto, pela expressão $V(a)=1{,}5a$, em que a representa a porcentagem de abertura da torneira. Sabe-se que esse reservatório tem uma reserva mínima de 200 L e que, quando a torneira está aberta, sua capacidade C, a cada hora, aumenta de acordo com a expressão $C(V)=200+60V$.
+
+Se, para fins de análise, o aumento da capacidade desse reservatório, quando a torneira está aberta, for expresso em função da porcentagem de abertura da torneira, então a expressão que o representa é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $C(a)=90a$
+  \item $C(a)=200+60a$
+  \item $C(a)=200+90a$
+  \item $C(a)=300+90a^2$
+  \item $C(a)=200+60a+1{,}5a$
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+% ===== Questão 5 - [Bernoulli/05/2021] - Questão 151 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q151/05/2021]}}\label{qs5}
+Os sistemas de numeração de chapéus são diferentes, e cada país adota um padrão. Existem, no entanto, funções que fazem a conversão de um sistema para outro. Por exemplo, a função $\ell(F)=8F+1$ converte a numeração francesa para a inglesa, e a função $N(\ell)=\dfrac{1}{8}\cdot\ell$ converte a numeração inglesa para a estadunidense.
+
+A função F(N) que efetua a conversão de numeração dos chapéus estadunidenses para o sistema francês é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $F(N)=N-\dfrac{1}{8}$
+  \item $F(N)=N+\dfrac{1}{8}$
+  \item $F(N)=8N+1$
+  \item $F(N)=8N-1$
+  \item $F(N)=8N+\dfrac{1}{8}$
+\end{enumerate}
+\label{qe5}
+\end{blocoquestao}
+% ===== Questão 6 - [Bernoulli/06/2021] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q145/06/2021]}}\label{qs6}
+Para produzir y kg de farinha de trigo, são gastos 3x kg de grãos de trigo. Sabendo disso, o dono de uma padaria calculou que são gastos $5y+1$ kg de farinha de trigo para a produção de P pães por dia.
+
+Analisando todo esse processo, do grão de trigo ao pão, ele escreveu uma lei que relaciona a quantidade de pães produzidos num dia em função dos x kg de grãos de trigo usados para tal fim.
+
+A expressão escrita por ele é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $P(x)=3x$
+  \item $P(x)=5x+1$
+  \item $P(x)=5x+5$
+  \item $P(x)=15x+1$
+  \item $P(x)=15x+5$
+\end{enumerate}
+\label{qe6}
+\end{blocoquestao}
+% ===== Questão 7 - [Bernoulli/Extra/2021] - Questão 156 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q156/Extra/2021]}}\label{qs7}
+Uma indústria farmacêutica desenvolveu um novo medicamento para o tratamento de reações alérgicas. Após receber a aprovação do Ministério da Saúde para a sua comercialização, essa indústria realizou um estudo para determinar qual deveria ser o preço de venda desse medicamento. No final desse estudo, concluiu-se que o preço ideal de venda desse medicamento seria definido pela função $f(x)=2x-6$, em que x corresponde ao custo de produção, que, por sua vez, pode ser calculado pela função $x=g(m)=m+1$, sendo m a quantidade de comprimidos contidos na embalagem.
+
+De acordo com as informações e sabendo que o medicamento não será ofertado gratuitamente, a quantidade mínima de comprimidos em uma embalagem desse medicamento é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 2.
+  \item 3.
+  \item 4.
+  \item 5.
+\end{enumerate}
+\label{qe7}
+\end{blocoquestao}
+% ===== Questão 8 - [Bernoulli/07/2020] - Questão 172 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q172/07/2020]}}\label{qs8}
+Os cientistas modernos buscam expressar, através da Matemática, o nível de poluição encontrado no planeta e nas cidades. Considere uma cidade em que o número de habitantes, em milhares, seja dado por $n(x) = 750 + 25x + 0{,}1x^2$, em que x é o número de anos passados depois do ano 2000, início da observação. Nessa cidade, os ecologistas estimam que o número do nível médio de monóxido de carbono em partes por milhão seja expresso pela lei $m(n) = 1 + 0{,}4n$, em que n é o número de pessoas em milhares de indivíduos.
+
+O nível médio de monóxido de carbono em partes por milhão nessa comunidade é 637, então o número de anos passados do início da observação é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 22
+  \item 25
+  \item 30
+  \item 37
+  \item 43
+\end{enumerate}
+\label{qe8}
+\end{blocoquestao}
+% ===== Questão 9 - [Poliedro/02/2018] - Questão 50 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q50/02/2018]}}\label{qs9}
+Ao acompanhar durante certo período de tempo as variações dos valores $x$ e $y$, em reais, das ações de duas empresas concorrentes, verificou-se que $y$ em função de $x$ pode ser aproximado pela função bijetora $y = f(x) = 2x^3 + 3x^2 + 5$.
+
+Sabe-se que $g$ é a função inversa de $f$ no período considerado e que, em dois instantes, têm-se $f(x_1) = 7$ reais e $f(x_2) = 9$ reais.
+
+Desse modo, $f\big(g(x_1)\big)$ e $g\big(f(x_2)\big)$, em reais, são, respectivamente, iguais a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 7 e 9.
+  \item 9 e 7.
+  \item 7 e $x_2$.
+  \item $x_1$ e 9.
+  \item $x_1$ e $x_2$.
+\end{enumerate}
+\label{qe9}
+\end{blocoquestao}
+% ===== Questão 10 - [Poliedro/02/2018] - Questão 52 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q52/02/2018]}}\label{qs10}
+A energia cinética $E_C$, em joules, de um corpo de massa $m$, em kg, em movimento é uma função de sua velocidade $v$, em m/s. Sua expressão algébrica é dada por
+\[E_C = \dfrac{mv^2}{2}.\]
+
+Se a massa do corpo é igual a 4 kg e sua velocidade em função do tempo $t$, em segundos, é dada por $v = 2 - 3t$, a energia cinética do corpo em função do tempo é dada por
+
+\begin{enumerate}[label=\Alph*)]
+  \item $E_C = 4 - 6t$
+  \item $E_C = 8 - 18t^2$
+  \item $E_C = 4 - 12t + 9t^2$
+  \item $E_C = 8 - 6t + 18t^2$
+  \item $E_C = 8 - 24t + 18t^2$
+\end{enumerate}
+\label{qe10}
+\end{blocoquestao}
+% ===== Questão 11 - [Poliedro/02/2018] - Questão 67 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q67/02/2018]}}\label{qs11}
+Em determinada fábrica, o custo de produção de $x$ unidades de certo produto pode ser expresso por uma função de $x$ e ser indicado por $C(x)$. A função que relaciona o preço de venda V em função do custo C é dada pela lei de formação $V(C) = 1{,}4C$. A função composta $V(C(x))$ permite calcular o valor correspondente à venda de $x$ unidades produzidas.
+
+Se $V(C(x))$ é definida por $V(C(x)) = 252 + 4{,}2x$, a lei de formação de $C(x)$ é dada por
+
+\begin{enumerate}[label=\Alph*)]
+  \item $C(x) = \dfrac{x}{1{,}4}$
+  \item $C(x) = 180 + 3x$
+  \item $C(x) = 180 + 4{,}2x$
+  \item $C(x) = 252 + 3x$
+  \item $C(x) = 252 + 4{,}2x$
+\end{enumerate}
+\label{qe11}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Função Composta}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & A & 2 & D & 3 & C & 4 & C & 5 & A \\ \cline{1-10}
+6 & D & 7 & C & 8 & C & 9 & E & 10 & E \\ \cline{1-10}
+11 & B \\ \cline{1-2}
+\end{longtable}
+
+
+\end{document}

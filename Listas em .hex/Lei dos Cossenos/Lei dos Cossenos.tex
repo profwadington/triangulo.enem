@@ -1,0 +1,837 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{noto}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Lei dos Cossenos - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Bernoulli/06/2026] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q180/06/2026]}}\label{qs1}
+Uma empresa de telefonia possui três pontos principais de distribuição de internet que estão interligados por cabos subterrâneos retilíneos. Um projeto de manutenção prevê a substituição integral de todos os cabos que conectam esses três pontos. No mapa da rede utilizado pela equipe responsável pela manutenção, esses pontos estão representados por P, Q e R, conforme a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=6.9cm]{figuras/Bernoulli-06-2026-q180-enunciado.png}
+\end{center}
+
+Sabe-se que esses cabos são comercializados apenas em lotes fechados de um mesmo tipo de conjunto, nas seguintes opções:
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Conjunto} & \textbf{Metros de cabos por conjunto} \\ \hline
+I & 50 \\ \hline
+II & 60 \\ \hline
+III & 45 \\ \hline
+\end{tabular}
+\end{center}
+
+A equipe responsável deseja adquirir a quantidade necessária de conjuntos de um único tipo para garantir a execução do serviço, optando pelo modo que gere a menor sobra de material.
+
+Utilize 2{,}6 como aproximação para $\sqrt{7}$.
+
+Para que a manutenção seja realizada conforme os critérios da empresa, o conjunto de cabos a ser adquirido e a sobra resultante dessa compra, em metro, serão, respectivamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item I, com sobra de 0 m.
+  \item I, com sobra de 20 m.
+  \item II, com sobra de 10 m.
+  \item III, com sobra de 5 m.
+  \item III, com sobra de 20 m.
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [Bernoulli/07/2026] - Questão 157 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q157/07/2026]}}\label{qs2}
+Em uma competição de robótica, um robô foi programado para realizar um percurso fechado formado pelos lados de um triângulo (OAB). Na primeira etapa, ele se desloca do ponto O até o ponto A, percorrendo 5 metros. Na segunda etapa, segue do ponto A até o ponto B, percorrendo 3 metros. Na terceira etapa, desloca-se do ponto B até o ponto O, completando o percurso total de 15 metros.
+
+Nessas condições, o maior ângulo interno do polígono que representa a trajetória completa do robô mede
+
+\begin{enumerate}[label=\Alph*)]
+  \item 60°.
+  \item 90°.
+  \item 120°.
+  \item 135°.
+  \item 150°.
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+
+% ===== Questão 3 - [Bernoulli/05/2025] - Questão 167 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q167/05/2025]}}\label{qs3}
+Uma das funcionalidades dos aplicativos de mapas é o monitoramento do trânsito em tempo real. Em certo bairro havia um congestionamento em um trecho da rua Marte, de modo que o GPS sugeriu uma rota alternativa viável, passando pelas ruas Vênus e Mercúrio, como mostrado na imagem a seguir:
+
+\begin{center}
+  \includegraphics[width=6.8cm]{figuras/Bernoulli-05-2025-q167-enunciado.png}
+\end{center}
+
+Sabe-se que, na rota alternativa, o motorista deveria percorrer 600 m na Rua Vênus e 800 m na Rua Mercúrio. Além disso, de acordo com a configuração escolhida para o aplicativo, os valores informados de distância são arredondados para a centena mais próxima.
+
+Considerando $\sqrt{2} = 1{,}4$ e $\sqrt{3} = 1{,}7$, a medida do trecho congestionado da Rua Marte, em metro, aproximada de acordo com a configuração do aplicativo, foi de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1\,000.
+  \item 1\,100.
+  \item 1\,300.
+  \item 1\,400.
+  \item 1\,500.
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+
+% ===== Questão 4 - [Bernoulli/07/2025] - Questão 173 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q173/07/2025]}}\label{qs4}
+Em uma competição de ciclismo, o percurso terá formato triangular passando pelo mirante, pela cachoeira e pela praça em um parque ecológico como apresentado na imagem a seguir:
+
+\begin{center}
+  \includegraphics[width=10.1cm]{figuras/Bernoulli-07-2025-q173-enunciado.png}
+\end{center}
+
+De acordo com as informações apresentadas, a menor distância entre o mirante e a praça, é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 7{,}0 km.
+  \item 7{,}5 km.
+  \item 13{,}0 km.
+  \item 14{,}0 km.
+  \item 15{,}0 km.
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+
+% ===== Questão 5 - [Evolucional/07/2025] - Questão 178 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q178/07/2025]}}\label{qs5}
+A administração de um parque está construindo uma pista de caminhada em formato triangular que interligará as suas três principais atrações ($A$, $B$ e $C$). A região do parque tem um perímetro perfeitamente circular, com o centro em $O$.
+
+Até o momento, falta apenas criar a pista que irá conectar as atrações $A$ e $C$. As pistas entre as atrações $A$ e $B$ e entre as atrações $B$ e $C$ têm comprimentos iguais a, respectivamente, 1 km e 2 km, de modo que o ângulo formado entre a atração $A$, o ponto central da circunferência que define o perímetro, $O$, e a atração $C$ é igual a 120°, conforme a imagem abaixo.
+
+\begin{center}
+  \includegraphics[width=5cm]{figuras/Evolucional-07-2025-q178-enunciado.png}
+\end{center}
+
+Considere 1{,}7 como aproximação para $\sqrt{3}$.
+
+O comprimento mínimo total da pista de caminhada, em metro, será aproximadamente
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4{,}3.
+  \item 4{,}7.
+  \item 5{,}5.
+  \item 5{,}6.
+  \item 5{,}9.
+\end{enumerate}
+\label{qe5}
+\end{blocoquestao}
+% ===== Questão 6 - [Somos/04/2025] - Questão 174 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q174/04/2025]}}\label{qs6}
+Uma embarcação saiu da ilha de Madagascar (ponto A) em linha reta até um ponto B (próximo à África do Sul); em seguida, fez uma curva e rumou até o ponto C. Porém, devido a um problema técnico da embarcação, os comandantes foram obrigados a voltar para o ponto de partida e realizar reparos. O mapa mostra a rota que a embarcação realizou até esse momento.
+
+\begin{center}
+  \includegraphics[width=10.9cm]{figuras/Somos-04-2025-q174-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https:/\allowbreak{}/\allowbreak{}pixabay.\allowbreak{}com/\allowbreak{}pt/\allowbreak{}illustrations/\allowbreak{}\%C3\%A1frica-mapa- terra-continente-11115/. Acesso em: 30 nov. 2024 (adaptado).\end{flushright}
+
+Considerando que do ponto C ao ponto A a embarcação siga em linha reta, qual será a distância total, em mil km, percorrida por ela do início até o regresso? (Considere $\cos 30^{\circ} = 0{,}87$ e $\sqrt{1{,}088} = 1{,}04$.)
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3{,}40
+  \item 4{,}44
+  \item 4{,}49
+  \item 4{,}80
+  \item 5{,}40
+\end{enumerate}
+\label{qe6}
+\end{blocoquestao}
+
+% ===== Questão 7 - [Bernoulli/05/2024] - Questão 168 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q168/05/2024]}}\label{qs7}
+A figura a seguir representa uma grua que suspende uma viga utilizando alguns cabos presos à viga, sendo AB = 2 m, AC = 3 m e o ângulo entre esses cabos de 120°.
+
+\begin{center}
+  \includegraphics[width=7.9cm]{figuras/Bernoulli-05-2024-q168-enunciado.png}
+\end{center}
+
+De acordo com o exposto, a medida, em metro, da viga $\overline{BC}$ que está sendo suspensa pela grua é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\sqrt{7}$
+  \item 4
+  \item $\sqrt{19}$
+  \item 7
+  \item 19
+\end{enumerate}
+\label{qe7}
+\end{blocoquestao}
+
+% ===== Questão 8 - [Bernoulli/06/2024] - Questão 163 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q163/06/2024]}}\label{qs8}
+Em uma brincadeira, duas crianças se posicionaram lado a lado em um local, representado na imagem a seguir pelo ponto A, e correram em linha reta para direções distintas até receberem o sinal do juiz do jogo para pararem. Dado o sinal, uma criança estava localizada no ponto B e a outra criança estava localizada no ponto C. Na brincadeira, a partir desses pontos, elas deveriam correr uma em direção à outra, ganhando aquela criança que percorrer a maior distância nesse último trecho.
+
+\begin{center}
+  \includegraphics[width=6.9cm]{figuras/Bernoulli-06-2024-q163-enunciado.png}
+\end{center}
+
+Considerando a trajetória das crianças, o ângulo $B\hat{A}C$ formado mede 60°. Quando foi dado o sinal para elas pararem, a criança situada no ponto B correu em linha reta em direção ao ponto C, percorrendo $\dfrac{4}{7}$ da distância existente entre B e C e, portanto, vencendo a brincadeira.
+
+Sendo assim, a distância total percorrida pela criança vencedora entre os pontos B e C, em metro, foi igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6.
+  \item 8.
+  \item 14.
+  \item 16.
+  \item 22.
+\end{enumerate}
+\label{qe8}
+\end{blocoquestao}
+
+% ===== Questão 9 - [Bernoulli/06/2024] - Questão 168 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q168/06/2024]}}\label{qs9}
+A representação cartográfica chamada curva de nível de determinada montanha mostra os pontos A, B e C, que estão situados no mesmo nível. Uma empresa de engenharia, pretendendo ligar esses pontos com cabos subterrâneos, fez um estudo para o qual foi considerada uma circunferência, passando por A, B e C, de 150 metros de raio, como mostrado na figura a seguir.
+
+\begin{center}
+  \includegraphics[width=9.6cm]{figuras/Bernoulli-06-2024-q168-enunciado.png}
+\end{center}
+
+A ideia inicial da empresa era ligar os pontos A e B percorrendo o menor caminho possível com os cabos, em linha reta, num mesmo plano. Porém, após o estudo, foi constatado que o gasto com a perfuração da montanha seria menor caso os cabos passassem pelo ponto C, equidistante a A e B, pois, apesar de ser um caminho mais longo, seriam enfrentadas menores dificuldades com a perfuração do solo. O caminho escolhido para os cabos, então, foi aquele dado pelos segmentos de reta AC e CB, pertencentes ao mesmo plano, sendo que $A\hat{C}B = 120°$.
+
+Considerando $\sqrt{3} \cong 1{,}7$, a diferença, em metro, entre a medida total dos cabos no caminho escolhido e no caminho inicial, nessa ordem, é de, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 45.
+  \item 60.
+  \item 90.
+  \item 105.
+  \item 150.
+\end{enumerate}
+\label{qe9}
+\end{blocoquestao}
+
+% ===== Questão 10 - [Poliedro/01/2024] - Questão 148 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q148/01/2024]}}\label{qs10}
+A triangulação topográfica é um levantamento feito durante a realização de obras para obter a posição precisa de pontos em determinada área. A figura a seguir apresenta alguns conceitos importantes nesse processo.
+
+\begin{center}
+  \includegraphics[width=9.3cm]{figuras/Poliedro-01-2024-q148-enunciado.png}
+\end{center}
+
+Nessa imagem, o vértice do ângulo de observação corresponde à posição em que o topógrafo posiciona o seu equipamento, os lados da triangulação referem-se às distâncias do observador até os pontos que demarcam as posições em análise e a base da triangulação representa a distância entre tais pontos. Além disso, para que as medições feitas tenham maior estabilidade, recomenda-se que os vértices da triangulação sejam materializados com marcos de concreto.
+
+Sabe-se que um critério de validação dos resultados obtidos com a triangulação topográfica é que a base da triangulação tenha, no mínimo, $\dfrac{1}{4}$ do comprimento do maior lado da triangulação.
+
+Considere um engenheiro que, ao realizar um levantamento como esse, utiliza os lados da triangulação com medidas iguais a 700 m e 800 m, e a base da triangulação com a menor medida possível, de acordo com o critério de validação informado anteriormente.
+
+Nessas condições, o cosseno do ângulo de observação vale:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{11}{56}$
+  \item $\dfrac{19}{56}$
+  \item $\dfrac{47}{48}$
+  \item $\dfrac{99}{112}$
+  \item $\dfrac{109}{112}$
+\end{enumerate}
+\label{qe10}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 11 - [Bernoulli/04/2023] - Questão 157 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q157/04/2023]}}\label{qs11}
+Uma piscina de um clube foi construída no formato triangular ABC, de modo que os lados opostos a cada ângulo deste triângulo foram denominados com a letra minúscula referente ao tipo serviço encontrado naquele lado. Oposto ao ângulo A, encontra-se a venda de açucarados; oposto ao ângulo B, encontra-se a venda de bebidas; e oposto ao ângulo C, encontra-se a venda de churrasco.
+
+O modelo esquemático dessa piscina está descrito na imagem a seguir.
+
+\begin{center}
+  \includegraphics[width=8.2cm]{figuras/Bernoulli-04-2023-q157-enunciado.png}
+\end{center}
+
+Sabe-se que os lados c e b medem, respectivamente, 20 m e 21 m.
+
+Dessa maneira, o comprimento a da margem onde se encontra a venda de açucarados é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 58 m.
+  \item 41 m.
+  \item 29 m.
+  \item 25 m.
+  \item 22 m.
+\end{enumerate}
+\label{qe11}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 12 - [Bernoulli/05/2023] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q177/05/2023]}}\label{qs12}
+Os irmãos Alberto e Renato herdaram da sua família um grande terreno na forma de um paralelogramo, como representado na figura a seguir. Nesse terreno, os lados AB e AD medem, respectivamente, 8 km e 5 km.
+
+\begin{center}
+  \includegraphics[width=12.1cm]{figuras/Bernoulli-05-2023-q177-enunciado.png}
+\end{center}
+
+Para fazer a divisão do terreno, os irmãos decidiram construir uma cerca ligando os pontos A e C do paralelogramo.
+
+A medida dessa cerca, em quilômetro, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 7.
+  \item 8.
+  \item $\sqrt{69}$.
+  \item $\sqrt{89}$.
+  \item $\sqrt{129}$.
+\end{enumerate}
+\label{qe12}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 13 - [Bernoulli/Extra/2022] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q142/Extra/2022]}}\label{qs13}
+Para a construção de um prédio em um terreno plano triangular, uma construtora construiu uma cerca em dois dos lados do terreno e deixou o terceiro lado sem cerca para que os caminhões com os materiais pudessem entrar no terreno e descarregar os insumos necessários para a construção. A imagem a seguir mostra a vista de cima desse terreno, em que o lado tracejado não foi cercado.
+
+\begin{center}
+  \includegraphics[width=5.0cm]{figuras/Bernoulli-Extra-2022-q142-enunciado.png}
+\end{center}
+
+Considerando $\sqrt{21} \cong 4{,}6$, a medida aproximada do terceiro lado é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10{,}6 m.
+  \item 18{,}4 m.
+  \item 20{,}0 m.
+  \item 34{,}4 m.
+  \item 36{,}0 m.
+\end{enumerate}
+\label{qe13}
+\end{blocoquestao}
+
+% ===== Questão 14 - [Poliedro/02/2022] - Questão 174 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q174/02/2022]}}\label{qs14}
+Devido ao vazamento de óleo em determinada região litorânea, dois navios foram encarregados de instalar barreiras de contenção para evitar que a mancha de óleo se espalhe ainda mais, o que pode afetar o ecossistema local. Os dois navios saíram do ponto A e partiram em direção a dois pontos distintos, B e C, de modo que o ângulo entre as trajetórias retilíneas das embarcações se manteve sempre em 60°. Na figura, a forma de cor cinza representa a mancha de óleo, e o triângulo ABC a contenção realizada pelos navios.
+
+\begin{center}
+  \includegraphics[width=7.3cm]{figuras/Poliedro-02-2022-q174-enunciado.png}
+\end{center}
+
+Sabe-se que, a partir do ponto A, o navio que foi ao ponto B percorreu 14 km, e o navio que foi ao ponto C percorreu 35 km.
+
+Com base nessas informações, o perímetro, em quilômetro, da região ABC é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item $(7 + \sqrt{19}) \cdot 7$.
+  \item $(7 + \sqrt{24}) \cdot 7$.
+  \item $(7 + \sqrt{29}) \cdot 7$.
+  \item $(7 + \sqrt{34}) \cdot 7$.
+  \item $(7 + \sqrt{39}) \cdot 7$.
+\end{enumerate}
+\label{qe14}
+\end{blocoquestao}
+
+% ===== Questão 15 - [Bernoulli/07/2021] - Questão 178 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q178/07/2021]}}\label{qs15}
+O triângulo ABC, visto na imagem, é uma peça de um mosaico que será construído em uma superfície quadrada. Ele será colocado nessa superfície de modo que o maior dos seus lados se encaixe perfeitamente sobre o lado do quadrado, como representado a seguir.
+
+\begin{center}
+  \includegraphics[width=7.5cm]{figuras/Bernoulli-07-2021-q178-enunciado.png}
+\end{center}
+
+Nessas condições, a área da superfície quadrada em que será construído o mosaico é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 36 cm$^2$.
+  \item 100 cm$^2$.
+  \item 136 cm$^2$.
+  \item 196 cm$^2$.
+  \item 256 cm$^2$.
+\end{enumerate}
+\label{qe15}
+\end{blocoquestao}
+% ===== Questão 16 - [Poliedro/02/2021] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q168/02/2021]}}\label{qs16}
+Uma forma de se construir imagens com padrão espiral consiste em, a partir de uma figura geométrica regular, fazer a divisão de todos os seus lados com a mesma razão de seção, a qual deve ser aplicada em um único sentido (horário ou anti-horário). Assim, ao ligar os pontos que dividem os lados dessa figura inicial, obtém-se uma nova figura geométrica semelhante à primeira. A repetição desse processo a cada nova figura obtida confere um padrão espiralado à imagem, conforme o exemplo a seguir.
+
+\begin{center}
+  \includegraphics[width=4.5cm]{figuras/Poliedro-02-2021-q168-enunciado.png}
+\end{center}
+
+Considere que o processo descrito anteriormente seja realizado a partir de um triângulo equilátero e que a razão de seção escolhida para fazer a divisão dos lados seja $\dfrac{1}{2}$.
+
+Na elaboração dessa figura, a razão entre a área de um dado triângulo e a área do triângulo construído em seguida pelo processo descrito é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{1}{3}$
+  \item $\dfrac{\sqrt{3}}{3}$
+  \item $\dfrac{\sqrt{3}}{2}$
+  \item $\sqrt{3}$
+  \item 3
+\end{enumerate}
+\label{qe16}
+\end{blocoquestao}
+% ===== Questão 17 - [Poliedro/04/2021] - Questão 175 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q175/04/2021]}}\label{qs17}
+Em determinada cidade, o alcance do sinal de telefonia móvel forma uma região circular centrada no local em que a antena de celular está instalada. Na figura, a circunferência centrada na origem do plano cartesiano ilustra o limite do alcance do sinal nessa cidade, e os pontos A e B representam os celulares de duas pessoas que conversam entre si em uma chamada telefônica.
+
+\begin{center}
+  \includegraphics[width=5.5cm]{figuras/Poliedro-04-2021-q175-enunciado.png}
+\end{center}
+
+A distância entre as projeções dos pontos A e B no eixo horizontal, conforme destacado na figura, equivale a 1{,}35 km. Além disso, os ângulos correspondentes aos pontos A e B, tomados no sentido do ciclo trigonométrico, são iguais a 60° e 210°, respectivamente.
+
+Considere $\sqrt{3}\cong 1{,}7$.
+
+A distância em linha reta, em quilômetro, entre os pontos A e B é mais próxima de
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\sqrt{0{,}3}$.
+  \item $\sqrt{1{,}7}$.
+  \item $\sqrt{2{,}7}$.
+  \item $\sqrt{3{,}7}$.
+  \item $\sqrt{7{,}4}$.
+\end{enumerate}
+\label{qe17}
+\end{blocoquestao}
+% ===== Questão 18 - [SAS/03/2021] - Questão 171 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q171/03/2021]}}\label{qs18}
+Ao observar um novo sistema estelar, composto por dois planetas, $P_1$ e $P_2$, e uma lua (L) que orbita o maior deles, uma astrônoma conseguiu fotografar esse sistema no momento em que a lua, o planeta $P_2$ e a estrela (E) se encontravam alinhados, conforme ilustrado na figura a seguir.
+
+\begin{center}
+  \includegraphics[width=6.5cm]{figuras/SAS-03-2021-q171-enunciado.png}
+\end{center}
+
+Considere que 1 UA (unidade astronômica) equivale a, aproximadamente, 150 milhões de quilômetros.
+
+Considerando as distâncias apresentadas na figura, a distância entre os planetas $P_1$ e $P_2$, em bilhar de quilômetro, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}50.
+  \item 1{,}80.
+  \item 2{,}25.
+  \item 2{,}70.
+  \item 2{,}87.
+\end{enumerate}
+\label{qe18}
+\end{blocoquestao}
+% ===== Questão 19 - [SAS/04/2021] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q145/04/2021]}}\label{qs19}
+Durante uma partida de futebol, um goleiro (G) lançou a bola do jogo com a intenção de que ela seguisse em direção a um jogador (J) do seu time. No entanto, a bola, com uma velocidade média de 7 m/s e lançada rente ao chão, seguiu uma trajetória ($\overline{GP}$) diferente da pretendida pelo goleiro, conforme indica a figura a seguir.
+
+\begin{center}
+  \includegraphics[width=4.5cm]{figuras/SAS-04-2021-q145-enunciado.png}
+\end{center}
+
+Considere que, no mesmo instante em que o goleiro lançou a bola, o jogador, percebendo que a bola não chegaria até ele, correu com uma velocidade média de 3 m/s em linha reta, interceptando-a após 4 s no ponto P.
+
+A distância, em metro, que separava o goleiro do jogador no momento do lançamento da bola era de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12.
+  \item 14.
+  \item 16.
+  \item 20.
+  \item 25.
+\end{enumerate}
+\label{qe19}
+\end{blocoquestao}
+% ===== Questão 20 - [Bernoulli/06/2020] - Questão 167 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q167/06/2020]}}\label{qs20}
+O guindaste da figura possui dois braços, um móvel e um fixo. O braço móvel OB pode se movimentar pela ação de um macaco hidráulico posicionado próximo de O, aproximando-o ou afastando-o do braço fixo OA, que mede 13 m.
+
+\begin{center}
+  \includegraphics[width=0.4\linewidth]{figuras/Bernoulli-06-2020-q167-enunciado.png}
+\end{center}
+
+Em determinado momento, o macaco hidráulico faz um ângulo de 60° com os dois braços. Nessa posição, a medida do cabo de aço AB é 43 m.
+
+Sabendo que $\sqrt{6\,889} = 83$, a medida, em metro, do braço maior OB é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 45.
+  \item 48.
+  \item 50.
+  \item 51.
+  \item 86.
+\end{enumerate}
+\label{qe20}
+\end{blocoquestao}
+% ===== Questão 21 - [Bernoulli/07/2020] - Questão 153 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q153/07/2020]}}\label{qs21}
+Uma determinada área de \textit{camping} oferece dois pontos como atrativos turísticos: a cachoeira e a gruta. O acesso a esses locais é feito através de trilhas. O mapa simplificado da região está representado na figura a seguir e mostra que um turista saindo do \textit{camping} passando pelos dois atrativos e voltando ao \textit{camping} usando as trilhas percorre um triângulo.
+
+\begin{center}
+  \includegraphics[width=0.4\linewidth]{figuras/Bernoulli-07-2020-q153-enunciado.png}
+\end{center}
+
+Sabe-se que, usando as trilhas, a distância entre o \textit{camping} e a gruta é o dobro da distância da gruta até a cachoeira. Além disso, saindo do \textit{camping} passando pelos dois atrativos e voltando ao \textit{camping}, seguindo em um mesmo sentido, são percorridos 14 km.
+
+De acordo com as informações e sabendo que $\cos(\alpha) = 0{,}25$, a distância entre a cachoeira e o \textit{camping}, seguindo a trilha, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2{,}8 km.
+  \item 4{,}0 km.
+  \item 4{,}7 km.
+  \item 5{,}6 km.
+  \item 6{,}8 km.
+\end{enumerate}
+\label{qe21}
+\end{blocoquestao}
+% ===== Questão 22 - [SAS/01/2020] - Questão 173 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q173/01/2020]}}\label{qs22}
+A imagem a seguir ilustra o projeto de um escorregador de um parque aquático, na qual, observando-se uma das laterais, o ponto C representa o topo do escorregador e os pontos A e B representam, respectivamente, o fim da rampa e a base da escada, ficando conectados ao solo horizontalmente plano.
+
+\begin{center}
+  \includegraphics[width=0.55\linewidth]{figuras/SAS-01-2020-q173-enunciado.png}
+\end{center}
+
+Na elaboração desse projeto, determinou-se que as distâncias AB, AC e BC deveriam medir, respectivamente, 14 m, 9 m e 7 m. Para decidir como serão construídas as estruturas de segurança, deve ser levada em consideração a altura do escorregador.
+
+Essa altura, em metro, é expressa por
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{9}{2}$
+  \item $\dfrac{41}{7}$
+  \item $\dfrac{57}{7}$
+  \item $\dfrac{12\sqrt{5}}{7}$
+  \item $\dfrac{7\sqrt{15}}{8}$
+\end{enumerate}
+\label{qe22}
+\end{blocoquestao}
+% ===== Questão 23 - [SAS/03/2020] - Questão 166 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q166/03/2020]}}\label{qs23}
+Um desenhista esboçou uma ilustração da seguinte forma: em um triângulo equilátero ABC, com lado de 4 cm, inscreveu outro triângulo equilátero DEF, de modo que $\dfrac{AD}{DC}=\dfrac{EB}{AE}=\dfrac{FC}{BF}=\dfrac{1}{3}$. Em seguida, manteve o padrão de modo a produzir uma sequência de triângulos equiláteros sucessivamente inscritos, conforme a figura a seguir cujas medidas estão em centímetro.
+
+\begin{center}
+  \includegraphics[width=0.4\linewidth]{figuras/SAS-03-2020-q166-enunciado.png}
+\end{center}
+
+Para colorir a ilustração, o desenhista deseja começar do triângulo equilátero mais interno até o mais externo, pintando cada região com uma cor diferente.
+
+A região hachurada na figura anterior representa a última região pintada pelo desenhista.
+
+Considere $\cos 60^{\circ} = \dfrac{1}{2}$.
+
+A área, em centímetro quadrado, dessa região é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{(4-\sqrt{7})\sqrt{3}}{2}$
+  \item $\dfrac{3\sqrt{3}}{2}$
+  \item $\dfrac{9\sqrt{3}}{4}$
+  \item $\dfrac{23\sqrt{3}}{4}$
+  \item $\dfrac{\sqrt{3}}{2}$
+\end{enumerate}
+\label{qe23}
+\end{blocoquestao}
+% ===== Questão 24 - [SAS/04/2020] - Questão 147 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q147/04/2020]}}\label{qs24}
+Um fazendeiro produtor de grãos, a fim de ampliar a sua capacidade de armazenagem, solicitou a reconstrução de um celeiro. O celeiro será reconstruído na forma de um prisma reto de base pentagonal, conforme indicado na imagem a seguir.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/SAS-04-2020-q147-enunciado.png}
+\end{center}
+
+Adote $\sqrt{3} = 1{,}7$.
+
+A altura do novo celeiro será de, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6{,}5 m.
+  \item 6{,}7 m.
+  \item 7{,}0 m.
+  \item 7{,}5 m.
+  \item 9{,}8 m.
+\end{enumerate}
+\label{qe24}
+\end{blocoquestao}
+% ===== Questão 25 - [Bernoulli/04/2019] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q168/04/2019]}}\label{qs25}
+Um navio atracou em um ponto e, para ser amarrado no cais, ele foi preso por duas cordas PA e PB, fixadas nos pontos de apoio A e B, respectivamente. Observe a figura a seguir:
+
+\begin{center}
+  \includegraphics[width=0.4\linewidth]{figuras/Bernoulli-04-2019-q168-enunciado.png}
+\end{center}
+
+As cordas AP e BP, que estão conectadas ao navio e aos pontos de apoio, medem 20 metros cada.
+
+Considerando-se $\sqrt{3}\cong 1{,}7$, a distância entre os pontos de apoio A e B, em metros, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 37{,}0.
+  \item 34{,}0.
+  \item 30{,}0.
+  \item 24{,}0.
+  \item 17{,}0.
+\end{enumerate}
+\label{qe25}
+\end{blocoquestao}
+% ===== Questão 26 - [Poliedro/02/2019] - Questão 64 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q64/02/2019]}}\label{qs26}
+A seguir está representada a visão da tela de um radar, na qual é possível observar um plano cartesiano associado a uma malha formada por circunferências concêntricas, centradas na origem, e por semirretas com extremidades na origem que, juntamente com os eixos do plano cartesiano, definem 6 pares de ângulos opostos pelo vértice, todos congruentes e com medidas iguais a 30°. As medidas dos raios das circunferências são dadas em dezenas de km, e os pontos A e B representam as posições de dois submarinos monitorados pelo radar.
+
+\begin{center}
+  \includegraphics[width=0.6\linewidth]{figuras/Poliedro-02-2019-q64-enunciado.png}
+\end{center}
+
+A distância, em km, entre os submarinos que estão nos pontos A e B é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 40.
+  \item 44.
+  \item 70.
+  \item 77.
+  \item 80.
+\end{enumerate}
+\label{qe26}
+\end{blocoquestao}
+% ===== Questão 27 - [SAS/04/2019] - Questão 156 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q156/04/2019]}}\label{qs27}
+Duas pessoas estão em um campo plano e aberto treinando chutes de bola. A partir do ponto A da imagem, os jogadores chutam uma bola, um de cada vez, e cada um deles chuta somente em uma direção.
+
+A bola chutada pelo primeiro jogador se deslocou 100 metros de distância do ponto A, parando no ponto B, enquanto, no chute do segundo jogador, a bola se deslocou 60 metros, conforme a imagem.
+
+\begin{center}
+  \includegraphics[width=0.38\linewidth]{figuras/SAS-04-2019-q156-enunciado.png}
+\end{center}
+
+Os pontos de localização das duas bolas depois do chute e o ponto do chute inicial formam um triângulo, em que o ângulo $B\hat{A}C$ mede 120°.
+
+A menor distância entre os pontos em que as duas bolas pararam, em metro, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 78.
+  \item 87.
+  \item 117.
+  \item 140.
+  \item 160.
+\end{enumerate}
+\label{qe27}
+\end{blocoquestao}
+% ===== Questão 28 - [Poliedro/01/2018] - Questão 61 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q61/01/2018]}}\label{qs28}
+A sede do departamento de defesa dos Estados Unidos é um edifício cujo nome se remete ao seu formato geométrico: Pentágono. Localizado no condado de Arlington, Virgínia, esse edifício é um dos maiores do mundo, ocupando a área de um polígono regular com cinco lados de 590 m de comprimento, os quais formam ângulos de 108° entre si. A figura a seguir ilustra a posição de dois postos de observação, A e B, localizados no perímetro do telhado do edifício, onde os soldados montam guarda diariamente.
+
+\begin{center}
+  \includegraphics[width=0.3\linewidth]{figuras/Poliedro-01-2018-q61-enunciado1.png}
+\end{center}
+
+Suponha que o posto de observação A fica a 90 m de distância do vértice T e que o posto de observação B fica a 190 m de distância do vértice R e considere as seguintes informações:
+
+\begin{enumerate}[label=\Roman*.]
+  \item Teorema dos cossenos:
+
+  \begin{minipage}{0.3\linewidth}\centering\includegraphics[width=0.75\linewidth]{figuras/Poliedro-01-2018-q61-enunciado2.png}\end{minipage}\hspace{0.5cm}
+  \begin{minipage}{0.4\linewidth}$a^2=b^2+c^2-2\cdot b\cdot c\cdot\cos(\theta)$\end{minipage}
+  \item $\cos(108^\circ)\cong-0{,}3$
+  \item $\sqrt{53}\cong 7{,}3$
+\end{enumerate}
+
+Sendo assim, estima-se que a distância entre esses dois postos de observação é de, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 70 m.
+  \item 140 m.
+  \item 320 m.
+  \item 580 m.
+  \item 730 m.
+\end{enumerate}
+\label{qe28}
+\end{blocoquestao}
+% ===== Questão 29 - [Poliedro/04/2018] - Questão 59 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q59/04/2018]}}\label{qs29}
+Para proteger sua horta de galinhas, um fazendeiro decidiu construir um cercado em formato triangular. Ele possuía 36 m de arame e usou todo esse comprimento, sem perdas, para a construção do cercado. Partindo de um mesmo local, o homem construiu duas cercas retas, cada uma para uma direção diferente, sendo uma com 3 m e outra com 4 m de comprimento. Por fim, ele construiu a última cerca, ligando o final de cada uma das outras duas.
+
+Sabendo que cada metro de cerca gasta 4 m de arame, o cosseno do menor ângulo formado entre as duas primeiras cercas construídas é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{7}{8}$
+  \item $\dfrac{4}{5}$
+  \item $\dfrac{11}{16}$
+  \item 0
+  \item $-\dfrac{1}{4}$
+\end{enumerate}
+\label{qe29}
+\end{blocoquestao}
+% ===== Questão 30 - [Poliedro/04/2018] - Questão 90 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q90/04/2018]}}\label{qs30}
+O teodolito é um instrumento óptico utilizado para realizar medidas de ângulos verticais e horizontais, comumente usado em topografia, em navegação e em meteorologia, além da agrimensura e das redes de triangulação.
+
+Para a construção de uma ponte AB, três agrimensores posicionaram-se nos pontos A, B e C, conforme ilustrado a seguir, com seus respectivos teodolitos, e fizeram as devidas medições.
+
+\begin{center}
+  \includegraphics[width=0.25\linewidth]{figuras/Poliedro-04-2018-q90-enunciado.png}
+\end{center}
+
+Considerando $\sqrt{3} \cong 1{,}7$, o comprimento, em metros, dessa ponte, é, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 552.
+  \item 575.
+  \item 782.
+  \item 920.
+  \item 1,564.
+\end{enumerate}
+\label{qe30}
+\end{blocoquestao}
+% ===== Questão 31 - [SAS/02/2018] - Questão 151 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q151/02/2018]}}\label{qs31}
+A imagem representa uma ponte feita para conectar as margens de um rio, representadas pelos pontos A e B. Os segmentos $\overline{AD}$, $\overline{CD}$, $\overline{DE}$, $\overline{EG}$ e $\overline{FG}$ representam vigas de sustentação. A ponte tem 56 metros de extensão, e os pontos C, E e F dividem-na em segmentos congruentes.
+
+As vigas $\overline{EG}$ e $\overline{FG}$ medem, respectivamente, 14 metros e 8 metros. Deseja-se colocar uma viga de sustentação que conecte os pontos B e G.
+
+\begin{center}
+  \includegraphics[width=0.47\linewidth]{figuras/SAS-02-2018-q151-enunciado.png}
+\end{center}
+
+O comprimento da viga que será colocada, em metro, deve ser igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10.
+  \item 16.
+  \item 18.
+  \item 22.
+  \item 24.
+\end{enumerate}
+\label{qe31}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Lei dos Cossenos}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & B & 2 & C & 3 & C & 4 & C & 5 & B \\ \cline{1-10}
+6 & B & 7 & C & 8 & B & 9 & A & 10 & E \\ \cline{1-10}
+11 & C & 12 & E & 13 & B & 14 & A & 15 & D \\ \cline{1-10}
+16 & E & 17 & D & 18 & C & 19 & D & 20 & B \\ \cline{1-10}
+21 & D & 22 & D & 23 & C & 24 & B & 25 & B \\ \cline{1-10}
+26 & C & 27 & D & 28 & E & 29 & A & 30 & C \\ \cline{1-10}
+31 & C \\ \cline{1-2}
+\end{longtable}
+
+
+\end{document}

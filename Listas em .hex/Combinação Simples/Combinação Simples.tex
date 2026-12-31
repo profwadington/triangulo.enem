@@ -1,0 +1,2539 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Combinação Simples - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Bernoulli/00/2026] - Questão 174 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q174/00/2026]}}\label{qs1}
+\begin{center}\textbf{Festa das Nações terá mais de 40 pratos típicos de diversos países}\end{center}
+
+A Festa das Nações, evento gastronômico solidário realizado em prol do Serviço Social São Judas, contará com dezenas de pratos típicos de diversos países, como: Alemanha, Arábia Saudita e Japão. Na barraca alemã, serão servidos 3 pratos típicos; na árabe, 4 pratos; e na japonesa, 3 pratos.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://eriopreto.com.br\textgreater{}. Acesso em: 10 ago. 2023.\end{flushright}
+
+Uma pessoa nessa feira decidiu experimentar dois pratos típicos de cada um dos três países citados na reportagem.
+
+O total de maneiras distintas que essa pessoa pode escolher os pratos que irá experimentar é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6.
+  \item 8.
+  \item 36.
+  \item 54.
+  \item 432.
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [Bernoulli/07/2026] - Questão 175 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q175/07/2026]}}\label{qs2}
+Programas de recuperação de áreas degradadas em encostas urbanas frequentemente recorrem ao plantio de espécies nativas de raízes profundas, capazes de reduzir riscos de deslizamento. Em um projeto-piloto desenvolvido pela secretaria de meio ambiente de um município, uma faixa de encosta foi demarcada e dividida em 9 parcelas distintas, todas com as mesmas dimensões.
+
+O plano de manejo prevê que sejam plantadas mudas de uma mesma espécie nativa em 4 dessas parcelas, deixando as demais para a regeneração natural da vegetação. As mudas disponibilizadas pelo viveiro municipal são geneticamente equivalentes entre si, não havendo diferenciação entre elas, e cada parcela comporta, no máximo, uma muda.
+
+De quantas maneiras diferentes a equipe técnica pode selecionar as 4 parcelas que receberão as mudas?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{9!}{4!}$
+  \item $9! \cdot 4!$
+  \item $\dfrac{9!}{5!}$
+  \item $\dfrac{9!}{4! \cdot 5!}$
+  \item $9! \cdot 5!$
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+
+% ===== Questão 3 - [Bernoulli/08/2026] - Questão 160 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q160/08/2026]}}\label{qs3}
+Uma \textit{startup} de tecnologia participará de uma feira nacional para apresentar uma nova plataforma educacional. A empresa dispõe de 7 funcionários aptos a viajar, entre eles, a gerente e o subgerente, e precisa definir 4 representantes para compor a equipe que fará demonstrações, \textit{networking} e atendimento a visitantes. Entretanto, para garantir alternância de liderança e cobertura de turnos, a diretoria estabeleceu que a gerente e o subgerente não poderão integrar juntos a mesma equipe.
+
+De quantas maneiras distintas a equipe poderá ser formada?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 15
+  \item 25
+  \item 28
+  \item 30
+  \item 35
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+
+% ===== Questão 4 - [Bernoulli/Extra I/2026] - Questão 159 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q159/Extra I/2026]}}\label{qs4}
+A gestão ambiental de um município precisa acompanhar e fiscalizar os impactos da construção de uma nova rodovia que atravessará uma área de preservação. Para assegurar a viabilidade técnica dessa fiscalização, foi pré-selecionado um grupo de especialistas qualificados composto por 3 engenheiros ambientais, 3 biólogos e 2 geólogos.
+
+A comissão responsável será formada por exatamente três desses profissionais, que atuarão de maneira colaborativa e com igual poder de decisão. Contudo, a fim de garantir a multidisciplinaridade nas análises e nas deliberações, ficou estabelecido que a comissão não poderá ser composta exclusivamente por engenheiros ambientais nem exclusivamente por biólogos. Sabe-se que nenhum desses profissionais atua em mais de uma das funções apresentadas.
+
+O número total de comissões distintas que podem ser constituídas para essa fiscalização é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 18.
+  \item 24.
+  \item 28.
+  \item 54.
+  \item 56.
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+
+% ===== Questão 5 - [Poliedro/05/2026] - Questão 169 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q169/05/2026]}}\label{qs5}
+Uma pessoa irá distribuir balas de diversos sabores aos convidados de sua festa de aniversário. Em uma loja, ela encontrou oito opções de pacotes de balas, cada um de um sabor distinto e todos vendidos pelo mesmo preço: R\$ 16,50 por pacote. Dispondo de R\$ 100,00, essa pessoa decidiu gastar o maior valor possível com balas comprando pacotes de, pelo menos, cinco sabores diferentes.
+
+Ao todo, de quantas maneiras distintas ela pode fazer essa compra?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 28
+  \item 56
+  \item 196
+  \item 280
+  \item 308
+\end{enumerate}
+\label{qe5}
+\end{blocoquestao}
+
+% ===== Questão 6 - [Somos/01/2026] - Questão 143 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q143/01/2026]}}\label{qs6}
+Uma pizzaria oferece a seus clientes 30 sabores para as pizzas salgadas e 5 sabores para as pizzas doces, e cada uma delas pode ser subdividida em até dois sabores.
+
+Na celebração de um aniversário, 15 membros de uma família se reúnem e visitam essa pizzaria. Eles decidem que cada um poderá escolher o sabor de meia pizza salgada, com exceção da aniversariante, que poderá escolher os dois sabores de uma pizza salgada inteira, além de poder escolher os sabores para as duas pizzas doces que serão consumidas como sobremesa.
+
+Os membros da família combinam entre si que não escolherão sabores repetidos de pizza, e que as pizzas doces terão o máximo possível de sabores diferentes.
+
+Diante desse cenário, o total de possibilidades segundo as quais os sabores das pizzas poderão ser escolhidos por essa família é calculado por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $C_{35}^{19}$
+  \item $C_{35}^{20}$
+  \item $C_{30}^{15} \cdot C_{5}^{4}$
+  \item $C_{30}^{16} \cdot C_{5}^{2}$
+  \item $C_{30}^{16} \cdot C_{5}^{4}$
+\end{enumerate}
+\label{qe6}
+\end{blocoquestao}
+
+% ===== Questão 7 - [Somos/02/2026] - Questão 152 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q152/02/2026]}}\label{qs7}
+Uma empresa de jogos de tabuleiro produz roletas com diferentes colorações, mas todas com 12 marcações e com 3 cores. O trio de cores pode ser diferente, mas elas sempre se alternam na ordem Cor 1, Cor 2, Cor 3, Cor 1, Cor 2, Cor 3, e assim sucessivamente, conforme o padrão ilustrado na figura, alternadas segundo o padrão do esquema.
+
+\begin{center}
+  \includegraphics[width=8.0cm]{figuras/Somos-02-2026-q152-enunciado.png}
+\end{center}
+
+Se 10 cores estão disponíveis para a impressão das roletas, o total de diferentes modelos que podem ser produzidos pela empresa pode ser calculado por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $C_{10}^{3}$
+  \item $C_{12}^{10}$
+  \item $12 \cdot C_{12}^{10}$
+  \item $P_3 \cdot C_{10}^{3}$
+  \item $P_{12} \cdot C_{10}^{3}$
+\end{enumerate}
+\label{qe7}
+\end{blocoquestao}
+
+% ===== Questão 8 - [Somos/03/2026] - Questão 171 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q171/03/2026]}}\label{qs8}
+As topologias de redes descrevem o arranjo dos elementos de uma rede (computadores, cabos e outros componentes). São uma espécie de ``mapa'' da rede, que pode ser físico ou lógico.
+
+\begin{center}\textbf{Topologia em Malha (Mesh)}\end{center}
+
+Esta topologia possui uma ou múltiplas conexões ao mesmo ponto, podendo ser classificada em Malha Totalmente Conectada ou Malha Parcialmente Conectada, dependendo do nível de conectividade existente entre os pontos da rede.
+
+\begin{center}
+  \includegraphics[width=10.3cm]{figuras/Somos-03-2026-q171-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: www.bosontreinamentos.com.br. Acesso em: 21 out. 2021.\end{flushright}
+
+A tabela mostra o número de conexões necessárias para esse tipo de topologia, para algumas quantidades de equipamentos ligados.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Número de equipamentos} & 2 & 3 & 4 & 5 \\ \hline
+\textbf{Número de conexões} & 1 & 3 & 6 & 10 \\ \hline
+\end{tabular}
+\end{center}
+
+Considere que os aparelhos devem estar conectados cada um aos outros.
+
+Se uma rede que possui 5 equipamentos for ampliada acrescentando-se outros 2 computadores, o número adicional de ligações necessárias para manter a topologia em malha será
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4.
+  \item 8.
+  \item 11.
+  \item 14.
+  \item 21.
+\end{enumerate}
+\label{qe8}
+\end{blocoquestao}
+
+% ===== Questão 9 - [Somos/04/2026] - Questão 179 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q179/04/2026]}}\label{qs9}
+Um evento conta com 5 salas de apresentações, e a tabela a seguir representa a quantidade de pessoas alocadas em cada uma delas:
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Sala} & \textbf{Número de pessoas} & \textbf{Proporção de sorteados} \\ \hline
+1 & 20 & 40\% \\ \hline
+2 & 15 & 40\% \\ \hline
+3 & 30 & 20\% \\ \hline
+4 & 25 & 20\% \\ \hline
+5 & 10 & 50\% \\ \hline
+\end{tabular}
+\end{center}
+
+Nesse evento, para premiar alguns participantes, acontecerá um sorteio que funcionará da seguinte forma:
+\begin{itemize}
+  \item Primeiramente, escolhe-se aleatoriamente uma das 5 salas;
+  \item Da sala escolhida, é sorteado um número de pessoas equivalente à porcentagem determinada para ela.
+\end{itemize}
+
+A partir das informações fornecidas, se a sala escolhida for a de número 3, de quantos modos diferentes podem ser dispostos os sorteados?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $C_{25}^{5}$
+  \item $A_{15}^{6}$
+  \item $C_{20}^{8}$
+  \item $A_{30}^{6}$
+  \item $C_{30}^{6}$
+\end{enumerate}
+\label{qe9}
+\end{blocoquestao}
+
+% ===== Questão 10 - [SAS/03/2026] - Questão 152 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q152/03/2026]}}\label{qs10}
+Um grupo de viajantes pretende compor o roteiro da próxima viagem incluindo três reservas ecológicas distintas entre dez opções disponíveis, não importando a ordem das visitas. Entretanto, devido às condições de transporte interno, decidiram que, se incluírem a Reserva A, também deverão incluir a Reserva B; caso contrário, nenhuma das duas poderá fazer parte da escolha.
+
+A quantidade de maneiras de selecionar as três reservas é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 56.
+  \item 58.
+  \item 64.
+  \item 120.
+  \item 128.
+\end{enumerate}
+\label{qe10}
+\end{blocoquestao}
+
+% ===== Questão 11 - [SAS/04/2026] - Questão 160 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q160/04/2026]}}\label{qs11}
+Uma unidade hospitalar conta com 10 profissionais, dos quais 4 são médicos e 6 são enfermeiros. Entre eles, há um médico que coordena a equipe de médicos e um enfermeiro que dirige a equipe de enfermeiros.
+
+Para compor a escala diária, devem ser selecionados exatamente 4 profissionais, de modo que seja escalado ao menos 1 médico e 1 enfermeiro. Além disso, o médico coordenador e o enfermeiro dirigente não podem compor a mesma escala.
+
+Considere que as escalas se diferem apenas pelo conjunto de profissionais selecionados, isto é, a ordem de seleção deles é irrelevante.
+
+Com base nisso, quantas escalas diárias distintas podem ser formadas atendendo a essas condições?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 105
+  \item 126
+  \item 166
+  \item 182
+  \item 194
+\end{enumerate}
+\label{qe11}
+\end{blocoquestao}
+
+% ===== Questão 12 - [SAS/05/2026] - Questão 175 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q175/05/2026]}}\label{qs12}
+Para a abertura de um campeonato de eSports, uma desenvolvedora de jogos está montando uma equipe de demonstração composta de 5 jogadores. Originalmente, o grupo de seleção contava com 10 especialistas em ataque e 7 em defesa. No entanto, devido à ausência de 2 atacantes no dia da escalação, o número de especialistas em ataque caiu para 8. Com base nesse novo cenário, a organização estabeleceu que a equipe final deve ter, obrigatoriamente, ao menos 3 atacantes e 1 defensor.
+
+Diante dessas restrições, o número de maneiras distintas de se formar essa equipe é expresso por
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{8!}{5!3!} \cdot \dfrac{7!}{5!2!}$
+  \item $\dfrac{10!}{7!3!} \cdot \dfrac{7!}{5!2!}$
+  \item $\dfrac{8!}{5!3!} \cdot \dfrac{7!}{5!2!} + \dfrac{8!}{4!4!} \cdot 7$
+  \item $\dfrac{10!}{7!3!} \cdot \dfrac{7!}{5!2!} + \dfrac{8!}{4!4!} \cdot 7$
+  \item $\dfrac{10!}{7!3!} \cdot \dfrac{7!}{5!2!} + \dfrac{10!}{6!4!} \cdot 7$
+\end{enumerate}
+\label{qe12}
+\end{blocoquestao}
+
+% ===== Questão 13 - [Bernoulli/01/2025] - Questão 169 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q169/01/2025]}}\label{qs13}
+No jogo de cartas chamado Blackjack ou 21, cada jogador recebe duas cartas de baralho e, depois, podem ir retirando quantas cartas quiser do monte, de forma aleatória, com o objetivo de que a soma total das suas cartas se aproxime ao máximo de 21. Isso porque as duas cartas recebidas contêm um número ou símbolo que, somados, equivalem a certo valor. Caso a soma do total de cartas ultrapasse 21, o jogador é eliminado.
+
+Em uma variação desse jogo, cada jogador recebe duas cartas contendo números racionais, e podem ir retirando cartas de um monte de baralho, todas contendo também algum número racional, com o objetivo de que a soma dos números se aproxime ao máximo de 2, sem poder igualar ou ultrapassar esse valor. Caso isso ocorra, o jogador é eliminado.
+
+Um jogador iniciou o jogo com as cartas contendo os números 1{,}666… e 0{,}111… e pretende retirar mais duas cartas entre as quatro restantes no baralho, listadas a seguir:
+
+\begin{center}
+  \includegraphics[width=17.0cm]{figuras/Bernoulli-01-2025-q169-enunciado.png}
+\end{center}
+
+O número total de combinações que esse jogador pode retirar duas cartas, independentemente da ordem, sem ser eliminado é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0.
+  \item 2.
+  \item 3.
+  \item 4.
+  \item 6.
+\end{enumerate}
+\label{qe13}
+\end{blocoquestao}
+
+% ===== Questão 14 - [Bernoulli/02/2025] - Questão 170 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q170/02/2025]}}\label{qs14}
+Uma empresa de cursos online oferece 10 opções diferentes para os clientes. Sabe-se que o usuário pode montar kits de 1 a 10 cursos, dependendo da área de interesse, e que esses cursos são independentes, não havendo pré-requisitos de um para o outro. Como forma de fidelizar os clientes, a cada dia são liberados 2 cupons no aplicativo da empresa. Em cada um desses cupons constam os nomes dos cursos que estão com desconto. O total de cursos com desconto mostrados por cupom pode ser de 1 a 9. De acordo com o algoritmo utilizado no programa, os cupons serão gerados aleatoriamente, sem repetição, até que todas as possibilidades sejam utilizadas. Além disso, dois cupons são diferentes se houver pelo menos um curso diferente entre eles.
+
+A quantidade mínima de dias necessários para que os clientes tenham acesso a todos os cupons disponibilizados pelo aplicativo é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 255.
+  \item 256.
+  \item 510.
+  \item 511.
+  \item 512.
+\end{enumerate}
+\label{qe14}
+\end{blocoquestao}
+
+% ===== Questão 15 - [Bernoulli/03/2025] - Questão 149 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q149/03/2025]}}\label{qs15}
+Uma universidade oferece, durante as férias de final de ano, 4 opções de cursos de verão que podem ser feitos pelos alunos regulares. Ao se matricular, cada estudante preenche uma ficha indicando os cursos pretendidos, com opção de fazer a quantidade de cursos que desejar dentre os disponíveis, podendo optar por um, dois, três ou, até mesmo, por todos os quatro cursos de verão ofertados. Como houve muitos alunos interessados, para apresentação desses cursos a universidade pretende organizar reuniões nas quais participarão os alunos inscritos que escolheram exatamente a mesma quantidade e os mesmos cursos. Assim, cada aluno inscrito não precisará ir a mais de uma reunião nem precisará receber informações de algum curso que não tenha escolhido.
+
+O número máximo de reuniões que a universidade pode promover para apresentar esses cursos é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 7.
+  \item 8.
+  \item 15.
+  \item 16.
+  \item 24.
+\end{enumerate}
+\label{qe15}
+\end{blocoquestao}
+
+% ===== Questão 16 - [Bernoulli/08/2025] - Questão 143 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q143/08/2025]}}\label{qs16}
+Os jurados são membros da sociedade que participam, no Tribunal do Júri, dos julgamentos dos crimes dolosos contra a vida. O Tribunal do Júri, por sua vez, é composto por 1 (um) juiz e por 25 (vinte e cinco) jurados que serão sorteados dentre os alistados, 7 (sete) dos quais constituirão o Conselho de Sentença, em cada sessão de julgamento.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://www.tjmg.jus.br\textgreater{}. Acesso em: 10 jun. 2025. [Fragmento]\end{flushright}
+
+Em uma simulação com estudantes de Direito, o corpo de jurados selecionados para o Tribunal do Júri era composto por 10 homens e 15 mulheres. Antes do sorteio envolvendo os 25 selecionados, a professora definiu que o Conselho de Sentença seria composto por exatamente 3 homens e 4 mulheres com os nomes separados em dois potes: um apenas com nomes de homens e outro com apenas nomes de mulheres.
+
+A expressão que representa o número máximo de maneiras distintas de formar esse Conselho de Sentença é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $A_{10,3}$ + $A_{15,4}$
+  \item $A_{25,3} \cdot A_{25,4}$
+  \item $C_{10,3}$ + $C_{15,4}$
+  \item $C_{10,3}$ . $C_{15,4}$
+  \item $C_{25,10}$ . $C_{25,15}$
+\end{enumerate}
+\label{qe16}
+\end{blocoquestao}
+
+% ===== Questão 17 - [Bernoulli/08/2025] - Questão 170 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q170/08/2025]}}\label{qs17}
+\begin{center}\textbf{Festival do Queijo Artesanal Mineiro}\end{center}
+
+\begin{center}\textbf{reúne produtores de 11 regiões do estado}\end{center}
+
+Evento será realizado em Belo Horizonte até o dia 10 de junho. Visitantes poderão degustar variedades do produto, além de opções para harmonizar com o alimento.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://globorural.globo.com\textgreater{}. Acesso em: 13 ago. 2023.\end{flushright}
+
+Uma pessoa deseja comprar produtos de quatro das regiões que estarão presentes no festival.
+
+O total de maneiras distintas que ela pode escolher as regiões das quais vai adquirir produtos é dado por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{11!}{4!}$
+  \item $\dfrac{11!}{7!}$
+  \item $\dfrac{11!}{4!7!}$
+  \item $\dfrac{11. 4!}{11!}$
+  \item $\dfrac{11. 7!}{11!}$
+\end{enumerate}
+\label{qe17}
+\end{blocoquestao}
+
+% ===== Questão 18 - [Evolucional/04/2025] - Questão 147 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q147/04/2025]}}\label{qs18}
+Um serviço de buffet foi contratado para servir crepes em uma festa. O buffet tem quatro opções de massa e oito opções de recheio, entre carnes, queijos e temperos. Para fazer o pedido, o convidado deve escolher apenas uma massa e no máximo três recheios, não sendo permitido pedir crepe sem recheio.
+
+Qual é a quantidade de opções diferentes de crepes disponíveis?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 104
+  \item 224
+  \item 368
+  \item 495
+  \item 520
+\end{enumerate}
+\label{qe18}
+\end{blocoquestao}
+% ===== Questão 19 - [Evolucional/05/2025] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q150/05/2025]}}\label{qs19}
+À medida em que alcançam maior popularidade, os jogos digitais enfrentam visões que conservam estereótipos antigos. No entanto, o meio virtual se apresentou como um tipo de escape para pessoas durante a quarentena, e passou a ser uma das principais formas de interação social, como também de entretenimento. Um jogo que ficou famoso nesse período se passa em uma nave e pode ser jogado por um grupo de, no máximo, dez jogadores, sendo uma formação inicial composta por tripulantes e impostores, no qual o modo clássico do jogo possui apenas dois impostores.
+
+Inicialmente, sete amigos decidem jogar o modo clássico desse jogo e, posteriormente, mais três amigos juntaram-se ao grupo.
+
+\begin{flushright}\footnotesize IBARRA, P.; BARBIRATO, P. \textbf{Jogos digitais serviram como forma de interação na pandemia}. Disponível em: https://www.correiobraziliense.com.br. Acesso em: 31 mar. 2021 (adaptado).\end{flushright}
+
+Após a chegada do trio de amigos, o número de formações iniciais possíveis aumentou em
+
+\begin{enumerate}[label=\Alph*)]
+  \item 21.
+  \item 24.
+  \item 45.
+  \item 48.
+  \item 66.
+\end{enumerate}
+\label{qe19}
+\end{blocoquestao}
+% ===== Questão 20 - [Evolucional/06/2025] - Questão 147 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q147/06/2025]}}\label{qs20}
+Uma piscina de um clube tem sete saídas diferentes para evacuação de água. Ao esvaziar a piscina, podem ser utilizadas de duas a cinco saídas de água simultaneamente.
+
+De quantas maneiras diferentes podem ser escolhidas as saídas de água para o esvaziamento da piscina?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $A_{7,2}\times A_{7,3}\times A_{7,4}\times A_{7,5}$
+  \item $C_{7,2}\times C_{7,3}\times C_{7,4}\times C_{7,5}$
+  \item $A_{7,0}+A_{7,1}+A_{7,6}+A_{7,7}$
+  \item $C_{7,0}+C_{7,1}+C_{7,6}+C_{7,7}$
+  \item $C_{7,2}+C_{7,3}+C_{7,4}+C_{7,5}$
+\end{enumerate}
+\label{qe20}
+\end{blocoquestao}
+% ===== Questão 21 - [Evolucional/07/2025] - Questão 143 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q143/07/2025]}}\label{qs21}
+Um algoritmo foi criado para gerar recomendações de artigos de notícias a partir de um banco com os 20 artigos distintos mais relevantes sobre o assunto selecionado. Para exibir essas sugestões ao usuário, o sistema seleciona 6 artigos diferentes do banco para análise e, em seguida, escolhe pelo menos 4 deles para compor a recomendação final.
+
+Qual é a expressão que representa a quantidade total de recomendações distintas que o algoritmo pode gerar para o usuário?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{20!}{14!\times 6!}\times\dfrac{6!}{2!\times 4!}$
+  \item $\dfrac{20!}{6!}+\dfrac{6!}{4!}+\dfrac{6!}{5!}+\dfrac{6!}{6!}$
+  \item $\dfrac{20!}{6!}\times\left(\dfrac{6!}{4!}+\dfrac{6!}{5!}+\dfrac{6!}{6!}\right)$
+  \item $\dfrac{20!}{14!\times 6!}+\dfrac{6!}{2!\times 4!}+\dfrac{6!}{1!\times 5!}+\dfrac{6!}{0!\times 6!}$
+  \item $\dfrac{20!}{14!\times 6!}\times\left(\dfrac{6!}{2!\times 4!}+\dfrac{6!}{1!\times 5!}+\dfrac{6!}{0!\times 6!}\right)$
+\end{enumerate}
+\label{qe21}
+\end{blocoquestao}
+% ===== Questão 22 - [Evolucional/07/2025] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q150/07/2025]}}\label{qs22}
+Uma fábrica produz quatro modelos diferentes de ladrilhos hidráulicos, e um cliente pode escolher até três modelos distintos para compor um padrão de ladrilhamento. Cada tipo de ladrilho pode ser selecionado em uma das duas cores disponíveis: clara ou escura, e todas as peças de um mesmo modelo devem ter a mesma cor no padrão escolhido.
+
+Qual é o total de padrões de ladrilhamento distintos que o cliente pode escolher?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 64
+  \item 32
+  \item 28
+  \item 18
+  \item 14
+\end{enumerate}
+\label{qe22}
+\end{blocoquestao}
+% ===== Questão 23 - [Evolucional/08/2025] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q163/08/2025]}}\label{qs23}
+Uma pessoa possui um cadeado que é aberto com uma senha de quatro dígitos, formados por números de 0 a 9. Após um longo período sem usá-lo, ela tentou abri-lo com a combinação mostrada na imagem abaixo.
+
+\begin{center}
+  \includegraphics[width=3cm]{figuras/Evolucional-08-2025-q163-enunciado.png}
+\end{center}
+
+Ela sabe que somente dois dos números estão corretos, apesar de não ter certeza da posição, e que os algarismos escolhidos não se repetem.
+
+De acordo com as informações sobre o cadeado, qual é a quantidade máxima de senhas distintas que a pessoa deve testar para conseguir abri-lo?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 360
+  \item 1,440
+  \item 2,160
+  \item 3,024
+  \item 4,032
+\end{enumerate}
+\label{qe23}
+\end{blocoquestao}
+% ===== Questão 24 - [Poliedro/04/2025] - Questão 146 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q146/04/2025]}}\label{qs24}
+Uma pessoa esqueceu a senha do cadeado de sua mala de viagem. Ela sabe que a senha em questão é um número par formado por quatro algarismos diferentes e que todas as senhas numéricas criadas por ela são sempre iniciadas por uma sequência que contém, apenas em ordem crescente ou decrescente, os números referentes aos dias em que cada um de seus três filhos comemoram aniversário: 1, 2, e 7.
+
+Ao todo, quantas possibilidades distintas existem para a senha do cadeado dessa pessoa?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2
+  \item 6
+  \item 8
+  \item 10
+  \item 15
+\end{enumerate}
+\label{qe24}
+\end{blocoquestao}
+
+% ===== Questão 25 - [SAS/04/2025] - Questão 165 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q165/04/2025]}}\label{qs25}
+A população de uma cidade tem reclamado da falta de integração entre os diferentes meios de transporte públicos disponíveis. A Secretaria de Transporte decidiu formar uma comissão com quatro engenheiros de tráfego para analisar o caso e propor soluções. Ao todo, a secretaria conta com dez engenheiros, dos quais dois são responsáveis por coordenar a equipe. Como um desses coordenadores já está alocado na resolução de outro problema de mobilidade urbana, não poderá fazer parte dessa comissão, acarretando a participação obrigatória do outro.
+
+Dessa forma, de quantas maneiras diferentes essa comissão pode ser formada?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{9!}{6!}$
+  \item $\dfrac{8!}{5!}$
+  \item $\dfrac{9!}{3!6!}$
+  \item $\dfrac{8!}{3!5!}$
+  \item $\dfrac{8!}{2!6!}$
+\end{enumerate}
+\label{qe25}
+\end{blocoquestao}
+
+% ===== Questão 26 - [Somos/01/2025] - Questão 175 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q175/01/2025]}}\label{qs26}
+A Copa do Mundo é um evento internacional do futebol que acontece a cada quatro anos. É uma competição que reúne vários países para disputar o troféu de campeão daquela edição. A Copa do Mundo, em seu formato atual, está organizada entre 32 seleções, divididas em 8 grupos de 4 equipes. São classificadas 2 equipes de cada grupo para irem para a próxima fase dos jogos.
+
+Considerando que cada grupo é composto de 4 equipes, quantos jogos, no total, são disputados pelos oito grupos na primeira fase dos jogos?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12
+  \item 16
+  \item 24
+  \item 32
+  \item 48
+\end{enumerate}
+\label{qe26}
+\end{blocoquestao}
+
+% ===== Questão 27 - [Somos/03/2025] - Questão 174 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q174/03/2025]}}\label{qs27}
+TEXTO I
+
+A topologia de rede é a forma como você organiza os elementos de uma rede de comunicação. A estrutura topológica pode ser representada física ou logicamente.
+
+\begin{flushright}\footnotesize Disponível em: www.internationalit.com/post/topologia-de-rede- conhe\%C3\%A7a-os-principais-tipos. Acesso em: 20 dez. 2021.\end{flushright}
+
+TEXTO II
+
+Uma topologia de malha pode ser completamente conectada ou parcialmente conectada. Em uma topologia de malha totalmente conectada, cada computador tem uma conexão com todos os outros computadores da rede.
+
+O número de conexões pode ser calculado usando a seguinte fórmula: $\dfrac{n(n - 1)}{2}$, em que n é o número de computadores na rede.
+
+\begin{flushright}\footnotesize Disponível em: https://maestrovirtuale.com/topologia-de-malha- recursos-vantagens-desvantagens/. Acesso em: 20 dez. 2021.\end{flushright}
+
+Em uma empresa será montada uma rede na qual a topologia utilizada será de malha totalmente conectada. Para essa empresa, calcula-se que o número máximo de conexões para um bom desempenho seja 21. O número máximo de computadores que podem ser ligados e essa rede é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5.
+  \item 6.
+  \item 7.
+  \item 210.
+  \item 231.
+\end{enumerate}
+\label{qe27}
+\end{blocoquestao}
+
+% ===== Questão 28 - [SAS/01/2025] - Questão 138 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q138/01/2025]}}\label{qs28}
+Uma agência de publicidade precisa selecionar cinco funcionários para participar de uma conferência internacional. Ela dispõe de nove funcionários, dos quais cinco são brasileiros e os demais são de diferentes nacionalidades. Para a seleção, a agência deve incluir exatamente dois brasileiros.
+
+De quantas maneiras distintas a agência poderá realizar essa seleção?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{5!}{2!\,3!}$
+  \item $\dfrac{9!}{5!\,4!}$
+  \item $\dfrac{5!}{2!\,3!} + \dfrac{4!}{3!\,1!}$
+  \item $\dfrac{5!}{2!\,3!} \cdot \dfrac{4!}{3!\,1!}$
+  \item $\dfrac{9!}{2!\,7!} \cdot \dfrac{7!}{3!\,4!}$
+\end{enumerate}
+\label{qe28}
+\end{blocoquestao}
+
+% ===== Questão 29 - [SAS/05/2025] - Questão 173 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q173/05/2025]}}\label{qs29}
+Uma loja de informática vende kits de periféricos de computador a um valor fixo. Os kits são montados pelos clientes e devem conter 7 periféricos, dos quais 4 devem ser de entrada e 3 devem ser de saída. Para a montagem dos kits, a loja disponibiliza 12 periféricos de entrada e 8 de saída.
+
+O número de kits distintos que podem ser montados é dado por
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{20!}{7!\,13!}$
+  \item $\dfrac{12!}{4!} \cdot \dfrac{8!}{3!}$
+  \item $\dfrac{12!}{8!} \cdot \dfrac{8!}{5!}$
+  \item $\dfrac{12!}{4!\,8!} \cdot \dfrac{8!}{3!\,5!}$
+  \item $\dfrac{12!}{4!\,8!} + \dfrac{8!}{3!\,5!}$
+\end{enumerate}
+\label{qe29}
+\end{blocoquestao}
+
+% ===== Questão 30 - [Bernoulli/00/2024] - Questão 172 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q172/00/2024]}}\label{qs30}
+Em uma distribuidora de bebidas, devem ser organizados 9 fardos iguais de garrafas de refrigerante. Sabe-se que há três espaços iguais disponíveis no galpão da distribuidora e que o empilhamento máximo, em cada um deles, é de 10 fardos.
+
+Desse modo, o número de maneiras diferentes em que esses fardos podem ser empilhados, sabendo que a ordem de distribuição nos espaços é irrelevante, pode ser dado pela expressão:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $C_{9,6}$
+  \item $C_{10,3}$
+  \item $C_{10,9}$
+  \item $C_{11,2}$
+  \item $C_{11,8}$
+\end{enumerate}
+\label{qe30}
+\end{blocoquestao}
+
+% ===== Questão 31 - [Bernoulli/01/2024] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q179/01/2024]}}\label{qs31}
+Em uma determinada cidade, acontecerá uma feira com expositores rurais. Um desses expositores pretende exibir os animais de sua propriedade, os quais são de sete espécies diferentes, sendo um de cada espécie. De acordo com o regulamento, os animais levados a essa feira podem ser expostos todos juntos ou em grupos menores.
+
+Sabendo-se que esse expositor exibirá pelo menos uma espécie no primeiro dia, o total de subconjuntos de espécies de animais que ele pode expor nesse dia é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 28.
+  \item 42.
+  \item 49.
+  \item 127.
+  \item 255.
+\end{enumerate}
+\label{qe31}
+\end{blocoquestao}
+
+% ===== Questão 32 - [Bernoulli/02/2024] - Questão 172 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q172/02/2024]}}\label{qs32}
+Alguns amigos foram a uma sorveteria, na qual estavam disponíveis 8 sabores diferentes de sorvete, sendo vendidos em vasilhas que podiam conter até 8 bolas de sorvete. Sabe-se que a ordem da escolha dos sabores é irrelevante, isto é, os mesmos sabores escolhidos em ordens diferentes não formam vasilhas distintas. Além disso, não é possível repetir os sabores na montagem das vasilhas. Baseando-se nessas informações, um dos amigos, mais seletivo, primeiramente quis verificar quantas opções de montagem de vasilhas eram possíveis, contendo uma ou mais bolas de sorvete.
+
+O total procurado é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 16.
+  \item 56.
+  \item 64.
+  \item 127.
+  \item 255.
+\end{enumerate}
+\label{qe32}
+\end{blocoquestao}
+
+% ===== Questão 33 - [Bernoulli/04/2024] - Questão 167 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q167/04/2024]}}\label{qs33}
+O cérebro humano é formado por uma enorme rede de fios muito finos, composta por células nervosas – os neurônios. A tarefa do neurônio é conduzir as mensagens dentro do cérebro e do sistema nervoso e, para isso, ele realiza ligações com até outros 20 mil neurônios. Essas ligações são conhecidas como sinapses.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://super.abril.com.br\textgreater{}. Acesso em: 6 fev. 2024 (Adaptação).\end{flushright}
+
+Para ilustrar a quantidade de sinapses realizadas por um grupo de neurônios que contam com o máximo de ligações entre eles, foi simulada uma estrutura poligonal na qual cada vértice correspondia a um neurônio e em que as arestas e diagonais correspondiam às sinapses. Nesse modelo, representado parcialmente a seguir, a partir de cada um dos neurônios, buscava-se mostrar todas as sinapses possíveis entre eles.
+
+\begin{center}
+  \includegraphics[width=9.6cm]{figuras/Bernoulli-04-2024-q167-enunciado.png}
+\end{center}
+
+Sabe-se que a sinapse partindo do neurônio I para o II é a mesma que é observada partindo do neurônio II para o I. Com base nessas informações, o total de sinapses entre os neurônios desse modelo é dado por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10\,000 . 19\,997
+  \item 10\,000 . 19\,999
+  \item 20\,001 . 9\,999
+  \item 20\,001 . 10\,000
+  \item 20\,001 . 19\,998
+\end{enumerate}
+\label{qe33}
+\end{blocoquestao}
+
+% ===== Questão 34 - [Bernoulli/05/2024] - Questão 137 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q137/05/2024]}}\label{qs34}
+Um grupo de oito amigos se juntou em um grande campo para fazer uma brincadeira de telefone de copos. Essa brincadeira consiste em construir um equipamento formado por dois copos amarrados nas extremidades de um pedaço de barbante de modo que duas pessoas possam se comunicar através dele. Eles produziram uma quantidade de equipamentos contendo duplas de copos com um pedaço de barbante de modo que cada um dos oito amigos, que ficaram posicionados como se estivessem nos vértices de um octógono, tivesse um copo dedicado à comunicação com cada um dos outros amigos.
+
+A quantidade de pedaços de barbante utilizados na confecção de todos os equipamentos foi igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 16.
+  \item 20.
+  \item 28.
+  \item 56.
+  \item 64.
+\end{enumerate}
+\label{qe34}
+\end{blocoquestao}
+
+% ===== Questão 35 - [Poliedro/04/2024] - Questão 157 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q157/04/2024]}}\label{qs35}
+As ecobags são sacolas reutilizáveis feitas de materiais biodegradáveis, como o algodão, e que representam uma alternativa sustentável ao uso e descarte indiscriminado de sacolas plásticas, um dos grandes poluidores do meio ambiente.
+
+Uma loja de artesanato vende ecobags personalizadas com temas variados, todas pelo mesmo preço y. Certa vez, um cliente dessa loja decidiu presentear alguns amigos com um número x de ecobags, quantidade esta que, pelo valor de venda y, daria um total de R\$ 80{,}00. Porém, quando o cliente foi fazer o pagamento das sacolas no caixa, a vendedora informou que, pela quantidade de ecobags escolhidas, ele poderia escolher mais três sacolas sem alterar o valor total da compra, o que corresponderia a um desconto de R\$ 6{,}00 no preço de cada ecobag.
+
+Sabendo que o cliente optou pela compra com desconto, qual foi a quantidade total de ecobags compradas?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5
+  \item 8
+  \item 10
+  \item 11
+  \item 16
+\end{enumerate}
+\label{qe35}
+\end{blocoquestao}
+
+% ===== Questão 36 - [Poliedro/03/2024] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q179/03/2024]}}\label{qs36}
+Uma classe com 30 estudantes da 3$^{a}$ série do Ensino Médio se organizou para formar a comissão de formatura, que, inicialmente, seria composta de um presidente, um vice-presidente, um tesoureiro, um gerenciador de redes sociais e um ouvidor. Porém, antes que a comissão fosse formada nesse modelo, uma nova reunião dos alunos definiu que não haveria divisão de cargos entre os comissionados, pois as cinco pessoas escolhidas deveriam exercer todas as funções necessárias conjuntamente. Considere que os 30 alunos da classe têm condições de integrar a comissão de formatura.
+
+Com a mudança na lógica de formação do grupo de cinco pessoas, o novo número de comissões distintas que podem ser formadas é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 120 vezes menor do que o da lógica de formação com divisão de cargos.
+  \item 120 vezes maior do que o da lógica de formação com divisão de cargos.
+  \item igual ao da lógica de formação com divisão de cargos.
+  \item 100 vezes menor do que o da lógica de formação com divisão de cargos.
+  \item 100 vezes maior do que o da lógica de formação com divisão de cargos.
+\end{enumerate}
+\label{qe36}
+\end{blocoquestao}
+
+% ===== Questão 37 - [Poliedro/01/2024] - Questão 180 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q180/01/2024]}}\label{qs37}
+A imagem a seguir mostra algumas peças de um jogo chamado dominó mexicano. Diferentemente do jogo de dominó popularmente conhecido no Brasil, o dominó mexicano utiliza um conjunto de peças com pares de números que vão de zero até 12.
+
+\begin{center}
+  \includegraphics[width=9.8cm]{figuras/Poliedro-01-2024-q180-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://www.ecocacaepesca.com.br\textgreater{}. Acesso em: 20 mar. 2023.\end{flushright}
+
+Em termos matemáticos, as peças de um dominó mexicano podem ser descritas por conjuntos, subconjuntos e produtos cartesianos. Para isso, considere o produto cartesiano $A^{2}$, em que $A = \{n \in \mathbb{N} \mid n \leq 12\}$. Assim, o conjunto de peças do dominó mexicano é descrito pela relação $M = \{(x, y) \in A^{2} \mid y \leq x\}$, de modo que cada elemento de M representa uma peça diferente do jogo.
+
+Nessas condições, o número total de peças de um dominó mexicano é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 66.
+  \item 72.
+  \item 78.
+  \item 85.
+  \item 91.
+\end{enumerate}
+\label{qe37}
+\end{blocoquestao}
+
+% ===== Questão 38 - [Poliedro/05/2024] - Questão 170 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q170/05/2024]}}\label{qs38}
+Uma pesquisa realizada por uma revista especializada em noivas revelou que as flores mais utilizadas para compor o buquê são a tulipa, a camélia, a acácia e o copo-de-leite.
+
+Após ler essa publicação, o dono de uma floricultura decidiu fotografar todas as opções de buquês com três tipos de flores que podem ser montados com as variedades citadas na pesquisa, a fim de postar as imagens nas redes sociais da loja. Desconsidere a troca de posição entre os tipos de flores dentro do mesmo buquê.
+
+O número de buquês distintos fotografados pelo dono da floricultura é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 4.
+  \item 6.
+  \item 8.
+  \item 24.
+\end{enumerate}
+\label{qe38}
+\end{blocoquestao}
+
+% ===== Questão 39 - [Poliedro/02/2024] - Questão 151 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q151/02/2024]}}\label{qs39}
+A marimba é um instrumento que contém teclas que seguem a lógica do piano; porém, a sua principal dificuldade está no fato de ela ser tocada com quatro baquetas. O desafio está em aprender a mexer com as baquetas para obter acordes mais abertos ou mais fechados e para alcançar toda a extensão do instrumento.
+
+\begin{center}
+  \includegraphics[width=8.6cm]{figuras/Poliedro-02-2024-q151-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://www.unicamp.br\textgreater{}. Acesso em: 25 out. 2023. (Adaptado)\end{flushright}
+
+Durante uma apresentação de jazz, um tocador de marimba deverá preencher a harmonia da música tocando, simultaneamente, pelo menos duas notas do acorde de mi com sétima (E7).
+
+As notas desse acorde são mi (E), sol sustenido (G\#), si (B) e ré (D).
+
+Quantas opções tem esse músico para a escolha das notas que vai tocar?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6
+  \item 10
+  \item 11
+  \item 15
+  \item 16
+\end{enumerate}
+\label{qe39}
+\end{blocoquestao}
+
+% ===== Questão 40 - [Bernoulli/07/2024] - Questão 147 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q147/07/2024]}}\label{qs40}
+Para o treinamento de uma equipe do jogo de queimada, o técnico do time possui, à sua disposição, cinco atletas. Durante o treinamento, ele irá escolher subconjuntos do conjunto dos atletas disponíveis, sendo que serão descartados os subconjuntos vazio e o próprio conjunto.
+
+Para cada escolha de um subconjunto, será realizada uma prática diferente nesse treinamento.
+
+O número de práticas que serão realizadas é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2.
+  \item 8.
+  \item 16.
+  \item 30.
+  \item 32.
+\end{enumerate}
+\label{qe40}
+\end{blocoquestao}
+
+% ===== Questão 41 - [Somos/01/2024] - Questão 153 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q153/01/2024]}}\label{qs41}
+A Lotofácil é, como o próprio nome diz, fácil de apostar e principalmente de ganhar. Você marca entre 15 e 20 números, dentre os 25 disponíveis no volante, e fatura prêmio se acertar 11, 12, 13, 14 ou 15 números. Pode ainda deixar que o sistema escolha os números para você por meio da Surpresinha, ou concorrer com a mesma aposta por 3, 6, 12, 18 ou 24 concursos consecutivos através da Teimosinha.
+
+\begin{flushright}\footnotesize Disponível em: www.loterias.caixa.gov.br. Acesso em: 29 set. 2023.\end{flushright}
+
+De acordo com a Caixa Econômica Federal, a probabilidade de ganhar na Lotofácil com uma aposta de 15 números é 1 em 3\,268\,760. Já com uma aposta de 20 números, a probabilidade de acertar 15 números é, aproximadamente:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{1}{653\,752}$
+  \item $\dfrac{1}{163\,438}$
+  \item $\dfrac{1}{210}$
+  \item $\dfrac{1}{62}$
+  \item $\dfrac{1}{20}$
+\end{enumerate}
+\label{qe41}
+\end{blocoquestao}
+
+% ===== Questão 42 - [Somos/01/2024] - Questão 168 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q168/01/2024]}}\label{qs42}
+Uma empresa possui 15 funcionários, dos quais 6 são mulheres. A cada ano, essa empresa contrata uma psicóloga, por alguns meses, para realizar dinâmicas com os seus funcionários, a fim de que o convívio entre eles sempre se fortaleça, bem como melhorar seus desempenhos funcionais. Para isso, a psicóloga deverá separá-los em grupos de 3 pessoas, tal que, em cada um desses grupos, nunca tivessem todas as pessoas do mesmo sexo, assim as dinâmicas seriam mais democráticas. O tempo, em meses, de contrato dessa psicóloga com a empresa depende do total T de grupos possíveis que ela conseguiria formar conforme as condições apresentadas. A tabela apresenta esse tempo de contrato.
+
+Quantos meses a psicóloga contratada terá para realizar as suas dinâmicas em grupos com os funcionários dessa empresa?
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Total de grupos} & \textbf{Meses} \\ \hline
+100 $\leq$ T < 105 & 3 \\ \hline
+350 < T < 400 & 4 \\ \hline
+401 < T $\leq$ 435 & 5 \\ \hline
+450 $\leq$ T < 456 & 6 \\ \hline
+500 $\leq$ T $\leq$ 570 & 7 \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3
+  \item 4
+  \item 5
+  \item 6
+  \item 7
+\end{enumerate}
+\label{qe42}
+\end{blocoquestao}
+
+% ===== Questão 43 - [Somos/02/2024] - Questão 163 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q163/02/2024]}}\label{qs43}
+O Paulistão se aproxima da reta final de sua fase de grupos, e em breve teremos as definições de classificados e rebaixados, bem como a disputa dos mata-matas decisivos e do Troféu do Interior. Portanto, muitos torcedores começam a se perguntar: afinal, como é o regulamento do Campeonato Paulista? Disputado por 16 equipes em sua divisão principal, a Série A1, o Paulistão divide seus participantes em quatro grupos com quatro times em cada.
+
+\begin{flushright}\footnotesize Disponível em: www.allansimon.com.br. Acesso em: 6 dez. 2022.\end{flushright}
+
+Suponha que o jogo de estreia do campeonato paulista seja escolhido entre os times do grupo B e que o primeiro time a ser sorteado jogue em seu próprio campo.
+
+Nesse caso, a quantidade de escolhas possíveis para o jogo de estreia nesse campeonato pode ser calculada por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $A_{16,4}\cdot A_{4,2}$
+  \item $A_{16,4}\cdot C_{4,2}$
+  \item $C_{16,4}\cdot A_{4,2}$
+  \item $A_{16,4}+C_{4,2}$
+  \item $C_{16,4}+A_{4,2}$
+\end{enumerate}
+\label{qe43}
+\end{blocoquestao}
+
+% ===== Questão 44 - [Somos/03/2024] - Questão 151 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q151/03/2024]}}\label{qs44}
+\begin{center}\textbf{Companhia aérea reconfigura Boeing}\end{center}
+
+\begin{center}\textbf{e aumenta oferta de assentos}\end{center}
+
+Uma companhia aérea utilizará uma nova configuração para assentos nas aeronaves Boeing 737 Max-8 e 737-800 Next Generation (NG). O novo modelo de distribuição aumentará em 5\% o número de assentos, que passarão de 177 para 186.
+
+\begin{flushright}\footnotesize Disponível em: www.panrotas.com.br. Acesso em: 15 set. 2020 (adaptado).\end{flushright}
+
+De acordo com o trecho, o número de maneiras que um grupo de 5 pessoas pode escolher seus assentos, que não são demarcados, é calculado por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{186!}{5!\,181!}$
+  \item $\dfrac{186!}{181!}$
+  \item $\dfrac{186!}{5}$
+  \item $\dfrac{186!}{5!\,176!}$
+  \item $\dfrac{186!}{176!}$
+\end{enumerate}
+\label{qe44}
+\end{blocoquestao}
+
+% ===== Questão 45 - [SAS/02/2024] - Questão 152 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q152/02/2024]}}\label{qs45}
+Durante a preparação para um acampamento, um grupo de campistas listou todos os itens que poderiam compor um kit de viagem. No entanto, para evitar o excesso de peso nas bagagens, foi determinado que cada pessoa só poderia escolher um item de cada categoria do quadro a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Itens de higiene} & \textbf{Abrigos} & \textbf{Itens de caça} & \textbf{Utensílios} \\ \hline
+Álcool em gel & Cabana & Rede de pesca & Lanterna \\ \hline
+Papel higiênico & Saco de dormir & Isca para peixes & Fogareiro \\ \hline
+Sabonete líquido &  & Vara de pescar & Bolsa térmica \\ \hline
+Creme dental &  &  & Panela \\ \hline
+Desodorante &  &  & Pederneira \\ \hline
+ &  &  & Binóculo \\ \hline
+\end{tabular}
+\end{center}
+
+Considerando apenas os itens apresentados no quadro, de quantas formas distintas uma pessoa pode montar seu kit?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 16
+  \item 180
+  \item 848
+  \item 1\,820
+  \item 43\,680
+\end{enumerate}
+\label{qe45}
+\end{blocoquestao}
+
+% ===== Questão 46 - [SAS/03/2024] - Questão 141 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q141/03/2024]}}\label{qs46}
+Em uma certa loja, é oferecida aos clientes a experiência de jogar partidas de videogame, uns contra os outros, a fim de que eles experimentem diversos jogos antes de comprá-los. Há quatro gêneros disponíveis para essas partidas, são eles: combate, terror, corrida e puzzle.
+
+Uma dupla de amigos pretende jogar 7 partidas de jogos entre os gêneros disponíveis, independentemente da ordem e do jogo.
+
+De quantas maneiras a dupla de amigos pode jogar as partidas por gênero, sem considerar a ordem em que são jogadas?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{10!}{6!\,4!}$
+  \item $\dfrac{7!}{3!}$
+  \item $\dfrac{7!}{3!\,4!}$
+  \item $\dfrac{10!}{7!\,3!}$
+  \item $\dfrac{12!}{7!\,5!}$
+\end{enumerate}
+\label{qe46}
+\end{blocoquestao}
+
+% ===== Questão 47 - [SAS/03/2024] - Questão 167 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q167/03/2024]}}\label{qs47}
+Em um jogo de espionagem, os jogadores tentam descobrir quais dos membros são espiões e quais não são. Esse processo de descoberta é feito por meio de um líder que escolhe quatro jogadores para compor uma equipe e realizar uma missão. Caso um desses jogadores escolhidos seja um espião, deve-se colocar, anonimamente, uma carta de fracasso. Existindo pelo menos duas cartas de fracasso, independentemente de quantas cartas de sucesso apareçam, a missão está fracassada, e os espiões ganham a rodada.
+
+Suponha que um grupo de 8 amigos esteja jogando esse jogo e que, entre eles, existam 3 espiões. Antes de iniciar uma missão, Pedro, que é o líder da vez e não é espião, deve montar a equipe para realizá-la. Porém, pelas regras do jogo, ele não pode se colocar nela.
+
+A fim de garantir o sucesso da missão, Pedro pode montar quantas equipes distintas?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 70
+  \item 56
+  \item 13
+  \item 35
+  \item 72
+\end{enumerate}
+\label{qe47}
+\end{blocoquestao}
+
+% ===== Questão 48 - [SAS/01/2024] - Questão 138 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q138/01/2024]}}\label{qs48}
+Um quiosque de praia criou um combo formado por um drinque de frutas e um sorvete. O drinque é preparado com 4 frutas diferentes, e o sorvete é composto de 3 sabores diferentes. Para produzir esse combo, estão disponíveis 10 tipos de fruta e 8 sabores de sorvete.
+
+Considerando apenas a composição de frutas e de sabores de sorvete, de quantas maneiras diferentes cada um desses combos pode ser produzido?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{10!}{4!6!}\cdot\dfrac{8!}{3!5!}$
+  \item $\dfrac{10!}{6!}+\dfrac{8!}{5!}$
+  \item $\dfrac{10!}{4!}\cdot\dfrac{8!}{3!}$
+  \item $\dfrac{10!}{6!}\cdot\dfrac{8!}{5!}$
+  \item $\dfrac{10!}{4!6!}+\dfrac{8!}{3!5!}$
+\end{enumerate}
+\label{qe48}
+\end{blocoquestao}
+
+% ===== Questão 49 - [SAS/04/2024] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q137/04/2024]}}\label{qs49}
+A Fifa decidiu mudar o formato da Copa do Mundo de 2026: a primeira da história a ser disputada com 48 seleções. O torneio iniciará com 12 grupos de quatro integrantes cada um. Os dois primeiros de cada chave e os oito melhores terceiros colocados avançam para a próxima fase.
+
+\begin{flushright}\footnotesize Disponível em: https://ge.globo.com. Acesso em: 2 abr. 2024. (adaptado)\end{flushright}
+
+Se cada time joga contra todos os demais de seu grupo, o total de jogos da 1ª fase da Copa do Mundo de 2026 é expresso por
+
+\begin{enumerate}[label=\Alph*)]
+  \item $C_{48,2}$
+  \item $12\cdot C_{4,2}$
+  \item $12\cdot A_{4,2}$
+  \item $A_{4,2}$
+  \item $C_{4,2}$
+\end{enumerate}
+\label{qe49}
+\end{blocoquestao}
+
+% ===== Questão 50 - [SAS/05/2024] - Questão 143 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q143/05/2024]}}\label{qs50}
+Um festival de música terá duração de três dias: sexta-feira, sábado e domingo, com atrações divididas nos períodos da manhã, da tarde e da noite nos quatro palcos disponíveis. Cada ingresso dá ao comprador o direito a assistir a uma delas e informa o palco, dia e período correspondentes à atração escolhida.
+
+Dois amigos, A e B, comparecerão a esse festival. O amigo A pretende comprar apenas um ingresso, enquanto o B pretende comprar dois, sendo o primeiro ingresso igual ao comprado por seu amigo e o segundo com o período e o palco diferentes do primeiro.
+
+O número de ingressos distintos entre os quais o amigo B poderá escolher o seu segundo ingresso é dado por
+
+\begin{enumerate}[label=\Alph*)]
+  \item $C_{3,1}\times C_{2,1}\times C_{2,1}$
+  \item $C_{3,1}\times C_{2,1}\times C_{3,1}$
+  \item $C_{3,1}\times C_{3,1}\times C_{3,1}$
+  \item $C_{3,1}\times C_{2,1}\times C_{4,1}$
+  \item $C_{3,1}\times C_{3,1}\times C_{4,1}$
+\end{enumerate}
+\label{qe50}
+\end{blocoquestao}
+
+% ===== Questão 51 - [Bernoulli/00/2023] - Questão 175 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q175/00/2023]}}\label{qs51}
+Um resort oferece atividades de lazer distintas entre si, sendo quatro tipos de artesanato no turno da manhã, quatro tipos de esporte à tarde e quatro tipos de dança à noite. Um hóspede quer escolher três atividades de manhã, duas de tarde e uma à noite. Para facilitar a visualização por parte do cliente, no site do resort é possível fazer todas as combinações possíveis de atividades.
+
+O número total de maneiras diferentes que o hóspede pode escolher as atividades diárias, sem repetir nenhuma delas, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 24.
+  \item 72.
+  \item 96.
+  \item 1\,485.
+  \item 2\,970.
+\end{enumerate}
+\label{qe51}
+\end{blocoquestao}
+
+% ===== Questão 52 - [Bernoulli/02/2023] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q150/02/2023]}}\label{qs52}
+Para o cardápio de seu restaurante, um chefe de cozinha utiliza as frutas da estação para valorizar os produtos de mercados locais na região do restaurante e, em uma de suas compras, ele adquiriu cinco frutas diferentes nesses mercados.
+
+Para a criação de uma determinada receita, ele pretende utilizar pelo menos um tipo diferente de fruta, entre as compradas.
+
+A quantidade de conjuntos que podem ser formados pelos tipos de frutas escolhidas para a composição da receita é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5.
+  \item 16.
+  \item 25.
+  \item 31.
+  \item 32.
+\end{enumerate}
+\label{qe52}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 53 - [Bernoulli/08/2023] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q179/08/2023]}}\label{qs53}
+Uma determinada empresa, ao abrir um processo seletivo com 4 vagas disponíveis para o cargo de engenheiro pleno, adotou como um dos critérios de seleção o fato de que, pelo menos, dois dos funcionários contratados sejam pessoas que já tenham morado fora do Brasil. Candidataram-se para essas vagas 10 pessoas, das quais 6 já moraram fora do Brasil.
+
+O número de possibilidades distintas de essa empresa contratar os 4 funcionários, entre os candidatos, seguindo o critério de seleção descrito é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 80.
+  \item 90.
+  \item 185.
+  \item 210.
+  \item 1\,200.
+\end{enumerate}
+\label{qe53}
+\end{blocoquestao}
+
+% ===== Questão 54 - [Poliedro/02/2023] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q163/02/2023]}}\label{qs54}
+Em uma reunião entre amigos, todas as pessoas chegaram sozinhas e cumprimentaram umas às outras com apenas um abraço, sem exceção. Sabe-se que, no total, 120 cumprimentos na forma de abraço foram dados nessa reunião. Ao se dar conta disso, um professor de Matemática presente no encontro mostrou que, curiosamente, havia um polígono convexo capaz de ilustrar todos os cumprimentos que aconteceram na reunião, em que cada amigo seria representado por um vértice desse polígono e cada abraço seria representado por um de seus lados ou por uma de suas diagonais.
+
+Nessas condições, o número de pessoas que participaram da reunião é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 17.
+  \item 16.
+  \item 15.
+  \item 12.
+  \item 10.
+\end{enumerate}
+\label{qe54}
+\end{blocoquestao}
+
+% ===== Questão 55 - [Poliedro/02/2023] - Questão 174 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q174/02/2023]}}\label{qs55}
+Um grupo de estudantes universitários se juntou para arrecadar brinquedos doados em prol de uma comunidade carente. No total, foram arrecadados 2\,000 brinquedos, os quais serão distribuídos pelo grupo de acordo com as regras descritas a seguir:
+
+I. pelo menos uma criança deve receber brinquedos; II. todas as crianças que receberem as doações devem
+
+ganhar o mesmo número de brinquedos;
+
+III. todos os brinquedos arrecadados devem ser
+
+distribuídos.
+
+Qual é o número de maneiras distintas com as quais o grupo poderá fazer a distribuição dos brinquedos arrecadados?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12
+  \item 20
+  \item 24
+  \item 25
+  \item 40
+\end{enumerate}
+\label{qe55}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 56 - [Poliedro/03/2023] - Questão 156 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q156/03/2023]}}\label{qs56}
+Um artesão vai confeccionar uma bijuteria utilizando como materiais: 3 tipos de pingente distintos e 4 tipos diferentes de miçanga. Para criar a peça, ele dispõe de 5 variedades de pingentes e 12 variedades de miçangas. A quantidade de bijuterias com materiais diferentes que podem ser produzidas, de acordo com o objetivo do artesão, é representada pela expressão:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{17!}{7! \cdot 10!}$
+  \item $\dfrac{5!}{3!} + \dfrac{12!}{4!}$
+  \item $\dfrac{5!}{3!} \cdot \dfrac{12!}{4!}$
+  \item $\dfrac{5!}{2! \cdot 3!} + \dfrac{12!}{8! \cdot 4!}$
+  \item $\dfrac{5!}{2! \cdot 3!} \cdot \dfrac{12!}{8! \cdot 4!}$
+\end{enumerate}
+\label{qe56}
+\end{blocoquestao}
+
+% ===== Questão 57 - [Poliedro/03/2023] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q179/03/2023]}}\label{qs57}
+A equipe médica de um hospital municipal vai repetir uma antiga pesquisa feita com os pacientes para avaliar a evolução de indicadores de saúde da população local. Sabe-se que, da primeira vez, uma equipe de 36 funcionários do hospital ficou responsável pela realização da pesquisa, que teve 240 pessoas entrevistadas em um período de 30 dias. Para a nova pesquisa, o número de pessoas entrevistadas deve aumentar para 320, e o tempo de duração da pesquisa deve diminuir para 24 dias.
+
+Considere que, da equipe que realizou a primeira pesquisa, apenas 10 funcionários integrarão o novo grupo e que, ao fazer a pesquisa com o entrevistado, qualquer funcionário da nova equipe deve ser tão produtivo quanto qualquer funcionário da antiga equipe.
+
+Nessas condições, o número de integrantes da nova equipe que participarão pela primeira vez da aplicação da pesquisa é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 20.
+  \item 24.
+  \item 30.
+  \item 50.
+  \item 60.
+\end{enumerate}
+\label{qe57}
+\end{blocoquestao}
+
+% ===== Questão 58 - [Poliedro/05/2023] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q163/05/2023]}}\label{qs58}
+\textbf{Pizza de dois sabores: Procon informa que é proibido cobrar valor do sabor mais caro}
+
+Segundo o CDC (Código de Defesa do Consumidor), a \textit{pizza} de dois sabores deve ter valor proporcional, de modo que os estabelecimentos são proibidos de cobrarem o preço do sabor mais caro. Esse tipo de cobrança é considerado prática abusiva, de acordo com as normas do CDC, Art. 39, V e X. O valor cobrado deve ser o preço médio; portanto, a divisão proporcional do valor das duas metades. Em outras palavras, os valores cobrados por uma \textit{pizza} inteira de cada sabor devem ser somados e divididos pela metade.
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://jmonline.com.br\textgreater{}. Acesso em: 25 maio 2023. (Adaptado)\end{flushright}
+
+O texto jornalístico anterior aborda a prática de algumas pizzarias de cobrarem pela \textit{pizza} ``meio a meio'' o valor de uma \textit{pizza} inteira do sabor mais caro. De acordo com a explicação, para não ferir o CDC, um estabelecimento que, por exemplo, vende a \textit{pizza} inteira de muçarela por R\$ 21{,}00 e a \textit{pizza} inteira de calabresa por R\$ 27{,}00, deve cobrar, pela \textit{pizza} sabor meio muçarela e meio calabresa, não o valor mais caro, mas o valor de $\frac{21+27}{2}=$ R\$ 24{,}00.
+
+Suponha que no cardápio de uma pizzaria há um total de 30 sabores de \textit{pizza} distintos, dos quais:
+\begin{itemize}
+  \item 6 opções custam R\$ 20{,}00 cada;
+  \item 10 opções custam R\$ 22{,}00 cada;
+  \item 8 opções custam R\$ 23{,}00 cada;
+  \item 4 opções custam R\$ 24{,}00 cada;
+  \item 2 opções custam R\$ 26{,}00 cada.
+\end{itemize}
+
+Considere que a cobrança da \textit{pizza} de dois sabores nessa pizzaria é feita de acordo com o que está definido no CDC. Considere ainda um cliente que quer gastar exatamente R\$ 23{,}00 na compra de uma \textit{pizza} de dois sabores nesse estabelecimento.
+
+De quantas formas diferentes esse cliente pode escolher os sabores da \textit{pizza}?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 28.
+  \item 52.
+  \item 68.
+  \item 80.
+  \item 108.
+\end{enumerate}
+\label{qe58}
+\end{blocoquestao}
+
+% ===== Questão 59 - [Somos/01/2023] - Questão 169 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q169/01/2023]}}\label{qs59}
+Em um jogo de cartas personalizadas, existem três categorias de carta: mago, guerreiro e criatura mítica. Cada categoria é composta por 7 cartas distintas. Para participar do jogo, cada participante deve retirar uma mão de 6 cartas. Rildo retirou 4 cartas de mago, uma de guerreiro e uma de criatura mítica. Seu oponente, Carlos, deve retirar também uma mão de 6 cartas.
+
+Em quantas mãos possíveis Carlos terá, pelo menos, uma carta de mago e exatamente três cartas de criaturas míticas?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 900
+  \item 1\,280
+  \item 10\,800
+  \item 15\,840
+  \item 6\,480\,000
+\end{enumerate}
+\label{qe59}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 60 - [Somos/03/2023] - Questão 152 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q152/03/2023]}}\label{qs60}
+A firma de consultoria em Estatística Galtonística está completando 60 anos e, em comemoração, o presidente resolveu fazer um bingo com os 60 primeiros números naturais. Uma das funcionárias ficou responsável pela confecção das cartelas, que deveriam seguir algumas regras:
+
+\begin{itemize}
+  \item Os números de uma mesma cartela devem ser distintos e ficar igualmente distribuídos, ou seja, a coluna B apresenta os números de 1 a 12, I, 13 a 24, sempre do menor para o maior, e assim sucessivamente;
+  \item Todas as colunas devem ter 3 números, exceto a central, com apenas 2;
+  \item Em todas as cartelas devem constar os números da sorte do dono da firma: 7, 13 e 21.
+\end{itemize}
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{B} & \textbf{I} & \textbf{N} & \textbf{G} & \textbf{O} \\ \hline
+ &  &  &  &  \\ \hline
+\end{tabular}
+\end{center}
+
+O número máximo de cartelas distintas que podem ser confeccionadas é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12$^{3}\cdot$ 11$^{4}\cdot$ 10$^{4}$
+  \item 12$^{5}\cdot$ 11$^{4}\cdot$ 10$^{2}$
+  \item 12 $\cdot$ ($C_{12,2}$)$^{2}\cdot$ ($C_{12,3}$)$^{2}$
+  \item 10 $\cdot$ $C_{11,2}\cdot$ $C_{12,2}\cdot$ ($C_{12,3}$)$^{2}$
+  \item 10 + $C_{11,2}$ + $C_{12,2}$ + 2 $\cdot$ ($C_{12,3}$)
+\end{enumerate}
+\label{qe60}
+\end{blocoquestao}
+
+% ===== Questão 61 - [Somos/04/2023] - Questão 141 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q141/04/2023]}}\label{qs61}
+Em uma fábrica de chocolates, pacotes contendo pequenos bombons são produzidos com 7 (sete) unidades de 5 (cinco) possíveis sabores, a saber, avelã, café, morango, limão e brigadeiro. Os dois sabores mais populares são avelã e brigadeiro; logo, para acentuar o apelo ao público comprador, todo pacote de bombons contém, pelo menos, uma unidade de cada um desses sabores, ao passo que as 5 (cinco) unidades restantes são de sabores sortidos entre os cinco disponíveis. Desde que os sabores não mudem, uma sequência diferente dos bombons no pacote não constitui um pacote distinto.
+
+Qual é o número de diferentes pacotes de bombons que podem ser produzidos?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $C_{9,4}$
+  \item $C_{7,5}$
+  \item 7$^{5}$
+  \item 5$^{7}$
+  \item 7!
+\end{enumerate}
+\label{qe61}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 62 - [Somos/05/2023] - Questão 170 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q170/05/2023]}}\label{qs62}
+Para organizar uma festa de formatura para uma turma de 3$^{a}$ série do Ensino Médio, o diretor de uma escola precisa montar uma comissão organizadora contendo: dois alunos responsáveis pela decoração, três pelas vestimentas dos formandos e cinco pela parte financeira da festa.
+
+Ficou definido que os representantes de decoração deveriam ser escolhidos entre os 22 alunos da turma A, os representantes das vestimentas entre os 25 alunos da turma B e os representantes do financeiro entre os 20 alunos da turma C.
+
+De quantas maneiras o diretor dessa escola pode formar a comissão organizadora?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{22!}{2!} \cdot \dfrac{25!}{3!} \cdot \dfrac{20!}{5!}$
+  \item $\dfrac{22!}{20!} \cdot \dfrac{25!}{22!} \cdot \dfrac{20!}{15!}$
+  \item $\dfrac{22!}{20!} + \dfrac{25!}{22!} + \dfrac{20!}{15!}$
+  \item $\dfrac{22!}{20! \cdot 2!} \cdot \dfrac{25!}{22! \cdot 3!} \cdot \dfrac{20!}{15! \cdot 5!}$
+  \item $\dfrac{22!}{20! \cdot 2!} + \dfrac{25!}{22! \cdot 3!} + \dfrac{20!}{15! \cdot 5!}$
+\end{enumerate}
+\label{qe62}
+\end{blocoquestao}
+
+% ===== Questão 63 - [SAS/01/2023] - Questão 144 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q144/01/2023]}}\label{qs63}
+Uma companhia de teatro está ensaiando para uma peça cuja cena principal requer três atores e duas atrizes. Para essa cena, estão ensaiando seis atores e quatro atrizes, dos quais metade é stand-in, ou seja, atores substitutos, que realizam a cena caso o ator designado não possa realizá-la.
+
+Desconsiderando a disposição dos papéis, a quantidade de maneiras de se escolherem os atores e as atrizes que realizarão a cena principal no dia da apresentação da peça é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{6!}{3!3!} + \dfrac{4!}{2!2!}$
+  \item $\dfrac{6!}{3!3!} \cdot \dfrac{4!}{2!2!}$
+  \item $\dfrac{6!}{3!} + \dfrac{4!}{2!}$
+  \item $\dfrac{6!}{3!} \cdot \dfrac{4!}{2!}$
+  \item $\dfrac{10!}{5!5!}$
+\end{enumerate}
+\label{qe63}
+\end{blocoquestao}
+
+% ===== Questão 64 - [SAS/03/2023] - Questão 138 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q138/03/2023]}}\label{qs64}
+No departamento de obras públicas da prefeitura de uma cidade, há 19 funcionários da área técnica, sendo 7 engenheiros, 6 arquitetos e 6 técnicos em edificações. Para evitar a ocorrência de irregularidades em obras, o diretor desse setor resolveu criar uma comissão especial de fiscalização, que ficará responsável por fazer uma varredura nas obras em execução na cidade. A comissão será formada por 8 profissionais da área técnica, sendo 3 engenheiros, 3 arquitetos e 2 técnicos em edificações. A quantidade total de comissões diferentes que é possível formar com esses profissionais é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 51.
+  \item 70.
+  \item 360.
+  \item 4\,536.
+  \item 10\,500.
+\end{enumerate}
+\label{qe64}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 65 - [SAS/04/2023] - Questão 154 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q154/04/2023]}}\label{qs65}
+Um investidor recebeu de seu banco uma proposta de investimento em uma aplicação que paga juros compostos mensais de 1{,}2\%. Essa aplicação cobra de Imposto sobre Operação Financeira (IOF) uma alíquota que varia de 96\% (1 dia de aplicação) a 3\% (29 dias de aplicação) sobre o ganho, com isenção a partir do 30$^{o}$ dia. O Imposto de Renda cobrado sobre o rendimento dessa aplicação é regido conforme a tabela a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Tabela de Imposto de Renda sobre aplicações} &  \\ \hline
+Dias de aplicação & Alíquota de Imposto de Renda \\ \hline
+Até 180 dias & 22{,}5\% \\ \hline
+De 181 a 360 dias & 20{,}0\% \\ \hline
+De 361 a 720 dias & 17{,}5\% \\ \hline
+Acima de 720 dias & 15{,}0\% \\ \hline
+\end{tabular}
+\end{center}
+
+Antes de aceitar a proposta do banco, o cliente fez uma simulação de quanto resgataria se depositasse, nessa aplicação, um capital de R\$ 8\,000{,}00 durante um período de 7 meses.
+
+Considere que cada mês possui exatamente 30 dias e utilize 1{,}09 como aproximação para (1{,}012)$^{7}$.
+
+O valor do resgate simulado pelo cliente foi de, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 8\,537{,}60.
+  \item R\$ 8\,576{,}00.
+  \item R\$ 8\,720{,}00.
+  \item R\$ 8\,806{,}40.
+  \item R\$ 8\,864{,}00.
+\end{enumerate}
+\label{qe65}
+\end{blocoquestao}
+
+% ===== Questão 66 - [SAS/05/2023] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q137/05/2023]}}\label{qs66}
+Patrimônio histórico do Japão, o judô é uma arte marcial que se tornou esporte olímpico em 1964. Segundo o regulamento, para um atleta chegar à faixa preta, ele deve obter 11 graduações e, após a carência mínima, realizar o exame para o 1$^{o}$ grau de faixa preta, o qual tem como pré-requisitos a acumulação de 700 pontos nos 2 últimos anos antecedentes ao exame e o registro mínimo de 4 anos no sistema Zempo.
+
+Um judoca que prestará o exame da faixa roxa para a marrom (11$^{a}$ graduação) em um clube de artes marciais deverá demonstrar, dentre outros conhecimentos, 7 contragolpes e 4 técnicas de chave, os quais são escolhidos entre os 17 contragolpes e as 10 técnicas de chave que compõem a arte marcial.
+
+Considerando-se que a ordem de escolha é irrelevante, de quantas formas diferentes esse judoca pode selecionar os golpes para a demonstração?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $A_{17,7} \cdot A_{10,4}$
+  \item $A_{17,7} + A_{10,4}$
+  \item $C_{17,7} \cdot C_{10,4}$
+  \item $C_{17,7} + C_{10,4}$
+  \item $C_{17,10} \cdot C_{7,4}$
+\end{enumerate}
+\label{qe66}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 67 - [SAS/05/2023] - Questão 175 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q175/05/2023]}}\label{qs67}
+A comissão pedagógica de determinado concurso será formada por oito professores, sendo dois de cada uma das quatro disciplinas cobradas no exame: Língua Portuguesa, Matemática, Direito Administrativo e Direito Constitucional.
+
+Os docentes serão selecionados entre aqueles que estão cadastrados no banco do concurso. Atualmente, há três professores de Língua Portuguesa, três de Matemática, quatro de Direito Administrativo e cinco de Direito Constitucional.
+
+Nessas condições, o total de comissões pedagógicas diferentes que se pode formar para esse concurso é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 22.
+  \item 44.
+  \item 540.
+  \item 6\,435.
+  \item 8\,640.
+\end{enumerate}
+\label{qe67}
+\end{blocoquestao}
+
+% ===== Questão 68 - [Bernoulli/02/2022] - Questão 178 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q178/02/2022]}}\label{qs68}
+Uma artesã começou a vender caixas decoradas e, para incentivar as vendas, incluirá pelo menos um bombom de brinde na caixa. Sabe-se que são cinco sabores diferentes de bombons, e não haverá sabor repetido em uma mesma caixa, podendo ter de um sabor até os cinco sabores. Considerando um conjunto com esses cinco sabores, a quantidade de subconjuntos distintos de bombons que essa artesã pode fazer é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5.
+  \item 24.
+  \item 25.
+  \item 31.
+  \item 32.
+\end{enumerate}
+\label{qe68}
+\end{blocoquestao}
+
+% ===== Questão 69 - [Poliedro/01/2022] - Questão 159 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q159/01/2022]}}\label{qs69}
+O triminó é um jogo que se diferencia do dominó convencional por utilizar peças triangulares com as três pontas numeradas, em vez das tradicionais peças retangulares com apenas duas numerações. As peças de um triminó devem conter todas as combinações possíveis de três números (um em cada ponta) com os valores que vão de 0 a 5; todavia, deve-se desconsiderar a possibilidade de permutação dos números contidos em cada peça. Além disso, eventualmente, duas ou mais pontas podem apresentar o mesmo número, conforme mostrado na imagem.
+
+\begin{center}
+  \includegraphics[width=9.6cm]{figuras/Poliedro-01-2022-q159-enunciado.png}
+\end{center}
+
+Nessas condições, a quantidade de peças distintas que um triminó completo pode ter é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 20.
+  \item 35.
+  \item 41.
+  \item 50.
+  \item 56.
+\end{enumerate}
+\label{qe69}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 70 - [Poliedro/01/2022] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q163/01/2022]}}\label{qs70}
+Determinado aplicativo para reuniões on-line permite que o usuário participe de uma chamada por meio de um link de acesso ou da inserção do código da reunião diretamente no aplicativo.
+
+\begin{center}
+  \includegraphics[width=8.9cm]{figuras/Poliedro-01-2022-q163-enunciado.png}
+\end{center}
+
+Os códigos das reuniões são formados por três grupos de letras minúsculas, em que o primeiro e o terceiro grupo têm 3 letras cada e o segundo grupo tem 4 letras, conforme destacado na imagem. Sabe-se que a escolha das letras que compõem os códigos é feita de maneira aleatória entre as 26 letras do alfabeto.
+
+O número de códigos distintos que podem ser gerados para as reuniões nesse aplicativo é dado por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{26!}{16!}$
+  \item $C_{26}^{10}$
+  \item $C_{26}^{3} \cdot C_{26}^{4} \cdot C_{26}^{3}$
+  \item $26^{10}$
+  \item $10^{26}$
+\end{enumerate}
+\label{qe70}
+\end{blocoquestao}
+
+% ===== Questão 71 - [Poliedro/03/2022] - Questão 143 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q143/03/2022]}}\label{qs71}
+Uma empresa fabrica carrinhos de brinquedo idênticos (com exceção da cor) e dispõe de 10 cores diferentes para a produção. Essa empresa vende os brinquedos produzidos em pacotes que contêm, cada um, um par de carrinhos cujas cores são determinadas aleatoriamente por uma máquina, sem qualquer tipo de restrição. Os pacotes vendidos se distinguem, exclusivamente, pelas cores do par de carrinhos contido em cada um.
+
+Qual é a quantidade máxima de pacotes distintos de carrinhos que essa empresa pode produzir?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 45
+  \item 55
+  \item 90
+  \item 100
+  \item 450
+\end{enumerate}
+\label{qe71}
+\end{blocoquestao}
+% ===== Questão 72 - [Poliedro/03/2022] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q155/03/2022]}}\label{qs72}
+Em um restaurante de comida italiana, o cliente monta o seu próprio prato. Para tanto, ele precisa escolher um entre três tipos de massa e, para a produção do molho, pelo menos um e no máximo oito ingredientes entre dez opções disponíveis.
+
+Nessas condições, o número de pratos distintos que podem ser montados nesse restaurante é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2,901.
+  \item 3,036.
+  \item 3,042.
+  \item 3,066.
+  \item 3,072.
+\end{enumerate}
+\label{qe72}
+\end{blocoquestao}
+% ===== Questão 73 - [Poliedro/03/2022] - Questão 167 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q167/03/2022]}}\label{qs73}
+Ao montar sua biblioteca particular, uma pessoa resolveu comprar os livros de sua autora preferida, que publicou seis romances ao todo. Assim, ela foi a uma livraria em que, coincidentemente, todos os títulos dessa autora estavam disponíveis pelo mesmo preço; porém, essa pessoa dispõe de dinheiro suficiente para comprar apenas três dos seis livros.
+
+O número de maneiras distintas com as quais essa pessoa pode adquirir livros de sua autora preferida nessa livraria, sem economizar dinheiro e sem repetir as obras escolhidas, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6.
+  \item 20.
+  \item 36.
+  \item 120.
+  \item 720.
+\end{enumerate}
+\label{qe73}
+\end{blocoquestao}
+% ===== Questão 74 - [Poliedro/05/2022] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q163/05/2022]}}\label{qs74}
+Em uma pizzaria, o cardápio oferece 30 opções de sabores de \textit{pizza} nos tamanhos broto, grande e gigante. O cliente que opta pelo tamanho gigante pode escolher até quatro sabores para montar a sua \textit{pizza}. Além disso, ele tem a opção de escolher ou não um dos quatro tipos de borda recheada. Desconsidere a disposição dos sabores na montagem da \textit{pizza}.
+
+Com base nessas informações, a quantidade de pedidos distintos de uma \textit{pizza} tamanho gigante que podem ser feitos nessa pizzaria é dada por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $4\cdot30!\cdot\left(\dfrac{1}{26!}+\dfrac{1}{27!}+\dfrac{1}{28!}+\dfrac{1}{29!}\right)$
+  \item $4\cdot30!\cdot\left(\dfrac{1}{26!\cdot4!}+\dfrac{1}{27!\cdot3!}+\dfrac{1}{28!\cdot2!}+\dfrac{1}{29!}\right)$
+  \item $5\cdot30!\cdot\left(\dfrac{1}{26!}+\dfrac{1}{27!}+\dfrac{1}{28!}+\dfrac{1}{29!}\right)$
+  \item $5\cdot30!\cdot\left(\dfrac{1}{26!\cdot4!}+\dfrac{1}{27!\cdot3!}+\dfrac{1}{28!\cdot2!}+\dfrac{1}{29!}\right)$
+  \item $16\cdot30!\cdot\left(\dfrac{1}{26!\cdot4!}+\dfrac{1}{27!\cdot3!}+\dfrac{1}{28!\cdot2!}+\dfrac{1}{29!}\right)$
+\end{enumerate}
+\label{qe74}
+\end{blocoquestao}
+% ===== Questão 75 - [SAS/01/2022] - Questão 153 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q153/01/2022]}}\label{qs75}
+Vinte e uma medalhas, o maior número já obtido pelo Brasil em Jogos Olímpicos. Foi esse o saldo dos jogos de Tóquio. Das 21 medalhas dessa edição dos Jogos Olímpicos, sete foram de ouro, seis de prata e oito de bronze, o que garantiu ao Brasil a 12$^{a}$ colocação no ranking de países. Elas foram alcançadas em 13 modalidades. Nos jogos anteriores, no Rio 2016, o Brasil somou 19 medalhas e ficou na 13$^{a}$ colocação.
+
+\begin{flushright}\footnotesize Disponível em: https://www.gov.br. Acesso em: 12 out. 2021.\end{flushright}
+
+Suponha que o aumento no quadro de medalhas brasileiro se mantenha constante nos próximos Jogos Olímpicos de Verão, que ocorrem a cada 4 anos.
+
+De quantas formas distintas poderão ser distribuídas as medalhas em 2024, sendo, no mínimo, 5 de ouro, 4 de prata e 4 de bronze?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3
+  \item 66
+  \item 120
+  \item 300
+  \item 1\,771
+\end{enumerate}
+\label{qe75}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 76 - [SAS/01/2022] - Questão 174 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q174/01/2022]}}\label{qs76}
+O triminó é uma recriação pouco conhecida do jogo de tabuleiro tradicional dominó. A alteração do triminó está na configuração das peças, que, com formato triangular, passam a ter três lados. A figura a seguir mostra algumas peças dessa recriação.
+
+\begin{center}
+  \includegraphics[width=7.8cm]{figuras/SAS-01-2022-q174-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https://ludosofia.com.br. Acesso em: 13 out. 2021. (adaptado)\end{flushright}
+
+A quantidade de peças de um triminó cuja numeração das pontas varia de 0 a 6 é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 20.
+  \item 35.
+  \item 56.
+  \item 77.
+  \item 84.
+\end{enumerate}
+\label{qe76}
+\end{blocoquestao}
+
+% ===== Questão 77 - [SAS/02/2022] - Questão 172 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q172/02/2022]}}\label{qs77}
+Uma empresa fabrica carrinhos de brinquedo quase idênticos, diferenciados apenas pela cor, dispondo de 10 cores diferentes para a produção. Essa empresa vende os brinquedos produzidos em pacotes contendo, cada um, um par de carrinhos cujas cores são determinadas aleatoriamente por uma máquina, sem qualquer tipo de restrição. Os pacotes vendidos se distinguem, exclusivamente, pelas cores do par de carrinhos em cada um.
+
+A quantidade máxima de pacotes diferentes que essa empresa pode produzir é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 45.
+  \item 55.
+  \item 90.
+  \item 100.
+  \item 450.
+\end{enumerate}
+\label{qe77}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 78 - [SAS/03/2022] - Questão 152 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q152/03/2022]}}\label{qs78}
+Uma empresa de investimentos financeiros oferece cinco modalidades distintas de aplicações. Em cada modalidade, o investimento é feito por meio de cotas de R\$ 500{,}00. Uma cliente dessa empresa deseja realizar aplicações nas modalidades ofertadas e possui um capital de R\$ 5\,000{,}00 para isso, podendo escolher entre aplicar todo o capital ou apenas uma parte dele.
+
+Nessas condições, de quantas formas distintas essa cliente pode aplicar esse capital nas modalidades ofertadas pela empresa?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $P_{14}$
+  \item $P_{15}$
+  \item $C_{10,5}$
+  \item $C_{14,4}$
+  \item $C_{15,5} - 1$
+\end{enumerate}
+\label{qe78}
+\end{blocoquestao}
+
+% ===== Questão 79 - [SAS/04/2022] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q148/04/2022]}}\label{qs79}
+Uma plataforma educacional realizou um sorteio entre as pessoas que visitaram o seu site durante determinado período. O sorteio dava ao ganhador a possibilidade de escolher três videoaulas da plataforma para ter acesso vitalício, ou seja, que não expira. A pessoa sorteada, por possuir dificuldade em Matemática, decidiu escolher uma videoaula desta disciplina e as duas restantes das demais disciplinas ofertadas na plataforma. Sabe-se que a plataforma dispõe de 243 videoaulas, das quais 52 são de Matemática.
+
+Nessas condições, de quantas formas distintas essa pessoa pode escolher as três videoaulas que ganhou?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 52 $\cdot$ 243 $\cdot$ 242
+  \item 52 $\cdot$ 242 $\cdot$ 241
+  \item 26 $\cdot$ 191 $\cdot$ 190
+  \item $C_{243,3}$
+  \item $C_{52,3}$
+\end{enumerate}
+\label{qe79}
+\end{blocoquestao}
+
+% ===== Questão 80 - [SAS/04/2022] - Questão 160 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q160/04/2022]}}\label{qs80}
+Uma confeitaria produz cinco sabores diferentes de certo tipo de bolo. Todos os dias são expostos 10 bolos desse tipo na vitrine principal dessa confeitaria, e, para evitar uma repetição exagerada de determinado sabor, o aspecto da vitrine é determinado de modo que haja ao menos um bolo de cada. A mudança de posição dos bolos não gera um novo aspecto.
+
+Sendo assim, de quantas formas distintas o aspecto dessa vitrine pode ser determinado?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5!
+  \item $C_{9,5}$
+  \item $A_{10,5}$
+  \item $C_{10,5}$
+  \item 10! $\cdot$ $C_{9,5}$
+\end{enumerate}
+\label{qe80}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 81 - [SAS/04/2022] - Questão 174 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q174/04/2022]}}\label{qs81}
+Uma influenciadora digital posta uma foto em uma de suas redes sociais diariamente. Ao final do ano, essa rede seleciona aleatoriamente três fotos entre as publicadas para compor a página de retrospectiva anual do usuário. A mudança na ordem das fotos não gera novas páginas de retrospectiva.
+
+A quantidade de páginas de retrospectiva distintas que essa influenciadora digital tem a mais em um ano bissexto em relação a um ano regular é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{366!}{365!}$
+  \item $\dfrac{365!}{2!363!}$
+  \item $\dfrac{3 \cdot 365!}{363!}$
+  \item $\dfrac{365!}{3!362!}$
+  \item $\dfrac{366!}{3!363!}$
+\end{enumerate}
+\label{qe81}
+\end{blocoquestao}
+
+% ===== Questão 82 - [SAS/05/2022] - Questão 147 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q147/05/2022]}}\label{qs82}
+Certa loja de bolsas contratou uma influenciadora digital para estrelar a campanha de publicidade dos novos modelos comercializados. Dos 12 novos modelos, essa influenciadora deveria escolher sete e, durante uma semana, postar fotos diárias usando, a cada dia, um dos modelos escolhidos, sem repeti-los. Considere que a ordem de utilização dos modelos de bolsa nas fotos diárias será estabelecida após a seleção deles. De quantas maneiras distintas a influenciadora digital pode fazer a escolha dos sete modelos de bolsa?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 95\,040
+  \item 50\,388
+  \item 5\,040
+  \item 792
+  \item 84
+\end{enumerate}
+\label{qe82}
+\end{blocoquestao}
+
+% ===== Questão 83 - [SAS/05/2022] - Questão 176 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q176/05/2022]}}\label{qs83}
+Um estúdio de gravação possui 7 lâmpadas instaladas em posições distintas, a fim de possibilitar diferentes iluminações formadas a partir de combinações de acendimento dessas lâmpadas. Sabe-se que a ordem de acendimento das lâmpadas não muda a iluminação gerada.
+
+Nessas condições, quantas iluminações distintas podem ser formadas acendendo, no máximo, 4 lâmpadas?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 24
+  \item 35
+  \item 98
+  \item 210
+  \item 840
+\end{enumerate}
+\label{qe83}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 84 - [SAS/06/2022] - Questão 138 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q138/06/2022]}}\label{qs84}
+Para a montagem de um jardim, um paisagista decidiu utilizar dois tipos de plantas: de sombra e de sol. Junto com o cliente, o profissional separou 7 opções distintas do primeiro tipo e 13 opções distintas do segundo. Como o jardim será composto por apenas 3 plantas de sombra e 6 plantas de sol, todas distintas entre si, o paisagista deverá selecioná-las entre as plantas que ele separou junto com o cliente.
+
+Desse modo, de quantas formas diferentes o paisagista pode selecionar as plantas para a montagem do jardim?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{7!}{3!4!} \cdot \dfrac{13!}{6!7!}$
+  \item $\dfrac{7!}{3!4!} + \dfrac{13!}{6!7!}$
+  \item $\dfrac{7!}{3!} \cdot \dfrac{13!}{6!}$
+  \item $\dfrac{7!}{3!} + \dfrac{13!}{6!}$
+  \item $\dfrac{20!}{9!11!}$
+\end{enumerate}
+\label{qe84}
+\end{blocoquestao}
+
+% ===== Questão 85 - [Somos/04/2022] - Questão 178 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q178/04/2022]}}\label{qs85}
+A Mega-Sena paga milhões para o acertador dos 6 números sorteados. Ainda é possível ganhar prêmios ao acertar 4 ou 5 números dentre os 60 disponíveis no volante de apostas. Para realizar o sonho de ser o próximo milionário, você pode escolher de 6 a 15 números.
+
+A aposta mínima, de 6 números, custa R\$ 4{,}50. Quanto mais números marcar, maior o preço da aposta e maiores as chances de faturar o prêmio mais cobiçado do país.
+
+\begin{flushright}\footnotesize Disponível em: http://loterias.caixa.gov.br/. Acesso em: 14 mar. 2021 (adaptado).\end{flushright}
+
+Considerando que o valor da aposta é proporcional à quantidade de combinações possíveis de 6 números, o valor da aposta de 8 números será
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 36{,}00.
+  \item R\$ 67{,}50.
+  \item R\$ 126{,}00.
+  \item R\$ 3\,240{,}00.
+  \item R\$ 90\,720{,}00.
+\end{enumerate}
+\label{qe85}
+\end{blocoquestao}
+
+% ===== Questão 86 - [Somos/06/2022] - Questão 161 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q161/06/2022]}}\label{qs86}
+Ganhar na loteria é um dos sonhos da maioria das pessoas. Na Mega-Sena são necessários 6 números corretos para ganhar o prêmio principal, podendo, ainda, serem premiados os jogadores que acertarem 5 ou 4 números. Para essa aposta, uma pessoa pode fazer escolhas de 6 até 15 números dentre os 60 possíveis, mas quanto maior a quantidade de números a se escolher, maior o valor pago pela aposta.
+
+Caso um jogador faça uma aposta de apenas 6 números e acerte todos, quantas combinações de 4 e 5 números, respectivamente, ele também faz?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1 e 1
+  \item 6 e 15
+  \item 15 e 6
+  \item 360 e 720
+  \item 720 e 360
+\end{enumerate}
+\label{qe86}
+\end{blocoquestao}
+
+% ===== Questão 87 - [Bernoulli/08/2021] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q155/08/2021]}}\label{qs87}
+O basquete $3\times3$ é uma modalidade introduzida nas Olimpíadas inspirada no basquete de rua. Entre as diferenças, quando comparado ao basquete tradicional, tem-se o número de jogadores titulares em cada equipe, sendo cinco no basquete tradicional e três na modalidade $3\times3$. Além disso, a quadra utilizada no $3\times3$ tem a metade do tamanho da tradicional e apenas uma cesta.
+
+\begin{flushright}\footnotesize Disponível em: <https://impulsiona.org.br>. Acesso em: 21 jun. 2021 (Adaptação).\end{flushright}
+
+A fim de divulgar a modalidade $3\times3$, os jogadores titulares de uma equipe do basquete tradicional resolveram disputar uma partida beneficente junto com os jogadores titulares de uma equipe de basquete $3\times3$.
+
+Nessas condições, o número de equipes na modalidade $3\times3$ distintas que podem ser formadas mesclando os jogadores titulares das duas equipes nessa partida pode ser dado por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $A_{5,3}$
+  \item $A_{8,3}$
+  \item $C_{5,2}$
+  \item $C_{8,2}$
+  \item $C_{8,5}$
+\end{enumerate}
+\label{qe87}
+\end{blocoquestao}
+% ===== Questão 88 - [Poliedro/01/2021] - Questão 47 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q47/01/2021]}}\label{qs88}
+A figura representa o mapa simplificado de um bairro. Esse bairro é dividido em 16 quarteirões quadrados, todos congruentes entre si. O ponto P representa uma pessoa situada no cruzamento entre a Avenida A e a Rua 5. Ela irá se encontrar com um amigo no restaurante representado pelo ponto R, localizado no cruzamento entre a Avenida E e a Rua 1.
+
+\begin{center}
+  \includegraphics[width=6cm]{figuras/Poliedro-01-2021-q47-enunciado.png}
+\end{center}
+
+Para chegar ao restaurante percorrendo a menor distância possível, essa pessoa se deslocará somente nos sentidos norte e leste, utilizando, para isso, apenas as vias que formam os quarteirões do bairro mapeado. Desconsidere a largura das ruas e avenidas.
+
+Nessas condições, quantos são os possíveis trajetos distintos que essa pessoa pode realizar para chegar ao restaurante?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 16
+  \item 28
+  \item 56
+  \item 70
+  \item 256
+\end{enumerate}
+\label{qe88}
+\end{blocoquestao}
+% ===== Questão 89 - [Poliedro/01/2021] - Questão 58 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q58/01/2021]}}\label{qs89}
+A fim de promover a integração socioeducativa dos seus alunos ao ambiente escolar, um colégio reserva uma semana no início do ano letivo para desenvolver atividades culturais e esportivas extracurriculares. Para participar de uma dessas atividades, um grupo de 12 alunos deve formar 3 equipes com 4 alunos cada.
+
+A quantidade de maneiras distintas de se formar um conjunto de 3 equipes com esses alunos é dada por
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{12!}{3!\,(4!)^3}$
+  \item $\dfrac{12!}{(4!)^3}$
+  \item $\dfrac{12!}{3!}$
+  \item $\dfrac{12!}{4!\,(3!)^4}$
+  \item $\dfrac{12!}{(3!)^4}$
+\end{enumerate}
+\label{qe89}
+\end{blocoquestao}
+% ===== Questão 90 - [Poliedro/01/2021] - Questão 90 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q90/01/2021]}}\label{qs90}
+Uma turma com 16 alunos irá participar de uma gincana escolar. Inicialmente, eles deverão se organizar em duplas. Em seguida, cada par de alunos formado decidirá, entre si, quem será o(a) líder da dupla. Feito isso, sorteiam-se quatro duplas para compor uma equipe, que será adversária da equipe formada pelas duplas não sorteadas.
+
+Considere que as equipes diferem entre si tanto em relação às duplas que as compõem como em relação às lideranças eleitas para cada dupla.
+
+Com base nessas informações, de quantas maneiras distintas essa turma pode se organizar em equipes para realizar a gincana?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 70
+  \item 120
+  \item 190
+  \item 8,400
+  \item 16,800
+\end{enumerate}
+\label{qe90}
+\end{blocoquestao}
+% ===== Questão 91 - [Poliedro/03/2021] - Questão 153 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q153/03/2021]}}\label{qs91}
+Uma empresa automobilística deseja modificar o projeto visual do seu modelo mais vendido. Após alguns meses de trabalho, a equipe responsável pela mudança apresentou cinco propostas para a diretoria da empresa, que é composta de vinte pessoas. Cada diretor deve votar em uma, duas ou três propostas.
+
+Com base nessas informações, quantas são as maneiras distintas com as quais a diretoria da empresa pode realizar essa votação?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $C_{20,5}$
+  \item $A_{20,5}$
+  \item $5^{20}$
+  \item $6^{20}$
+  \item $25^{20}$
+\end{enumerate}
+\label{qe91}
+\end{blocoquestao}
+% ===== Questão 92 - [Poliedro/04/2021] - Questão 171 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q171/04/2021]}}\label{qs92}
+O time de assessoria de \textit{marketing} de uma empresa é formado por uma coordenadora e mais oito pessoas. A coordenadora decidiu sortear quatro caixas de chocolates idênticas entre os seus oito colegas de equipe. Para isso, serão realizados quatro sorteios simultaneamente (um para cada caixa de chocolates). Cada uma das oito pessoas tem a mesma chance de vencer cada sorteio e pode, inclusive, ganhar mais de uma caixa de chocolates.
+
+A quantidade total de resultados distintos que podem ocorrer na realização dos quatro sorteios é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 70.
+  \item 190.
+  \item 330.
+  \item 1,680.
+  \item 4,096.
+\end{enumerate}
+\label{qe92}
+\end{blocoquestao}
+% ===== Questão 93 - [Poliedro/05/2021] - Questão 138 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q138/05/2021]}}\label{qs93}
+O líder de um projeto de computação comanda um time com três desenvolvedores e precisa dividir entre eles algumas atividades de uma aplicação que a equipe está desenvolvendo. Essas atividades são de três tipos: de \textit{front-end} (relativas à parte visual da aplicação), de \textit{back-end} (relativas à parte operacional da aplicação) e de integração (relativas à integração entre o \textit{front-end} e o \textit{back-end}). A fim de realizar essa divisão, o líder da equipe utiliza o aplicativo de gerenciamento de projetos mostrado na figura, cuja interface apresenta tanto as atividades de cada tipo a serem distribuídas como a quantidade de atividades que podem ser atribuídas a cada desenvolvedor.
+
+\begin{center}
+  \includegraphics[width=7cm]{figuras/Poliedro-05-2021-q138-enunciado.png}
+\end{center}
+
+Considere que, ao fazer a divisão das atividades, o líder do projeto precisa respeitar as seguintes restrições:
+\begin{enumerate}[label=\Roman*.]
+\item cada desenvolvedor deve ter pelo menos uma atividade de \textit{front-end};
+\item o desenvolvedor 2 é especialista em \textit{back-end} e, portanto, pegará duas dessas atividades;
+\item o desenvolvedor 1 será completamente responsável pelas atividades de integração;
+\item o desenvolvedor 3 deverá ter uma ou duas atividades de \textit{back-end}.
+\end{enumerate}
+
+Dado que a ordem das atividades atribuídas a cada desenvolvedor não é relevante, de quantas maneiras distintas o líder do projeto pode dividir as atividades entre os três desenvolvedores?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 120
+  \item 240
+  \item 360
+  \item 480
+  \item 600
+\end{enumerate}
+\label{qe93}
+\end{blocoquestao}
+% ===== Questão 94 - [Somos/02/2021] - Questão 165 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q165/02/2021]}}\label{qs94}
+A firma de consultoria em Estatística Galtonística está completando 60 anos e, em comemoração, o presidente resolveu fazer um bingo com os 60 primeiros números naturais. Uma das funcionárias ficou responsável pela confecção das cartelas, que deveriam seguir algumas regras:
+
+\begin{center}
+  \includegraphics[width=15cm]{figuras/Somos-02-2021-q165-enunciado.png}
+\end{center}
+
+O número máximo de cartelas distintas que podem ser confeccionadas é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $12^3\cdot11^4\cdot10^4$
+  \item $12^5\cdot11^4\cdot10^2$
+  \item $12\cdot(C_{12,2})^2\cdot(C_{12,3})^2$
+  \item $10\cdot C_{11,2}\cdot C_{12,2}\cdot(C_{12,3})^2$
+  \item $10+C_{11,2}+C_{12,2}+2\cdot(C_{12,3})$
+\end{enumerate}
+\label{qe94}
+\end{blocoquestao}
+% ===== Questão 95 - [SAS/01/2021] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q179/01/2021]}}\label{qs95}
+Um armazém possui certa quantidade de interruptores que controlam o sistema de iluminação de todo o local. Os interruptores funcionam de forma independente, e cada um deles, ao ser acionado, liga as lâmpadas de um recinto específico do armazém. Acionando-se pelo menos dois dos interruptores, é possível ligar as lâmpadas dos recintos do armazém de 120 maneiras diferentes.
+
+A quantidade de interruptores que controlam o sistema de iluminação desse armazém é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 7.
+  \item 8.
+  \item 60.
+  \item 119.
+  \item 121.
+\end{enumerate}
+\label{qe95}
+\end{blocoquestao}
+% ===== Questão 96 - [SAS/02/2021] - Questão 166 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q166/02/2021]}}\label{qs96}
+Um condomínio conta com dez prédios de estruturas idênticas, cada um com sete andares e duas sacadas por andar. Dois projetos de \textit{design} de pintura, I e II, estão sendo analisados. O projeto I prevê que todas as sacadas serão pintadas de branco, com exceção de duas de cada prédio, em andares diferentes, que serão pintadas de vermelho. O projeto II prevê que duas sacadas de um mesmo andar de cada prédio serão pintadas de vermelho, e as demais pintadas de branco.
+
+Sabe-se que cada um dos prédios deve apresentar pintura diferente dos demais para facilitar a identificação.
+
+Dessa forma, o projeto adequado aos objetivos do condomínio, considerando apenas o número de possibilidades de pintura por prédio, é o
+
+\begin{enumerate}[label=\Alph*)]
+  \item I, que viabiliza 84 possibilidades.
+  \item I, que viabiliza 91 possibilidades.
+  \item II, que viabiliza 7 possibilidades.
+  \item II, que viabiliza 10 possibilidades.
+  \item II, que viabiliza 14 possibilidades.
+\end{enumerate}
+\label{qe96}
+\end{blocoquestao}
+% ===== Questão 97 - [SAS/03/2021] - Questão 166 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q166/03/2021]}}\label{qs97}
+Em determinado jogo para dispositivos móveis, há cinco botões disponíveis que correspondem, cada um, a uma ação distinta. A fim de proporcionar aos jogadores outras opções de ações, esse jogo permite que sejam pressionados mais de um botão ao mesmo tempo, de modo que cada conjunto de botões pressionados corresponde a uma única ação. Para a realização de uma ação, pressiona-se ao menos um botão entre os cinco disponíveis.
+
+Nessas condições, utilizando-se os cinco botões, quantas ações distintas podem ser realizadas nesse jogo?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5
+  \item 15
+  \item 31
+  \item 32
+  \item 120
+\end{enumerate}
+\label{qe97}
+\end{blocoquestao}
+% ===== Questão 98 - [SAS/03/2021] - Questão 172 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q172/03/2021]}}\label{qs98}
+Em certo dia, em um quartel, encontravam-se presentes dois tenentes, três sargentos e quatro cabos. Após um chamado de emergência, um grupo formado por cinco desses militares se dirigiu ao local do chamado para acompanhar a ocorrência. Sabe-se que o grupo formado continha um tenente, dois sargentos e dois cabos.
+
+Considerando apenas a formação do grupo, o número de grupos distintos que poderiam ter se dirigido ao local do chamado para acompanhar a ocorrência era de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 24.
+  \item 36.
+  \item 120.
+  \item 126.
+  \item 144.
+\end{enumerate}
+\label{qe98}
+\end{blocoquestao}
+% ===== Questão 99 - [SAS/04/2021] - Questão 171 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q171/04/2021]}}\label{qs99}
+Um casal de namorados foi a uma pizzaria comemorar o aniversário de namoro. Chegando lá, decidiram pedir uma pizza meio a meio, ou seja, metade de um sabor e metade de outro, necessariamente diferente. No cardápio da pizzaria, estavam disponíveis 14 sabores de pizza.
+
+Considerando que não há restrição para a escolha dos dois sabores, de quantas formas distintas esse casal poderia fazer o pedido?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 14
+  \item 28
+  \item 91
+  \item 182
+  \item 196
+\end{enumerate}
+\label{qe99}
+\end{blocoquestao}
+% ===== Questão 100 - [SAS/06/2021] - Questão 156 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q156/06/2021]}}\label{qs100}
+No cardápio de uma sorveteria, além dos diversos sabores de sorvete, existem três tipos de cobertura disponíveis: caldas, frutas frescas e granulados, sendo 5 opções de caldas, 6 opções de frutas frescas e 3 opções de granulados.
+
+Uma cliente dessa sorveteria já escolheu o sabor de seu sorvete, mas está em dúvida sobre quais coberturas colocar. Ela decidiu escolher três coberturas diferentes, sendo ao menos uma delas uma calda.
+
+Com essa condição, o total de opções distintas que essa cliente tem para a escolha das coberturas é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 130.
+  \item 280.
+  \item 364.
+  \item 390.
+  \item 780.
+\end{enumerate}
+\label{qe100}
+\end{blocoquestao}
+% ===== Questão 101 - [Poliedro/Digital 02/2020] - Questão 64 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q64/Digital 02/2020]}}\label{qs101}
+Em uma loja de roupas, há três cabines transparentes na forma de paralelepípedo, onde o gerente costuma expor roupas recém-lançadas, e, em cada cabine, há quatro manequins: um de homem adulto, um de mulher adulta, um de criança do sexo masculino e um de criança do sexo feminino. Em certo dia, chegaram seis modelos distintos de roupas adultas masculinas, oito modelos distintos de roupas adultas femininas, sete modelos distintos de roupas de criança do sexo feminino e cinco modelos distintos de roupas de criança do sexo masculino. O gerente pretende vestir todos os manequins usando somente os modelos que chegaram. A posição dos manequins em cada cabine não é importante.
+
+O número de maneiras distintas de o gerente vestir os manequins nas condições mencionadas é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $C_8^3\cdot C_7^3\cdot C_6^3\cdot C_5^3\cdot 6\cdot 6\cdot 6\cdot 6$
+  \item $A_6^3\cdot A_8^3\cdot A_5^3\cdot A_7^3\cdot 6\cdot 6\cdot 6\cdot 6$
+  \item $A_6^4\cdot A_8^4\cdot A_5^4\cdot A_7^4$
+  \item $C_{26}^{12}$
+  \item $A_{26}^{12}$
+\end{enumerate}
+\label{qe101}
+\end{blocoquestao}
+% ===== Questão 102 - [Poliedro/Digital 02/2020] - Questão 90 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q90/Digital 02/2020]}}\label{qs102}
+Em um clube, dez pessoas estão organizando um torneio de tênis e pretendem formar cinco duplas. Entre as pessoas, há três que já foram tenistas profissionais, e ficou combinado que nenhuma dupla pode ter dois deles.
+
+De quantos modos diferentes as cinco duplas podem ser formadas?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 45
+  \item 90
+  \item 630
+  \item 942
+  \item 945
+\end{enumerate}
+\label{qe102}
+\end{blocoquestao}
+% ===== Questão 103 - [Poliedro/Digital 03/2020] - Questão 58 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q58/Digital 03/2020]}}\label{qs103}
+Certo condomínio de apartamentos recém-entregue, com 20 unidades, tem uma garagem com 30 vagas para automóveis. Em uma assembleia realizada com os condôminos antes da entrega das chaves, deliberou-se que essas vagas seriam sorteadas entre os moradores, com a única condição de que cada apartamento teria direito a, pelo menos, uma das 30 vagas. Assim, dependendo do resultado dos sorteios, seria possível que um único condômino ficasse com até 11 vagas.
+
+Desconsiderando as diferenças de posição entre as vagas na garagem do condomínio, a quantidade de maneiras distintas de se realizar a distribuição dessas vagas entre os apartamentos pode ser representada por
+
+\begin{enumerate}[label=\Alph*)]
+  \item $C_{30,20}$.
+  \item $C_{29,10}$.
+  \item $C_{19,10}$.
+  \item $A_{20,10}$.
+  \item $A_{29,20}$.
+\end{enumerate}
+\label{qe103}
+\end{blocoquestao}
+% ===== Questão 104 - [Poliedro/Digital 05/2020] - Questão 158 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q158/Digital 05/2020]}}\label{qs104}
+No cardápio de uma sorveteria, além dos diversos sabores de sorvete, há também três tipos de cobertura disponíveis: caldas, frutas secas e granulados, sendo 5 opções de caldas, 6 opções de frutas secas e 3 opções de granulados.
+
+Um cliente dessa sorveteria já escolheu o sabor de seu sorvete, mas está em dúvida sobre quais coberturas escolher. Ele decidiu colocar três coberturas diferentes, das quais uma, pelo menos, deverá ser calda.
+
+De acordo com essa condição, o total de opções distintas que esse cliente tem para a escolha das coberturas é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 130.
+  \item 280.
+  \item 364.
+  \item 390.
+  \item 780.
+\end{enumerate}
+\label{qe104}
+\end{blocoquestao}
+% ===== Questão 105 - [Poliedro/Digital 05/2020] - Questão 167 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q167/Digital 05/2020]}}\label{qs105}
+Uma turma com 18 pessoas precisa ser dividida em 3 grupos para participar de uma feira de Ciências cujo tema é energia. Para formar os grupos, leva-se em consideração o fato de que 3 estudantes preferem Matemática, 6 preferem Química e 9 preferem Física, para que aqueles que preferem uma mesma matéria sejam divididos igualmente entre os grupos. Em seguida, faz-se a alocação dos temas, pois cada um dos grupos fará um trabalho sobre um tipo distinto de energia renovável: solar, eólica ou geotérmica.
+
+De quantas formas é possível fazer a divisão dos estudantes?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 907\,200
+  \item 2\,721\,600
+  \item 5\,433\,200
+  \item 14\,288\,400
+  \item 17\,153\,136
+\end{enumerate}
+\label{qe105}
+\end{blocoquestao}
+% ===== Questão 106 - [SAS/01/2020] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q145/01/2020]}}\label{qs106}
+Um pintor dispõe de uma paleta de tintas em forma de um círculo cromático contendo três cores primárias, três cores secundárias e seis cores terciárias.
+
+\begin{center}
+\begin{tabular}[t]{|c|}
+\hline
+\textbf{Cores primárias} \\ \hline
+Amarelo \\ \hline
+Vermelho \\ \hline
+Azul \\ \hline
+\end{tabular}
+\hspace{0.4cm}
+\begin{tabular}[t]{|c|}
+\hline
+\textbf{Cores secundárias} \\ \hline
+Laranja \\ \hline
+Violeta \\ \hline
+Verde \\ \hline
+\end{tabular}
+\hspace{0.4cm}
+\begin{tabular}[t]{|c|}
+\hline
+\textbf{Cores terciárias} \\ \hline
+Vermelho-arroxeado \\ \hline
+Vermelho-alaranjado \\ \hline
+Amarelo-esverdeado \\ \hline
+Amarelo-alaranjado \\ \hline
+Azul-arroxeado \\ \hline
+Azul-esverdeado \\ \hline
+\end{tabular}
+\end{center}
+
+Para realizar a pintura de um prédio, o pintor utilizará cinco cores distintas dessa paleta, com a condição de que haja pelo menos uma cor primária entre elas.
+
+A quantidade de maneiras distintas que o pintor dispõe para escolher as cores que irão compor a pintura do prédio é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 198.
+  \item 330.
+  \item 666.
+  \item 792.
+  \item 990.
+\end{enumerate}
+\label{qe106}
+\end{blocoquestao}
+% ===== Questão 107 - [SAS/02/2020] - Questão 146 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q146/02/2020]}}\label{qs107}
+Em certa cidade, há 30 vereadores. Em um mês, surgiu a necessidade de serem criadas 4 comissões destinadas à discussão de pautas relacionadas, respectivamente, à educação, ao trânsito, ao tratamento de lixo e à carga tributária. Após uma votação, ficou decidido que cada vereador deve participar de, ao menos, uma e, no máximo, três comissões. Essa decisão abriu possibilidade para que comissões ficassem sem vereadores participando.
+
+Nesses termos, a quantidade de formas possíveis de organizar os vereadores nas comissões é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $3^{30}$
+  \item $8^{30}$
+  \item $14^{30}$
+  \item $C_{30,\,14}$
+  \item $C_{30,\,3}$
+\end{enumerate}
+\label{qe107}
+\end{blocoquestao}
+% ===== Questão 108 - [SAS/04/2020] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q137/04/2020]}}\label{qs108}
+Em uma determinada loteria, uma aposta é um conjunto formado por uma quantidade de dezenas que varia de seis a quinze. Sabe-se que uma aposta formada por seis dezenas se chama aposta simples e que um jogo é qualquer subconjunto de uma aposta formado por seis dezenas.
+
+De acordo com o regulamento da loteria, o jogador que realizar uma aposta formada por $n$ dezenas, com $6 \leq n \leq 15$, concorre com todos os jogos possíveis formados a partir dessa aposta.
+
+Considere que o preço P, em real, de uma aposta é dado pelo produto entre o número de jogos possíveis e o valor $p$, em real, de uma aposta simples.
+
+O preço P de uma aposta com nove dezenas é dado, em função de $p$, por
+
+\begin{enumerate}[label=\Alph*)]
+  \item $P=\dfrac{3}{2}p$
+  \item $P=\dfrac{9!}{3!}p$
+  \item $P=\dfrac{9!}{6!}p$
+  \item $P=\dfrac{9!}{6!\,3!}p$
+  \item $P=\dfrac{15!}{9!\,6!}p$
+\end{enumerate}
+\label{qe108}
+\end{blocoquestao}
+% ===== Questão 109 - [SAS/04/2020] - Questão 174 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q174/04/2020]}}\label{qs109}
+A logomarca de uma empresa foi construída a partir de um quadrado decomposto em cinco regiões menores, conforme indicado na figura a seguir.
+
+\begin{center}
+  \includegraphics[width=0.4\linewidth]{figuras/SAS-04-2020-q174-enunciado.png}
+\end{center}
+
+A região central da logomarca tem formato quadrangular, enquanto as demais têm formato pentagonal. Sabe-se que as cinco regiões devem ser coloridas com cores distintas e que cada região será colorida com uma única cor. Além disso, devido à simetria da logomarca, ficou acordado que, após a pintura, ela poderá ser rotacionada até que a sua posição seja definida.
+
+Dispondo-se de seis cores diferentes, a quantidade de formas de colorir essa logomarca é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 720.
+  \item 180.
+  \item 120.
+  \item 24.
+  \item 21.
+\end{enumerate}
+\label{qe109}
+\end{blocoquestao}
+% ===== Questão 110 - [SAS/05/2020] - Questão 138 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q138/05/2020]}}\label{qs110}
+Uma pessoa está preparando uma sobremesa de gelatina. Ela tem à disposição oito sabores diferentes de gelatina em pó e pretende utilizar, pelo menos, quatro desses sabores para fazer a sobremesa.
+
+Nessas condições, a quantidade de sobremesas distintas que essa pessoa pode preparar é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 128.
+  \item 163.
+  \item 164.
+  \item 255.
+  \item 256.
+\end{enumerate}
+\label{qe110}
+\end{blocoquestao}
+% ===== Questão 111 - [SAS/05/2020] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q148/05/2020]}}\label{qs111}
+Uma determinada família, constituída por um casal e outras treze pessoas adultas, decidiu viajar para comemorar as bodas de ouro do casal. Para facilitar a viagem, a família decidiu se dividir, igualmente, em três grupos, de forma que o casal viaje, necessariamente, em um mesmo grupo.
+
+A quantidade de formas distintas em que essa família pode dividir-se seguindo a configuração especificada é dada por
+
+\begin{enumerate}[label=\Alph*)]
+  \item $C_3^{13} \times C_5^{10} \times C_5^{5}$
+  \item $C_5^{15} \times C_5^{10} \times C_5^{5}$
+  \item $\dfrac{1}{3!} \times C_3^{13} \times C_5^{10} \times C_5^{5}$
+  \item $\dfrac{1}{2!} \times C_3^{13} \times C_5^{10} \times C_5^{5}$
+  \item $\dfrac{1}{3!} \times C_5^{15} \times C_5^{10} \times C_5^{5}$
+\end{enumerate}
+\label{qe111}
+\end{blocoquestao}
+% ===== Questão 112 - [SAS/02/2019] - Questão 146 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q146/02/2019]}}\label{qs112}
+Certa empresa de doces produz chicletes em seis sabores. Os chicletes são embalados em caixas -- que comportam duas unidades -- e são vendidas em frascos com várias outras. Um cliente compra um frasco desse produto e observa que as caixas presentes nele contemplam todas as formas de distribuir os seis sabores de chicletes.
+
+O frasco adquirido pelo cliente contém, pelo menos, quantas caixas de chicletes?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12
+  \item 15
+  \item 21
+  \item 30
+  \item 36
+\end{enumerate}
+\label{qe112}
+\end{blocoquestao}
+% ===== Questão 113 - [SAS/04/2019] - Questão 138 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q138/04/2019]}}\label{qs113}
+Certa repartição pública conta com 60 servidores. Após uma reunião, decidiu-se estabelecer uma comissão composta por cinco membros que desempenharão funções de acordo com a tabela a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Quantidade de membros} & \textbf{Função} \\ \hline
+1 & Presidente \\ \hline
+1 & Vice-presidente \\ \hline
+3 & Secretário \\ \hline
+\end{tabular}
+\end{center}
+
+Considerando que todos os servidores estão aptos para desempenhar qualquer dessas funções, um modo de encontrar a quantidade de maneiras de montar essa comissão é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $C_{60,5}$
+  \item $C_{60,2}\cdot C_{58,3}$
+  \item $\dfrac{60!}{55!}$
+  \item $5!\cdot C_{60,2}\cdot C_{58,3}$
+  \item $\dfrac{60!}{58!}\cdot C_{58,3}$
+\end{enumerate}
+\label{qe113}
+\end{blocoquestao}
+% ===== Questão 114 - [SAS/06/2019] - Questão 149 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q149/06/2019]}}\label{qs114}
+Treze amigos de determinado curso superior decidiram fazer uma fotografia especial para decorar a placa de formatura deles. Esses formandos se organizaram em um círculo e, com a mão direita, seguraram fitas de cetim coloridas de maneira que cada uma delas estava sendo segurada nas pontas por duas pessoas não adjacentes. Em seguida, o fotógrafo usou um \textit{drone} para fotografar o grupo por cima. O padrão observado é mostrado na figura a seguir, em que cada uma das mãos e das fitas de cetim estão representadas, respectivamente, pelos pontos e pelos segmentos.
+
+\begin{center}
+  \includegraphics[width=0.4\linewidth]{figuras/SAS-06-2019-q149-enunciado.png}
+\end{center}
+
+A quantidade de fitas de cetim utilizada para formar esse padrão foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item 65.
+  \item 78.
+  \item 130.
+  \item 156.
+  \item 169.
+\end{enumerate}
+\label{qe114}
+\end{blocoquestao}
+% ===== Questão 115 - [Poliedro/01/2018] - Questão 46 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q46/01/2018]}}\label{qs115}
+Um artesão construiu 10 peças distintas e colocou-as à venda em uma exposição. O primeiro comprador resolveu levar pelo menos duas dessas peças.
+
+Sendo assim, o número total de possibilidades de compra para esse cliente é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1\,024.
+  \item 1\,023.
+  \item 1\,013.
+  \item 512.
+  \item 502.
+\end{enumerate}
+\label{qe115}
+\end{blocoquestao}
+% ===== Questão 116 - [Poliedro/01/2018] - Questão 84 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q84/01/2018]}}\label{qs116}
+Um floricultor vende buquês que contêm quatro flores de três tipos: rosas, dálias ou crisântemos. Cada um dos buquês tem pelo menos dois tipos diferentes de flores e uma rosa.
+
+Sendo assim, o número total de tipos de buquês que podem ser vendidos por esse floricultor é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 7.
+  \item 8.
+  \item 9.
+  \item 10.
+  \item 12.
+\end{enumerate}
+\label{qe116}
+\end{blocoquestao}
+% ===== Questão 117 - [SAS/01/2018] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q137/01/2018]}}\label{qs117}
+Para hospedar seus nove representantes durante um torneio esportivo, o departamento de recursos humanos de uma instituição reservou os quartos de números 101, 102 e 103 em um hotel, sendo a lotação máxima de cada um deles três pessoas.
+
+O número de formas distintas de acomodar os nove representantes nos três quartos é expresso por
+
+\begin{enumerate}[label=\Alph*)]
+  \item $P_9$
+  \item $A_{9,3}$
+  \item $C_{9,3}$
+  \item $A_{9,3}\cdot A_{6,3}\cdot A_{3,3}$
+  \item $C_{9,3}\cdot C_{6,3}\cdot C_{3,3}$
+\end{enumerate}
+\label{qe117}
+\end{blocoquestao}
+% ===== Questão 118 - [SAS/01/2018] - Questão 138 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q138/01/2018]}}\label{qs118}
+Uma rede de lanchonetes oferece 7 opções de pratos principais e 5 de acompanhamentos especiais. Pretendendo ofertar combos promocionais, ela elaborou o seguinte anúncio para seus clientes:
+
+\begin{center}
+\fbox{\parbox{0.55\linewidth}{\centering\textbf{Na compra de um prato principal, ganhe dois acompanhamentos especiais diferentes, à sua escolha.}}}
+\end{center}
+
+Na compra de um único prato principal, o total de possíveis combos promocionais distintos que podem ser pedidos é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 35.
+  \item 70.
+  \item 140.
+  \item 175.
+  \item 220.
+\end{enumerate}
+\label{qe118}
+\end{blocoquestao}
+% ===== Questão 119 - [SAS/03/2018] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q137/03/2018]}}\label{qs119}
+Uma família está em processo de mudança de endereço e deseja embalar seis objetos diferentes em duas caixas idênticas, de modo que cada caixa possua três objetos.
+
+A quantidade de formas possíveis de distribuir os seis objetos nas duas caixas, considerando que não há distinção entre elas, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10.
+  \item 18.
+  \item 20.
+  \item 36.
+  \item 60.
+\end{enumerate}
+\label{qe119}
+\end{blocoquestao}
+% ===== Questão 120 - [SAS/05/2018] - Questão 144 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q144/05/2018]}}\label{qs120}
+A central de logística de uma empresa possui 4 setores: A, B, C e D. Para dar suporte a esses setores, a empresa dispõe de 13 funcionários técnicos em manutenção de computadores. Considerando-se a demanda de cada setor, constatou-se que a melhor distribuição de técnicos seria de 3 para o setor A, 4 para o setor B, 2 para o setor C e 4 para o setor D.
+
+A quantidade de formas distintas de realizar a distribuição dos técnicos para os setores é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $A_{13,3}\cdot A_{13,4}\cdot A_{13,2}\cdot A_{13,4}$.
+  \item $A_{13,3}\cdot A_{10,4}\cdot A_{6,2}\cdot A_{4,4}$.
+  \item $A_{13,4}\cdot A_{9,4}\cdot A_{5,3}\cdot A_{2,2}$.
+  \item $C_{13,4}\cdot C_{9,4}\cdot C_{5,3}\cdot C_{2,2}$.
+  \item $C_{13,4}\cdot C_{13,4}\cdot C_{13,3}\cdot C_{13,2}$.
+\end{enumerate}
+\label{qe120}
+\end{blocoquestao}
+% ===== Questão 121 - [SAS/05/2018] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q148/05/2018]}}\label{qs121}
+Os dados que possuem o formato de um tetraedro são muito utilizados em jogos, como gamão, ludo ou RPG.
+
+No dado representado na figura a seguir, cada face contém grupos distintos de 3 números diferentes, escolhidos entre os elementos do conjunto \{1, 2, 3, 4\}.
+
+\begin{center}
+  \includegraphics[width=0.22\linewidth]{figuras/SAS-05-2018-q148-enunciado.png}
+\end{center}
+
+Considere que um projetista de jogos deseja criar um dado que contenha, em cada face, grupos distintos de dois elementos diferentes, extraídos do conjunto \{1, 2, 3, 4, 5, 6\}, devendo-se utilizar todas as combinações possíveis.
+
+O sólido geométrico adequado para esse fim é um
+
+\begin{enumerate}[label=\Alph*)]
+  \item hexaedro.
+  \item octaedro.
+  \item dodecaedro.
+  \item pentadecaedro.
+  \item icosaedro.
+\end{enumerate}
+\label{qe121}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Combinação Simples}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & D & 2 & D & 3 & B & 4 & D & 5 & E \\ \cline{1-10}
+6 & E & 7 & D & 8 & C & 9 & E & 10 & C \\ \cline{1-10}
+11 & C & 12 & C & 13 & C & 14 & D & 15 & C \\ \cline{1-10}
+16 & D & 17 & C & 18 & C & 19 & B & 20 & E \\ \cline{1-10}
+21 & E & 22 & A & 23 & C & 24 & C & 25 & D \\ \cline{1-10}
+26 & E & 27 & C & 28 & D & 29 & D & 30 & D \\ \cline{1-10}
+31 & D & 32 & E & 33 & D & 34 & C & 35 & B \\ \cline{1-10}
+36 & A & 37 & E & 38 & B & 39 & C & 40 & D \\ \cline{1-10}
+41 & C & 42 & B & 43 & C & 44 & A & 45 & B \\ \cline{1-10}
+46 & D & 47 & C & 48 & A & 49 & B & 50 & B \\ \cline{1-10}
+51 & C & 52 & D & 53 & C & 54 & B & 55 & B \\ \cline{1-10}
+56 & E & 57 & D & 58 & D & 59 & B & 60 & D \\ \cline{1-10}
+61 & A & 62 & D & 63 & B & 64 & E & 65 & B \\ \cline{1-10}
+66 & C & 67 & C & 68 & D & 69 & E & 70 & D \\ \cline{1-10}
+71 & B & 72 & B & 73 & B & 74 & D & 75 & B \\ \cline{1-10}
+76 & E & 77 & B & 78 & E & 79 & C & 80 & B \\ \cline{1-10}
+81 & B & 82 & D & 83 & C & 84 & A & 85 & C \\ \cline{1-10}
+86 & C & 87 & E & 88 & D & 89 & A & 90 & E \\ \cline{1-10}
+91 & E & 92 & C & 93 & D & 94 & D & 95 & A \\ \cline{1-10}
+96 & A & 97 & C & 98 & B & 99 & C & 100 & B \\ \cline{1-10}
+101 & A & 102 & C & 103 & B & 104 & B & 105 & A \\ \cline{1-10}
+106 & C & 107 & C & 108 & D & 109 & B & 110 & B \\ \cline{1-10}
+111 & D & 112 & C & 113 & E & 114 & A & 115 & C \\ \cline{1-10}
+116 & C & 117 & E & 118 & B & 119 & A & 120 & D \\ \cline{1-10}
+121 & D \\ \cline{1-2}
+\end{longtable}
+
+
+\end{document}

@@ -1,0 +1,421 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{noto}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Permutação com Repetição - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Bernoulli/00/2026] - Questão 172 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q172/00/2026]}}\label{qs1}
+Em uma feira de exposição de veículos, 10 motos -- todas do mesmo modelo, sendo 2 vermelhas, 3 azuis, 4 amarelas e 1 branca -- serão expostas, lado a lado, em um estacionamento com 12 vagas, como ilustrado a seguir. Sabe-se que as motos que são da mesma cor são consideradas exatamente iguais, não fazendo-se distinção uma das outras na disposição delas.
+
+\begin{center}
+  \includegraphics[width=17.0cm]{figuras/Bernoulli-00-2026-q172-enunciado.png}
+\end{center}
+
+Assim, o número de maneiras diferentes em que essas motos podem ser dispostas nas vagas, de acordo com as cores, é dado pela expressão:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $10!$
+  \item $12!$
+  \item $\dfrac{10!}{2!\cdot 3!\cdot 4!}$
+  \item $\dfrac{12!}{2!\cdot 3!\cdot 4!}$
+  \item $\dfrac{12!}{2!\cdot 2!\cdot 3!\cdot 4!}$
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [Poliedro/04/2026] - Questão 176 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q176/04/2026]}}\label{qs2}
+Uma indústria farmacêutica colocará no mercado um remédio para ajudar no tratamento da aortite, que é a inflamação da aorta, maior artéria do corpo humano. O produto será lançado com um nome fantasia formado por alguma permutação das letras da palavra ``aorta''. Porém, para que esse nome seja pronunciável, os responsáveis pelo \textit{marketing} da indústria não querem que a permutação:
+\begin{itemize}
+  \item comece por RT;
+  \item termine por TR;
+  \item tenha letras iguais juntas;
+  \item repita a própria palavra ``aorta''.
+\end{itemize}
+
+O número de permutações que podem ser consideradas para o nome fantasia desse novo remédio, respeitando as restrições impostas pela equipe de \textit{marketing}, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 24.
+  \item 30.
+  \item 33.
+  \item 36.
+  \item 66.
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+
+% ===== Questão 3 - [Somos/01/2025] - Questão 169 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q169/01/2025]}}\label{qs3}
+Os participantes de uma conferência latino-americana precisam ser organizados em uma fila, dispostos em linha reta, de forma que indivíduos de mesma nacionalidade estejam sempre juntos (em posições consecutivas), para facilitar a identificação e o processo de credenciamento.
+
+São eles: dois chilenos, dois paraguaios, quatro argentinos, cinco brasileiros e seis equatorianos.
+
+Se a última pessoa da fila deve obrigatoriamente ser um paraguaio, pois este será o último país a discursar, de quantas maneiras distintas essa fila pode ser formada?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4!
+  \item 19!
+  \item 4! $\cdot$ 19!
+  \item 4! $\cdot$ 2! $\cdot$ 2! $\cdot$ 4! $\cdot$ 5! $\cdot$ 6!
+  \item 5! $\cdot$ 2! $\cdot$ 2! $\cdot$ 4! $\cdot$ 5! $\cdot$ 6!
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+
+% ===== Questão 4 - [SAS/03/2025] - Questão 138 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q138/03/2025]}}\label{qs4}
+Uma pessoa está tentando desbloquear o cofre de sua casa, no entanto não se recorda da senha. Ela sabe apenas que a senha é um número múltiplo de 3 formado por cinco dígitos, dos quais quatro correspondem aos algarismos do ano de seu nascimento (1966).
+
+Com base nessas informações, o total de senhas possíveis que essa pessoa pode usar para tentar desbloquear o cofre é dado por
+
+\begin{enumerate}[label=\Alph*)]
+  \item $3 \cdot 4!$
+  \item $3 \cdot 5!$
+  \item $\dfrac{5!}{2!}$
+  \item $3 \cdot \dfrac{4!}{2!}$
+  \item $3 \cdot \dfrac{5!}{2!}$
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+
+% ===== Questão 5 - [SAS/01/2024] - Questão 152 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q152/01/2024]}}\label{qs5}
+Determinado brinquedo consiste em um disco com cinco botões coloridos, os quais se iluminam em sequência. O objetivo desse brinquedo é estimular a memória, exigindo que os jogadores reproduzam a sequência de cores exibida pressionando os botões coloridos na mesma ordem em que eles se iluminaram.
+
+\begin{center}
+  \includegraphics[width=7.6cm]{figuras/SAS-01-2024-q152-enunciado.png}
+\end{center}
+
+Em determinado nível, o brinquedo emite a seguinte sequência de cores: azul, azul, laranja, azul, verde, roxo, azul, azul, laranja, azul, preto e verde.
+
+Ao chegar nesse nível, certo jogador só conseguiu memorizar a primeira cor, a quantidade de vezes que cada botão acendeu e as posições das cores roxo e preto na sequência.
+
+Com base nas memorizações do jogador, quantas sequências distintas de botões ele pode formar?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 83\,160
+  \item 1\,260
+  \item 24
+  \item 756
+  \item 166\,320
+\end{enumerate}
+\label{qe5}
+\end{blocoquestao}
+
+% ===== Questão 6 - [Somos/03/2021] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q137/03/2021]}}\label{qs6}
+Um banco pede aos clientes que criem uma senha pessoal de oito caracteres para as suas transações bancárias. O gerente do banco sugere aos clientes que usem três letras maiúsculas, idênticas ou não, do nosso alfabeto, e cinco algarismos em suas senhas, distintos ou não. Um dos clientes desse banco, o Sr. Cláudio, decidiu que a sua senha seria composta de três letras idênticas, exatamente a letra A, e o restante dos caracteres seria composto de algarismos distintos escolhidos de um grupo que vai de 0 a 9. Veja a seguir exemplos de algumas dessas possíveis senhas.
+\begin{center}
+\textbf{A A A 0 7 1 5 8}\\
+\textbf{0 3 6 A 1 A A 5}\\
+\textbf{A 9 0 A 1 6 5 A}
+\end{center}
+
+O banco possui um programa de computador que calcula o total de todas as senhas possíveis, pois assim ele tem um controle do número de clientes que poderão usá-las. Qual seria o total de clientes desse banco que poderiam usar senhas de mesmo padrão que a do Sr. Cláudio?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{10!}{5!}\cdot\dfrac{8!}{3!}$
+  \item $\dfrac{10!}{5!\,5!}\cdot8!$
+  \item $\dfrac{10!}{5!\,5!}\cdot\dfrac{8!}{3!}$
+  \item $\dfrac{13!}{5!\,8!}$
+  \item $8!$
+\end{enumerate}
+\label{qe6}
+\end{blocoquestao}
+% ===== Questão 7 - [SAS/03/2021] - Questão 152 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q152/03/2021]}}\label{qs7}
+A figura a seguir representa o mapa simplificado de um bairro que é dividido em 16 quarteirões de formato quadrado, todos eles com lado de mesmo comprimento. Uma pessoa, representada pelo ponto P, encontra-se no cruzamento entre a Rua 5 e a Avenida A e irá se encontrar com um amigo em um restaurante, representado pelo ponto R e localizado no cruzamento entre a Rua 1 e a Avenida E.
+
+\begin{center}
+  \includegraphics[width=7cm]{figuras/SAS-03-2021-q152-enunciado.png}
+\end{center}
+
+Para chegar ao restaurante percorrendo a menor distância possível, essa pessoa se deslocará somente nos sentidos norte e leste, um quarteirão de cada vez. Desconsidere a largura das ruas e avenidas.
+
+Nessas condições, a quantidade de possíveis trajetos distintos que essa pessoa pode realizar para chegar ao restaurante é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 16.
+  \item 28.
+  \item 56.
+  \item 70.
+  \item 256.
+\end{enumerate}
+\label{qe7}
+\end{blocoquestao}
+% ===== Questão 8 - [Poliedro/Digital 03/2020] - Questão 49 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q49/Digital 03/2020]}}\label{qs8}
+A figura ilustra um trenzinho infantil formado por uma locomotiva -- guiada por um adulto -- e dez vagões idênticos enfileirados, nos quais as crianças viajam sentadas, uma em cada vagão.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/Poliedro-Digital-03-2020-q49-enunciado.png}
+\end{center}
+
+Quatro pares de irmãos, formados por um menino e uma menina cada, irão ocupar oito vagões do trenzinho para dar início a um passeio.
+
+De quantas maneiras distintas as crianças podem ocupar o brinquedo, de modo que cada irmão sente-se próximo à sua irmã, em vagões consecutivos?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 360
+  \item 720
+  \item 2,880
+  \item 5,760
+  \item 11,520
+\end{enumerate}
+\label{qe8}
+\end{blocoquestao}
+% ===== Questão 9 - [SAS/06/2020] - Questão 160 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q160/06/2020]}}\label{qs9}
+Uma menina brinca com dez cartas de baralho. As cartas que ela utiliza são de dois naipes, ouros e paus, havendo quatro pares de cartas de números iguais e de naipes diferentes, além de duas cartas curinga iguais.
+
+A menina decidiu dispor as dez cartas lado a lado, sobre uma mesa, criando uma fileira única de cartas. Sabe-se que estas se distinguem pelo conjunto de símbolos impresso em cada uma delas.
+
+A quantidade de fileiras distintas que a menina pode formar de modo que duas cartas de mesmo número fiquem sempre adjacentes é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 360.
+  \item 720.
+  \item 1,920.
+  \item 5,760.
+  \item 11,520.
+\end{enumerate}
+\label{qe9}
+\end{blocoquestao}
+% ===== Questão 10 - [Poliedro/01/2019] - Questão 53 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q53/01/2019]}}\label{qs10}
+Em análise combinatória, a permutação com elementos repetidos é definida a partir das trocas de posições com elementos que ocorrem mais de uma vez. Para determinar os anagramas da palavra PROVA, utiliza-se a permutação simples, pois as 5 letras são distintas. Já para a palavra POLIEDRO, utiliza-se a permutação com elementos repetidos, pois a vogal O ocorre duas vezes.
+
+João e Pedro calcularam quantos anagramas tem a palavra COLEÇÕES. Para João, O = Õ, e, para Pedro, O $\neq$ Õ. Além disso, para ambos, C $\neq$ Ç.
+
+A partir do número de anagramas calculados corretamente por cada um, tem-se que
+
+\begin{enumerate}[label=\Alph*)]
+  \item as quantidades de anagramas obtidas por Pedro e João são iguais.
+  \item João obteve a metade da quantidade de anagramas obtida por Pedro.
+  \item João obteve o dobro da quantidade de anagramas obtida por Pedro.
+  \item João obteve um terço da quantidade de anagramas obtida por Pedro.
+  \item João obteve um quarto da quantidade de anagramas obtida por Pedro.
+\end{enumerate}
+\label{qe10}
+\end{blocoquestao}
+% ===== Questão 11 - [SAS/01/2019] - Questão 137 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q137/01/2019]}}\label{qs11}
+No Brasil, o Dia da Árvore é comemorado em 21 de setembro. Pensando em conscientizar seus alunos a respeito da importância dessa data, uma professora planejou uma atividade e colocou doze mudas idênticas em vasos distintos. Esses vasos são coloridos, sendo quatro azuis, quatro amarelos, dois brancos e dois vermelhos. Para realizar a atividade, cada um dos alunos deveria adotar e cultivar uma das mudas após posicionar os vasos lado a lado no jardim da escola.
+
+A quantidade de sequências distintas possíveis na ordenação dos doze vasos pode ser obtida por
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{12!}{8!\,4!}+\dfrac{8!}{4!\,4!}+\dfrac{4!}{2!\,2!}+\dfrac{2!}{2!}$
+  \item $\dfrac{12!}{4!}+\dfrac{8!}{4!}+\dfrac{4!}{2!}+\dfrac{2!}{2!}$
+  \item $12!-4!-4!-2!-2!$
+  \item $\dfrac{12!}{4!\,4!\,2!\,2!}$
+  \item $12!$
+\end{enumerate}
+\label{qe11}
+\end{blocoquestao}
+% ===== Questão 12 - [SAS/01/2019] - Questão 140 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q140/01/2019]}}\label{qs12}
+Em certo parque de diversões, há uma roda-gigante com 24 poltronas de uso individual regularmente distribuídas ao redor do círculo e idênticas entre si. Em determinado momento, apenas doze pessoas estão na fila para usar o brinquedo, de modo que restarão 12 poltronas vagas.
+
+A quantidade de formas de distribuir essas pessoas nas poltronas é dada por
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{23!}{11!}$
+  \item $\dfrac{23!}{12!}$
+  \item $\dfrac{24!}{12!}$
+  \item $\dfrac{24!}{12\cdot 12!}$
+  \item $\dfrac{24!}{12!\,12!}$
+\end{enumerate}
+\label{qe12}
+\end{blocoquestao}
+% ===== Questão 13 - [SAS/01/2019] - Questão 151 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q151/01/2019]}}\label{qs13}
+A dona de uma joalheria irá sortear, entre suas dez funcionárias, quatro anéis idênticos. Serão realizados quatro sorteios simultâneos em que todas as funcionárias poderão participar em iguais condições, podendo receber mais de um prêmio.
+
+A quantidade de resultados possíveis ao fim dos sorteios é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 210.
+  \item 715.
+  \item 5,040.
+  \item 5,860.
+  \item 10,000.
+\end{enumerate}
+\label{qe13}
+\end{blocoquestao}
+% ===== Questão 14 - [SAS/02/2019] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q155/02/2019]}}\label{qs14}
+O jogo da velha é um desafio para dois jogadores, em que cada um destes escolhe um símbolo, que pode ser um círculo ou um xis, e joga alternadamente escrevendo seu símbolo em uma lacuna vazia do tabuleiro que compõe o jogo. O tabuleiro consiste em uma malha quadriculada com três linhas e três colunas, como na imagem. O primeiro jogador que escrever seu símbolo em três espaços na vertical, horizontal ou diagonal ganha o desafio.
+
+\begin{center}
+  \includegraphics[width=0.3\linewidth]{figuras/SAS-02-2019-q155-enunciado.png}
+\end{center}
+
+Se os nove espaços serão ocupados, e o tabuleiro está fixo em uma mesma posição, o número de disposições em uma partida iniciada com o círculo é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 126.
+  \item 280.
+  \item 40,320.
+  \item 181,440.
+  \item 362,880.
+\end{enumerate}
+\label{qe14}
+\end{blocoquestao}
+% ===== Questão 15 - [Poliedro/01/2018] - Questão 59 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q59/01/2018]}}\label{qs15}
+Uma palavra, que pode fazer sentido ou não na língua portuguesa, possui 5 letras. Embaralhando (permutando) as letras dessa palavra, obtêm-se 30 anagramas diferentes, os quais também formam palavras com sentido ou não.
+
+Logo, o número de letras diferentes que essa palavra possui é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 2.
+  \item 3.
+  \item 4.
+  \item 5.
+\end{enumerate}
+\label{qe15}
+\end{blocoquestao}
+% ===== Questão 16 - [SAS/03/2018] - Questão 140 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q140/03/2018]}}\label{qs16}
+Um professor ministra quatro aulas por semana para cada uma de suas quatro turmas. Há somente cinco horários disponíveis por dia para suas aulas, que também só ocorrem de segunda a sexta. Não há restrição em relação ao número de aulas por dia em uma mesma turma.
+
+O número de possibilidades de distribuir as aulas do professor ao longo da semana pode ser calculado por
+
+\begin{enumerate}[label=\Alph*)]
+  \item $A_{25,\,16}$
+  \item $C_{25,\,16}$
+  \item $P_{25}^{16}$
+  \item $P_{25}^{4,\,4,\,4,\,4}$
+  \item $P_{25}^{4,\,4,\,4,\,4,\,9}$
+\end{enumerate}
+\label{qe16}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Permutação com Repetição}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & E & 2 & C & 3 & D & 4 & E & 5 & D \\ \cline{1-10}
+6 & C & 7 & D & 8 & D & 9 & D & 10 & B \\ \cline{1-10}
+11 & D & 12 & B & 13 & B & 14 & A & 15 & C \\ \cline{1-10}
+16 & E \\ \cline{1-2}
+\end{longtable}
+
+
+\end{document}

@@ -1,0 +1,2122 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{noto}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Medidas de Dispersão - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Bernoulli/01/2026] - Questão 170 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q170/01/2026]}}\label{qs1}
+As exportações brasileiras de café somaram 4{,}141 milhões de sacas de 60 kg em outubro, volume que implica queda de 20\% em relação aos 5{,}176 milhões aferidos no mesmo mês de 2024. Em receita, o desempenho é inverso, com os ingressos crescendo 12{,}6\% no mesmo comparativo. Os dados constam no relatório estatístico mensal do Conselho dos Exportadores de Café do Brasil (Cecafé).
+
+\begin{center}
+  \includegraphics[width=14.8cm]{figuras/Bernoulli-01-2026-q170-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https://www.cecafe.com.br. Acesso em: 21 nov. 2025.\end{flushright}
+
+Determinado grupo de estudos em exportações brasileiras, analisando os dados de 2024 para o café, havia previsto no cenário conservador que a amplitude de sacas exportadas se manteria em 2025 igual ao apresentado em 2024. Ao receber os dados de 2025, foi calculada a diferença entre a amplitude prevista e a amplitude ocorrida ao longo de 2025, considerando os dados disponibilizados até o mês de outubro, para análises futuras.
+
+A diferença calculada, em mil sacas de café de 60 kg, foi igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 996.
+  \item 391.
+  \item 39.
+  \item 33.
+  \item 14.
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [Poliedro/05/2026] - Questão 158 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q158/05/2026]}}\label{qs2}
+O técnico de uma equipe de ginástica olímpica deve selecionar um entre três atletas para participar de uma competição. Para isso, ele avaliou as notas obtidas pelos atletas em suas dez últimas provas e montou o quadro de resultados estatísticos a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Atleta} & \textbf{Nota média} & \textbf{Nota mediana} & \textbf{Desvio padrão} \\ \hline
+A & 14{,}3 & 14{,}4 & 0{,}81 \\ \hline
+B & 14{,}2 & 14{,}3 & 0{,}49 \\ \hline
+C & 14{,}4 & 14{,}2 & 0{,}36 \\ \hline
+\end{tabular}
+\end{center}
+
+Como primeiro critério de escolha, o técnico estabeleceu que o atleta selecionado deve apresentar mais notas acima da respectiva média do que notas abaixo dela. Para o caso de haver mais de um atleta nessa condição, o escolhido será aquele que apresentar a menor dispersão entre os valores das dez notas recebidas.
+
+Com base nessas informações, a variância nas notas do atleta que o técnico deverá escolher é de, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}13.
+  \item 0{,}24.
+  \item 0{,}66.
+  \item 0{,}70.
+  \item 0{,}90.
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+
+% ===== Questão 3 - [Somos/01/2026] - Questão 138 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q138/01/2026]}}\label{qs3}
+O \textit{boxplot}, ou diagrama de caixas, é um método utilizado para a análise exploratória de variáveis quantitativas ou ordinais. Ele é uma ferramenta capaz de fornecer diversas medidas estatísticas como mínimo, primeiro quartil (valor abaixo do qual está 25\% da amostra), segundo quartil (mediana), terceiro quartil (valor abaixo do qual está 75\% da amostra), o máximo e os possíveis \textit{outliers} (valores discrepantes). A seguir está exemplificado um gráfico \textit{boxplot}:
+
+\begin{center}
+  \includegraphics[width=9.0cm]{figuras/Somos-01-2026-q138-enunciado1.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https:/\allowbreak{}/\allowbreak{}icmcjunior.\allowbreak{}com.\allowbreak{}br/\allowbreak{}como-interpretar-um-grafico-boxplot/\allowbreak{}.\allowbreak{} Acesso em: 15 mar. 2021 (adaptado).\end{flushright}
+
+Os \textit{boxplots} a seguir trazem a distribuição de duas amostras, com o mesmo número de indivíduos, mas diferenciadas pela faixa etária, em relação à massa corporal:
+
+\begin{center}
+  \includegraphics[width=8.8cm]{figuras/Somos-01-2026-q138-enunciado2.png}
+\end{center}
+
+No que se refere à massa corporal, o grupo de pessoas acima dos 50 anos, em relação ao grupo de até 50 anos,
+
+\begin{enumerate}[label=\Alph*)]
+  \item se distribui em menor faixa, principalmente entre o segundo quartil e a mediana.
+  \item apresenta maior valor máximo e menor valor mínimo, ou seja, maior amplitude.
+  \item se concentra em menor faixa, especialmente entre a mediana e o terceiro quartil.
+  \item apresenta valores maiores de máximo e mínimo, levando a uma menor amplitude.
+  \item apresenta valor de mediana próximo, menos de cinco quilogramas inferior.
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+
+% ===== Questão 4 - [Somos/02/2026] - Questão 180 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q180/02/2026]}}\label{qs4}
+Um grupo de amigos pretende passar um mês de férias em alguma cidade do litoral brasileiro. Consideram-se cinco opções: cidades A, B, C, D e E. O critério de escolha será pelo índice pluviométrico nos últimos três meses mostrados na tabela.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+ & \textbf{1º mês} & \textbf{2º mês} & \textbf{3º mês} & \textbf{Variância (mm$^2$)} \\ \hline
+A & 100 mm & 101 mm & 99 mm & 0{,}67 \\ \hline
+B & 110 mm & 90 mm & 70 mm & 266{,}67 \\ \hline
+C & 80 mm & 100 mm & 120 mm & 266{,}67 \\ \hline
+D & 0 mm & 90 mm & 180 mm & 5\,400{,}00 \\ \hline
+E & 0 mm & 100 mm & 200 mm & 6\,666{,}67 \\ \hline
+\end{tabular}
+\end{center}
+
+Desejam-se que a cidade tenha tido a menor média mensal nos meses considerados, e, em caso de empate, a escolha será pela cidade a qual os dados apresentam menor regularidade, ou seja, maior desvio padrão.
+
+Seguindo esses critérios, a cidade escolhida deverá ser
+
+\begin{enumerate}[label=\Alph*)]
+  \item A.
+  \item B.
+  \item C.
+  \item D.
+  \item E.
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+
+% ===== Questão 5 - [Somos/03/2026] - Questão 157 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q157/03/2026]}}\label{qs5}
+Um time de voleibol está analisando a regularidade das suas quatro ponteiras. Para isso, está levando em conta a pontuação total de cada uma das jogadoras em sua última partida, conforme a tabela a seguir:
+
+\begin{center}
+\begin{tabular}{|l|c|c|c|}
+\hline
+ & \textbf{Pontos de ataque} & \textbf{Pontos de saque} & \textbf{Pontos de bloqueio} \\ \hline
+\textbf{Jogadora 1} & 15 & 1 & 5 \\ \hline
+\textbf{Jogadora 2} & 10 & 4 & 2 \\ \hline
+\textbf{Jogadora 3} & 12 & 2 & 4 \\ \hline
+\textbf{Jogadora 4} & 9 & 2 & 2 \\ \hline
+\end{tabular}
+\end{center}
+
+Considerando o total de pontos marcados de cada jogadora, a variância do time na partida é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2{,}92.
+  \item 3{,}36.
+  \item 8{,}50.
+  \item 11{,}30.
+  \item 17{,}00.
+\end{enumerate}
+\label{qe5}
+\end{blocoquestao}
+
+% ===== Questão 6 - [Somos/04/2026] - Questão 158 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q158/04/2026]}}\label{qs6}
+Um professor de matemática de uma pequena turma de 6 alunos está analisando as notas finais de um exame decisivo para determinar se os alunos avançarão para o próximo nível do curso. Sua tarefa inclui analisar o desempenho individual e coletivo da turma, utilizando medidas estatísticas como a média, a mediana e o desvio padrão, para avaliar o nível de compreensão dos alunos e a variabilidade dos resultados.
+
+Os resultados foram os seguintes:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+\textbf{Aluno} & 1 & 2 & 3 & 4 & 5 & 6 \\ \hline
+\textbf{Nota} & 7{,}5 & 9{,}5 & 6{,}0 & 8{,}5 & 9{,}0 & 8{,}0 \\ \hline
+\end{tabular}
+\end{center}
+
+Sabe-se que a variância dos valores apresentados é, aproximadamente, 1{,}28.
+
+Após a análise, esse professor constatou que, respectivamente, a média, a mediana e o desvio padrão valem, aproximadamente
+
+\begin{enumerate}[label=\Alph*)]
+  \item 7{,}75; 7{,}25; $\sqrt{1{,}28}$.
+  \item 7{,}75; 8{,}25; $\sqrt{1{,}28}$.
+  \item 8{,}08; 7{,}25; $(1{,}28)^2$.
+  \item 8{,}08; 8{,}25; $\sqrt{1{,}28}$.
+  \item 8{,}08; 8{,}25; $(1{,}28)^2$.
+\end{enumerate}
+\label{qe6}
+\end{blocoquestao}
+
+% ===== Questão 7 - [Somos/05/2026] - Questão 160 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q160/05/2026]}}\label{qs7}
+Uma avenida conta com três semáforos em sequência, e o tempo de abertura de cada um deles deveria, em teoria, ser o mesmo, sendo esperadas pequenas variações entre os equipamentos.
+
+Um técnico de trânsito decidiu medir o tempo pelo qual cada um deles permanece aberto para passagem dos motoristas, obtendo os dados registrados na tabela:
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Semáforo} & \textbf{Tempo médio de abertura} \\ \hline
+A & 59 segundos \\ \hline
+B & 61 segundos \\ \hline
+C & 57 segundos \\ \hline
+\end{tabular}
+\end{center}
+
+Para verificar sua adequação, o técnico classificou a equiparidade entre eles segundo a escala:
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Classificação} & \textbf{Desvio padrão dos dados ($s$)} \\ \hline
+Muito forte & $s < 1$ \\ \hline
+Forte & $1 \leq s < 2$ \\ \hline
+Média & $2 \leq s < 2{,}5$ \\ \hline
+Fraca & $2{,}5 \leq s < 4$ \\ \hline
+Muito fraca & $s \geq 4$ \\ \hline
+\end{tabular}
+\end{center}
+
+A partir dos dados colhidos pelo técnico, a equiparidade entre os tempos de abertura dos semáforos pode ser classificada como
+
+Considere $\sqrt{2} = 1{,}4$ e $\sqrt{3} = 1{,}7$.
+
+\begin{enumerate}[label=\Alph*)]
+  \item muito forte.
+  \item forte.
+  \item média.
+  \item fraca.
+  \item muito fraca.
+\end{enumerate}
+\label{qe7}
+\end{blocoquestao}
+
+% ===== Questão 8 - [SAS/03/2026] - Questão 150 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q150/03/2026]}}\label{qs8}
+Uma empresa de distribuição analisa o desempenho semanal de duas equipes responsáveis pela entrega de encomendas em diferentes regiões da cidade. O setor de qualidade registrou o tempo médio de entrega e o desvio padrão desses tempos para cada equipe, ambos medidos em minuto. Esses registros foram referentes a um período de oito semanas seguidas.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Equipe} & \textbf{Tempo médio de entrega (min)} & \textbf{Desvio padrão (min)} \\ \hline
+A & 42 & 9 \\ \hline
+B & 38 & 4 \\ \hline
+\end{tabular}
+\end{center}
+
+Para renovar seu contrato com uma grande rede varejista, a empresa precisa indicar qual equipe apresenta maior regularidade no tempo de entrega, critério apontado como fundamental pelo cliente, que prioriza previsibilidade, e não apenas rapidez.
+
+Com base nessas informações, qual é a equipe que a empresa de distribuição deve indicar para a renovação do contrato com a rede varejista?
+
+\begin{enumerate}[label=\Alph*)]
+  \item A, pois, embora tenha maior variação, compensa pelo tempo médio superior.
+  \item A, pois apresenta maior tempo médio e maior desvio padrão, indicando maior consistência.
+  \item B, pois seu menor tempo médio garante previsibilidade das entregas.
+  \item B, pois apresenta menor variabilidade dos tempos, o que indica maior regularidade.
+  \item Qualquer uma das duas, pois apresentam regularidades semelhantes devido à diferença pequena entre os tempos médios.
+\end{enumerate}
+\label{qe8}
+\end{blocoquestao}
+
+% ===== Questão 9 - [SAS/04/2026] - Questão 173 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q173/04/2026]}}\label{qs9}
+Durante um ciclo de palestras, a equipe de organização do evento monitorou a movimentação de público no auditório. Após a apresentação inicial, o número de presentes oscilou conforme as entradas e saídas registradas no quadro a seguir.
+
+\begin{center}
+{\small\setlength{\tabcolsep}{3pt}\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+\hline
+\textbf{Registro de pessoas} & \textbf{Apresentação} & \textbf{Palestra 1} & \textbf{Palestra 2} & \textbf{Palestra 3} & \textbf{Palestra 4} \\ \hline
+Entradas & 50 & 6 & 9 & 4 & 7 \\ \hline
+Saídas & 0 & 8 & 5 & 12 & 10 \\ \hline
+\end{tabularx}}
+\end{center}
+
+De acordo com os dados, qual foi a amplitude do número de pessoas presentes no auditório durante o evento?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2
+  \item 7
+  \item 9
+  \item 11
+  \item 26
+\end{enumerate}
+\label{qe9}
+\end{blocoquestao}
+
+% ===== Questão 10 - [Bernoulli/06/2025] - Questão 151 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q151/06/2025]}}\label{qs10}
+No ano de 2024, o time do Botafogo teve a estatura de seus jogadores como trunfo. Em 2023, um estudo revelou que o Botafogo tinha o time mais alto entre os 20 que disputaram o campeonato brasileiro de futebol da série A, levando em conta a altura média da escalação mais utilizada ao longo do campeonato. E o time manteve elevada média de altura do elenco no ano seguinte, como ilustrado a seguir:
+
+\begin{center}
+  \includegraphics[width=17.0cm]{figuras/Bernoulli-06-2025-q151-enunciado1.png}
+\end{center}
+
+\begin{center}
+  \includegraphics[width=17.0cm]{figuras/Bernoulli-06-2025-q151-enunciado2.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://oglobo.globo.com/\textgreater{}. Acesso em: 27 mar. 2025.\end{flushright}
+
+Comparando-se as alturas dos jogadores do time nos dois anos apresentados, nota-se que, embora a mediana tenha se mantido, houve diferença na amplitude das alturas dos times em cada ano.
+
+A diferença entre a amplitude das alturas dos jogadores do time nos anos de 2023 e 2024, em centímetro, é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}3.
+  \item 0{,}4.
+  \item 1{,}0.
+  \item 3{,}0.
+  \item 4{,}0.
+\end{enumerate}
+\label{qe10}
+\end{blocoquestao}
+
+% ===== Questão 11 - [SAS/04/2025] - Questão 172 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q172/04/2025]}}\label{qs11}
+A Agência Nacional do Petróleo, Gás Natural e Biocombustíveis (ANP) divulga, periodicamente, os preços praticados nos postos de combustíveis do país. A tabela a seguir mostra o preço médio do litro da gasolina comum em cinco capitais brasileiras na semana de 2 a 8 de fevereiro de 2025.
+
+\begin{center}\textbf{Preço médio do litro de gasolina comum na}\end{center}
+
+\begin{center}\textbf{semana de 02/02/2025 a 08/02/2025}\end{center}
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Fortaleza (CE)} & \textbf{6{,}14} \\ \hline
+Belém (PA) & 6{,}30 \\ \hline
+Brasília (DF) & 6{,}56 \\ \hline
+São Paulo (SP) & 6{,}20 \\ \hline
+Curitiba (PR) & 6{,}60 \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https://gov.br. Acesso em: 25 fev. 2025.\end{flushright}
+
+Na semana analisada, o desvio médio dos preços médios praticados nessas cinco capitais é, em real, mais próximo de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}18.
+  \item 0{,}46.
+  \item 0{,}88.
+  \item 6{,}30.
+  \item 6{,}36.
+\end{enumerate}
+\label{qe11}
+\end{blocoquestao}
+
+% ===== Questão 12 - [Somos/03/2025] - Questão 145 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q145/03/2025]}}\label{qs12}
+A Pesquisa de Estoques é realizada pelo IBGE (Instituto Brasileiro de Geografia e Estatística) semestralmente e fornece informações sobre modalidade de armazenagem, capacidade útil e estoques existentes de produtos agrícolas selecionados. A seguir temos os dados quanto ao número de unidades armazenadoras por Grande Região, obtidos no segundo semestre de 2022.
+
+\begin{center}
+{\small\setlength{\tabcolsep}{3pt}\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+\hline
+\textbf{Região} & \textbf{Armazéns convencionais} & \textbf{Armazéns graneleiros} & \textbf{Silos} & \textbf{Média} & \textbf{Desvio padrão} \\ \hline
+Centro-Oeste & 598 & 1\,091 & 2\,030 & 1\,239{,}7 & 727{,}48 \\ \hline
+Nordeste & 232 & 132 & 267 & 210{,}3 & 70{,}06 \\ \hline
+Norte & 112 & 32 & 236 & 126{,}7 & 102{,}79 \\ \hline
+Sudeste & 683 & 143 & 635 & 487{,}0 & 298{,}88 \\ \hline
+Sul & 1\,323 & 1\,051 & 3\,359 & 1\,911{,}0 & 1\,261{,}36 \\ \hline
+\end{tabularx}}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https://sidra.ibge.gov.br/home/estoques. Acesso em: 1$^{o}$ out. 2023 (adaptado).\end{flushright}
+
+O número de estabelecimentos mais regular está na região
+
+\begin{enumerate}[label=\Alph*)]
+  \item Sul, pois apresenta maior média.
+  \item Norte, pois apresenta menor média.
+  \item Sul, pois apresenta maior desvio padrão.
+  \item Nordeste, pois apresenta menor desvio padrão.
+  \item Sudeste, pois apresenta a mediana das médias.
+\end{enumerate}
+\label{qe12}
+\end{blocoquestao}
+
+% ===== Questão 13 - [SAS/01/2025] - Questão 163 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q163/01/2025]}}\label{qs13}
+Uma empresa comercial avalia o desempenho de seus vendedores usando diversos indicadores, entre eles o coeficiente de variação (CV) do número de vendas realizadas diariamente. Esse indicador corresponde à razão entre o desvio padrão e a média aritmética do número de vendas diárias. A partir do resultado dele, a empresa classifica o desempenho do vendedor conforme indicado a seguir.
+
+\begin{itemize}
+  \item \textbf{Ótimo:} CV $\leq$ 5\%;
+  \item \textbf{Bom:} 5\% $<$ CV $\leq$ 15\%;
+  \item \textbf{Razoável:} 15\% $<$ CV $\leq$ 30\%;
+  \item \textbf{Regular:} 30\% $<$ CV $\leq$ 50\%;
+  \item \textbf{Ruim:} CV $>$ 50\%.
+\end{itemize}
+
+O quadro a seguir apresenta o número de vendas realizadas por determinado vendedor dessa empresa durante uma semana.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Dia da semana} & \textbf{Número de vendas} \\ \hline
+Segunda-feira & 10 \\ \hline
+Terça-feira & 15 \\ \hline
+Quarta-feira & 20 \\ \hline
+Quinta-feira & 25 \\ \hline
+Sexta-feira & 40 \\ \hline
+\textbf{Total} & \textbf{110} \\ \hline
+\end{tabular}
+\end{center}
+
+Na semana analisada, o desempenho do vendedor foi classificado como
+
+\begin{enumerate}[label=\Alph*)]
+  \item ótimo.
+  \item bom.
+  \item razoável.
+  \item regular.
+  \item ruim.
+\end{enumerate}
+\label{qe13}
+\end{blocoquestao}
+
+% ===== Questão 14 - [SAS/03/2025] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q180/03/2025]}}\label{qs14}
+Uma rede de supermercados analisou a variação do número de vendas de cinco produtos ao longo dos três últimos meses. O objetivo da análise era decidir qual produto entraria em promoção. A decisão foi baseada na estabilidade das vendas ao longo do período analisado, sendo escolhido o produto cujas vendas foram as mais estáveis. O quadro a seguir apresenta os números de vendas desses produtos no período, assim como o desvio padrão desses números.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Mês} & \textbf{Produto P} & \textbf{Produto Q} & \textbf{Produto R} & \textbf{Produto S} & \textbf{Produto T} \\ \hline
+Janeiro & 410 & 185 & 200 & 165 & 410 \\ \hline
+Fevereiro & 450 & 170 & 224 & 205 & 408 \\ \hline
+Março & 420 & 160 & 212 & 201 & 390 \\ \hline
+Desvio padrão & 17{,}0 & 10{,}3 & 9{,}8 & 18{,}0 & 9{,}0 \\ \hline
+\end{tabular}
+\end{center}
+
+Com base nessas informações, o produto que entrou em promoção após a análise foi o
+
+\begin{enumerate}[label=\Alph*)]
+  \item P.
+  \item Q.
+  \item R.
+  \item S.
+  \item T.
+\end{enumerate}
+\label{qe14}
+\end{blocoquestao}
+
+% ===== Questão 15 - [SAS/05/2025] - Questão 153 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q153/05/2025]}}\label{qs15}
+Uma rede de distribuição monitora o tempo decorrente entre a realização dos pedidos e a entrega dos produtos a partir de cada uma de suas cinco filiais: P, Q, R, S e T. Para avaliar a eficiência logística de cada filial, foram calculados indicadores estatísticos (média, mediana, amplitude e desvio padrão) dos tempos monitorados. Os resultados estão indicados no quadro a seguir, cujos dados estão expressos em dia.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Filial} & \textbf{Média} & \textbf{Mediana} & \textbf{Amplitude} & \textbf{Desvio padrão} \\ \hline
+P & 3{,}0 & 3{,}1 & 1{,}2 & 0{,}3 \\ \hline
+Q & 2{,}8 & 3{,}2 & 1{,}5 & 0{,}4 \\ \hline
+R & 3{,}2 & 3{,}0 & 0{,}8 & 0{,}3 \\ \hline
+S & 3{,}1 & 3{,}2 & 1{,}0 & 0{,}2 \\ \hline
+T & 3{,}3 & 3{,}3 & 1{,}3 & 0{,}3 \\ \hline
+\end{tabular}
+\end{center}
+
+A fim de otimizar a operação da rede, a diretoria pretende replicar os processos da filial cujos tempos de entrega são os mais regulares.
+
+A filial cujos processos serão replicados é a
+
+\begin{enumerate}[label=\Alph*)]
+  \item P.
+  \item Q.
+  \item R.
+  \item S.
+  \item T.
+\end{enumerate}
+\label{qe15}
+\end{blocoquestao}
+
+% ===== Questão 16 - [SAS/06/2025] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q142/06/2025]}}\label{qs16}
+Uma empresa está avaliando a adoção de um novo programa de capacitação para seus vendedores, com o objetivo de tornar o desempenho mais regular. Atualmente, os vendedores da empresa apresentam uma média mensal de vendas de R\$ 7\,000{,}00, com desvio padrão de R\$ 1\,050{,}00.
+
+Um grupo de funcionários participou de um projeto-piloto e apresentou desvio padrão das vendas de R\$ 960{,}00. A média, no entanto, ainda não foi calculada.
+
+Para decidir se implementará o novo programa, a empresa utilizará o coeficiente de variação – medida de dispersão relativa obtida dividindo-se o desvio padrão pela média. Esse coeficiente permite comparar a regularidade dos resultados, independentemente dos valores absolutos. O programa será adotado apenas se o coeficiente de variação do grupo que participou do projeto-piloto for menor que o da equipe atual.
+
+Para que essa condição seja atendida, a média de vendas mensais do grupo que participou do projeto-piloto deve ser superior a, pelo menos,
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 5\,950{,}00.
+  \item R\$ 6\,400{,}00.
+  \item R\$ 6\,910{,}00.
+  \item R\$ 7\,960{,}00.
+  \item R\$ 8\,050{,}00.
+\end{enumerate}
+\label{qe16}
+\end{blocoquestao}
+
+% ===== Questão 17 - [SAS/06/2025] - Questão 178 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q178/06/2025]}}\label{qs17}
+Cinco escolas participaram de uma olimpíada regional de Matemática promovida pela secretaria de educação da região. Após a correção das provas, a comissão organizadora divulgou a média e o desvio padrão das notas dos estudantes de cada escola. O quadro a seguir apresenta os dados fornecidos.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Escola} & \textbf{Média} & \textbf{Desvio padrão} \\ \hline
+X & 74 & 8 \\ \hline
+Y & 75 & 15 \\ \hline
+Z & 75 & 12 \\ \hline
+W & 74 & 5 \\ \hline
+T & 75 & 10 \\ \hline
+\end{tabular}
+\end{center}
+
+A cada edição, essa olimpíada premia a escola cuja média das notas dos estudantes foi a maior. No entanto, como os valores das médias foram iguais para algumas escolas, a comissão optou por utilizar a regularidade nas notas dos estudantes como critério de desempate. Desse modo, qual escola deverá ser premiada?
+
+\begin{enumerate}[label=\Alph*)]
+  \item X
+  \item Y
+  \item Z
+  \item W
+  \item T
+\end{enumerate}
+\label{qe17}
+\end{blocoquestao}
+
+% ===== Questão 18 - [Bernoulli/05/2024] - Questão 157 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q157/05/2024]}}\label{qs18}
+Para comparação de dois ou mais conjuntos de dados, a estatística utiliza o desvio-padrão, desde que esses dados estejam na mesma unidade de medida. Caso os conjuntos de dados sejam medidos em grandezas diferentes (unidades de medida diferentes), a comparação será feita utilizando o coeficiente de variação (CV), cuja fórmula é dada em porcentagem pela expressão a seguir, em que S é o desvio-padrão da amostra e X é a média aritmética dos dados:
+
+S
+
+CV = .100
+
+X
+
+\begin{flushright}\footnotesize Disponível em: \textless{}https://mundoeducacao.uol.com.br\textgreater{}. Acesso em: 5 jan. 2022 (Adaptação).\end{flushright}
+
+Um grupo de pesquisadores estava analisando os dados de cinco amostras, sendo que em cada uma delas os dados são medidos em grandezas diferentes. Por isso, para a análise, eles estão usando o coeficiente de variação para comparar essas amostras. A tabela a seguir mostra os dados dessas amostras:
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Amostra} & \textbf{S} & \textbf{X} \\ \hline
+A & 3 & 15 \\ \hline
+B & 2{,}5 & 10 \\ \hline
+C & 4 & 25 \\ \hline
+D & 4{,}5 & 18 \\ \hline
+E & 1{,}2 & 12 \\ \hline
+\end{tabular}
+\end{center}
+
+Nessas condições, a amostra analisada cujo coeficiente de variação é o menor é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item A
+  \item B
+  \item C
+  \item D
+  \item E
+\end{enumerate}
+\label{qe18}
+\end{blocoquestao}
+
+% ===== Questão 19 - [Poliedro/04/2024] - Questão 170 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q170/04/2024]}}\label{qs19}
+Uma pessoa fará uma viagem com um grupo de amigos para o exterior e, para isso, ela decidiu investir seu dinheiro para render um pouco mais até a data da viagem. Ao conversar com o gerente de sua conta sobre quais seriam as melhores opções para investir R\$ 5\,000{,}00 durante seis meses, essa pessoa recebeu as duas indicações de investimento mostradas no quadro a seguir, as quais rendem a juros compostos.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Investimento} & \textbf{Rendimento} & \textbf{Imposto} \\ \hline
+LCI (Letra de Crédito Imobiliário) & 0{,}8\% ao mês & isento \\ \hline
+Tesouro Direto & 1\% ao mês & 20\% sobre o ganho \\ \hline
+\end{tabular}
+\end{center}
+
+Depois de analisar as propostas, ela decidiu escolher a opção mais vantajosa, ou seja, aquela que apresentar o maior montante após a dedução do imposto (caso haja cobrança). Adote as aproximações (1{,}008)$^{6}$ ≅ 1{,}05 e (1{,}01)$^{6}$ ≅ 1{,}06.
+
+Em relação ao período de aplicação informado, qual é a diferença, em real, do montante acumulado na opção mais vantajosa para o montante acumulado na outra opção?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10{,}00
+  \item 40{,}00
+  \item 50{,}00
+  \item 110{,}00
+  \item 190{,}00
+\end{enumerate}
+\label{qe19}
+\end{blocoquestao}
+
+% ===== Questão 20 - [Somos/03/2024] - Questão 152 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q152/03/2024]}}\label{qs20}
+Uma empresa decidiu realizar entrevistas com os consumidores de seus produtos. A empresa contratou um estatístico, que realizou cinco simulações de entrevistas, apresentando os resultados em um quadro, em que E representa o erro esperado e 1{,}6 $\sigma$, o desvio padrão modificado.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Simulação} & \textbf{E} & \textbf{1{,}6 $\sigma$} \\ \hline
+1 & 0{,}04 & 2{,}40 \\ \hline
+2 & 0{,}04 & 1{,}60 \\ \hline
+3 & 0{,}05 & 2{,}08 \\ \hline
+4 & 0{,}03 & 1{,}76 \\ \hline
+5 & 0{,}07 & 2{,}24 \\ \hline
+\end{tabular}
+\end{center}
+
+O profissional também aconselhou que a margem de erro admissível, representada pelo módulo do erro, fosse menor que a razão entre o desvio padrão modificado e a raiz quadrada do número de pessoas entrevistadas. A empresa decidiu entrevistar a maior quantidade de pessoas dentro dos parâmetros apresentados.
+
+Nessas condições, a simulação que deve ser colocada em prática é a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 2.
+  \item 3.
+  \item 4.
+  \item 5.
+\end{enumerate}
+\label{qe20}
+\end{blocoquestao}
+
+% ===== Questão 21 - [SAS/02/2024] - Questão 149 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q149/02/2024]}}\label{qs21}
+O Brasil subiu mais uma vez ao pódio no Mundial de Atletismo de 2022, realizado em Eugene, nos Estados Unidos. Durante a final do salto em distância feminino, a brasileira Letícia Oro Melo fez história e conquistou a medalha de bronze. Aos 24 anos, ela saltou 6{,}89 m e alcançou o melhor resultado de uma brasileira na história da competição. A medalha de prata ficou com a nigeriana Ese Brume, que atingiu a marca de 7{,}02 m, enquanto o ouro foi da alemã Malaika Mihambo, com um salto de 7{,}12 m.
+
+\begin{flushright}\footnotesize Disponível em: https://www.espn.com.br. Acesso em: 21 nov. 2023. (adaptado)\end{flushright}
+
+Considere 0{,}16 e 1{,}73 como aproximações para $\sqrt{0{,}0266}$ e $\sqrt{3}$, respectivamente.
+
+O desvio padrão das três melhores marcas atingidas no salto em distância feminino do Mundial de Atletismo 2022 é, aproximadamente, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}08.
+  \item 0{,}09.
+  \item 0{,}12.
+  \item 0{,}28.
+  \item 0{,}30.
+\end{enumerate}
+\label{qe21}
+\end{blocoquestao}
+
+% ===== Questão 22 - [SAS/03/2024] - Questão 144 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q144/03/2024]}}\label{qs22}
+O técnico de um time de futebol fez uma seleção com um grupo de jogadores para um torneio. Para essa escolha, ele levou em consideração, além da capacidade física, a idade de cada jogador. O gráfico a seguir apresenta a idade dos 20 atletas de futebol que participaram da seleção.
+
+\begin{center}
+  \includegraphics[width=10.7cm]{figuras/SAS-03-2024-q144-enunciado.png}
+\end{center}
+
+Qual é a amplitude, em ano, da idade desses atletas?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 13
+  \item 19
+  \item 21
+  \item 20
+  \item 11
+\end{enumerate}
+\label{qe22}
+\end{blocoquestao}
+
+% ===== Questão 23 - [SAS/03/2024] - Questão 169 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q169/03/2024]}}\label{qs23}
+O setor de qualidade da linha de produção de faróis dianteiros de determinado modelo de carro coleta amostras dos faróis produzidos a fim de analisar alguns parâmetros. Um dos parâmetros analisados corresponde à massa deles. Segundo os critérios de qualidade do setor, as massas dos faróis coletados devem apresentar uma regularidade em torno da média. Para verificar se esse critério é atendido, é calculada e analisada uma medida estatística amostral, chamada de indicador I.
+
+O quadro a seguir apresenta a massa de 5 amostras coletadas desse tipo de farol.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Amostra} & \textbf{Massa (g)} \\ \hline
+1 & 580 \\ \hline
+2 & 590 \\ \hline
+3 & 610 \\ \hline
+4 & 600 \\ \hline
+5 & 620 \\ \hline
+Média & 600 \\ \hline
+\end{tabular}
+\end{center}
+
+Considere 1{,}4 e 2{,}2 como resultado aproximado de $\sqrt{2}$ e $\sqrt{5}$, respectivamente.
+
+O indicador I das amostras, em grama, é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 15{,}0.
+  \item 14{,}0.
+  \item 12{,}0.
+  \item 12{,}9.
+  \item 15{,}4.
+\end{enumerate}
+\label{qe23}
+\end{blocoquestao}
+
+% ===== Questão 24 - [SAS/01/2024] - Questão 159 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q159/01/2024]}}\label{qs24}
+Uma equipe de natação com quatro integrantes compete em provas de revezamento. Uma das estratégias para o bom preparo dessa equipe consiste em garantir que os tempos individuais dos atletas sejam parecidos. Nessa perspectiva, o treinador decidiu observar os tempos médios registrados, durante os últimos treinos, de cada um dos nadadores que compõem esse time. Os resultados foram tabulados a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Atleta} & \textbf{A} & \textbf{B} & \textbf{C} & \textbf{D} \\ \hline
+Tempo médio & 53 s & 52 s & 60 s & 55 s \\ \hline
+\end{tabular}
+\end{center}
+
+Com base nesses dados, verificou-se que o atual desvio padrão dos tempos registrados é de, aproximadamente, 3{,}08 s. Para aumentar a eficiência da equipe, o treinador decidiu substituir o atleta com maior variabilidade de tempo em relação aos demais com o objetivo de reduzir o valor desse desvio. Sabe-se que há apenas três atletas disponíveis para ingressar na equipe como possíveis substitutos. A tabela a seguir exibe os tempos médios registrados por cada um deles e a nova média de tempos que a equipe teria caso o atleta em questão fosse o escolhido.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Atleta} & \textbf{X} & \textbf{Y} & \textbf{Z} \\ \hline
+Tempo médio & 56 s & 48 s & 52 s \\ \hline
+Nova média da equipe & 54 s & 52 s & 53 s \\ \hline
+\end{tabular}
+\end{center}
+
+O treinador escolherá o substituto que proporciona o menor desvio padrão possível ao ingressar no time.
+
+Para que a eficiência da equipe seja aumentada conforme os critérios estabelecidos, o treinador deve substituir o atleta
+
+\begin{enumerate}[label=\Alph*)]
+  \item C pelo Y.
+  \item D pelo Z.
+  \item B pelo X.
+  \item B pelo Y.
+  \item C pelo Z.
+\end{enumerate}
+\label{qe24}
+\end{blocoquestao}
+
+% ===== Questão 25 - [SAS/04/2024] - Questão 159 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q159/04/2024]}}\label{qs25}
+Uma empresa de seguros que possui cinco filiais realizou um levantamento do número de novos contratos registrados durante os três primeiros meses de um ano em cada uma de suas filiais ativas. Os dados desse levantamento estão indicados na tabela a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+ & \textbf{Filial A} & \textbf{Fili} & \textbf{a} & \textbf{l B} & \textbf{Filial C} & \textbf{Filial D} & \textbf{Filial E} \\ \hline
+Janeiro & 94 & 9 & 2 &  & 89 & 101 & 105 \\ \hline
+Fevereiro & 79 & 8 & 4 &  & 86 & 97 & 92 \\ \hline
+Março & 85 & 8 & 5 &  & 80 & 90 & 88 \\ \hline
+Média trimestral & 86 & 8 & 7 &  & 85 & 96 & 95 \\ \hline
+\end{tabular}
+\end{center}
+
+Com o intuito de ampliar sua estrutura comercial, essa empresa decidiu expandir o setor de contratos de uma das cinco filiais, estabelecendo como critério de escolha aquela que apresentou o menor desvio-padrão na quantidade de contratos adquiridos durante o trimestre analisado.
+
+Nessas condições, a empresa deverá direcionar os investimentos da expansão a qual filial?
+
+\begin{enumerate}[label=\Alph*)]
+  \item C
+  \item E
+  \item D
+  \item A
+  \item B
+\end{enumerate}
+\label{qe25}
+\end{blocoquestao}
+
+% ===== Questão 26 - [SAS/04/2024] - Questão 177 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q177/04/2024]}}\label{qs26}
+Em uma fábrica de balanças digitais, o técnico do laboratório de qualidade faz testes de rotina em modelos diferentes de balança para a detecção precoce de falhas e eliminação de imprecisões. Um desses testes consiste em registrar a massa, em grama, de um mesmo produto nos modelos disponíveis, a fim de descobrir se a balança está descalibrada. No quadro a seguir, são apresentadas as massas anotadas pelo técnico ao realizar a pesagem de um produto em todos os modelos.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Modelo de balança digital} & \textbf{Massa do produto A (em grama)} \\ \hline
+1 & 6{,}2 \\ \hline
+2 & 5{,}2 \\ \hline
+3 & 4{,}6 \\ \hline
+4 & 5{,}9 \\ \hline
+5 & 6{,}1 \\ \hline
+\end{tabular}
+\end{center}
+
+O desvio médio das massas anotadas durante o referido teste é de, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}6.
+  \item 5{,}9.
+  \item 2{,}8.
+  \item 0{,}2.
+  \item 0{,}4.
+\end{enumerate}
+\label{qe26}
+\end{blocoquestao}
+
+% ===== Questão 27 - [SAS/05/2024] - Questão 142 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q142/05/2024]}}\label{qs27}
+O Sistema Nacional de Avaliação da Educação Superior (Sinaes) é um processo de avaliação criado pelo Ministério da Educação do Brasil para acompanhar e orientar o desenvolvimento de todas as instituições que ofertam educação de nível superior.
+
+Um dos indicadores utilizados nessa avaliação emite conceitos que podem variar de 1 a 5 para cada curso da instituição.
+
+Após três períodos de avaliação, cinco cursos de uma mesma universidade obtiveram os resultados a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Curso} & \multicolumn{3}{c|}{\textbf{Notas}} & \textbf{Média} \\ \hline
+A & 1 & 4 & 4 & 3 \\ \hline
+B & 4 & 2 & 3 & 3 \\ \hline
+C & 4 & 4 & 4 & 4 \\ \hline
+D & 3 & 4 & 5 & 4 \\ \hline
+E & 5 & 5 & 5 & 5 \\ \hline
+\end{tabular}
+\end{center}
+
+Para definir o planejamento futuro de tais cursos, o reitor da universidade avaliou os resultados apresentados e estabeleceu como um dos parâmetros de qualidade a regularidade das notas obtidas por cada curso ao longo das três avaliações. Assim, o curso que apresentou notas mais irregulares foi considerado o de menor qualidade.
+
+O curso classificado como o de menor qualidade foi o
+
+\begin{enumerate}[label=\Alph*)]
+  \item A.
+  \item B.
+  \item C.
+  \item D.
+  \item E.
+\end{enumerate}
+\label{qe27}
+\end{blocoquestao}
+
+% ===== Questão 28 - [SAS/06/2024] - Questão 174 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q174/06/2024]}}\label{qs28}
+Uma indústria alimentícia recebeu várias reclamações de seus consumidores informando que a massa de certo produto presente na embalagem era inferior à indicada no rótulo, de 100 g. Para identificar o lote que apresentou esse problema, foram selecionadas cinco unidades de cada um dos últimos cinco lotes lançados no mercado, de modo que a média e o desvio padrão das massas das embalagens selecionadas fossem analisados. O quadro a seguir apresenta os valores dos dois parâmetros considerados nessa análise, bem como a massa de cada unidade selecionada. Todos os valores estão expressos em grama.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{|c|c|c|c|c|c|c|>{\centering\arraybackslash}X|}
+\hline
+\textbf{Lote} & \textbf{Unidade} &  &  &  &  & \textbf{Média das massas das unidades} & \textbf{Desvio padrão das massas das unidades} \\ \hline
+ & I & II & III & IV & V &  &  \\ \hline
+1 & 100{,}1 & 100{,}1 & 99{,}9 & 99{,}3 & 100{,}1 & 99{,}9 & 0{,}35 \\ \hline
+2 & 99{,}9 & 99{,}9 & 99{,}9 & 100 & 99{,}8 & 99{,}9 & 0{,}07 \\ \hline
+3 & 100 & 100 & 99{,}9 & 99{,}8 & 99{,}8 & 99{,}9 & 0{,}10 \\ \hline
+4 & 99{,}9 & 99{,}7 & 100{,}1 & 100 & 99{,}8 & 99{,}9 & 0{,}16 \\ \hline
+5 & 99{,}9 & 99{,}4 & 100{,}2 & 99{,}9 & 100{,}1 & 99{,}9 & 0{,}31 \\ \hline
+\end{tabularx}
+\end{center}
+
+Como a média das massas das unidades dos cinco lotes foi a mesma, sendo essa bem próxima da esperada, a indústria resolveu retirar do mercado o lote que apresentou unidades com massas menos regulares.
+
+Desse modo, o lote que deve ser retirado do mercado é o
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 2.
+  \item 3.
+  \item 4.
+  \item 5.
+\end{enumerate}
+\label{qe28}
+\end{blocoquestao}
+
+% ===== Questão 29 - [SAS/06/2024] - Questão 179 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q179/06/2024]}}\label{qs29}
+Durante a criação da lógica computacional de um software de estatísticas, um programador recebeu um conjunto de dados fictícios que servem como entrada de teste para verificação dos cálculos realizados pelo programa. Esses dados contêm um conjunto de pessoas associado a um conjunto de valores de altura, conforme apresentado no gráfico a seguir.
+
+\begin{center}
+  \includegraphics[width=9.5cm]{figuras/SAS-06-2024-q179-enunciado.png}
+\end{center}
+
+O valor, em centímetro, encontrado pelo computador para a amplitude da altura dessas pessoas deve ser
+
+\begin{enumerate}[label=\Alph*)]
+  \item 12.
+  \item 30.
+  \item 55.
+  \item 160.
+  \item 190.
+\end{enumerate}
+\label{qe29}
+\end{blocoquestao}
+
+% ===== Questão 30 - [Bernoulli/04/2023] - Questão 146 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q146/04/2023]}}\label{qs30}
+Em uma competição de rally e de regularidade, as equipes são penalizadas de acordo com o desvio padrão em relação ao tempo médio de cada trecho do percurso. Quanto maior o desvio padrão, maior a penalidade da equipe, o que ocasiona a perda da competição. A tabela a seguir mostra o desempenho, em minutos, de duas equipes, A e B, ao passarem pelos postos de controle.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+ & \textbf{Equipe A} & \textbf{Equipe B} \\ \hline
+Da largada até o posto 1 & 102 & 97 \\ \hline
+Do posto 1 até o posto 2 & 98 & 100 \\ \hline
+Do posto 2 até o posto 3 & 101 & 103 \\ \hline
+\end{tabular}
+\end{center}
+
+Sabendo que o tempo médio para o percurso entre os postos é de 100 minutos, o desvio padrão da equipe vencedora é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3
+  \item $\sqrt{3}$
+  \item $\dfrac{\sqrt{3}}{3}$
+  \item $\dfrac{\sqrt{18}}{3}$
+  \item $\sqrt{6}$
+\end{enumerate}
+\label{qe30}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 31 - [Somos/05/2023] - Questão 172 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q172/05/2023]}}\label{qs31}
+Quando foram anunciados os regulamentos para a presente época, a Fórmula 1 anunciou desde logo que os monolugares (carros de corrida) seriam mais lentos. Mas quão mais lentos? Fomos então verificar todos os melhores tempos dos testes no circuito de Barcelona dos últimos anos – à exceção de 2021, onde a Fórmula 1 apenas realizou testes no Bahrain. Para este ano e para 2016 recorremos à volta da pole position do Grande Prémio de Espanha, realizado no mesmo circuito.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Ano} & \textbf{Melhor volta (tempo aproximado)} \\ \hline
+2022 & 1 minuto e 19{,}1 segundos (Automobilista A) \\ \hline
+2021 (qualificação GP Espanha) & 1 minuto e 16{,}7 segundos (Automobilista A) \\ \hline
+2020 & 1 minuto e 15{,}7 segundos (Automobilista B) \\ \hline
+2019 & 1 minuto e 16{,}1 segundos (Automobilista C) \\ \hline
+2018 & 1 minuto e 17{,}1 segundos (Automobilista C) \\ \hline
+2017 & 1 minuto e 18{,}6 segundos (Automobilista D) \\ \hline
+2016 (qualificação GP Espanha) & 1 minuto e 22{,}0 segundos (Automobilista A) \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: www.noticiasaominuto.com. Acesso em: 2 mar. 2022 (adaptado).\end{flushright}
+
+A variância aproximada entre os tempos da melhor volta nesse circuito da Fórmula 1 entre 2016 e 2022 foi, em segundo(s), de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0{,}8.
+  \item 1{,}7.
+  \item 2{,}0.
+  \item 4{,}1.
+  \item 6{,}3.
+\end{enumerate}
+\label{qe31}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 32 - [SAS/04/2023] - Questão 147 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q147/04/2023]}}\label{qs32}
+A tabela a seguir mostra as medalhas de ouro obtidas pelo Brasil nas edições dos Jogos Olímpicos ocorridas de 2004 a 2020.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Edição dos Jogos Olímpicos} & \textbf{Medalhas de ouro brasileiras} \\ \hline
+Tóquio 2020 & 7 \\ \hline
+Rio 2016 & 7 \\ \hline
+Londres 2012 & 3 \\ \hline
+Pequim 2008 & 3 \\ \hline
+Atenas 2004 & 5 \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https://www.cob.org.br. Acesso em: 11 mar. 2023. (adaptado)\end{flushright}
+
+Para analisar a quantidade de premiações obtidas pelo país, um comentarista de programa esportivo calculou o desvio-padrão dos dados apresentados na tabela.
+
+Considere $\sqrt{0{,}2} \cong 0{,}45$.
+
+O valor do desvio-padrão encontrado pelo comentarista foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}6.
+  \item 1{,}8.
+  \item 2{,}0.
+  \item 3{,}2.
+  \item 5{,}0.
+\end{enumerate}
+\label{qe32}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 33 - [SAS/04/2023] - Questão 164 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q164/04/2023]}}\label{qs33}
+O preço médio do litro da gasolina nos postos do país subiu na última semana, mostram dados da Agência Nacional de Petróleo, Gás Natural e Biocombustíveis (ANP) divulgados nesta sexta-feira (10). A pesquisa é referente à semana de 5 a 11 de março [de 2023]. A gasolina comum foi comercializada, em média, a R\$ 5{,}57 o litro.
+
+\begin{flushright}\footnotesize Disponível em: https://g1.globo.com. Acesso em: 11 mar. 2023.\end{flushright}
+
+O gráfico a seguir mostra a variação dos preços de dezembro de 2022 a março de 2023 e destaca o maior preço praticado no período.
+
+\begin{center}
+  \includegraphics[width=9.9cm]{figuras/SAS-04-2023-q164-enunciado.png}
+\end{center}
+
+\begin{flushright}\footnotesize Disponível em: https://g1.globo.com. Acesso em: 11 mar. 2023.\end{flushright}
+
+Sabe-se que o menor preço corresponde a 86\% do preço médio do último período analisado no gráfico. Nesse caso, a análise dos dados apresentados no gráfico indica que a amplitude dos preços praticados no período é um valor
+
+\begin{enumerate}[label=\Alph*)]
+  \item inferior a R\$ 1{,}00.
+  \item entre R\$ 1{,}00 e R\$ 1{,}50.
+  \item entre R\$ 1{,}50 e R\$ 1{,}75.
+  \item entre R\$ 1{,}75 e R\$ 2{,}00.
+  \item superior a R\$ 2{,}00.
+\end{enumerate}
+\label{qe33}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 34 - [SAS/05/2023] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q180/05/2023]}}\label{qs34}
+O museu histórico de uma cidade é famoso por receber diversas excursões escolares. O gráfico a seguir apresenta o número de alunos que visitaram esse museu durante os cinco dias úteis da última semana.
+
+\begin{center}
+  \includegraphics[width=10.5cm]{figuras/SAS-05-2023-q180-enunciado.png}
+\end{center}
+
+O desvio padrão da quantidade de visitas da semana analisada a esse museu é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $10\sqrt{3}$
+  \item $10\sqrt{5}$
+  \item $50\sqrt{2}$
+  \item $50\sqrt{3}$
+  \item $50\sqrt{6}$
+\end{enumerate}
+\label{qe34}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 35 - [Bernoulli/03/2022] - Questão 160 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q160/03/2022]}}\label{qs35}
+Para fazer uma análise do desempenho dos alunos de um curso em um semestre, foi realizada uma prova interdisciplinar valendo 10 pontos com todos os estudantes e, do resultado dessa prova, foi extraída uma amostra com as notas de seis alunos de uma mesma turma, escolhidos aleatoriamente. As notas selecionadas são vistas na tabela a seguir:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Aluno I} & \textbf{Aluno II} & \textbf{Aluno III} & \textbf{Aluno IV} & \textbf{Aluno V} & \textbf{Aluno VI} \\ \hline
+1 & 3 & 8 & 2 & 4 & 6 \\ \hline
+\end{tabular}
+\end{center}
+
+A fim de fazer uma análise de dispersão dessa amostra, foi calculada a variância, cujo valor aproximado foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item 5{,}7.
+  \item 6{,}1.
+  \item 6{,}9.
+  \item 7{,}3.
+  \item 8{,}0.
+\end{enumerate}
+\label{qe35}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 36 - [Bernoulli/05/2022] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q136/05/2022]}}\label{qs36}
+O setor de vendas de uma concessionária de veículos tem três funcionários: Carina, Marcelo e Vanessa.
+
+O gerente do setor deseja comparar a regularidade desses três funcionários, em relação às vendas mensais de cada um. Para isso, ele elaborou os gráficos a seguir, em uma mesma escala, que mostram quantos veículos cada um vendeu nos cinco últimos meses do ano passado.
+
+\begin{center}
+  \includegraphics[width=8.4cm]{figuras/Bernoulli-05-2022-q136-enunciado1.png}
+\end{center}
+
+\begin{center}
+  \includegraphics[width=8.4cm]{figuras/Bernoulli-05-2022-q136-enunciado2.png}
+\end{center}
+
+\begin{center}
+  \includegraphics[width=8.5cm]{figuras/Bernoulli-05-2022-q136-enunciado3.png}
+\end{center}
+
+Dos três funcionários, relativamente ao número de vendas mensais, o que apresenta menor desvio padrão e o que apresenta maior desvio padrão são, respectivamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item Carina e Marcelo.
+  \item Carina e Vanessa.
+  \item Marcelo e Carina.
+  \item Marcelo e Vanessa.
+  \item Vanessa e Carina.
+\end{enumerate}
+\label{qe36}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 37 - [SAS/02/2022] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q179/02/2022]}}\label{qs37}
+Um corpo técnico especializado realizou um teste de autonomia de bateria com cinco modelos de smartphone que possuem capacidades de carga similares. Duzentos aparelhos de cada modelo foram submetidos a um teste de reprodução contínua de vídeos, registrando-se o tempo total de reprodução, em hora, suportado por cada aparelho, com sua carga de bateria completa até o descarregamento. A tabela mostra o resumo de algumas medidas estatísticas obtidas a partir dos resultados dos testes.
+
+\begin{center}
+{\small\setlength{\tabcolsep}{3pt}\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+\hline
+\textbf{Modelo de smartphone} & \textbf{Média (em hora)} & \textbf{Moda (em hora)} & \textbf{Mediana (em hora)} & \textbf{Desvio padrão (em hora)} \\ \hline
+I & 28{,}0 & 27{,}9 & 28{,}0 & 3{,}5 \\ \hline
+II & 26{,}1 & 25{,}0 & 26{,}0 & 2{,}9 \\ \hline
+III & 22{,}5 & 20{,}5 & 22{,}4 & 2{,}7 \\ \hline
+IV & 22{,}0 & 22{,}0 & 22{,}9 & 3{,}3 \\ \hline
+V & 20{,}0 & 21{,}5 & 21{,}5 & 2{,}8 \\ \hline
+\end{tabularx}}
+\end{center}
+
+Analisando os dados da tabela, o corpo técnico avaliou a regularidade do desempenho dos cinco modelos de smartphone e, com base na dispersão relativa dos dados em torno da média, premiará a empresa fabricante do modelo que apresentou desempenho mais regular.
+
+A empresa que deverá ser premiada é aquela que fabrica o modelo
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe37}
+\end{blocoquestao}
+
+% ===== Questão 38 - [SAS/04/2022] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q179/04/2022]}}\label{qs38}
+Em uma gincana escolar, participaram cinco equipes, cada uma composta de três integrantes. Uma das etapas dessa gincana era uma prova de múltipla escolha, à qual todos os integrantes das equipes foram submetidos. A nota de cada equipe com relação a essa prova foi dada pela média aritmética das notas obtidas pelos respectivos integrantes. Além disso, a equipe cujos integrantes obtiveram as notas mais regulares foi bonificada com o acréscimo de 1 ponto em sua nota final. A tabela a seguir indica as notas obtidas pelos três integrantes das cinco equipes participantes dessa gincana.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\multirow{2}{*}{\textbf{Equipe}} & \multicolumn{3}{c|}{\textbf{Notas}} & \multirow{2}{*}{\textbf{Média}} \\ \cline{2-4}
+ & \textbf{Integrante 1} & \textbf{Integrante 2} & \textbf{Integrante 3} & \\ \hline
+X & 8 & 4 & 6 & 6 \\ \hline
+Y & 3 & 5 & 7 & 5 \\ \hline
+Z & 8 & 6 & 7 & 7 \\ \hline
+W & 5 & 5 & 8 & 6 \\ \hline
+T & 8 & 6 & 10 & 8 \\ \hline
+\end{tabular}
+\end{center}
+
+Qual foi a equipe bonificada?
+
+\begin{enumerate}[label=\Alph*)]
+  \item X
+  \item Y
+  \item Z
+  \item W
+  \item T
+\end{enumerate}
+\label{qe38}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 39 - [SAS/05/2022] - Questão 144 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q144/05/2022]}}\label{qs39}
+Em diversas cidades e estados brasileiros, há leis que regulamentam o tempo máximo de espera para o atendimento em agências bancárias. Essas leis são conhecidas popularmente como “Lei dos 15 minutos” porque a maioria delas limita em 15 minutos o tempo máximo de espera dos clientes na fila para o atendimento, em dias que não são considerados de pico, e de 20 a 30 minutos, nos dias considerados de pico.
+
+A ouvidoria de uma rede bancária, com o intuito de saber se as suas agências cumprem essa lei, registrou os tempos médios de atendimento em sete dias não considerados de pico de determinado mês, conforme mostrado na tabela a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Dia} & \textbf{Tempo médio (min)} \\ \hline
+1 & 5 \\ \hline
+2 & 15 \\ \hline
+3 & 28 \\ \hline
+4 & 33 \\ \hline
+5 & 20 \\ \hline
+6 & 27 \\ \hline
+7 & 12 \\ \hline
+Total & 140 \\ \hline
+\end{tabular}
+\end{center}
+
+Após o registro, foi calculado o desvio médio em relação ao tempo máximo de espera para os dias analisados, considerando-se apenas aqueles que ultrapassaram esse tempo, a fim de se identificar o quão distante esses tempos estão do esperado.
+
+Nessas condições, o desvio médio obtido, em min, foi de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 27.
+  \item 20.
+  \item 12.
+  \item 8.
+  \item 7.
+\end{enumerate}
+\label{qe39}
+\end{blocoquestao}
+
+% ===== Questão 40 - [SAS/06/2022] - Questão 170 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q170/06/2022]}}\label{qs40}
+Um jornal esportivo realizou um levantamento de dados estatísticos de cinco jogadores de futebol que tiveram destaque nas temporadas de 2018 a 2022. Entre os dados colhidos, destaca-se a quantidade de gols marcados por cada um deles a cada temporada, conforme indicado na tabela a seguir.
+
+\begin{center}
+{\small\setlength{\tabcolsep}{3pt}\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+\hline
+\multirow{2}{*}{\textbf{Jogador}} & \multicolumn{4}{c|}{\textbf{Temporada}} & \multirow{2}{*}{\textbf{Média}} & \multirow{2}{*}{\textbf{Desvio padrão}} \\ \cline{2-5}
+ & \textbf{2018-2019} & \textbf{2019-2020} & \textbf{2020-2021} & \textbf{2021-2022} & & \\ \hline
+1 & 30 & 27 & 30 & 38 & 31{,}25 & 4{,}09 \\ \hline
+2 & 22 & 16 & 15 & 10 & 15{,}75 & 4{,}26 \\ \hline
+3 & 40 & 55 & 48 & 46 & 47{,}25 & 5{,}36 \\ \hline
+4 & 50 & 30 & 38 & 8 & 31{,}50 & 15{,}32 \\ \hline
+5 & 25 & 40 & 35 & 25 & 31{,}25 & 6{,}50 \\ \hline
+\end{tabularx}}
+\end{center}
+
+O jogador que apresentou a maior regularidade no número de gols marcados ao longo das temporadas foi o
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 2.
+  \item 3.
+  \item 4.
+  \item 5.
+\end{enumerate}
+\label{qe40}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 41 - [Somos/06/2022] - Questão 155 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q155/06/2022]}}\label{qs41}
+A prefeitura de uma cidade quer oferecer mensalmente algumas atrações culturais para seus cidadãos. Para isso, está analisando algumas possibilidades, dependendo da quantidade de pessoas que frequentam determinado espaço cultural da cidade e do tipo de atração. Na tabela a seguir, foi registrada a quantidade de pessoas que frequentou determinados locais em três finais de semana diferentes:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+ & \textbf{1o final de semana} & \textbf{2o final de semana} & \textbf{3o final de semana} \\ \hline
+Biblioteca A & 55 & 45 & 50 \\ \hline
+Biblioteca B & 59 & 51 & 52 \\ \hline
+Teatro C & 189 & 211 & 200 \\ \hline
+Teatro D & 128 & 142 & 120 \\ \hline
+Museu E & 110 & 95 & 95 \\ \hline
+Museu F & 174 & 173 & 193 \\ \hline
+\end{tabular}
+\end{center}
+
+Entre cada tipo de local, aquele que tiver menor variância será escolhido. Dessa forma, quais locais receberão mais atrações culturais nessa cidade?
+
+\begin{enumerate}[label=\Alph*)]
+  \item Biblioteca A, Teatro D e Museu E.
+  \item Biblioteca A, Teatro C e Museu F.
+  \item Biblioteca B, Teatro D e Museu E.
+  \item Biblioteca B, Teatro C e Museu F.
+  \item Biblioteca B, Teatro C e Museu E.
+\end{enumerate}
+\label{qe41}
+\end{blocoquestao}
+
+% ===== Questão 42 - [Bernoulli/04/2021] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q136/04/2021]}}\label{qs42}
+O dono de uma oficina mecânica registrou, durante três meses, o número de retornos após o conserto, no mesmo dia, de cinco carros de fábricas diferentes, A, B, C, D e E, mas de mesmo modelo e ano, a fim de adquirir a quantidade adequada de peças específicas de cada fábrica. A tabela a seguir mostra a quantidade de retornos desses carros à oficina após o conserto.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+ & \multicolumn{5}{c|}{\textbf{Fábricas}} \\ \cline{2-6}
+ & \textbf{A} & \textbf{B} & \textbf{C} & \textbf{D} & \textbf{E} \\ \hline
+\textbf{1º mês} & 1 & 1 & 2 & 4 & 0 \\ \hline
+\textbf{2º mês} & 2 & 1 & 1 & 2 & 1 \\ \hline
+\textbf{3º mês} & 0 & 1 & 3 & 0 & 2 \\ \hline
+\end{tabular}
+\end{center}
+
+Ao final da pesquisa e depois de analisar seu estoque, o dono da oficina verificou que tinha estoque suficiente de peças da fábrica cujo carro apresentou a menor variância, sendo necessário comprar peças das outras fábricas.
+
+De acordo as informações, o dono da oficina tem estoque suficiente de peças da fábrica
+
+\begin{enumerate}[label=\Alph*)]
+  \item A.
+  \item B.
+  \item C.
+  \item D.
+  \item E.
+\end{enumerate}
+\label{qe42}
+\end{blocoquestao}
+% ===== Questão 43 - [Bernoulli/05/2021] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q179/05/2021]}}\label{qs43}
+A Superliga é a maior competição brasileira de voleibol e tem por finalidade reunir as melhores equipes do país. Para se inscrever na Superliga, cada equipe atribui a seus atletas, de acordo com critérios técnicos, uma pontuação que varia de 1 a 7. Em cada equipe participante, só pode haver, no máximo, três jogadores com 7 pontos cada.
+
+Em uma determinada equipe, quatro jogadores receberam pontuação máxima de 7 pontos, tornando-os adequados para a inscrição na Superliga. Como dois deles já tinham assinado contrato para mais um ano, eles foram incluídos automaticamente pela comissão técnica da equipe na competição. Os outros dois jogadores com pontuação máxima tinham encerrado seu contrato e, para escolher qual deles receberia uma renovação e seria inscrito, o técnico usou o critério de quem teve o menor desvio-padrão em finalizações durante os quatro últimos jogos, sendo que os dois jogadores jogaram nos quatro jogos a mesma quantidade de tempo.
+
+As finalizações desses jogadores nesses jogos estão registradas na tabela.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+ & \textbf{Jogo 1} & \textbf{Jogo 2} & \textbf{Jogo 3} & \textbf{Jogo 4} \\ \hline
+\textbf{Jogador A} & 10 finalizações & 9 finalizações & 7 finalizações & 6 finalizações \\ \hline
+\textbf{Jogador B} & 6 finalizações & 6 finalizações & 9 finalizações & 11 finalizações \\ \hline
+\end{tabular}
+\end{center}
+
+O desvio-padrão do jogador selecionado para participar da Superliga é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{3}{2}$
+  \item $\dfrac{\sqrt{10}}{2}$
+  \item $\dfrac{3\sqrt{2}}{2}$
+  \item $\dfrac{5}{2}$
+  \item $\dfrac{9}{2}$
+\end{enumerate}
+\label{qe43}
+\end{blocoquestao}
+% ===== Questão 44 - [Bernoulli/08/2021] - Questão 165 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q165/08/2021]}}\label{qs44}
+O gráfico a seguir representa os países da Europa que apresentam seus saldos da dívida pública acima de 65\% do PIB do país.
+
+\begin{center}
+  \includegraphics[width=9.5cm]{figuras/Bernoulli-08-2021-q165-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize Fonte: Eurosat / 2009.\end{flushright}
+
+Em um estudo estatístico, foram feitas algumas análises com os valores percentuais dos países integrantes do grupo de países europeus cuja dívida pública estava acima de 65\% do PIB do país. Os subgrupos para essas análises estão apresentados na tabela.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Análise} & \textbf{Países no subgrupo} \\ \hline
+1 & Itália, Grécia, Bélgica, Hungria e França \\ \hline
+2 & Itália, Grécia, Hungria, Reino Unido e Áustria \\ \hline
+3 & Itália, Bélgica, Hungria, França e Áustria \\ \hline
+4 & Hungria, França, Portugal, Alemanha e Malta \\ \hline
+5 & Portugal, Alemanha, Malta, Reino Unido e Áustria \\ \hline
+\end{tabular}
+\end{center}
+
+Das cinco análises apresentadas, aquela cujos percentuais de dívida pública, entre os países selecionados para cada análise, apresentam o menor desvio-padrão é a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 2.
+  \item 3.
+  \item 4.
+  \item 5.
+\end{enumerate}
+\label{qe44}
+\end{blocoquestao}
+% ===== Questão 45 - [Bernoulli/Extra/2021] - Questão 176 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q176/Extra/2021]}}\label{qs45}
+Em um restaurante, o gerente registra o número de entregas realizadas durante os dois turnos de funcionamento, tarde e noite. A tabela a seguir apresenta as anotações do gerente no período de segunda a sexta-feira de uma semana:
+
+\begin{center}
+{\small
+\begin{tabular}{|>{\centering\arraybackslash}p{2cm}|c|c|c|c|c|c|c|c|c|c|}
+\hline
+\textbf{Dia} & \multicolumn{2}{c|}{\textbf{Segunda}} & \multicolumn{2}{c|}{\textbf{Terça}} & \multicolumn{2}{c|}{\textbf{Quarta}} & \multicolumn{2}{c|}{\textbf{Quinta}} & \multicolumn{2}{c|}{\textbf{Sexta}} \\ \hline
+\textbf{Turno} & \textbf{Tarde} & \textbf{Noite} & \textbf{Tarde} & \textbf{Noite} & \textbf{Tarde} & \textbf{Noite} & \textbf{Tarde} & \textbf{Noite} & \textbf{Tarde} & \textbf{Noite} \\ \hline
+\textbf{Quantidade de entregas realizadas} & 20 & 14 & 19 & 12 & 20 & 14 & 22 & 13 & 22 & 14 \\ \hline
+\end{tabular}}
+\end{center}
+
+Como parte da análise dos dados, foi considerado o valor do módulo da diferença das variâncias do número de entregas desses dois turnos durante esse período.
+
+Dessa maneira, esse valor se encontra entre
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0 e 1.
+  \item 1 e 2.
+  \item 2 e 3.
+  \item 3 e 4.
+  \item 4 e 5.
+\end{enumerate}
+\label{qe45}
+\end{blocoquestao}
+% ===== Questão 46 - [Poliedro/04/2021] - Questão 156 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q156/04/2021]}}\label{qs46}
+Em um processo seletivo para uma vaga de emprego, participaram da seleção cinco candidatos: A, B, C, D e E. Eles foram submetidos a quatro avaliações (I, II, III e IV), cujas pontuações podiam variar de 0 a 100. A tabela mostra as pontuações obtidas pelos candidatos em cada uma das quatro avaliações.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+ & \multicolumn{4}{c|}{\textbf{Avaliação}} \\ \hline
+\textbf{Candidato} & \textbf{I} & \textbf{II} & \textbf{III} & \textbf{IV} \\ \hline
+\textbf{A} & 80 & 80 & 100 & 80 \\ \hline
+\textbf{B} & 70 & 75 & 80 & 95 \\ \hline
+\textbf{C} & 75 & 75 & 90 & 90 \\ \hline
+\textbf{D} & 75 & 80 & 80 & 75 \\ \hline
+\textbf{E} & 80 & 70 & 90 & 80 \\ \hline
+\end{tabular}
+\end{center}
+
+O responsável pela seleção decidiu contratar o candidato que teve o desempenho mais regular e que, consideradas as notas das quatro avaliações, alcançou a média mínima de 80 pontos.
+
+O candidato que será contratado para a vaga é o
+
+\begin{enumerate}[label=\Alph*)]
+  \item A.
+  \item B.
+  \item C.
+  \item D.
+  \item E.
+\end{enumerate}
+\label{qe46}
+\end{blocoquestao}
+% ===== Questão 47 - [Poliedro/04/2021] - Questão 170 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q170/04/2021]}}\label{qs47}
+Durante o processo de seleção para o cargo de professor de uma autoescola, cinco candidatos submeteram-se a testes individuais nas seguintes categorias: didática, legislação e direção. Cada teste foi avaliado em uma escala de 0 a 10. A tabela apresenta as notas obtidas pelos postulantes ao cargo, além da média, da mediana e do desvio padrão dessas notas.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+\textbf{Candidato} & \textbf{Didática} & \textbf{Legislação} & \textbf{Direção} & \textbf{Média} & \textbf{Mediana} & \textbf{Desvio padrão} \\ \hline
+A & 6 & 10 & 9 & 8{,}33 & 9 & 1{,}69 \\ \hline
+B & 7 & 10 & 10 & 9{,}00 & 10 & 1{,}41 \\ \hline
+C & 8 & 8 & 9 & 8{,}33 & 8 & 0{,}47 \\ \hline
+D & 10 & 9 & 8 & 9{,}00 & 9 & 0{,}82 \\ \hline
+E & 10 & 8 & 8 & 8{,}66 & 8 & 0{,}94 \\ \hline
+\end{tabular}
+\end{center}
+
+Após analisar os resultados dos testes, a direção da autoescola decidiu selecionar para a vaga o candidato com o melhor desempenho nas três categorias avaliadas. Em caso de empate nesse critério, ficou definido que o candidato contratado seria aquele com o desempenho mais regular.
+
+Com base nessas informações, a direção da autoescola selecionou o candidato
+
+\begin{enumerate}[label=\Alph*)]
+  \item A.
+  \item B.
+  \item C.
+  \item D.
+  \item E.
+\end{enumerate}
+\label{qe47}
+\end{blocoquestao}
+% ===== Questão 48 - [Somos/04/2021] - Questão 171 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q171/04/2021]}}\label{qs48}
+Como exigência pedagógica, uma escola determina que a variância das notas obtidas por uma turma em cada avaliação deve ser maior do que zero, caso contrário, a prova deve ser reaplicada.
+
+Isso significa que, para que a prova seja válida em uma turma,
+
+\begin{enumerate}[label=\Alph*)]
+  \item ao menos um aluno deve ter nota igual à mediana.
+  \item ao menos uma nota deve ser diferente das demais.
+  \item todos os alunos devem conseguir exatamente a mesma nota.
+  \item todos os alunos devem ter nota acima da média amostral das notas.
+  \item todos os alunos devem ter nota abaixo da média amostral das notas.
+\end{enumerate}
+\label{qe48}
+\end{blocoquestao}
+% ===== Questão 49 - [SAS/01/2021] - Questão 171 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q171/01/2021]}}\label{qs49}
+O gráfico a seguir apresenta os dados da produção mensal de mel de abelha durante os meses de janeiro a maio de 2020 de uma pequena cooperativa de apicultores.
+
+\begin{center}
+  \includegraphics[width=7cm]{figuras/SAS-01-2021-q171-enunciado.png}
+\end{center}
+
+O desvio padrão, em litro, da produção mensal de mel dessa cooperativa, durante o período apresentado, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $10\sqrt{3}$
+  \item $10\sqrt{5}$
+  \item $20\sqrt{2}$
+  \item $30\sqrt{5}$
+  \item $20\sqrt{19}$
+\end{enumerate}
+\label{qe49}
+\end{blocoquestao}
+% ===== Questão 50 - [SAS/02/2021] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q136/02/2021]}}\label{qs50}
+Um grupo de pessoas participou de uma pesquisa acerca da quantidade de vezes em que já haviam se casado. Os resultados obtidos estão expressos no gráfico a seguir.
+
+\begin{center}
+  \includegraphics[width=7cm]{figuras/SAS-02-2021-q136-enunciado.png}
+\end{center}
+
+Sabendo que nenhuma pessoa entrevistada se casou mais de duas vezes, qual o desvio padrão do número de casamentos entre as pessoas desse grupo?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{\sqrt{17}}{36}$
+  \item $\dfrac{17}{36}$
+  \item $\dfrac{\sqrt{17}}{6}$
+  \item $\sqrt{\dfrac{17}{6}}$
+  \item $\dfrac{17}{6}$
+\end{enumerate}
+\label{qe50}
+\end{blocoquestao}
+% ===== Questão 51 - [SAS/03/2021] - Questão 157 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q157/03/2021]}}\label{qs51}
+Em uma empresa, o processo seletivo para a contratação de um novo técnico é dividido em quatro etapas: prova de conhecimentos específicos, análise de currículo, entrevista com gerentes e entrevista com diretores. Em cada etapa, os candidatos recebem uma nota de 0 a 10.
+
+A tabela a seguir apresenta as notas obtidas, nas três primeiras etapas, pelos cinco candidatos participantes do processo seletivo dessa empresa, além dos valores aproximados de média, mediana e desvio padrão de cada um.
+
+\begin{center}
+{\small
+\begin{tabular}{|c|>{\centering\arraybackslash}p{2.4cm}|>{\centering\arraybackslash}p{1.8cm}|>{\centering\arraybackslash}p{2.2cm}|c|c|>{\centering\arraybackslash}p{1.2cm}|}
+\hline
+\textbf{Candidato} & \textbf{Prova de conhecimentos específicos} & \textbf{Análise de currículo} & \textbf{Entrevista com gerentes} & \textbf{Média} & \textbf{Mediana} & \textbf{Desvio padrão} \\ \hline
+I & 6 & 10 & 6 & 7{,}33 & 6 & 1{,}89 \\ \hline
+II & 8 & 10 & 5 & 7{,}67 & 8 & 2{,}05 \\ \hline
+III & 4 & 8 & 9 & 7{,}00 & 8 & 2{,}16 \\ \hline
+IV & 7 & 7 & 8 & 7{,}33 & 7 & 0{,}47 \\ \hline
+V & 5 & 6 & 6 & 5{,}67 & 6 & 0{,}47 \\ \hline
+\end{tabular}}
+\end{center}
+
+O setor de recursos humanos da empresa selecionará, para a entrevista com os diretores, os dois candidatos cujas notas obtidas nas etapas anteriores são as mais regulares.
+
+Dessa maneira, os selecionados serão os candidatos
+
+\begin{enumerate}[label=\Alph*)]
+  \item I e II.
+  \item II e III.
+  \item II e IV.
+  \item III e IV.
+  \item IV e V.
+\end{enumerate}
+\label{qe51}
+\end{blocoquestao}
+% ===== Questão 52 - [SAS/03/2021] - Questão 169 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q169/03/2021]}}\label{qs52}
+O Comitê de Política Monetária do Banco Central (Copom) reduziu a taxa básica de juros da economia brasileira de 3{,}75\% para 3\% ao ano. A decisão renovou o menor patamar histórico para a taxa Selic desde 1999, quando entrou em vigor o regime de metas para a inflação.
+
+\begin{center}
+  \includegraphics[width=8cm]{figuras/SAS-03-2021-q169-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: https://g1.globo.com. Acesso em: 17 dez. 2020.\end{flushright}
+
+Após estudar o cenário econômico brasileiro, um investidor prevê que a taxa Selic deverá sofrer uma nova redução e que o valor passará a ser o valor mais recente subtraído de, no máximo, o valor equivalente ao desvio absoluto médio correspondente às últimas cinco taxas apresentadas no gráfico.
+
+Para que essa previsão seja confirmada, o menor valor que a taxa Selic poderá apresentar é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 2{,}45\%.
+  \item 2{,}42\%.
+  \item 2{,}40\%.
+  \item 2{,}32\%.
+  \item 2{,}25\%.
+\end{enumerate}
+\label{qe52}
+\end{blocoquestao}
+% ===== Questão 53 - [SAS/05/2021] - Questão 170 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q170/05/2021]}}\label{qs53}
+Para a seleção de uma bolsa de iniciação acadêmica de certa universidade, os candidatos foram submetidos a cinco provas distintas, cada uma com pontuação máxima de 10 pontos. O departamento responsável divulgou a existência de 2 vagas e estabeleceu que os dois candidatos aprovados serão aqueles que obtiverem notas mais regulares ao longo das cinco provas aplicadas. O quadro a seguir traz as notas dos quatro candidatos participantes da seleção.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+\multirow{2}{*}{\textbf{Candidato}} & \multicolumn{5}{c|}{\textbf{Notas}} & \multirow{2}{*}{\textbf{Soma}} & \multirow{2}{*}{\textbf{Média}} \\ \cline{2-6}
+ & \textbf{Prova 1} & \textbf{Prova 2} & \textbf{Prova 3} & \textbf{Prova 4} & \textbf{Prova 5} & & \\ \hline
+A & 9 & 5 & 7 & 6 & 8 & 35 & 7 \\ \hline
+B & 7 & 3 & 6 & 4 & 10 & 30 & 6 \\ \hline
+C & 3 & 6 & 8 & 8 & 10 & 35 & 7 \\ \hline
+D & 8 & 8 & 7 & 8 & 9 & 40 & 8 \\ \hline
+\end{tabular}
+\end{center}
+
+Os candidatos aprovados, para fins de apresentação de resultados, serão classificados em 1º e 2º lugares conforme a regularidade de suas notas, ou seja, o que apresentar maior regularidade será classificado em 1º lugar, e o outro, em 2º.
+
+Foram aprovados nessa seleção em 1º e 2º lugares, respectivamente, os candidatos
+
+\begin{enumerate}[label=\Alph*)]
+  \item B e C.
+  \item B e D.
+  \item C e A.
+  \item D e A.
+  \item D e B.
+\end{enumerate}
+\label{qe53}
+\end{blocoquestao}
+% ===== Questão 54 - [Bernoulli/06/2020] - Questão 159 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q159/06/2020]}}\label{qs54}
+Para se obter o lucro adequado, entre outros fatores, o produtor deve observar diariamente a cotação da mercadoria a ser vendida. O gráfico a seguir apresenta a cotação do café do tipo arábica, o mais cultivado no Brasil, em reais, por saca de café, no período de seis dias.
+
+\begin{center}\textbf{Cotação de Café Arábica em Março/20. (R\$/saca)}\end{center}
+\begin{center}
+  \includegraphics[width=0.65\linewidth]{figuras/Bernoulli-06-2020-q159-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: www.afnews.com.br. Acesso em: 24 jun. 2020 (Adaptação).\end{flushright}
+
+De acordo com o gráfico, a amplitude dos valores da saca de café tipo arábica observada no período indicado foi de
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 5{,}20.
+  \item R\$ 8{,}24.
+  \item R\$ 10{,}91.
+  \item R\$ 15{,}82.
+  \item R\$ 23{,}23.
+\end{enumerate}
+\label{qe54}
+\end{blocoquestao}
+% ===== Questão 55 - [Bernoulli/10/2020] - Questão 147 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q147/10/2020]}}\label{qs55}
+É impossível ganhar dinheiro na bolsa todos os dias sem ter nascido com o dom de prever o futuro. Mesmo assim, cada vez mais gente tem tentado a sorte no \textit{day trade}, que é o ato de comprar e vender dentro de um único pregão (momento de dar lances), isso, sem precisar ter muito dinheiro para entrar no esquema.
+
+Ao analisar a \textit{performance} de 127 investidores que tiveram ganhos, os economistas constataram que quem obtinha retornos diários de, em média, R\$ 103{,}00, mostrava um desvio-padrão de R\$ 747{,}00. Estatisticamente, isso quer dizer o seguinte: na maior parte dos dias, os ganhos desses investidores variavam entre lucros de R\$ 850{,}00 e prejuízos de R\$ 644{,}00. Haja risco.
+
+\begin{flushright}\footnotesize Disponível em: https://vocesa.abril.com.br. Acesso em: 22 out. 2020 (Adaptação).\end{flushright}
+
+Segundo o texto, por proporção, uma pessoa que investe na bolsa por meio do \textit{day trade} recebendo retorno diário médio de R\$ 309{,}00 pode ter um prejuízo diário de
+
+\begin{enumerate}[label=\Alph*)]
+  \item R\$ 1,932{,}00.
+  \item R\$ 2,138{,}00.
+  \item R\$ 2,241{,}00.
+  \item R\$ 2,344{,}00.
+  \item R\$ 2,550{,}00.
+\end{enumerate}
+\label{qe55}
+\end{blocoquestao}
+% ===== Questão 56 - [Poliedro/Digital 05/2020] - Questão 176 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q176/Digital 05/2020]}}\label{qs56}
+Um time de futebol, ao término do campeonato nacional, estabeleceu como meta a contratação de um lateral. Após uma seleção inicial, optou-se por 5 atletas, representados por A, B, C, D e E. Foi feito um levantamento do número de gols desses atletas nas últimas cinco temporadas, de 2015 a 2019, e os dados foram registrados em uma tabela. Após uma análise estatística calculando a variância, decidiu-se que, embora todos tenham a mesma média anual de gols no período, o time iria fazer uma proposta para o jogador que apresentou o desempenho mais regular ao longo desses cinco anos.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+\textbf{Jogador/Ano} & \textbf{2015} & \textbf{2016} & \textbf{2017} & \textbf{2018} & \textbf{2019} & \textbf{Total} \\ \hline
+A & 11 & 10 & 13 & 10 & 6 & 50 \\ \hline
+B & 12 & 14 & 12 & 4 & 8 & 50 \\ \hline
+C & 11 & 15 & 7 & 13 & 4 & 50 \\ \hline
+D & 15 & 6 & 7 & 7 & 15 & 50 \\ \hline
+E & 12 & 8 & 9 & 14 & 7 & 50 \\ \hline
+\end{tabular}
+\end{center}
+
+Qual foi o jogador para quem o time fez a proposta?
+
+\begin{enumerate}[label=\Alph*)]
+  \item A
+  \item B
+  \item C
+  \item D
+  \item E
+\end{enumerate}
+\label{qe56}
+\end{blocoquestao}
+% ===== Questão 57 - [SAS/03/2020] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q142/03/2020]}}\label{qs57}
+O gráfico a seguir apresenta o número de assistências, gols e jogos realizados pelo jogador brasileiro Neymar em suas seis últimas temporadas na Europa.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/SAS-03-2020-q142-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: https://globoesporte.globo.com. Acesso em: 11 dez. 2019. (adaptado)\end{flushright}
+
+De acordo com as informações do gráfico, o desvio médio em relação à média de gols nessas seis temporadas é de, aproximadamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 7.
+  \item 26.
+  \item 40.
+  \item 62.
+  \item 156.
+\end{enumerate}
+\label{qe57}
+\end{blocoquestao}
+% ===== Questão 58 - [SAS/03/2020] - Questão 170 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q170/03/2020]}}\label{qs58}
+O setor de recursos humanos de uma empresa de informática realizou uma seleção visando preencher três vagas abertas para o cargo de analista de sistemas. A seleção foi constituída por uma prova escrita composta por três questões com pontuação de 0 a 10 cada uma. Os resultados obtidos pelos cinco candidatos participantes estão indicados na tabela a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Candidato} & \textbf{Questão 1} & \textbf{Questão 2} & \textbf{Questão 3} \\ \hline
+A & 9 & 5 & 7 \\ \hline
+B & 7 & 8 & 6 \\ \hline
+C & 5 & 10 & 6 \\ \hline
+D & 9 & 6 & 6 \\ \hline
+E & 8 & 6 & 7 \\ \hline
+\end{tabular}
+\end{center}
+
+Sabendo que serão selecionados os três candidatos com as maiores médias e que, em caso de empate, o desempate será em favor do que tiver obtido desempenho mais regular nas três questões, os três candidatos selecionados serão
+
+\begin{enumerate}[label=\Alph*)]
+  \item A, B e E.
+  \item A, C e D.
+  \item A, D e E.
+  \item B, C e D.
+  \item B, D e E.
+\end{enumerate}
+\label{qe58}
+\end{blocoquestao}
+% ===== Questão 59 - [SAS/07/2020] - Questão 180 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q180/07/2020]}}\label{qs59}
+Em uma escola, cinco alunos participaram de uma competição composta de quatro provas, e a nota de cada uma delas variava de 0 a 10. A tabela a seguir exibe a nota obtida por cada aluno em cada uma das quatro provas, além da média de cada um deles.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Aluno} & \textbf{1ª Prova} & \textbf{2ª Prova} & \textbf{3ª Prova} & \textbf{4ª Prova} & \textbf{Média} \\ \hline
+I & 7 & 9 & 10 & 10 & 9 \\ \hline
+II & 5 & 8 & 8 & 9 & 7{,}5 \\ \hline
+III & 8 & 6 & 6 & 8 & 7 \\ \hline
+IV & 6 & 6 & 7 & 6 & 6{,}25 \\ \hline
+V & 7 & 8 & 7 & 8 & 7{,}5 \\ \hline
+\end{tabular}
+\end{center}
+
+O regulamento da competição prevê que o aluno vencedor será aquele cuja média for maior que ou igual a 7 e que apresentar o desempenho mais regular na sequência das quatro provas.
+
+O vencedor da competição será o aluno
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe59}
+\end{blocoquestao}
+% ===== Questão 60 - [Poliedro/01/2019] - Questão 52 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q52/01/2019]}}\label{qs60}
+Cinco atletas participaram de uma seletiva para entrar em um time de futebol. A tabela a seguir apresenta o número de gols feitos por cada atleta durante os três jogos nos quais eles foram avaliados pela comissão técnica do time.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Atleta} & \textbf{Jogo 1} & \textbf{Jogo 2} & \textbf{Jogo 3} \\ \hline
+I & 0 & 5 & 1 \\ \hline
+II & 0 & 5 & 2 \\ \hline
+III & 4 & 1 & 1 \\ \hline
+IV & 2 & 1 & 3 \\ \hline
+V & 5 & 1 & 2 \\ \hline
+\end{tabular}
+\end{center}
+
+Dentre os cinco atletas, apenas dois foram escolhidos para entrar no time: o que obteve a maior média de gols e o que marcou gols de forma mais regular. Esses atletas foram, respectivamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item I e II.
+  \item I e V.
+  \item II e III.
+  \item V e III.
+  \item V e IV.
+\end{enumerate}
+\label{qe60}
+\end{blocoquestao}
+% ===== Questão 61 - [SAS/01/2019] - Questão 152 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q152/01/2019]}}\label{qs61}
+A quantidade de horas que um funcionário chegou atrasado no trabalho está relacionada a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Mês} & \textbf{Quantidade de horas} \\ \hline
+Janeiro & 17 horas \\ \hline
+Fevereiro & 25 horas \\ \hline
+Março & 18 horas \\ \hline
+Abril & 24 horas \\ \hline
+\end{tabular}
+\end{center}
+
+Em relação a essa quantidade, o valor que representa o desvio padrão é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 0
+  \item $\dfrac{5\sqrt{2}}{2}$
+  \item 12{,}5
+  \item $5\sqrt{2}$
+  \item 50
+\end{enumerate}
+\label{qe61}
+\end{blocoquestao}
+% ===== Questão 62 - [SAS/02/2019] - Questão 164 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q164/02/2019]}}\label{qs62}
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/SAS-02-2019-q164-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize LENHARO, Mariana. Cai número de plásticas no Brasil, mas país ainda é 2º no \textit{ranking}, diz estudo. \textit{G1}, 27 ago. 2016. Disponível em: <http://g1.globo.com>. Acesso em: 11 set. 2018.\end{flushright}
+
+Analisando o gráfico, um pesquisador estima que a medida mais aproximada para os dados relativos a 2012 é a que mantém o menor desvio padrão com os dados já existentes.
+
+Para tal pesquisador, essa medida, em milhão, é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1{,}017.
+  \item 1{,}125.
+  \item 1{,}195.
+  \item 1{,}196.
+  \item 1{,}224.
+\end{enumerate}
+\label{qe62}
+\end{blocoquestao}
+% ===== Questão 63 - [SAS/04/2019] - Questão 175 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q175/04/2019]}}\label{qs63}
+Uma empresa percebeu a ausência de seus funcionários em alguns dias de expediente. Para tentar superar essa instabilidade, a gerência decidiu bonificar o funcionário que tivesse a menor quantidade de faltas por semestre. No caso de mais de um funcionário conquistar essa meta, a bonificação será concedida àquele que tiver a menor regularidade na quantidade de faltas.
+
+No final do primeiro semestre, três funcionários alcançaram a meta, pois tiveram a mesma quantidade de faltas, conforme a tabela a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+\textbf{ } & \textbf{Jan.} & \textbf{Fev.} & \textbf{Mar.} & \textbf{Abr.} & \textbf{Maio} & \textbf{Jun.} \\ \hline
+\textbf{Funcionário 1} & 1 & 1 & 1 & 1 & 1 & 1 \\ \hline
+\textbf{Funcionário 2} & 0 & 1 & 0 & 1 & 4 & 0 \\ \hline
+\textbf{Funcionário 3} & 2 & 0 & 4 & 0 & 0 & 0 \\ \hline
+\end{tabular}
+\end{center}
+
+Considerando o procedimento de desempate, aquele que recebeu a bonificação foi o funcionário
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1, pois ele faltou apenas uma vez em cada mês.
+  \item 1, pois a mediana da sua quantidade de faltas é 1.
+  \item 2, pois sua quantidade de faltas possui moda igual a 0.
+  \item 3, pois a maioria das suas faltas ocorreram em um mês.
+  \item 3, pois ele possui a maior variância na quantidade de faltas.
+\end{enumerate}
+\label{qe63}
+\end{blocoquestao}
+% ===== Questão 64 - [SAS/05/2019] - Questão 169 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q169/05/2019]}}\label{qs64}
+No primeiro levantamento de intenção de plantio, a Companhia Nacional de Abastecimento (Conab) se baseia nas análises estatísticas das séries históricas de produtividade e dos pacotes tecnológicos para se chegar à produtividade estimada, uma vez que, no atual momento, está se iniciando o plantio da próxima safra 2017/18.
+
+Confira o gráfico da produtividade de feijão na primeira safra.
+
+\begin{center}
+  \includegraphics[width=0.65\linewidth]{figuras/SAS-05-2019-q169-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize Disponível em: https://www.noticiasagricolas.com.br. Acesso em: 3 fev. 2019.\end{flushright}
+
+Considere que um técnico analisa os dados das últimas 5 primeiras safras para estimar a produtividade da primeira safra de feijão de 18/19. A estimativa é baseada na produtividade média do período analisado e possui uma margem de erro (para mais ou para menos) equivalente ao correspondente desvio absoluto médio.
+
+Estima-se que a produtividade da primeira safra de feijão no período 18/19, em kg/ha, deverá variar de
+
+\begin{enumerate}[label=\Alph*)]
+  \item 958 a 1,294.
+  \item 985 a 1,297.
+  \item 1,012 a 1,136.
+  \item 1,054 a 1,198.
+  \item 1,135 a 1,279.
+\end{enumerate}
+\label{qe64}
+\end{blocoquestao}
+% ===== Questão 65 - [Poliedro/01/2018] - Questão 82 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q82/01/2018]}}\label{qs65}
+O quadro a seguir apresenta o Índice de Desenvolvimento da Educação Básica (IDEB) de certa escola de São José dos Campos.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Ano} & \textbf{IDEB} \\ \hline
+2007 & 5{,}1 \\ \hline
+2009 & 5{,}1 \\ \hline
+2011 & 5{,}1 \\ \hline
+2013 & 5{,}4 \\ \hline
+2015 & 5{,}1 \\ \hline
+\end{tabular}
+\end{center}
+
+De acordo com os dados apresentados, a média do IDEB e o desvio-padrão populacional são, respectivamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6{,}45 e 0{,}300.
+  \item 5{,}40 e 0{,}010.
+  \item 5{,}40 e 0{,}012.
+  \item 5{,}16 e 0{,}010.
+  \item 5{,}16 e 0{,}120.
+\end{enumerate}
+\label{qe65}
+\end{blocoquestao}
+% ===== Questão 66 - [SAS/01/2018] - Questão 141 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q141/01/2018]}}\label{qs66}
+Levantamento feito pelo Instituto Nacional de Pesquisas Espaciais mostra que o número de focos de fogo na região de Brasília aumentou 2,080\% em um ano, considerando o total de focos de 1º de janeiro a 18 de julho. Em 2016, foram 109 focos nesse período, a maior quantidade desde 2010, quando foram contabilizados 118 focos.
+
+\begin{center}
+  \includegraphics[width=0.5\linewidth]{figuras/SAS-01-2018-q141-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize PEGORIM, Josélia. Brasília está pegando fogo. \textit{Climatempo}, 19 jul. 2016. Disponível em: http://www.climatempo.com.br. Acesso em: 13 nov. 2017. (adaptado)\end{flushright}
+
+No período considerado no gráfico, o desvio médio absoluto da quantidade de focos de fogo em Brasília é expresso por
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{3\cdot 280+4\cdot 82}{7}$
+  \item $\dfrac{3\cdot 280-4\cdot 82}{7}$
+  \item $\dfrac{6\cdot 280-8\cdot 82}{49}$
+  \item $\dfrac{8\cdot 280-6\cdot 82}{49}$
+  \item $\dfrac{8\cdot 280+6\cdot 82}{49}$
+\end{enumerate}
+\label{qe66}
+\end{blocoquestao}
+% ===== Questão 67 - [SAS/03/2018] - Questão 149 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q149/03/2018]}}\label{qs67}
+A melhora do cenário da citricultura (cultivo de frutas cítricas), nos últimos anos, gerou um acelerado aumento de emprego no setor. Um dos destaques do setor é o tamanho da safra atual, que poderá ficar próxima de 400 milhões de caixas.
+
+\begin{center}
+  \includegraphics[width=0.55\linewidth]{figuras/SAS-03-2018-q149-enunciado.png}
+\end{center}
+\begin{flushright}\footnotesize AUMENTO na produção de laranja dá sustentação ao emprego no setor. \textit{Associação Brasileira do Agronegócio}, 30 jan. 2018. Disponível em: http://www.abag.com.br. Acesso em: 3 abr. 2018 (adaptado).\end{flushright}
+
+O desvio médio absoluto das cinco safras apresentadas no gráfico é, em milhões, igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 31{,}0.
+  \item 34{,}8.
+  \item 36{,}4.
+  \item 47{,}6.
+  \item 91{,}0.
+\end{enumerate}
+\label{qe67}
+\end{blocoquestao}
+% ===== Questão 68 - [SAS/04/2018] - Questão 142 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q142/04/2018]}}\label{qs68}
+Em certa cidade, o preço (em real) do litro de gasolina, em dois postos de combustível, oscilou de janeiro a junho, conforme mostra a tabela.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+\textbf{} & \textbf{Jan} & \textbf{Fev} & \textbf{Mar} & \textbf{Abr} & \textbf{Mai} & \textbf{Jun} \\ \hline
+\textbf{Posto A} & 4{,}06 & 4{,}08 & 4{,}10 & 4{,}10 & 4{,}08 & 4{,}06 \\ \hline
+\textbf{Posto B} & 4{,}05 & 4{,}06 & 4{,}07 & 4{,}09 & 4{,}10 & 4{,}11 \\ \hline
+\end{tabular}
+\end{center}
+
+Considere que $a$ e $b$ representam, respectivamente, a variância dos preços do litro de gasolina nos postos A e B, durante o período analisado.
+
+Qual expressão relaciona corretamente os valores $a$ e $b$?
+
+\begin{enumerate}[label=\Alph*)]
+  \item $a=\dfrac{4b}{7}$
+  \item $a=\dfrac{2b}{3}$
+  \item $a=b$
+  \item $a=2b$
+  \item $a=4b$
+\end{enumerate}
+\label{qe68}
+\end{blocoquestao}
+% ===== Questão 69 - [SAS/05/2018] - Questão 141 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q141/05/2018]}}\label{qs69}
+Uma equipe realizou uma pesquisa envolvendo a durabilidade de um \textit{notebook}. A pesquisa tinha como objetivo comparar aparelhos de 5 marcas distintas para que fosse encontrada a marca mais confiável. Para tanto, foram coletados 100 aparelhos de cada marca. A variável analisada foi o tempo de funcionamento contínuo, mensurado em dias, sem ocorrência de qualquer defeito. A tabela a seguir resume o resultado da pesquisa.
+
+\begin{center}
+{\small
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+\textbf{} & \textbf{Média (em dias)} & \textbf{Moda (em dias)} & \textbf{Mediana (em dias)} & \textbf{Desvio-padrão (em dias)} \\ \hline
+\textbf{Marca 1} & 480 & 450 & 490 & 108 \\ \hline
+\textbf{Marca 2} & 492 & 492 & 490 & 123 \\ \hline
+\textbf{Marca 3} & 520 & 500 & 520 & 110 \\ \hline
+\textbf{Marca 4} & 524 & 526 & 526 & 115 \\ \hline
+\textbf{Marca 5} & 525 & 534 & 520 & 120 \\ \hline
+\end{tabular}}
+\end{center}
+
+Considerou-se que a marca de maior confiabilidade seria aquela que possuísse o desempenho mais regular, obtendo-o com base na dispersão relativa.
+
+Desse modo, comparando os dados da tabela, conclui-se que a marca considerada mais confiável deve ser a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 2.
+  \item 3.
+  \item 4.
+  \item 5.
+\end{enumerate}
+\label{qe69}
+\end{blocoquestao}
+% ===== Questão 70 - [SAS/02/2017] - Questão 135 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q135/02/2017]}}\label{qs70}
+Um professor aplicou, em sua turma, uma prova valendo de 0 a 10 pontos. Após a correção das provas e a entrega dos resultados, um aluno notou que ninguém havia obtido nota maior do que 8 e questionou o professor sobre isso. Revisando a prova, o professor observou que ninguém acertou a última questão, que valia 2 pontos, porém, ela não possuía todos os dados necessários à resolução. Assim, o professor resolveu conceder 2 pontos extras à nota da prova de cada aluno.
+
+Após a concessão dos 2 pontos extras, o desvio padrão das notas das provas dessa turma
+
+\begin{enumerate}[label=\Alph*)]
+  \item aumentou 2 pontos.
+  \item aumentou 4 pontos.
+  \item permaneceu igual.
+  \item diminuiu 2 pontos.
+  \item diminuiu 4 pontos.
+\end{enumerate}
+\label{qe70}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Medidas de Dispersão}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & C & 2 & B & 3 & C & 4 & D & 5 & C \\ \cline{1-10}
+6 & D & 7 & B & 8 & D & 9 & D & 10 & D \\ \cline{1-10}
+11 & A & 12 & D & 13 & D & 14 & E & 15 & D \\ \cline{1-10}
+16 & B & 17 & E & 18 & E & 19 & A & 20 & A \\ \cline{1-10}
+21 & B & 22 & E & 23 & E & 24 & E & 25 & E \\ \cline{1-10}
+26 & A & 27 & A & 28 & A & 29 & B & 30 & B \\ \cline{1-10}
+31 & D & 32 & B & 33 & E & 34 & C & 35 & A \\ \cline{1-10}
+36 & A & 37 & B & 38 & C & 39 & C & 40 & A \\ \cline{1-10}
+41 & E & 42 & B & 43 & B & 44 & D & 45 & A \\ \cline{1-10}
+46 & E & 47 & D & 48 & B & 49 & C & 50 & C \\ \cline{1-10}
+51 & E & 52 & B & 53 & D & 54 & E & 55 & A \\ \cline{1-10}
+56 & A & 57 & A & 58 & E & 59 & E & 60 & E \\ \cline{1-10}
+61 & B & 62 & D & 63 & E & 64 & D & 65 & E \\ \cline{1-10}
+66 & D & 67 & C & 68 & A & 69 & C & 70 & C \\ \cline{1-10}
+\end{longtable}
+
+
+\end{document}

@@ -1,0 +1,1111 @@
+\documentclass[a4paper]{article}
+\usepackage{amsthm, amsfonts, mathtools, amsmath, amssymb}
+\usepackage{multicol}
+\usepackage[svgnames, dvipsnames, table]{xcolor}
+\usepackage{tabularx, hhline, colortbl, array, multirow}
+\usepackage[left=1cm, right=1cm, top=2.5cm, bottom=2.5cm, headsep=0.4cm, footskip=1cm]{geometry}
+% plano de fundo (modelo)
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{figuras/fundo-modelo.pdf}}}
+\definecolor{azulmodelo}{HTML}{1A3C84}
+\usepackage{fancyhdr, lastpage}
+\usepackage{noto}
+\usepackage{euler}
+\usepackage{tikz}
+\usepackage[utf8]{inputenc}   % acentos (já é padrão nas versões recentes)
+\usepackage[T1]{fontenc}      % acentos, º, ª e °
+\usepackage{amsmath}          % \dfrac, cases, pmatrix, bmatrix, \text, \operatorname, \boldsymbol
+\usepackage{amssymb}          % \mathbb e alguns símbolos
+\usepackage{enumitem}         % alternativas: \begin{enumerate}[label=\Alph*)]
+\usepackage{multirow}         % \multirow em algumas tabelas
+\usepackage{array}            % \arraybackslash em algumas tabelas
+\usepackage{graphicx}         % \includegraphics (figuras das questões)
+\usepackage{longtable}        % tabela de gabarito que pode ocupar mais de uma página
+\graphicspath{{figuras/}}
+% caracteres especiais (para compilar com pdflatex)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2026}{\ldots}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2013}{--}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00A0}{~}
+\DeclareUnicodeCharacter{22C5}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2219}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2245}{\ensuremath{\cong}}
+\DeclareUnicodeCharacter{2500}{---}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{2012}{--}
+\DeclareUnicodeCharacter{2126}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{2660}{\ensuremath{\spadesuit}}
+\DeclareUnicodeCharacter{2663}{\ensuremath{\clubsuit}}
+\DeclareUnicodeCharacter{2665}{\ensuremath{\heartsuit}}
+\DeclareUnicodeCharacter{2666}{\ensuremath{\diamondsuit}}
+\DeclareUnicodeCharacter{02BC}{'}
+
+
+
+%enumerador de questões
+
+\newcounter{pro}
+\newcommand{\questao}[1]{
+\addtocounter{pro}{1}
+\noindent
+\newline
+\textbf{Questão \thepro.} #1
+}
+
+% bloco que mantém cada questão inteira na mesma página
+% (se não couber no restante da página, a questão começa na página seguinte)
+\newenvironment{blocoquestao}
+  {\par\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{4pt}}
+  {\end{minipage}\par\vspace{10pt}}
+
+%definindo operadores matemáticos
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\cs}{cos}
+\DeclareMathOperator{\tg}{tg}
+\DeclareMathOperator{\ssc}{sec}
+\DeclareMathOperator{\cossec}{cossec}
+\DeclareMathOperator{\cotg}{cotg}
+
+%configuração dos rodapés
+
+\pagestyle{fancy}
+\rhead {Prof. Wadington}
+\lhead{Matrizes - Exercícios}
+\rfoot{Matemática}
+\lfoot{Eureka!}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{{\color{azulmodelo}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrulewidth}{1.5pt}
+\renewcommand{\footrule}{{\color{azulmodelo}\vskip-\footruleskip\vskip-\footrulewidth\hrule height\footrulewidth width\headwidth\vskip\footruleskip}}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+% ===== QUESTÕES
+
+% ===== Questão 1 - [Somos/02/2026] - Questão 147 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q147/02/2026]}}\label{qs1}
+Cinco amigos estavam estudando para um concurso e resolveram simular uma competição entre si para ver quem era o melhor ao fazer provas de Matemática, Português e Conhecimentos Gerais. As provas tinham pesos distintos, assim, Matemática tinha peso 3; Português, peso 2; e Conhecimentos Gerais, peso 1.
+
+A tabela mostra o número de questões certas que cada um dos amigos fez nas provas:
+
+\begin{center}
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Amigos} & \textbf{Matemática} & \textbf{Português} & \textbf{Conhecimentos Gerais} \\ \hline
+Ângela & 8 & 5 & 3 \\ \hline
+Vera & 6 & 7 & 4 \\ \hline
+Antônio & 5 & 4 & 8 \\ \hline
+Marcos & 5 & 8 & 3 \\ \hline
+Cláudia & 9 & 2 & 6 \\ \hline
+\end{tabular}
+\end{center}
+
+Para obter a classificação dos colegas, a operação que deve ser feita, por meio das matrizes obtidas, é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\begin{pmatrix} 8 & 5 & 3 \\ 6 & 7 & 4 \\ 5 & 4 & 8 \\ 5 & 8 & 3 \\ 9 & 2 & 6 \end{pmatrix} \cdot \begin{pmatrix} 1 & 2 & 3 \end{pmatrix}$
+  \item $\begin{pmatrix} 8 & 5 & 3 \\ 6 & 7 & 4 \\ 5 & 4 & 8 \\ 5 & 8 & 3 \\ 9 & 2 & 6 \end{pmatrix} \cdot \begin{pmatrix} 1 \\ 2 \\ 3 \end{pmatrix}$
+  \item $\begin{pmatrix} 8 & 5 & 3 \\ 6 & 7 & 4 \\ 5 & 4 & 8 \\ 5 & 8 & 3 \\ 9 & 2 & 6 \end{pmatrix} \cdot \begin{pmatrix} 3 & 2 & 1 \end{pmatrix}$
+  \item $\begin{pmatrix} 8 & 5 & 3 \\ 6 & 7 & 4 \\ 5 & 4 & 8 \\ 5 & 8 & 3 \\ 9 & 2 & 6 \end{pmatrix} \cdot \begin{pmatrix} 3 \\ 2 \\ 1 \end{pmatrix}$
+  \item $\begin{pmatrix} 8 & 6 & 5 & 5 & 9 \\ 5 & 7 & 4 & 8 & 2 \\ 3 & 4 & 8 & 3 & 6 \end{pmatrix} \cdot \begin{pmatrix} 3 \\ 2 \\ 1 \end{pmatrix}$
+\end{enumerate}
+\label{qe1}
+\end{blocoquestao}
+
+% ===== Questão 2 - [SAS/03/2026] - Questão 165 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q165/03/2026]}}\label{qs2}
+Uma editora utiliza dois sistemas, S1 e S2, para catalogar as imagens produzidas em dois projetos educacionais: A e B. Em ambos os sistemas, as imagens são classificadas em cinco tipos: ilustração, fotografia, gráfico, mapa e tabela. As quantidades registradas por cada sistema estão organizadas nas matrizes S1 e S2 a seguir, em que as linhas representam os projetos (sendo a primeira linha referente ao projeto A e a segunda, ao projeto B), e as colunas correspondem aos tipos de imagem, respeitando-se a ordem mencionada anteriormente.
+
+$$S_1 = \begin{bmatrix} 10\,000 & 10\,400 & 9\,600 & 8\,600 & 10\,000 \\ 9\,200 & 9\,600 & 8\,000 & 9\,200 & 9\,400 \end{bmatrix}$$
+
+$$S_2 = \begin{bmatrix} 10\,800 & 9\,200 & 8\,000 & 10\,800 & 10\,200 \\ 9\,800 & 10\,000 & 11\,200 & 10\,000 & 10\,400 \end{bmatrix}$$
+
+Considerando-se o total catalogado pelos dois sistemas, que tipo de imagem foi o mais registrado?
+
+\begin{enumerate}[label=\Alph*)]
+  \item Ilustração.
+  \item Fotografia.
+  \item Gráfico.
+  \item Mapa.
+  \item Tabela.
+\end{enumerate}
+\label{qe2}
+\end{blocoquestao}
+
+% ===== Questão 3 - [SAS/05/2026] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q136/05/2026]}}\label{qs3}
+Uma Secretaria Municipal de Saúde avaliou a ocupação de leitos clínicos em cinco hospitais distintos. Para organizar os dados coletados ao longo de cinco dias úteis, foi construída a matriz A, em que cada elemento $a_{ij}$ representa o número de leitos vagos no hospital i no dia j, com 1 $\leq$ i, j $\leq$ 5.
+
+$$A = \begin{pmatrix} 2 & 1 & 3 & 2 & 2 \\ 1 & 2 & 2 & 1 & 3 \\ 1 & 1 & 2 & 2 & 1 \\ 0 & 3 & 2 & 1 & 2 \\ 2 & 4 & 1 & 2 & 2 \end{pmatrix}$$
+
+Uma ambulância equipada será enviada ao hospital que apresentou, no período analisado, o menor número total de leitos vagos, a fim de priorizar o atendimento emergencial.
+
+Com base na matriz, a qual hospital a ambulância deverá ser enviada?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1
+  \item 2
+  \item 3
+  \item 4
+  \item 5
+\end{enumerate}
+\label{qe3}
+\end{blocoquestao}
+
+% ===== Questão 4 - [SAS/06/2026] - Questão 163 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q163/06/2026]}}\label{qs4}
+Uma rede de fast-food deseja instalar um novo centro de distribuição em uma das cinco cidades de uma região, sendo elas $C_{1}$, $C_{2}$, $C_{3}$, $C_{4}$ e $C_{5}$. Para otimizar a logística, a empresa mapeou o tempo médio de deslocamento, em hora, entre essas cidades e organizou os dados na matriz M = [$a_{ij}$], em que cada elemento $a_{ij}$ representa o tempo de viagem da cidade $C_{i}$ para a cidade $C_{j}$.
+
+$$M = \begin{pmatrix} 0 & 2 & 5 & 1 & 2 \\ 2 & 0 & 4 & 2 & 3 \\ 5 & 4 & 0 & 6 & 2 \\ 1 & 2 & 6 & 0 & 5 \\ 2 & 3 & 2 & 5 & 0 \end{pmatrix}$$
+
+A diretoria da empresa estabeleceu como critério de seleção que o centro de distribuição deve ser instalado na cidade cujo tempo máximo de viagem para qualquer outra cidade da região seja o menor possível.
+
+De acordo com o critério estabelecido, o centro de distribuição deve ser instalado na cidade
+
+\begin{enumerate}[label=\Alph*)]
+  \item $C_{1}$.
+  \item $C_{2}$.
+  \item $C_{3}$.
+  \item $C_{4}$.
+  \item $C_{5}$.
+\end{enumerate}
+\label{qe4}
+\end{blocoquestao}
+
+% ===== Questão 5 - [Evolucional/01/2025] - Questão 156 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q156/01/2025]}}\label{qs5}
+Para desenvolver práticas de trabalho em equipe em sua turma, um professor propôs que os alunos se dividissem em grupos de cinco pessoas para que realizassem avaliações sobre o desempenho dos colegas durante o semestre. Para isso, cada aluno deveria relacionar uma nota a todos os participantes de seu grupo, exceto a si mesmo. Nesse sentido, foi adotada a seguinte referência:
+
+\begin{center}
+\begin{tabular}{|c|p{6cm}|}
+\hline
+\textbf{Nota (número de pontos)} & \textbf{Justificativa} \\ \hline
+1 & Desempenho abaixo do esperado \\ \hline
+2 & Desempenho adequado \\ \hline
+3 & Desempenho além do esperado \\ \hline
+\end{tabular}
+\end{center}
+
+Ao agrupar os resultados dessas informações por meio de uma matriz, apresentada a seguir, o professor projetou cada uma das notas de um determinado grupo em um elemento $a_{ij}$ da matriz $A$, de modo que o aluno $i$ avalia o aluno $j$, sendo $1 \leq i, j \leq 5$.
+
+\begin{center}
+$A = \begin{bmatrix}
+- & 1 & 1 & 2 & 2 \\
+2 & - & 1 & 2 & 2 \\
+2 & 3 & - & 2 & 1 \\
+1 & 3 & 1 & - & 2 \\
+2 & 1 & 3 & 3 & -
+\end{bmatrix}$
+\end{center}
+
+Qual foi o aluno que recebeu a maior quantidade de pontos totais?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1
+  \item 2
+  \item 3
+  \item 4
+  \item 5
+\end{enumerate}
+\label{qe5}
+\end{blocoquestao}
+% ===== Questão 6 - [Evolucional/03/2025] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q179/03/2025]}}\label{qs6}
+Durante a semana, uma pessoa vende picolés de diversos sabores na praia. Para não ter que retornar ao seu fornecedor mais de uma vez na semana, ela compra uma quantidade de picolés e os vende durante os seus cinco dias de trabalho. A matriz abaixo representa o esquema de vendas de picolés durante uma semana de trabalho. Os dias da semana são numerados de 1 a 5, para segunda-feira, terça-feira, quarta-feira, quinta-feira e sexta-feira, respectivamente. Os sabores dos picolés são representados por números de 1 a 5, para abacate, limão, melancia, morango e uva, respectivamente. Cada elemento $[a_{ij}]$ da matriz $A$ representa a quantidade de picolés de sabor $i$ vendidos no dia $j$, em que $1 \leq i \leq 5$ e $1 \leq j \leq 5$.
+
+\begin{center}
+$A = \begin{bmatrix}
+1 & 1 & 1 & 10 & 6 \\
+2 & 1 & 11 & 8 & 12 \\
+0 & 2 & 8 & 0 & 2 \\
+1 & 0 & 5 & 0 & 3 \\
+5 & 7 & 9 & 8 & 6
+\end{bmatrix}$
+\end{center}
+
+Qual foi o sabor com a maior quantidade de unidades vendidas ao longo da semana?
+
+\begin{enumerate}[label=\Alph*)]
+  \item Abacate
+  \item Limão
+  \item Melancia
+  \item Morango
+  \item Uva
+\end{enumerate}
+\label{qe6}
+\end{blocoquestao}
+% ===== Questão 7 - [Evolucional/06/2025] - Questão 163 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q163/06/2025]}}\label{qs7}
+Cinco times de futebol disputaram um campeonato, no qual cada time joga apenas uma vez contra cada adversário, em um campo neutro, conquistando três pontos em caso de vitória, um ponto em caso de empate e nenhum ponto em caso de derrota, de modo que a equipe ganhadora do torneio seja aquela que conquistou mais pontos ao final dos 10 jogos. A matriz $A = [a_{ij}]$, $i, j \in \{1, 2, 3, 4, 5\}$ apresenta o número de gols marcados por cada time, em que $a_{ij}$ representa o número de gols que a equipe $i$ marcou contra a equipe $j$.
+
+\[
+A=\begin{pmatrix}
+0 & 2 & 3 & 1 & 1\\
+1 & 0 & 3 & 0 & 1\\
+3 & 3 & 0 & 2 & 2\\
+1 & 2 & 1 & 0 & 1\\
+0 & 1 & 6 & 1 & 0
+\end{pmatrix}
+\]
+
+Qual foi a equipe ganhadora desse torneio?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1
+  \item 2
+  \item 3
+  \item 4
+  \item 5
+\end{enumerate}
+\label{qe7}
+\end{blocoquestao}
+% ===== Questão 8 - [Evolucional/07/2025] - Questão 170 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Evolucional/Q170/07/2025]}}\label{qs8}
+Uma fábrica de móveis utiliza três tipos de parafusos em uma quantidade predefinida para a montagem de cada um de seus produtos. Antes de realizar a compra dos parafusos, seus preços são analisados em três fornecedores distintos: A, B e C. As tabelas abaixo representam os preços dos parafusos por fornecedor e a quantidade de cada tipo de parafuso usada para montar um dos produtos da fábrica.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Fornecedor} & \textbf{16 mm} & \textbf{25 mm} & \textbf{45 mm} \\ \hline
+A & \$0{,}10 & \$0{,}15 & \$0{,}20 \\ \hline
+B & \$0{,}08 & \$0{,}13 & \$0{,}22 \\ \hline
+C & \$0{,}09 & \$0{,}12 & \$0{,}21 \\ \hline
+\end{tabular}
+
+\vspace{0.3cm}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Parafuso} & \textbf{Quantidade} \\ \hline
+16 mm & 20 \\ \hline
+25 mm & 30 \\ \hline
+45 mm & 15 \\ \hline
+\end{tabular}
+\end{center}
+
+O preço total que cada fornecedor oferece pela compra dos parafusos pode ser obtido por uma matriz resultante do produto entre a matriz com os preços unitários por fornecedor e a quantidade necessária de cada tipo de parafuso, em que o primeiro, o segundo e o terceiro elementos são referentes aos fornecedores A, B e C, respectivamente.
+
+A matriz que representa o custo total dos parafusos necessários, por fornecedor, para montar esse produto é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\begin{bmatrix}5{,}75\\8{,}70\\13{,}75\end{bmatrix}$
+  \item $\begin{bmatrix}7{,}20\\10{,}75\\18{,}90\end{bmatrix}$
+  \item $\begin{bmatrix}7{,}65\\11{,}05\\18{,}15\end{bmatrix}$
+  \item $\begin{bmatrix}9{,}00\\12{,}90\\6{,}30\end{bmatrix}$
+  \item $\begin{bmatrix}9{,}50\\8{,}80\\8{,}55\end{bmatrix}$
+\end{enumerate}
+\label{qe8}
+\end{blocoquestao}
+% ===== Questão 9 - [Poliedro/03/2025] - Questão 136 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q136/03/2025]}}\label{qs9}
+O grafo é uma estrutura que serve para representar as relações entre objetos. Para isso, utilizam-se pontos chamados nós (ou vértices), os quais representam os objetos, e segmentos chamados arestas, os quais conectam os nós para indicar a existência de uma relação entre as partes.
+
+Uma maneira de se representar um grafo é por meio de sua matriz de adjacência, em que todas as entradas da linha i = n e da coluna j = n estão relacionadas ao mesmo nó. Além disso, os valores das entradas da matriz podem ser apenas 0 (se não houver relação entre os nós) ou 1 (se houver relação entre os nós), como mostra o exemplo a seguir de um grafo com a respectiva matriz de adjacência.
+
+\begin{center}
+  \includegraphics[width=9.7cm]{figuras/Poliedro-03-2025-q136-enunciado.png}
+\end{center}
+
+A razão entre a quantidade de entradas nulas e a quantidade de entradas não nulas da matriz de adjacência desse grafo é:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{4}{9}$
+  \item $\dfrac{5}{9}$
+  \item $\dfrac{4}{5}$
+  \item $\dfrac{5}{4}$
+  \item $\dfrac{9}{4}$
+\end{enumerate}
+\label{qe9}
+\end{blocoquestao}
+
+% ===== Questão 10 - [Poliedro/03/2025] - Questão 157 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q157/03/2025]}}\label{qs10}
+O ponto de reposição indica a quantidade limite de determinado produto que deve haver em estoque para que novas unidades sejam solicitadas, a fim de não deixar o sistema desabastecido. Uma rede de lojas de componentes eletrônicos possui cinco filiais (I, II, III, IV e V), e o gerente dessa rede utiliza uma matriz para verificar os pontos de reposição para três tipos de peças ($P_{1}$, $P_{2}$ e $P_{3}$). A reposição deverá ser feita caso uma das peças tenha menos de 30 unidades no estoque ou caso haja menos de 100 unidades das três peças em estoque na filial. Além disso, caso mais de uma loja se enquadre em um desses critérios (ou em ambos), a prioridade será dada à filial que tiver a menor quantidade total de peças (dos três tipos) em estoque. A matriz com os estoques atualizados está apresentada a seguir, em que as linhas de 1 a 3 indicam os tipos de peças $P_{1}$, $P_{2}$ e $P_{3}$, respectivamente, e as colunas de 1 a 5 indicam as filiais I, II, III, IV e V, respectivamente.
+
+\[\begin{bmatrix} 33 & 75 & 40 & 60 & 35 \\ 33 & 15 & 30 & 25 & 30 \\ 33 & 40 & 20 & 25 & 35 \end{bmatrix}\]
+
+Em qual filial a reposição ocorrerá primeiro?
+
+\begin{enumerate}[label=\Alph*)]
+  \item I
+  \item II
+  \item III
+  \item IV
+  \item V
+\end{enumerate}
+\label{qe10}
+\end{blocoquestao}
+
+% ===== Questão 11 - [SAS/03/2025] - Questão 165 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q165/03/2025]}}\label{qs11}
+Uma agência de turismo e visitas guiadas realizou um levantamento sobre o fluxo de seus guias entre cinco pontos turísticos. O levantamento registrou a quantidade de guias que saíram de um ponto turístico para outro ao longo das visitas em um determinado período. Os dados foram organizados na matriz A = [$a_{ij}$] a seguir, com i, j $\in \{1, 2, 3, 4, 5\}$ e $a_{ij}$ indicando o número de guias que saíram do ponto turístico i para o j. Os valores da diagonal principal são nulos, pois não representam deslocamentos.
+
+\[ A = \begin{pmatrix} 0 & 4 & 6 & 2 & 5 \\ 3 & 0 & 8 & 4 & 2 \\ 7 & 3 & 0 & 5 & 4 \\ 4 & 6 & 3 & 0 & 7 \\ 1 & 5 & 4 & 6 & 0 \end{pmatrix} \]
+
+O objetivo desse levantamento era saber qual ponto turístico foi menos vezes destino de visita, a fim de avaliar a retirada dele dos percursos das visitas guiadas.
+
+O ponto turístico cuja retirada dos percursos deve ser avaliada é o
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 2.
+  \item 3.
+  \item 4.
+  \item 5.
+\end{enumerate}
+\label{qe11}
+\end{blocoquestao}
+
+% ===== Questão 12 - [SAS/05/2025] - Questão 138 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q138/05/2025]}}\label{qs12}
+Um instituto de recursos hídricos monitorou o volume de chuvas recebido por cinco açudes do estado ao longo dos cinco primeiros meses de um ano, os quais correspondem aos meses de menores índices pluviométricos. O instituto organizou os dados obtidos no monitoramento na matriz A a seguir, em que cada elemento $a_{ij}$ representa o valor médio de precipitação (em milímetro) recebido pelo açude i no mês j, com i, j $\in \{1, 2, 3, 4, 5\}$.
+
+\[ A = \begin{bmatrix} 12 & 15 & 20 & 10 & 18 \\ 18 & 17 & 16 & 30 & 14 \\ 14 & 12 & 15 & 18 & 20 \\ 16 & 14 & 17 & 25 & 15 \\ 12 & 10 & 9 & 31 & 10 \end{bmatrix} \]
+
+Considere que j = 1 é referente ao mês de janeiro, j = 2 é referente ao mês de fevereiro e assim sucessivamente. Além disso, admita que o instituto pretende concentrar, inicialmente, os investimentos no açude que recebeu o menor volume total de chuvas ao longo dos meses avaliados.
+
+Com base nessas informações, em qual açude os investimentos do instituto serão concentrados inicialmente?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1
+  \item 2
+  \item 3
+  \item 4
+  \item 5
+\end{enumerate}
+\label{qe12}
+\end{blocoquestao}
+
+% ===== Questão 13 - [Bernoulli/00/2024] - Questão 155 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q155/00/2024]}}\label{qs13}
+Uma loja que vende material de construção organiza o controle de seu estoque através de tabelas que quantificam o estoque mínimo e o estoque atual, indicando o status do estoque de cada produto. A tabela a seguir mostra uma dessas representações feitas pela loja.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Situação dos produtos} &  &  &  &  \\ \hline
+Código & Nome do produto & Estoque mínimo & Estoque atual & Status \\ \hline
+0001 & Prego & 1\,000 & 400 & Estoque baixo \\ \hline
+0002 & Parafuso & 1\,000 & 1\,550 & Estoque moderado \\ \hline
+0003 & Martelo & 20 & 210 & Estoque confortável \\ \hline
+0004 & Perna de serra & 50 & 310 & Estoque confortável \\ \hline
+0005 & Tubo & 15 & 10 & Estoque baixo \\ \hline
+\end{tabular}
+\end{center}
+
+O funcionário responsável pelo controle de estoque sabe que as entradas dos valores de estoque mínimo e estoque atual formam uma matriz “ESTOQUE”, 5 $\times$ 2, que, ao ser multiplicada por outra matriz, fornece as médias de cada produto entre o estoque mínimo e o estoque atual. Para obter essas médias, o funcionário deverá multiplicar a matriz “ESTOQUE” por:
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\begin{bmatrix}\dfrac{1}{2} \\ \dfrac{1}{2} \\ \dfrac{1}{2} \\ \dfrac{1}{2} \\ \dfrac{1}{2}\end{bmatrix}$
+  \item $\begin{bmatrix}\dfrac{1}{2} \\ \dfrac{1}{2}\end{bmatrix}$
+  \item $\begin{bmatrix}\dfrac{1}{2} & \dfrac{1}{2} & \dfrac{1}{2} & \dfrac{1}{2} & \dfrac{1}{2}\end{bmatrix}$
+  \item $\begin{bmatrix}\dfrac{1}{5} \\ \dfrac{1}{5} \\ \dfrac{1}{5} \\ \dfrac{1}{5} \\ \dfrac{1}{5}\end{bmatrix}$
+  \item $\begin{bmatrix}\dfrac{1}{5} \\ \dfrac{1}{5}\end{bmatrix}$
+\end{enumerate}
+\label{qe13}
+\end{blocoquestao}
+
+% ===== Questão 14 - [Poliedro/04/2024] - Questão 137 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q137/04/2024]}}\label{qs14}
+Um funcionário de uma concessionária de veículos registrou a quantidade de carros vendidos pela loja durante os cinco primeiros meses do ano de 2023. Para isso, ele organizou a matriz A mostrada a seguir, em que cada elemento $a_{ij}$ representa o número de veículos da categoria j vendidos no mês i.
+
+$$A = \begin{bmatrix} 9 & 5 & 8 & 6 \\ 8 & 12 & 8 & 8 \\ 10 & 9 & 10 & 8 \\ 7 & 8 & 6 & 5 \\ 13 & 7 & 8 & 6 \end{bmatrix}$$
+
+Considere que, de j = 1 a j = 4, estão representadas as categorias popular, sedã premium, sedã médio e picape, ao passo que, de i = 1 a i = 5, estão representados os meses de janeiro a maio.
+
+Qual mês registrou o maior número de vendas nessa concessionária?
+
+\begin{enumerate}[label=\Alph*)]
+  \item Janeiro
+  \item Fevereiro
+  \item Março
+  \item Abril
+  \item Maio
+\end{enumerate}
+\label{qe14}
+\end{blocoquestao}
+
+% ===== Questão 15 - [Poliedro/03/2024] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q150/03/2024]}}\label{qs15}
+Um site especializado em venda de passagens aéreas registrou a quantidade, em milhares de passagens, de vendas realizadas de segunda a sexta-feira durante os cinco primeiros meses do ano. Os dados obtidos foram organizados na matriz $A_{5\times 5}$ mostrada a seguir.
+
+$$A = \begin{bmatrix} 175 & 180 & 185 & 170 & 160 \\ 180 & 170 & 190 & 205 & 150 \\ 175 & 175 & 190 & 190 & 200 \\ 170 & 190 & 175 & 190 & 185 \\ 185 & 180 & 170 & 200 & 200 \end{bmatrix}$$
+
+Nessa matriz, os elementos das linhas de 1 a 5 representam, respectivamente, as passagens vendidas de janeiro a maio; por sua vez, os elementos das colunas de 1 a 5 representam, respectivamente, as passagens vendidas de segunda a sexta-feira.
+
+Em qual dos meses analisados o site registrou o maior número de passagens vendidas?
+
+\begin{enumerate}[label=\Alph*)]
+  \item Janeiro
+  \item Fevereiro
+  \item Março
+  \item Abril
+  \item Maio
+\end{enumerate}
+\label{qe15}
+\end{blocoquestao}
+
+% ===== Questão 16 - [Somos/02/2024] - Questão 152 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q152/02/2024]}}\label{qs16}
+Uma pequena companhia aérea opera voos entre quatro cidades: Juiz de Fora, Belo Horizonte, Manhuaçu e Diamantina. As rotas dos aviões interligam todas as quatro cidades entre si e são realizadas no período da manhã ou no período da noite. Por motivos de logística do tráfego aéreo, voos realizados no período da manhã são mais demorados do que voos noturnos.
+
+Um passageiro precisa fazer uma rota saindo de Juiz de Fora até Diamantina pela manhã e, posteriormente, de Diamantina até Belo Horizonte no turno da noite. Para verificar o tempo que gastaria nos deslocamentos, ele entrou no site da companhia aérea. Lá, ele encontrou as matrizes A = [$a_{ij}$] e B = [$b_{ij}$], em que 1 $\leq$ i, j $\leq$ 4, em que cada elemento de A e B indicavam, respectivamente, a duração do voo da cidade i até a cidade j no turno da manhã e no turno da noite, sendo 1, 2, 3 e 4 correspondendo a Juiz de Fora, Belo Horizonte, Manhuaçu e Diamantina, sequencialmente. Os elementos $a_{ii}$ e $b_{ii}$ são iguais a zero, pois os voos são sempre entre cidades distintas e os elementos $a_{ij}$ e $a_{ji}$, bem como $b_{ij}$ e $b_{ji}$, não são necessariamente iguais, porque os aviões podem passar por rotas distintas. As matrizes A e B se encontram a seguir.
+
+$A=\begin{bmatrix} 0 & 25 & 55 & 38\\ 30 & 0 & 30 & 28\\ 60 & 32 & 0 & 30\\ 40 & 30 & 35 & 0 \end{bmatrix} \qquad B=\begin{bmatrix} 0 & 38 & 80 & 42\\ 40 & 0 & 35 & 42\\ 70 & 40 & 0 & 50\\ 45 & 40 & 45 & 0 \end{bmatrix}$
+
+O tempo gasto pelo passageiro durante as duas rotas que deseja fazer é igual a
+
+\begin{enumerate}[label=\Alph*)]
+  \item 63 minutos.
+  \item 68 minutos.
+  \item 72 minutos.
+  \item 78 minutos.
+  \item 82 minutos.
+\end{enumerate}
+\label{qe16}
+\end{blocoquestao}
+
+% ===== Questão 17 - [SAS/03/2024] - Questão 164 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q164/03/2024]}}\label{qs17}
+A matriz a seguir apresenta a quantidade aproximada de pessoas que compareceram a batalhas de rap improvisado que ocorreram entre 5 rappers, numerados de 1 a 5.
+
+\[\begin{pmatrix} 0 & 1\,000 & 900 & 2\,100 & 800\\ 1\,000 & 0 & 1\,200 & 1\,000 & 1\,100\\ 900 & 1\,200 & 0 & 1\,200 & 1\,800\\ 2\,100 & 1\,000 & 1\,200 & 0 & 500\\ 800 & 1\,100 & 1\,800 & 500 & 0 \end{pmatrix}\]
+
+Cada elemento $a_{ij}$ representa a audiência na batalha entre os rappers i e j. Desse modo, os termos do tipo $a_{ij}$ e $a_{ji}$ apresentam valores iguais, pois estão associados à mesma batalha. Além disso, os termos da diagonal principal são iguais a zero, pois não é possível que um rapper batalhe contra si mesmo.
+
+O índice associado ao rapper que obteve o maior público total em todas as batalhas é
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4.
+  \item 3.
+  \item 1.
+  \item 2.
+  \item 5.
+\end{enumerate}
+\label{qe17}
+\end{blocoquestao}
+
+% ===== Questão 18 - [SAS/01/2024] - Questão 144 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q144/01/2024]}}\label{qs18}
+Uma empresa de transporte público municipal está analisando o fluxo de passageiros para cinco diferentes bairros com o intuito de determinar qual deles recebe a maior quantidade de pessoas e, consequentemente, deve receber um aumento na frota que o interliga aos demais.
+
+A partir da coleta de dados sobre a quantidade de passageiros que transitaram de um bairro a outro em certo mês, foi elaborada a seguinte matriz de fluxo A = [$a_{ij}$], em que i e j pertencem ao conjunto {1, 2, 3, 4, 5}. Cada elemento $a_{ij}$ dessa matriz representa o número de pessoas que saíram do bairro i para o j. Os elementos $a_{ij}$, com i = j, são nulos, pois representam viagens dentro de um mesmo bairro.
+
+\[A=\begin{pmatrix} 0 & 300 & 150 & 200 & 100\\ 250 & 0 & 180 & 100 & 120\\ 120 & 220 & 0 & 80 & 180\\ 180 & 310 & 60 & 0 & 70\\ 120 & 100 & 70 & 110 & 0 \end{pmatrix}\]
+
+Com base na matriz apresentada, qual bairro deverá ser escolhido para o aumento de frota?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 4
+  \item 3
+  \item 1
+  \item 2
+  \item 5
+\end{enumerate}
+\label{qe18}
+\end{blocoquestao}
+
+% ===== Questão 19 - [SAS/04/2024] - Questão 165 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q165/04/2024]}}\label{qs19}
+Uma companhia de aviação opera com certa frota de aeronaves entre cinco cidades. Para representar o sentido dos voos entre essas cidades, um controlador de tráfego aéreo da empresa passou a utilizar uma matriz A = ($a_{ij}$), i, j $\in$ {1, 2, 3, 4, 5}, em que o elemento $a_{ij}$ indica a existência de um voo direito da cidade i para a cidade j, nessa ordem. Portanto, se o elemento $a_{ij}$ for nulo, não há um voo direto entre as cidades no sentido indicado. A seguir, está apresentada a matriz com os dados anotados pelo profissional.
+
+\[A=\begin{pmatrix} 0 & 1 & 0 & 1 & 1\\ 1 & 0 & 1 & 1 & 1\\ 0 & 1 & 0 & 1 & 0\\ 1 & 0 & 1 & 0 & 0\\ 0 & 0 & 0 & 1 & 0 \end{pmatrix}\]
+
+A empresa deseja construir um posto administrativo na cidade que possui a maior quantidade de voos diretos que partem dela para as demais.
+
+De acordo com a matriz, em qual cidade deverá ser construído o posto administrativo?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3
+  \item 5
+  \item 4
+  \item 1
+  \item 2
+\end{enumerate}
+\label{qe19}
+\end{blocoquestao}
+
+% ===== Questão 20 - [SAS/05/2024] - Questão 156 da prova =====
+\newpage
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q156/05/2024]}}\label{qs20}
+Um estudo analisou a migração de uma espécie de animal entre cinco hábitats distintos. A partir dos dados coletados, um biólogo construiu a matriz A a seguir, em que cada elemento $a_{ij}$ representa a quantidade de espécimes, em centena, que migrou do hábitat $i$ para o $j$ durante o período do estudo, com $1\leq i, j\leq 5$. Os elementos $a_{ij}$ nos quais i = j são nulos, pois a migração analisada ocorre entre hábitats distintos.
+
+\[A=\begin{pmatrix} 0 & 0 & 2 & 2 & 1\\ 0 & 0 & 6 & 3 & 2\\ 2 & 3 & 0 & 3 & 1\\ 1 & 0 & 2 & 0 & 7\\ 1 & 2 & 0 & 4 & 0 \end{pmatrix}\]
+
+Um novo estudo será realizado no hábitat que recebeu o maior número de espécimes durante o período estudado.
+
+Com base na matriz, em que hábitat ocorrerá esse novo estudo?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1
+  \item 2
+  \item 3
+  \item 4
+  \item 5
+\end{enumerate}
+\label{qe20}
+\end{blocoquestao}
+
+% ===== Questão 21 - [Poliedro/03/2023] - Questão 149 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q149/03/2023]}}\label{qs21}
+Durante uma partida de futebol profissional, a comissão técnica de uma das equipes utilizou uma inteligência artificial para monitorar o número de passes trocados entre cinco jogadores que formam o meio-campo e o ataque do time. Os números coletados durante o jogo são apresentados a seguir por meio da matriz $A = [a_{ij}]$, $i, j \in \{1, 2, 3, 4, 5\}$, em que o elemento $a_{ij}$ corresponde ao total de passes dados pelo jogador i para o jogador j ao longo da partida. Além disso, todos os elementos em que i = j são considerados nulos, uma vez que um jogador não pode dar um passe para si mesmo.
+
+$$A = \begin{bmatrix} 0 & 2 & 5 & 3 & 2 \\ 1 & 0 & 7 & 3 & 4 \\ 0 & 5 & 0 & 2 & 1 \\ 1 & 3 & 0 & 0 & 2 \\ 0 & 6 & 7 & 4 & 0 \end{bmatrix}$$
+
+Desses cinco jogadores, aquele que recebeu o maior número de passes dos outros quatro companheiros monitorados foi o jogador
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 2.
+  \item 3.
+  \item 4.
+  \item 5.
+\end{enumerate}
+\label{qe21}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 22 - [SAS/01/2023] - Questão 174 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q174/01/2023]}}\label{qs22}
+Uma empresa de telemarketing pretende promover um de seus atendentes. Para isso, analisou a eficiência deles com base na nota atribuída pelos clientes ao final do atendimento recebido e selecionou, nesta etapa, apenas cinco atendentes, os quais foram submetidos a uma avaliação final. A avaliação final consistiu em analisar o número de atendimentos telefônicos realizados por esses atendentes ao longo de cinco dias consecutivos, com o intuito de promover aquele que atendeu ao maior número de ligações nesse período. O número de ligações atendidas por cada atendente está disposto na matriz A a seguir, em que cada elemento $a_{ij}$ dessa matriz corresponde ao número de ligações que o atendente i atendeu no dia j, com i, j $\in$ \{1, 2, 3, 4, 5\}.
+
+$$A = \begin{bmatrix} 80 & 80 & 80 & 60 & 70 \\ 45 & 75 & 80 & 50 & 60 \\ 50 & 70 & 75 & 65 & 70 \\ 60 & 65 & 85 & 50 & 60 \\ 90 & 60 & 75 & 80 & 55 \end{bmatrix}$$
+
+O atendente que a empresa deve promover é o
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 2.
+  \item 3.
+  \item 4.
+  \item 5.
+\end{enumerate}
+\label{qe22}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 23 - [SAS/02/2023] - Questão 150 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q150/02/2023]}}\label{qs23}
+Uma das utilidades da criptografia é enviar dados de forma que, se interceptados, não sejam compreendidos. Por exemplo, ao se enviar um código, antes de chegar ao destinatário, ele é sujeito ao código-fonte do sistema de criptografia e tem seus caracteres codificados, isto é, convertidos em sinais adequados à transmissão. Quando o novo código chega ao destino, o recebedor o submete ao código-fonte inverso, que retorna o código inicialmente enviado.
+
+Suponha que o código numérico 120003412 será enviado a um sistema de dados e que o código-fonte utilizado para a criptografia corresponde à matriz A = [$a_{ij}$]$_{3\times 3}$ a seguir, a qual deve ser multiplicada à esquerda pela matriz C, formada pelos algarismos que compõem esse código.
+
+$$A = \begin{pmatrix} 1 & 2 & -1 \\ 2 & 3 & 0 \\ 1 & 1 & 0 \end{pmatrix}$$
+
+Os algarismos do código são dispostos na matriz C = [$c_{ij}$]$_{3\times 3}$ de modo a preencher cada linha por vez, da esquerda para a direita e de cima para baixo.
+
+A matriz obtida após os dados serem submetidos ao código-fonte e criptografados é
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\begin{pmatrix} 5 & 8 & -1 \\ 3 & 3 & 0 \\ 8 & 13 & -4 \end{pmatrix}$
+  \item $\begin{pmatrix} 5 & 6 & -1 \\ 3 & 5 & -2 \\ 8 & 11 & 0 \end{pmatrix}$
+  \item $\begin{pmatrix} 5 & -3 & 4 \\ 8 & 0 & 11 \\ 3 & 0 & 5 \end{pmatrix}$
+  \item $\begin{pmatrix} -3 & 1 & 4 \\ 2 & 4 & 9 \\ 1 & 2 & 3 \end{pmatrix}$
+  \item $\begin{pmatrix} 1 & 4 & 0 \\ 0 & 0 & 0 \\ 4 & 1 & 0 \end{pmatrix}$
+\end{enumerate}
+\label{qe23}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 24 - [SAS/04/2023] - Questão 176 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q176/04/2023]}}\label{qs24}
+O Prêmio Nobel de Economia de 1973 foi concedido ao russo Wassily Leontief (1906-1999) pela criação da técnica matriz insumo-produto, mais conhecida como matriz de consumo, que é utilizada para analisar as relações entre os diversos setores produtivos de uma economia. Parte desse processo ocorre pela construção de uma matriz que relaciona a produção de cada setor com os insumos necessários para o abastecimento de outros setores da economia.
+
+Considere uma região cuja economia possui três grandes setores: agricultura, indústria e serviços. Construindo uma matriz de consumo que relaciona a produção desses setores por meio dos insumos, em milhões de reais, envolvidos nas relações entre eles, obtém-se a matriz representada a seguir.
+
+\begin{center}
+\begin{tabular}{r|ccc|}
+ & Agricultura & Indústria & Serviços \\ \cline{2-4}
+Agricultura & 0{,}5 & 0{,}2 & 0{,}1 \\
+Indústria & 0{,}2 & 0{,}2 & 0{,}5 \\
+Serviços & 0{,}2 & 0{,}1 & 0{,}4 \\ \cline{2-4}
+\end{tabular}
+\end{center}
+
+Nessa matriz, cada elemento $a_{ij}$ representa o valor do insumo, em milhões de reais, que o setor i necessita para produzir R\$ 1 milhão em bens destinados ao setor j. De acordo com a previsão para o próximo período comercial, os setores de agricultura e indústria produzirão, individualmente, R\$ 500 milhões em bens destinados a cada um dos três setores. Para o setor de serviços, essa previsão é de R\$ 600 milhões.
+
+O poder público responsável pela gerência econômica dessa região decidiu desenvolver uma agenda que prevê ações específicas de expansão destinadas a um dos três grandes setores envolvidos na economia local. Tendo como base a matriz de consumo construída e as previsões para o próximo período comercial, optou-se por escolher o setor que apresenta a menor estimativa de gasto total com insumos para a produção estipulada. Nessas condições, o setor escolhido foi o de
+
+\begin{enumerate}[label=\Alph*)]
+  \item agricultura, com R\$ 400 milhões previstos em insumos.
+  \item agricultura, com R\$ 470 milhões previstos em insumos.
+  \item indústria, com R\$ 260 milhões previstos em insumos.
+  \item serviços, com R\$ 420 milhões previstos em insumos.
+  \item serviços, com R\$ 540 milhões previstos em insumos.
+\end{enumerate}
+\label{qe24}
+\end{blocoquestao}
+
+% ===== Questão 25 - [Poliedro/01/2022] - Questão 160 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q160/01/2022]}}\label{qs25}
+Uma jovem organizou sua coleção de livros para verificar quanto tempo gastaria para ler alguns deles. Para isso, ela dividiu as obras de acordo com a categoria e o número aproximado de páginas. Em seguida, a jovem indicou o resultado dessa divisão por meio da matriz A, cujos valores representam quantidades de livros. Nessa matriz, as linhas de 1 a 4 correspondem, respectivamente, às categorias autoajuda, romance, didático e biografia; já as colunas de 1 a 5 correspondem, respectivamente, aos livros com número aproximado de páginas igual a 100, 200, 300, 400 e 500.
+
+$$A = \begin{bmatrix} 4 & 9 & 5 & 6 & 3 \\ 3 & 9 & 4 & 6 & 3 \\ 5 & 8 & 6 & 5 & 5 \\ 7 & 7 & 5 & 8 & 4 \end{bmatrix}$$
+
+Ela pretende ler 25 páginas por dia e 5 dias por semana. Considere que um mês tenha 4 semanas.
+
+Nessas condições, quantos meses a jovem levará para ler todos os livros das categorias romance e biografia?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 17
+  \item 32
+  \item 33
+  \item 35
+  \item 64
+\end{enumerate}
+\label{qe25}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 26 - [SAS/02/2022] - Questão 156 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q156/02/2022]}}\label{qs26}
+Pesquisando o preço de um refrigerador, um comprador encontrou cinco lojas on-line, X, Y, Z, W e T, que ofereciam o produto com opção de pagamento em 10 parcelas mensais de mesmo valor e sem juros. Para comparar as ofertas das lojas, o comprador montou duas matrizes, A e B, conforme indicado a seguir. Na matriz A, os elementos correspondem ao valor mensal de cada parcela; e, na matriz B, os elementos correspondem ao valor do frete cobrado pela entrega do produto.
+
+$$A = \begin{bmatrix} \overset{X}{224{,}95} & \overset{Y}{235{,}57} & \overset{Z}{239{,}15} & \overset{W}{196{,}84} & \overset{T}{208{,}35} \end{bmatrix}$$
+
+$$B = \begin{bmatrix} \overset{X}{129{,}85} & \overset{Y}{24{,}95} & \overset{Z}{23{,}90} & \overset{W}{515{,}21} & \overset{T}{380{,}30} \end{bmatrix}$$
+
+O comprador deseja realizar a compra na loja cujo preço final seja o mais econômico.
+
+Nessas condições, por qual dessas cinco lojas o comprador deve optar?
+
+\begin{enumerate}[label=\Alph*)]
+  \item X
+  \item Y
+  \item Z
+  \item W
+  \item T
+\end{enumerate}
+\label{qe26}
+\end{blocoquestao}
+
+% ===== Questão 27 - [SAS/03/2022] - Questão 148 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q148/03/2022]}}\label{qs27}
+Para representar a configuração física de uma rede com cinco computadores, ou seja, como os cinco computadores estão conectados entre si, foi montada a seguinte matriz A = [$a_{ij}$], com i, j $\in$ \{1, 2, 3, 4, 5\}, em que $a_{ij}$ = 1, quando há conexão física direta entre os computadores i e j, e $a_{ij}$ = 0 caso contrário.
+
+$$A = \begin{pmatrix} 0 & 1 & 1 & 0 & 1 \\ 1 & 0 & 0 & 0 & 1 \\ 1 & 0 & 0 & 1 & 1 \\ 0 & 0 & 1 & 0 & 1 \\ 1 & 1 & 1 & 1 & 0 \end{pmatrix}$$
+
+É possível representar a configuração física de uma rede por meio de um diagrama de linhas e pontos, em que os pontos representam os computadores da rede e as linhas representam as conexões físicas e diretas entre eles.
+
+Nesse caso, o diagrama que pode representar a configuração física da rede traduzida na matriz A é
+
+% Alternativas em figura (A a E)
+\begin{center}
+  \textbf{A)}~\raisebox{-.5\height}{\includegraphics[width=3.2cm]{figuras/SAS-03-2022-q148-alternativaA.png}} \hfill
+  \textbf{B)}~\raisebox{-.5\height}{\includegraphics[width=3.2cm]{figuras/SAS-03-2022-q148-alternativaB.png}} \hfill
+  \textbf{C)}~\raisebox{-.5\height}{\includegraphics[width=3.0cm]{figuras/SAS-03-2022-q148-alternativaC.png}} \hfill
+  \textbf{D)}~\raisebox{-.5\height}{\includegraphics[width=3.0cm]{figuras/SAS-03-2022-q148-alternativaD.png}} \hfill
+  \textbf{E)}~\raisebox{-.5\height}{\includegraphics[width=3.0cm]{figuras/SAS-03-2022-q148-alternativaE.png}}
+\end{center}
+\label{qe27}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 28 - [SAS/04/2022] - Questão 144 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q144/04/2022]}}\label{qs28}
+Os direitos de execução pública de séries e filmes costumam migrar entre as plataformas de streaming. É comum, por exemplo, uma determinada série estar disponível em uma plataforma por determinado período e, após o fim do contrato, ficar disponível em outra plataforma.
+
+Os elementos $a_{ij}$ da matriz A apresentada a seguir, em que i, j $\in$ \{1, 2, 3, 4, 5\}, indicam a quantidade de séries ou filmes que migraram da plataforma i para a plataforma j durante certo período. Os elementos $a_{ij}$, em que i = j, são nulos, uma vez que somente são consideradas migrações entre plataformas distintas.
+
+$$A = \begin{pmatrix} 0 & 3 & 3 & 2 & 5 \\ 0 & 0 & 5 & 0 & 4 \\ 1 & 4 & 0 & 7 & 0 \\ 2 & 1 & 0 & 0 & 5 \\ 6 & 1 & 0 & 3 & 0 \end{pmatrix}$$
+
+Nesse período, qual plataforma adquiriu mais direitos de execução pública de séries ou filmes por meio dessas migrações?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1
+  \item 2
+  \item 3
+  \item 4
+  \item 5
+\end{enumerate}
+\label{qe28}
+\end{blocoquestao}
+
+% ===== Questão 29 - [SAS/05/2022] - Questão 153 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q153/05/2022]}}\label{qs29}
+Uma empresa que possui cinco filiais localizadas em estados distintos do Brasil abriu um processo seletivo interno de transferência de funcionários. O resultado das transferências foi representado na matriz A = [$a_{ij}$], indicada a seguir, com i, j $\in$ \{1, 2, 3, 4, 5\}, em que cada elemento $a_{ij}$ corresponde à quantidade de funcionários transferidos da filial i para a filial j por meio desse processo. Caso i = j, o elemento $a_{ij}$ é tido como nulo, uma vez que somente são consideradas mudanças entre filiais distintas.
+
+$$A = \begin{pmatrix} 0 & 3 & 3 & 2 & 0 \\ 1 & 0 & 1 & 0 & 2 \\ 1 & 2 & 0 & 2 & 4 \\ 3 & 1 & 1 & 0 & 2 \\ 2 & 1 & 0 & 3 & 0 \end{pmatrix}$$
+
+Qual das filiais dessa empresa apresentou o maior aumento no número de funcionários por meio desse processo de transferência?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1
+  \item 2
+  \item 3
+  \item 4
+  \item 5
+\end{enumerate}
+\label{qe29}
+\end{blocoquestao}
+
+\newpage
+% ===== Questão 30 - [SAS/06/2022] - Questão 165 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q165/06/2022]}}\label{qs30}
+Um estudo realizado com cinco atores de cinema determinou a quantidade de filmes em que eles atuaram juntos. Os resultados obtidos nesse estudo estão dispostos na matriz A = [$a_{ij}$] a seguir, com i, j $\in$ \{1, 2, 3, 4, 5\}, em que o elemento $a_{ij}$ corresponde ao total de filmes em que o ator i atuou com o ator j. Quando i = j, o elemento $a_{ij}$ é nulo, uma vez que somente são consideradas atuações entre atores distintos.
+
+$$A = \begin{pmatrix} 0 & 5 & 1 & 1 & 2 \\ 5 & 0 & 4 & 0 & 3 \\ 1 & 4 & 0 & 7 & 1 \\ 1 & 0 & 7 & 0 & 0 \\ 2 & 3 & 1 & 0 & 0 \end{pmatrix}$$
+
+De acordo com o estudo, o ator com mais filmes em comum com os demais é o
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 2.
+  \item 3.
+  \item 4.
+  \item 5.
+\end{enumerate}
+\label{qe30}
+\end{blocoquestao}
+
+% ===== Questão 31 - [Somos/05/2022] - Questão 159 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Somos/Q159/05/2022]}}\label{qs31}
+Uma indústria deve adquirir as matérias-primas para fabricar os produtos que serão vendidos em dois meses específicos do ano. No planejamento da compra, os dados são organizados pelo setor responsável em duas matrizes: a matriz A, cujos termos $a_{ij}$ são o custo unitário da matéria-prima j no lote i, e a matriz B, cujos termos $b_{kl}$ são o consumo em unidades da matéria-prima k para o mês l. Na matriz A, repare que o custo unitário da matéria-prima j = 1 no lote i = 1 é x, ao passo que o custo unitário da matéria-prima j = 2 também no lote i = 1 é y.
+
+\[A=\begin{bmatrix} x & y & 3\\ 6 & 8 & 5\end{bmatrix}\qquad B=\begin{bmatrix} 20 & 16\\ 15 & 28\\ 24 & 30\end{bmatrix}\]
+
+O produto das matrizes A e B deve resultar em uma matriz C 2$\times$2, cujos termos $c_{mn}$ representam o custo associado ao lote m para o mês n. No primeiro mês de vendas considerado (n = 1), a soma dos custos associados a todos os lotes deve ser igual a 617; no segundo mês (n = 2), a mesma soma deve ser igual a 820.
+
+Tendo em vista a matriz A, quanto vale a soma dos custos unitários de todas as matérias-primas do lote i = 1?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 10
+  \item 12
+  \item 13
+  \item 14
+  \item 15
+\end{enumerate}
+\label{qe31}
+\end{blocoquestao}
+
+% ===== Questão 32 - [Bernoulli/08/2021] - Questão 179 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Bernoulli/Q179/08/2021]}}\label{qs32}
+Uma empresa que produz rações para vários tipos de animais organiza a quantidade, em quilogramas dos insumos utilizados em cada etapa de produção, para cada ração, em uma sequência de matrizes quadradas, em que a coluna representa o tipo de insumo e a linha representa a etapa de produção. A dimensão de cada matriz é o valor da sua posição na sequência representando o tipo de ração, e a regra de formação das matrizes é dada pela expressão:
+\[a_{ij}=\begin{cases}0 & \text{se } i<j\\ 1 & \text{se } j=1\\ a_{(i-1)(j-1)}+a_{(i-1)j} & \text{se } i\ge j\end{cases}\]
+
+O quadro a seguir mostra os quatro primeiros termos dessa sequência que representam os quatro primeiros tipos de ração:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{Posição} & 1 & 2 & 3 & 4 & \ldots \\ \hline
+\textbf{Matriz} & $[1]$ & $\begin{bmatrix}1&0\\1&1\end{bmatrix}$ & $\begin{bmatrix}1&0&0\\1&1&0\\1&2&1\end{bmatrix}$ & $\begin{bmatrix}1&0&0&0\\1&1&0&0\\1&2&1&0\\1&3&3&1\end{bmatrix}$ & \ldots \\ \hline
+\end{tabular}
+\end{center}
+
+Assim, por exemplo, para produzir a ração 1, a empresa utiliza 1 kg do insumo em uma etapa de produção, já para produzir a ração 2, a empresa utiliza dois insumos e duas etapas de produção, sendo 1 kg do primeiro insumo em cada etapa e 1 kg do segundo insumo na segunda etapa.
+
+Nessas condições, para essa empresa produzir a ração 5, quantos gramas de insumos serão utilizados em todas as etapas?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 31,000
+  \item 26,000
+  \item 16,000
+  \item 15,000
+  \item 7,000
+\end{enumerate}
+\label{qe32}
+\end{blocoquestao}
+% ===== Questão 33 - [Poliedro/01/2021] - Questão 50 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q50/01/2021]}}\label{qs33}
+Uma empresa de turismo criou um pacote personalizável para um passeio de barco em um arquipélago formado pelas ilhas A, B, C, D, E e F. De acordo com esse pacote, é possível escolher um trajeto que passe por quatro ilhas, saindo da ilha A e chegando à ilha F, necessariamente. Assim, o custo do pacote depende do trajeto realizado, pois, para cada ilha escolhida -- incluindo as ilhas A e F, obrigatórias --, há uma taxa de manutenção da natureza local, além de uma taxa correspondente ao trajeto entre duas ilhas quaisquer do arquipélago.
+
+A matriz $T$ simétrica apresenta esses dois tipos de taxa, em real. Nesse sentido, os números das linhas e das colunas dessa matriz relacionam-se com as letras das ilhas da seguinte forma: número 1 com ilha A, número 2 com ilha B, número 3 com ilha C, e assim por diante. A diagonal principal apresenta a taxa de manutenção da natureza local em cada ilha. Os demais elementos da matriz, por sua vez, apresentam as taxas de trajeto entre duas ilhas.
+
+\[
+T=\begin{bmatrix}
+100 & 100 & 150 & 250 & 200 & 100\\
+100 & 100 & 150 & 300 & 100 & 100\\
+150 & 150 & 50 & 350 & 200 & 250\\
+250 & 300 & 350 & 50 & 150 & 100\\
+200 & 100 & 200 & 150 & 100 & 250\\
+100 & 100 & 250 & 100 & 250 & 50
+\end{bmatrix}
+\]
+
+A empresa de turismo disponibiliza ainda cinco trajetos predeterminados:
+
+\begin{itemize}
+  \item Trajeto 1: A -- B -- D -- F
+  \item Trajeto 2: A -- C -- E -- F
+  \item Trajeto 3: A -- B -- C -- F
+  \item Trajeto 4: A -- C -- D -- F
+  \item Trajeto 5: A -- B -- E -- F
+\end{itemize}
+
+Considere que o custo de cada trajeto é composto apenas dos dois tipos de taxa citados.
+
+Qual dos cinco trajetos predeterminados é o mais caro?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1
+  \item 2
+  \item 3
+  \item 4
+  \item 5
+\end{enumerate}
+\label{qe33}
+\end{blocoquestao}
+% ===== Questão 34 - [Poliedro/03/2021] - Questão 140 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q140/03/2021]}}\label{qs34}
+Em um campeonato de basquete, a final foi disputada em cinco jogos entre os times A e B, de modo que o vencedor ganhou três desses jogos. Um jornalista que cobriu a final mapeou quantas cestas cada equipe fez nos cinco jogos e apresentou os resultados na matriz C mostrada a seguir, em que as colunas 1 e 2 correspondem aos times A e B, respectivamente, e as linhas de 1 a 5 correspondem aos jogos de mesmo número.
+\[C=\begin{bmatrix}38&29\\38&30\\28&38\\34&31\\30&34\end{bmatrix}\]
+
+Nessa final, qual foi o jogo com o menor número de cestas?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1
+  \item 2
+  \item 3
+  \item 4
+  \item 5
+\end{enumerate}
+\label{qe34}
+\end{blocoquestao}
+% ===== Questão 35 - [Poliedro/05/2021] - Questão 158 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q158/05/2021]}}\label{qs35}
+Um \textit{motoboy} utiliza três aplicativos de \textit{delivery} para fazer entregas e, por meio de cada um desses aplicativos, ele faz três tipos de entrega, de acordo com a distância da corrida: curta, média e longa. A matriz Z representa, respectivamente, nas linhas 1, 2 e 3, os aplicativos A, B e C, e nas colunas 1, 2 e 3, o número de entregas curtas, médias e longas realizadas em determinado dia. A matriz W representa, respectivamente, por meio dos elementos das linhas 1, 2 e 3, os valores, em real, recebidos pelo \textit{motoboy} ao realizar uma entrega curta, uma média e uma longa, em qualquer um dos três aplicativos utilizados.
+\[Z=\begin{bmatrix}12&7&4\\10&9&3\\13&6&4\end{bmatrix}\qquad W=\begin{bmatrix}3\\5\\7\end{bmatrix}\]
+
+No dia correspondente à matriz Z, os aplicativos por meio dos quais o \textit{motoboy} recebeu menos e mais dinheiro foram, respectivamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item A e B.
+  \item B e A.
+  \item B e C.
+  \item C e A.
+  \item C e B.
+\end{enumerate}
+\label{qe35}
+\end{blocoquestao}
+% ===== Questão 36 - [SAS/04/2021] - Questão 158 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q158/04/2021]}}\label{qs36}
+Uma rede de lanchonetes realizou uma pesquisa para identificar as vias urbanas diretas que interligam as filiais existentes em certo bairro. O resultado obtido foi apresentado utilizando-se um mapa simplificado, conforme a figura a seguir, em que os vértices ($F_1$, $F_2$, $F_3$, $F_4$ e $F_5$) representam as filiais e os segmentos que os interligam representam as vias urbanas diretas.
+
+\begin{center}
+  \includegraphics[width=5.5cm]{figuras/SAS-04-2021-q158-enunciado.png}
+\end{center}
+
+Além disso, a partir do resultado obtido, foi montada a matriz A apresentada a seguir, em que $a_{ij}=1$, caso exista uma via que ligue diretamente a filial i à filial j, nesse sentido. Caso contrário, $a_{ij}=0$.
+\[A=\begin{bmatrix}0&1&1&0&0\\1&0&0&0&1\\0&1&0&1&1\\0&0&1&0&0\\0&0&1&0&0\end{bmatrix}\]
+
+De acordo com o resultado obtido nessa pesquisa, quantas das vias que interligam as filiais são de mão dupla?
+
+\begin{enumerate}[label=\Alph*)]
+  \item 3
+  \item 6
+  \item 9
+  \item 16
+  \item 25
+\end{enumerate}
+\label{qe36}
+\end{blocoquestao}
+% ===== Questão 37 - [Poliedro/Digital 02/2020] - Questão 62 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q62/Digital 02/2020]}}\label{qs37}
+Uma rede varejista tem, ao todo, 6 lojas. Para acompanhar melhor a relação entre as lojas no que se refere a cotações, promoções, funcionários, entre outros, o presidente da rede incumbiu um funcionário de tabular o número de \textit{e-mails} que os gerentes das seis lojas trocam entre si, e, a cada dia de funcionamento, o funcionário deve colocar essas informações em uma matriz $A = (a_{ij})$, em que $i$ e $j$ são números naturais, com $1 \leq i \leq 6$ e $1 \leq j \leq 6$, sendo que cada elemento $a_{ij}$ indica o número de \textit{e-mails} que a loja $i$ enviou para a loja $j$ em um dia. Note os elementos $a_{ii} = 0$, uma vez que o gerente de uma loja não envia \textit{e-mail} para ele mesmo. Em certo dia, chegou ao conhecimento do presidente a seguinte matriz:
+\[
+A=\begin{bmatrix} 0&4&1&0&3&1\\ 0&0&4&1&0&1\\ 3&1&0&4&3&1\\ 1&0&0&0&3&3\\ 0&1&3&2&0&0\\ 4&2&0&0&2&0 \end{bmatrix}
+\]
+Com base nessa matriz, o presidente da rede concluiu que, naquele dia, o gerente de uma das lojas enviou o maior número de \textit{e-mails}.
+
+A loja em que trabalha esse gerente é a loja
+
+\begin{enumerate}[label=\Alph*)]
+  \item 6.
+  \item 5.
+  \item 4.
+  \item 3.
+  \item 2.
+\end{enumerate}
+\label{qe37}
+\end{blocoquestao}
+% ===== Questão 38 - [Poliedro/Digital 05/2020] - Questão 136 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[Poliedro/Q136/Digital 05/2020]}}\label{qs38}
+Uma rede de lojas de departamentos tem cinco lojas (1, 2, 3, 4 e 5) em uma cidade. O gerente de estoque da rede fez um levantamento de quantos itens foram transferidos do estoque de uma loja para outra ao longo de uma semana. Ele dispôs os valores em uma matriz $A=[a_{ij}]$, em que $1\le i\le 5$ e $1\le j\le 5$ e em que o elemento $a_{ij}$ corresponde ao total de itens transferidos da loja $i$ para a loja $j$ durante essa semana. Note que $a_{11}=a_{22}=a_{33}=a_{44}=a_{55}=0$, pois as transferências ocorrem entre estoques de lojas distintas. A matriz obtida foi a seguinte:
+\[A=\begin{bmatrix}0&50&50&0&200\\100&0&100&125&0\\0&125&0&100&75\\100&100&50&0&50\\150&0&125&25&0\end{bmatrix}\]
+A loja que recebeu o maior número de itens transferidos dos estoques das demais foi a loja
+
+\begin{enumerate}[label=\Alph*)]
+  \item 1.
+  \item 2.
+  \item 3.
+  \item 4.
+  \item 5.
+\end{enumerate}
+\label{qe38}
+\end{blocoquestao}
+% ===== Questão 39 - [SAS/02/2020] - Questão 152 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q152/02/2020]}}\label{qs39}
+Considere uma matriz quadrada $A$, de ordem 3, cujos elementos podem ser escritos como
+\[ a_{ij} = \begin{cases} i + j, & \text{se } i \neq j \\ 3i + 1, & \text{se } i = j \end{cases}, \]
+em que $i$ e $j$ representam, respectivamente, as posições da linha e da coluna do elemento na matriz.
+
+Escolhendo-se, aleatoriamente, um elemento da matriz $A$, a probabilidade de que ele seja um número primo é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{1}{3}$
+  \item $\dfrac{4}{9}$
+  \item $\dfrac{5}{9}$
+  \item $\dfrac{3}{5}$
+  \item $\dfrac{7}{9}$
+\end{enumerate}
+\label{qe39}
+\end{blocoquestao}
+% ===== Questão 40 - [SAS/04/2020] - Questão 141 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q141/04/2020]}}\label{qs40}
+Uma loja de aluguel de roupas de festa possui três filiais, 1, 2 e 3, localizadas no centro de uma determinada cidade. De acordo com o regulamento da loja, qualquer cliente que tenha alugado uma roupa de festa em alguma das três lojas filiais pode realizar a devolução na filial que julgar mais conveniente.
+
+Um estudo a respeito do histórico de aluguéis e devoluções realizados nas três lojas filiais possibilitou a construção da matriz (A) apresentada a seguir.
+\[
+A=\begin{pmatrix} \dfrac{1}{2} & \dfrac{1}{5} & \dfrac{1}{4} \\[2.5mm] \dfrac{1}{4} & \dfrac{3}{5} & 0 \\[2.5mm] \dfrac{1}{4} & \dfrac{1}{5} & \dfrac{3}{4} \end{pmatrix}
+\]
+Cada elemento $a_{ij}$ dessa matriz indica a probabilidade de uma roupa alugada na loja $j$ ser devolvida na loja $i$. Por exemplo, a probabilidade de uma roupa alugada na loja 2 ser devolvida na loja 1 é $\dfrac{1}{5}$.
+
+Considere X a loja filial com menor probabilidade de receber, na própria loja, a devolução de uma roupa alugada.
+
+A probabilidade de uma roupa alugada na filial X ser devolvida em uma das demais lojas filiais é de
+
+\begin{enumerate}[label=\Alph*)]
+  \item $\dfrac{1}{4}$
+  \item $\dfrac{9}{20}$
+  \item $\dfrac{1}{2}$
+  \item $\dfrac{3}{4}$
+  \item $\dfrac{23}{20}$
+\end{enumerate}
+\label{qe40}
+\end{blocoquestao}
+% ===== Questão 41 - [SAS/07/2020] - Questão 171 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q171/07/2020]}}\label{qs41}
+Um campeonato de xadrez reuniu sete estudantes de uma escola por um intervalo de um ano. Durante esse período, o número de vitórias de cada jogador foi registrado na matriz a seguir, em que cada elemento $a_{ij}$ corresponde ao número de vitórias que o jogador $i$ obteve sobre o jogador $j$ ao longo desse campeonato.
+\[\begin{bmatrix}
+0 & 2 & 1 & 0 & 1 & 2 & 3\\
+2 & 0 & 2 & 3 & 2 & 0 & 1\\
+3 & 2 & 0 & 0 & 0 & 0 & 3\\
+4 & 1 & 4 & 0 & 2 & 2 & 2\\
+3 & 2 & 4 & 2 & 0 & 3 & 0\\
+2 & 4 & 4 & 2 & 1 & 0 & 3\\
+1 & 3 & 1 & 2 & 4 & 1 & 0
+\end{bmatrix}\]
+A quantidade total de partidas desse campeonato e o número de vezes que cada jogador enfrentou um mesmo oponente ao longo do ano foram, respectivamente,
+
+\begin{enumerate}[label=\Alph*)]
+  \item 49 e 2.
+  \item 49 e 4.
+  \item 84 e 2.
+  \item 84 e 4.
+  \item 84 e 9.
+\end{enumerate}
+\label{qe41}
+\end{blocoquestao}
+% ===== Questão 42 - [SAS/04/2019] - Questão 139 da prova =====
+\begin{blocoquestao}
+\questao{\textbf{[SAS/Q139/04/2019]}}\label{qs42}
+Uma matriz é uma tabela numérica muito utilizada na computação para o armazenamento de dados e informações e é conhecida, nesse meio, como banco de dados. As matrizes na computação são sempre referidas pelas suas linhas e colunas, nessa ordem. Por exemplo, considerando uma matriz A que começa sua contagem no zero, para se referir à célula na terceira linha e primeira coluna, utiliza-se A[2,0].
+
+Uma matriz com 12 linhas e 5 colunas foi utilizada durante o cadastro dos dados dos cinco setores de serviços de uma empresa, ao longo de todos os meses de um ano, sendo uma linha para cada mês e uma coluna para o cadastro dos dados de cada serviço prestado. No ato do resgate de alguns dados, foram emitidos ao computador os comandos de coletar todos os dados que obedecessem a cada uma das regras a seguir.
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{I} & A[l,c] & $l<c$ \\ \hline
+\textbf{II} & A[l,c] & $l=c$ \\ \hline
+\textbf{III} & A[l,c] & $l+c=6$ \\ \hline
+\textbf{IV} & A[l,c] & $l>c$ \\ \hline
+\textbf{V} & A[l,c] & $l-c>5$ \\ \hline
+\end{tabular}
+\end{center}
+
+Entre todos os comandos, aquele que coletou mais células dessa matriz foi
+
+\begin{enumerate}[label=\Alph*)]
+  \item I.
+  \item II.
+  \item III.
+  \item IV.
+  \item V.
+\end{enumerate}
+\label{qe42}
+\end{blocoquestao}
+% ===== GABARITO
+\newpage
+\begin{center}
+{\Large\textbf{Gabarito -- Matrizes}}
+\end{center}
+\vspace{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|@{\hspace{6mm}}|c|c|}
+\cline{1-10}
+\textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} & \textbf{Nº} & \textbf{Gab.} \\ \cline{1-10}
+\endhead
+1 & D & 2 & E & 3 & C & 4 & B & 5 & D \\ \cline{1-10}
+6 & E & 7 & A & 8 & E & 9 & D & 10 & C \\ \cline{1-10}
+11 & A & 12 & E & 13 & B & 14 & C & 15 & E \\ \cline{1-10}
+16 & D & 17 & B & 18 & D & 19 & E & 20 & D \\ \cline{1-10}
+21 & C & 22 & A & 23 & A & 24 & A & 25 & B \\ \cline{1-10}
+26 & A & 27 & E & 28 & E & 29 & B & 30 & C \\ \cline{1-10}
+31 & D & 32 & A & 33 & B & 34 & E & 35 & B \\ \cline{1-10}
+36 & A & 37 & D & 38 & A & 39 & C & 40 & C \\ \cline{1-10}
+41 & D & 42 & D \\ \cline{1-4}
+\end{longtable}
+
+
+\end{document}
